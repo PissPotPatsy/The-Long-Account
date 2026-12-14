@@ -1,0 +1,112 @@
+{
+ "status": "The six weathers, their order, their numbers and their banners are the lore's (lore/the-smothering.md, lore/bestiary.md). New and not ruled on: the length of a spell in this game, the cue's lead time, how sight is turned into haze on a screen seen from above, wading, and what weather does to the party's talk and call-outs.",
+ "order_saying": "Fog follows ash, sleet follows fog, frost follows sleet. The red wind breaks the frost, and after the wind, the calm. Then ash again.",
+ "order": [
+  "ashfall",
+  "miasma",
+  "sleet",
+  "hoarfrost",
+  "squall",
+  "calm"
+ ],
+ "spell_seconds": {
+  "new": true,
+  "min": 240,
+  "max": 540,
+  "blend": 20,
+  "cue_before": 25,
+  "note": "The Godot build used 70 to 130 seconds with an 8 second blend. A walk of the Causeway road is 14 minutes, so a spell is set longer here: two or three weathers to a crossing."
+ },
+ "out_of_order": {
+  "new": true,
+  "chance": 0.15,
+  "note": "The lore calls the rhyme a rule of thumb, not a calendar: about one change in seven skips a step."
+ },
+ "weathers": {
+  "ashfall": {
+   "name": "Ashfall",
+   "sight": 24,
+   "hearing": 1.0,
+   "torch": 1.0,
+   "fire": 1.0,
+   "footing": 1.0,
+   "spores": 1.0,
+   "banner": "Ash falls, as it always does.",
+   "out": "Ash-moths in swarms; goblins hunting by ash-light; Greymaw on the roads",
+   "gone": "Herons",
+   "cue": "The flakes thicken."
+  },
+  "miasma": {
+   "name": "Miasma fog",
+   "sight": 7,
+   "hearing": 0.7,
+   "torch": 1.0,
+   "fire": 0.9,
+   "footing": 1.0,
+   "spores": 1.3,
+   "banner": "The miasma closes in. Sounds die in it, and you cannot see past a few paces.",
+   "out": "Ashbound wander off their ground; Greymaw close in by smell; Rustlings swarm in the damp",
+   "gone": "Ogre",
+   "cue": "The fen breathes out."
+  },
+  "sleet": {
+   "name": "Sleet",
+   "sight": 14,
+   "hearing": 0.85,
+   "torch": 1.8,
+   "fire": 0.75,
+   "footing": 0.85,
+   "spores": 0.6,
+   "banner": "Sleet. The torch gutters, and the ground turns to grease.",
+   "out": "Bloodwicks in the overflowing water; Harrow eels in the shallows; ash-rats into stores",
+   "gone": "Ash-moths; goblins",
+   "cue": "The taste of iron."
+  },
+  "hoarfrost": {
+   "name": "Hoarfrost",
+   "sight": 32,
+   "hearing": 1.25,
+   "torch": 1.2,
+   "fire": 1.0,
+   "footing": 0.8,
+   "spores": 0.9,
+   "banner": "Hoarfrost. The air rings: every step carries, and the ground is glass.",
+   "out": "Greymaw hunting by moon; Gallows Herons see far; the Roofed Mile animal on the road",
+   "gone": "Bloodwicks; Ashbound",
+   "cue": "Your breath smokes."
+  },
+  "squall": {
+   "name": "Cinder-squall",
+   "sight": 9,
+   "hearing": 0.6,
+   "torch": 1.4,
+   "fire": 1.2,
+   "footing": 0.95,
+   "spores": 0.4,
+   "banner": "A cinder-squall. Embers ride the wind, and nothing can be heard over it.",
+   "out": "Ork road-packs move under it; Peat-boar driven out of burning reed",
+   "gone": "The Quarry-Troll; herons",
+   "cue": "The reedbeds are burning upwind."
+  },
+  "calm": {
+   "name": "Dead Calm",
+   "sight": 40,
+   "hearing": 1.6,
+   "torch": 0.8,
+   "fire": 1.0,
+   "footing": 1.0,
+   "spores": 1.6,
+   "banner": "The Dead Calm. Nothing falls. Everything can be heard, by everyone.",
+   "out": "The Quarry-Troll at its deadliest; the Ogre hears what it usually smells",
+   "gone": "Orks, who go utterly silent",
+   "cue": "The flakes fall straight."
+  }
+ },
+ "in_this_game": {
+  "new": true,
+  "haze": "The camera stands 17 m off, so the lore's sight in metres is shown as haze: thickest in miasma, thinnest in the Dead Calm. Names of places show only inside about twice the sight.",
+  "footing": "The lore's footing is the party's pace: sleet 85 parts in 100, hoarfrost 80, squall 95.",
+  "talk": "In a cinder-squall nothing is heard, so nobody banters and no call-out carries. In the Dead Calm everything is heard by everyone, so the party keeps silent on the road. In miasma the rear rank cannot see an enemy leave the file, so there is no call-out.",
+  "life": "Ash-moths leave the lamp in sleet. Herons stand only in weathers that do not send them to ground."
+ }
+}

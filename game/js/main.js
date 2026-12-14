@@ -5,6 +5,8 @@ import { buildWorld, buildAsh, walkable, WALL_X, ROAD_HALF } from './world.js';
 import { Frame } from './post.js';
 import { Fight, makeRng, FORMS } from './fight.js';
 import { openBook } from './book.js';
+import { Talk, loadTalk, TALK_CSS } from './talk.js';
+import { loadLevels } from './levels.js';
 
 const PX = 0.015, $ = (id) => document.getElementById(id);
 const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
@@ -131,7 +133,32 @@ function layout() {
       else f.to = new THREE.Vector3(fx + ahead + 2.15 + q * 1.9 - dead * 0.25, 0, (q ? (q % 2 ? -0.5 : 0.4) : 0) + [0, 1.35, -1.35][Math.min(2, dead)]); q++; } }
 }
 function floater(id, text, cls) { const d = document.createElement('div'); d.className = 'fl ' + (cls || ''); d.textContent = text; d.dataset.id = id; d.dataset.t0 = tNow; marks.append(d); }
+let talk = null, levels = null;
+const NAMES = { rafe: 'Rafe', merrick: 'Merrick', edda: 'Edda' };
+// what the fight was worth and who has grown, as lines for the card that ends it
+function tally() { if (!levels || !fight) return ''; const got = levels.award(levels.worth(fight.enemies.map((u) => u.challenge || '1/2')), fight.party.map((u) => u.id));
+  let h = `<p class="k">What it was worth</p><p>${got.total} in all, ${got.each} each. ${Object.keys(NAMES).map((id) => `${NAMES[id]}: level ${levels.who[id].level}, ${levels.toNext(id)} to the next`).join('. ')}.</p>`;
+  for (const u of got.ups) h += `<p class="k">${NAMES[u.id]} is level ${u.level}</p><p>${u.hp} more hit points. ${u.own ? `<b>${u.own.name}.</b> ${u.own.does} ` : ''}${u.learns.filter((x) => !(u.own && /Ability Score|Extra Attack/.test(x))).join('. ')}</p>`; return h; }
+// what the party shouts in a fight: each call-out is hung on something that has just happened in the rules
+function voice(e) {
+  if (!talk || !fight) return; const u = (id) => fight.unit(id), hero = (id) => u(id) && u(id).side === 'party';
+  if (e.t === 'callout') talk.call(e.seen ? 'flank_seen' : 'flank_unseen', e.seen ? { who: e.id, every: 0 } : { every: 0 });
+  else if (e.t === 'flank' && e.step === 2) talk.call('flank_arrives', { every: 0 });
+  else if (e.t === 'wind') talk.call('wind', { who: e.id });
+  else if (e.t === 'joint') talk.call('joint', { every: 0 });
+  else if (e.t === 'form') talk.call('form', { every: 0 });
+  else if (e.t === 'cough') talk.call('cough', { every: 12 });
+  else if (e.t === 'stake') talk.call('stake', { who: 'edda', every: 0 });
+  else if (e.t === 'say' && /shield|board/i.test(e.text || '') && hero(e.id)) talk.call('guard', { who: 'rafe' });
+  else if (e.t === 'say' && /reads|counts|will do next/i.test(e.text || '')) talk.call('count', { who: 'rafe' });
+  else if (e.t === 'down') { if (hero(e.id)) talk.call('ally_down', { not: e.id, every: 0 }); else talk.call('enemy_down', { every: 3 }); }
+  else if (e.t === 'attack') { const a = u(e.from), b = u(e.to);
+    if (a && a.side === 'party') { if (e.act === 'count' || /count/i.test(e.name || '')) talk.call('count', { who: 'rafe' }); else if (/hook/i.test(e.name || '') && e.hit) talk.call('hook', { who: 'merrick' }); else if (/swing/i.test(e.name || '') && e.hit) talk.call('swing_hit', { every: 4 }); else if (!e.hit) talk.call('miss', { who: e.from, every: 9 }); }
+    else if (b && b.side === 'party' && e.hit && !b.down) talk.call(b.hp < b.max / 2 ? 'badly_hurt' : 'hit_taken', { who: e.to, every: 6 }); }
+  else if (e.t === 'end' && e.result === 'won') talk.call('won', { every: 0 });
+}
 function playEvent(e) {
+  voice(e);
   busy = 0.25;
   if (e.t === 'tell') { tell.textContent = e.text; tell.classList.add('on'); busy = 0.1; }
   else if (e.t === 'ready') busy = 0;
@@ -155,13 +182,13 @@ function playEvent(e) {
   layout();
 }
 function startFight() {
-  mode = 'fight'; dest = null; for (const f of Object.values(figs)) f.ready = true; for (const f of Object.values(party)) f.speed = 2.3; for (const o of Object.values(orks)) o.home = -1; fight = new Fight({ ...data, form }, makeRng(seed++)); fight.fx = Math.min(party.rafe.pos.x + 1, WALL_X - 7.5); take(); layout();
+  mode = 'fight'; dest = null; if (talk) talk.call('start', { who: 'rafe', tag: 'passage', every: 0 }); for (const f of Object.values(figs)) f.ready = true; for (const f of Object.values(party)) f.speed = 2.3; for (const o of Object.values(orks)) o.home = -1; fight = new Fight({ ...data, form, party: data.party.map((u) => { const g = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + g.hp, atk: u.atk + g.atk }; }) }, makeRng(seed++)); fight.fx = Math.min(party.rafe.pos.x + 1, WALL_X - 7.5); take(); layout();
   drawForms(); $('hint').hidden = true; say('The den has gone quiet. Then they come out of the gap.', 'enemy'); document.body.classList.add('fighting');
 }
 function endFight(e) {
   for (const f of Object.values(figs)) f.ready = false; mode = e.result; tell.classList.remove('on'); document.body.classList.remove('fighting');
   const c = $('card'); c.hidden = false;
-  c.innerHTML = e.result === 'won' ? `<h1>The gap is open</h1><p class="k">What it cost</p>${e.costs.map((x) => `<p>${x}</p>`).join('')}<p class="k">What was found</p><p>${e.finds}</p><button id="again">Fight it again</button>` : `<h1>The road keeps them</h1><p>Nobody is left standing on the Causeway.</p><button id="again">Go back to the last marker</button>`;
+  c.innerHTML = e.result === 'won' ? `<h1>The gap is open</h1><p class="k">What it cost</p>${e.costs.map((x) => `<p>${x}</p>`).join('')}<p class="k">What was found</p><p>${e.finds}</p>${tally()}<button id="again">Fight it again</button>` : `<h1>The road keeps them</h1><p>Nobody is left standing on the Causeway.</p><button id="again">Go back to the last marker</button>`;
   $('again').onclick = reset; form = fight.form; drawForms();
 }
 function reset() {
@@ -196,6 +223,7 @@ function step(dt) {
   if (stop > 0) { stop -= dt; dt *= 0.05; }
   tNow += dt; for (let i = later.length - 1; i >= 0; i--) if (later[i].at <= tNow) later.splice(i, 1)[0].fn(); bleed(dt);
   if (mode === 'walk') walk(dt);
+  if (talk) { if (mode === 'walk') { talk.walk(dt, party.rafe.dist !== talk.seen, 'road'); talk.seen = party.rafe.dist; } talk.frame(dt); }
   if (mode === 'fight') {
     if (busy > 0) busy -= dt; else if (queue.length) { playEvent(queue.shift()); drawOrders(); }
     else { const settled = Object.values(figs).every((f) => !f.to || f.down); if (settled || true) { const was = fight.waiting; fight.tick(dt); take(); if (fight.waiting !== was) drawOrders(); } }
@@ -227,6 +255,11 @@ async function boot() {
   resize(); drawForms(); for (let i = 0; i < 3; i++) step(0.016);
   if (location.hash !== '#still') requestAnimationFrame(loop);
   // the book: the area sheets, the area book and the catalogue for where the party stands (F3)
+  levels = await loadLevels(); window.__game.levels = levels;
+  const lines = await loadTalk();
+  if (lines) { const st = document.createElement('style'); st.textContent = TALK_CSS; document.head.append(st); const v3 = new THREE.Vector3();
+    talk = new Talk({ lines, layer: document.body, rng: makeRng(77), project: (id) => { const f = figs[id]; if (!f) return null; const r = canvas.getBoundingClientRect(); v3.copy(f.pos); v3.y += 2.45; v3.project(camera); return { x: r.left + (v3.x + 1) / 2 * r.width, y: r.top + (1 - v3.y) / 2 * r.height }; } });
+    window.__game.talk = talk; }
   const bookRng = makeRng(20261214);
   window.__game.book = await openBook({ zone: 'z3', part: 'winter', rng: bookRng, mod: 2, say: (t) => say(t, 'joint'),
     where: () => (party.rafe.pos.x > WALL_X - 16 ? 'causeway-1' : 'causeway-5'), canSearch: () => mode === 'walk' });

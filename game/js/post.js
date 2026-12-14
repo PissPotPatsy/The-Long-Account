@@ -14,14 +14,27 @@ export class Frame {
     // the meres: both are mirrors. A little wind on them, and the sky's own colour where nothing stands.
     this.water = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.ShaderMaterial({ uniforms: { tRefl: { value: null }, res: { value: new THREE.Vector2() }, t: { value: 0 }, fogC: { value: new THREE.Color(0x24282b) } },
       vertexShader: 'varying vec3 w; varying float dist; void main(){ vec4 p = modelMatrix * vec4(position,1.); w = p.xyz; vec4 mv = viewMatrix * p; dist = -mv.z; gl_Position = projectionMatrix * mv; }',
+      // Water that reads as water: the world mirrored and broken by two trains of ripples, darker and clearer underfoot,
+      // brighter and more mirror-like toward the horizon (the way still water takes the sky at a low angle), a low
+      // sun's glitter laid along the ripples, and slow rings where something has stirred it.
       fragmentShader: `uniform sampler2D tRefl; uniform vec2 res; uniform float t; uniform vec3 fogC; varying vec3 w; varying float dist;
+        float hsh(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+        float vn(vec2 p){ vec2 i = floor(p), f = fract(p); f = f*f*(3.-2.*f); return mix(mix(hsh(i), hsh(i+vec2(1.,0.)), f.x), mix(hsh(i+vec2(0.,1.)), hsh(i+vec2(1.,1.)), f.x), f.y); }
         void main(){ vec2 uv = gl_FragCoord.xy / res;
-          float r1 = sin(w.x*1.7 + t*.7 + sin(w.z*.9 + t*.3)*1.3), r2 = sin(w.z*2.3 - t*.5 + w.x*.6);
-          vec2 d = vec2(r1*.0022 + r2*.0011, r2*.0034) * (14./max(dist,8.));
+          vec2 q = w.xz; float r1 = vn(q*.55 + vec2(t*.22, t*.09))*2.-1., r2 = vn(q*1.3 - vec2(t*.17, -t*.26))*2.-1., r3 = vn(q*3.4 + vec2(-t*.4, t*.31))*2.-1.;
+          vec2 d = vec2(r1*.0030 + r2*.0016 + r3*.0007, r1*.0034 + r2*.0026 + r3*.0010) * (16./max(dist,8.));
           vec3 refl = texture2D(tRefl, uv + d).rgb;
-          vec3 col = mix(vec3(.018,.030,.034), refl, .86);
-          col += vec3(.05,.055,.055) * smoothstep(.93, 1., r1*r2);
-          float f = 1. - exp(-dist*dist*.00016); gl_FragColor = vec4(mix(col, fogC, f*.8), 1.); }` }));
+          float far = smoothstep(14., 90., dist);
+          vec3 sky = mix(vec3(.050,.062,.072), vec3(.30,.19,.13), far*far);        // what still water takes from a low ember sky
+          refl = max(refl, sky * (.75 + .25*r1));
+          float fres = clamp(.42 + .58*far, 0., 1.);
+          vec3 deep = vec3(.012,.026,.030) + vec3(.008,.014,.012)*r2;
+          vec3 col = mix(deep, refl, fres*.92);
+          float glit = smoothstep(.72, .98, r2*.5+.5) * smoothstep(.55, .9, r3*.5+.5) * smoothstep(10., 40., dist);
+          col += vec3(.50,.33,.20) * glit * .22;
+          vec2 cell = floor(w.xz/7.), f = fract(w.xz/7.) - .5; float hh = hsh(cell), ph = fract(t*.11 + hh), ring = abs(length(f + (vec2(hsh(cell+3.1), hsh(cell+7.7)) - .5)*.5) - ph*.42);
+          col += vec3(.06,.07,.07) * smoothstep(.016, .0, ring) * (1. - ph) * step(.78, hh);
+          float fg = 1. - exp(-dist*dist*.00016); gl_FragColor = vec4(mix(col, fogC, fg*.8), 1.); }` }));
     this.water.rotation.x = -Math.PI / 2; this.water.position.y = WATER_Y; scene.add(this.water);
     this.clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), WATER_Y + 0.02);
     this.dof = pass(`uniform sampler2D tC, tD; uniform vec2 px; uniform float near, far, focus, range; varying vec2 v;

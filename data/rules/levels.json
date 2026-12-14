@@ -1,0 +1,173 @@
+{
+ "status": "New, not ruled on. Levels on the SRD 5.1 footing (CC BY 4.0, see NOTICE.md): the experience a creature is worth by its challenge, the experience each level needs, and the proficiency bonus are the SRD's tables. Which way each of the three walks, and that the party in the Causeway slice stands at level 3, are read from their numbers and are new.",
+ "xp_by_challenge": {
+  "0": 10,
+  "1/8": 25,
+  "1/4": 50,
+  "1/2": 100,
+  "1": 200,
+  "2": 450,
+  "3": 700,
+  "4": 1100,
+  "5": 1800,
+  "6": 2300,
+  "7": 2900,
+  "8": 3900,
+  "9": 5000,
+  "10": 5900
+ },
+ "xp_for_level": [
+  0,
+  300,
+  900,
+  2700,
+  6500,
+  14000,
+  23000,
+  34000,
+  48000,
+  64000,
+  85000,
+  100000,
+  120000,
+  140000,
+  165000,
+  195000,
+  225000,
+  265000,
+  305000,
+  355000
+ ],
+ "proficiency": [
+  2,
+  2,
+  2,
+  2,
+  3,
+  3,
+  3,
+  3,
+  4,
+  4,
+  4,
+  4,
+  5,
+  5,
+  5,
+  5,
+  6,
+  6,
+  6,
+  6
+ ],
+ "share": "What a fight is worth is split evenly among those who stood in it, the fallen included.",
+ "hit_points": "Each level adds the fixed number for the way's hit die (d10 gives 6, d8 gives 5) and the Constitution modifier.",
+ "written_to": 5,
+ "note": "The ways' gains are written for levels 1 to 5 (data/rules/walks.json). Past 5 a level gives hit points and proficiency only, until the rest is written.",
+ "party": {
+  "rafe": {
+   "way": "drilled",
+   "level": 3,
+   "con": 2
+  },
+  "merrick": {
+   "way": "drilled",
+   "level": 3,
+   "con": 2
+  },
+  "edda": {
+   "way": "strong",
+   "level": 3,
+   "con": 2
+  }
+ },
+ "what_the_player_sees": "After a fight: a tally of what it was worth and each one's share. At a new level: the name, the level, the hit points gained and what the way teaches, in the way's own words.",
+ "each_their_own": {
+  "status": "New, not ruled on, except what is marked lore. Two who walk the same way do not grow alike: each has their own skills, their own turns in a fight, and their own gain where the open rules offer a feat. The open rules hold one feat only, so these are written for this world and named in its words. None of the novel's three speaks a working in the lore, so none is given one here; the walks that do (Hedge-priest, Fen Healer, Tallier's clerk, Runaway oil-bond, Hewer's grandchild, Register novice of Qesh) bring theirs when such a companion joins.",
+  "rafe": {
+   "name": "Rafe Sedley",
+   "way": "drilled",
+   "skills": [
+    "Athletics",
+    "Perception",
+    "Insight"
+   ],
+   "skills_note": "Athletics and Perception are the Watch Deserter's in the lore; Insight is new, for the man who asks whether you saw it or were told.",
+   "turns": [
+    "Thrust",
+    "Guard",
+    "Count"
+   ],
+   "workings": [],
+   "own": {
+    "4": {
+     "name": "Board-wise",
+     "in_place_of": "the level 4 ability gain",
+     "does": "While he Guards, the rank beside him is covered as well as the ranks behind."
+    },
+    "5": {
+     "name": "Two thrusts",
+     "footing": "SRD 5.1 Extra Attack",
+     "does": "Thrust strikes twice."
+    }
+   }
+  },
+  "merrick": {
+   "name": "Merrick",
+   "way": "drilled",
+   "skills": [
+    "Athletics",
+    "Perception",
+    "History"
+   ],
+   "skills_note": "History is new: twenty-seven years on the wall.",
+   "turns": [
+    "Over the shoulder",
+    "Hook"
+   ],
+   "workings": [],
+   "flaw": "The cough (lore).",
+   "own": {
+    "4": {
+     "name": "Old hand",
+     "in_place_of": "the level 4 ability gain",
+     "does": "A Hook against a shield that has been struck this fight is made with advantage."
+    },
+    "5": {
+     "name": "Hook and strike",
+     "footing": "SRD 5.1 Extra Attack",
+     "does": "After a Hook that lands, the bill strikes over the shoulder at once."
+    }
+   }
+  },
+  "edda": {
+   "name": "Edda",
+   "way": "strong",
+   "skills": [
+    "Athletics",
+    "Nature",
+    "Survival"
+   ],
+   "skills_note": "Athletics and Nature are the strong-backed walks' in the lore; Survival is new, for a stake-hand of the wet.",
+   "turns": [
+    "Long Swing",
+    "Set",
+    "Call"
+   ],
+   "workings": [],
+   "own": {
+    "4": {
+     "name": "Driven home",
+     "in_place_of": "the level 4 ability gain",
+     "does": "A stake she Sets cannot be pushed aside: what runs onto it stops there for a round."
+    },
+    "5": {
+     "name": "The follow-through",
+     "footing": "SRD 5.1 Extra Attack",
+     "does": "A Long Swing that fells its mark carries on into the next enemy in reach."
+    }
+   }
+  }
+ },
+ "not_built": "The fight does not yet play the level 4 and 5 gains. Levels change hit points and the bonus to hit today; the named gains are shown when earned and wait to be built into the fight."
+}

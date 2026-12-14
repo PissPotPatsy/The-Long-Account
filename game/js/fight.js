@@ -104,7 +104,9 @@ export class Fight {
   }
   enemyTurn(e) {
     e.gauge = 0; if (e.shieldDown) e.shieldDown--; if (e.prone) { e.prone = false; this.emit({ t: 'say', id: e.id, text: 'It gets its feet under it.' }); return; }
-    if (e.flank >= 0 && e.flank < 2 && this.form !== 'wall') { e.flank++; if (e.flank === 1) this.emit({ t: 'flank', id: e.id, step: 1, text: 'The shield ork leaves the file and goes wide, north.' }); else { e.surprise = !this.called; this.emit({ t: 'flank', id: e.id, step: 2, text: e.surprise ? 'It is behind the rear rank.' : 'It comes round, and is met.' }); } return; }
+    if (e.flank >= 0 && e.flank < 2 && this.form !== 'wall') { e.flank++; if (e.flank === 1) { this.emit({ t: 'flank', id: e.id, step: 1, text: 'The shield ork leaves the file and goes wide, north.' });
+      // a call-out (new): the rearmost of those behind the front who is not winding up a blow sees it go and shouts. The front is busy with what is in front of him. Nobody free, a squall or a miasma: nobody calls it, and Edda's Call is the remedy. A thing called out is not a surprise when it arrives.
+      const rear = this.standing().slice(1).filter((u) => !u.wind).slice(-1)[0]; if (rear && !this.called && !this.data.deaf && !this.data.blind) { this.called = true; this.emit({ t: 'callout', id: rear.id, about: e.id, seen: true }); } else if (!this.called) this.emit({ t: 'callout', id: null, about: e.id, seen: false }); } else { e.surprise = !this.called; this.emit({ t: 'flank', id: e.id, step: 2, text: e.surprise ? 'It is behind the rear rank.' : 'It comes round, and is met.' }); } return; }
     let target, o = { act: e.slashed ? 'chop' : 'slash', name: e.blow || (e.slashed ? 'Chop' : 'Slash'), dmg: e.slashed ? e.chop : e.dmg };   // a beast's blow keeps its own name
     const A = this.standing(), all = this.engagedAll();
     if (e.flank >= 2) { const guarded = this.form === 'wedge' || this.form === 'ring';                                  // the shoulders of a wedge and the back of a ring are watching
