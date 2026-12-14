@@ -1,6 +1,6 @@
 # Area sheets: the rooms of The highland edge and the ledge's own plans
 
-Built from `z1-rooms.src.txt` by `tools/gen_areas.js z1 rooms`. 58 rooms in 16 plans. New work, not yet ruled on.
+Built from `z1-rooms.src.txt` by `tools/gen_areas.js z1 rooms`. 73 rooms in 16 plans. New work, not yet ruled on.
 
 ## The upper road
 
@@ -134,8 +134,132 @@ The same place as `z1-38` on the zone sheet.
 - **Light:** a blank wall of dressed stone
 - **Sound:** none
 - **Smell:** cold stone
-- **Can be used:** none: Kell Tor never opened its gates, and its inside is not set down here
-- **Can be found:** what the old plans name behind the wall: the assay house, the granaries, the pump houses, the beacon tower, the Marne library (DC 15: from the old plans only)
+- **Can be used:** the gate: mortared shut from the inside in the autumn of S.1; the game opens it only after the main ending (O34)
+- **Can be found:** the keepers' door, a low iron door at the wall's foot on the tarn side (DC 15: by the miners' path down the face)
+
+### 3. The gate, from the inside
+
+- **Light:** grey daylight over the wall
+- **Sound:** none
+- **Smell:** old mortar
+- **Can be used:** the back of the gate: the house made itself the thing that is walled in
+- **Can be found:** two hundred and twelve hands pressed in the mortar (DC 5: plain to see); the banner, folded on a bench under them (DC 5: plain to see)
+- **Who:** Emmot Holl, at the keepers' door (by night, when bread is left on the step)
+
+### 4. The assay house
+
+- **Light:** dim, one high slit
+- **Sound:** the balance ticks when the floor is crossed
+- **Smell:** iron and old flour
+- **Can be used:** the assay house: it weighed every bar, and after S.1 it weighed bread
+- **Can be found:** the seed chest, sealed, 'Seed. Not ours. For whoever opens the gate.' (DC 5: plain to see); the ration board, most of its pegs drawn (DC 10: by counting the pegs); the master weights in their case (DC 5: plain to see)
+- **Who:** Godith Marne, at the balance (at the weighing of the day's bread)
+
+### 5. The granaries
+
+- **Light:** dark; the doors stand open
+- **Sound:** none
+- **Smell:** chaff and cold stone
+- **Can be used:** the granaries: fourteen bays in two rows, every one swept bare
+- **Can be found:** fourteen tallies, all 'Out. To the tenth.' (DC 5: on every door); sack-barrows with wheels worn flat on one side (DC 10: in the last bay)
+
+### 6. The warm beds
+
+- **Light:** open to the Dim; steam
+- **Sound:** water in stone channels
+- **Smell:** wet black soil
+- **Can be used:** the warm beds: barley, beans and kale, thin and pale, all the house has eaten since S.1
+- **Can be found:** the blighted terraces of S.17 and the scorch on the wall-walk above (DC 10: by walking the terraces)
+- **Who:** Emmot Holl, on the two terraces still dug (by day)
+
+### 7. The Wheel Hall
+
+- **Light:** steam, and grey light from the wheel-heads
+- **Sound:** one wheel turning, chain and water; before a Draw the pipes sound one low note
+- **Smell:** hot iron and wet rope
+- **Can be used:** the Wheel Hall: three treadwheels over the pump shaft; the sluice lever lets down the Reserve
+- **Can be found:** boots in rows by the wheels, many more pairs than there are keepers (DC 5: plain to see); the sluice lever, which one person can throw (DC 10: by following the water)
+- **Who:** Emmot Holl, on the one wheel that still turns (at the Lift)
+
+### 8. The beacon tower
+
+- **Light:** open sky
+- **Sound:** wind
+- **Smell:** cold ash, long washed out
+- **Can be used:** the beacon tower: cold since the fourth night
+- **Can be found:** the tower's log and its last three entries (DC 5: on its shelf)
+
+### 9. The Marne library
+
+- **Light:** daylight through the house's only glass
+- **Sound:** none
+- **Smell:** paper, wax and dry stone
+- **Can be used:** the Marne library: the record of every walled gallery, kept three ways
+- **Who:** Godith Marne, at the clerk's desk (at each reading of the Staff, to enter it)
+
+### 10. The wall books
+
+- **Light:** window light
+- **Sound:** none
+- **Smell:** leather and paper
+- **Can be used:** the wall books: one for each walled gallery, three for Kell Tor and two for Hob's Height
+- **Can be found:** the surveyors' standing rule, 'Do not sound the wall.' (DC 5: on the first leaf of every book); 'Found walled. The Lodge says: ours, and before your charter. Reason not given.' (DC 10: by reading)
+
+### 11. The Hanging Walls
+
+- **Light:** window light through hanging cloth
+- **Sound:** cloth moving
+- **Smell:** rubbing-wax
+- **Can be used:** the Hanging Walls: rubbings the full size of each wall, generation behind generation
+- **Can be found:** two hundred years of one wall, laid over each other against the windows (DC 15: by reading them against the light); three rods that hang empty (DC 10: by counting the rods)
+
+### 12. The plan chest
+
+- **Light:** window light
+- **Sound:** none
+- **Smell:** paper
+- **Can be used:** the plan chest: every level of Kell Tor drawn to the span
+- **Can be found:** every drawing of the tenth level stops at three walls, each drawn as a flat hand (DC 10: by opening the lowest drawer); the dry stope beside the walls, marked with the grain (DC 15: on the same drawings)
+
+### 13. The clerk’s desk
+
+- **Light:** the best light in the house
+- **Sound:** none
+- **Smell:** ink and lead
+- **Can be used:** the clerk's desk: the house roll, the letter-book and the last record
+- **Can be found:** the house roll, forty-one names stamped first grade (DC 5: on the desk); Wymark Ley's last record (DC 5: on the desk); three sealed rolls, 'Not to be hung. Not to be burned.' (DC 15: in the rack under the desk)
+
+### 14. Levels one to seven
+
+- **Light:** none; lamps only
+- **Sound:** the pumps, far off
+- **Smell:** warm dry stone
+- **Can be used:** levels one to seven: worked out, dry, warm and empty, the timber long since burned
+- **Can be found:** tally numbers on the walls (DC 10: by lamp)
+
+### 15. Level eight and the Lodges’ station
+
+- **Light:** cold light, in the station only
+- **Sound:** water moving at the far end
+- **Smell:** lime and damp
+- **Can be used:** level eight, the last dry level, and the Lodges' Kell Tor station of the Hewers' Road
+- **Can be found:** a pointing trowel and a tub of lime gone hard (DC 10: on a bench in the station); the door the Marnes did not know was a door until S.1 (DC 15: from the drift side)
+
+### 16. The Ninth Stair
+
+- **Light:** none; lamps only
+- **Sound:** none: the water is perfectly still
+- **Smell:** warm water and iron
+- **Can be used:** the Ninth Stair: as far down as anyone goes; the Staff is read here
+- **Can be found:** the five orders, cut above the last dry step (DC 5: by lamp); the Staff, cut in spans and fingers, the water at the Mark (DC 5: plain to see)
+- **Who:** Godith Marne, on the last dry step (at each reading of the Staff)
+
+### 17. The Drowned Levels
+
+- **Light:** not seen
+- **Sound:** not known
+- **Smell:** not known
+- **Can be used:** none: the Drowned Levels are under the water and are known only from the plan chest
 
 ## Marget’s peat bank
 
