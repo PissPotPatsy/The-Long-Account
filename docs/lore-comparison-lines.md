@@ -2,7 +2,7 @@
 
 Written by `node tools/check_lore.js --write`. Each line below, from an area sheet, uses a word that the atlas text and plan of its own place do not use. This is a list of lines to read, not a list of faults. **word not in the lore** means the word is in no lore file at all: the line is new detail. **worded differently** means the lore has the word somewhere else (a person's entry, a band, the bestiary, another place), or the sheet says the same thing in other words; some of these lines are new detail too. **rules** is an SRD check. Light, sound and smell are new on every sheet and are not listed. Everything on an area sheet is new work until it is ruled on.
 
-642 of 5417 lines: 11 with a word not in the lore, 618 worded differently, 13 rules.
+653 of 5466 lines: 11 with a word not in the lore, 629 worded differently, 13 rules.
 
 ## z1
 
@@ -14,6 +14,17 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `venting-slopes-2` The vent line · find · **worded differently**: a crack with a row of small black lizards on the wall above it: a live flue behind
 - `venting-slopes-3` The flower ground · find · **worded differently**: early herbs: gather
 - `venting-slopes-4` The Bloom drifts · hunts · **worded differently**: walking blooms, always, worst in still air
+- `kell-tor-3` The gate, from the inside · use · **worded differently**: the back of the gate: the house made itself the thing that is walled in
+- `kell-tor-3` The gate, from the inside · who · **worded differently**: Emmot Holl, at the keepers' door, by night, when bread is left on the step
+- `kell-tor-4` The assay house · find · **worded differently**: the master weights in their case: plain to see
+- `kell-tor-4` The assay house · who · **worded differently**: Godith Marne, at the balance, at the weighing of the day's bread
+- `kell-tor-6` The warm beds · use · **worded differently**: the warm beds: barley, beans and kale, thin and pale, all the house has eaten since S.1
+- `kell-tor-6` The warm beds · who · **worded differently**: Emmot Holl, on the two terraces still dug, by day
+- `kell-tor-7` The Wheel Hall · find · **worded differently**: the sluice lever, which one person can throw: by following the water
+- `kell-tor-7` The Wheel Hall · who · **worded differently**: Emmot Holl, on the one wheel that still turns, at the Lift
+- `kell-tor-9` The Marne library · who · **worded differently**: Godith Marne, at the clerk's desk, at each reading of the Staff, to enter it
+- `kell-tor-10` The wall books · find · **worded differently**: the surveyors' standing rule, 'Do not sound the wall.': on the first leaf of every book
+- `kell-tor-16` The Ninth Stair · who · **worded differently**: Godith Marne, on the last dry step, at each reading of the Staff
 - `site-z1-4-1` The cut · find · **worded differently**: a warm crack in the bank that steams with no smell of sulphur: do not put a hand in it
 - `site-z1-4-1` The cut · hunts · **worded differently**: vent-adders, a knot, always
 - `site-z1-8-1` The skeps · find · **worded differently**: honey: with smoke, and slowly

@@ -1,0 +1,972 @@
+{
+ "zone": "z8b",
+ "name": "Z8b, Saint-Aumere and the Wendle",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the thirty-eighth sitting. The novel does not come here, so the book is all thaw: Saint-Aumere's part of the lore's Act II, and the guest-house as one of the three wintering roofs.",
+ "proposed_people": [],
+ "lore": [
+  "Vauclere is a kingdom of wine, cloth and grain, ruled by Queen Ysabeau (crowned S.10) from Saint-Aumere, a hill city above a river. The vines failed in S.2, the Sour Years, and rye grows badly on the wine terraces now. Vauclere has put down three peasant risings, which it numbers as the First, Second and Third Hunger. It counts its years by the reign: this is the 21st of Ysabeau.",
+  "It says the Smothering was a judgment on Orlen's lords, which a rightful king in exile may yet lift, and it keeps an heir to prove it: Osbert, called the Fifth, nineteen, said to be Aldric IV's grandson, born in exile. Nobody has shown the marriage that would make him so. A wing of the palace is his Orlen Court, with Orlen's banners, a throne nobody else sits in, and a chancery that issues paper under his seal.",
+  "Most of the senior clergy who sailed in S.3 landed here with the archive ships. As the Keeping in Exile they hold Orlen's registers: thirty years of who owed what to whom, kept by the people who left. Vauclere's chancery appoints priests to Orlen's parishes and reasserts the old assessments under Osbert's seal.",
+  "The treasury ships made Vauclere too. Ysabeau's father took them in for their cargo. Nobody at court will say what remains of it. Whoever holds the grain rules: the Queen's Granary is the largest building in the city after the palace."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing of the novel's winter reaches Vauclere. The court's talk of the north is thirty years old.",
+   "from": "new"
+  },
+  {
+   "what": "The writ the Queen wants carried north reasserts the old assessments on the people who are owed.",
+   "from": "lore"
+  }
+ ],
+ "people": [
+  {
+   "name": "Ysabeau, Queen",
+   "who": "Queen of Vauclere, crowned S.10. She wants the receipts honoured in paper and a writ carried north. Her father took in the treasury ships.",
+   "at": [
+    "saint-aumere-3"
+   ],
+   "wants": "the receipts honoured in paper and a writ carried north"
+  },
+  {
+   "name": "Osbert, called the Fifth",
+   "who": "Nineteen, said to be Aldric IV's grandson, born in exile at Saint-Aumere. The chancery issues paper in his name. He has never seen the country he is king of.",
+   "at": [
+    "saint-aumere-4"
+   ]
+  },
+  {
+   "name": "Lambert Strand, Prior",
+   "who": "Head of the Keeping in Exile, Abbot Hamon Strand's nephew. He keeps Orlen's registers and wants silence about a blessing his uncle gave in S.-1.",
+   "at": [
+    "saint-aumere-5"
+   ],
+   "wants": "silence about the blessing of S.-1; the registers kept whole, debts and all"
+  },
+  {
+   "name": "Master Geoffrey Oake",
+   "who": "Clerk of the Orlen chancery in exile, about sixty. Punctilious, tired, loyal past reason. He can say whether a paper under Osbert's seal is good.",
+   "at": [
+    "saint-aumere-4",
+    "site-z8b-13-3"
+   ],
+   "looks": "Threadbare court black, a chain of office with links sold out of it, spectacles of smoked horn.",
+   "wants": "the seal used only for true things"
+  },
+  {
+   "name": "Dame Oriane Vasse",
+   "who": "Keeper of the guest-house, about fifty. Gracious, exact about the reckoning. The company's winter quarters, and its debt.",
+   "at": [
+    "saint-aumere-7"
+   ],
+   "looks": "Upright, a ring of cellar keys, a gown turned twice and still the best in the room.",
+   "wants": "guests who can pay and stories from the north"
+  },
+  {
+   "name": "Brother Osmund Lyle",
+   "who": "Lay brother of the Priory, keeper of the Exiles' Ground, about forty-five. Quiet, homesick for a country he left at fifteen. He knows who paid for the slab with no death year.",
+   "at": [
+    "z8b-30",
+    "site-z8b-30-1"
+   ],
+   "looks": "Tonsure grown out, an Orlen grey habit patched with Vauclere blue, earth under every nail.",
+   "wants": "the slab with no death year to stay blank"
+  },
+  {
+   "name": "Mathurin",
+   "who": "The old vine-dresser of the Hidden Clos, about eighty. Cheerful, deaf when asked whose the Clos is. A cutting from him is worth an estate, and he gives them to people he likes.",
+   "at": [
+    "z8b-32",
+    "site-z8b-32-2"
+   ],
+   "looks": "Tiny, folded, brown as a vine root, a pruning knife worn to a sliver, a hat of vine-bark.",
+   "wants": "an heir for the vines before the frost that takes him"
+  },
+  {
+   "name": "Jehan Tasse",
+   "who": "Leader of the Gleaners, about fifty-five, a master presser. He blesses each field before the line goes in.",
+   "at": [
+    "z8b-33"
+   ],
+   "looks": "Bow-legged, with a singer's chest and hands like roots.",
+   "wants": "to eat until the next vintage, if there is one"
+  },
+  {
+   "name": "Perrine Aubrac",
+   "who": "Second of the Gleaners, about thirty. She keeps the count of who has eaten, in knots on a vine-tie, and is harder than he is.",
+   "at": [
+    "z8b-33"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "Up the Wendle",
+   "at": [
+    "z8b-1",
+    "z8b-2",
+    "z8b-3",
+    "z8b-5"
+   ],
+   "what": "New placement. The river road from Wendlemouth: terraces brown with rye where vines once stood, the old wine presses idle, a gibbet at the crossroads from the Third Hunger. The first sight of what the Sour Years did."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The granary gate",
+   "at": [
+    "z8b-6",
+    "z8b-7",
+    "z8b-8"
+   ],
+   "what": "New placement. Into the river town past the Queen's Granary, the largest building in the city after the palace, with the hungry at its gate and guards set against them. Whoever holds the grain rules."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The Petitioners' Steps",
+   "at": [
+    "z8b-13",
+    "site-z8b-13-2",
+    "site-z8b-13-3"
+   ],
+   "who": [
+    "Master Geoffrey Oake"
+   ],
+   "what": "New placement. Orlen's refugees wait on the steps, numbered by the day they came. The company is given a number. Master Oake reads the receipts at the seal door."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "The Orlen Court",
+   "at": [
+    "saint-aumere-3",
+    "saint-aumere-4"
+   ],
+   "who": [
+    "Ysabeau, Queen",
+    "Osbert, called the Fifth",
+    "Master Geoffrey Oake"
+   ],
+   "what": "The lore's Act II: Osbert's seal on every receipt, payment in full, upon restoration, and a writ to carry north. Paper for paper. The writ reasserts the old assessments on the people who are owed. Whether to take either is the company's, and it need not be decided here."
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "The register hall",
+   "at": [
+    "saint-aumere-5"
+   ],
+   "who": [
+    "Lambert Strand, Prior"
+   ],
+   "what": "The atlas's wonder: shelves of Orlen's parish books, with every name the fen ever wrote down, a whole kingdom filed in a foreign city. The Prior lets the company look for one name, and watches which shelf they go to."
+  },
+  {
+   "id": "T6",
+   "part": "thaw",
+   "title": "A roof for the winter",
+   "at": [
+    "saint-aumere-7"
+   ],
+   "who": [
+    "Dame Oriane Vasse"
+   ],
+   "what": "The lore's wintering: the guest-house at Saint-Aumere is one of three roofs the company may choose, with the Limewalks and the bunkhouses at Halsing. Each roof is a set of obligations, and each enters Act III through a different door. Dame Oriane opens the reckoning on the first night."
+  }
+ ],
+ "choices": [
+  {
+   "title": "Osbert's seal",
+   "part": "thaw",
+   "at": [
+    "saint-aumere-4"
+   ],
+   "sides": [
+    {
+     "choose": "Take the seal on every receipt",
+     "lose": "Nothing now. The receipts become paper for paper: payment in full, upon restoration."
+    },
+    {
+     "choose": "Refuse the seal",
+     "lose": "The court's goodwill, and the only answer Vauclere has offered."
+    }
+   ]
+  },
+  {
+   "title": "The writ",
+   "part": "thaw",
+   "at": [
+    "saint-aumere-3"
+   ],
+   "sides": [
+    {
+     "choose": "Carry the writ north",
+     "lose": "The fen's trust: it reasserts the old assessments on the people who are owed."
+    },
+    {
+     "choose": "Leave it on the table",
+     "lose": "The Queen's favour, and whatever the guest-house would have forgiven."
+    },
+    {
+     "choose": "Take it and never deliver it",
+     "lose": "Not set. The chancery will ask, in time, what became of it."
+    }
+   ]
+  },
+  {
+   "title": "The Gleaners at the gate",
+   "part": "thaw",
+   "at": [
+    "z8b-33"
+   ],
+   "sides": [
+    {
+     "choose": "Stand aside",
+     "lose": "Nothing. An estate that opens its gate to them loses a tenth and no more."
+    },
+    {
+     "choose": "Feed them",
+     "lose": "Food from the company's own stores."
+    },
+    {
+     "choose": "Join the line",
+     "lose": "A night, and the estates' goodwill."
+    },
+    {
+     "choose": "Stand with the estate against them",
+     "lose": "The Gleaners' goodwill, and perhaps blood: about thirty in a Hunger."
+    }
+   ]
+  },
+  {
+   "title": "The wintering roof",
+   "part": "thaw",
+   "at": [
+    "saint-aumere-7"
+   ],
+   "sides": [
+    {
+     "choose": "Winter at the guest-house",
+     "lose": "A debt to the house, kept exactly."
+    },
+    {
+     "choose": "Winter elsewhere",
+     "lose": "This door into Act III. The Limewalks and Halsing are the other two."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "The slab with no date",
+   "giver": "Brother Osmund Lyle",
+   "need": "The Exiles' Ground holds the Orlen Court's graves, dated from S.3 on, with one slab cut for a man still seen at court. The grass over it has never been lifted.",
+   "steps": [
+    {
+     "do": "Walk the rows.",
+     "at": [
+      "site-z8b-30-2"
+     ]
+    },
+    {
+     "do": "Read the slab.",
+     "at": [
+      "site-z8b-30-3"
+     ]
+    },
+    {
+     "do": "Ask the keeper who paid for it.",
+     "at": [
+      "site-z8b-30-1"
+     ],
+     "who": [
+      "Brother Osmund Lyle"
+     ]
+    }
+   ],
+   "outcome": "Brother Osmund knows who paid for the slab. Whether he says, and what the man at court does when he learns it has been read, is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "A name in the registers",
+   "giver": "Lambert Strand, Prior",
+   "need": "The Priory's register hall holds every name the fen ever wrote down.",
+   "steps": [
+    {
+     "do": "Ask leave of the Prior.",
+     "at": [
+      "saint-aumere-5"
+     ],
+     "who": [
+      "Lambert Strand, Prior"
+     ]
+    },
+    {
+     "do": "Find one name.",
+     "at": [
+      "saint-aumere-5"
+     ]
+    }
+   ],
+   "outcome": "A name found, with what was owed beside it. The registers are kept whole, debts and all. What the Prior's uncle blessed in S.-1 is the atlas's hook, and the book does not answer it.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "Is this paper good",
+   "giver": "Master Geoffrey Oake",
+   "need": "The chancery issues paper under Osbert's seal. Master Oake wants the seal used only for true things, and can say whether a paper under it is good.",
+   "steps": [
+    {
+     "do": "Bring him a sealed paper.",
+     "at": [
+      "saint-aumere-4"
+     ],
+     "who": [
+      "Master Geoffrey Oake"
+     ]
+    },
+    {
+     "do": "Wait at the seal door for his answer.",
+     "at": [
+      "site-z8b-13-3"
+     ]
+    }
+   ],
+   "outcome": "He says, exactly, whether it is good. What he does about a paper that is not is his own, and not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "A number on the steps",
+   "giver": "the refugees on the steps",
+   "need": "Orlen's refugees wait on the Petitioners' Steps, numbered by the day they came.",
+   "steps": [
+    {
+     "do": "Take a place.",
+     "at": [
+      "site-z8b-13-2"
+     ]
+    },
+    {
+     "do": "Carry one petition to the seal door.",
+     "at": [
+      "site-z8b-13-3"
+     ],
+     "who": [
+      "Master Geoffrey Oake"
+     ]
+    }
+   ],
+   "outcome": "One paper sealed, when it is. The steps do not empty.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "The nine barrels",
+   "giver": "nobody: the door",
+   "need": "The Last Vintage: a year chalked on a door, a vaulted cellar behind it and the smell of wine. On the third tier, nine barrels under fresh cloths: somebody tends these nine, tops them up, and has told no one.",
+   "steps": [
+    {
+     "do": "Pass the dead rows.",
+     "at": [
+      "site-z8b-18-1"
+     ]
+    },
+    {
+     "do": "Lift the bar.",
+     "at": [
+      "site-z8b-18-2"
+     ]
+    },
+    {
+     "do": "Find the third tier.",
+     "at": [
+      "site-z8b-18-3"
+     ]
+    }
+   ],
+   "outcome": "Who tends them is not written. The wine can be left, tasted or told of, and each is a different thing to have done.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "A cutting from the Clos",
+   "giver": "Mathurin",
+   "need": "Living vines in Vauclere, kept in an old quarry by a vine-dresser who will not say whose they are. He wants an heir for the vines before the frost that takes him.",
+   "steps": [
+    {
+     "do": "Follow one person's footprints to the quarry mouth.",
+     "at": [
+      "site-z8b-32-1"
+     ]
+    },
+    {
+     "do": "Be liked.",
+     "at": [
+      "site-z8b-32-2"
+     ],
+     "who": [
+      "Mathurin"
+     ]
+    },
+    {
+     "do": "Drink from the well.",
+     "at": [
+      "site-z8b-32-3"
+     ]
+    }
+   ],
+   "outcome": "A cutting, which is worth an estate, if he likes the company. Whose the Clos is stays unsaid. The quarry walls hold the day's heat and keep the frost off the rows, which may be all the secret there is.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q7",
+   "part": "thaw",
+   "title": "The tenth at the Hunger Field",
+   "giver": "Jehan Tasse",
+   "need": "The Gleaners leave a tenth of what they take at the Hunger Field. It is always gone by morning.",
+   "steps": [
+    {
+     "do": "See the notice board with the notice torn off.",
+     "at": [
+      "site-z8b-21-1"
+     ]
+    },
+    {
+     "do": "Lay rye on the mound with them.",
+     "at": [
+      "site-z8b-21-2"
+     ],
+     "who": [
+      "Jehan Tasse",
+      "Perrine Aubrac"
+     ]
+    },
+    {
+     "do": "Walk to the far end, lengthened since the Third Hunger.",
+     "at": [
+      "site-z8b-21-3"
+     ]
+    }
+   ],
+   "outcome": "Who collects the tenth is what no one knows, and the book does not say. A night's watch can be kept; what it shows is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q8",
+   "part": "thaw",
+   "title": "The count of who has eaten",
+   "giver": "Perrine Aubrac",
+   "need": "Perrine keeps the count in knots on a vine-tie.",
+   "steps": [
+    {
+     "do": "Find the line across a field.",
+     "at": [
+      "z8b-33"
+     ],
+     "who": [
+      "Perrine Aubrac"
+     ]
+    },
+    {
+     "do": "Bring food for the uncounted.",
+     "at": [
+      "z8b-33"
+     ]
+    }
+   ],
+   "outcome": "Knots added. The Gleaners remember who fed them and who did not.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q9",
+   "part": "thaw",
+   "title": "The strongbox under the wheel",
+   "giver": "nobody: the mill",
+   "need": "The Burned Mill: fuller's earth in a bin, a bolt of cloth burned to a crust, and a strongbox wedged under the wheel, door open, empty. It was opened with its own key.",
+   "steps": [
+    {
+     "do": "Lift the miller's eel-trap from the leat.",
+     "at": [
+      "site-z8b-24-1"
+     ]
+    },
+    {
+     "do": "Cross the mill floor.",
+     "at": [
+      "site-z8b-24-2"
+     ]
+    },
+    {
+     "do": "Go down into the wheel pit.",
+     "at": [
+      "site-z8b-24-3"
+     ]
+    }
+   ],
+   "outcome": "That whoever emptied it had the key. Who that was is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q10",
+   "part": "thaw",
+   "title": "The slate in the Dovecote",
+   "giver": "nobody: the tower",
+   "need": "A dovecote standing over burned footings, a hearth-back cast with a cracked coat of arms. In the cap: a bed, a jug and a child's slate. Somebody hid here during the burning, long enough to practise their letters.",
+   "steps": [
+    {
+     "do": "Read the arms on the hearth-back.",
+     "at": [
+      "site-z8b-28-1"
+     ]
+    },
+    {
+     "do": "Climb the potence ladder.",
+     "at": [
+      "site-z8b-28-2"
+     ]
+    },
+    {
+     "do": "Read the slate.",
+     "at": [
+      "site-z8b-28-3"
+     ]
+    }
+   ],
+   "outcome": "Doves and eggs for the pot. Whose letters they are is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q11",
+   "part": "thaw",
+   "title": "The first pressing",
+   "giver": "nobody: the wall",
+   "need": "The First Terrace: wine-cups, broken, hundreds, trodden into the path, and a corner block with a basin where the first pressing of each year was poured, until S.2. The builders' marks are in no script the court uses.",
+   "steps": [
+    {
+     "do": "Walk the foot path.",
+     "at": [
+      "site-z8b-26-1"
+     ]
+    },
+    {
+     "do": "Read the builders' marks.",
+     "at": [
+      "site-z8b-26-2"
+     ]
+    },
+    {
+     "do": "Pour something into the basin, or do not.",
+     "at": [
+      "site-z8b-26-3"
+     ]
+    }
+   ],
+   "outcome": "Nothing follows that anyone can show. Who built the first terrace is not written.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q12",
+   "part": "thaw",
+   "title": "Rye for the saint",
+   "giver": "nobody: the shrine",
+   "need": "The Pressers' Shrine: the vine-dressers' saint, whose offerings have changed from grapes to ears of rye.",
+   "steps": [
+    {
+     "do": "Find the shrine on the terraces.",
+     "at": [
+      "site-z8b-4-1"
+     ]
+    },
+    {
+     "do": "See the saint.",
+     "at": [
+      "site-z8b-4-2"
+     ]
+    },
+    {
+     "do": "Leave something on the shelf.",
+     "at": [
+      "site-z8b-4-3"
+     ]
+    }
+   ],
+   "outcome": "An offering made in the Vauclere way. The pressers notice strangers who do.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q13",
+   "part": "thaw",
+   "title": "The carrier's cloth",
+   "giver": "nobody: the road",
+   "need": "A cloth-carrier dead under a bale. The cloth is good.",
+   "steps": [
+    {
+     "do": "Find him on the road.",
+     "at": [
+      "z8b-22"
+     ]
+    },
+    {
+     "do": "Carry the bale to a cloth town's hall, or keep it.",
+     "at": [
+      "z8b-14"
+     ]
+    }
+   ],
+   "outcome": "The weavers know the mark on the bale. Keeping it is also possible.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q14",
+   "part": "thaw",
+   "title": "The wall across the road",
+   "giver": "the field hands",
+   "need": "A terrace wall has fallen across the road.",
+   "steps": [
+    {
+     "do": "Find the spill.",
+     "at": [
+      "z8b-20"
+     ]
+    },
+    {
+     "do": "Clear it with the hands from the rye terraces.",
+     "at": [
+      "z8b-5"
+     ]
+    }
+   ],
+   "outcome": "The road open to carts again, and a day's bread earned.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q15",
+   "part": "thaw",
+   "title": "What the cairn keeps",
+   "giver": "nobody: the heap",
+   "need": "A cairn of prunings with a cache in it: a pruning hook, a flask, a tinderbox.",
+   "steps": [
+    {
+     "do": "Search the heap.",
+     "at": [
+      "z8b-25"
+     ]
+    }
+   ],
+   "outcome": "The three things, or the cache left for whoever laid it.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q16",
+   "part": "thaw",
+   "title": "Four lines on a bench",
+   "giver": "nobody: the bench",
+   "need": "A bench with a vintner's verse cut in it, four lines in praise of a year's wine. A boundary stone nearby carries a vine leaf and a maker's mark.",
+   "steps": [
+    {
+     "do": "Read the bench.",
+     "at": [
+      "z8b-31"
+     ]
+    },
+    {
+     "do": "Find the stone with the leaf.",
+     "at": [
+      "z8b-23"
+     ]
+    },
+    {
+     "do": "Match the year to the door of the Last Vintage.",
+     "at": [
+      "z8b-18"
+     ]
+    }
+   ],
+   "outcome": "Whether the year on the bench is the year on the door is for whoever looks. If it is, the nine barrels have a name.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q17",
+   "part": "thaw",
+   "title": "The slit sacks",
+   "giver": "the guards at the granary",
+   "need": "A cart of rye sacks, slit, on the road. The Hungers are numbered, and this is not one of them yet.",
+   "steps": [
+    {
+     "do": "Find the cart.",
+     "at": [
+      "z8b-29"
+     ]
+    },
+    {
+     "do": "Tell it at the granary gate, or do not.",
+     "at": [
+      "z8b-8"
+     ]
+    }
+   ],
+   "outcome": "Told, the guard on the granary doubles. Untold, the Gleaners have a few more days.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q18",
+   "part": "thaw",
+   "title": "What remains in the vaults",
+   "giver": "Master Geoffrey Oake",
+   "need": "The treasury vaults under the palace, where the treasury ships' cargo went. Nobody at court will say what remains of it.",
+   "steps": [
+    {
+     "do": "Ask at the chancery.",
+     "at": [
+      "saint-aumere-4"
+     ],
+     "who": [
+      "Master Geoffrey Oake"
+     ]
+    },
+    {
+     "do": "Stand at the vault door.",
+     "at": [
+      "saint-aumere-6"
+     ]
+    }
+   ],
+   "outcome": "Nobody will say, and the book does not open the vaults.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "Dame Oriane Vasse",
+   "part": "thaw",
+   "at": [
+    "saint-aumere-7"
+   ],
+   "how": "Board and a roof, on the house's reckoning, in silver marks. A whole winter may be owed.",
+   "stock": [
+    {
+     "what": "A night's board in the hall",
+     "price": "not set"
+    },
+    {
+     "what": "A sleeping room for the winter",
+     "price": "a debt, kept exactly; not set"
+    },
+    {
+     "what": "Wine from the cellar, of a year before S.2",
+     "price": "not set; dear"
+    }
+   ]
+  },
+  {
+   "keeper": "The river town's cloth halls",
+   "part": "thaw",
+   "at": [
+    "saint-aumere-1",
+    "z8b-14"
+   ],
+   "how": "Cloth by the bolt, for silver.",
+   "stock": [
+    {
+     "what": "Vauclere broadcloth, in the faded court red",
+     "price": "not set"
+    },
+    {
+     "what": "Undyed wool cloth by the ell",
+     "price": "not set"
+    },
+    {
+     "what": "Fuller's earth",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The Queen's Granary",
+   "part": "thaw",
+   "at": [
+    "saint-aumere-2"
+   ],
+   "how": "Grain is not sold at the gate. It is issued under the Queen's hand.",
+   "stock": [
+    {
+     "what": "Rye, by the Queen's leave only",
+     "price": "not for silver"
+    }
+   ]
+  },
+  {
+   "keeper": "Mathurin",
+   "part": "thaw",
+   "at": [
+    "site-z8b-32-2"
+   ],
+   "how": "He sells nothing. He gives to people he likes.",
+   "stock": [
+    {
+     "what": "A vine cutting",
+     "price": "not for sale"
+    },
+    {
+     "what": "Grapes, small and sour",
+     "price": "a gift"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Master Geoffrey Oake"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Payment in full, upon restoration. I wrote the form of words myself. I should like you to notice which of them carries the weight.",
+   "when": "at the chancery"
+  },
+  {
+   "who": [
+    "Master Geoffrey Oake"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "It is his seal. Whether it is good is a separate question, and I am the only one here who is asked it.",
+   "when": "when shown a sealed paper"
+  },
+  {
+   "who": [
+    "Dame Oriane Vasse"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "You may winter under this roof, and welcome. You will owe for it, and I shall tell you each week what.",
+   "when": "on the first night"
+  },
+  {
+   "who": [
+    "Dame Oriane Vasse"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Tell me something from the north. Not the court's north. Yours.",
+   "when": "at table"
+  },
+  {
+   "who": [
+    "Brother Osmund Lyle"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "The dates run from the third year. That one has a name and a birth and nothing else, and I would like it to stay so.",
+   "when": "at the slab"
+  },
+  {
+   "who": [
+    "Mathurin"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Whose? I'm deaf on that side. Taste this one.",
+   "when": "asked whose the Clos is"
+  },
+  {
+   "who": [
+    "Jehan Tasse"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "We take food and seed. Open the gate and it is a tenth. Bar it and it is still a tenth, and the gate.",
+   "when": "before the line goes in"
+  },
+  {
+   "who": [
+    "Perrine Aubrac"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "He blesses the field. I count who ate. Which of us would you rather owed you?",
+   "when": "with the vine-tie"
+  },
+  {
+   "who": [
+    "Lambert Strand, Prior"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Every name the fen ever wrote down is on these shelves. You may look for one. I will know which.",
+   "when": "in the register hall"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The Sour Years",
+   "part": "thaw",
+   "at": [
+    "z8b-1",
+    "z8b-3",
+    "z8b-5"
+   ],
+   "beats": [
+    "Terraced valleys climbing from a slow river.",
+    "The terraces brown with rye where vines once stood.",
+    "An old wine press, idle, its screw rusted where it stopped.",
+    "A gibbet at the crossroads, from the last Hunger."
+   ]
+  },
+  {
+   "title": "A boy on a throne",
+   "part": "thaw",
+   "at": [
+    "saint-aumere-4"
+   ],
+   "beats": [
+    "A wing of the palace hung with Orlen's banners.",
+    "A throne nobody else sits in.",
+    "A young man of nineteen on it, for a country he has never seen.",
+    "In the chancery beyond, a clerk in threadbare black warming the wax."
+   ]
+  },
+  {
+   "title": "A kingdom filed in a foreign city",
+   "part": "thaw",
+   "at": [
+    "saint-aumere-5"
+   ],
+   "beats": [
+    "Shelves of Orlen's parish books, floor to roof.",
+    "Every name the fen ever wrote down.",
+    "The Prior at the end of the hall, not reading.",
+    "One book taken down."
+   ]
+  },
+  {
+   "title": "The line",
+   "part": "thaw",
+   "at": [
+    "z8b-33",
+    "z8b-21"
+   ],
+   "beats": [
+    "A man with a singer's chest blesses a field.",
+    "About thirty go in across it in a line, at a walk, as they used to pick.",
+    "They sing while they work, quietly.",
+    "By morning the walls are standing, and a tenth lies at the Hunger Field.",
+    "By the next morning it is gone."
+   ]
+  }
+ ],
+ "built_from": "z8b.src.json"
+}
