@@ -1,0 +1,2412 @@
+{
+ "zone": "z4",
+ "name": "Z4 · The Blackfen: the drowned middle, west and south",
+ "sheets": [
+  {
+   "id": "z4-1",
+   "zone": "z4",
+   "n": 1,
+   "name": "The Corpseway: from the Watchhouse (Z3)",
+   "kind": "Threshold",
+   "cell": [
+    880,
+    10
+   ],
+   "light": "open; the embankment runs west into fog",
+   "sound": "wind in the north fen",
+   "smell": "wet earth",
+   "use": [
+    "the road west with the dead: twenty-two bench pairs to Saint Orra's Steps"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw follow anything carried",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-2",
+   "zone": "z4",
+   "n": 2,
+   "name": "A bench pair, names cut close as writing",
+   "kind": "Wayside",
+   "cell": [
+    800,
+    80
+   ],
+   "light": "open",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the benches, worn hollow on top: a load is set down and the dead are named here, as at every bench"
+   ],
+   "finds": [
+    {
+     "what": "a name you know among names cut close as writing",
+     "dc": 15,
+     "how": "read both benches"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "dusk, night"
+    }
+   ]
+  },
+  {
+   "id": "z4-3",
+   "zone": "z4",
+   "n": 3,
+   "name": "The Weeping Bench",
+   "kind": "Atlas place",
+   "cell": [
+    650,
+    140
+   ],
+   "light": "open",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the Weeping Bench, the longest of all: the names of the people the penitents could not carry"
+   ],
+   "finds": [
+    {
+     "what": "a name you know",
+     "dc": 15,
+     "how": "read the whole bench"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "dusk, night"
+    }
+   ]
+  },
+  {
+   "id": "z4-4",
+   "zone": "z4",
+   "n": 4,
+   "name": "The halfway shelter (the bier-house)",
+   "kind": "Atlas place",
+   "cell": [
+    600,
+    150
+   ],
+   "light": "dim under the shelter's roof",
+   "sound": "rain on the roof; a heron's feet on the ridge",
+   "smell": "wet stone, lime",
+   "use": [
+    "the halfway shelter: a roof, and bier-poles to borrow"
+   ],
+   "finds": [
+    {
+     "what": "bier-poles",
+     "dc": 10,
+     "how": "inside"
+    },
+    {
+     "what": "a broken handcart, a Clean Rag, a lamp",
+     "dc": 12,
+     "how": "along the benches"
+    },
+    {
+     "what": "an account left beside a body",
+     "dc": 12,
+     "how": "under a stone"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "dusk, night"
+    },
+    {
+     "what": "a Gallows heron on the ridge",
+     "when": "day"
+    }
+   ]
+  },
+  {
+   "id": "z4-5",
+   "zone": "z4",
+   "n": 5,
+   "name": "The Penitents' Lime Cache",
+   "kind": "Place",
+   "cell": [
+    500,
+    170
+   ],
+   "light": "open; the box is in the bench's shadow",
+   "sound": "wind",
+   "smell": "lime",
+   "use": [
+    "the stone box under the bench: take lime, and leave what you can for the next carrier"
+   ],
+   "finds": [
+    {
+     "what": "the box",
+     "dc": 12,
+     "how": "under one bench only"
+    },
+    {
+     "what": "what the last carrier left",
+     "dc": 10,
+     "how": "open it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-6",
+   "zone": "z4",
+   "n": 6,
+   "name": "Greymaw following a stretcher",
+   "kind": "Hunting ground",
+   "cell": [
+    420,
+    185
+   ],
+   "light": "open on the embankment",
+   "sound": "pads on gravel, behind you; never a bark",
+   "smell": "wet dog",
+   "use": [
+    "none: they follow stretchers and they are patient"
+   ],
+   "finds": [
+    {
+     "what": "how many",
+     "dc": 12,
+     "how": "count when the bank curves"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw, a pack",
+     "when": "always",
+     "note": "they close when the bearers set down"
+    }
+   ]
+  },
+  {
+   "id": "z4-7",
+   "zone": "z4",
+   "n": 7,
+   "name": "A bench where someone waits for a companion",
+   "kind": "Wayside",
+   "cell": [
+    350,
+    200
+   ],
+   "light": "open",
+   "sound": "wind",
+   "smell": "wet wool",
+   "use": [
+    "the bench",
+    "the traveller will talk"
+   ],
+   "finds": [
+    {
+     "what": "how many days the traveller has waited",
+     "dc": 12,
+     "how": "the ash of small fires"
+    }
+   ],
+   "who": [
+    {
+     "who": "a traveller, waiting for a companion who went ahead and did not come back",
+     "where": "the bench",
+     "when": "always"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "z4-8",
+   "zone": "z4",
+   "n": 8,
+   "name": "The last mile, on a bank across open water",
+   "kind": "Atlas place",
+   "cell": [
+    250,
+    240
+   ],
+   "light": "open water on both sides; the Candle ahead at night",
+   "sound": "water against the bank",
+   "smell": "marsh",
+   "use": [
+    "the raised bank, straight to the rock: nowhere to step off"
+   ],
+   "finds": [
+    {
+     "what": "the Candle, ahead",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "dusk, night"
+    }
+   ]
+  },
+  {
+   "id": "z4-9",
+   "zone": "z4",
+   "n": 9,
+   "name": "Saint Orra's Steps: the Foot Gate",
+   "kind": "Great complex",
+   "cell": [
+    180,
+    280
+   ],
+   "light": "a black tooth on the horizon by day; one point of yellow light at its top every night",
+   "sound": "wind on rock",
+   "smell": "wet rock, tallow",
+   "use": [
+    "the Foot Gate",
+    "see its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that the light is lit tonight",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Keepers of the Steps",
+     "where": "the gate",
+     "when": "see its sheet"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "see its own sheet"
+    }
+   ]
+  },
+  {
+   "id": "z4-10",
+   "zone": "z4",
+   "n": 10,
+   "name": "The Withy Beds",
+   "kind": "Place",
+   "cell": [
+    175,
+    380
+   ],
+   "light": "green shade among the withies",
+   "sound": "wind in the rods",
+   "smell": "cut willow",
+   "use": [
+    "the withy stools: rods for bier-poles and stretcher frames",
+    "the stools are marked with the penitents' sign, and cutting is by their leave"
+   ],
+   "finds": [
+    {
+     "what": "the penitents' sign on the cut stools",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "this year's cutting",
+     "dc": 12,
+     "how": "pale wood"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-11",
+   "zone": "z4",
+   "n": 11,
+   "name": "Harrow eels in a sunk hull",
+   "kind": "Hunting ground",
+   "cell": [
+    175,
+    520
+   ],
+   "light": "brown water; the deck is a hand under it",
+   "sound": "water moving in the hull",
+   "smell": "eel, rot",
+   "use": [
+    "none: keep the pole clear of the hull"
+   ],
+   "finds": [
+    {
+     "what": "the sunk hull's line",
+     "dc": 12,
+     "how": "a long shape under the surface"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels in the hull",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-12",
+   "zone": "z4",
+   "n": 12,
+   "name": "Reedwake's cut: the leaning post, the empty bell bracket",
+   "kind": "Atlas place",
+   "cell": [
+    195,
+    640
+   ],
+   "light": "a lane of brown water between walls of reed; green shade",
+   "sound": "reed",
+   "smell": "marsh",
+   "use": [
+    "the leaning post at the mouth, green to the waterline: its iron bell bracket is empty",
+    "a punt pole left standing in the mud: it can be taken"
+   ],
+   "finds": [
+    {
+     "what": "the empty bell bracket",
+     "dc": 10,
+     "how": "look up the post"
+    },
+    {
+     "what": "the punt pole",
+     "dc": 10,
+     "how": "the mud"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels in the channel",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-13",
+   "zone": "z4",
+   "n": 13,
+   "name": "Reedwake: the Rows, the chapel barge, the bread posts",
+   "kind": "Atlas place",
+   "cell": [
+    230,
+    720
+   ],
+   "light": "flat open water with hundreds of posts in rows",
+   "sound": "water on the posts",
+   "smell": "marsh",
+   "use": [
+    "the Rows",
+    "the chapel barge",
+    "the bread post",
+    "see its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "a family mark you know",
+     "dc": 15,
+     "how": "row by row"
+    }
+   ],
+   "who": [
+    {
+     "who": "see its own sheet",
+     "where": "Reedwake",
+     "when": "always"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "see its own sheet"
+    }
+   ]
+  },
+  {
+   "id": "z4-14",
+   "zone": "z4",
+   "n": 14,
+   "name": "Harrow eels in the reed channel",
+   "kind": "Hunting ground",
+   "cell": [
+    400,
+    760
+   ],
+   "light": "a deep bend; the water is darker",
+   "sound": "none",
+   "smell": "eel",
+   "use": [
+    "none: the channel is the hamlets' larder and their road, and the eels are in both"
+   ],
+   "finds": [
+    {
+     "what": "that the bend is deep",
+     "dc": 12,
+     "how": "the pole finds no bottom"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-15",
+   "zone": "z4",
+   "n": 15,
+   "name": "The Eel Traps",
+   "kind": "Place",
+   "cell": [
+    560,
+    800
+   ],
+   "light": "open along the channel",
+   "sound": "traps knocking on their stakes",
+   "smell": "eel, wet withy",
+   "use": [
+    "the withy traps, each tied with a hamlet's colour of rag and emptied at dawn: robbing one is robbing a hamlet"
+   ],
+   "finds": [
+    {
+     "what": "which hamlet a trap is",
+     "dc": 10,
+     "how": "the rag"
+    }
+   ],
+   "who": [
+    {
+     "who": "the hamlets' trap-hands",
+     "where": "the stakes",
+     "when": "dawn"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "weir-otters",
+     "when": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "z4-16",
+   "zone": "z4",
+   "n": 16,
+   "name": "Merewick",
+   "kind": "Atlas place",
+   "cell": [
+    700,
+    830
+   ],
+   "light": "stone houses up a slope; the mill race is brown",
+   "sound": "the wheel turning",
+   "smell": "flour, wood smoke",
+   "use": [
+    "the mill",
+    "the squat chapel",
+    "see its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that the wheel still turns",
+     "dc": 10,
+     "how": "listen"
+    }
+   ],
+   "who": [
+    {
+     "who": "the miller and his son",
+     "where": "the mill",
+     "when": "day"
+    },
+    {
+     "who": "Mara Venn, the copyist",
+     "where": "Merewick",
+     "when": "see its sheet"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "see its own sheet"
+    }
+   ]
+  },
+  {
+   "id": "z4-17",
+   "zone": "z4",
+   "n": 17,
+   "name": "A bone needle tied to a reed: the healer's path",
+   "kind": "Wayside",
+   "cell": [
+    675,
+    740
+   ],
+   "light": "open; the needle shows white against the reed",
+   "sound": "reed",
+   "smell": "marsh",
+   "use": [
+    "the bone needle tied to a reed: it marks the healer's path, and someone still ties it"
+   ],
+   "finds": [
+    {
+     "what": "how lately it was tied",
+     "dc": 12,
+     "how": "the thread is new"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-18",
+   "zone": "z4",
+   "n": 18,
+   "name": "Hawise Scarth's hut on the meres",
+   "kind": "Atlas place",
+   "cell": [
+    650,
+    650
+   ],
+   "light": "dim; a hut on the meres",
+   "sound": "water under the floor",
+   "smell": "dried herbs, long gone stale",
+   "use": [
+    "the hut: a roof and a dry floor"
+   ],
+   "finds": [
+    {
+     "what": "that she kept a book of her own",
+     "dc": 15,
+     "how": "it is not in the hut",
+     "note": "where it is now is not written"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-19",
+   "zone": "z4",
+   "n": 19,
+   "name": "A turf stack with a claim chalked on it",
+   "kind": "Wayside",
+   "cell": [
+    575,
+    890
+   ],
+   "light": "open",
+   "sound": "wind",
+   "smell": "cut turf",
+   "use": [
+    "the stack: the chalked claim holds it until the bargain stone of the Nine Stakes says otherwise",
+    "taking a turf is taking from the claim"
+   ],
+   "finds": [
+    {
+     "what": "whose claim",
+     "dc": 12,
+     "how": "the chalk mark"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-20",
+   "zone": "z4",
+   "n": 20,
+   "name": "The reed hamlets beyond Merewick (Sib Arden)",
+   "kind": "Atlas place",
+   "cell": [
+    450,
+    950
+   ],
+   "light": "open; reed houses at the end of their own track",
+   "sound": "reed; a voice, sometimes",
+   "smell": "smoke, reed",
+   "use": [
+    "the track's end: the hamlets do not come out to meet you"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Sib Arden, who says she came back from silence",
+     "where": "the reed hamlets",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4-21",
+   "zone": "z4",
+   "n": 21,
+   "name": "The Claim Post",
+   "kind": "Place",
+   "cell": [
+    850,
+    780
+   ],
+   "light": "open on the bargain road",
+   "sound": "paper and cloth flapping",
+   "smell": "wet paper",
+   "use": [
+    "the post: a claim on a cart or a load is nailed here, the newest on top"
+   ],
+   "finds": [
+    {
+     "what": "the newest claim",
+     "dc": 10,
+     "how": "read the top"
+    },
+    {
+     "what": "an old claim under the others",
+     "dc": 15,
+     "how": "lift them without tearing"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-22",
+   "zone": "z4",
+   "n": 22,
+   "name": "A Merewick flour cart, its wheel off",
+   "kind": "Wayside",
+   "cell": [
+    960,
+    750
+   ],
+   "light": "open on the road",
+   "sound": "none",
+   "smell": "flour",
+   "use": [
+    "the cart: down on its axle with one wheel off",
+    "the wheel can be put back by three (Strength 13)",
+    "the load is measured flour, and what becomes of it will be written down"
+   ],
+   "finds": [
+    {
+     "what": "that the carter has gone back for help",
+     "dc": 12,
+     "how": "one set of tracks toward Merewick"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw follow loads",
+     "when": "dusk, night"
+    }
+   ]
+  },
+  {
+   "id": "z4-23",
+   "zone": "z4",
+   "n": 23,
+   "name": "The Nine Stakes",
+   "kind": "Atlas place",
+   "cell": [
+    1050,
+    720
+   ],
+   "light": "flat brown country cut into steps; black water in the cuttings",
+   "sound": "slanes",
+   "smell": "cut peat",
+   "use": [
+    "the bargain stone",
+    "the drying racks",
+    "see its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Dowsett Starke, who keeps the bargain stone",
+     "where": "the stone",
+     "when": "day"
+    },
+    {
+     "who": "Mattock, the oldest cutter",
+     "where": "the cuttings",
+     "when": "day"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "see its own sheet"
+    }
+   ]
+  },
+  {
+   "id": "z4-24",
+   "zone": "z4",
+   "n": 24,
+   "name": "The mill road lookout: Dunmere's spire across the water",
+   "kind": "Wayside",
+   "cell": [
+    720,
+    1000
+   ],
+   "light": "open; ten miles of water under the sky",
+   "sound": "wind",
+   "smell": "marsh",
+   "use": [
+    "a look-out: Dunmere's spire shows from here"
+   ],
+   "finds": [
+    {
+     "what": "Dunmere's spire",
+     "dc": 10,
+     "how": "look south"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-25",
+   "zone": "z4",
+   "n": 25,
+   "name": "Greymaw on the mill road",
+   "kind": "Hunting ground",
+   "cell": [
+    740,
+    1100
+   ],
+   "light": "open on the mill road",
+   "sound": "pads keeping pace in the verge",
+   "smell": "wet dog",
+   "use": [
+    "none: this road carries flour, and they follow loads"
+   ],
+   "finds": [
+    {
+     "what": "how many keep pace",
+     "dc": 12,
+     "how": "count at a bend"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-26",
+   "zone": "z4",
+   "n": 26,
+   "name": "Dunmere: the Lee, the Mere Causeway, the gate",
+   "kind": "Great complex",
+   "cell": [
+    760,
+    1220
+   ],
+   "light": "a dark mound in grey water, a ring of wall and a second ring higher; a yellow light in the gate arch at night",
+   "sound": "water on the Mere Causeway; a bell, by day",
+   "smell": "smoke, mud",
+   "use": [
+    "the Mere Causeway",
+    "the gate",
+    "see its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that Garran's Lantern is lit",
+     "dc": 10,
+     "how": "look at the arch"
+    }
+   ],
+   "who": [
+    {
+     "who": "Ysolde Vey, the gate-reeve",
+     "where": "the gate",
+     "when": "always"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "see its own sheet"
+    }
+   ]
+  },
+  {
+   "id": "z4-27",
+   "zone": "z4",
+   "n": 27,
+   "name": "Greymaw out of Dunmere's outer town in frost",
+   "kind": "Hunting ground",
+   "cell": [
+    950,
+    1225
+   ],
+   "light": "open under the first wall",
+   "sound": "nothing, in frost",
+   "smell": "cold ash",
+   "use": [
+    "the ford road under the wall"
+   ],
+   "finds": [
+    {
+     "what": "their tracks out of the roofless outer town",
+     "dc": 12,
+     "how": "in frost"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "hard frosts"
+    }
+   ]
+  },
+  {
+   "id": "z4-28",
+   "zone": "z4",
+   "n": 28,
+   "name": "A stake-marked ford, its stakes leaning",
+   "kind": "Wayside",
+   "cell": [
+    1100,
+    1195
+   ],
+   "light": "open; the stakes lean",
+   "sound": "water round the stakes",
+   "smell": "marsh",
+   "use": [
+    "the ford: the leaning stakes say how long it is since a stake-hand came",
+    "a stake driven without the word goes down in a season"
+   ],
+   "finds": [
+    {
+     "what": "which stakes still stand true",
+     "dc": 15,
+     "how": "sight along the line"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "bloodwicks in the shallows",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-29",
+   "zone": "z4",
+   "n": 29,
+   "name": "A drowned barn on a mound",
+   "kind": "Wayside",
+   "cell": [
+    1300,
+    1170
+   ],
+   "light": "dim inside; the barn stands in water on its mound",
+   "sound": "water round the mound",
+   "smell": "old hay, damp",
+   "use": [
+    "the barn: a dry floor above the fen for one night, for whoever can reach it"
+   ],
+   "finds": [
+    {
+     "what": "the way onto the mound",
+     "dc": 12,
+     "how": "the shallow side"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-30",
+   "zone": "z4",
+   "n": 30,
+   "name": "Saint Leof's at Crake Ford",
+   "kind": "Atlas place",
+   "cell": [
+    1500,
+    1150
+   ],
+   "light": "grey light through shutters; the doors are nailed shut from outside",
+   "sound": "nails ticking in the wind; a rope moving with no wind",
+   "smell": "old cloth, damp",
+   "use": [
+    "the doors: opening them is a choice (tools, noise)",
+    "see the Corpseway's sheet for the nave"
+   ],
+   "finds": [
+    {
+     "what": "that it has not been opened since S.2",
+     "dc": 12,
+     "how": "the nails are rusted into the wood"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a clapperhang in the bell",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-31",
+   "zone": "z4",
+   "n": 31,
+   "name": "The ferry path: to the Salt Trace's Downs road (C5)",
+   "kind": "Threshold",
+   "cell": [
+    1650,
+    1300
+   ],
+   "light": "open",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "the ferry path: the way east to the Salt Trace's Downs road, on the Chart"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-32",
+   "zone": "z4",
+   "n": 32,
+   "name": "A Crown milestone: TAVIN 2",
+   "kind": "Wayside",
+   "cell": [
+    820,
+    1380
+   ],
+   "light": "open",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the milestone, cut TAVIN 2: it still counts the miles to the road station"
+   ],
+   "finds": [
+    {
+     "what": "the cut",
+     "dc": 10,
+     "how": "read"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-33",
+   "zone": "z4",
+   "n": 33,
+   "name": "Tavin's road station",
+   "kind": "Atlas place",
+   "cell": [
+    900,
+    1480
+   ],
+   "light": "open yard; dark in the roofless house and the stable",
+   "sound": "the well's windlass",
+   "smell": "apples in autumn; good water",
+   "use": [
+    "the well: good water, and its rope is always new",
+    "the stable: a roof",
+    "the roofless keeper's house and its hearth"
+   ],
+   "finds": [
+    {
+     "what": "a hidden box in the keeper's hearth: Tavin's Crown seal, his road-book of every traveller to S.2, and a letter",
+     "dc": 15,
+     "how": "search the hearth"
+    },
+    {
+     "what": "apples",
+     "dc": 10,
+     "how": "in autumn"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-34",
+   "zone": "z4",
+   "n": 34,
+   "name": "The road south to the Downs (C4)",
+   "kind": "Threshold",
+   "cell": [
+    950,
+    1530
+   ],
+   "light": "open; chalk shows pale ahead",
+   "sound": "wind",
+   "smell": "dry chalk on a south wind",
+   "use": [
+    "the road south to the Downs, on the Chart"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-35",
+   "zone": "z4",
+   "n": 35,
+   "name": "Greymaw in the carr",
+   "kind": "Hunting ground",
+   "cell": [
+    730,
+    1450
+   ],
+   "light": "dark under the alders",
+   "sound": "water dripping; pads",
+   "smell": "wet leaf, dog",
+   "use": [
+    "none: the carr is one reason nobody has been back for what the Fold left"
+   ],
+   "finds": [
+    {
+     "what": "their runs through the alders",
+     "dc": 12,
+     "how": "look low"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-36",
+   "zone": "z4",
+   "n": 36,
+   "name": "Alder Fold",
+   "kind": "Atlas place",
+   "cell": [
+    560,
+    1420
+   ],
+   "light": "three low farmhouses, their doors shut; dark inside",
+   "sound": "a hen-house door on one hinge",
+   "smell": "cold hearths",
+   "use": [
+    "the three houses: shut, not locked",
+    "taking from them is taking from people who are alive at Dunmere"
+   ],
+   "finds": [
+    {
+     "what": "the wedding blanket",
+     "dc": 12,
+     "how": "a press"
+    },
+    {
+     "what": "Mera Vey's hen-house and its brass hen-bell",
+     "dc": 10,
+     "how": "the yard"
+    },
+    {
+     "what": "kitchen knives, a scythe blade, a quern",
+     "dc": 10,
+     "how": "the kitchens"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw from the carr",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "z4-37",
+   "zone": "z4",
+   "n": 37,
+   "name": "The dry ways: from the Cold Passing (Z3)",
+   "kind": "Threshold",
+   "cell": [
+    1390,
+    10
+   ],
+   "light": "open; the Causeway is behind and above",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "the dry ways: walked only with a stake-hand, and only at low water"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-38",
+   "zone": "z4",
+   "n": 38,
+   "name": "Heron Holm",
+   "kind": "Place",
+   "cell": [
+    1450,
+    200
+   ],
+   "light": "the roof is grey with birds; every one faces the way you come",
+   "sound": "none, until they call",
+   "smell": "droppings",
+   "use": [
+    "the mound: firm ground at the first junction",
+    "the birds give you away"
+   ],
+   "finds": [
+    {
+     "what": "that they have all turned to face you",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Gallows herons, a rookery",
+     "when": "day",
+     "note": "their call brings others"
+    }
+   ]
+  },
+  {
+   "id": "z4-39",
+   "zone": "z4",
+   "n": 39,
+   "name": "A junction of the dry ways, stakes in a ring",
+   "kind": "Atlas place",
+   "cell": [
+    1550,
+    380
+   ],
+   "light": "open; rings of stake-heads",
+   "sound": "water close on every side",
+   "smell": "marsh",
+   "use": [
+    "the few paces of ground that hold"
+   ],
+   "finds": [
+    {
+     "what": "where two lines meet",
+     "dc": 12,
+     "how": "count the rings"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-40",
+   "zone": "z4",
+   "n": 40,
+   "name": "Harrow eels at the drowned lanes",
+   "kind": "Hunting ground",
+   "cell": [
+    1620,
+    470
+   ],
+   "light": "clear at noon to the lanes under the water",
+   "sound": "water in the rooms",
+   "smell": "rot",
+   "use": [
+    "none: do not wade the lanes"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels, in every flooded room",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-41",
+   "zone": "z4",
+   "n": 41,
+   "name": "Low Harrow: the embankment",
+   "kind": "Great complex",
+   "cell": [
+    1700,
+    550
+   ],
+   "light": "a town sunk to its eaves; roof ridges in rows like the backs of animals",
+   "sound": "water against slate",
+   "smell": "wet soot",
+   "use": [
+    "the embankment: the last dry ground",
+    "see its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "where the roof road begins",
+     "dc": 10,
+     "how": "a plank to the first ridge"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "see its own sheet"
+    }
+   ]
+  },
+  {
+   "id": "z4-42",
+   "zone": "z4",
+   "n": 42,
+   "name": "A junction of the dry ways",
+   "kind": "Atlas place",
+   "cell": [
+    1850,
+    700
+   ],
+   "light": "open",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "the few paces of ground that hold"
+   ],
+   "finds": [
+    {
+     "what": "where two lines meet",
+     "dc": 12,
+     "how": "count the rings"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-43",
+   "zone": "z4",
+   "n": 43,
+   "name": "Stakeby",
+   "kind": "Atlas place",
+   "cell": [
+    2000,
+    800
+   ],
+   "light": "flat water; six grey houses on piles inside a ring of black stake-heads; a tall timber tripod",
+   "sound": "water under the houses",
+   "smell": "marsh; smoke, if someone stayed",
+   "use": [
+    "the ring",
+    "the houses",
+    "see its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "whether anyone stayed",
+     "dc": 10,
+     "how": "smoke"
+    }
+   ],
+   "who": [
+    {
+     "who": "two or three old stake-hands, perhaps",
+     "where": "the houses",
+     "when": "not certain"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "see its own sheet"
+    }
+   ]
+  },
+  {
+   "id": "z4-44",
+   "zone": "z4",
+   "n": 44,
+   "name": "The burial stakes going down",
+   "kind": "Wayside",
+   "cell": [
+    2150,
+    815
+   ],
+   "light": "open; stake-heads at different heights, the oldest nearly under",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "none: each dead stake-hand has a stake driven without the word, so that it will go down"
+   ],
+   "finds": [
+    {
+     "what": "how many are still above water",
+     "dc": 10,
+     "how": "count"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-45",
+   "zone": "z4",
+   "n": 45,
+   "name": "The dry ways east: to the Nailhouse (C6)",
+   "kind": "Threshold",
+   "cell": [
+    2290,
+    830
+   ],
+   "light": "open",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "the dry ways east to the Nailhouse, on the Chart"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-46",
+   "zone": "z4",
+   "n": 46,
+   "name": "A Gallows heron on the bier-house roof",
+   "kind": "Wayside",
+   "cell": [
+    725,
+    110
+   ],
+   "light": "the heron stands grey on the ridge",
+   "sound": "one call, and then answers along the embankment",
+   "smell": "wet stone",
+   "use": [
+    "none: what it has seen, the whole embankment soon knows"
+   ],
+   "finds": [
+    {
+     "what": "which way it faces",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "one Gallows heron",
+     "when": "day",
+     "note": "it calls others"
+    }
+   ]
+  },
+  {
+   "id": "z4-47",
+   "zone": "z4",
+   "n": 47,
+   "name": "A Reedwake family mark on a drifted post",
+   "kind": "Wayside",
+   "cell": [
+    315,
+    740
+   ],
+   "light": "open among reed",
+   "sound": "the post knocking in the reed",
+   "smell": "marsh",
+   "use": [
+    "the drifted post: a Reedwake family mark is cut in it, and it has left its row"
+   ],
+   "finds": [
+    {
+     "what": "whose mark",
+     "dc": 15,
+     "how": "only at Reedwake, against the Rows"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-48",
+   "zone": "z4",
+   "n": 48,
+   "name": "A sunk reed-barge under the channel",
+   "kind": "Wayside",
+   "cell": [
+    480,
+    780
+   ],
+   "light": "a long dark shape under the channel",
+   "sound": "none",
+   "smell": "marsh",
+   "use": [
+    "none: a reed-barge on the bottom, as Reedwake lived on"
+   ],
+   "finds": [
+    {
+     "what": "that it is a barge and not a bank",
+     "dc": 12,
+     "how": "its straight side"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-49",
+   "zone": "z4",
+   "n": 49,
+   "name": "The mill's wheel heard turning",
+   "kind": "Wayside",
+   "cell": [
+    775,
+    805
+   ],
+   "light": "open; the village does not show yet",
+   "sound": "the mill wheel, turning",
+   "smell": "flour on the wind",
+   "use": [
+    "a sign: a wheel still turning means a village still at work"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-50",
+   "zone": "z4",
+   "n": 50,
+   "name": "Reed plots in strips, a boundary at a bent willow",
+   "kind": "Wayside",
+   "cell": [
+    710,
+    915
+   ],
+   "light": "open; reed in neat strips",
+   "sound": "reed",
+   "smell": "cut reed",
+   "use": [
+    "the reed plots: each is somebody's grant, and each boundary runs from a missing post to a bent willow"
+   ],
+   "finds": [
+    {
+     "what": "a boundary",
+     "dc": 12,
+     "how": "find the bent willow first"
+    }
+   ],
+   "who": [
+    {
+     "who": "Merewick's households",
+     "where": "the plots",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4-51",
+   "zone": "z4",
+   "n": 51,
+   "name": "The Lee's shelters against Dunmere's wall",
+   "kind": "Wayside",
+   "cell": [
+    855,
+    1222
+   ],
+   "light": "open against the wall; fog most mornings",
+   "sound": "nothing",
+   "smell": "rot; something sweet in autumn",
+   "use": [
+    "none: what is left of the shelters of the refused"
+   ],
+   "finds": [
+    {
+     "what": "corpse-caps",
+     "dc": 10,
+     "how": "every autumn",
+     "note": "do not breathe over them"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "corpse-caps",
+     "when": "autumn"
+    }
+   ]
+  },
+  {
+   "id": "z4-52",
+   "zone": "z4",
+   "n": 52,
+   "name": "Bloodwicks in the warm shallows of the ford",
+   "kind": "Hunting ground",
+   "cell": [
+    1200,
+    1182
+   ],
+   "light": "brown shallows, warm to the hand",
+   "sound": "none",
+   "smell": "marsh",
+   "use": [
+    "the ford's warm shallows: cross fast, or cross elsewhere"
+   ],
+   "finds": [
+    {
+     "what": "that the water is warm here",
+     "dc": 10,
+     "how": "feel it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "bloodwicks, in numbers",
+     "when": "always",
+     "note": "they find a wader by warmth"
+    }
+   ]
+  },
+  {
+   "id": "z4-53",
+   "zone": "z4",
+   "n": 53,
+   "name": "Crake Ford's shut doors on the rise",
+   "kind": "Wayside",
+   "cell": [
+    1400,
+    1160
+   ],
+   "light": "open on the rise; every door shut",
+   "sound": "none: about forty people keeping quiet",
+   "smell": "smoke, a little",
+   "use": [
+    "the doors: they do not open to strangers"
+   ],
+   "finds": [
+    {
+     "what": "that the houses are lived in",
+     "dc": 12,
+     "how": "smoke from one flue at a time"
+    }
+   ],
+   "who": [
+    {
+     "who": "Crake Ford's households, about forty people",
+     "where": "behind the doors",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4-54",
+   "zone": "z4",
+   "n": 54,
+   "name": "The ferry path's stakes across the shallows",
+   "kind": "Wayside",
+   "cell": [
+    1575,
+    1225
+   ],
+   "light": "open; a line of stakes across the shallows",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "the stakes: they mark the ferry path east"
+   ],
+   "finds": [
+    {
+     "what": "the firm line",
+     "dc": 12,
+     "how": "stake to stake",
+     "note": "which side of a stake to keep is not written"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-55",
+   "zone": "z4",
+   "n": 55,
+   "name": "Garran's Lantern seen behind in the gate arch",
+   "kind": "Wayside",
+   "cell": [
+    790,
+    1300
+   ],
+   "light": "a yellow point of light behind you, in the gate arch",
+   "sound": "none",
+   "smell": "none",
+   "use": [
+    "a sign: Garran's Lantern has been lit every night since the first autumn, for the ones not yet come"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Ysolde Vey, who keeps it",
+     "where": "the gate arch",
+     "when": "night"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4-56",
+   "zone": "z4",
+   "n": 56,
+   "name": "Tavin's well rope, new again",
+   "kind": "Wayside",
+   "cell": [
+    815,
+    1465
+   ],
+   "light": "open",
+   "sound": "the windlass",
+   "smell": "good water",
+   "use": [
+    "the well and its new rope: nobody is ever seen, and someone always replaces it"
+   ],
+   "finds": [
+    {
+     "what": "how new the rope is",
+     "dc": 10,
+     "how": "no wear at the knot"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-57",
+   "zone": "z4",
+   "n": 57,
+   "name": "A pair of boots at a burners' clearing",
+   "kind": "Wayside",
+   "cell": [
+    645,
+    1435
+   ],
+   "light": "dim at the clearing's edge",
+   "sound": "none",
+   "smell": "old charcoal",
+   "use": [
+    "none: a pair of boots standing at the end of the charcoal path",
+    "they may be Oren's"
+   ],
+   "finds": [
+    {
+     "what": "whose they are",
+     "dc": 15,
+     "how": "it is not written",
+     "note": "ask at Dunmere"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "z4-58",
+   "zone": "z4",
+   "n": 58,
+   "name": "Stake-heads notched in the stake-hands' code",
+   "kind": "Wayside",
+   "cell": [
+    1422,
+    104
+   ],
+   "light": "open",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "the stake-heads, each notched across the top: how deep, which way, how old, in a code only stake-hands read"
+   ],
+   "finds": [
+    {
+     "what": "the code",
+     "dc": 20,
+     "how": "only with a stake-hand's teaching"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-59",
+   "zone": "z4",
+   "n": 59,
+   "name": "Harrow eels where the way runs deep",
+   "kind": "Hunting ground",
+   "cell": [
+    1500,
+    290
+   ],
+   "light": "open; the way is a hand under water",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "the staked line: it has to be felt for with the feet"
+   ],
+   "finds": [
+    {
+     "what": "the line",
+     "dc": 15,
+     "how": "feel for each stake"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-60",
+   "zone": "z4",
+   "n": 60,
+   "name": "Low Harrow's chapel belfry standing out of the water",
+   "kind": "Wayside",
+   "cell": [
+    1775,
+    625
+   ],
+   "light": "the belfry stands out of the water",
+   "sound": "water moving the bell, never ringing it",
+   "smell": "wet bronze",
+   "use": [
+    "a mark to steer by",
+    "the bell hangs in the flooded upper chamber"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-61",
+   "zone": "z4",
+   "n": 61,
+   "name": "Stakeby's ring of black stake-heads ahead",
+   "kind": "Wayside",
+   "cell": [
+    1925,
+    750
+   ],
+   "light": "a ring of black stake-heads ahead, grey houses inside",
+   "sound": "none",
+   "smell": "no smoke, unless someone stayed",
+   "use": [
+    "a sign: no smoke means nobody stayed"
+   ],
+   "finds": [
+    {
+     "what": "smoke",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-62",
+   "zone": "z4",
+   "n": 62,
+   "name": "A stake with a rag on it",
+   "kind": "Wayside",
+   "cell": [
+    1865,
+    405
+   ],
+   "light": "open; red cloth tied high on a stake",
+   "sound": "the rag snapping",
+   "smell": "marsh",
+   "use": [
+    "a sign: stake-hands mark a crossing that has moved",
+    "do not trust the old line here"
+   ],
+   "finds": [
+    {
+     "what": "where the crossing moved to",
+     "dc": 15,
+     "how": "look for the next rag"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-63",
+   "zone": "z4",
+   "n": 63,
+   "name": "A dead punter in the reeds",
+   "kind": "Wayside",
+   "cell": [
+    2025,
+    255
+   ],
+   "light": "open among reed; the pole stands upright",
+   "sound": "flies, in the thaw",
+   "smell": "death, marsh",
+   "use": [
+    "the punt: sound, with its pole",
+    "the dead man should be named or limed"
+   ],
+   "finds": [
+    {
+     "what": "his eel-spear",
+     "dc": 10,
+     "how": "across him"
+    },
+    {
+     "what": "who he was",
+     "dc": 15,
+     "how": "his punt's mark"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-64",
+   "zone": "z4",
+   "n": 64,
+   "name": "The Old Timbers",
+   "kind": "Place",
+   "cell": [
+    2190,
+    110
+   ],
+   "light": "a dried pool; black planks in its bed",
+   "sound": "none",
+   "smell": "old oak, dry mud",
+   "use": [
+    "the planks: a line straight from one reed wall to the other, each pinned with crossed pegs",
+    "they bear weight"
+   ],
+   "finds": [
+    {
+     "what": "the crossed pegs",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "whether it is the Trackway's road",
+     "dc": 20,
+     "how": "it is not written"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "bloodwicks in the warm shallows beside it",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-65",
+   "zone": "z4",
+   "n": 65,
+   "name": "Low Harrow's belfry over the water",
+   "kind": "Wayside",
+   "cell": [
+    1920,
+    1355
+   ],
+   "light": "the belfry to the south is the only straight thing in sight",
+   "sound": "none",
+   "smell": "marsh",
+   "use": [
+    "a mark to steer by"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-66",
+   "zone": "z4",
+   "n": 66,
+   "name": "The Drowned Fair",
+   "kind": "Place",
+   "cell": [
+    2190,
+    1410
+   ],
+   "light": "a roof on posts in a knee-deep mere",
+   "sound": "water round the posts",
+   "smell": "marsh",
+   "use": [
+    "the roof: shelter, standing in water",
+    "the rows of single posts where booths stood"
+   ],
+   "finds": [
+    {
+     "what": "what a booth's post still holds",
+     "dc": 12,
+     "how": "a hook, a nail, a tally"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels under the floor",
+     "when": "always"
+    },
+    {
+     "what": "a Gallows heron on the ridge",
+     "when": "day"
+    }
+   ]
+  },
+  {
+   "id": "z4-67",
+   "zone": "z4",
+   "n": 67,
+   "name": "A bench pair, names cut close",
+   "kind": "Wayside",
+   "cell": [
+    335,
+    1355
+   ],
+   "light": "open on a hump of bank",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the two benches, facing each other as on the Corpseway"
+   ],
+   "finds": [
+    {
+     "what": "that the names are too worn to read",
+     "dc": 10,
+     "how": "feel them"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-68",
+   "zone": "z4",
+   "n": 68,
+   "name": "The Black Oaks",
+   "kind": "Place",
+   "cell": [
+    110,
+    1290
+   ],
+   "light": "at low water, hundreds of black stumps in no order",
+   "sound": "water among the stumps",
+   "smell": "old wood",
+   "use": [
+    "the stumps: firm to stand on, at low water only"
+   ],
+   "finds": [
+    {
+     "what": "that they stand in no order",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "cutters from Alder Fold",
+     "where": "the stumps",
+     "when": "a dry month"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "harrow eels among the roots",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-69",
+   "zone": "z4",
+   "n": 69,
+   "name": "A sunk reed-barge",
+   "kind": "Wayside",
+   "cell": [
+    985,
+    170
+   ],
+   "light": "a dark shape on the bottom",
+   "sound": "none",
+   "smell": "rot",
+   "use": [
+    "none: the load is still stacked, the bundles rotted to a black shelf"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-70",
+   "zone": "z4",
+   "n": 70,
+   "name": "The Old Corpseway",
+   "kind": "Place",
+   "cell": [
+    1090,
+    330
+   ],
+   "light": "pairs of stone benches in open water, each on its own drowned hump",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "the benches: rests, if you come by punt",
+    "there is no road between them"
+   ],
+   "finds": [
+    {
+     "what": "the line they keep",
+     "dc": 10,
+     "how": "sight along the pairs"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw follow anything carried along it",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-71",
+   "zone": "z4",
+   "n": 71,
+   "name": "A cairn of bog oak with a cache in it",
+   "kind": "Wayside",
+   "cell": [
+    1230,
+    755
+   ],
+   "light": "an islet; black logs stacked crosswise",
+   "sound": "water",
+   "smell": "old oak",
+   "use": [
+    "the cairn of bog oak: a cache, and a mark"
+   ],
+   "finds": [
+    {
+     "what": "a net-needle, a horn of salt and a wind-up of eel line",
+     "dc": 12,
+     "how": "inside the stack"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-72",
+   "zone": "z4",
+   "n": 72,
+   "name": "The Prentice Stakes",
+   "kind": "Place",
+   "cell": [
+    1410,
+    790
+   ],
+   "light": "open bog; rows of black stake-heads, and rings in the surface where more have gone under",
+   "sound": "none",
+   "smell": "bog",
+   "use": [
+    "the rows: firm at the standing stakes, not at the rings"
+   ],
+   "finds": [
+    {
+     "what": "how many still stand",
+     "dc": 12,
+     "how": "count the rows"
+    }
+   ],
+   "who": [
+    {
+     "who": "the last stake-hand, by report",
+     "where": "the rows",
+     "when": "not certain"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4-73",
+   "zone": "z4",
+   "n": 73,
+   "name": "A burial stake going down",
+   "kind": "Wayside",
+   "cell": [
+    2010,
+    120
+   ],
+   "light": "open at a pool's edge",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "none: a burial stake, its top a hand above the water, a name-ribbon on it gone grey"
+   ],
+   "finds": [
+    {
+     "what": "the name on the ribbon",
+     "dc": 18,
+     "how": "it is nearly gone"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4-74",
+   "zone": "z4",
+   "n": 74,
+   "name": "The Fog-Bell",
+   "kind": "Place",
+   "cell": [
+    1830,
+    130
+   ],
+   "light": "a little lead roof on four legs, on a hump in the reeds; nothing else in sight",
+   "sound": "the bell, if the wind moves it; false-bells answer in twos",
+   "smell": "wet lead",
+   "use": [
+    "the bell: it can be rung, in threes, and will carry over the reeds"
+   ],
+   "finds": [
+    {
+     "what": "that a true fog-bell rings in threes",
+     "dc": 12,
+     "how": "listen: the bird calls in twos"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw on the dry ways",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "z4-75",
+   "zone": "z4",
+   "n": 75,
+   "name": "A sluice-pike at Low Harrow's embankment",
+   "kind": "Hunting ground",
+   "cell": [
+    1740,
+    580
+   ],
+   "light": "open; the sluice board is still",
+   "sound": "a swirl",
+   "smell": "mud",
+   "use": [
+    "none: do not draw water here",
+    "a gaff and a second person land one"
+   ],
+   "finds": [
+    {
+     "what": "the swirl under the board",
+     "dc": 12,
+     "how": "watch"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a sluice-pike",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4-76",
+   "zone": "z4",
+   "n": 76,
+   "name": "Wade-oxen in the mere under Dunmere",
+   "kind": "Hunting ground",
+   "cell": [
+    700,
+    1180
+   ],
+   "light": "open; steam off the herd at dawn",
+   "sound": "lowing",
+   "smell": "cattle, weed",
+   "use": [
+    "the bank they hold: Dunmere claims the herd and nobody can get near it"
+   ],
+   "finds": [
+    {
+     "what": "the firm line where they cross",
+     "dc": 12,
+     "how": "watch them"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "wade-oxen",
+     "when": "always",
+     "note": "in the rut the bulls hold the bank against anything"
+    }
+   ]
+  },
+  {
+   "id": "z4-77",
+   "zone": "z4",
+   "n": 77,
+   "name": "A clapperhang in Saint Leof's bell",
+   "kind": "Hunting ground",
+   "cell": [
+    1540,
+    1120
+   ],
+   "light": "grey; the chapel's bell-cote against the sky",
+   "sound": "the rope swinging with no wind",
+   "smell": "wet stone",
+   "use": [
+    "the bell rope: nobody at Crake Ford has rung it this winter"
+   ],
+   "finds": [
+    {
+     "what": "that the rope moves with no wind",
+     "dc": 10,
+     "how": "watch it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a clapperhang",
+     "when": "always",
+     "note": "it drops on whoever rings"
+    }
+   ]
+  },
+  {
+   "id": "z4-78",
+   "zone": "z4",
+   "n": 78,
+   "name": "A fluecowl over Dunmere's outer town",
+   "kind": "Hunting ground",
+   "cell": [
+    820,
+    1260
+   ],
+   "light": "dark roofs; no light",
+   "sound": "nothing, which is the sign",
+   "smell": "cold soot",
+   "use": [
+    "none: it moves from stack to stack over the roofs in the dark"
+   ],
+   "finds": [
+    {
+     "what": "which stack it sits on tonight",
+     "dc": 15,
+     "how": "a chimney with no heat-shimmer and no bats"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a fluecowl",
+     "when": "night",
+     "note": "Dunmere calls it the quiet guest"
+    }
+   ]
+  },
+  {
+   "id": "z4-79",
+   "zone": "z4",
+   "n": 79,
+   "name": "The Crooked Line's punts in the reeds",
+   "kind": "Hunting ground",
+   "cell": [
+    1450,
+    820
+   ],
+   "light": "reed walls; black punts low in the shadow",
+   "sound": "a pole being set down very carefully",
+   "smell": "peat",
+   "use": [
+    "a guide can be bought here, and is honest"
+   ],
+   "finds": [
+    {
+     "what": "the punts",
+     "dc": 15,
+     "how": "four black shapes that are too straight"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Crooked Line, about eleven",
+     "where": "the reeds",
+     "when": "night, a week before the carriers"
+    }
+   ],
+   "hunts": []
+  }
+ ]
+}
