@@ -106,6 +106,10 @@ a cave mouth at the lowest spring tides, ledges going down into green water.
 grey with ash; iron fire-baskets on the headlands, a line of red points at night; stone huts roofed with hull
 planking; a cave stacked with wrecks to its roof. Wind and the sea. Salt, wet timber, lamp oil.
 
+**Z12, the Marrow Passes.** A paved road in switchbacks under cliffs, fallen carts in every ditch; two walls across
+the way, held without a sound; cairns marking the trail round; from the Saddle, Orlen below one side and the Weald
+below the other. Wind, and stones coming down a face with no wind. Cold stone, rust, pitch from the sealed barrels.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
@@ -133,3 +137,4 @@ planking; a cave stacked with wrecks to its roof. Wind and the sea. Salt, wet ti
 | Z8m A Skerry and its try-works | 7 of 7 | 5 of 5, in 1 plan, `skerries`, shared with Z8n (2 point to the zone sheet) |
 | Z8n The Sunk Stair | 5 of 5 | its two rooms are in `z8m-rooms.json`; where the ledges go is not written |
 | Z9 | 36 of 36 | 27 of 27, in 7 plans: `z9-rooms.json` (7 point to the zone sheet). What the coves do not show stays unshown |
+| Z12 | 39 of 39 | 25 of 25, in 8 plans: `z12-rooms.json` (4 point to the zone sheet) |

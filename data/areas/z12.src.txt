@@ -1,0 +1,40 @@
+# num ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+1 ~ where the Marrow road comes in from the rim ~ wind ~ cold stone ~ the threshold: the Marrow road, from Dunmarrow's spur; ork ground from here on ~ ~ ~ ork packs@always
+2 ~ a toll-house and a wall across the valley mouth ~ none ~ ork ~ the Lower Gate; see the sheet "The Marrow Passes" ~ the toll-house's last ledger@15@it is in the pack's den ~ ~ an ork pack, which dens in the toll-house@always
+3 ~ the road above the valley mouth ~ none: the pack holds the wall without a sound ~ ork ~ none ~ the pack, before it sees you@15@watch the wall before coming up the road ~ ~ an ork pack@always
+4 ~ a cart on its side in the ditch, with sealed barrels in it ~ wind ~ pitch ~ the barrels ~ Weald pitch, in sealed barrels@10@look ~ ~
+5 ~ switchbacks under cliffs, with fallen carts in the ditches ~ wind ~ cold stone ~ the Climb; see the sheet "The Marrow Passes" ~ Weald pitch in sealed barrels@10@search the ditches; cart iron@10@search the ditches; a carter's strongbox from S.5@12@search the ditches ~ Dick Sallis, a carter who still crosses, about sixty@the Marrow Passes (where is not written)@not written ~ marrowkites, over the switchbacks@always
+6 ~ a cart in the ditch ~ wind ~ cold stone ~ none ~ a strongbox still under its bed, there since S.5@12@look under the cart ~ ~
+7 ~ tyres, axles and chain in the ditch ~ wind ~ rust ~ none ~ cart iron@10@look ~ ~
+8 ~ a cairn at the roadside with a path behind it ~ wind ~ cold stone ~ the cairn: the prospectors' trail goes round the Saddle Wall, and the cairns are how it is found ~ the path behind the cairn@12@look behind it ~ ~
+9 ~ a cairn on the trail, with a hollow under it ~ wind ~ cold stone ~ the cache under the cairn ~ what the cache holds: prospectors' caches hold picks, assay scales and rope@12@look in the hollow ~ ~
+10 ~ the trail's high point, looking down on the Saddle Wall ~ wind ~ cold stone ~ the view ~ ~ ~
+11 ~ a pit dug into the slope and left ~ wind ~ cold stone ~ none: the old trails are marked by pits and cairns ~ ~ ~
+12 ~ where a trail leaves for the high valley ~ wind ~ cold stone ~ the threshold: the trail north to the Kettle ~ ~ ~
+13 ~ a second wall at the pass's height ~ none ~ ork ~ the Saddle Wall; the way round it is by the cairns; see the sheet "The Marrow Passes" ~ ~ ~ ork packs, holding the wall without a sound@always
+14 ~ a bare pass: Orlen below one side, the Weald below the other ~ wind ~ cold stone ~ the Saddle ~ ~ ~
+15 ~ the east side of the pass: the Weald, a wall of grey to the horizon, then a hard line, then green ~ wind ~ cold stone ~ the view ~ ~ ~
+16 ~ a cart in the ditch below the pass ~ wind ~ cold stone ~ none: it was going west, loaded ~ ~ ~
+17 ~ a ridge east of the pass ~ wind ~ pine ~ none: they watch the passes ~ ~ Weald scouts@the eastern ridges@hard winters ~ Weald scouts, watching@hard winters
+18 ~ a long descent east ~ wind ~ pine ~ the Weald Steps: the Weald is below; see the sheet "The Marrow Passes" ~ ~ ~
+19 ~ where the road goes down into the trees ~ wind in trees ~ pine ~ the threshold: down into the Weald ~ ~ ~
+20 ~ a cairn at a trail fork ~ wind ~ cold stone ~ the cache under the cairn ~ a pick-head@12@under the cairn; a tin of grease@12@under the cairn; a slate with a bearing@12@under the cairn ~ ~
+21 ~ a Weald carter's wagon on its side ~ wind ~ pitch ~ the barrels ~ barrels of pitch, still sealed@10@look ~ ~
+22 ~ a stone hump with a door in it beside a loop of the old road on the eastern descent, half buried in drift ~ wind ~ cold stone ~ the house: it has its own sheet ~ ~ ~
+23 ~ a shoulder from which the forest shows to the east: grey to the horizon, then a hard line, then green ~ wind ~ cold stone ~ the view ~ ~ ~
+24 ~ a carter under an overhang, his whip across his knees ~ wind ~ cold stone ~ none: he sat out a storm under the rock, and stayed ~ ~ ~
+25 ~ a black crack in a snowfield, with a strip of bare wet rock along it and a thread of vapour standing over it in still air ~ none ~ struck flint ~ the crack: it has its own sheet ~ ~ ~
+26 ~ tyres, a pole-pin and a brake shoe in a gully, rusted together where a wagon went over ~ wind ~ rust ~ none ~ ~ ~
+27 ~ a western shoulder: the scarp and the Scald's smoke under the cloud ~ wind ~ cold stone ~ the view: Orlen ~ ~ ~
+28 ~ a stone platform on the highest eastern ridge with a woodpile on it as big as a house, never lit ~ wind ~ pitch-pine ~ the watch: it has its own sheet ~ ~ Aldyth Underhay, a Weald scout, about thirty-five@the West Watch@not written; Eadric Brack, her second, about nineteen@the West Watch@not written ~
+29 ~ a Crown milestone on a cut-off loop of the old road ~ wind ~ cold stone ~ the milestone ~ the miles to the Lower Gate, cut on it@10@read it ~ ~
+30 ~ a tiny roofless chapel on a spur above the old road, its doorway bristling with rusted horseshoes ~ wind ~ rust ~ the chapel: it has its own sheet ~ ~ ~
+31 ~ an ox yoke by the trail ~ wind ~ cold stone ~ none ~ that its bows were splintered by teeth@10@look ~ ~ ork packs@always
+32 ~ a slope of scree west of the road that is not scree: a wall, with a gap behind a boulder ~ wind ~ cold stone ~ the gap: it has its own sheet ~ that the scree is a wall@15@look behind the boulder ~ ~
+33 ~ a prospectors' cairn with a pole in it and a rag gone white ~ the rag, in wind ~ cold stone ~ the cairn ~ ~ ~
+34 ~ a slope south of the road crowded with man-shaped cairns, standing in rows like a company waiting for an order ~ wind ~ cold stone ~ the figures: neither the orks nor the Dodgers will go among them; it has its own sheet ~ ~ ~
+35 ~ a niche cut in the rock by the road, with horseshoes nailed round it ~ wind ~ rust ~ the shrine ~ ~ ~
+36 ~ a dry stone bowl in a rock shelf on the trail north ~ wind ~ cold stone ~ the basin: the twin of the Kettle's, with nothing in it; it has its own sheet ~ ~ ~
+37 ~ a pair turning above the switchbacks, with something in its feet ~ wind ~ cold stone ~ none ~ ~ ~ marrowkites@always
+38 ~ the cliffs above the switchbacks ~ stones coming down the face with no wind ~ cold stone ~ none: where they stand, the rock is sound ~ where the rock is sound@12@watch where the goats stand ~ ~ ledge-goats, and the stones they loose@always
+39 ~ a narrow place on the road; men above it ~ a rolled stone, first ~ cold stone ~ none: they guide for a third of the load ~ that they will not go among the Stone Men@15@talk to them ~ the Dodgers, about nine, and six mules@above the narrow places@not written; Hal Renshaw, who leads them@with the band@not written; Mag Tolliver, second in the Dodgers@with the band@not written ~ the Dodgers, who rob the few who still cross@always

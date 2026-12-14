@@ -1,0 +1,703 @@
+{
+ "zone": "z12",
+ "plans": [
+  {
+   "id": "marrow-passes",
+   "name": "The Marrow Passes",
+   "rooms": 4
+  },
+  {
+   "id": "site-z12-22",
+   "name": "The Storm House",
+   "rooms": 3
+  },
+  {
+   "id": "site-z12-25",
+   "name": "The Smoking Crack",
+   "rooms": 3
+  },
+  {
+   "id": "site-z12-28",
+   "name": "The West Watch",
+   "rooms": 3
+  },
+  {
+   "id": "site-z12-30",
+   "name": "The Carters' Chapel",
+   "rooms": 3
+  },
+  {
+   "id": "site-z12-32",
+   "name": "The Dodgers' Hole",
+   "rooms": 3
+  },
+  {
+   "id": "site-z12-34",
+   "name": "The Stone Men",
+   "rooms": 3
+  },
+  {
+   "id": "site-z12-36",
+   "name": "The Second Basin",
+   "rooms": 3
+  }
+ ],
+ "sheets": [
+  {
+   "id": "marrow-passes-1",
+   "zone": "z12",
+   "name": "The Lower Gate",
+   "light": "a toll-house and a wall across the valley mouth",
+   "sound": "none",
+   "smell": "ork",
+   "use": [
+    "the Lower Gate",
+    "see the sheet \"The Marrow Passes\""
+   ],
+   "finds": [
+    {
+     "what": "the toll-house's last ledger",
+     "dc": 15,
+     "how": "it is in the pack's den"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "an ork pack, which dens in the toll-house",
+     "when": "always"
+    }
+   ],
+   "plan": "marrow-passes",
+   "planName": "The Marrow Passes",
+   "room": "1",
+   "same_as": "z12-2"
+  },
+  {
+   "id": "marrow-passes-2",
+   "zone": "z12",
+   "name": "The Climb",
+   "light": "switchbacks under cliffs, with fallen carts in the ditches",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the Climb",
+    "see the sheet \"The Marrow Passes\""
+   ],
+   "finds": [
+    {
+     "what": "Weald pitch in sealed barrels",
+     "dc": 10,
+     "how": "search the ditches"
+    },
+    {
+     "what": "cart iron",
+     "dc": 10,
+     "how": "search the ditches"
+    },
+    {
+     "what": "a carter's strongbox from S.5",
+     "dc": 12,
+     "how": "search the ditches"
+    }
+   ],
+   "who": [
+    {
+     "who": "Dick Sallis, a carter who still crosses, about sixty",
+     "where": "the Marrow Passes (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "marrowkites, over the switchbacks",
+     "when": "always"
+    }
+   ],
+   "plan": "marrow-passes",
+   "planName": "The Marrow Passes",
+   "room": "2",
+   "same_as": "z12-5"
+  },
+  {
+   "id": "marrow-passes-3",
+   "zone": "z12",
+   "name": "The Saddle Wall",
+   "light": "a second wall at the pass's height",
+   "sound": "none",
+   "smell": "ork",
+   "use": [
+    "the Saddle Wall",
+    "the way round it is by the cairns",
+    "see the sheet \"The Marrow Passes\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs, holding the wall without a sound",
+     "when": "always"
+    }
+   ],
+   "plan": "marrow-passes",
+   "planName": "The Marrow Passes",
+   "room": "3",
+   "same_as": "z12-13"
+  },
+  {
+   "id": "marrow-passes-4",
+   "zone": "z12",
+   "name": "The Weald Steps",
+   "light": "a long descent east",
+   "sound": "wind",
+   "smell": "pine",
+   "use": [
+    "the Weald Steps: the Weald is below",
+    "see the sheet \"The Marrow Passes\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "marrow-passes",
+   "planName": "The Marrow Passes",
+   "room": "4",
+   "same_as": "z12-18"
+  },
+  {
+   "id": "site-z12-22-1",
+   "plan": "site-z12-22",
+   "planName": "The Storm House",
+   "room": "1",
+   "name": "The low door",
+   "zone": "z12",
+   "light": "a door a man must crawl through, with a stone that rolls across inside",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the door",
+    "the rolling stone"
+   ],
+   "finds": [
+    {
+     "what": "the rule, cut over the door: BURN WHAT YOU NEED. LEAVE WHAT YOU CAN.",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-22-2",
+   "plan": "site-z12-22",
+   "planName": "The Storm House",
+   "room": "2",
+   "name": "The vault",
+   "zone": "z12",
+   "light": "a single vaulted room with a hearth and stone sleeping benches",
+   "sound": "none",
+   "smell": "old smoke",
+   "use": [
+    "the hearth",
+    "the sleeping benches"
+   ],
+   "finds": [
+    {
+     "what": "firewood, stacked by the last traveller",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a carters' game board scratched on a bench",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-22-3",
+   "plan": "site-z12-22",
+   "planName": "The Storm House",
+   "room": "3",
+   "name": "The back wall",
+   "zone": "z12",
+   "light": "the back wall: living rock, covered in scratched tallies and initials",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "the wall"
+   ],
+   "finds": [
+    {
+     "what": "the last scratch: a row of days, twenty-three",
+     "dc": 12,
+     "how": "read the tallies",
+     "note": "there is no twenty-fourth and no body"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-25-1",
+   "plan": "site-z12-25",
+   "planName": "The Smoking Crack",
+   "room": "1",
+   "name": "The bare strip",
+   "zone": "z12",
+   "light": "wet black rock ten paces wide in a field of snow",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the bare strip"
+   ],
+   "finds": [
+    {
+     "what": "moss",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a prospector's marker stake",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-25-2",
+   "plan": "site-z12-25",
+   "planName": "The Smoking Crack",
+   "room": "2",
+   "name": "The lip",
+   "zone": "z12",
+   "light": "a fissure breathing warm air",
+   "sound": "as the zone",
+   "smell": "struck flint",
+   "use": [
+    "the lip"
+   ],
+   "finds": [
+    {
+     "what": "yellow crystals along the edge, as on the Scald",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-25-3",
+   "plan": "site-z12-25",
+   "planName": "The Smoking Crack",
+   "room": "3",
+   "name": "The depth",
+   "zone": "z12",
+   "light": "the crack, going down past the reach of a lamp on a line",
+   "sound": "none",
+   "smell": "struck flint",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "that a stone dropped in is not heard to land",
+     "dc": 10,
+     "how": "drop one"
+    },
+    {
+     "what": "the stake, cut with a date and one word: WIDER",
+     "dc": 12,
+     "how": "read the stake"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-28-1",
+   "plan": "site-z12-28",
+   "planName": "The West Watch",
+   "room": "1",
+   "name": "The ridge path",
+   "zone": "z12",
+   "light": "a path along the ridge, marked with blazed stakes",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the path"
+   ],
+   "finds": [
+    {
+     "what": "a scouts' cache: dried meat, a horn",
+     "dc": 12,
+     "how": "search by the stakes"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-28-2",
+   "plan": "site-z12-28",
+   "planName": "The West Watch",
+   "room": "2",
+   "name": "The platform",
+   "zone": "z12",
+   "light": "a levelled stand with a log windbreak facing west",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the platform",
+    "the windbreak"
+   ],
+   "finds": [
+    {
+     "what": "two sleeping hides",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a sighting notch cut in the top log",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "Aldyth Underhay, a Weald scout",
+     "where": "the West Watch",
+     "when": "not written"
+    },
+    {
+     "who": "Eadric Brack, her second",
+     "where": "the West Watch",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-28-3",
+   "plan": "site-z12-28",
+   "planName": "The West Watch",
+   "room": "3",
+   "name": "The woodpile",
+   "zone": "z12",
+   "light": "pitch-pine, stacked crosswise and tarred, under hides",
+   "sound": "as the zone",
+   "smell": "tar",
+   "use": [
+    "the woodpile: kept ready, and never lit"
+   ],
+   "finds": [
+    {
+     "what": "that it has been rebuilt many times: the bottom layers are rotten",
+     "dc": 12,
+     "how": "look at the lowest logs"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-30-1",
+   "plan": "site-z12-30",
+   "planName": "The Carters' Chapel",
+   "room": "1",
+   "name": "The spur path",
+   "zone": "z12",
+   "light": "a cart-width path cut up to the spur",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the path"
+   ],
+   "finds": [
+    {
+     "what": "a dropped shoe-nail box",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-30-2",
+   "plan": "site-z12-30",
+   "planName": "The Carters' Chapel",
+   "room": "2",
+   "name": "The door",
+   "zone": "z12",
+   "light": "two stone posts covered in horseshoes, one for every safe crossing",
+   "sound": "as the zone",
+   "smell": "rust",
+   "use": [
+    "the door"
+   ],
+   "finds": [
+    {
+     "what": "hundreds of horseshoes, the oldest rusted to rings of stain",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-30-3",
+   "plan": "site-z12-30",
+   "planName": "The Carters' Chapel",
+   "room": "3",
+   "name": "The sill",
+   "zone": "z12",
+   "light": "a sill stone cut with a line of words",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the sill"
+   ],
+   "finds": [
+    {
+     "what": "that ork sign lies thick up to the sill and there is none inside",
+     "dc": 12,
+     "how": "look at the ground on both sides",
+     "note": "why is not said"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-32-1",
+   "plan": "site-z12-32",
+   "planName": "The Dodgers' Hole",
+   "room": "1",
+   "name": "The mule path",
+   "zone": "z12",
+   "light": "a path a mule wide, built up on the downhill side",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the mule path"
+   ],
+   "finds": [
+    {
+     "what": "a mule shoe",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-32-2",
+   "plan": "site-z12-32",
+   "planName": "The Dodgers' Hole",
+   "room": "2",
+   "name": "The cave",
+   "zone": "z12",
+   "light": "a dry cave twenty paces deep, with tethering rings",
+   "sound": "none",
+   "smell": "pitch",
+   "use": [
+    "the cave",
+    "the tethering rings"
+   ],
+   "finds": [
+    {
+     "what": "bales: Weald pitch, charcoal, a crate of Dunmarrow blades in grease",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the Dodgers",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "site-z12-32-3",
+   "plan": "site-z12-32",
+   "planName": "The Dodgers' Hole",
+   "room": "3",
+   "name": "The tally wall",
+   "zone": "z12",
+   "light": "a wall chalked with loads and shares",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "the tally wall"
+   ],
+   "finds": [
+    {
+     "what": "that the shares are owed to initials",
+     "dc": 10,
+     "how": "read the wall"
+    },
+    {
+     "what": "that one set of initials has a small crown beside it: somebody in the toll-house was paid",
+     "dc": 15,
+     "how": "read closely"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-34-1",
+   "plan": "site-z12-34",
+   "planName": "The Stone Men",
+   "room": "1",
+   "name": "The first row",
+   "zone": "z12",
+   "light": "a dozen figures by the road, the oldest, slumped",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the first row"
+   ],
+   "finds": [
+    {
+     "what": "a carter's knot of cord under each shoulder stone",
+     "dc": 12,
+     "how": "look under a shoulder stone"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-34-2",
+   "plan": "site-z12-34",
+   "planName": "The Stone Men",
+   "room": "2",
+   "name": "The company",
+   "zone": "z12",
+   "light": "row behind row up the slope, a figure for every first crossing",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the company"
+   ],
+   "finds": [
+    {
+     "what": "that some are small: children's",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-34-3",
+   "plan": "site-z12-34",
+   "planName": "The Stone Men",
+   "room": "3",
+   "name": "The last figure",
+   "zone": "z12",
+   "light": "the newest figure, standing apart, uphill, built of darker stone",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the last figure"
+   ],
+   "finds": [
+    {
+     "what": "that it faces the other way from all the rest: west, toward Orlen",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-36-1",
+   "plan": "site-z12-36",
+   "planName": "The Second Basin",
+   "room": "1",
+   "name": "The shelf",
+   "zone": "z12",
+   "light": "a shelf of rock above the trail, with a prospectors' ring of sitting stones",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the sitting stones"
+   ],
+   "finds": [
+    {
+     "what": "a broken dram cup",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a gaming die",
+     "dc": 12,
+     "how": "search the ring"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-36-2",
+   "plan": "site-z12-36",
+   "planName": "The Second Basin",
+   "room": "2",
+   "name": "The basin",
+   "zone": "z12",
+   "light": "a bowl of rock, dry, smooth as a quern",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the basin"
+   ],
+   "finds": [
+    {
+     "what": "a notch at the lip, where water would run out, worn as if by long flow",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z12-36-3",
+   "plan": "site-z12-36",
+   "planName": "The Second Basin",
+   "room": "3",
+   "name": "The surface",
+   "zone": "z12",
+   "light": "the inside of the bowl, smooth all over",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "that there are no pick marks and no chisel marks",
+     "dc": 12,
+     "how": "feel the surface",
+     "note": "either water did this, or it was cut and then finished in a way that leaves none"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}
