@@ -186,6 +186,35 @@ under the rules. F3 data loaders for C and B. Then area by area.
 **G. Pictures and art.** G1 the remaining 91 creature pictures, when a generator is available. G2 try Blender
 headless for sprite baking. G3 the Forge loop for creature models, one at a time.
 
+**V. The look pass (the owner's direction, O40, 2026-12-14 16:33), then the deep polish.** Done in order, one batch a sitting, on the
+three zones already built (Z3, Z2, Z1) before any new zone is built, so every later zone is built to it from the start. Each batch is
+checked by stills from the same camera spots before and after. The detail of Skyrim, Oblivion, Morrowind, Diablo 4 and Path of Exile
+is the measure of how full and how finely made the world is; O22 stands, so nothing of theirs is copied.
+- **R. Apply the rulings first** (O40, O41): W10's dog; the Bent Span's tell, bank and rope; the Kin at the lodge; the Halwen mark on
+  the stones and the emblem; the Roofed Mile's bread at the mouth and its piers at 12 and 22 m; the gravenback drawn and set at Rook's
+  Stair; Brackenreach, Low Harrow, Halwen's doorway and narrow tower; z1-31, the Listeners' Cairn, the Charter Stones and the Tower that
+  Never Rang laid; the keep-walking road travel. W11's sides and the three deaths wait on the owner's word on the proposals put to him.
+- **V1. Ground and relief.** Hills and uneven ground everywhere, as each zone's lore gives it: no flat sheets. Real relief at three scales
+  (the land's swells, banks and hollows, stones and ruts), the roads cut into the slope and worn into the ground.
+- **V2. Textures.** Every texture redone at a finer grain: ground by biome and wetness, stone (dressed, dry, rubble), wood, slate, thatch,
+  turf, cloth, iron. Grime, soot, moss, lichen and ash where they belong.
+- **V3. Lighting and depth.** A real lighting system: the sun and its shadows through the day, light that falls off, fires and lamps
+  that cast their own light and shadow, ambient light by weather and hour, and depth (distance haze, layered far ground, occlusion
+  where things meet).
+- **V4. Weather.** The six weathers as a real system: wind that moves the plants and the cloth, rain and sleet that wet the ground and
+  make puddles, ash that settles, fog that lies in the hollows, and weather that changes over a day.
+- **V5. Water.** Reflections of the sky, the banks and what stands near, broken by ripples and wind, with depth colour and shore wetness.
+- **V6. Plants.** First gather every plant and tree the lore names, and what the Smothering left alive where. Then build a catalogue
+  of several hundred species by rule from those and from each country's ground: trees, shrubs, grasses, sedges, mosses, lichens,
+  fungi, flowers, dead and dying growth. Each has a look, a size and where it grows, and is drawn and placed only where it still grows.
+- **V7. Fauna and signs of life.** Small life everywhere the lore allows (birds, insects, rats, frogs, fish rising), and the signs of
+  people: smoke, paths worn in the grass, washing, middens, carts, tools left out, lit windows, footprints, graves.
+- **V8. Structures.** No building too perfect: weathering, sagging, patched roofs, and broken pieces, cracks, scorch and rubble
+  where a place has seen fighting. Walls filled out and raised to a height that keeps something out wherever they are meant to.
+- **V9. More assets.** Props by the hundred from the world's own makers and materials, placed where the sheets and the lore call for them.
+- **P. The deep polish run.** Every zone walked end to end, every place looked at, every seam, error and slow frame fixed, and the
+  game measured on a laptop's budget throughout.
+
 ## Each sitting
 
 1. Read this page and the last sitting's note at its foot.
@@ -305,3 +334,4 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
     - The Z1 book says "Do not kill it", so it is never brought below 1 hit point. At its last strength it breaks off and goes back to its heap.
     - Fought once to that end: it took Rafe once, Rafe carries a wound that stays, and it is worth 450.
   **New, for the owner:** every line and colour of the drawing; all the distances and times above; the rage's numbers; the heap and the hoard. Checks: routes z1 11/11, z2 and z3 16/16 each, W0-W3, W10, W12 and W15 (and their lost tries), W22, lan, bank, index, play_fight 296/300, check_lore 0, check_hours agrees.
+- **O40 and O41 recorded** (2026-12-14, after the owner's message at 16:33): W10's dog is the yellow one; Claude's decisions on the Bent Span, the Kin at the lodge, the Halwen mark, the Roofed Mile, the gravenback and every map disagreement; the owner's direction for the game's look, written as **V, the look pass**, then the deep polish run. Put to the owner: what follows from W11's two sides, and how Jude Marle, Sere and Harne die.
