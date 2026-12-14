@@ -95,6 +95,13 @@ grey salt-pans and smoking kilns, everything white but the counting-house; silen
 Marlstow: tall houses with their backs to a lower town given up behind a wall with no gate, teal in its windows at
 night; still air below, lime on the wall.
 
+**Z8j to Z8n, three more ports and the Skerries.** Saltinge: brown tide channels, ranked pans and rakers on stilts
+crossing the flats like herons; the tide; mud and brine. Brineholt: reaver ships stern-to under a keep on its rock,
+a steep street of lit taverns; salt, tar and old soot in the stove market. Seaverne: a half-chain that does not
+close, strangely painted hulls, booths and red brick; a market's noise. A Skerry: a stone harbour behind its boom,
+pots over fire, a beacon on the height; oil smoke that carries a mile. The Sunk Stair: bare rock white with birds,
+a cave mouth at the lowest spring tides, ledges going down into green water.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
@@ -116,3 +123,8 @@ night; still air below, lime on the wall.
 | Z8g Corvane | 9 of 9 | 5 of 5, in 1 plan (2 point to the zone sheet) |
 | Z8h Lisk | 9 of 9 | 5 of 5, in 1 plan (1 points to the zone sheet) |
 | Z8i Marlstow | 9 of 9 | 5 of 5, in 1 plan (2 point to the zone sheet). The lower town is given up; its sheet says so |
+| Z8j Saltinge | 9 of 9 | 5 of 5, in 1 plan (3 point to the zone sheet) |
+| Z8k Brineholt | 9 of 9 | 5 of 5, in 1 plan (2 point to the zone sheet) |
+| Z8l Seaverne | 9 of 9 | 5 of 5, in 1 plan (2 point to the zone sheet) |
+| Z8m A Skerry and its try-works | 7 of 7 | 5 of 5, in 1 plan, `skerries`, shared with Z8n (2 point to the zone sheet) |
+| Z8n The Sunk Stair | 5 of 5 | its two rooms are in `z8m-rooms.json`; where the ledges go is not written |

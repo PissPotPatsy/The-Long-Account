@@ -1,0 +1,145 @@
+{
+ "zone": "z8l",
+ "plans": [
+  {
+   "id": "seaverne",
+   "name": "Seaverne",
+   "rooms": 5
+  }
+ ],
+ "sheets": [
+  {
+   "id": "seaverne-1",
+   "plan": "seaverne",
+   "planName": "Seaverne",
+   "room": "1",
+   "name": "The passage market",
+   "zone": "z8l",
+   "light": "five rows of booths between the quay and the town, with a painted board over each",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "a broker's booth: a table, a chest and a board of sailings",
+    "the far-goods row: things nobody on the Shore has a word for"
+   ],
+   "finds": [
+    {
+     "what": "a berth to the warm current and green land in the west, which she will sell you, or say she can",
+     "dc": 12,
+     "how": "ask Ilse Danner"
+    },
+    {
+     "what": "goods from far coasts",
+     "dc": 10,
+     "how": "in the far-goods row"
+    }
+   ],
+   "who": [
+    {
+     "who": "Passage-broker Ilse Danner",
+     "where": "the passage market",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "brokers",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "seaverne-2",
+   "zone": "z8l",
+   "name": "The half-chain",
+   "light": "a chain from the east tower to a buoy in mid-channel, and open water beyond the buoy",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the half-chain: the only harbour chain on the Shore that does not close",
+    "one winding-house",
+    "see the sheet \"Seaverne\""
+   ],
+   "finds": [
+    {
+     "what": "the gap",
+     "dc": 10,
+     "how": "look past the buoy"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "seaverne",
+   "planName": "Seaverne",
+   "room": "2",
+   "same_as": "z8l-2"
+  },
+  {
+   "id": "seaverne-3",
+   "plan": "seaverne",
+   "planName": "Seaverne",
+   "room": "3",
+   "name": "The brick quarter",
+   "zone": "z8l",
+   "light": "streets of red brick houses, all of an age",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "a lodging house: rooms off a stair, a shared kitchen"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "seaverne-4",
+   "zone": "z8l",
+   "name": "The old fishing harbour",
+   "light": "a small grey harbour with a cobbled slip, older than everything round it",
+   "sound": "the sea",
+   "smell": "salt, fish",
+   "use": [
+    "the old fishing harbour: fishing boats, nets on poles",
+    "see the sheet \"Seaverne\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "seaverne",
+   "planName": "Seaverne",
+   "room": "4",
+   "same_as": "z8l-6"
+  },
+  {
+   "id": "seaverne-5",
+   "plan": "seaverne",
+   "planName": "Seaverne",
+   "room": "5",
+   "name": "The Compact house",
+   "zone": "z8l",
+   "light": "the largest brick building in the town",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the chamber, where Seaverne argues its vote",
+    "the clerks' room: copies of every letter sent to Port Sable",
+    "the notary's room"
+   ],
+   "finds": [
+    {
+     "what": "the record of Seaverne's quarrel over its vote",
+     "dc": 12,
+     "how": "ask in the clerks' room"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Tally's notary, who keeps the bound word",
+     "where": "the notary's room",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  }
+ ]
+}

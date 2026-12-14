@@ -1,0 +1,245 @@
+{
+ "zone": "z8l",
+ "name": "Z8l · Seaverne",
+ "sheets": [
+  {
+   "id": "z8l-1",
+   "zone": "z8l",
+   "n": 1,
+   "name": "The sea: the Shore by coaster (S5)",
+   "kind": "Threshold",
+   "cell": [
+    190,
+    10
+   ],
+   "light": "a coaster coming in under the harbour chain",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the Shore by coaster (S5)",
+    "every port keeps a chain, raised for northern hulls since S.6"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the chain's crew",
+     "where": "the chain",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8l-2",
+   "zone": "z8l",
+   "n": 2,
+   "name": "The half-chain",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    70
+   ],
+   "light": "a chain from the east tower to a buoy in mid-channel, and open water beyond the buoy",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the half-chain: the only harbour chain on the Shore that does not close",
+    "one winding-house",
+    "see the sheet \"Seaverne\""
+   ],
+   "finds": [
+    {
+     "what": "the gap",
+     "dc": 10,
+     "how": "look past the buoy"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8l-3",
+   "zone": "z8l",
+   "n": 3,
+   "name": "Ships from beyond the Round, painted strangely",
+   "kind": "Wayside",
+   "cell": [
+    280,
+    80
+   ],
+   "light": "foreign hulls at the new quay, painted strangely",
+   "sound": "voices",
+   "smell": "salt",
+   "use": [
+    "the quay: they sail in with things nobody on the Shore has a word for"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "their crews",
+     "where": "the new quay",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8l-4",
+   "zone": "z8l",
+   "n": 4,
+   "name": "The passage market",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    150
+   ],
+   "light": "five rows of booths between the quay and the town, with a painted board over each",
+   "sound": "a market's noise",
+   "smell": "salt",
+   "use": [
+    "the passage market",
+    "see the sheet \"Seaverne\""
+   ],
+   "finds": [
+    {
+     "what": "passage beyond the Round",
+     "dc": 12,
+     "how": "ask a broker"
+    },
+    {
+     "what": "goods from far coasts",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [
+    {
+     "who": "Passage-broker Ilse Danner",
+     "where": "the passage market",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8l-5",
+   "zone": "z8l",
+   "n": 5,
+   "name": "Brokers working the quay",
+   "kind": "Hunting ground",
+   "cell": [
+    110,
+    130
+   ],
+   "light": "the edge of the passage market",
+   "sound": "a market's noise",
+   "smell": "salt",
+   "use": [
+    "none: they will sell a berth, or say they can"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "brokers",
+     "where": "the quay",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "brokers",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8l-6",
+   "zone": "z8l",
+   "n": 6,
+   "name": "The old fishing harbour",
+   "kind": "Atlas place",
+   "cell": [
+    290,
+    170
+   ],
+   "light": "a small grey harbour with a cobbled slip, older than everything round it",
+   "sound": "the sea",
+   "smell": "salt, fish",
+   "use": [
+    "the old fishing harbour: fishing boats, nets on poles",
+    "see the sheet \"Seaverne\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8l-7",
+   "zone": "z8l",
+   "n": 7,
+   "name": "The Compact house",
+   "kind": "Atlas place",
+   "cell": [
+    250,
+    250
+   ],
+   "light": "the largest brick building in the town",
+   "sound": "voices",
+   "smell": "brick dust",
+   "use": [
+    "the Compact house",
+    "see the sheet \"Seaverne\""
+   ],
+   "finds": [
+    {
+     "what": "the record of Seaverne's quarrel over its vote",
+     "dc": 12,
+     "how": "ask the clerks"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8l-8",
+   "zone": "z8l",
+   "n": 8,
+   "name": "The brick quarter",
+   "kind": "Atlas place",
+   "cell": [
+    130,
+    260
+   ],
+   "light": "streets of red brick houses, all of an age",
+   "sound": "voices",
+   "smell": "smoke",
+   "use": [
+    "the brick quarter: lodgings, for those waiting on a berth",
+    "see the sheet \"Seaverne\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8l-9",
+   "zone": "z8l",
+   "n": 9,
+   "name": "The coast road: to Brineholt",
+   "kind": "Threshold",
+   "cell": [
+    10,
+    330
+   ],
+   "light": "where the coast road leaves the port",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the coast road to Brineholt"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}

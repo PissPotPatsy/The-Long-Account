@@ -1,0 +1,8 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# An empty sound or smell means "as the zone".
+# The plan "skerries" serves both Z8m and Z8n. Its two last rooms are the Sunk Stair's (Z8n) and are written here once.
+skerries 1 = z8m-2
+skerries 2 ~ iron pots over fire, a flensing slip, and a longhouse beside them ~ fire under the pots ~ oil: the smell carries a mile ~ the pots: two, over fire; the flensing slip; the oil-stores, on the south side; the bond-workers' longhouse: one long room ~ oil, the only light@10@by trade; whalebone, sealskin and salt cod@10@by trade ~ bond-workers, many of them Orlen's@the longhouse@not written ~
+skerries 3 = z8m-7
+skerries 4 ~ a cave mouth, reached only at the lowest spring tides ~ the sea ~ ~ the cave mouth: the way in ~ ~ ~ the tide@always
+skerries 5 ~ ledges going down into green water ~ none ~ ~ none: the Sunk Stair; where the ledges go is not written ~ a fish, on the top ledge@10@look ~ ~ the tide@always

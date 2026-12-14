@@ -1,0 +1,7 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# An empty sound or smell means "as the zone".
+seaverne 1 ~ five rows of booths between the quay and the town, with a painted board over each ~ ~ ~ a broker's booth: a table, a chest and a board of sailings; the far-goods row: things nobody on the Shore has a word for ~ a berth to the warm current and green land in the west, which she will sell you, or say she can@12@ask Ilse Danner; goods from far coasts@10@in the far-goods row ~ Passage-broker Ilse Danner@the passage market@not written ~ brokers@always
+seaverne 2 = z8l-2
+seaverne 3 ~ streets of red brick houses, all of an age ~ ~ ~ a lodging house: rooms off a stair, a shared kitchen ~ ~ ~
+seaverne 4 = z8l-6
+seaverne 5 ~ the largest brick building in the town ~ ~ ~ the chamber, where Seaverne argues its vote; the clerks' room: copies of every letter sent to Port Sable; the notary's room ~ the record of Seaverne's quarrel over its vote@12@ask in the clerks' room ~ the Tally's notary, who keeps the bound word@the notary's room@not written ~

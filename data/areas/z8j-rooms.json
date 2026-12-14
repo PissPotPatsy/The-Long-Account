@@ -1,0 +1,167 @@
+{
+ "zone": "z8j",
+ "plans": [
+  {
+   "id": "saltinge",
+   "name": "Saltinge",
+   "rooms": 5
+  }
+ ],
+ "sheets": [
+  {
+   "id": "saltinge-1",
+   "plan": "saltinge",
+   "planName": "Saltinge",
+   "room": "1",
+   "name": "The gravel bank and the town",
+   "zone": "z8j",
+   "light": "a hump of shingle with a single row of black houses along its crest",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "a raker's house: one room and a loft, stilts by the door",
+    "the stilt-maker's: poles, straps and foot-blocks",
+    "the weigh-house: a beam scale"
+   ],
+   "finds": [
+    {
+     "what": "salt, cheap",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "stilts",
+     "dc": 10,
+     "how": "at the stilt-maker's"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Tally's notary",
+     "where": "the weigh-house",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "saltinge-2",
+   "zone": "z8j",
+   "name": "The pans",
+   "light": "ranks of square pans, each at a different depth of brine, with rakers on stilts drawing the crust to the banks",
+   "sound": "rakes on brine",
+   "smell": "brine",
+   "use": [
+    "the pans",
+    "see the sheet \"Saltinge\""
+   ],
+   "finds": [
+    {
+     "what": "salt, in wet heaps",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "rakes and sluice boards",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "rakers, on stilts",
+     "where": "the pans",
+     "when": "not written"
+    },
+    {
+     "who": "Morwen Pascoe, a salt-raker, about twenty-five",
+     "where": "Saltinge (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": [],
+   "plan": "saltinge",
+   "planName": "Saltinge",
+   "room": "2",
+   "same_as": "z8j-4"
+  },
+  {
+   "id": "saltinge-3",
+   "zone": "z8j",
+   "name": "The tide channels",
+   "light": "winding creeks of brown water, bare mud at the ebb",
+   "sound": "the tide",
+   "smell": "mud, brine",
+   "use": [
+    "none: the tide",
+    "see the sheet \"Saltinge\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ditch-monitors, in the warm channels, slow until the sun warms them",
+     "when": "summer"
+    },
+    {
+     "what": "the tide",
+     "when": "always"
+    }
+   ],
+   "plan": "saltinge",
+   "planName": "Saltinge",
+   "room": "3",
+   "same_as": "z8j-2"
+  },
+  {
+   "id": "saltinge-4",
+   "plan": "saltinge",
+   "planName": "Saltinge",
+   "room": "4",
+   "name": "The salt-sheds",
+   "zone": "z8j",
+   "light": "three long sheds on piles, open at the sides, white to the rafters",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the drying floors: slatted, raked over twice a day",
+    "the bagging end: sacks and a scale"
+   ],
+   "finds": [
+    {
+     "what": "salt, drying on slats and then bagged",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "saltinge-5",
+   "zone": "z8j",
+   "name": "The heron-hide",
+   "light": "a timber tower on four legs at the edge of the flats, with a thatched box on top",
+   "sound": "wind",
+   "smell": "mud",
+   "use": [
+    "the heron-hide: a lookout over the flats",
+    "a horn, for the tide",
+    "see the sheet \"Saltinge\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "a watcher, who counts the rakers out and counts them back",
+     "where": "the heron-hide",
+     "when": "not written"
+    }
+   ],
+   "hunts": [],
+   "plan": "saltinge",
+   "planName": "Saltinge",
+   "room": "5",
+   "same_as": "z8j-7"
+  }
+ ]
+}
