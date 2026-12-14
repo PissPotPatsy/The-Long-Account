@@ -1,0 +1,37 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# plan room = z8d-N   means: the same place as that one on the zone sheet
+# An empty sound or smell means "as the zone". Nothing lives below ground at Halsing, and no creature is placed there.
+halsing 1 = z8d-6
+halsing 2 = z8d-9
+halsing 3 ~ lamp-lit: salt halls large enough for a church, level below level ~ none ~ salt ~ the halls: salt; each level's last gallery is left uncut, as the landlord's share ~ the landlord's share, left uncut@10@look at the last gallery of a level ~ ~ collapse@always
+halsing 4 ~ a hall carved entirely in salt, altar and saints, lit by a hundred lamps ~ a drip of brine ~ salt, lamp oil ~ the altar; the saints ~ that the saints weep brine in the warm draught@10@look ~ ~
+halsing 5 ~ dark: a broken salt floor ~ the pumps ~ wet stone ~ the break: where the salt floor was broken in S.27; the ore workings below it ~ ~ ~ collapse@always
+halsing 6 ~ dark: the Company's engines ~ the pumps ~ steam, oil ~ the pumps: they keep the seam dry; break them on a Dead Calm night and the ore drowns for years ~ ~ ~ the Company's law@always
+halsing 7 ~ dark: close-jointed stone across the seam ~ none ~ a warm draught ~ none: the Wall; fire-setting is planned for the thaw of S.32, eleven days, as at the Slagcrown ~ the warm draught@10@hold a hand to the joints ~ ~
+site-z8d-4 1 ~ a wall along the carting road ~ ~ ~ the wall ~ ~ ~
+site-z8d-4 2 = z8d-4
+site-z8d-4 3 ~ the row of traps, left as it is ~ ~ ~ none: the Company cites the empty deep as proof that Halsing is safe ~ ~ ~
+site-z8d-8 1 ~ the Company's bunkhouses, in a row ~ ~ ~ the bunkhouses ~ ~ the bonded hewers@the bunkhouses@not written ~
+site-z8d-8 2 ~ a back room ~ none ~ ~ the room: where the unlawful Low Lodge meets ~ ~ hewers of the Low Lodge@the back room@meeting nights ~ the Proctors, who hunt the Low Lodge@not written
+site-z8d-8 3 = z8d-8
+site-z8d-16 1 ~ steps cut in the rock, hollowed until they are a ramp ~ ~ ~ the steps ~ a salt-sledge runner@10@look ~ ~
+site-z8d-16 2 ~ dark: a level tunnel in white salt, every pick stroke visible ~ none ~ ~ the drift: six centuries old, and dry as a bone ~ lamps of fired clay in the niches, a shape nobody makes now@10@look in the niches ~ ~
+site-z8d-16 3 ~ dark: a flat face, after two hundred paces ~ none ~ ~ none: the drift stops here ~ hand-prints in lamp-black on the face, dozens, adults and children@10@bring a light; whether the first hewers signed their work or took leave of it is not known ~ ~
+site-z8d-19 1 ~ a timber-lined well with white crust down its sides ~ ~ brine ~ the spring ~ brine, strong enough to float an egg@10@draw some ~ ~
+site-z8d-19 2 ~ seven lead pans on brick flues, crusted but whole ~ ~ brine ~ the pans: salt by the old way, if somebody feeds the flues ~ rakes, skimmers and a mould for salt loaves@10@look ~ ~
+site-z8d-19 3 ~ the last flue, clean ~ ~ fresh ash ~ the seventh flue ~ that its ash is fresh: somebody boils salt here at night and carries it out past the Company's toll@12@feel the ash ~ ~
+site-z8d-22 1 ~ the carting road's last rise, rutted in rock ~ ~ ~ the road ~ salt offerings, a pinch each, in a hollowed stone@10@look ~ ~
+site-z8d-22 2 ~ four pillars and a slab roof, the slab cracked ~ ~ ~ the canopy ~ that where the crack lets rain in, the figure's shoulder has run@10@look up ~ ~
+site-z8d-22 3 ~ features worn to a smooth oval ~ ~ ~ the figure's foot, which carters touch going out ~ a mark-tally on the pillar: recut every seventh year for six centuries@12@read the pillar; that the tally stops at S.29, the year the Company was chartered@12@read the last mark ~ ~
+site-z8d-25 1 ~ a Company fence of posts and rope, with a painted board ~ ~ ~ the fence ~ that the board gives a fine for crossing, not a warning@10@read it ~ ~
+site-z8d-25 2 ~ sheer white walls going down past sight, banded like cut bacon ~ none ~ ~ none: the drop ~ a rope of knotted sheets hanging from the house's remaining bedroom@10@look across the pit ~ ~ collapse@always
+site-z8d-25 3 ~ a kitchen and a stair, open on one side to the drop ~ none ~ ~ the kitchen: the table is laid; the stair ~ that the knotted rope is tied from inside@12@look at the knot; whether the family went down with the other half or climbed down after it is not known ~ ~ collapse@always
+site-z8d-27 1 ~ a goat path up from the town, out of sight of the offices ~ ~ ~ the path ~ a lookout's seat, with a view of the path@12@look above the path ~ ~ the Proctors, who watch the roads to the Lodge Stones and count lanterns@night
+site-z8d-27 2 ~ thirteen seats, worn, each with its tool ~ ~ ~ the ring: the seats face inward on a flat stone where a lamp stood ~ ~ the Low Lodge, though the Company forbids it@the ring@some nights ~
+site-z8d-27 3 ~ a fourteenth seat, of different stone ~ ~ ~ the seat ~ a sign cut in it, in hewers' hand@10@look; that it is northern work: the bonded hewers from Orlen were given a seat, and the Company does not know it@15@know the hand ~ ~
+site-z8d-29 1 ~ posts and wire, with the Company's seal on the gate ~ ~ ~ the gate; a watchman's brazier ~ ~ Jost Brenner, the Company's watchman, about fifty@the Assay Heap@day ~
+site-z8d-29 2 ~ three test kilns, one still ticking as it cools ~ a kiln ticking ~ hot stone ~ the kilns ~ assay trays and tongs@10@look; a book of firings, with the results cut out of every page@12@open the book ~ ~
+site-z8d-29 3 ~ fired and unfired stone, thrown together; no snow lies on it ~ ~ hot stone ~ the heap ~ that the fired pieces on top are still warm to the hand@10@touch one; how long ago they were fired is on the pages cut out of the book ~ ~
+site-z8d-31 1 ~ a path cut along the slope, kept clear of scree ~ ~ ~ the path ~ a cutting-iron on a chain@10@look ~ ~
+site-z8d-31 2 ~ strokes in fives, in bands, the oldest high up and worn faint ~ ~ ~ the face: the count of every shift worked at Halsing by free hewers ~ a master's sign at the head of each band@12@read the bands ~ ~
+site-z8d-31 3 ~ the lowest band, which stops in S.29 with a line drawn under it ~ ~ ~ the last band ~ a new count below the line, in fresh cuts@10@look; that it is in a different tally: bonds, not shifts@15@read the strokes ~ ~

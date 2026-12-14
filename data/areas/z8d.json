@@ -1,0 +1,820 @@
+{
+ "zone": "z8d",
+ "name": "Z8d · Halsing and the White Deeps",
+ "sheets": [
+  {
+   "id": "z8d-1",
+   "zone": "z8d",
+   "n": 1,
+   "name": "The carting road: from Saint-Aumere (S4)",
+   "kind": "Threshold",
+   "cell": [
+    10,
+    800
+   ],
+   "light": "where the carting road comes in from Saint-Aumere",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the threshold: the carting road (S4)"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-2",
+   "zone": "z8d",
+   "n": 2,
+   "name": "Salt-block cairns along the road",
+   "kind": "Wayside",
+   "cell": [
+    160,
+    790
+   ],
+   "light": "cairns of salt block along the carting road",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the cairns: they mark the road in snow"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-3",
+   "zone": "z8d",
+   "n": 3,
+   "name": "The Company's toll on the valley road",
+   "kind": "Hunting ground",
+   "cell": [
+    310,
+    780
+   ],
+   "light": "a bar across the valley road",
+   "sound": "voices",
+   "smell": "salt",
+   "use": [
+    "the bar: the Company's toll"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Company's men",
+     "where": "the bar",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Company's law",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8d-4",
+   "zone": "z8d",
+   "n": 4,
+   "name": "The Empty Traps",
+   "kind": "Place",
+   "cell": [
+    460,
+    770
+   ],
+   "light": "a row of small rusted traps along a wall",
+   "sound": "wind",
+   "smell": "rust",
+   "use": [
+    "the traps: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that none was ever sprung",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-5",
+   "zone": "z8d",
+   "n": 5,
+   "name": "The Company's new pumping house, steaming",
+   "kind": "Atlas place",
+   "cell": [
+    600,
+    760
+   ],
+   "light": "winding gear and stair-heads, and a pumping house steaming",
+   "sound": "the pumps",
+   "smell": "steam",
+   "use": [
+    "the Company's new pumping house",
+    "see the sheet \"Halsing and the White Deeps\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-6",
+   "zone": "z8d",
+   "n": 6,
+   "name": "Halsing town: the Company's offices, the lanes, the chapels",
+   "kind": "Atlas place",
+   "cell": [
+    760,
+    760
+   ],
+   "light": "stone and salt-block houses, chapels and bunkhouses",
+   "sound": "a town's noise",
+   "smell": "salt, smoke",
+   "use": [
+    "the town: the Company's offices, the lanes, the chapels",
+    "see the sheet \"Halsing and the White Deeps\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Ines Corrant, steward of the Deeps Company",
+     "where": "Halsing town",
+     "when": "not written"
+    },
+    {
+     "who": "Ansgar Voll, a master cutter of the Deeps, about fifty-five",
+     "where": "Halsing (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Company's law",
+     "when": "always"
+    },
+    {
+     "what": "the Proctors, in pairs, asking who was absent from a shift",
+     "when": "day"
+    }
+   ]
+  },
+  {
+   "id": "z8d-7",
+   "zone": "z8d",
+   "n": 7,
+   "name": "The bunkhouses of the bonded hewers",
+   "kind": "Atlas place",
+   "cell": [
+    760,
+    620
+   ],
+   "light": "stone and salt-block bunkhouses",
+   "sound": "voices",
+   "smell": "salt, smoke",
+   "use": [
+    "the bunkhouses, where the bonded hewers live",
+    "see the sheet \"Halsing and the White Deeps\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the bonded hewers",
+     "where": "the bunkhouses",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8d-8",
+   "zone": "z8d",
+   "n": 8,
+   "name": "The Low Lodge's Meeting Room",
+   "kind": "Place",
+   "cell": [
+    760,
+    490
+   ],
+   "light": "a plain door in a back wall",
+   "sound": "none: the door shuts without a sound",
+   "smell": "salt",
+   "use": [
+    "the door: hung with leather, as the listeners hang theirs",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the leather on the door, a sign a northerner will know",
+     "dc": 12,
+     "how": "look at how it is hung"
+    }
+   ],
+   "who": [
+    {
+     "who": "hewers of the Low Lodge",
+     "where": "the back room",
+     "when": "meeting nights"
+    },
+    {
+     "who": "Edith Brode, spokeswoman of the Low Lodge",
+     "where": "Halsing (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8d-9",
+   "zone": "z8d",
+   "n": 9,
+   "name": "The Old Pit-heads, six hundred years of winding gear",
+   "kind": "Atlas place",
+   "cell": [
+    900,
+    760
+   ],
+   "light": "winding gear and stair-heads: six hundred years of gear",
+   "sound": "the pumps",
+   "smell": "steam",
+   "use": [
+    "the Old Pit-heads",
+    "see the sheet \"Halsing and the White Deeps\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-10",
+   "zone": "z8d",
+   "n": 10,
+   "name": "The stair-heads down to the White Galleries",
+   "kind": "Threshold",
+   "cell": [
+    1040,
+    760
+   ],
+   "light": "the stair-heads at the Old Pit-heads",
+   "sound": "boots on stairs",
+   "smell": "salt",
+   "use": [
+    "the stairs: the way down to the White Galleries, which have their own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "hewers, going down",
+     "where": "the stair-heads",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8d-11",
+   "zone": "z8d",
+   "n": 11,
+   "name": "A carter's yard of salt blocks",
+   "kind": "Wayside",
+   "cell": [
+    760,
+    900
+   ],
+   "light": "a yard stacked with salt blocks, and carts",
+   "sound": "carts",
+   "smell": "salt",
+   "use": [
+    "the yard"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "carters",
+     "where": "the yard",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8d-12",
+   "zone": "z8d",
+   "n": 12,
+   "name": "The carters' and bakers' lanes",
+   "kind": "Atlas place",
+   "cell": [
+    760,
+    1040
+   ],
+   "light": "stone and salt-block houses along the lanes",
+   "sound": "a town's noise",
+   "smell": "bread, smoke",
+   "use": [
+    "the carters' and bakers' lanes",
+    "see the sheet \"Halsing and the White Deeps\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Tilde Maas, baker to the Low Lodge, about forty",
+     "where": "Halsing (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8d-13",
+   "zone": "z8d",
+   "n": 13,
+   "name": "A bonded hewer's family in a salt-block house door",
+   "kind": "Wayside",
+   "cell": [
+    680,
+    760
+   ],
+   "light": "a salt-block house with a family standing in its door",
+   "sound": "voices",
+   "smell": "salt, smoke",
+   "use": [
+    "the house"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "a bonded hewer's household",
+     "where": "the door",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8d-14",
+   "zone": "z8d",
+   "n": 14,
+   "name": "A salt-block cairn",
+   "kind": "Wayside",
+   "cell": [
+    1165,
+    545
+   ],
+   "light": "a cairn of rejected salt blocks, grey with weather, melting a little every rain",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the cairn"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-15",
+   "zone": "z8d",
+   "n": 15,
+   "name": "A carter dead under his cart",
+   "kind": "Wayside",
+   "cell": [
+    1285,
+    325
+   ],
+   "light": "a salt cart on its side, the carter under the load",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "none: he is dead",
+    "the blocks have run together over him"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-16",
+   "zone": "z8d",
+   "n": 16,
+   "name": "The First Adit",
+   "kind": "Place",
+   "cell": [
+    1410,
+    110
+   ],
+   "light": "a small dark doorway in a white scar high on the north-east slope, with steps worn to a slope leading up to it",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the adit: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-17",
+   "zone": "z8d",
+   "n": 17,
+   "name": "Halsing's steam seen from the pass",
+   "kind": "Wayside",
+   "cell": [
+    1165,
+    975
+   ],
+   "light": "a column of steam in the valley, seen from the pass",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the view: the Company's pumping house"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-18",
+   "zone": "z8d",
+   "n": 18,
+   "name": "A hewers' bench with words cut in it",
+   "kind": "Wayside",
+   "cell": [
+    1285,
+    1195
+   ],
+   "light": "a stone bench at a spring",
+   "sound": "the spring",
+   "smell": "salt",
+   "use": [
+    "the bench",
+    "the spring"
+   ],
+   "finds": [
+    {
+     "what": "the words cut in the bench, in a northern hand: WE CAME UP ALIVE",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-19",
+   "zone": "z8d",
+   "n": 19,
+   "name": "The Brine House",
+   "kind": "Place",
+   "cell": [
+    1410,
+    1410
+   ],
+   "light": "a long roofless building by a white-crusted stream in the south-east of the valley, with shallow metal pans in a row inside",
+   "sound": "the stream",
+   "smell": "brine",
+   "use": [
+    "the pans: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-20",
+   "zone": "z8d",
+   "n": 20,
+   "name": "An empty trap",
+   "kind": "Wayside",
+   "cell": [
+    145,
+    565
+   ],
+   "light": "a wire trap by a store-shed, its bait untouched and dried",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "none: salt mines never held rats, bats or beetles"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-21",
+   "zone": "z8d",
+   "n": 21,
+   "name": "White scars on the mountain",
+   "kind": "Wayside",
+   "cell": [
+    125,
+    335
+   ],
+   "light": "old quarry faces, white cuts on the grey Saltbacks",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-22",
+   "zone": "z8d",
+   "n": 22,
+   "name": "The Salt Saint",
+   "kind": "Place",
+   "cell": [
+    110,
+    110
+   ],
+   "light": "a stone canopy at the top of the north-west pass, and under it a tall pale figure worn smooth, its face nearly gone",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the figure: carters touch its foot going out",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-23",
+   "zone": "z8d",
+   "n": 23,
+   "name": "A broken winding-rope in coils",
+   "kind": "Wayside",
+   "cell": [
+    190,
+    995
+   ],
+   "light": "a hemp winding-rope as thick as a wrist, cut and left coiled",
+   "sound": "wind",
+   "smell": "old hemp",
+   "use": [
+    "the rope"
+   ],
+   "finds": [
+    {
+     "what": "that it was cut",
+     "dc": 10,
+     "how": "look at the end"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-24",
+   "zone": "z8d",
+   "n": 24,
+   "name": "A bonded hewer's mark on a rock",
+   "kind": "Wayside",
+   "cell": [
+    220,
+    1205
+   ],
+   "light": "a rock by the path",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "a hand-sign cut small on the rock, in hewers' hand",
+     "dc": 12,
+     "how": "look closely"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-25",
+   "zone": "z8d",
+   "n": 25,
+   "name": "The Crown Hole",
+   "kind": "Place",
+   "cell": [
+    250,
+    1410
+   ],
+   "light": "a round white-walled pit in the pasture south-west of the town, with half a house standing at its edge and the other half gone",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the pit: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "collapse",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8d-26",
+   "zone": "z8d",
+   "n": 26,
+   "name": "A cairn with a lamp in it",
+   "kind": "Wayside",
+   "cell": [
+    655,
+    300
+   ],
+   "light": "a cairn with a niche",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the niche"
+   ],
+   "finds": [
+    {
+     "what": "a Skerry-oil lamp, dry",
+     "dc": 10,
+     "how": "look in the niche"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-27",
+   "zone": "z8d",
+   "n": 27,
+   "name": "The Lodge Stones",
+   "kind": "Place",
+   "cell": [
+    550,
+    110
+   ],
+   "light": "a ring of stone seats on a shelf north of Halsing, looking down on the pit-heads",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the ring: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Low Lodge, though the Company forbids it",
+     "where": "the ring",
+     "when": "some nights"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Proctors, who watch the roads to the Lodge Stones and count lanterns",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "z8d-28",
+   "zone": "z8d",
+   "n": 28,
+   "name": "A Company notice on a post",
+   "kind": "Wayside",
+   "cell": [
+    865,
+    1225
+   ],
+   "light": "a printed bill on a post",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the notice"
+   ],
+   "finds": [
+    {
+     "what": "the bond terms: keep charged against wages",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-29",
+   "zone": "z8d",
+   "n": 29,
+   "name": "The Assay Heap",
+   "kind": "Place",
+   "cell": [
+    970,
+    1410
+   ],
+   "light": "a fenced heap of black rubble south of the town, with three small kilns beside it; snow lies everywhere but on the heap",
+   "sound": "a kiln ticking",
+   "smell": "hot stone",
+   "use": [
+    "the heap: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Jost Brenner, the Company's watchman, about fifty",
+     "where": "the Assay Heap",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8d-30",
+   "zone": "z8d",
+   "n": 30,
+   "name": "A sledge of timber props, abandoned",
+   "kind": "Wayside",
+   "cell": [
+    1225,
+    655
+   ],
+   "light": "a sledge of pit props left on the hill road",
+   "sound": "wind",
+   "smell": "cut timber",
+   "use": [
+    "the sledge"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-31",
+   "zone": "z8d",
+   "n": 31,
+   "name": "The Tally Face",
+   "kind": "Place",
+   "cell": [
+    1410,
+    550
+   ],
+   "light": "a white wall under an overhang on the eastern slope, hatched from top to bottom with small cut strokes",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the face: the Low Lodge keeps it clean",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8d-32",
+   "zone": "z8d",
+   "n": 32,
+   "name": "Proctors counting lanterns on the Lodge road",
+   "kind": "Hunting ground",
+   "cell": [
+    590,
+    140
+   ],
+   "light": "the Lodge road; lanterns counted on it",
+   "sound": "none",
+   "smell": "salt",
+   "use": [
+    "none: they can be lied to, bribed with Company paper, or given a name",
+    "giving one has a price the giver learns later"
+   ],
+   "finds": [
+    {
+     "what": "that they will not go down the First Adit, and nobody has asked them why",
+     "dc": 15,
+     "how": "talk to them"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Proctors, about twenty",
+     "where": "the Lodge road",
+     "when": "night"
+    },
+    {
+     "who": "Proctor Aldis Wenn, who leads them",
+     "where": "with the band",
+     "when": "not written"
+    },
+    {
+     "who": "Kasper Ruhl, second in the Proctors",
+     "where": "with the band",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Proctors, who hunt the Low Lodge under the Company's warrant",
+     "when": "always"
+    }
+   ]
+  }
+ ]
+}

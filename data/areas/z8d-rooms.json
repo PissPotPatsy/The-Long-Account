@@ -1,0 +1,906 @@
+{
+ "zone": "z8d",
+ "plans": [
+  {
+   "id": "halsing",
+   "name": "Halsing and the White Deeps",
+   "rooms": 7
+  },
+  {
+   "id": "site-z8d-4",
+   "name": "The Empty Traps",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8d-8",
+   "name": "The Low Lodge’s Meeting Room",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8d-16",
+   "name": "The First Adit",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8d-19",
+   "name": "The Brine House",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8d-22",
+   "name": "The Salt Saint",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8d-25",
+   "name": "The Crown Hole",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8d-27",
+   "name": "The Lodge Stones",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8d-29",
+   "name": "The Assay Heap",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8d-31",
+   "name": "The Tally Face",
+   "rooms": 3
+  }
+ ],
+ "sheets": [
+  {
+   "id": "halsing-1",
+   "zone": "z8d",
+   "name": "Halsing town",
+   "light": "stone and salt-block houses, chapels and bunkhouses",
+   "sound": "a town's noise",
+   "smell": "salt, smoke",
+   "use": [
+    "the town: the Company's offices, the lanes, the chapels",
+    "see the sheet \"Halsing and the White Deeps\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Ines Corrant, steward of the Deeps Company",
+     "where": "Halsing town",
+     "when": "not written"
+    },
+    {
+     "who": "Ansgar Voll, a master cutter of the Deeps, about fifty-five",
+     "where": "Halsing (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Company's law",
+     "when": "always"
+    },
+    {
+     "what": "the Proctors, in pairs, asking who was absent from a shift",
+     "when": "day"
+    }
+   ],
+   "plan": "halsing",
+   "planName": "Halsing and the White Deeps",
+   "room": "1",
+   "same_as": "z8d-6"
+  },
+  {
+   "id": "halsing-2",
+   "zone": "z8d",
+   "name": "The Old Pit-heads",
+   "light": "winding gear and stair-heads: six hundred years of gear",
+   "sound": "the pumps",
+   "smell": "steam",
+   "use": [
+    "the Old Pit-heads",
+    "see the sheet \"Halsing and the White Deeps\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "halsing",
+   "planName": "Halsing and the White Deeps",
+   "room": "2",
+   "same_as": "z8d-9"
+  },
+  {
+   "id": "halsing-3",
+   "plan": "halsing",
+   "planName": "Halsing and the White Deeps",
+   "room": "3",
+   "name": "The White Galleries",
+   "zone": "z8d",
+   "light": "lamp-lit: salt halls large enough for a church, level below level",
+   "sound": "none",
+   "smell": "salt",
+   "use": [
+    "the halls: salt",
+    "each level's last gallery is left uncut, as the landlord's share"
+   ],
+   "finds": [
+    {
+     "what": "the landlord's share, left uncut",
+     "dc": 10,
+     "how": "look at the last gallery of a level"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "collapse",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "halsing-4",
+   "plan": "halsing",
+   "planName": "Halsing and the White Deeps",
+   "room": "4",
+   "name": "The Chapel Gallery",
+   "zone": "z8d",
+   "light": "a hall carved entirely in salt, altar and saints, lit by a hundred lamps",
+   "sound": "a drip of brine",
+   "smell": "salt, lamp oil",
+   "use": [
+    "the altar",
+    "the saints"
+   ],
+   "finds": [
+    {
+     "what": "that the saints weep brine in the warm draught",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "halsing-5",
+   "plan": "halsing",
+   "planName": "Halsing and the White Deeps",
+   "room": "5",
+   "name": "The Sump",
+   "zone": "z8d",
+   "light": "dark: a broken salt floor",
+   "sound": "the pumps",
+   "smell": "wet stone",
+   "use": [
+    "the break: where the salt floor was broken in S.27",
+    "the ore workings below it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "collapse",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "halsing-6",
+   "plan": "halsing",
+   "planName": "Halsing and the White Deeps",
+   "room": "6",
+   "name": "The pumps",
+   "zone": "z8d",
+   "light": "dark: the Company's engines",
+   "sound": "the pumps",
+   "smell": "steam, oil",
+   "use": [
+    "the pumps: they keep the seam dry",
+    "break them on a Dead Calm night and the ore drowns for years"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the Company's law",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "halsing-7",
+   "plan": "halsing",
+   "planName": "Halsing and the White Deeps",
+   "room": "7",
+   "name": "The Wall",
+   "zone": "z8d",
+   "light": "dark: close-jointed stone across the seam",
+   "sound": "none",
+   "smell": "a warm draught",
+   "use": [
+    "none: the Wall",
+    "fire-setting is planned for the thaw of S.32, eleven days, as at the Slagcrown"
+   ],
+   "finds": [
+    {
+     "what": "the warm draught",
+     "dc": 10,
+     "how": "hold a hand to the joints"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-4-1",
+   "plan": "site-z8d-4",
+   "planName": "The Empty Traps",
+   "room": "1",
+   "name": "The road wall",
+   "zone": "z8d",
+   "light": "a wall along the carting road",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the wall"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-4-2",
+   "zone": "z8d",
+   "name": "The traps",
+   "light": "a row of small rusted traps along a wall",
+   "sound": "wind",
+   "smell": "rust",
+   "use": [
+    "the traps: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that none was ever sprung",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z8d-4",
+   "planName": "The Empty Traps",
+   "room": "2",
+   "same_as": "z8d-4"
+  },
+  {
+   "id": "site-z8d-4-3",
+   "plan": "site-z8d-4",
+   "planName": "The Empty Traps",
+   "room": "3",
+   "name": "The proof",
+   "zone": "z8d",
+   "light": "the row of traps, left as it is",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "none: the Company cites the empty deep as proof that Halsing is safe"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-8-1",
+   "plan": "site-z8d-8",
+   "planName": "The Low Lodge’s Meeting Room",
+   "room": "1",
+   "name": "The bunkhouses",
+   "zone": "z8d",
+   "light": "the Company's bunkhouses, in a row",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the bunkhouses"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the bonded hewers",
+     "where": "the bunkhouses",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-8-2",
+   "plan": "site-z8d-8",
+   "planName": "The Low Lodge’s Meeting Room",
+   "room": "2",
+   "name": "The back room",
+   "zone": "z8d",
+   "light": "a back room",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "the room: where the unlawful Low Lodge meets"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "hewers of the Low Lodge",
+     "where": "the back room",
+     "when": "meeting nights"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Proctors, who hunt the Low Lodge",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "site-z8d-8-3",
+   "zone": "z8d",
+   "name": "The door",
+   "light": "a plain door in a back wall",
+   "sound": "none: the door shuts without a sound",
+   "smell": "salt",
+   "use": [
+    "the door: hung with leather, as the listeners hang theirs",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the leather on the door, a sign a northerner will know",
+     "dc": 12,
+     "how": "look at how it is hung"
+    }
+   ],
+   "who": [
+    {
+     "who": "hewers of the Low Lodge",
+     "where": "the back room",
+     "when": "meeting nights"
+    },
+    {
+     "who": "Edith Brode, spokeswoman of the Low Lodge",
+     "where": "Halsing (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": [],
+   "plan": "site-z8d-8",
+   "planName": "The Low Lodge’s Meeting Room",
+   "room": "3",
+   "same_as": "z8d-8"
+  },
+  {
+   "id": "site-z8d-16-1",
+   "plan": "site-z8d-16",
+   "planName": "The First Adit",
+   "room": "1",
+   "name": "The worn steps",
+   "zone": "z8d",
+   "light": "steps cut in the rock, hollowed until they are a ramp",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the steps"
+   ],
+   "finds": [
+    {
+     "what": "a salt-sledge runner",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-16-2",
+   "plan": "site-z8d-16",
+   "planName": "The First Adit",
+   "room": "2",
+   "name": "The drift",
+   "zone": "z8d",
+   "light": "dark: a level tunnel in white salt, every pick stroke visible",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "the drift: six centuries old, and dry as a bone"
+   ],
+   "finds": [
+    {
+     "what": "lamps of fired clay in the niches, a shape nobody makes now",
+     "dc": 10,
+     "how": "look in the niches"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-16-3",
+   "plan": "site-z8d-16",
+   "planName": "The First Adit",
+   "room": "3",
+   "name": "The end",
+   "zone": "z8d",
+   "light": "dark: a flat face, after two hundred paces",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "none: the drift stops here"
+   ],
+   "finds": [
+    {
+     "what": "hand-prints in lamp-black on the face, dozens, adults and children",
+     "dc": 10,
+     "how": "bring a light",
+     "note": "whether the first hewers signed their work or took leave of it is not known"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-19-1",
+   "plan": "site-z8d-19",
+   "planName": "The Brine House",
+   "room": "1",
+   "name": "The spring",
+   "zone": "z8d",
+   "light": "a timber-lined well with white crust down its sides",
+   "sound": "as the zone",
+   "smell": "brine",
+   "use": [
+    "the spring"
+   ],
+   "finds": [
+    {
+     "what": "brine, strong enough to float an egg",
+     "dc": 10,
+     "how": "draw some"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-19-2",
+   "plan": "site-z8d-19",
+   "planName": "The Brine House",
+   "room": "2",
+   "name": "The pans",
+   "zone": "z8d",
+   "light": "seven lead pans on brick flues, crusted but whole",
+   "sound": "as the zone",
+   "smell": "brine",
+   "use": [
+    "the pans: salt by the old way, if somebody feeds the flues"
+   ],
+   "finds": [
+    {
+     "what": "rakes, skimmers and a mould for salt loaves",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-19-3",
+   "plan": "site-z8d-19",
+   "planName": "The Brine House",
+   "room": "3",
+   "name": "The seventh flue",
+   "zone": "z8d",
+   "light": "the last flue, clean",
+   "sound": "as the zone",
+   "smell": "fresh ash",
+   "use": [
+    "the seventh flue"
+   ],
+   "finds": [
+    {
+     "what": "that its ash is fresh: somebody boils salt here at night and carries it out past the Company's toll",
+     "dc": 12,
+     "how": "feel the ash"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-22-1",
+   "plan": "site-z8d-22",
+   "planName": "The Salt Saint",
+   "room": "1",
+   "name": "The pass road",
+   "zone": "z8d",
+   "light": "the carting road's last rise, rutted in rock",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the road"
+   ],
+   "finds": [
+    {
+     "what": "salt offerings, a pinch each, in a hollowed stone",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-22-2",
+   "plan": "site-z8d-22",
+   "planName": "The Salt Saint",
+   "room": "2",
+   "name": "The canopy",
+   "zone": "z8d",
+   "light": "four pillars and a slab roof, the slab cracked",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the canopy"
+   ],
+   "finds": [
+    {
+     "what": "that where the crack lets rain in, the figure's shoulder has run",
+     "dc": 10,
+     "how": "look up"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-22-3",
+   "plan": "site-z8d-22",
+   "planName": "The Salt Saint",
+   "room": "3",
+   "name": "The face",
+   "zone": "z8d",
+   "light": "features worn to a smooth oval",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the figure's foot, which carters touch going out"
+   ],
+   "finds": [
+    {
+     "what": "a mark-tally on the pillar: recut every seventh year for six centuries",
+     "dc": 12,
+     "how": "read the pillar"
+    },
+    {
+     "what": "that the tally stops at S.29, the year the Company was chartered",
+     "dc": 12,
+     "how": "read the last mark"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-25-1",
+   "plan": "site-z8d-25",
+   "planName": "The Crown Hole",
+   "room": "1",
+   "name": "The fence",
+   "zone": "z8d",
+   "light": "a Company fence of posts and rope, with a painted board",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the fence"
+   ],
+   "finds": [
+    {
+     "what": "that the board gives a fine for crossing, not a warning",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-25-2",
+   "plan": "site-z8d-25",
+   "planName": "The Crown Hole",
+   "room": "2",
+   "name": "The pit",
+   "zone": "z8d",
+   "light": "sheer white walls going down past sight, banded like cut bacon",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "none: the drop"
+   ],
+   "finds": [
+    {
+     "what": "a rope of knotted sheets hanging from the house's remaining bedroom",
+     "dc": 10,
+     "how": "look across the pit"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "collapse",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z8d-25-3",
+   "plan": "site-z8d-25",
+   "planName": "The Crown Hole",
+   "room": "3",
+   "name": "The half house",
+   "zone": "z8d",
+   "light": "a kitchen and a stair, open on one side to the drop",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "the kitchen: the table is laid",
+    "the stair"
+   ],
+   "finds": [
+    {
+     "what": "that the knotted rope is tied from inside",
+     "dc": 12,
+     "how": "look at the knot",
+     "note": "whether the family went down with the other half or climbed down after it is not known"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "collapse",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z8d-27-1",
+   "plan": "site-z8d-27",
+   "planName": "The Lodge Stones",
+   "room": "1",
+   "name": "The shelf path",
+   "zone": "z8d",
+   "light": "a goat path up from the town, out of sight of the offices",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the path"
+   ],
+   "finds": [
+    {
+     "what": "a lookout's seat, with a view of the path",
+     "dc": 12,
+     "how": "look above the path"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the Proctors, who watch the roads to the Lodge Stones and count lanterns",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "site-z8d-27-2",
+   "plan": "site-z8d-27",
+   "planName": "The Lodge Stones",
+   "room": "2",
+   "name": "The ring",
+   "zone": "z8d",
+   "light": "thirteen seats, worn, each with its tool",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the ring: the seats face inward on a flat stone where a lamp stood"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Low Lodge, though the Company forbids it",
+     "where": "the ring",
+     "when": "some nights"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-27-3",
+   "plan": "site-z8d-27",
+   "planName": "The Lodge Stones",
+   "room": "3",
+   "name": "The fourteenth seat",
+   "zone": "z8d",
+   "light": "a fourteenth seat, of different stone",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the seat"
+   ],
+   "finds": [
+    {
+     "what": "a sign cut in it, in hewers' hand",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "that it is northern work: the bonded hewers from Orlen were given a seat, and the Company does not know it",
+     "dc": 15,
+     "how": "know the hand"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-29-1",
+   "plan": "site-z8d-29",
+   "planName": "The Assay Heap",
+   "room": "1",
+   "name": "The fence",
+   "zone": "z8d",
+   "light": "posts and wire, with the Company's seal on the gate",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the gate",
+    "a watchman's brazier"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Jost Brenner, the Company's watchman, about fifty",
+     "where": "the Assay Heap",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-29-2",
+   "plan": "site-z8d-29",
+   "planName": "The Assay Heap",
+   "room": "2",
+   "name": "The kilns",
+   "zone": "z8d",
+   "light": "three test kilns, one still ticking as it cools",
+   "sound": "a kiln ticking",
+   "smell": "hot stone",
+   "use": [
+    "the kilns"
+   ],
+   "finds": [
+    {
+     "what": "assay trays and tongs",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a book of firings, with the results cut out of every page",
+     "dc": 12,
+     "how": "open the book"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-29-3",
+   "plan": "site-z8d-29",
+   "planName": "The Assay Heap",
+   "room": "3",
+   "name": "The heap",
+   "zone": "z8d",
+   "light": "fired and unfired stone, thrown together; no snow lies on it",
+   "sound": "as the zone",
+   "smell": "hot stone",
+   "use": [
+    "the heap"
+   ],
+   "finds": [
+    {
+     "what": "that the fired pieces on top are still warm to the hand",
+     "dc": 10,
+     "how": "touch one",
+     "note": "how long ago they were fired is on the pages cut out of the book"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-31-1",
+   "plan": "site-z8d-31",
+   "planName": "The Tally Face",
+   "room": "1",
+   "name": "The path",
+   "zone": "z8d",
+   "light": "a path cut along the slope, kept clear of scree",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the path"
+   ],
+   "finds": [
+    {
+     "what": "a cutting-iron on a chain",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-31-2",
+   "plan": "site-z8d-31",
+   "planName": "The Tally Face",
+   "room": "2",
+   "name": "The face",
+   "zone": "z8d",
+   "light": "strokes in fives, in bands, the oldest high up and worn faint",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the face: the count of every shift worked at Halsing by free hewers"
+   ],
+   "finds": [
+    {
+     "what": "a master's sign at the head of each band",
+     "dc": 12,
+     "how": "read the bands"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8d-31-3",
+   "plan": "site-z8d-31",
+   "planName": "The Tally Face",
+   "room": "3",
+   "name": "The last band",
+   "zone": "z8d",
+   "light": "the lowest band, which stops in S.29 with a line drawn under it",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the last band"
+   ],
+   "finds": [
+    {
+     "what": "a new count below the line, in fresh cuts",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "that it is in a different tally: bonds, not shifts",
+     "dc": 15,
+     "how": "read the strokes"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}
