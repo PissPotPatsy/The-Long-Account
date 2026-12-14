@@ -11,6 +11,7 @@ names, kinds, walks and drills are the lore's and the novel's.
 | `the-cold-and-the-dark.json`, `.md` | D4. Rest, cold, breath, light, noise and dread. | `tools/gen_rules.js` | |
 | `guests.json`, `guests.md` | Guests who fight beside the party once, not ordered (Lew Ashby so far). New, not ruled on. | by hand | 1 |
 | `the-chalk-cut.json`, `.md` | The winter's beat W10 (Lime) at the Split Kiln: bare feet, stones, the lime sump, the troll's catch, the book's cost, the yellow dog. New, not ruled on. | by hand (sitting 73) | 1 beat |
+| `the-culvert.json`, `.md` | The winter's beat W12 (The culvert) under Halwen House: the pipe, Floor and Roof as a joint act of two, the book's cost; passing over a beat not staged yet. New, not ruled on. | by hand (sitting 74) | 1 beat |
 
 ## What these decide (for the owner to rule on)
 
