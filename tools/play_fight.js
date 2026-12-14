@@ -1,9 +1,10 @@
 // Plays the Causeway test fight many times by rule, to see that it ends and how it tends to go.
-// usage: node tools/play_fight.js [fights]     (reads data/slice/causeway-fight.json)
+// usage: node tools/play_fight.js [fights] [formation]     (reads data/slice/causeway-fight.json)
 const fs = require('fs'), path = require('path');
 (async () => {
   const { Fight, makeRng } = await import(path.join(__dirname, '..', 'game', 'js', 'fight.js'));
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'slice', 'causeway-fight.json'), 'utf8'));
+  if (process.argv[3]) data.form = process.argv[3];   // file (default), wall, wedge or ring
   const N = +process.argv[2] || 400; let won = 0, lost = 0, stuck = 0, time = 0, costs = 0, hangs = 0; let sample = null;
   for (let i = 0; i < N; i++) {
     const rng = makeRng(1000 + i), f = new Fight(data, rng); let guard = 0;

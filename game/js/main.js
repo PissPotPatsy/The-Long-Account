@@ -3,7 +3,7 @@ import * as THREE from '../vendor/three.module.js';
 import { sheet, ANIM, SHEET_COLS, SHEET_ROWS } from './art.js';
 import { buildWorld, buildAsh, walkable, WALL_X, ROAD_HALF } from './world.js';
 import { Frame } from './post.js';
-import { Fight, makeRng } from './fight.js';
+import { Fight, makeRng, FORMS } from './fight.js';
 
 const PX = 0.015, $ = (id) => document.getElementById(id);
 const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
@@ -62,8 +62,8 @@ function stainTex(seedN) { const c = document.createElement('canvas'); c.width =
   x.fillStyle = '#fff'; blob(24, 24, 5 + r() * 4); for (let i = 0; i < 9; i++) { const a = r() * 6.283, d = 6 + r() * 14; blob(24 + Math.cos(a) * d, 24 + Math.sin(a) * d, 0.6 + r() * 2.6 * (1 - d / 24)); } const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; return t; }
 const stainTexes = [1, 2, 3, 4, 5, 6].map(stainTex), stains = [], stainGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); let stainN = 0;
 function stain(x, z, size, ork, grow, ang, stretch) { if (Math.abs(z) > ROAD_HALF + 0.2 && x < WALL_X - 1) return null; let m;
-  if (stains.length < 170) { m = new THREE.Mesh(stainGeo, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); root.add(m); stains.push(m); } else m = stains[stainN++ % stains.length];
-  m.material.map = stainTexes[Math.floor(Math.random() * stainTexes.length)]; m.material.opacity = 0.9; m.material.needsUpdate = true; m.userData = { size, grow: grow ? 0.12 : 1, age: 0, ork: !!ork, st: stretch || 1, rate: grow || 0.22 };
+  if (stains.length < 170) { m = new THREE.Mesh(stainGeo, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); root.add(m); stains.push(m); } else { for (let i = 0; i < stains.length; i++) { m = stains[stainN++ % stains.length]; if (!m.userData.keep) break; } }
+  m.material.map = stainTexes[Math.floor(Math.random() * stainTexes.length)]; m.material.opacity = 0.9; m.material.needsUpdate = true; m.userData = { size, grow: grow ? 0.12 : 1, age: 0, ork: !!ork, st: stretch || 1, rate: grow || 0.22, keep: size > 0.8 };
   m.position.set(x, 0.025 + stains.indexOf(m) * 0.0003, z); m.rotation.y = ang === undefined ? Math.random() * 6.283 : ang; m.scale.set(size * m.userData.grow * m.userData.st, 1, size * m.userData.grow); m.visible = true; return m; }
 // fresh blood is bright and wet; it darkens as it dries. Fast drops leave a streak along the way they flew.
 const FRESH = [new THREE.Color(0x6a0c09), new THREE.Color(0x520a0a)], DRY = [new THREE.Color(0x400908), new THREE.Color(0x340808)];
@@ -81,10 +81,10 @@ function bleed(dt) { for (let k = 0; k < N_DROPS; k++) { const d = drops[k]; if 
   dropGeo.attributes.position.needsUpdate = true; dropGeo.attributes.color.needsUpdate = true; mistGeo.attributes.position.needsUpdate = true;
   for (const m of stains) { if (!m.visible) continue; const u = m.userData; u.age += dt; if (u.grow < 1) { u.grow = Math.min(1, u.grow + dt * u.rate); const g = u.size * (0.12 + 0.88 * Math.sqrt(u.grow)); m.scale.set(g * u.st, 1, g); } const k = Math.min(1, u.age / 26), i = u.ork ? 1 : 0; m.material.color.copy(FRESH[i]).lerp(DRY[i], k); m.material.opacity = 0.92 - 0.1 * k; }
   // the badly hurt drip where they stand and where they walk
-  dripT -= dt; if (dripT <= 0 && fight) { dripT = 0.28; for (const u of [...fight.party, ...fight.enemies]) { const f = figs[u.id]; if (!f || u.down || u.hp > u.max * 0.5 || Math.random() > (u.hp <= u.max * 0.25 ? 0.6 : 0.3)) continue; const ork = f.kind.startsWith('ork'); stain(f.pos.x + f.off.x + (Math.random() - 0.5) * 0.35, f.pos.z + 0.1 + (Math.random() - 0.5) * 0.25, 0.07 + Math.random() * 0.1, ork); if (Math.random() < 0.5) spray(new THREE.Vector3(f.pos.x + f.off.x, 0.9, f.pos.z), new THREE.Vector3(0, 0, 0), 1, ork, 0, 0.2); } } }
+  dripT -= dt; if (dripT <= 0 && fight) { dripT = 0.5; for (const u of [...fight.party, ...fight.enemies]) { const f = figs[u.id]; if (!f || u.down || u.hp > u.max * 0.5 || Math.random() > (u.hp <= u.max * 0.25 ? 0.6 : 0.3)) continue; const ork = f.kind.startsWith('ork'); stain(f.pos.x + f.off.x + (Math.random() - 0.5) * 0.35, f.pos.z + 0.1 + (Math.random() - 0.5) * 0.25, 0.07 + Math.random() * 0.1, ork); if (Math.random() < 0.5) spray(new THREE.Vector3(f.pos.x + f.off.x, 0.9, f.pos.z), new THREE.Vector3(0, 0, 0), 1, ork, 0, 0.2); } } }
 // under the fallen: two pools that spread slowly and run together, never a clean round
 function pool(f) { const ork = f.kind.startsWith('ork'), x = f.pos.x + f.off.x - f.face * 0.55, z = f.pos.z + 0.12; stain(x, z, 1.3 + Math.random() * 0.4, ork, 0.1, Math.random() * 6.283, 1.25); stain(x + (Math.random() - 0.5) * 0.7, z + 0.15 + Math.random() * 0.2, 0.9 + Math.random() * 0.5, ork, 0.07, Math.random() * 6.283, 1.5); }
-function clearBlood() { for (const m of stains) m.visible = false; for (let k = 0; k < N_MIST; k++) { mistPos[k * 3 + 1] = -99; mist[k] = null; } for (let k = 0; k < N_DROPS; k++) { dropPos[k * 3 + 1] = -99; if (drops[k]) drops[k].live = false; } later.length = 0; }
+function clearBlood() { for (const m of stains) { m.visible = false; m.userData.keep = false; } for (let k = 0; k < N_MIST; k++) { mistPos[k * 3 + 1] = -99; mist[k] = null; } for (let k = 0; k < N_DROPS; k++) { dropPos[k * 3 + 1] = -99; if (drops[k]) drops[k].live = false; } later.length = 0; }
 // a blow that lands: the struck one staggers back and gives ground for a moment, then comes back to the line. Shown only.
 let stop = 0, shake = 0;
 function struck(a, b, dmg, crit) { const dir = b.pos.clone().sub(a.pos).setY(0); if (dir.lengthSq() < 0.01) dir.set(a.face, 0, 0); dir.normalize(); const ork = b.kind.startsWith('ork'), at = new THREE.Vector3(b.pos.x - dir.x * 0.15, ork ? 1.25 : 1.15, b.pos.z);
@@ -95,6 +95,14 @@ function struck(a, b, dmg, crit) { const dir = b.pos.clone().sub(a.pos).setY(0);
   stain(b.pos.x + dir.x * 0.3, b.pos.z + 0.1, 0.22 + dmg * 0.025, ork, 0.5);
   stop = crit ? 0.11 : 0.06; shake = Math.min(1, 0.35 + dmg * 0.04); }
 
+// ---- the formation: chosen on the road at any time (keys Z X C V, or the list); in a fight it is called as an order
+let form = 'file'; const formsEl = $('forms'), FKEYS = { z: 'file', x: 'wall', c: 'wedge', v: 'ring' };
+function drawForms() { if (!formsEl) return; const cur = fight ? fight.form : form; formsEl.innerHTML = '<h2>Formation</h2>' + Object.entries(FORMS).map(([k, f]) => `<button data-f="${k}" class="${k === cur ? 'on' : ''}" ${mode === 'fight' ? 'disabled' : ''}><b>${Object.keys(FKEYS).find((x) => FKEYS[x] === k).toUpperCase()}</b> ${f.name}<small>${f.says}</small><small class="suits">Suits: ${f.suits}</small></button>`).join('') + (mode === 'fight' ? '<p>In a fight, a formation is called as an order.</p>' : ''); }
+function setForm(k) { if (!FORMS[k] || mode === 'fight') return; form = k; trail.length = 0; drawForms(); }
+if (formsEl) formsEl.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b && b.dataset.f) setForm(b.dataset.f); });
+// where each of the standing party stands, for a leader at the origin facing +x: [back, side]
+const SLOTS = { file: [[0, 0], [-1.55, -0.35], [-3.1, 0.3]], wall: [[0, 0], [-0.15, -1.7], [-0.15, 1.7]], wedge: [[0.5, 0], [-0.95, -1.15], [-0.95, 1.15]], ring: [[0, 0], [-2.3, -0.1], [-1.15, 0.45]] };
+
 // ---- the ledger (HUD)
 const ledger = $('ledger'), orders = $('orders'), tell = $('tell'), note = $('note'), marks = $('marks');
 function say(text, kind) { const p = document.createElement('p'); p.textContent = text; if (kind) p.className = kind; note.prepend(p); while (note.children.length > 4) note.lastChild.remove(); }
@@ -102,7 +110,7 @@ function drawLedger() {
   if (!fight) { ledger.innerHTML = ''; return; }
   ledger.innerHTML = fight.party.map((u) => `<div class="row${u.down ? ' down' : ''}${fight.waiting === u.id ? ' ready' : ''}"><span class="nm">${u.name}</span><span class="hp">${u.down ? 'down' : u.hp + ' of ' + u.max}</span><span class="g"><i style="width:${Math.round(u.gauge)}%"></i></span><span class="st">${u.wind ? 'winding up' : u.guard ? 'guarding' : u.braced ? 'braced' : u.held ? 'holding' : ''}</span></div>`).join('');
 }
-const where = (e) => fight.flanker() === e ? 'behind you' : fight.engaged() === e ? 'in front' : e.flank === 1 ? 'going wide' : 'in the file';
+const where = (e) => fight.flanker() === e ? 'behind you' : fight.engagedAll().includes(e) ? 'in front' : e.flank === 1 ? 'going wide' : 'in the file';
 function drawOrders() {
   if (!fight || !fight.waiting || busy > 0 || queue.length) { orders.hidden = true; return; }
   const u = fight.unit(fight.waiting), ops = fight.options(u.id); orders.hidden = false;
@@ -116,8 +124,10 @@ orders.addEventListener('click', (e) => { const b = e.target.closest('button'); 
 // ---- the fight, shown: the rules hand back events, and each is played on the field in turn
 function take() { while (fight.events.length) queue.push(fight.events.shift()); }
 function layout() {
-  const fx = fight.fx, alive = fight.party.filter((u) => !u.down); alive.forEach((u, i) => { figs[u.id].home = 1; if (figs[u.id].charge) return; figs[u.id].to = new THREE.Vector3(fx - i * 1.55, 0, i === 1 ? -0.35 : i === 2 ? 0.3 : 0); });
-  let q = 0; for (const e of fight.enemies) { if (e.down) continue; const f = figs[e.id]; if (f.charge) { if (!(e.flank > 0)) q++; continue; } if (e.flank === 1) f.to = new THREE.Vector3(fx - 0.6, 0, -2.7); else if (e.flank >= 2) { f.to = new THREE.Vector3(fx - (alive.length - 1) * 1.55 - 2.1, 0, -0.4); f.home = 1; } else { const dead = fight.enemies.filter((x) => x.down && !(x.flank > 0)).length; f.to = new THREE.Vector3(fx + 2.15 + q * 1.9 - dead * 0.25, 0, (q ? (q % 2 ? -0.5 : 0.4) : 0) + [0, 1.35, -1.35][Math.min(2, dead)]); q++; } }
+  const fx = fight.fx, alive = fight.party.filter((u) => !u.down), S = SLOTS[fight.form], two = FORMS[fight.form].front === 2; alive.forEach((u, i) => { figs[u.id].home = fight.form === 'ring' && i === 1 && alive.length > 1 ? -1 : 1; if (figs[u.id].charge) return; figs[u.id].to = new THREE.Vector3(fx + S[i][0], 0, S[i][1]); });
+  let q = 0; for (const e of fight.enemies) { if (e.down) continue; const f = figs[e.id]; if (f.charge) { if (!(e.flank > 0)) q++; continue; } if (e.flank === 1) f.to = new THREE.Vector3(fx - 0.6, 0, -2.7); else if (e.flank >= 2) { const back = Math.min(...alive.map((u, i) => S[i][0])); f.to = new THREE.Vector3(fx + back - 2.1, 0, -0.4); f.home = 1; } else { const dead = fight.enemies.filter((x) => x.down && !(x.flank > 0)).length; const lone = fight.enemies.filter((x) => !x.down && !(x.flank > 0)).length < 2, ahead = fight.form === 'wedge' ? 0.5 : 0; f.home = -1;
+      if (two && q < 2 && !lone) f.to = new THREE.Vector3(fx + ahead + 2.2 - dead * 0.5, 0, q === 0 ? -1.0 : 1.0); else if (two && q >= 2) f.to = new THREE.Vector3(fx + ahead + 4.2 + (q - 2) * 1.9, 0, 0.2);
+      else f.to = new THREE.Vector3(fx + ahead + 2.15 + q * 1.9 - dead * 0.25, 0, (q ? (q % 2 ? -0.5 : 0.4) : 0) + [0, 1.35, -1.35][Math.min(2, dead)]); q++; } }
 }
 function floater(id, text, cls) { const d = document.createElement('div'); d.className = 'fl ' + (cls || ''); d.textContent = text; d.dataset.id = id; d.dataset.t0 = tNow; marks.append(d); }
 function playEvent(e) {
@@ -137,31 +147,32 @@ function playEvent(e) {
   else if (e.t === 'intent') { floater(e.id, e.text, 'intent'); busy = 0.05; }
   else if (e.t === 'joint') { say('The Hang: Rafe drops his point and takes the shield rim in both hands.', 'joint'); busy = 0.6; }
   else if (e.t === 'flank') { tell.textContent = e.text; say(e.text, 'enemy'); if (e.step === 2 && fight.unit(e.id).shield === undefined) 0; busy = 0.9; }
+  else if (e.t === 'form') { say(e.text, 'joint'); tell.textContent = FORMS[e.form].name + ': ' + FORMS[e.form].says; drawForms(); busy = 0.7; }
   else if (e.t === 'end') { endFight(e); busy = 0; }
   else if (e.text) { if (!e.quiet) say(e.text, e.t === 'cough' ? 'cough' : ''); if (/splits/.test(e.text)) figs[e.id].setSheet('ork-bare'); busy = e.quiet ? 0.05 : 0.3; }
   for (const u of fight.party) { figs[u.id].winding = !!u.wind; if (!u.wind && figs[u.id].act === 'wind') figs[u.id].act = null; }
   layout();
 }
 function startFight() {
-  mode = 'fight'; dest = null; for (const f of Object.values(figs)) f.ready = true; for (const o of Object.values(orks)) o.home = -1; fight = new Fight(data, makeRng(seed++)); fight.fx = Math.min(party.rafe.pos.x + 1, WALL_X - 7.5); take(); layout();
-  $('hint').hidden = true; say('The den has gone quiet. Then they come out of the gap.', 'enemy'); document.body.classList.add('fighting');
+  mode = 'fight'; dest = null; for (const f of Object.values(figs)) f.ready = true; for (const f of Object.values(party)) f.speed = 2.3; for (const o of Object.values(orks)) o.home = -1; fight = new Fight({ ...data, form }, makeRng(seed++)); fight.fx = Math.min(party.rafe.pos.x + 1, WALL_X - 7.5); take(); layout();
+  drawForms(); $('hint').hidden = true; say('The den has gone quiet. Then they come out of the gap.', 'enemy'); document.body.classList.add('fighting');
 }
 function endFight(e) {
   for (const f of Object.values(figs)) f.ready = false; mode = e.result; tell.classList.remove('on'); document.body.classList.remove('fighting');
   const c = $('card'); c.hidden = false;
   c.innerHTML = e.result === 'won' ? `<h1>The gap is open</h1><p class="k">What it cost</p>${e.costs.map((x) => `<p>${x}</p>`).join('')}<p class="k">What was found</p><p>${e.finds}</p><button id="again">Fight it again</button>` : `<h1>The road keeps them</h1><p>Nobody is left standing on the Causeway.</p><button id="again">Go back to the last marker</button>`;
-  $('again').onclick = reset;
+  $('again').onclick = reset; form = fight.form; drawForms();
 }
 function reset() {
   $('card').hidden = true; mode = 'walk'; for (const f of Object.values(figs)) f.ready = false; fight = null; queue = []; busy = 0; note.innerHTML = ''; marks.innerHTML = ''; tell.textContent = ''; pick = null; trail.length = 0; $('hint').hidden = false; clearBlood();
   const P = { rafe: [-2, 0.2], merrick: [-3.6, -0.3], edda: [-5.2, 0.4] }, O = { ork1: [WALL_X - 0.9, -2.6, 'ork-cleaver'], ork2: [WALL_X + 2.2, -1.4, 'ork-cleaver'], ork3: [WALL_X + 3.4, -2.9, 'ork-shield'] };
   for (const k in P) { const f = figs[k]; f.pos.set(P[k][0], 0, P[k][1]); f.to = null; f.down = false; f.act = null; f.face = 1; f.knock = null; f.aim = null; f.home = 0; f.charge = false; f.speed = f.kind.startsWith('ork') ? 2.1 : 2.3; }
   for (const k in O) { const f = figs[k]; f.pos.set(O[k][0], 0, O[k][1]); f.to = null; f.down = false; f.act = null; f.face = -1; f.knock = null; f.aim = null; f.home = 0; f.charge = false; f.speed = f.kind.startsWith('ork') ? 2.1 : 2.3; if (k === 'ork3') f.setSheet('ork-shield'); }
-  drawLedger(); drawOrders();
+  drawLedger(); drawOrders(); drawForms();
 }
 
 // ---- walking
-addEventListener('keydown', (e) => { keys[e.key.toLowerCase()] = true; if (mode === 'fight' && fight && fight.waiting && /^[1-9]$/.test(e.key)) { const b = orders.querySelectorAll('button')[+e.key - 1]; if (b) b.click(); } if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(e.key.toLowerCase())) e.preventDefault(); });
+addEventListener('keydown', (e) => { keys[e.key.toLowerCase()] = true; if (FKEYS[e.key.toLowerCase()]) setForm(FKEYS[e.key.toLowerCase()]); if (mode === 'fight' && fight && fight.waiting && /^[1-9]$/.test(e.key)) { const b = orders.querySelectorAll('button')[+e.key - 1]; if (b) b.click(); } if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(e.key.toLowerCase())) e.preventDefault(); });
 addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 const ray = new THREE.Raycaster(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0);
 canvas.addEventListener('pointerdown', (e) => { if (mode !== 'walk') return; const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (ray.ray.intersectPlane(ground, p)) { p.x = Math.max(-57, Math.min(WALL_X - 2, p.x)); if (!walkable(p.x, p.z)) p.z = Math.max(-ROAD_HALF + 0.4, Math.min(ROAD_HALF - 0.4, p.z)); dest = p; } });
@@ -171,7 +182,9 @@ function walk(dt) {
   else if (dest) L.to = dest.clone(); else L.to = null;
   const last = trail[0]; if (!last || last.distanceTo(L.pos) > 0.2) { trail.unshift(L.pos.clone()); if (trail.length > 60) trail.pop(); }
   const follow = (f, dist) => { let acc = 0; for (let i = 1; i < trail.length; i++) { acc += trail[i].distanceTo(trail[i - 1]); if (acc >= dist) { f.to = trail[i].clone(); return; } } };
-  follow(party.merrick, 1.7); follow(party.edda, 3.3);
+  if (form === 'file') { party.merrick.speed = party.edda.speed = 2.3; follow(party.merrick, 1.7); follow(party.edda, 3.3); }
+  else { const prev = trail[Math.min(trail.length - 1, 4)], hx = prev ? L.pos.x - prev.x : 1, hz = prev ? L.pos.z - prev.z : 0, n = Math.hypot(hx, hz) || 1, dx = Math.abs(hx) < 0.02 && Math.abs(hz) < 0.02 ? L.face : hx / n, dz = Math.abs(hx) < 0.02 && Math.abs(hz) < 0.02 ? 0 : hz / n;   // the others keep their places about the leader, turned the way he walks
+    [party.merrick, party.edda].forEach((f, i) => { const [b, sd] = SLOTS[form][i + 1], o = SLOTS[form][0][0], x = L.pos.x + (b - o) * dx - sd * dz, z = L.pos.z + (b - o) * dz + sd * dx; f.to = new THREE.Vector3(x, 0, walkable(x, z) ? z : Math.max(-ROAD_HALF + 0.5, Math.min(ROAD_HALF - 0.5, z))); f.speed = 2.9; }); }
   if (L.pos.x > WALL_X - 13.5 && data) startFight();
 }
 
@@ -210,8 +223,8 @@ let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000
 async function boot() {
   for (const p of ['../data/slice/causeway-fight.json', 'data/slice/causeway-fight.json']) { try { const r = await fetch(p); if (r.ok) { data = await r.json(); break; } } catch (e) { /* try the next */ } }
   if (!data) say('The fight could not be loaded: data/slice/causeway-fight.json is missing.', 'down');
-  resize(); for (let i = 0; i < 3; i++) step(0.016);
+  resize(); drawForms(); for (let i = 0; i < 3; i++) step(0.016);
   if (location.hash !== '#still') requestAnimationFrame(loop);
 }
-window.__game = { step, figs, party, get fight() { return fight; }, get mode() { return mode; }, choose, order, reset, set seed(v) { seed = v; } };
+window.__game = { step, figs, party, get fight() { return fight; }, get mode() { return mode; }, choose, order, reset, setForm, get form() { return fight ? fight.form : form; }, set seed(v) { seed = v; } };
 boot();
