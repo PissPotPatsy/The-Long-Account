@@ -1,0 +1,49 @@
+# Area books
+
+Batch B of `docs/MASTER-PLAN.md`. One book for each of the 28 zones, as data with a readable page:
+`data/books/<zone>.json` and `data/books/<zone>.md`. Read `docs/STORY-CONSTRAINTS.md` first.
+
+Everything in a book is **new work, not yet ruled on**, except what it quotes from `lore/`. The owner alone rules on
+canon.
+
+## The two parts
+
+The owner's ruling (2026-12-13): the game plays both stories, in order.
+
+- **winter**: Part One, the winter of S.30. The party is Rafe, Merrick and Edda (Aud as a guest). The zone's part of
+  the main road follows the novel's chapters set in that zone.
+- **thaw**: Part Two, a week into the thaw of S.30. A new company, starting from the ledge. The zone as the Seal
+  left it.
+
+Every beat, quest, shop and line is tagged `winter`, `thaw` or `both`.
+
+## What a book holds
+
+| Key | What it is | Rules |
+|---|---|---|
+| `lore` | The zone in one page | Only from `lore/` and the area sheets. No new history. |
+| `after_the_seal` | What is different in the thaw | Only what the novel fixes (see the constraints note) or what follows plainly from it. Each line says which. |
+| `people` | Each person: look, wants, what they know, what they sell, where they stand | Only people in `lore/people/` or the accepted additions. A new person is allowed only as a marked proposal with a reason. |
+| `road` | The zone's part of the main road, as numbered beats | Winter beats cite the novel's chapter and carry its party, encounter, tell, counter, cost and finds from the party sheet. Thaw beats are new and say so. |
+| `choices` | Player choices with two sides | Each names what is lost either way. The novel's own choice is marked as the one the book took. |
+| `quests` | Side quests, at least one for each named place | A giver, a need, steps tied to real places and finds on the area sheets (`z3-12`, `watchhouse-4`), an outcome, and a reward left as a pointer (`reward: C2`) until batch C makes the things. |
+| `shops` | Who sells what, for what | Stock by kind, prices in the country's own money as the lore gives it. No price is invented where the lore gives none: it is left as `price: not set`. |
+| `lines` | What each person says | Short. In the place's own speech. Never a speech over the dead. Beasts have no lines. |
+| `cutscenes` | Numbered beats | What is seen and heard, in order. No camera talk. |
+
+## Limits that never bend
+
+Only humans are people. Magic is small, spoken and costs warmth. No prophecy and no chosen one. The three doors stay
+shut. Nothing beyond the breach is drawn. Every fight costs something. Nothing copies another game or story.
+
+## Checks
+
+A book is built by `tools/gen_book.js` (to be written with the first book). The build fails if a quest, beat or
+line names a place, room, person or find that is not in `data/areas/`, `data/people.json`, `data/bands.json` or
+`lore/people/README.md`.
+
+## Done
+
+| Zone | Book |
+|---|---|
+| Z3 the Watchhouse and the Causeway | next |
