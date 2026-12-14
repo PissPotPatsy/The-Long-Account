@@ -45,12 +45,27 @@ const BUILD = [
   // Saint Ebbe's: one long stone box with the vestry and its oil store at the east end. The line between them and the
   // nave is not drawn, only the vestry's door in it; the wall is added along it (new).
   { plan: 'corpseway', level: 1, place: 'z3-33', room: 'corpseway-6', roof: true, addWalls: [{ floor: 0, pts: [[42, 12], [42, 24]], w: 1.6 }] },
+  // the Bell-Tender's House (Z2, M2 part one). The sheet draws the road across its foot; on the zone sheet the road runs
+  // north and south, so the sheet is laid a quarter turn (its north to the west, its east to the north), the house on
+  // the road's west side just south of the junction, where the quarry branch going east is clear of it, and set 6 m
+  // further west so the bell's frame stands on the verge where the road bends (new: the turn and the setting). The
+  // chimney smokes; the chapel is a heap with its tower's stump; the bell sits low in its frame in the yard.
+  { plan: 'bell-tender', level: 0, place: 'z2-20', room: 'bell-tender-3', yard: 'bell-tender-2', roof: true, turn: -1, anchor: [54, 34], shift: [-6, 0] },
+  // Darnel Cross (Z2): the inn on its corner of the crossroads, as drawn, the sheet's crossing set on the Bell Road where
+  // the drove road leaves it (new: the setting). Its wall height is not given; 3 m by the rule.
+  { plan: 'darnel-cross', level: 0, place: 'z2-33', room: 'darnel-cross-2', yard: 'darnel-cross-4', roof: true, anchor: [29, 21] },
 ];
+// a sheet laid a quarter turn (a turn, never a mirror): turn 1 puts its north to the east, turn -1 its north to the west
+const turnPt = (L, t, q) => t === 1 ? [+(L.h - q[1]).toFixed(3), +q[0].toFixed(3)] : [+q[1].toFixed(3), +(L.w - q[0]).toFixed(3)];
+function turnSheet(L, t) { const T = (q) => turnPt(L, t, q), TR = (r) => t === 1 ? [+(L.h - r[1] - r[3]).toFixed(3), r[0], r[3], r[2]] : [r[1], +(L.w - r[0] - r[2]).toFixed(3), r[3], r[2]];
+  return { ...L, w: L.h, h: L.w, areas: (L.areas || []).map((a) => ({ ...a, ...(a.r ? { r: TR(a.r) } : {}), ...(a.lab ? { lab: T(a.lab) } : {}), ...(a.p ? { p: a.p.map(T) } : {}), ...(a.c ? { c: [...T(a.c), a.c[2]] } : {}) })),
+    walls: (L.walls || []).map((w) => ({ ...w, pts: w.pts.map(T) })), doors: (L.doors || []).map((d) => ({ ...d, at: T(d.at), o: d.o === 'v' ? undefined : 'v' })),
+    marks: (L.marks || []).map((m) => ({ ...m, ...(m.at ? { at: T(m.at) } : {}), ...(m.r ? { r: TR(m.r) } : {}) })), routes: (L.routes || []).map((r) => ({ ...r, pts: r.pts.map(T) })), text: (L.text || []).map((t) => ({ ...t, at: T(t.at) })) }; }
 const WIDTH = { road: 5.0, track: 1.8 };
 const nearestWay = (p) => { let best = null; for (const r of routes) { if (r.kind === 'listen') continue; for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i], dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)), q = [a[0] + t * dx, a[1] + t * dy], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (!best || d < best.d) best = { d, q, kind: r.kind, route: r.id }; } } return best; };
 const buildings = [];
 for (const B of BUILD.filter((x) => places.some((p) => p.id === x.place))) {
-  const P = window.PLANS.find((x) => x.id === B.plan), L = P.levels[B.level], place = places.find((x) => x.id === B.place);
+  const P = window.PLANS.find((x) => x.id === B.plan), L = B.turn ? turnSheet(P.levels[B.level], B.turn) : P.levels[B.level], place = places.find((x) => x.id === B.place);
   const sq = /1 square = ([\d.]+) m/.exec(L.note || ''); const u = L.unit || (sq ? +sq[1] / (L.gridStep || 1) : 1);
   const fl = B.floors || [[0, 0]], f0 = fl[0];
   // the footprint: the first floor's box (a floored sheet), else the first wall drawn
@@ -80,7 +95,8 @@ for (const B of BUILD.filter((x) => places.some((p) => p.id === x.place))) {
     if (on && g.outer) d.outer = true; }
   // where it stands
   let at, mode, way = nearestWay(place.at);
-  if (B.astride && street) {             // the street's middle on the way's line
+  if (B.anchor) { const A = M(B.turn ? turnPt(P.levels[B.level], B.turn, B.anchor) : B.anchor, 0), sh = B.shift || [0, 0]; at = [+(way.q[0] - A[0] + sh[0]).toFixed(2), +(way.q[1] - A[1] + sh[1]).toFixed(2)]; mode = 'the sheet\'s ' + (B.turn ? 'junction' : 'crossing') + ' on the ' + way.kind + ', the sheet ' + (B.turn ? 'a quarter turn' : 'as drawn'); }
+  else if (B.astride && street) {             // the street's middle on the way's line
     const sc = M([street.r[0] + street.r[2] / 2, street.r[1] + street.r[3] / 2], 0); at = [+(way.q[0] - sc[0]).toFixed(2), +(way.q[1] - sc[1]).toFixed(2)]; mode = 'astride its ' + way.kind; }
   else if (way.d > 40) { at = [place.at[0], place.at[1]]; mode = 'at its own cell, ' + Math.round(way.d) + ' m from any way'; }
   else { const main = doors.find((d) => d.outer && d.kind === 'door') || doors.find((d) => d.outer && d.floor === 0) || doors.find((d) => d.outer);
@@ -93,6 +109,7 @@ for (const B of BUILD.filter((x) => places.some((p) => p.id === x.place))) {
     main_door: doors.find((d) => d.outer && d.kind === 'door') || null, faces: way.route,
     walls: segs, doors,
     areas: (L.areas || []).map((a) => { const q = a.r ? [a.r[0], a.r[1]] : a.c ? a.c : a.p ? a.p[0] : [0, 0], k = ptFloor(q); return { z: a.z || null, floor: k, room: a.z ? P.id + '-' + a.z : null, k: a.k, name: a.n || (a.z ? keyOf(a.z).n : null), ...area(a, k) }; }),
+    turned: !!B.turn, outside: (L.areas || []).filter((a) => (a.k === 'ruin' || a.k === 'rock' || a.k === 'yard' || (a.k === 'room' && a.noz)) && a.r).map((a) => ({ k: a.k, z: a.z || null, cells: a.cells || null, ...area(a, 0) })),
     marks: (L.marks || []).map((m) => { const q = m.at || (m.r ? [m.r[0], m.r[1]] : [0, 0]), k = ptFloor(q); return { t: m.t, floor: k, label: m.label || null, s: m.s || 1, ...(m.at ? { at: M(m.at, k) } : {}), ...(m.r ? { rect: [M([m.r[0], m.r[1]], k), M([m.r[0] + m.r[2], m.r[1] + m.r[3]], k)] } : {}) }; }),
     text: (L.text || []).map((t) => ({ at: M(t.at), floor: ptFloor(t.at), s: t.s })),
     fabric: { materials: fab.Materials || '', built, inside: fab.Inside || '', outside: fab.Outside || '', colours: fab.Colours || '' },

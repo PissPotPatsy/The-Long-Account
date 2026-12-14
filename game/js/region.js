@@ -57,9 +57,9 @@ class Fig {
 let R = null, segs = [];
 const noise = (x, z) => { const s = Math.sin(x * 0.021 + Math.sin(z * 0.017) * 1.7) + Math.sin(z * 0.027 + Math.sin(x * 0.013) * 2.1) + Math.sin((x + z) * 0.061) * 0.5; return s / 2.5; };
 function nearWay(x, z) {       // distance to the nearest road or track, and which kind
-  let best = 1e9, kind = null;
-  for (const s of segs) { const dx = s.bx - s.ax, dz = s.bz - s.az, t = Math.max(0, Math.min(1, ((x - s.ax) * dx + (z - s.az) * dz) / s.L2)), d = Math.hypot(x - s.ax - t * dx, z - s.az - t * dz); if (d < best) { best = d; kind = s.kind; } }
-  return { d: best, kind };
+  let best = 1e9, kind = null, qx = x, qz = z;
+  for (const s of segs) { const dx = s.bx - s.ax, dz = s.bz - s.az, t = Math.max(0, Math.min(1, ((x - s.ax) * dx + (z - s.az) * dz) / s.L2)), d = Math.hypot(x - s.ax - t * dx, z - s.az - t * dz); if (d < best) { best = d; kind = s.kind; qx = s.ax + t * dx; qz = s.az + t * dz; } }
+  return { d: best, kind, qx, qz };
 }
 function nearPlace(x, z) { let best = 1e9, p = null; for (const q of R.places) { const d = Math.hypot(x - q.at[0], z - q.at[1]); if (d < best) { best = d; p = q; } } return { d: best, p }; }
 let houses = [];
@@ -70,7 +70,118 @@ function height(x, z) { const sf = siteFloor(x, z); if (sf !== null) return sf; 
   if (hs.d === 0 && b.cur > 0) return pad + b.cur * b.floor_h;      // on an upper floor
   if (b.water && hs.d > 0) { const wd = Math.hypot(hs.lx - b.water.at[0], hs.lz - b.water.at[1]); if (wd < 5) { const k = Math.min(1, Math.max(0, (5 - wd) / 3)); return pad + ((WATER_Y - 0.5) - pad) * k; } }      // the culvert's arch stands half in water
   const k = Math.min(1, Math.max(0, (10 - hs.d) / 4.5)); return h + (pad - h) * k; }
+// the upland (the Bell Road country and every zone that is not fen): firm ground climbing north in long grey swells,
+// the ways laid on it at an easy grade, the ground beside a way falling or rising to meet it over a few metres. New
+// and by rule: how high it climbs (52 m over the zone from south to north: "climbing all the way"), the swells'
+// size and height, and the grade of the ways.
+let COUNTRY = 'fen';
+const FEN = /^z(3|4|4b)$/;
+const upLow = (x, z) => 4 + (1 - z / (R.bounds.y[1] || 1)) * 52 + 9 * (noise(x * 0.35 + 211, z * 0.35 - 97) + 1) / 2 + 3.5 * noise(x * 1.3 + 50, z * 1.3);
+const upHigh = (x, z) => upLow(x, z) + 4.5 * noise(x * 2.6 - 300, z * 2.6 + 140) + 1.2 * noise(x * 7 + 13, z * 7 - 7) + 0.25 * noise(x * 23, z * 19);
+function upland(x, z) { const w = nearWay(x, z), half = w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2, on = upLow(w.qx, w.qz);
+  if (w.d <= half + 0.3) return on + (w.kind === 'road' ? 0.22 : 0.06); const t = Math.min(1, (w.d - half - 0.3) / 16), k = t * t * (3 - 2 * t); return on * (1 - k) + upHigh(x, z) * k; }
+// what stands in the upland, by rule and from the Bell Road's own lines: drystone walls on both sides of the road,
+// broken at every way that joins it, at every place beside it and every so often for a gate long gone, with field walls
+// running off up the slopes; sheep-turf tussocks and grey boulders; birch only where a place's own sheet names birch
+// (the drove road, the lower track's turning, the lodge in the birch), bare for the winter. New: every count, size and
+// spacing, the gaps, the field walls' lines.
+// the chapel towers of the carrying line, drawn for each "… tower" place: a square stone tower standing above the road
+// on its rise, roofless, its bell-frame showing against the sky, with the roofless chapel against its foot. Which bells
+// hang is the lore's count laid on by rule (new): four are still in their frames, wrapped (the eighth, seventh and sixth
+// here, and Edrin's at the fifth, whose frame stands in his yard); the fourth's lies broken in its yard as its sheet
+// says; the third's and second's are gone. The seventh is rung only from the foot, with a long rope, as its sheet says.
+// New: every size, the chapels' plan, the offset from the road.
+const TOWER_BELL = { eighth: 'hung', seventh: 'hung', sixth: 'hung', fourth: 'broken', third: 'gone', second: 'gone' };
+function buildTowers(sheets) {
+  const ash = document.createElement('canvas'); ash.width = ash.height = 64; { const c = ash.getContext('2d'); c.fillStyle = '#56524a'; c.fillRect(0, 0, 64, 64); let q = 9; const rr = () => (q = (q * 16807) % 2147483647) / 2147483647;      // squared rubble stone in courses, weathered grey, lichen on it
+    for (let row = 0; row < 4; row++) { let x = -(row % 2) * 9; while (x < 64) { const w = 12 + rr() * 10, k = 150 + rr() * 40; c.fillStyle = `rgb(${k},${k - 4},${k - 12})`; c.fillRect(x + 1, row * 16 + 1, w - 2, 14); for (let j = 0; j < 14; j++) { c.fillStyle = rr() < 0.5 ? 'rgba(60,58,50,0.25)' : 'rgba(210,206,190,0.2)'; c.fillRect(x + 1 + rr() * (w - 3), row * 16 + 1 + rr() * 13, 1 + rr() * 2, 1); } if (rr() < 0.3) { c.fillStyle = 'rgba(150,160,110,0.35)'; c.fillRect(x + 2 + rr() * 6, row * 16 + 3 + rr() * 6, 3 + rr() * 4, 2 + rr() * 3); } x += w; } } }
+  const stone = new THREE.MeshLambertMaterial({ map: tex(ash) }), wood = new THREE.MeshLambertMaterial({ map: tex(tile('wood', 64)), color: 0x6e5a48 }),
+    bronze = new THREE.MeshLambertMaterial({ color: 0x6f5a36, emissive: 0x120c04 }), felt = new THREE.MeshLambertMaterial({ color: 0x5a5046 }), rope = new THREE.MeshLambertMaterial({ color: 0x8a7a5a });
+  const out = [];
+  for (const p of R.places) { const m = /^The (\w+) tower/.exec(p.name); if (!m || !TOWER_BELL[m[1].toLowerCase()]) continue; const st = TOWER_BELL[m[1].toLowerCase()], sh = sheets && sheets.get(p.id);
+    const w = nearWay(p.at[0], p.at[1]); let ux = p.at[0] - w.qx, uz = p.at[1] - w.qz, L = Math.hypot(ux, uz); if (L < 1) { ux = 1; uz = 0; L = 1; } ux /= L; uz /= L;
+    const cx = w.qx + ux * 17, cz = w.qz + uz * 17, ry = Math.atan2(-ux, -uz), G = new THREE.Group(), base = Math.min(...[[-3, -3], [3, -3], [-3, 3], [3, 3]].map(([a, b]) => height(cx + a, cz + b))) - 0.3;
+    G.position.set(cx, base, cz); G.rotation.y = ry; root.add(G);
+    const box = (w2, h, d, mat, x, y, z) => { const geo = new THREE.BoxGeometry(w2, h, d); if (mat === stone) { const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) { const f = Math.floor(i / 4), across = f < 2 ? d : w2, up = f === 2 || f === 3 ? d : h; uv.setXY(i, uv.getX(i) * across / 1.6, uv.getY(i) * up / 1.6); } } const o = new THREE.Mesh(geo, mat); o.position.set(x, y, z); G.add(o); return o; };
+    const T = 4.6, H = 11.5, th = 0.7, bel = H - 3.2;
+    // the shaft, four walls with a door toward the road, slit windows; then the belfry stage, open on all four faces
+    box(T, bel, th, stone, 0, bel / 2, -T / 2 + th / 2); box(th, bel, T, stone, -T / 2 + th / 2, bel / 2, 0); box(th, bel, T, stone, T / 2 - th / 2, bel / 2, 0);
+    box((T - 1.2) / 2, bel, th, stone, -(T + 1.2) / 4, bel / 2, T / 2 - th / 2); box((T - 1.2) / 2, bel, th, stone, (T + 1.2) / 4, bel / 2, T / 2 - th / 2); box(1.2, bel - 2.4, th, stone, 0, 2.4 + (bel - 2.4) / 2, T / 2 - th / 2);
+    for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box(1.1, H - bel, 1.1, stone, a * (T / 2 - 0.55), bel + (H - bel) / 2, b * (T / 2 - 0.55));
+    for (const [a, b, rx] of [[0, -1, 0], [0, 1, 0], [-1, 0, 1], [1, 0, 1]]) { const o = box(rx ? 0.5 : T, 0.5, rx ? T : 0.5, stone, a * (T / 2 - 0.25), H - 0.25, b * (T / 2 - 0.25)); }      // the parapet course, roofless
+    for (let i = 0; i < 7; i++) { const a = i * 0.9, r2 = 0.6 + (i % 3) * 0.25; box(0.6, 0.35, 0.4, stone, Math.cos(a) * r2 * 1.6, H + 0.1 - (i % 2) * 0.2, Math.sin(a) * r2 * 1.4).rotation.y = a; }      // the roof is gone: only a few stones left on the top course
+    // the bell-frame: two oak posts and a beam across the belfry
+    box(0.3, 2.9, 0.3, wood, -1.3, bel + 1.45, 0); box(0.3, 2.9, 0.3, wood, 1.3, bel + 1.45, 0); box(3.0, 0.32, 0.36, wood, 0, bel + 2.85, 0);
+    if (st === 'hung') { const bell = new THREE.Mesh(new THREE.LatheGeometry([[0, 0.98], [0.28, 0.96], [0.42, 0.8], [0.48, 0.45], [0.62, 0.12], [0.7, 0], [0.66, -0.04]].map(([x, y]) => new THREE.Vector2(x, y)), 18), bronze); bell.position.set(0, bel + 1.65, 0); G.add(bell);
+      const tg = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), felt); tg.scale.set(1, 1.25, 1); tg.position.set(0, bel + 1.72, 0); G.add(tg);      // its tongue bound in felt
+      if (/rope/i.test(((sh && sh.use) || []).join(' '))) { const rp = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.025, bel + 1.2, 5), rope); rp.position.set(0.25, (bel + 1.2) / 2 + 0.3, 0.2); G.add(rp); } }
+    if (st === 'broken') { for (let i = 0; i < 6; i++) { const sh2 = new THREE.Mesh(new THREE.CylinderGeometry(0.62 - i * 0.04, 0.68, 0.5 + (i % 3) * 0.2, 9, 1, true, i * 1.05, 0.8 + (i % 2) * 0.5), bronze); sh2.material.side = THREE.DoubleSide; sh2.position.set(3.6 + (i % 3) * 0.9, 0.2 + (i % 2) * 0.05, 3.4 + Math.floor(i / 3) * 1.1); sh2.rotation.set(1.2 + i * 0.3, i, 0.4 * i); G.add(sh2); } }
+    // the chapel, roofless, against the tower's foot on the side away from the road
+    const cw = 6.2, cl = 10, ch = 3.4, z0 = -T / 2 - cl; box(th, ch, cl, stone, -cw / 2 + th / 2, ch / 2, z0 + cl / 2); box(th, ch, cl, stone, cw / 2 - th / 2, ch / 2, z0 + cl / 2); box(cw, ch + 1.6, th, stone, 0, (ch + 1.6) / 2, z0 + th / 2);
+    for (let i = 0; i < 9; i++) box(0.5 + (i % 3) * 0.3, 0.3, 0.4, stone, (i % 3 - 1) * 1.4, 0.15, z0 + 1.5 + i * 0.9).rotation.y = i;      // fallen roofstone in the nave
+    // what a walker cannot pass: the tower's walls (the door open) and the chapel's
+    const loc = (a, b) => [cx + a * Math.cos(ry) + b * Math.sin(ry), cz - a * Math.sin(ry) + b * Math.cos(ry)], seg = (A, B, r = 0.45) => { const [ax, az] = loc(...A), [bx, bz] = loc(...B); solid.push({ ax, az, bx, bz, r }); };
+    const h2 = T / 2 - 0.35; seg([-h2, -h2], [h2, -h2]); seg([-h2, -h2], [-h2, h2]); seg([h2, -h2], [h2, h2]); seg([-h2, h2], [-0.6, h2]); seg([0.6, h2], [h2, h2]);
+    seg([-cw / 2 + 0.35, -T / 2], [-cw / 2 + 0.35, z0]); seg([cw / 2 - 0.35, -T / 2], [cw / 2 - 0.35, z0]); seg([-cw / 2, z0 + 0.35], [cw / 2, z0 + 0.35]);
+    out.push({ place: p.id, bell: st, at: [Math.round(cx), Math.round(cz)] }); }
+  state.towers = out;
+}
+// the pale road: crushed limestone and quarry grit packed by two hundred years of iron carts, two worn ruts, the
+// crown grassed in the middle where the road has gone quiet (new: all of it, from the lore's "a pale road")
+function paleRoad() { const c = document.createElement('canvas'); c.width = 128; c.height = 256; const g = c.getContext('2d'); let q = 5; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
+  g.fillStyle = '#b9b3a4'; g.fillRect(0, 0, 128, 256);
+  for (let i = 0; i < 3200; i++) { g.fillStyle = ['#c9c3b4', '#a8a293', '#d4cfc2', '#9c9688', '#bdb5a2'][i % 5]; const x = r() * 128, y = r() * 256; g.fillRect(x, y, 1 + r() * 2.5, 1 + r() * 2.5); }
+  for (const rx of [30, 98]) { g.fillStyle = 'rgba(110,104,92,0.35)'; g.fillRect(rx - 9, 0, 18, 256); g.fillStyle = 'rgba(90,86,76,0.25)'; g.fillRect(rx - 5, 0, 10, 256); }
+  for (let i = 0; i < 260; i++) { g.strokeStyle = ['#7c7e56', '#8c8a5e', '#6c6e4c'][i % 3]; const x = 54 + r() * 20, y = r() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y - 2 - r() * 4); g.stroke(); }
+  for (let i = 0; i < 90; i++) { g.strokeStyle = ['#6e7050', '#7c7a54'][i % 2]; const x = r() < 0.5 ? r() * 8 : 120 + r() * 8, y = r() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y - 2 - r() * 4); g.stroke(); }
+  return c; }
+function buildUpland(sheets) {
+  const r = makeRng(7177), stoneM = new THREE.MeshLambertMaterial({ map: tex(tile('grit', 128)), color: 0xe2dccf });
+  const ds = document.createElement('canvas'); ds.width = 64; ds.height = 64; { const c = ds.getContext('2d'); c.fillStyle = '#2c2a26'; c.fillRect(0, 0, 64, 64); let q = 3; const rr = () => (q = (q * 16807) % 2147483647) / 2147483647;      // drystone: flat grey stones laid in courses, dark gaps, no mortar
+    for (let row = 0; row < 8; row++) { let x = -rr() * 10; while (x < 64) { const w = 6 + rr() * 11, sh = ['#9c988e', '#8a867c', '#aaa69a', '#7e7a70', '#b4b0a4'][Math.floor(rr() * 5)]; c.fillStyle = sh; c.fillRect(x + 0.7, row * 8 + 0.8, w - 1.2, 6.6); c.fillStyle = 'rgba(255,255,255,0.08)'; c.fillRect(x + 0.7, row * 8 + 0.8, w - 1.2, 1.4); x += w; } } }
+  const dryM = new THREE.MeshLambertMaterial({ map: tex(ds) });
+  const pieces = [], places = R.places.map((p) => p.at);
+  const otherWay = (x, z, rid) => segs.some((q) => q.route !== rid && (() => { const dx = q.bx - q.ax, dz = q.bz - q.az, t = Math.max(0, Math.min(1, ((x - q.ax) * dx + (z - q.az) * dz) / q.L2)); return Math.hypot(x - q.ax - t * dx, z - q.az - t * dz) < 5; })());
+  const lay = (A, B, gapEvery, rid) => { const dx = B[0] - A[0], dz = B[1] - A[1], L = Math.hypot(dx, dz); if (L < 2) return; const ux = dx / L, uz = dz / L, n = Math.round(L / 1.3), l = L / n; let run = null, next = gapEvery[0] + r() * (gapEvery[1] - gapEvery[0]);
+    const close = () => { if (run && run.b > run.a) solid.push({ ax: A[0] + ux * run.a, az: A[1] + uz * run.a, bx: A[0] + ux * run.b, bz: A[1] + uz * run.b, r: 0.32 }); run = null; };
+    for (let i = 0; i < n; i++) { const m = (i + 0.5) * l, x = A[0] + ux * m, z = A[1] + uz * m;
+      if (m > next) { next = m + 3 + gapEvery[0] + r() * (gapEvery[1] - gapEvery[0]); close(); i += 2; continue; }      // a gate long gone
+      if (places.some((p) => Math.hypot(p[0] - x, p[1] - z) < 10) || (rid !== undefined && otherWay(x, z, rid))) { close(); continue; }
+      const h = 0.95 + r() * 0.3; pieces.push([x, height(x, z), z, l + 0.04, h, 0.62, -Math.atan2(uz, ux)]); if (!run) run = { a: m - l / 2, b: m + l / 2 }; else run.b = m + l / 2; }
+    close(); };
+  for (const rt of R.routes) { if (rt.kind !== 'road') continue; const off = ROAD_W / 2 + 1.9;
+    for (let i = 1; i < rt.pts.length; i++) { const a = rt.pts[i - 1], b = rt.pts[i], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz), nx = -dz / L, nz = dx / L;
+      for (const s of [-1, 1]) lay([a[0] + nx * off * s + dx / L * 2, a[1] + nz * off * s + dz / L * 2], [b[0] + nx * off * s - dx / L * 2, b[1] + nz * off * s - dz / L * 2], [40, 80], rt.id); } }
+  // field walls running off the road walls up over the rise
+  const roads = R.routes.filter((q) => q.kind === 'road'); let fw = 0;
+  for (let k = 0; k < 400 && fw < 26; k++) { const rt = roads[Math.floor(r() * roads.length)], i = 1 + Math.floor(r() * (rt.pts.length - 1)), a = rt.pts[i - 1], b = rt.pts[i], t = r(), dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz); if (L < 60) continue;
+    const s = r() < 0.5 ? -1 : 1, nx = -dz / L * s, nz = dx / L * s, bend = (r() - 0.5) * 0.6, ux = nx * Math.cos(bend) - nz * Math.sin(bend), uz = nx * Math.sin(bend) + nz * Math.cos(bend), x0 = a[0] + dx * t + nx * (ROAD_W / 2 + 2.2), z0 = a[1] + dz * t + nz * (ROAD_W / 2 + 2.2), len = 80 + r() * 180, x1 = x0 + ux * len, z1 = z0 + uz * len;
+    if (x1 < R.bounds.x[0] - 60 || x1 > R.bounds.x[1] + 60) continue; lay([x0, z0], [x1, z1], [50, 110]); fw++; }
+  if (pieces.length) { const g = new THREE.BoxGeometry(1, 1, 1), uvs = g.attributes.uv; for (let i = 0; i < uvs.count; i++) uvs.setXY(i, uvs.getX(i) * 1.3, uvs.getY(i) * 1.0);
+    const im = new THREE.InstancedMesh(g, dryM, pieces.length), cap = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), stoneM, pieces.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), cl = new THREE.Color();
+    pieces.forEach(([x, y, z, l, h, t, ry], i) => { q.setFromEuler(e.set(0, ry, (r() - 0.5) * 0.04)); m4.compose(new THREE.Vector3(x, y + h / 2 - 0.12, z), q, new THREE.Vector3(l, h, t)); im.setMatrixAt(i, m4); const k = 0.85 + r() * 0.3; im.setColorAt(i, cl.setRGB(k, k * 0.99, k * 0.95));
+      m4.compose(new THREE.Vector3(x, y + h - 0.02, z), q, new THREE.Vector3(l, 0.22, t * 0.75)); cap.setMatrixAt(i, m4); cap.setColorAt(i, cl.setRGB(k * 0.9, k * 0.9, k * 0.86)); });      // the cope: a course of stones on edge along the top
+    for (const o of [im, cap]) { o.frustumCulled = false; root.add(o); state.surfaceOnly.push(o); } }
+  // sheep-turf tussocks and grey boulders
+  const tuft = document.createElement('canvas'); tuft.width = 32; tuft.height = 24; { const c = tuft.getContext('2d'); c.lineWidth = 1; for (let i = 0; i < 46; i++) { c.strokeStyle = ['#a89c6c', '#bcae7c', '#8a7e56', '#c8bc8e', '#6e6a4a'][i % 5]; const a = -Math.PI / 2 + (((i * 37) % 46) / 46 - 0.5) * 2.2, l = 9 + ((i * 13) % 12), bx = 16 + ((i * 7) % 7) - 3; c.beginPath(); c.moveTo(bx, 24); c.quadraticCurveTo(bx + Math.cos(a) * l * 0.5, 24 + Math.sin(a) * l * 0.6, bx + Math.cos(a) * l + (a > -1.57 ? 2 : -2), 24 + Math.sin(a) * l); c.stroke(); } }      // a tussock of winter moor grass, bleached
+  const tG = new THREE.PlaneGeometry(1.1, 0.8); tG.translate(0, 0.36, 0); const tufts = [], rocks = [], [x0, x1] = R.bounds.x, [z0, z1] = R.bounds.y;
+  const near = () => { const sg = segs[Math.floor(r() * segs.length)], t = r(), a = r() * 6.283, d = 4 + r() * r() * 90; return [sg.ax + (sg.bx - sg.ax) * t + Math.cos(a) * d, sg.az + (sg.bz - sg.az) * t + Math.sin(a) * d]; };
+  for (let i = 0; i < 26000 && tufts.length < 16000; i++) { const [x, z] = r() < 0.65 ? near() : [x0 - 60 + r() * (x1 - x0 + 120), z0 - 60 + r() * (z1 - z0 + 120)], w = nearWay(x, z); if (w.d < (w.kind === 'road' ? ROAD_W / 2 + 2.8 : TRACK_W / 2 + 0.6)) continue; tufts.push([x, height(x, z), z, 0.6 + r() * 0.9]); }
+  { const im = new THREE.InstancedMesh(tG, new THREE.MeshLambertMaterial({ map: tex(tuft), alphaTest: 0.5, side: THREE.DoubleSide }), tufts.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)); tufts.forEach((p, i) => { m4.compose(new THREE.Vector3(p[0], p[1], p[2]), q, new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); state.surfaceOnly.push(im); }
+  for (let i = 0; i < 4000 && rocks.length < 700; i++) { const [x, z] = r() < 0.5 ? near() : [x0 - 60 + r() * (x1 - x0 + 120), z0 - 60 + r() * (z1 - z0 + 120)], w = nearWay(x, z); if (w.d < (w.kind === 'road' ? ROAD_W / 2 + 3 : 2)) continue; rocks.push([x, height(x, z), z, 0.25 + r() * r() * 1.3, r() * 6]); }
+  { const im = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), stoneM, rocks.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(); rocks.forEach(([x, y, z, s, a], i) => { q.setFromEuler(e.set(a, a * 1.7, a * 0.3)); m4.compose(new THREE.Vector3(x, y + s * 0.3, z), q, new THREE.Vector3(s, s * 0.7, s * 0.9)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); state.surfaceOnly.push(im); for (const [x, , z, s] of rocks) if (s > 0.8) solid.push({ ax: x, az: z, bx: x, bz: z, r: s * 0.8 }); }
+  // birch, bare for the winter, only where a place's own sheet names birch
+  const birchAt = R.places.filter((p) => { const s = sheets && sheets.get(p.id); return /birch/i.test(p.name + ' ' + ((s && s.use) || []).join(' ')); }).map((p) => p.at), trunks = [], twigs = [];
+  for (const [bx, bz] of birchAt) for (let k = 0; k < 300 && trunks.length < birchAt.length * 70; k++) { const a = r() * 6.283, d = 6 + Math.sqrt(r()) * 46, x = bx + Math.cos(a) * d, z = bz + Math.sin(a) * d, w = nearWay(x, z); if (w.d < (w.kind === 'road' ? ROAD_W / 2 + 3 : 2.4)) continue; const h = 5 + r() * 4, y = height(x, z); trunks.push([x, y, z, h, (r() - 0.5) * 0.12]); for (let j = 0; j < 5; j++) twigs.push([x, y + h * (0.55 + j * 0.09), z, 1.0 + r() * 1.4, r() * 6.283]); solid.push({ ax: x, az: z, bx: x, bz: z, r: 0.25 }); }
+  if (trunks.length) { const bark = document.createElement('canvas'); bark.width = 8; bark.height = 32; { const c = bark.getContext('2d'); c.fillStyle = '#d9d6cc'; c.fillRect(0, 0, 8, 32); for (let i = 0; i < 14; i++) { c.fillStyle = '#2b2925'; c.fillRect((i * 3) % 8, (i * 7) % 32, 2 + (i % 3), 1); } }
+    const tg = new THREE.CylinderGeometry(0.07, 0.13, 1, 6); tg.translate(0, 0.5, 0); const im = new THREE.InstancedMesh(tg, new THREE.MeshLambertMaterial({ map: tex(bark, 1, 4) }), trunks.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+    trunks.forEach(([x, y, z, h, lean], i) => { q.setFromEuler(e.set(lean, 0, lean * 0.7)); m4.compose(new THREE.Vector3(x, y - 0.1, z), q, new THREE.Vector3(1, h, 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); state.surfaceOnly.push(im);
+    const bg = new THREE.CylinderGeometry(0.01, 0.03, 1, 4); bg.translate(0, 0.5, 0); const bm = new THREE.InstancedMesh(bg, new THREE.MeshLambertMaterial({ color: 0x3a3029 }), twigs.length);
+    twigs.forEach(([x, y, z, l, a], i) => { q.setFromEuler(e.set(Math.cos(a) * 0.8, 0, Math.sin(a) * 0.8)); m4.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(1, l, 1)); bm.setMatrixAt(i, m4); }); bm.frustumCulled = false; root.add(bm); state.surfaceOnly.push(bm); }
+  state.upland = { walls: pieces.length, fieldWalls: fw, tufts: tufts.length, rocks: rocks.length, birch: trunks.length };
+}
 function ground(x, z) {
+  if (COUNTRY === 'upland') return upland(x, z);
   let mere = null; if (site) { const lx = x - site.at[0], lz = z - site.at[1]; if (Math.abs(lx) < 60 && Math.abs(lz) < 50 && inPoly(lx / 1.12, lz / 1.12, site.ground)) return -7; const sp = spurAt(x, z); if (sp !== null) return sp; const r = Math.hypot(lx / 52, lz / 44); if (r < 2.4) mere = { deep: WATER_Y - 1.4 - (r < 1.6 ? 0 : 0), t: Math.max(0, Math.min(1, (r - 1.7) / 0.7)) }; }      // the site's island stands on its own; round it the mere is deep (its fabric: everything else is water)      // the site's island stands on its own; under it the mere is deep
   let lg = null, lk = 0; const la = lands.length ? landAt(x, z, 30) : null;
   if (la) { const { L, lx, lz } = la, f = landFloor(L, lx, lz, x, z); if (f !== null && f.only) return f.y; if (f !== null) { lg = f.y; lk = 1; }
@@ -133,7 +244,8 @@ function weatherLook(dt) {
   state.weather = n.id; state.sight = n.sight; return n.footing; }        // Edda's lamp, as on the Causeway
 
 function build(zoneData) {
-  for (const r of R.routes) if (r.kind !== 'listen') for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i]; segs.push({ ax: a[0], az: a[1], bx: b[0], bz: b[1], L2: (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, kind: r.kind }); }
+  for (const r of R.routes) if (r.kind !== 'listen') for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i]; segs.push({ ax: a[0], az: a[1], bx: b[0], bz: b[1], L2: (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, kind: r.kind, route: r.id }); }
+  COUNTRY = FEN.test(R.zone) ? 'fen' : 'upland'; state.country = COUNTRY;
   houses = R.buildings || []; if (R.sites && R.sites[0]) site = { ...R.sites[0], cur: 0, built: false };
   lands = (R.lands || []).map((L) => ({ ...L, cur: 0, floors: 1, roof: true, rooms: {}, people: [] }));
   for (const L of lands) for (const r of L.routes) for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i]; segs.push({ ax: L.at[0] + a[0], az: L.at[1] + a[1], bx: L.at[0] + b[0], bz: L.at[1] + b[1], L2: (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, kind: 'track', land: L.plan }); }      // the plan's own ways are tracks in the country
@@ -142,7 +254,9 @@ function build(zoneData) {
   // the ground, a height at every six metres, tinted by wetness and by a slow patchwork so no two fields look alike
   const g = new THREE.PlaneGeometry(nx * step, nz * step, nx, nz); g.rotateX(-Math.PI / 2); g.translate(x0 - M + nx * step / 2, 0, z0 - M + nz * step / 2);
   const pos = g.attributes.position, col = new Float32Array(pos.count * 3);
-  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i), h = height(x, z); pos.setY(i, h); const n = noise(x * 2.3 + 40, z * 2.3 - 17), wet = Math.max(0, Math.min(1, (0.05 - h) / 0.6)), v = 0.95 + n * 0.3 - wet * 0.35; col[i * 3] = v * (1 - wet * 0.1); col[i * 3 + 1] = v * (1 + n * 0.05); col[i * 3 + 2] = v * (0.96 + wet * 0.12); const tn = lands.length ? landTint(x, z) : null; if (tn) { col[i * 3] *= tn[0]; col[i * 3 + 1] *= tn[1]; col[i * 3 + 2] *= tn[2]; } }
+  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i), h = height(x, z); pos.setY(i, h); const n = noise(x * 2.3 + 40, z * 2.3 - 17), wet = COUNTRY === 'fen' ? Math.max(0, Math.min(1, (0.05 - h) / 0.6)) : 0, v = 0.95 + n * 0.3 - wet * 0.35; col[i * 3] = v * (1 - wet * 0.1); col[i * 3 + 1] = v * (1 + n * 0.05); col[i * 3 + 2] = v * (0.96 + wet * 0.12);
+    if (COUNTRY === 'upland') { const top = Math.max(0, Math.min(1, (h - upLow(x, z)) * 0.25 + 0.5)), ash = Math.max(0, noise(x * 0.9 - 30, z * 0.9 + 12)), sx = height(x + 3, z) - height(x - 3, z), sz = height(x, z + 3) - height(x, z - 3), lit = Math.max(0.55, Math.min(1.3, 1 + (-sx - sz) * 0.09)), vv = v * lit;      // hill-shade, the light from the north-west
+      col[i * 3] = vv * (0.86 + top * 0.12 + ash * 0.18); col[i * 3 + 1] = vv * (0.92 + top * 0.08 + ash * 0.1); col[i * 3 + 2] = vv * (0.8 + ash * 0.2); } const tn = lands.length ? landTint(x, z) : null; if (tn) { col[i * 3] *= tn[0]; col[i * 3 + 1] *= tn[1]; col[i * 3 + 2] *= tn[2]; } }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
   const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / 7, pos.getZ(i) / 7);
   // fen ground, drawn for this country: black peat, dead grass laid flat by the wind, standing wet in the hollows
@@ -150,16 +264,24 @@ function build(zoneData) {
     for (let i = 0; i < 2600; i++) { c.fillStyle = ['#2a271f', '#454030', '#322e24', '#4d4a34', '#26241d'][i % 5]; const x = r() * 256, y = r() * 256, w = 2 + r() * 9, h = 1 + r() * 3; c.fillRect(x, y, w, h); c.fillRect(x - 256, y, w, h); c.fillRect(x, y - 256, w, h); }
     for (let i = 0; i < 1500; i++) { c.strokeStyle = ['#6b6a40', '#585a36', '#7a744a', '#4a4c30'][i % 4]; c.lineWidth = 1; const x = r() * 256, y = r() * 256, l = 3 + r() * 7, a = -0.5 + r() * 0.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
     for (let i = 0; i < 40; i++) { c.fillStyle = '#1c1f1f'; const x = r() * 240, y = r() * 240; c.beginPath(); c.ellipse(x, y, 3 + r() * 7, 2 + r() * 3, 0, 0, 7); c.fill(); } }
+  if (COUNTRY === 'upland') { const c = gc.getContext('2d'); c.fillStyle = '#6a6a58'; c.fillRect(0, 0, 256, 256); let q = 11; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;      // upland ground, drawn for this country: short grey sheep-turf, ash in it, stone showing through
+    for (let i = 0; i < 2400; i++) { c.fillStyle = ['#76765e', '#5e5f4c', '#80806a', '#56574a', '#8a8a78'][i % 5]; const x = r() * 256, y = r() * 256; c.fillRect(x, y, 1 + r() * 3, 1 + r() * 2); }
+    for (let i = 0; i < 1800; i++) { c.strokeStyle = ['#8a8a62', '#767c54', '#98946a', '#6a6e4c'][i % 4]; c.lineWidth = 1; const x = r() * 256, y = r() * 256, l = 2 + r() * 4, a = -1.9 + r() * 0.6; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
+    for (let i = 0; i < 70; i++) { c.fillStyle = ['#8a8780', '#77746d', '#9a978f'][i % 3]; const x = r() * 250, y = r() * 250; c.beginPath(); c.ellipse(x, y, 1.5 + r() * 3, 1 + r() * 2, r() * 3, 0, 7); c.fill(); }
+  }
   { const gm = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(gc), vertexColors: true })); root.add(gm); (state.surfaceOnly = state.surfaceOnly || []).push(gm); }
   frame.water.scale.set(5, 5, 1); frame.water.position.set((x0 + x1) / 2, WATER_Y, (z0 + z1) / 2);
   // the ways: a ribbon along each drawn line. A road is paved and stands a little proud on its bank; a track is worn earth.
   const roadM = new THREE.MeshLambertMaterial({ map: tex(tile('road', 256)) }), bankM = new THREE.MeshLambertMaterial({ map: tex(tile('rubble', 128)) }), trackM = new THREE.MeshLambertMaterial({ map: tex(tile('mud', 128)), color: 0xb9a184 });
   const ribbon = (pts, w, y, mat, vScale) => { const P = [], UV = [], I = []; let run = 0;
     for (let i = 0; i < pts.length; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)]; let dx = b[0] - a[0], dz = b[1] - a[1]; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L; if (i) run += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
-      P.push(pts[i][0] - dz * w / 2, y, pts[i][1] + dx * w / 2, pts[i][0] + dz * w / 2, y, pts[i][1] - dx * w / 2); UV.push(0, run / vScale, w / vScale, run / vScale); if (i) { const k = i * 2; I.push(k - 2, k, k - 1, k - 1, k, k + 1); } }
+      const Y = typeof y === 'function' ? y(pts[i]) : y; P.push(pts[i][0] - dz * w / 2, Y, pts[i][1] + dx * w / 2, pts[i][0] + dz * w / 2, Y, pts[i][1] - dx * w / 2); UV.push(0, run / vScale, w / vScale, run / vScale); if (i) { const k = i * 2; I.push(k - 2, k, k - 1, k - 1, k, k + 1); } }
     const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); bg.setAttribute('uv', new THREE.Float32BufferAttribute(UV, 2)); bg.setIndex(I); bg.computeVertexNormals(); const m = new THREE.Mesh(bg, mat); m.material.side = THREE.DoubleSide; root.add(m); };
   const dense = (pts) => { const o = []; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 6)); for (let k = i === 1 ? 0 : 1; k <= n; k++) o.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } return o; };
-  for (const r of R.routes) { if (r.kind === 'listen') continue; const d = dense(r.pts); if (r.kind === 'road') { ribbon(d, ROAD_W + 2.4, 0.12, bankM, 2.4); ribbon(d, ROAD_W, 0.23, roadM, 4); } else ribbon(d, TRACK_W, 0.09, trackM, 2.4); }
+  if (COUNTRY === 'upland') { roadM.map = tex(paleRoad()); trackM.map = tex(paleRoad()); trackM.color.set(0xa89e88); const vergeM = new THREE.MeshLambertMaterial({ map: tex(paleRoad()), color: 0x8e8a7c }); const up = (o) => (p) => upLow(p[0], p[1]) + o;      // the pale road between its walls, laid on the hills
+    for (const r of R.routes) { if (r.kind === 'listen') continue; const d = dense(r.pts); if (r.kind === 'road') { ribbon(d, ROAD_W + 0.9, up(0.12), vergeM, 2.4); ribbon(d, ROAD_W, up(0.235), roadM, 5); } else ribbon(d, TRACK_W, up(0.075), trackM, 2.4); }
+    buildUpland(zoneData.sheets); buildTowers(zoneData.sheets); }
+  else for (const r of R.routes) { if (r.kind === 'listen') continue; const d = dense(r.pts); if (r.kind === 'road') { ribbon(d, ROAD_W + 2.4, 0.12, bankM, 2.4); ribbon(d, ROAD_W, 0.23, roadM, 4); } else ribbon(d, TRACK_W, 0.09, trackM, 2.4); }
   for (const L of lands) for (const r of L.routes) ribbon(dense(r.pts.map((q) => [L.at[0] + q[0], L.at[1] + q[1]])), TRACK_W, 0.09, trackM, 2.4);
   // reed, by rule: thick where the ground goes under water, thin along the verges, none on the ways
   const reedAreas = lands.flatMap((L) => L.areas.filter((a) => a.k === 'reed' && a.rect).map((a) => [L, a.rect]));
@@ -168,7 +290,7 @@ function build(zoneData) {
   const reedM = [1, 2, 3, 4].map((i) => new THREE.MeshLambertMaterial({ map: tex(reedTuft(i)), alphaTest: 0.5, side: THREE.DoubleSide }));
   let sd = 20261214; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const lists = [[], [], [], []];
-  let reedN = 0; for (let i = 0; i < 60000 && reedN < 20000; i++) { const [x, z] = spot(), h = height(x, z); if (h > -0.05 || h < WATER_Y - 0.5) continue; if (h < WATER_Y + 0.1 && rnd() < 0.75) continue; lists[i % 4].push([x, Math.max(h, WATER_Y), z, 0.8 + rnd() * 0.9]); reedN++; }
+  let reedN = 0; for (let i = 0; i < (COUNTRY === 'fen' ? 60000 : 0) && reedN < 20000; i++) { const [x, z] = spot(), h = height(x, z); if (h > -0.05 || h < WATER_Y - 0.5) continue; if (h < WATER_Y + 0.1 && rnd() < 0.75) continue; lists[i % 4].push([x, Math.max(h, WATER_Y), z, 0.8 + rnd() * 0.9]); reedN++; }
   lists.forEach((l, k) => { const im = new THREE.InstancedMesh(reedG, reedM[k], l.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)); l.forEach((p, i) => { m4.compose(new THREE.Vector3(p[0], p[1], p[2]), q, new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); state.surfaceOnly.push(im); });
   state.reeds = lists.flat().length;
   // more of what grows and lives in a fen, each by rule and each from the lore: sedge tussocks on the wet ground,
@@ -176,10 +298,10 @@ function build(zoneData) {
   // bestiary puts on mere, river and dead trees, standing only where a place's own sheet names them
   const sedgeC = document.createElement('canvas'); sedgeC.width = 24; sedgeC.height = 16; { const c = sedgeC.getContext('2d'); for (let i = 0; i < 26; i++) { c.fillStyle = ['#5d6238', '#4a5230', '#767a48', '#3a4127'][i % 4]; const x = 2 + (i * 7) % 20, h = 5 + (i * 5) % 10; c.fillRect(x + (i % 3) - 1, 16 - h, 1, h); } }
   const sedgeG = new THREE.PlaneGeometry(0.9, 0.6); sedgeG.translate(0, 0.28, 0); const sedge = [];
-  for (let i = 0; i < 60000 && sedge.length < 18000; i++) { const [x, z] = spot(), h = height(x, z); if (h > 0.02 || h < -0.7) continue; sedge.push([x, h, z, 0.7 + rnd() * 0.8]); }
+  for (let i = 0; i < (COUNTRY === 'fen' ? 60000 : 0) && sedge.length < 18000; i++) { const [x, z] = spot(), h = height(x, z); if (h > 0.02 || h < -0.7) continue; sedge.push([x, h, z, 0.7 + rnd() * 0.8]); }
   { const im = new THREE.InstancedMesh(sedgeG, new THREE.MeshLambertMaterial({ map: tex(sedgeC), alphaTest: 0.5, side: THREE.DoubleSide }), sedge.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)); sedge.forEach((p, i) => { m4.compose(new THREE.Vector3(p[0], p[1], p[2]), q, new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); }
   const snagM = new THREE.MeshLambertMaterial({ color: 0x1f1e1e }); let snags = 0;
-  for (let i = 0; i < 14000 && snags < 700; i++) { const [x, z] = spot(), h = height(x, z); if (h > WATER_Y - 0.1) continue; const hh = 1.6 + rnd() * 3.2, m = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.16 + rnd() * 0.1, hh, 5), snagM); m.position.set(x, WATER_Y + hh / 2 - 0.3, z); m.rotation.z = (rnd() - 0.5) * 0.35; m.rotation.x = (rnd() - 0.5) * 0.2; root.add(m); if (rnd() < 0.5) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.05, 0.9, 4), snagM); b.position.set(x + 0.3, WATER_Y + hh * 0.7, z); b.rotation.z = 1.0; root.add(b); } snags++; }
+  for (let i = 0; i < (COUNTRY === 'fen' ? 14000 : 0) && snags < 700; i++) { const [x, z] = spot(), h = height(x, z); if (h > WATER_Y - 0.1) continue; const hh = 1.6 + rnd() * 3.2, m = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.16 + rnd() * 0.1, hh, 5), snagM); m.position.set(x, WATER_Y + hh / 2 - 0.3, z); m.rotation.z = (rnd() - 0.5) * 0.35; m.rotation.x = (rnd() - 0.5) * 0.2; root.add(m); if (rnd() < 0.5) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.05, 0.9, 4), snagM); b.position.set(x + 0.3, WATER_Y + hh * 0.7, z); b.rotation.z = 1.0; root.add(b); } snags++; }
   state.sedge = sedge.length; state.snags = snags; state.herons = 0; state.heronTex = tex(heronPic());
   // the places, each at its own position, with what its sheet says is there
   const stoneM = new THREE.MeshLambertMaterial({ map: tex(tile('grit', 128)) }), woodM = new THREE.MeshLambertMaterial({ map: tex(tile('wood', 64)), color: 0x8a7460 }), dark = new THREE.MeshLambertMaterial({ color: 0x1d1b1a });
@@ -628,6 +750,7 @@ function buildLand(L, zoneData) {
     im.frustumCulled = cap.frustumCulled = false; root.add(im, cap); state.surfaceOnly.push(im, cap); }
   L.built = true; (state.lands = state.lands || []).push({ plan: L.plan, unit: L.unit, pieces: pieces.length, alleys: L.alley || 0, pens: penGates.length, spots: Object.keys(S) });
 }
+const smokeAtH = (b, x, z, y) => { for (let k = 0; k < 5; k++) { const sm = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex(), transparent: true, depthWrite: false, color: 0xcfc8be })); sm.position.set(b.at[0] + x, b.pad + y + 0.6 + k * 1.0, b.at[1] + z); sm.scale.set(1.2 + k * 0.6, 1.2 + k * 0.6, 1); sm.userData = { y0: sm.position.y, k }; root.add(sm); smoke.push(sm); } };
 let smokeT = null; const smokeTex = () => smokeT || (smokeT = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(96,92,86,0.32)'); g.addColorStop(1, 'rgba(96,92,86,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); })());
 // which of a land's rooms a point is in: the smallest drawn area holding it, else the nearest named label
 function landRoomAt(x, z) { const la = lands.length ? landAt(x, z, 6) : null; if (!la) return null; const { L, lx, lz } = la; let best = null;
@@ -816,7 +939,7 @@ function buildYard(b, box, mat, stoneCv, wood, wool, dark) {
     b.salt = box(L, 0.07, 0.025, 0.95, new THREE.MeshBasicMaterial({ color: 0xe9e5d8 }), gr.at[0] - 0.5, 0.05, gr.at[1]); b.salt.visible = false; }
 }
 function buildHouse(b, zoneData) {
-  const [ox, oz] = b.at; b.pad = b.astride ? 0.22 : PAD; b.cur = 0; b.inside = false; b.layers = []; b.cut = []; b.lights = [];
+  const [ox, oz] = b.at; b.pad = COUNTRY === 'upland' ? [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 0]].reduce((s, [a, c]) => s + ground(ox + a * b.half[0], oz + c * b.half[1]), 0) / 5 + 0.15 : b.astride ? 0.22 : PAD; b.cur = 0; b.inside = false; b.layers = []; b.cut = []; b.lights = [];
   const g = new THREE.Group(); g.position.set(ox, b.pad, oz); root.add(g); b.group = g;
   const fh = b.floor_h, top = b.floors - 1;
   for (let k = 0; k < b.floors; k++) { const L = new THREE.Group(); L.position.y = k * fh; g.add(L); b.layers.push(L); b.cut.push([]); }
@@ -875,7 +998,7 @@ function buildHouse(b, zoneData) {
   // what the plan marks, by what each mark is and what it is labelled
   const wood = mat(tile('wood', 64), 1, 1, 0x6e5a48), wool = new THREE.MeshLambertMaterial({ color: 0x6d6255 }), stoneM = mat(stoneCv, 1, 1), boneM = new THREE.MeshLambertMaterial({ color: 0xc9c1ad }), ragM = new THREE.MeshLambertMaterial({ color: 0x3d3a34 });
   const inner = (v, h) => Math.max(-h + 0.5, Math.min(h - 0.5, v)), wh = b.half[0] * 2, isWH = b.plan === 'watchhouse';
-  for (const m of b.marks) { const L = b.layers[m.floor || 0], [mx, mz] = m.at || [0, 0], inside = Math.abs(mx) < b.half[0] && Math.abs(mz) < b.half[1], X = inside ? inner(mx, b.half[0] - 0.1) : mx, Z = inside ? inner(mz, b.half[1] - 0.1) : mz;
+  for (const m of b.marks) { if (COUNTRY === 'upland' && (['well', 'pillar', 'anvil'].includes(m.t) || (m.t === 'bell' && /wrapped/i.test(m.label || '')) || (m.t === 'board' && /sign/i.test(m.label || '')))) continue; const L = b.layers[m.floor || 0], [mx, mz] = m.at || [0, 0], inside = Math.abs(mx) < b.half[0] && Math.abs(mz) < b.half[1], X = inside ? inner(mx, b.half[0] - 0.1) : mx, Z = inside ? inner(mz, b.half[1] - 0.1) : mz;
     if (m.t === 'furnace') { const r = b.areas.find((a) => a.rect && a.k === 'room' && !a.name && Math.abs((a.rect[0][0] + a.rect[1][0]) / 2 - mx) < 1.5); const [ax, az] = r ? r.rect[0] : [mx - 0.6, mz - 1], [cx, cz] = r ? r.rect[1] : [mx + 0.6, mz + 1]; const x2 = Math.min(cx, b.half[0] - 0.44), w = x2 - ax, d = cz - az;
       box(L, w, 0.45, d, stoneM, ax + w / 2, 0.225, az + d / 2); solid.push({ ax: ox + ax + w / 2, az: oz + az + 0.1, bx: ox + ax + w / 2, bz: oz + cz - 0.1, r: w / 2, k: 0, b });
       for (let i = 0; i < 7; i++) box(L, 0.28, 0.12, 0.16, new THREE.MeshLambertMaterial({ color: 0x2a1c14, emissive: 0x7a2a08, emissiveIntensity: 0.6 + (i % 3) * 0.25 }), ax + w / 2 + Math.cos(i * 2.4) * 0.22, 0.5, az + d / 2 + Math.sin(i * 2.4) * 0.3, i);
@@ -917,6 +1040,47 @@ function buildHouse(b, zoneData) {
     else if (m.t === 'grave') { const o = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x3f3a2c })); o.scale.set(0.7, 0.25, 1.1); o.position.set(mx, -0.02, mz); L.add(o); box(L, 0.42, 0.75, 0.12, mat(stoneCv, 1, 1, 0x8a8780), mx, 0.37, mz - 1.05); }
     else if (m.t === 'bell') { const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.55, 0.9, 14, 1, true), new THREE.MeshLambertMaterial({ color: 0x5b4a2e, side: THREE.DoubleSide })); bell.position.set(mx, 0.05, mz); bell.rotation.z = Math.PI / 2; L.add(bell); }      // a bell on its side, or its rim in the turf where it was buried
   }
+  // what the upland sheets draw outside a house's walls (M2): a fallen chapel as a heap with stubs of its walls, its
+  // tower's stump, the stalls along a stable yard; and the marks of the Bell Road's own: a bell low in a timber frame in
+  // its yard, its tongue bound in felt; a well with its winch; the split oak beam propped on a cart-shaft; the anvil on
+  // its block under a lean-to; the sign on its post over the cross; a chimney smoking where the fabric says so.
+  // New: every size and count here.
+  if (COUNTRY === 'upland') { const L0 = b.layers[0], stoneU = mat(stoneCv, 1, 1, 0xa8a398), fell = makeRng(b.plan.length * 71 + 5), groundAt = (x, z) => height(ox + x, oz + z) - b.pad;
+    for (const a of b.outside || []) { const [[ax, az], [cx, cz]] = a.rect, w = cx - ax, d = cz - az;
+      if (a.k === 'ruin') { for (let i = 0; i < Math.round(w * d * 0.55); i++) { const x = ax + 0.6 + fell() * (w - 1.2), z = az + 0.6 + fell() * (d - 1.2), mid = 1 - Math.hypot((x - (ax + cx) / 2) / (w / 2), (z - (az + cz) / 2) / (d / 2)) * 0.7; const o = box(L0, 0.5 + fell() * 0.6, 0.3 + fell() * 0.3, 0.4 + fell() * 0.4, stoneU, x, groundAt(x, z) + Math.max(0, mid) * 1.3 * fell(), z, fell() * 3); o.rotation.z = (fell() - 0.5) * 0.6; }
+        for (const [p, q] of [[[ax, az], [cx, az]], [[cx, az], [cx, cz]], [[cx, cz], [ax, cz]], [[ax, cz], [ax, az]]]) { const n = Math.round(Math.hypot(q[0] - p[0], q[1] - p[1]) / 1.4); for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, x = p[0] + (q[0] - p[0]) * t, z = p[1] + (q[1] - p[1]) * t, hh = Math.max(0.3, 0.4 + Math.sin(i * 1.7 + ax) * 0.9 + fell() * 1.4); box(L0, q[0] === p[0] ? 0.8 : 1.42, hh, q[0] === p[0] ? 1.42 : 0.8, stoneU, x, groundAt(x, z) + hh / 2 - 0.1, z); } }      // the stubs of the chapel's walls
+        solid.push({ ax: ox + ax + 1.2, az: oz + (az + cz) / 2, bx: ox + cx - 1.2, bz: oz + (az + cz) / 2, r: Math.min(w, d) / 2 - 0.8, k: 0, b }); }
+      if (a.k === 'rock') { const x = (ax + cx) / 2, z = (az + cz) / 2, g0 = Math.min(groundAt(ax, az), groundAt(cx, cz), groundAt(ax, cz), groundAt(cx, az)) - 0.2;      // the tower's stump: four walls broken off at different heights
+        for (const [dx, dz, lw, ld] of [[0, -d / 2 + 0.4, w, 0.8], [0, d / 2 - 0.4, w, 0.8], [-w / 2 + 0.4, 0, 0.8, d], [w / 2 - 0.4, 0, 0.8, d]]) { const n = 4; for (let i = 0; i < n; i++) { const t = (i + 0.5) / n - 0.5, hh = 1.4 + ((i * 7 + Math.round(dx + dz)) % 5) * 0.55; box(L0, lw > 1 ? lw / n + 0.02 : lw, hh, ld > 1 ? ld / n + 0.02 : ld, stoneU, x + dx + (lw > 1 ? t * lw : 0), g0 + hh / 2, z + dz + (ld > 1 ? t * ld : 0)); } }
+        solid.push({ ax: ox + x, az: oz + z, bx: ox + x, bz: oz + z, r: Math.min(w, d) / 2, k: 0, b }); }
+      if (a.k === 'room' && a.cells) { const n = a.cells, dx = w / n, roofY = 2.2;      // the stalls: a lean-to on posts, a hurdle between each stall
+        for (let i = 0; i <= n; i++) { const x = ax + i * dx, gz = groundAt(x, az); if (nearWay(ox + x, oz + cz).d < ROAD_W / 2 + 1) continue; box(L0, 0.16, roofY, 0.16, wood, x, gz + roofY / 2, cz - 0.1); box(L0, 0.16, roofY + 0.5, 0.16, wood, x, gz + (roofY + 0.5) / 2, az + 0.1); box(L0, 0.06, 1.1, d - 0.4, wood, x, gz + 0.65, (az + cz) / 2); }
+        for (let i = 0; i < n; i++) { const x = ax + (i + 0.5) * dx; if (nearWay(ox + x, oz + cz).d < ROAD_W / 2 + 1) continue; const r = box(L0, dx + 0.1, 0.08, d + 0.5, mat(tile('wood', 64), 2, 2, 0x4e4236), x, groundAt(x, (az + cz) / 2) + roofY + 0.25, (az + cz) / 2); r.rotation.x = -0.12; } } }
+    for (const m of b.marks) { const L = b.layers[m.floor || 0], [mx, mz] = m.at || [0, 0], g = m.floor ? 0 : groundAt(mx, mz) * (Math.abs(mx) > b.half[0] || Math.abs(mz) > b.half[1] ? 1 : 0);
+      if (m.t === 'bell' && /wrapped/i.test(m.label || '')) {      // low between timber supports, its tongue bound in felt
+        for (const s of [-1, 1]) { box(L, 0.24, 2.1, 0.24, wood, mx + s * 1.0, g + 1.05, mz); const br = box(L, 0.12, 1.2, 0.12, wood, mx + s * 1.25, g + 0.55, mz); br.rotation.z = s * 0.45; }
+        box(L, 2.4, 0.26, 0.3, wood, mx, g + 2.05, mz);
+        const bell = new THREE.Mesh(new THREE.LatheGeometry([[0, 0.98], [0.28, 0.96], [0.42, 0.8], [0.48, 0.45], [0.62, 0.12], [0.7, 0], [0.66, -0.04]].map(([x, y]) => new THREE.Vector2(x, y)), 18), new THREE.MeshLambertMaterial({ color: 0x6f5a36, emissive: 0x120c04 })); bell.position.set(mx, g + 0.95, mz); L.add(bell);
+        const tg = new THREE.Mesh(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshLambertMaterial({ color: 0x5a5046 })); tg.scale.set(1, 1.25, 1); tg.position.set(mx, g + 1.02, mz); L.add(tg);
+        solid.push({ ax: ox + mx - 1, az: oz + mz, bx: ox + mx + 1, bz: oz + mz, r: 0.6, k: 0, b }); m.done = true; }
+      else if (m.t === 'well') { for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; box(L, 0.5, 0.8, 0.3, stoneU, mx + Math.cos(a) * 0.85, g + 0.4, mz + Math.sin(a) * 0.85, -a + Math.PI / 2); }
+        const dk = new THREE.Mesh(new THREE.CircleGeometry(0.72, 14), dark); dk.rotation.x = -Math.PI / 2; dk.position.set(mx, g + 0.5, mz); L.add(dk);
+        for (const s of [-1, 1]) box(L, 0.14, 1.9, 0.14, wood, mx + s * 1.0, g + 0.95, mz); const ax2 = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 2.1, 8), wood); ax2.rotation.z = Math.PI / 2; ax2.position.set(mx, g + 1.6, mz); L.add(ax2);
+        solid.push({ ax: ox + mx, az: oz + mz, bx: ox + mx, bz: oz + mz, r: 1.1, k: 0, b }); m.done = true; }
+      else if (m.t === 'pillar') {      // the oak trunk split along its length, overhead, propped at one end with a cart-shaft
+        const wh2 = (b.walls.find((w) => w.outer) || { h: 3 }).h, beam = box(L, b.half[0] * 2 - 0.4, 0.55, 0.6, mat(tile('wood', 64), 8, 1, 0x7a6450), 0, wh2 - 0.4, mz); box(L, b.half[0] * 2 - 0.4, 0.04, 0.06, dark, 0, wh2 - 0.42, mz + 0.05);
+        const sh2 = box(L, 0.12, wh2 - 0.6, 0.12, mat(tile('wood', 64), 1, 3, 0x5e4c3c), mx + 2.2, (wh2 - 0.6) / 2, mz); sh2.rotation.z = 0.12; for (let i = 0; i < 8; i++) box(L, 0.1, 0.012, 0.02, dark, mx + 2.0, 0.9 + i * 0.16, mz + 0.07);      // charcoal marks with their dates, climbing
+        solid.push({ ax: ox + mx + 2.2, az: oz + mz, bx: ox + mx + 2.2, bz: oz + mz, r: 0.25, k: 0, b }); m.done = true; }
+      else if (m.t === 'anvil') { box(L, 0.5, 0.55, 0.5, wood, mx, g + 0.27, mz); box(L, 0.7, 0.22, 0.26, iron, mx, g + 0.66, mz); box(L, 0.24, 0.14, 0.2, iron, mx + 0.42, g + 0.7, mz);
+        box(L, 1.2, 0.8, 1.0, stoneU, mx - 1.8, g + 0.4, mz - 0.6); const coal = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.08, 0.6), new THREE.MeshLambertMaterial({ color: 0x2a1c14, emissive: 0x6a2406 })); coal.position.set(mx - 1.8, g + 0.84, mz - 0.6); L.add(coal);      // the forge
+        const sh3 = b.outside && b.outside.find((a) => a.k === 'room' && !a.cells) || null; solid.push({ ax: ox + mx - 1.8, az: oz + mz - 0.6, bx: ox + mx, bz: oz + mz, r: 0.6, k: 0, b }); m.done = true; }
+      else if (m.t === 'board' && /sign/i.test(m.label || '')) { const w2 = nearWay(ox + mx, oz + mz); let ux2 = ox + mx - w2.qx, uz2 = oz + mz - w2.qz; const l2 = Math.hypot(ux2, uz2) || 1; ux2 /= l2; uz2 /= l2;      // on its post at the road's edge, the arm out over the cross
+        const px = w2.qx - ox + ux2 * (ROAD_W / 2 + 0.8), pz = w2.qz - oz + uz2 * (ROAD_W / 2 + 0.8), gp = groundAt(px, pz), ry = Math.atan2(-uz2, ux2);
+        box(L, 0.24, 4.6, 0.24, wood, px, gp + 2.3, pz); const arm = box(L, 2.4, 0.16, 0.16, wood, px - ux2 * 1.1, gp + 4.3, pz - uz2 * 1.1, ry); const sg = box(L, 1.0, 0.75, 0.06, mat(tile('wood', 64), 1, 1, 0x3b3631), px - ux2 * 1.6, gp + 3.6, pz - uz2 * 1.6, ry + Math.PI / 2); sg.rotation.z = 0.06;
+        solid.push({ ax: ox + px, az: oz + pz, bx: ox + px, bz: oz + pz, r: 0.3, k: 0, b }); m.done = true; } }
+    if (/chimney/i.test((b.fabric && b.fabric.outside) || '')) { const f = b.marks.find((m) => m.t === 'fire') || { at: [0, 0] }, [fx, fz] = f.at, wallX = Math.abs(b.half[0] - Math.abs(fx)) < Math.abs(b.half[1] - Math.abs(fz)), cxm = wallX ? Math.sign(fx || 1) * b.half[0] : fx, czm = wallX ? fz : Math.sign(fz || 1) * b.half[1], wh2 = (b.walls.find((w) => w.outer) || { h: 3 }).h;
+      box(L0, 1.0, wh2 + 2.6, 1.0, stoneU, cxm, (wh2 + 2.6) / 2, czm); smokeAtH(b, cxm, czm, wh2 + 2.7); }
+    if (/moss/i.test((b.fabric && b.fabric.outside) || '') && b.roofMesh) b.roofMesh.traverse((o) => { if (o.isMesh && o.geometry.type === 'PlaneGeometry') { o.material = o.material.clone(); o.material.color.set(0x6a7a4a); } }); }      // a moss-thick roof
   for (const p of YARD_PROPS[b.yard] || []) { const L = b.layers[0], bell = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.6, 0.95, 14, 1, true), new THREE.MeshLambertMaterial({ color: 0x5b4a2e, side: THREE.DoubleSide })); bell.position.set(p.at[0], 0.35, p.at[1]); bell.rotation.z = Math.PI / 2 - 0.15; bell.rotation.y = 0.6; L.add(bell); solid.push({ ax: ox + p.at[0], az: oz + p.at[1], bx: ox + p.at[0], bz: oz + p.at[1], r: 0.5, k: 0, b }); }
   // the door itself (the Watchhouse's lies face-down by the step; a church door stands open)
   if (b.main_door && isWH) { const d = b.main_door, s = Math.sign(d.at[0]), door = box(b.layers[0], 1.0, 0.09, 1.95, mat(tile('wood', 64), 1, 2, 0x4e3f33), d.at[0] + s * 1.35, 0.05, d.at[1] - 2.3, 0.08); door.rotation.z = 0.03; }
