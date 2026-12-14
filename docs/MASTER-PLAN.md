@@ -110,10 +110,11 @@ to it; where both can be true at different times, both are kept and the time is 
   1,901 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. Approved (O32, 2026-12-14).
 - **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
   (`data/books/README.md`).
-- **Area books (B): 4 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
+- **Area books (B): 5 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
   20 road beats, 17 side quests. Z4: 18 people, 6 road beats, 31 side quests. Z4b: 18 people, 4 road beats (all
   thaw), 21 side quests. Z2 the Bell Road: 37 people, 14 road beats (9 winter: chapters 10 to 16, 22 and 23; 5
-  thaw), 5 choices, 33 side quests, 10 shops, 18 lines, 4 cutscenes. Full counts in `data/books/README.md`. New, not
+  thaw), 5 choices, 33 side quests, 10 shops, 18 lines, 4 cutscenes. Z1 the highland edge: 6 people, 9 road beats (2
+  winter: chapters 23 and 25; 7 thaw: the game's own prologue on the ledge, from the lore), 18 side quests. Full counts in `data/books/README.md`. New, not
   ruled on.
 - **Compared with the lore, 2026-12-14** (`docs/LORE-COMPARISON.md`; run again with `node tools/check_lore.js`):
   all 1,899 sheets and both books. Eleven corrections on the sheets, three in the books, two rows of the people
@@ -220,3 +221,7 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   Jude Marle, Aldith, Harne, Dack). Merrick's "twenty-seven years on the wall" restored to the Z3 book: it is the
   novel's, approved. The owner (00:06): "proceed with everything from B to G"; the Hugging Face connector shows
   connected but does not work for him; try the Adobe connector at G. Next: the Z1 book, the highland edge.
+- 2026-12-14, thirtieth sitting: **the Z1 book, the highland edge.** Coldbarrow (chapter 23) and the venting slopes
+  (chapter 25) for the winter; for the thaw, The Long Account's own prologue on the ledge, as the lore sets it out
+  step by step (the view, the errand, the way down, the asking, the carry, the look back). Next: the Z7 book, the
+  Citadels (chapters 24 and 26 to 29).
