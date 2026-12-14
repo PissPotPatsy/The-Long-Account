@@ -243,3 +243,17 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   - the field wall pushed over from uphill (z2-74);
   - the Stray Mark's spring and its stone with one mark (z2-75).
   The dead are drawn under a cloak, with no face. Naming or liming them is not played yet. **New, for the owner:** every shape, size, count and placing here, including the cross drawn as stone. Checks: routes 16/16 each, W0-W3, W10, W12 and W15 (and their lost tries), W22, lan, bank, index, play_fight 296/300, check_lore 0, check_hours agrees.
+- **Eighty-first sitting (M3 begun): Z1 the highland edge, as one walkable country.** `node tools/gen_region.js z1` writes `data/regions/z1.json`: 67 places, 11 routes (2,018 m of road, 4,408 m of track). `region.html#z1` loads it as upland country, and all 11 routes walk end to end (now in the regular checks). **The climb:** the ground starts where the Bell Road ends (56 m, Coldbarrow) and climbs 70 m north to the rim's foot (`ZRISE` in `region.js`; new, because the lore gives no heights, only that the upper road is two days of climbing). **People** stand by their sheets (10 stood). Among them: Marget Sayle at her bothy, the Bloomery Company's carriers at the Greystair fork, the Company's gate-watch at Greystair's lower gate, and the Charter's Heirs. **Props:** the generic props draw where the sheets name them. They are the bothy's fire and stack, the look-outs, cairns and caches, the tenth tower's bell, steam out of the warm ground and the Charter Stones' post. Thirteen wayside places now draw what their sheets name:
+  - the hewer half under the caps (z1-17);
+  - the Company carrier with his heat-stones (z1-33);
+  - the dead carrier with his frame (z1-58);
+  - the dead pony with its load still roped on and gone through (z1-40);
+  - the hewer's spare boots side by side on a wall (z1-41);
+  - the slag lumps (z1-45);
+  - the field wall something heavy went through (z1-46);
+  - the split boulder and troll dung (z1-47);
+  - the ogre's half-eaten kill (z1-50);
+  - the ork's dropped cleaver (z1-53);
+  - the salt-licked stones on the spoil (z1-54);
+  - the Dropping Place's heap, with a cradle, a loom frame and stove plates (z1-27).
+  The dead are drawn under cloaks, with no face. **Fixed:** "pack-straps" no longer matches the weir's "traps". **Left for the next sittings,** as lands, buildings or deeps: Z1's sixteen plans, which are the upper road, the venting slopes and the Bloom drifts, Kell Tor and its black tarn (17 rooms), Coldbarrow (8), and the twelve small sites (Marget's peat bank, the Warm Skeps, the Boiling Stone, the Slag Fall, the Warm Shieling, the Listeners' Cairn, the Downhill Den, the Dropping Place, the Ponies' Shelf, Wilmot's Fold, the Charter Stones and the Tower That Never Rang). Also left: the ledge and the bothy as Phase 1 built them; the warm ground drawn as its own (steam, still air in the hollows, the frost line); Z1's hunters (the walking bloom, the ogre, quarry-trolls, ork packs, goblins); and Z1's road beats. **New, for the owner:** the climb's figures; every prop's shape, size and count. Checks: routes z1 11/11, z2 and z3 16/16 each, W0-W3, W10, W12 and W15 (and their lost tries), W22, lan, bank, index, play_fight 296/300, check_lore 0, check_hours agrees.
