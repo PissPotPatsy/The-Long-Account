@@ -78,8 +78,9 @@ story where the game needs it; make a new public repo for the game, separate fro
   to use, 48 lines of what hunts) and **94 of 94 rooms in Z3's 13 plans** (`data/areas/z3-rooms.json`: 133 things
   to find, 172 to use). **79 of 79 places on the Z4 zone sheet** (`data/areas/z4.json`) and **83 of 83 rooms in
   Z4's 18 plans** (`data/areas/z4-rooms.json`). **57 of 57 places on the Z4b zone sheet** (`data/areas/z4b.json`) and **59 of 59 rooms
-  in Z4b's 16 plans** (`data/areas/z4b-rooms.json`). **80 of 80 places on the Z2 zone sheet** (`data/areas/z2.json`). New, not ruled on. In all: 283
-  zone places of 4 zones and 236 rooms of 3; Z2's rooms and 24 zones to go.
+  in Z4b's 16 plans** (`data/areas/z4b-rooms.json`). **80 of 80 places on the Z2 zone sheet** (`data/areas/z2.json`) and the first half of
+  Z2's rooms, **88 in 21 plans** (`data/areas/z2-rooms.json`). New, not ruled on. In all: 283 zone places and 324
+  rooms; the second half of Z2's rooms (six large plans) and 24 zones to go.
 - Five pictures of the look.
 
 ## The work, in order
@@ -91,7 +92,7 @@ story where the game needs it; make a new public repo for the game, separate fro
   (doors, levers, bells, hearths, thresholds); what can be found and how hard it is to find; who stands where at
   each time of day; what hunts and when. One zone per batch, in the order of the road below. Each zone is two
   batches: the places on its zone sheet, then the numbered rooms of its own plans (`data/areas/<zone>-rooms`).
-  The format is in `data/areas/README.md`. **Z3, Z4 and Z4b done (zone sheets and rooms). Z2: zone sheet done; rooms next.**
+  The format is in `data/areas/README.md`. **Z3, Z4 and Z4b done (zone sheets and rooms). Z2: zone sheet and half the rooms done; six large plans next.**
 
 **B. An area book for each of the 28 zones**: its lore in one page; its characters; its part of the main road; side
 quests (at least one for each named place); shops with stock and prices; every person's lines; cutscenes as numbered
@@ -148,3 +149,4 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-13, seventh sitting: A2 for Z4b's zone sheet done (57 sheets). Next: the rooms of Z4b's plans, then Z2.
 - 2026-12-13, eighth sitting: A2 for the 59 rooms of Z4b's 16 plans done. Next: Z2's zone sheet, then its rooms.
 - 2026-12-13, ninth sitting: A2 for Z2's zone sheet done (80 sheets). Next: the rooms of Z2's plans (a large set: split in two if over 90), then Z1.
+- 2026-12-13, tenth sitting: A2 for 88 rooms in 21 of Z2's plans done. Next: Z2's six large plans (same src file), then Z1.

@@ -1,0 +1,90 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# plan room = z2-N   means: the same place as that one on the zone sheet
+saint-veys-fold 1 ~ a gate in a long wall ~ the road's wind ~ wet stone ~ the gate: knock, and wait in the road ~ ~ ~
+saint-veys-fold 2 ~ a cobbled court; dark after dusk ~ quiet, after dark ~ wet cobble, smoke ~ the court: the Fold's ground, crossed by leave ~ ~ ~
+saint-veys-fold 3 ~ a timber-roofed room of bed frames, with a painted sky overhead ~ low talk; a broken stove ticking ~ cold iron, damp wool ~ the dormitory: bed frames, and a roof; the stove is broken ~ what the endowment is@15@ask Brother Coll Hathe; he may not say ~ Brother Coll Hathe and two hired escorts@the front dormitory@always ~
+saint-veys-fold 4 ~ a doorway closed with dressed stone ~ none ~ mortar ~ none: the chapel is behind it, and it is walled ~ that the stone is dressed and laid with care@12@look at the joints ~ ~
+saint-veys-fold 5 ~ dark stone corridors behind doors packed with rubble ~ breath; something shifting ~ ork, salt ~ none: the doors are packed with rubble for a reason ~ salt-licked walls@12@through a gap; the plunder pile, which came from the north@15@through a gap ~ ~ an ork pack@always
+saint-veys-fold 6 ~ three small stone rooms along the side wall; a fire in each ~ work at a bench ~ smoke, hot metal, bone dust ~ the Fold's houses: they trade iron, salt and leather for repaired metal, bone work and dry fuel ~ repaired metal, bone work, dry fuel@10@by trade ~ the Fold's people@the houses@always ~
+roofed-mile 1 = z2-15
+roofed-mile 2 ~ a recess between each pair of piers ~ the whistle ~ old dung ~ the recesses: a place to stand out of the road; nothing to lean on ~ old dung, a split bowl@10@look; a pack saddle mended with copper wire, and its buckles@12@search the recess ~ ~ the gallery-crawler above@always
+roofed-mile 3 = z2-14
+roofed-mile 4 = z2-11
+roofed-mile 5 = z2-13
+roofed-mile 6 = z2-12
+roofed-mile 7 ~ dark: the stretch where neither mouth shows ~ the whistle, and a dry rustle overhead ~ dust ~ none: carry no flame here ~ ash-moths in their thousands@10@they come to any flame ~ ~ ash-moths@at any flame; the gallery-crawler@always
+roofed-mile 8 = z2-10
+roofed-mile 9 ~ open slope above the roof; nothing to put at your back ~ wind; pads on turf ~ heather ~ the sheep-track detour: exposed, and not safe for a loaded cart ~ whether anything moves under the arches below@12@look down the hill ~ ~ Greymaw, a pack of four to nine@always
+split-kiln 1 ~ a yard of cottages, everything pale ~ a cart; a child ~ lime ~ the yard: trade, by day ~ ~ three households, white to the eyebrows@the cottages@always; a fuel driver whose child sleeps under the seat@the yard@some days ~
+split-kiln 2 ~ a squat stone tower; its firemouth roars red at night ~ the firemouth ~ hot lime ~ the working kiln: lime is made here, for graves and chimneys ~ sacks of Lime@10@by trade; a lime-burner's long rake@10@by the firemouth ~ the households@the kiln@night ~
+split-kiln 3 ~ a tower split open, cold; daylight down the crack ~ wind in the crack ~ cold lime ~ the crack: you can walk into it and look up ~ the dead man's tools, a draw-hook and a pair of leather gauntlets, which nobody here will touch@10@inside the crack ~ ~
+split-kiln 4 ~ dim; stacked fuel ~ none ~ charcoal, peat ~ the fuel shed: fuel, bought with stone ~ ~ ~
+split-kiln 5 ~ a white face with ledges; a flooded sump at its foot ~ none; keep it so ~ chalk dust ~ the ledges: a climb; the sump ~ sea-shells in the chalk@10@look at the face ~ ~ the blind quarry-troll, on its shelf@always
+hollowmere-dam 1 ~ a paved way between two low parapets, straight as a rule ~ wind ~ wet stone ~ the dam road: open, and the wind is the hazard; mile-marks cut for the dam's own length ~ the mile-marks@10@the parapet ~ ~
+hollowmere-dam 2 ~ a tall narrow house astride the dam, with one great door ~ water under the floor ~ wet iron ~ the sluice-house: its key hangs in the warden's house, not here ~ that the door is locked@10@try it ~ ~
+hollowmere-dam 3 ~ a square stone house with a walled garden, at the dam's east end ~ a fire; argument, some evenings ~ wood smoke ~ the warden's house: the sluice-key and the warden's book are kept here; dry stores ~ the warden's book, which says when to open@12@ask the warden ~ Jessamy Hesketh, the dam-warden@the house@always; her sons Reuben and Luke@the house@night ~
+hollowmere-dam 4 ~ a dark wet streak down the dam's foot; a stream where there should be dry grass ~ running water ~ cold water ~ a sign: the weep ~ that the water is colder than the lake@12@a hand in each ~ ~
+hollowmere-dam 5 ~ a tower top standing out of the lake, a hand above the water ~ water on stone ~ cold water ~ the tower top: a mooring; the village is below ~ the drowned church's plate@18@only by diving ~ ~ glass-pike in the lake@always
+hollowmere-dam 6 = z2-29
+darnel-cross 1 ~ two roads crossing under a creaking sign ~ the sign ~ wet stone ~ the crossroads: road news is traded here, and it lowers every price ~ ~ ~
+darnel-cross 2 ~ a long room hung with blankets on lines; one fire ~ seven households in one room ~ smoke, wool, cooking ~ the common room: a pot and a bed-roll for each household; a place by the fire, by their leave ~ ~ seven households, about thirty people@the common room@always ~ a fluecowl in the flue@when the fire is left
+darnel-cross 3 ~ dim overhead: an oak trunk split along its length and propped with a cart-shaft ~ the split creaking ~ old dust ~ the nailed upper floor: it is nailed shut, and the split beam is why ~ blankets, a brass coaching horn, a locked strongbox with the inn's last takings in Crown pennies, and the timetable@15@above, if the floor is opened ~ ~
+darnel-cross 4 ~ a yard with stalls along one side ~ animals; harness ~ horse, dung ~ the stable yard: carriers change animals here ~ ~ carriers@the yard@day ~
+darnel-cross 5 ~ a shed with a forge and an anvil; the forge's light ~ hammer on iron ~ hot iron, hoof ~ the forge: shoeing and harness for any animal you bring ~ horseshoe nails@10@by trade ~ Ossa Denn, the farrier@the shed@day ~
+darnel-cross 6 ~ open by the road ~ the windlass ~ clean water ~ the well: water ~ ~ ~
+spiral-fold 1 ~ a wall that simply stops, its last stones laid ready beside it ~ wind ~ wet stone, turf ~ the open end: the way in; a stack of walling stone, sorted ~ that there is no ring-stone here: nobody finished this ring@12@look for one ~ ~
+spiral-fold 2 ~ wall on both hands, sky above, the same curve for an hour ~ wind over the wall; sheep ahead ~ sheep, lanolin ~ the rings: one way in and one way out; the ring-stones ~ fourteen ring-stones@12@count as you walk; wool on every snag@10@look ~ ~
+spiral-fold 3 ~ three low pens against the seventh ring, roofed with turf ~ none ~ old straw ~ the lambing pens: a roof ~ a drover's pack left in S.1: shears and a tally-stick@12@the third pen ~ ~
+spiral-fold 4 ~ a round hut with a heather roof; a dew-pond lined with puddled clay ~ sheep; dogs ~ peat smoke, fleece ~ the hut; the dew-pond: water; wool and fleeces, by trade ~ a wether bell cast at Hob's Height, which Aveline will trade for a ring-stone mark recut@12@ask her ~ Aveline Croft, the last shepherd@the centre@always ~
+spiral-fold 5 ~ a stretch of wall like any other ~ wind ~ wet stone ~ the strays' wall: two stones can be lifted out; Aveline uses it, and nobody else has found it ~ the two loose stones@20@only if shown, or by long search ~ ~
+last-gardens 1 ~ a bare trodden place beside each gate ~ a latch ~ turned earth beyond the wall ~ the waiting gates: wait here to be seen ~ ~ Bren Tal, who keeps the gate@the gates@day ~
+last-gardens 2 ~ walled plots under ash-screens on frames; green ~ a hoe ~ leaf, earth ~ the beds: roots, cabbage and flax; not to be picked ~ seed@18@only if you are trusted ~ the gardeners@the beds@day ~
+last-gardens 3 ~ two cottages with smoke ~ a pot; a needle through leather ~ broth, boiled linen ~ the two houses: broth and boiled water; clean cloth, which is bandages; strap repair ~ clean cloth@10@by trade; strap repair@10@ask Bren Tal ~ the gardeners@the houses@night ~
+last-gardens 4 ~ cottages with no doors, their windows packed with rubble ~ none ~ drying roots ~ the ruined cottages: stores, and drying ~ ~ ~
+last-gardens 5 ~ dark under the cistern's cover ~ a drip ~ cold water ~ the cistern: water, by its keeper's leave ~ that its level is falling@12@the stain above the water ~ Sella Morn, who keeps the water@the cistern@day ~
+last-gardens 6 ~ dim; a shed ~ sacks being opened ~ old sacking ~ the storage shed: every stranger's sack is opened here ~ ~ ~
+last-gardens 7 ~ warm stone; an apple tree trained flat against it ~ leaves ~ warm stone ~ the south-facing wall and its apple tree ~ a handful of small hard apples a year@12@in autumn, and they are counted ~ ~
+last-gardens 8 ~ a path to a door in the House's service wing; dim inside ~ glass on a shelf ~ dry paper, seed ~ the seed room: hundreds of stoppered jars with paper labels ~ the old plot names@12@ask its keeper ~ Nera Halwen, who keeps the seed and the old plot names@the seed room@day ~
+site-z2-5 1 = z2-5
+site-z2-5 2 ~ open in the wall's lee ~ wind ~ old bone ~ none: bones lying close together, one of the last Bell Road flocks ~ how they lay@10@close, as a flock lies down ~ ~
+site-z2-5 3 ~ open ~ none ~ old leather ~ the collar ~ a bell-wether's collar with no bell on it@12@among the bones ~ ~
+site-z2-9 1 ~ a wagon down on one corner ~ none ~ lime ~ the broken wagon: its axle, its split sacks ~ what can still be used of the wagon@12@look it over ~ ~
+site-z2-9 2 = z2-9
+site-z2-9 3 ~ small scraped hollows in the white ~ none ~ lime ~ the scrapings: lime, for whoever stops to scrape it up ~ ~ ~
+site-z2-19 1 ~ dim; a roadside barn, sound in the roof ~ a dry rustle ~ dust ~ the barn: a dry floor ~ ~ ~
+site-z2-19 2 = z2-19
+site-z2-19 3 ~ the door's daylight ~ none ~ dust ~ the door: no flame goes in ~ ~ ~
+site-z2-21 1 = z2-21
+site-z2-21 2 ~ open in the ruts ~ none ~ stone dust ~ the dressed block ~ a mason's mark and a chapel's name@12@the block's upper face ~ ~
+site-z2-21 3 ~ splinters at the verge ~ none ~ old wood ~ the cart's place ~ one iron tyre@10@the verge ~ ~
+site-z2-25 1 = z2-25
+site-z2-25 2 ~ a board nailed over the pit ~ none ~ lime ~ the board of names: a line for every body that went in ~ a name on the board@12@read it ~ ~
+site-z2-25 3 ~ open at the pit's edge ~ none ~ lime ~ the lime: thrown on every spring; it may be added to ~ ~ ~
+site-z2-31 1 ~ the road between two rock walls ~ wind over the cutting ~ wet rock ~ the cutting: shelter from the wind ~ ~ ~
+site-z2-31 2 = z2-31
+site-z2-31 3 ~ two doors stood up as walls round a hearth of road stones ~ none ~ old ash ~ the doors and the hearth: a night's shelter ~ ~ ~
+site-z2-31 4 ~ dim inside the coach ~ none ~ old paper ~ the timetable: a sheet pinned inside the coach ~ the timetable@10@read it ~ ~
+site-z2-37 1 = z2-37
+site-z2-37 2 ~ chalk on each stone, in one hand ~ none ~ chalk ~ the chalked words ~ Possession has been resumed@10@read ~ ~
+site-z2-37 3 ~ one stone on its side ~ none ~ fresh-cut stone ~ the fallen stone: nobody has set it up again ~ ~ ~
+site-z2-61 1 ~ a bent thorn with a hand-bell hung in it on a chain ~ the chain, in wind ~ heather ~ the bell: a plain bell, not a carrying one; its clapper is tied with wool ~ that the clapper is tied@10@look ~ ~
+site-z2-61 2 = z2-61
+site-z2-61 3 ~ a single long sill stone ~ none ~ wet stone ~ the threshold: a line of words cut along it, worn by three centuries of hooves ~ the words, half of them gone@12@read what is left; whether half a warding still wards is not known ~ ~
+site-z2-64 1 = z2-64
+site-z2-64 2 ~ rows of stove-plate shards set upright ~ wind in the plates ~ rust ~ the plates: each scratched with a name, and some with a trade ~ a name on a plate@15@the scratches are shallow and some are already gone ~ ~
+site-z2-64 3 ~ the last row ~ none ~ rust, turf ~ the last row: plates with no scratches at all, and three graves with none ~ the scratching nail, and a list on birch bark that stops in the middle of a name@15@under a flat stone at the row's end ~ ~
+site-z2-67 1 ~ a stone-faced bank; a broken sledge against it ~ none ~ charcoal ~ the loading bank ~ charcoal in rotted sacks, most of it still good@10@the bank ~ ~
+site-z2-67 2 = z2-67
+site-z2-67 3 ~ dim; a turf hut with the door still hung ~ none ~ old turf ~ the hut: a roof; a tally of loads chalked on the door ~ that the tally stops on the fourth day of a week@12@read the door; a full meal set out on the table, dried to leather@10@inside ~ ~
+site-z2-69 1 ~ a double row of grey beeches, bark hanging in sheets ~ dead branches ~ old leaf ~ the dead beeches: the way from the carriage drive ~ a gardener's barrow@10@among the trees ~ ~ Greymaw@always
+site-z2-69 2 = z2-69
+site-z2-69 3 ~ dark at the foot of a brick well; a ladder ~ a drip ~ cold brick, straw ~ the well floor: a drain grate, and beside it a square of newer brick ~ the newer brick@12@look at the floor; what is under it is not written ~ ~
+site-z2-71 1 ~ a stone channel a stride wide and a stride deep, dead straight ~ wind in the channel ~ dry silt ~ the dry leat: a walking path along its lip ~ silt, and a child's shoe@12@the channel's bed ~ ~
+site-z2-71 2 = z2-71
+site-z2-71 3 ~ dim in the gate room ~ none ~ old paint, iron ~ the gauge board: marks painted by the year; the iron gate on its screw is shut ~ that the gate was shut from inside and the screw's handle taken away@15@look at the screw ~ ~
+site-z2-73 1 ~ white birch; a path kept open by somebody's feet ~ wind in birch ~ wet leaf ~ the birch slope: the path to the mound's east end ~ a ribbon tied to a branch, not old@12@look up ~ ~
+site-z2-73 2 = z2-73
+site-z2-73 3 ~ a Keeping cross a man's height ~ wind ~ wet stone ~ the cross: its arms are cut with a naming ~ the naming, which gives no name: WHOEVER LIES HERE, LIE@10@read ~ ~
+site-z2-75 1 ~ a dip you do not see until you are in it ~ wind over the lip ~ heather, sheep ~ the fold in the moor: out of the wind ~ wool on the heather@10@look ~ ~
+site-z2-75 2 ~ clear water welling in a stone basin ~ the spring ~ clean water ~ the spring: good water; a drover's horn cup on a chain ~ ~ ~
+site-z2-75 3 = z2-75
