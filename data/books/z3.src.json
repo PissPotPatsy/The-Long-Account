@@ -1,0 +1,1488 @@
+{
+ "zone": "z3",
+ "name": "Z3, the Watchhouse and the Causeway",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the novel's. Written 2026-12-13 at the twenty-sixth sitting, against the party sheet as it stood that night (second draft complete; its new particulars were still listed for the owner's ruling).",
+ "lore": [
+  "The Wayfarer's Watchhouse stands at the foot of the Bell Road, where the uplands come down to the fen. It is a refuge with thirty beds and one door. Those it will not have inside, and the coughers, sit at the Outside Fire, which the fire-keeper lights each dusk with a coal from the inside hearth so that the turned-away and the admitted burn the same fire.",
+  "The house keeps a warning book, begun in S.12. Its habit is the house's law: say what happened, say what you do not know, write down the dead.",
+  "Salt is the money. A measure is the Watch's salt cup struck level. By the door hangs the barter board, where a trader chalks what they bring and what they want and the house chalks its answer underneath, and salt is struck level on the board in front of both parties and a witness. Debts go in the back pages of the warning book.",
+  "East of the house the Crown's Causeway runs across the fen to Brackenreach: the Fen Gate, the tower and its yard, the long straight, the toll house, the drowned inns. The tower fell in the autumn of S.29.",
+  "Off the Causeway lie Moss Hythe and its peat banks; Bellwether Yard, a drovers' ring of stone pens; the Corpseway with its benches a mile apart, running to Saint Ebbe's and on toward Saint Orra's Steps; Low Harrow, a drowned town crossed by a roof road, and the dry ways beyond it, read by the notches on their stake-heads; the Drowned Lantern, an inn with a lantern tower, held by Corwen Dole's band; the Burning Bank, where peat has burned underground for years and the Bank folk winter in the Warm Rows; and Brackenreach at the Causeway's end, where about ninety people live on the first floors and draw their ladders up."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Lew Ashby is dead. He was burned on a cord of the house's wood.",
+   "from": "novel, chapter 3"
+  },
+  {
+   "what": "Gil Rudd is dead. His bench is still inside the doorway, and Rafe Sedley sits on it.",
+   "from": "novel, chapters 17 and 30"
+  },
+  {
+   "what": "Dunn, Ansel and Bryce died on the roof in the siege. The old door is gone; the new one is made of Watch shields taken back from dead orks.",
+   "from": "novel, chapters 22 and 30"
+  },
+  {
+   "what": "Edda Wray does not walk. She is at the Watchhouse, seated.",
+   "from": "novel, chapter 27"
+  },
+  {
+   "what": "Merrick Thwaite is below the Weight Gate. His Crown mail hangs inside the Watchhouse door.",
+   "from": "novel, chapters 29 and 30"
+  },
+  {
+   "what": "The house has no heat-stones left and a third of a fire. There is barley on the south bank.",
+   "from": "party sheet, second draft"
+  },
+  {
+   "what": "The house holds forty-odd of its own, eleven of the Bloomery Company, the reed family of four and Col Wray.",
+   "from": "party sheet, second draft"
+  },
+  {
+   "what": "The band came back twenty-six strong, having buried nine. It owes the house twenty-six measures at one in ten by the month, to be paid in eels.",
+   "from": "novel, chapter 30; party sheet, second draft"
+  },
+  {
+   "what": "Osgar is dead: Edda drowned him in the brew-cellar of the Drowned Lantern.",
+   "from": "novel, chapter 18"
+  },
+  {
+   "what": "The Causeway tower's guardroom was burned out with the Watch's dead in it, and forty spored sacks of salt with them, if the player chose as the book did.",
+   "from": "novel, chapter 8"
+  },
+  {
+   "what": "The warning book's last entry reads: Sealed. We do not know against what. R. Sedley. Hesh's charge to find the whistler is entered as: Not answered.",
+   "from": "O12; party sheet, second draft"
+  },
+  {
+   "what": "One yellow dog with a white foot lies at the Outside Fire and does not answer the whistle.",
+   "from": "party sheet, second draft"
+  },
+  {
+   "what": "Rafe has promised Aud to keep the Quiet on the road and to wrap any bell he keeps. Aud's three slates are on Margery's board.",
+   "from": "party sheet, second draft"
+  }
+ ],
+ "people": [
+  {
+   "name": "Margery Reeve",
+   "who": "Keeper of the warning book, sixty. She speaks the ward over salt across a door or a drain, and it costs her warmth she cannot spare.",
+   "at": [
+    "watchhouse-5"
+   ],
+   "looks": "Small and upright, ink to the second knuckle of her right hand, a shawl pinned with a Watch buckle. Her eyes go to your hands before your face.",
+   "wants": "Every torn page back. Everything written once, and true.",
+   "knows": "That the book has been revised before, and by whom. She has never written that down.",
+   "thaw": "Still keeps the book. Aud's three slates are on her board."
+  },
+  {
+   "name": "Gil Rudd",
+   "who": "Door-warden, sixty-two. A Watchman who lost a leg below the knee in S.14 and has kept the door sixteen years.",
+   "at": [
+    "watchhouse-4"
+   ],
+   "looks": "A wooden leg strapped at the knee with harness leather, a Watch coat gone green at the seams, a bench at the door.",
+   "wants": "The door kept.",
+   "knows": "Every person admitted since S.14, notched on the doorpost in a tally nobody else can read.",
+   "thaw": "Dead (chapter 17). His bench remains."
+  },
+  {
+   "name": "Joan Tallis",
+   "who": "Keeper of the stores, fifty. She writes every measure in and out.",
+   "at": [
+    "watchhouse-5"
+   ],
+   "looks": "Square-built, sleeves pinned back, a notched tally stick through her belt and a second behind her ear.",
+   "wants": "Every measure accounted for.",
+   "knows": "Where she hid the house's salt when the band came.",
+   "sells": "The house's stores, by the barter board.",
+   "thaw": "Holds the band's debt of twenty-six measures."
+  },
+  {
+   "name": "Ottor Blewitt",
+   "who": "Fire-keeper, forty. He banks the hearth, keeps the last coal and rations the fuel.",
+   "at": [
+    "watchhouse-5",
+    "watchhouse-2"
+   ],
+   "looks": "Burn scars on both forearms, eyebrows long gone, a clay coal-pot slung on a chain.",
+   "wants": "The last coal kept.",
+   "knows": "The hedge-priest's face.",
+   "thaw": "Keeps a third of a fire."
+  },
+  {
+   "name": "Cress",
+   "who": "The rag-girl, ten. She boils the refuge's rags and asks every newcomer whether they saw a woman with red thread at her cuff.",
+   "at": [
+    "watchhouse-3"
+   ],
+   "looks": "Red hands, hair cut short with shears against lice, a boiling-stick taller than she is.",
+   "wants": "Her mother.",
+   "sells": "Clean rags, which are hers until they come back."
+  },
+  {
+   "name": "Winna",
+   "who": "Owner of the slag-iron cooking pot. Her own fate is unsettled; her two children, a girl of about eight and a boy of five, are in the refuge.",
+   "at": [
+    "watchhouse-5"
+   ],
+   "wants": "The children want the pot to be theirs in front of everyone, once.",
+   "looks": "The children wear the same grey wool, cut from one blanket."
+  },
+  {
+   "name": "Edda Wray",
+   "who": "Stake-hand, who drove and reset the Causeway's timber sections for the Watch. In the winter she is found tied to the hall post, and joins the party.",
+   "at": [
+    "watchhouse-5"
+   ],
+   "knows": "The dry ways, and what the notches on a stake-head mean.",
+   "thaw": "Seated at the Watchhouse; she does not walk."
+  },
+  {
+   "name": "Lew Ashby",
+   "who": "Thatcher with the cough, kept in the lean-to.",
+   "at": [
+    "watchhouse-3"
+   ],
+   "thaw": "Dead (chapter 3).",
+   "looks": "Thin and long-armed, a reed-cutter's hook on his belt, a cloth over his mouth that he washes daily.",
+   "wants": "The axe back by morning."
+  },
+  {
+   "name": "Rafe Sedley",
+   "who": "The Watch Deserter: the player's lead in the winter.",
+   "at": [
+    "watchhouse-4"
+   ],
+   "thaw": "At the Watchhouse with the muster book, on Gil's bench. He is not the deserter on the ledge."
+  },
+  {
+   "name": "Merrick Thwaite",
+   "who": "Billman of the Watch, twenty-seven years on the wall: the second of the winter's party.",
+   "at": [
+    "watchhouse-2"
+   ],
+   "thaw": "Below the gate."
+  },
+  {
+   "name": "Corwen Dole, the Doleman",
+   "who": "About fifty. The tower's quartermaster, who handed out the dole of salt and bread until the starving rushed the stores in S.18; he deserted that winter with three seasons of the tower's salt. Turned away at the Watchhouse in S.19, he buried his wife beside the Outside Fire the next morning. He is not a brute; he is exact, and writes the tally in a Watch hand. He leads the band.",
+   "at": [
+    "drowned-lantern-3"
+   ],
+   "knows": "Every share the band has given: a notch on the tally wall.",
+   "sells": "A loan, at one in ten by the month.",
+   "thaw": "Owes the house twenty-six measures, in eels.",
+   "wants": "The last honest distribution in the Blackfen: everyone fed, everyone equal."
+  },
+  {
+   "name": "Col Wray",
+   "who": "A boy of the band.",
+   "at": [
+    "drowned-lantern-3"
+   ],
+   "thaw": "Turned on the band at the door and is in the house: the recruit the winter hands to the thaw."
+  },
+  {
+   "name": "Garth Collier",
+   "who": "Drover, forty years on the Bell Road, with his granddaughter Tam. They bring the last flocks down in summer and carry wether bells cast at Hob's Height, which bring a flock home through fog and leave the ringer colder than the weather can explain. The lore puts them at Bellwether Yard in summer only: in the winter and the first weeks of the thaw the yard stands empty.",
+   "at": [
+    "bellwether-yard-5"
+   ],
+   "sells": "A wether bell, rarely and at a high cost."
+  },
+  {
+   "name": "Brede",
+   "who": "Peat-cutter, alone in the gang's turf hut beside the stack cut in the last thaw: enough dry peat for the hearth all winter. Her brother or sister Amis Brough went through a skin of moss into a sink in S.24. She will not give the stack to a refuge that argues every winter about letting coughers in, because she coughs too.",
+   "at": [
+    "moss-hythe-3"
+   ],
+   "looks": "A cutter's arms, a rope belt with a slane hooked through it, a turf-ash cough she covers with her whole forearm.",
+   "wants": "To be asked in, not let in."
+  },
+  {
+   "name": "Ada Wellock",
+   "who": "She leads about thirty people descended from the cutters who would not leave, who cook on the underburn and never need fuel. Most of them cough.",
+   "at": [
+    "burning-bank-3"
+   ],
+   "sells": "Peat-bricks, bog-oak carvings, and a warm winter by the Bank folk's leave.",
+   "looks": "Soot-black to the elbows, a cutter's leather apron, eyes that water in daylight.",
+   "wants": "The north side kept for the orks and the south for her people.",
+   "knows": "By the colour of a wall, how long it has been cooling."
+  },
+  {
+   "name": "Piers Ferrant",
+   "who": "He sells ladder passage and salvage rights in the Upper Row. Paying him for the wheelwright's timber does not stop anyone else from paying too.",
+   "at": [
+    "brackenreach-3"
+   ],
+   "sells": "Passage up a ladder, across the bridge rope, and the right to salvage a floor.",
+   "looks": "Clean hands, a fox-fur collar, a different ladder-key for every house on the Row.",
+   "wants": "To sell the same thing twice."
+  }
+ ],
+ "road": [
+  {
+   "id": "W0",
+   "part": "winter",
+   "title": "The Squall",
+   "at": [
+    "causeway-3"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Merrick Thwaite"
+   ],
+   "what": "The tutorial. The night the tower fell: Rafe and Merrick hold the guardroom passage, Front and Second, with Stott at the stair door behind them. It teaches the passage rule, the two-rank drill and a retreat, and ends on the question the game never settles: was the order given. (Novel, second draft, prologue.)",
+   "party": "Rafe, Merrick"
+  },
+  {
+   "id": "W1",
+   "part": "winter",
+   "title": "The Outside Fire",
+   "at": [
+    "z3-10",
+    "watchhouse-2"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Merrick Thwaite"
+   ],
+   "what": "A greymaw pack paces the two across the south wet to the fire. (Novel, chapter 1.)",
+   "party": "Rafe, Merrick",
+   "tell": "One comes in low with its tail down. It is not tame.",
+   "counter": "Do not whistle. Keep moving to the fire.",
+   "cost": "Merrick's left forearm.",
+   "finds": "The Outside Fire; the three-paces rule for coughers."
+  },
+  {
+   "id": "W2",
+   "part": "winter",
+   "title": "In the passage, thrust",
+   "at": [
+    "watchhouse-4",
+    "watchhouse-5"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Merrick Thwaite",
+    "Edda Wray"
+   ],
+   "what": "Goblins hold the Watchhouse passage and hall. (Novel, chapter 2.)",
+   "party": "Rafe, Merrick",
+   "tell": "They wait for a turned back and go for a hand or an ankle.",
+   "counter": "Hold the passage; Merrick strikes over Rafe's shoulder.",
+   "cost": "A shiv through Rafe's left forearm.",
+   "finds": "Edda freed from the hall post. The drain found, not shut."
+  },
+  {
+   "id": "W3",
+   "part": "winter",
+   "title": "The drain",
+   "at": [
+    "watchhouse-6",
+    "watchhouse-3"
+   ],
+   "who": [
+    "Lew Ashby",
+    "Margery Reeve",
+    "Edda Wray"
+   ],
+   "what": "A goblin swarm comes up the hearth drain and out of the yard ditch at once. Margery speaks the ward: the first working. (Novel, chapter 3.)",
+   "party": "Rafe, Merrick, Edda, Lew",
+   "tell": "The salt line darkens before the ward fails.",
+   "counter": "Stone the drain from above; Edda drives the last stones.",
+   "cost": "Lew Ashby. Sixty pinches of salt. A cord of wood.",
+   "finds": "The fence-maul. Lew's axe."
+  },
+  {
+   "id": "W4",
+   "part": "winter",
+   "title": "Winna's pot",
+   "at": [
+    "watchhouse-10",
+    "z3-8"
+   ],
+   "who": [
+    "Winna"
+   ],
+   "what": "The fen ogre at the Long Stable. It is not killed. (Novel, chapter 4.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "Its head goes down between its shoulders, then a charge it cannot steer.",
+   "counter": "Put stone piers between you and it; make it bring a pier down on itself.",
+   "cost": "Merrick's bill shaft; three or four of his ribs.",
+   "finds": "The pot. T. Gale's helmet. The fog-calls."
+  },
+  {
+   "id": "W5",
+   "part": "winter",
+   "title": "Three names",
+   "at": [
+    "watchhouse-8",
+    "watchhouse-7"
+   ],
+   "who": [
+    "Rafe Sedley"
+   ],
+   "what": "Four walking dead at the Drowned Graves. Rafe speaks the naming into a west wind: the second working. (Novel, chapter 5.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "They stand until a name is said or a wind comes.",
+   "counter": "The naming, said aloud. A wrong name does nothing.",
+   "cost": "Rafe shakes for an hour. Merrick's cough turns wet.",
+   "finds": "The short re-hafted bill."
+  },
+  {
+   "id": "W6",
+   "part": "winter",
+   "title": "The dry ways",
+   "at": [
+    "low-harrow-d3",
+    "low-harrow-d5"
+   ],
+   "who": [
+    "Edda Wray"
+   ],
+   "what": "A harrow eel in the passing, and an ork sentry on the wall. Edda leads the party round by her own stakes. (Novel, chapter 6.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "The water bulges before it takes a leg.",
+   "counter": "Cut by feel, keep silent; cough under water.",
+   "cost": "Merrick's calf, ringed with holes; a boot.",
+   "finds": "The way round the ork wall. The Cold Passing secret."
+  },
+  {
+   "id": "W7",
+   "part": "winter",
+   "title": "The gap",
+   "at": [
+    "causeway-1",
+    "z3-22"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Merrick Thwaite",
+    "Edda Wray"
+   ],
+   "what": "The Causeway pack and its old leader, fought in a cinder-squall with salt as the lure. (Novel, chapter 7; six orks in the second draft.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "Cleavers come in file; a shield ork goes round behind.",
+   "counter": "The Hang: Rafe on the shield rim, the bill to the throat, the maul to the skull.",
+   "cost": "Merrick's left shoulder; Edda's arm; the last of Joan's salt.",
+   "finds": "Seven sacks of salt. Crown mail. The roster slate."
+  },
+  {
+   "id": "W8",
+   "part": "winter",
+   "title": "The tower",
+   "at": [
+    "causeway-3",
+    "causeway-2"
+   ],
+   "who": [
+    "Agnes Kemble"
+   ],
+   "what": "Two orks in the tower, and the Watch's dead fruited in the guardroom. Kemble is not there. (Novel, chapter 8.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "An ork above you on a stair has the height.",
+   "counter": "Stab up under the kneecap and roll; burn the spored room.",
+   "cost": "Merrick breathes the grey. Forty sacks of salt, if they are burned.",
+   "finds": "A Watch round shield. Stott's knife. The bell's tongue."
+  },
+  {
+   "id": "W9",
+   "part": "winter",
+   "title": "The road opens",
+   "at": [
+    "causeway-5"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Merrick Thwaite",
+    "Edda Wray"
+   ],
+   "what": "Greymaw on a wagon crew, and a whistle from the reeds. (Novel, chapter 9.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "Two notes, and the dogs turn toward it.",
+   "counter": "Cut the traces; get the boy out from under the bed.",
+   "cost": "A coughing family voted out.",
+   "finds": "The first Bright Hour. Six heat-stones. The errand north for lime."
+  },
+  {
+   "id": "W17",
+   "part": "winter",
+   "title": "The bargain",
+   "at": [
+    "watchhouse-4"
+   ],
+   "who": [
+    "Gil Rudd",
+    "Corwen Dole, the Doleman"
+   ],
+   "what": "The band at the door on the longest night. Gil holds it open. (Novel, chapter 17.)",
+   "party": "Rafe, Merrick, Edda, Gil",
+   "tell": "The talker keeps talking while others go round.",
+   "counter": "Hold the passage.",
+   "cost": "Gil Rudd. The house's trust in Edda.",
+   "finds": "Gil's bench. The truth about the Cold Passing salt."
+  },
+  {
+   "id": "W18",
+   "part": "winter",
+   "title": "The Drowned Lantern",
+   "at": [
+    "drowned-lantern-7",
+    "drowned-lantern-3"
+   ],
+   "who": [
+    "Osgar",
+    "Edda Wray"
+   ],
+   "what": "Osgar in the brew-cellar, and an eel. (Novel, chapter 18.)",
+   "party": "Rafe, Edda",
+   "tell": "The carter's hitch draws tighter as the load shifts.",
+   "counter": "Use the rope against the man who tied it.",
+   "cost": "Two fingers of Rafe's left hand.",
+   "finds": "Dole's tally wall. Edda's share. The healer's needles."
+  },
+  {
+   "id": "W20",
+   "part": "winter",
+   "title": "The crossing",
+   "at": [
+    "causeway-5"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Merrick Thwaite",
+    "Edda Wray"
+   ],
+   "what": "Forty orks cross the Causeway in a Dead Calm, going south. The old white-eyed ork with the long shield is last in the file, and looks at the reeds, and goes on. (Novel, chapter 20.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "None. They are not hunting.",
+   "counter": "Lie in the reeds. Do not cough.",
+   "cost": "Merrick nearly smothered.",
+   "finds": "The knowledge that the orks are going south."
+  },
+  {
+   "id": "W22",
+   "part": "winter",
+   "title": "The north road goes quiet",
+   "at": [
+    "watchhouse-4",
+    "watchhouse-5"
+   ],
+   "who": [
+    "Margery Reeve",
+    "Joan Tallis"
+   ],
+   "what": "A hundred orks at the Watchhouse: a defence over several waves. The ward is spoken a second time. (Novel, chapter 22.)",
+   "party": "Rafe, Merrick, Edda, the house",
+   "tell": "They climb the roof where the planks are weak. They light no fires.",
+   "counter": "Two ranks in the passage; salt thrown as a lure.",
+   "cost": "Dunn, Ansel, Bryce. The door. The last salt.",
+   "finds": "A Watch shield. The errand north with the handcart."
+  },
+  {
+   "id": "W30",
+   "part": "winter",
+   "title": "The thaw",
+   "at": [
+    "watchhouse-4"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Col Wray"
+   ],
+   "what": "Three of the band's hard men at the door. Rafe holds it alone, and the boy turns on them from behind. Then the book, and the muster. (Novel, chapter 30.)",
+   "party": "Rafe alone, then Col",
+   "tell": "The talker keeps talking while others go round.",
+   "counter": "Hold the passage alone with the point.",
+   "cost": "The heat-stones for good.",
+   "finds": "The third Bright Hour. The muster book's last lines."
+  },
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The asking",
+   "at": [
+    "z3-10",
+    "watchhouse-4"
+   ],
+   "who": [
+    "Rafe Sedley"
+   ],
+   "what": "New. A week into the thaw the company comes down the Bell Road to the Outside Fire and asks at the door. The man on the bench is Rafe. He asks what Gil asked: how many, and who coughs."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "Not answered",
+   "at": [
+    "watchhouse-5"
+   ],
+   "who": [
+    "Margery Reeve"
+   ],
+   "what": "New. Margery shows the page where Hesh's charge is entered, and under it the two words. She does not ask the company to take it up. She tells them what is known and what is not."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The debt in eels",
+   "at": [
+    "drowned-lantern-1",
+    "drowned-lantern-3"
+   ],
+   "who": [
+    "Joan Tallis",
+    "Corwen Dole, the Doleman"
+   ],
+   "what": "New. Joan sends the company to the Drowned Lantern to see the month's payment weighed. The band is twenty-six strong and its lookouts are on the upper floors."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "The yellow dog",
+   "at": [
+    "watchhouse-2"
+   ],
+   "who": [
+    "Ottor Blewitt"
+   ],
+   "what": "New. At dusk two notes come out of the reeds. The dog at the Outside Fire lifts its head and lies down again."
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "The bill that is not on the rack",
+   "at": [
+    "causeway-3"
+   ],
+   "who": [
+    "Agnes Kemble"
+   ],
+   "what": "New. In the tower the rack has a place for a serjeant's bill and no bill in it. Nothing here says where it went."
+  }
+ ],
+ "choices": [
+  {
+   "title": "The forty sacks",
+   "part": "winter",
+   "at": [
+    "causeway-3"
+   ],
+   "sides": [
+    {
+     "choose": "Burn the spored salt with the room",
+     "lose": "Forty sacks of salt the house needs for the winter.",
+     "book": true
+    },
+    {
+     "choose": "Carry the sacks home",
+     "lose": "The certainty that nothing in them fruits in the store."
+    }
+   ]
+  },
+  {
+   "title": "The file in the Dead Calm",
+   "part": "winter",
+   "at": [
+    "causeway-5"
+   ],
+   "sides": [
+    {
+     "choose": "Open the hand on the hilt and lie still",
+     "lose": "Nothing that night; forty orks reach the south.",
+     "book": true
+    },
+    {
+     "choose": "Strike",
+     "lose": "The party. Any noise in a Dead Calm alerts everything on the map."
+    }
+   ]
+  },
+  {
+   "title": "The door",
+   "part": "winter",
+   "at": [
+    "watchhouse-4"
+   ],
+   "sides": [
+    {
+     "choose": "Open the door in the siege",
+     "lose": "The door, and the men on the roof.",
+     "book": true
+    },
+    {
+     "choose": "Keep it barred",
+     "lose": "Whoever is outside it."
+    }
+   ]
+  },
+  {
+   "title": "What to write in the muster",
+   "part": "winter",
+   "at": [
+    "watchhouse-5"
+   ],
+   "sides": [
+    {
+     "choose": "Dead: Thwaite, M., billman. Held the gate.",
+     "lose": "The plain truth that it was not seen.",
+     "book": true
+    },
+    {
+     "choose": "Did not answer",
+     "lose": "The line he is owed."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "both",
+   "title": "The pot is Winna's",
+   "giver": "Winna's children",
+   "need": "The slag-iron pot, borrowed the night the tower fell, is in the ogre's bone heap at the Long Stable.",
+   "steps": [
+    {
+     "do": "Go to the Long Stable while the ogre is away from its heap, or draw it off among the piers.",
+     "at": [
+      "watchhouse-10"
+     ]
+    },
+    {
+     "do": "Bring the pot to the hall and say in front of the house whose it is, or hand it to the stores.",
+     "at": [
+      "watchhouse-5"
+     ],
+     "who": [
+      "Joan Tallis"
+     ]
+    }
+   ],
+   "outcome": "Given to the children, Joan counts it as theirs and the refuge remembers who did it. Given to the stores, the house cooks in it and the string stays on the handle. (The lore's own hook.)",
+   "reward": "C2: the pot, which holds its heat for hours"
+  },
+  {
+   "id": "Q2",
+   "part": "winter",
+   "title": "Where Joan hid the salt",
+   "giver": "Joan Tallis",
+   "need": "She will not say where the house's salt is until the house is retaken.",
+   "steps": [
+    {
+     "do": "Retake the hall.",
+     "at": [
+      "watchhouse-5"
+     ]
+    },
+    {
+     "do": "Hear the count from Joan, and carry it up dry.",
+     "at": [
+      "watchhouse-5"
+     ],
+     "who": [
+      "Joan Tallis"
+     ]
+    }
+   ],
+   "outcome": "It is more than she let on. Her count still includes the Cold Passing salt that Edda gave away; she will find out. (The lore's own hook.)",
+   "reward": "C3: salt, by the measure"
+  },
+  {
+   "id": "Q3",
+   "part": "both",
+   "title": "Red thread",
+   "giver": "Cress",
+   "need": "She asks every newcomer whether they saw a woman with red thread at her cuff.",
+   "steps": [
+    {
+     "do": "Take the twist of thread she will lend to match.",
+     "at": [
+      "watchhouse-3"
+     ],
+     "who": [
+      "Cress"
+     ]
+    },
+    {
+     "do": "Anyone who goes to Merewick can read the sluice burial in the register there (the Blackfen's book), and decide what to tell her."
+    }
+   ],
+   "outcome": "Nothing says it is the same woman. What she fears is being told, and being told wrong. (The lore's own hook.)",
+   "reward": "none: her four clean rags are hers"
+  },
+  {
+   "id": "Q4",
+   "part": "both",
+   "title": "The last stack",
+   "giver": "Brede",
+   "need": "The house has a third of a fire. Brede has a winter's peat, and will not give it to a refuge that argues every winter about letting coughers in. (The lore's own hook: carry the peat, or bring Brede in, or leave both.)",
+   "steps": [
+    {
+     "do": "Go up the track to the turf hut and ask, not take.",
+     "at": [
+      "moss-hythe-1",
+      "moss-hythe-3"
+     ],
+     "who": [
+      "Brede"
+     ]
+    },
+    {
+     "do": "See Amis's slane standing in the sink. Do not step on the skin; it will not bear.",
+     "at": [
+      "moss-hythe-4"
+     ]
+    },
+    {
+     "do": "Carry peat down to Ottor, or put it to the house that Brede be asked in, or leave both.",
+     "at": [
+      "watchhouse-5"
+     ],
+     "who": [
+      "Ottor Blewitt"
+     ]
+    }
+   ],
+   "outcome": "Peat brought to Ottor makes him the company's ally in every argument about the door that is not about the priest (lore). Brede asked in is one more cougher for the house to argue over, and a winter's fire. Left alone, she and the stack stay on the high fen.",
+   "reward": "C3: peat, by the carry of 23 kg; or Brede in the house"
+  },
+  {
+   "id": "Q5",
+   "part": "both",
+   "title": "The stray mark",
+   "giver": "nobody in the winter; Garth Collier in summer",
+   "need": "Something has been in the strays' fold. In the winter and the early thaw the yard is empty and the sign is only found; the drovers are there to be told in summer (lore: summer only).",
+   "steps": [
+    {
+     "do": "Read the goblin sign at the strays' fold: a gnawed hurdle, small footprints.",
+     "at": [
+      "bellwether-yard-7"
+     ]
+    },
+    {
+     "do": "Tell Garth at the roofed end what strayed in.",
+     "at": [
+      "bellwether-yard-5"
+     ],
+     "who": [
+      "Garth Collier"
+     ]
+    }
+   ],
+   "outcome": "Garth will part with a wether bell rarely and at a high cost. Whether a turn done for him changes that is new, for the owner to rule on.",
+   "reward": "C2: a wether bell"
+  },
+  {
+   "id": "Q6",
+   "part": "both",
+   "title": "A name on the Weeping Bench",
+   "giver": "Margery Reeve",
+   "need": "The Weeping Bench carries names the book does not have.",
+   "steps": [
+    {
+     "do": "Walk the bench line and read what is cut in the benches.",
+     "at": [
+      "corpseway-2"
+     ]
+    },
+    {
+     "do": "Copy the names from the Weeping Bench.",
+     "at": [
+      "corpseway-3"
+     ]
+    },
+    {
+     "do": "Bring them to Margery. She will ask: did you see it, or did somebody tell you?",
+     "at": [
+      "watchhouse-5"
+     ],
+     "who": [
+      "Margery Reeve"
+     ]
+    }
+   ],
+   "outcome": "Names go into the warning book once, and true. A name in the book is how the dead's kin find their things.",
+   "reward": "C2: a page of the warning book in fair copy"
+  },
+  {
+   "id": "Q7",
+   "part": "both",
+   "title": "Who bails the boat",
+   "giver": "nobody",
+   "need": "The boat at Low Harrow's market cross is always bailed, and nobody has seen who does it.",
+   "steps": [
+    {
+     "do": "Cross the roof road one plank at a time.",
+     "at": [
+      "low-harrow-2"
+     ]
+    },
+    {
+     "do": "See that the boat was bailed today.",
+     "at": [
+      "low-harrow-4"
+     ]
+    },
+    {
+     "do": "Take the boat, or leave it and leave something in it."
+    }
+   ],
+   "outcome": "Not written who bails it. A company that takes the boat has a boat; a company that leaves something finds it gone and the boat bailed.",
+   "reward": "none, or the boat"
+  },
+  {
+   "id": "Q8",
+   "part": "thaw",
+   "title": "The month's eels",
+   "giver": "Joan Tallis",
+   "need": "The band owes twenty-six measures at one in ten by the month, in eels, and somebody must see it weighed.",
+   "steps": [
+    {
+     "do": "Count the hand-carts in the yard before going in.",
+     "at": [
+      "drowned-lantern-2"
+     ]
+    },
+    {
+     "do": "Stand witness at the bar while Dole notches his wall.",
+     "at": [
+      "drowned-lantern-3"
+     ],
+     "who": [
+      "Corwen Dole, the Doleman"
+     ]
+    },
+    {
+     "do": "Bring the eels and the count back to Joan.",
+     "at": [
+      "watchhouse-5"
+     ],
+     "who": [
+      "Joan Tallis"
+     ]
+    }
+   ],
+   "outcome": "The count is right or it is not, and either way it goes in the back pages of the book.",
+   "reward": "C3: eels, a share"
+  },
+  {
+   "id": "Q9",
+   "part": "both",
+   "title": "Timber that kills the taker",
+   "giver": "Piers Ferrant",
+   "need": "The wheelwright's yard in Brackenreach holds the best seasoned timber in the fen under a roof that will come down on whoever takes it.",
+   "steps": [
+    {
+     "do": "Buy the right to the yard from Piers Ferrant in the livestock square.",
+     "at": [
+      "brackenreach-3"
+     ],
+     "who": [
+      "Piers Ferrant"
+     ]
+    },
+    {
+     "do": "Read how the roof is failing and find a safe order to draw the timber.",
+     "at": [
+      "brackenreach-6"
+     ]
+    }
+   ],
+   "outcome": "Drawn in the right order, the timber comes out and the roof stands a while longer. Drawn wrong, it does not. Paying Piers does not stop anyone else from paying him for the same timber (lore).",
+   "reward": "C3: seasoned timber"
+  },
+  {
+   "id": "Q10",
+   "part": "both",
+   "title": "The bell in the Sleepers' hands",
+   "giver": "Ada Wellock",
+   "need": "The Bank folk forbid anyone to take the Sleepers' ornaments, and somebody has been looking at the small bronze bell.",
+   "steps": [
+    {
+     "do": "Ask Ada Wellock's leave to go down past the Warm Rows.",
+     "at": [
+      "burning-bank-3"
+     ],
+     "who": [
+      "Ada Wellock"
+     ]
+    },
+    {
+     "do": "See the bell in the one pair of hands, and leave it.",
+     "at": [
+      "burning-bank-5"
+     ]
+    }
+   ],
+   "outcome": "A company that leaves the bell winters warm by the Bank folk's leave. A company that takes it has a bell and no leave.",
+   "reward": "C2: a winter's place in the Warm Rows"
+  },
+  {
+   "id": "Q11",
+   "part": "both",
+   "title": "A name on the Roll Stone",
+   "giver": "Margery Reeve",
+   "need": "The Watch cut on the Roll Stone every traveller found dead between the tower and the toll house, for twenty-six years.",
+   "steps": [
+    {
+     "do": "Read the rows, with the year beside each.",
+     "at": [
+      "site-z3-35-2"
+     ]
+    },
+    {
+     "do": "Look at the blank face. Nothing has been cut on it since the tower fell.",
+     "at": [
+      "site-z3-35-3"
+     ]
+    }
+   ],
+   "outcome": "A name read here may be one somebody at the Watchhouse is still asking after.",
+   "reward": "none: a name"
+  },
+  {
+   "id": "Q12",
+   "part": "both",
+   "title": "The Spent Beacon",
+   "giver": "nobody",
+   "need": "The fire-basket has been cold since S.29, and a bundle of dry fuel is still lashed under it.",
+   "steps": [
+    {
+     "do": "Find the dry fuel under the basket.",
+     "at": [
+      "site-z3-37-3"
+     ]
+    },
+    {
+     "do": "Light it, or leave it cold.",
+     "at": [
+      "site-z3-37-2"
+     ]
+    }
+   ],
+   "outcome": "One fire that can be seen for miles, by the next post and by everything else on the fen.",
+   "reward": "none"
+  },
+  {
+   "id": "Q13",
+   "part": "both",
+   "title": "Somebody's eels",
+   "giver": "nobody",
+   "need": "The traps at the Eel Weir are baited and emptied by someone nobody sees.",
+   "steps": [
+    {
+     "do": "Find the weir south of the road.",
+     "at": [
+      "site-z3-42-1"
+     ]
+    },
+    {
+     "do": "Take the catch, or leave it.",
+     "at": [
+      "site-z3-42-3"
+     ]
+    }
+   ],
+   "outcome": "The catch is someone's. What a company does about that is remembered by someone.",
+   "reward": "C3: eels, or none"
+  },
+  {
+   "id": "Q14",
+   "part": "both",
+   "title": "Seven markers past the last",
+   "giver": "nobody",
+   "need": "In the Causeway Pit seven mile-markers lie roughed out, and their numbers run past the Causeway's last marker.",
+   "steps": [
+    {
+     "do": "Go down the cart ramp.",
+     "at": [
+      "site-z3-58-1"
+     ]
+    },
+    {
+     "do": "Read the numbers on the unfinished markers.",
+     "at": [
+      "site-z3-58-3"
+     ]
+    }
+   ],
+   "outcome": "The road was meant to go on. Where to is not written.",
+   "reward": "none: a fact for the book"
+  },
+  {
+   "id": "Q15",
+   "part": "both",
+   "title": "Seed of this parish",
+   "giver": "nobody",
+   "need": "A sealed clamp holds sacked rye and barley, if the seal has held. Its board says: SEED OF THIS PARISH. NOT FOOD.",
+   "steps": [
+    {
+     "do": "Read the board and the tally of nine names under it, each struck through.",
+     "at": [
+      "site-z3-60-3"
+     ]
+    },
+    {
+     "do": "Open the clamp, or leave it sealed. To open it is to spend it.",
+     "at": [
+      "site-z3-60-2"
+     ]
+    }
+   ],
+   "outcome": "Opened in the winter it is food for the house. Left until the thaw it is seed for the south bank.",
+   "reward": "C3: seed grain, or a winter's bread"
+  },
+  {
+   "id": "Q16",
+   "part": "both",
+   "title": "The last cut",
+   "giver": "Moss Hythe's cutters",
+   "need": "The Grievance Stones carry one cut for every cart that paid, as the cutters say, and one deep cut made in the autumn the tower fell.",
+   "steps": [
+    {
+     "do": "Read the row of fourteen stones.",
+     "at": [
+      "site-z3-62-2"
+     ]
+    },
+    {
+     "do": "Look at the last stone: a face of tallies, and a clean face with one cut.",
+     "at": [
+      "site-z3-62-3"
+     ]
+    }
+   ],
+   "outcome": "Nobody has added a cut since. What the deep cut was for, the stones do not say.",
+   "reward": "none"
+  },
+  {
+   "id": "Q17",
+   "part": "both",
+   "title": "The Sunk Farm",
+   "giver": "nobody",
+   "need": "A farmhouse has gone down into warm ground to its upper floor.",
+   "steps": [
+    {
+     "do": "Go in by the windows, testing whether the floor holds.",
+     "at": [
+      "site-z3-64-2"
+     ]
+    },
+    {
+     "do": "Do not go down the stair. Find how bad the air is first.",
+     "at": [
+      "site-z3-64-3"
+     ]
+    }
+   ],
+   "outcome": "Beds, a press of linen gone brown, a clock: a dry warm place to sleep, if the floor holds.",
+   "reward": "C3: linen"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "Joan Tallis",
+   "part": "both",
+   "at": [
+    "watchhouse-4",
+    "watchhouse-5"
+   ],
+   "how": "By the barter board: chalk what you bring and what you want, and the house chalks its answer underneath. Salt is struck level on the board in front of both parties and a witness. Carriers who bring news pay less for their bed.",
+   "stock": [
+    {
+     "what": "A bed",
+     "price": "not set (the lore says salt buys beds, and gives no figure)"
+    },
+    {
+     "what": "A copy from the warning book",
+     "price": "not set"
+    },
+    {
+     "what": "Salt for the ward",
+     "price": "a measure of salt for one speaking (lore)"
+    },
+    {
+     "what": "Clean rags, from Cress",
+     "price": "not set; they are lent, and come back"
+    }
+   ]
+  },
+  {
+   "keeper": "Corwen Dole, the Doleman",
+   "part": "both",
+   "at": [
+    "drowned-lantern-3"
+   ],
+   "how": "By tally at the bar. Every share is a notch on the wall.",
+   "stock": [
+    {
+     "what": "A loan in salt",
+     "price": "one in ten by the month (novel)"
+    }
+   ]
+  },
+  {
+   "keeper": "Garth Collier",
+   "part": "thaw",
+   "at": [
+    "bellwether-yard-4",
+    "bellwether-yard-5"
+   ],
+   "how": "At the bell post, where buyers stood. In summer only (lore).",
+   "stock": [
+    {
+     "what": "A wether bell, cast at Hob's Height",
+     "price": "not set; rare and costly (atlas)"
+    }
+   ]
+  },
+  {
+   "keeper": "Piers Ferrant",
+   "part": "both",
+   "at": [
+    "brackenreach-3",
+    "brackenreach-7"
+   ],
+   "how": "In the livestock square. The town's doors are on the first floor and the ladders are drawn up. He will sell the same right twice.",
+   "stock": [
+    {
+     "what": "Ladder passage",
+     "price": "not set"
+    },
+    {
+     "what": "The bridge rope, pier to pier",
+     "price": "not set"
+    },
+    {
+     "what": "Salvage right to a floor",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "Ada Wellock",
+   "part": "both",
+   "at": [
+    "burning-bank-3"
+   ],
+   "how": "In the Warm Rows, by the Bank folk's leave.",
+   "stock": [
+    {
+     "what": "Peat-bricks",
+     "price": "not set"
+    },
+    {
+     "what": "Bog-oak carvings",
+     "price": "not set"
+    },
+    {
+     "what": "Warm shelter for a winter",
+     "price": "by the Bank folk's leave"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Gil Rudd"
+   ],
+   "part": "winter",
+   "source": "lore",
+   "say": "Thirty beds, forty people, one door. You decide, then. Go on.",
+   "when": "at the door"
+  },
+  {
+   "who": [
+    "Gil Rudd"
+   ],
+   "part": "winter",
+   "source": "new",
+   "say": "How many. Who coughs.",
+   "when": "the asking"
+  },
+  {
+   "who": [
+    "Margery Reeve"
+   ],
+   "part": "both",
+   "source": "lore",
+   "say": "Did you see it, or did somebody tell you?",
+   "when": "whenever she writes"
+  },
+  {
+   "who": [
+    "Margery Reeve"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Say it once. I'll write it once.",
+   "when": "taking a name"
+  },
+  {
+   "who": [
+    "Margery Reeve"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Not answered. That is what it says, and that is all it says.",
+   "when": "T2"
+  },
+  {
+   "who": [
+    "Joan Tallis"
+   ],
+   "part": "both",
+   "source": "lore",
+   "say": "Every measure's somebody. Tell me who you want to go without.",
+   "when": "at the stores"
+  },
+  {
+   "who": [
+    "Joan Tallis"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Twenty-six, at one in ten. His rate. Count the eels twice.",
+   "when": "Q8"
+  },
+  {
+   "who": [
+    "Ottor Blewitt"
+   ],
+   "part": "both",
+   "source": "lore",
+   "say": "Fire's not safety. Fire's fuel. Bring me fuel and I'll keep you safe.",
+   "when": "at the hearth"
+  },
+  {
+   "who": [
+    "Ottor Blewitt"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "He doesn't go to it. Two notes, every dusk, and he doesn't go.",
+   "when": "T4, of the dog"
+  },
+  {
+   "who": [
+    "Cress"
+   ],
+   "part": "both",
+   "source": "lore",
+   "say": "That rag's mine. I boiled it. Bring it back when you're done bleeding on it.",
+   "when": "lending a rag"
+  },
+  {
+   "who": [
+    "Cress"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Red thread. At the cuff. Did you see her or not?",
+   "when": "Q3"
+  },
+  {
+   "who": [
+    "Edda Wray"
+   ],
+   "part": "winter",
+   "source": "new",
+   "say": "Feel the notch before you put your weight on. The stake tells you. The water won't.",
+   "when": "W6"
+  },
+  {
+   "who": [
+    "Edda Wray"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "I'll tell you the way. I'll not walk it.",
+   "when": "asked about the dry ways"
+  },
+  {
+   "who": [
+    "Merrick Thwaite"
+   ],
+   "part": "winter",
+   "source": "novel",
+   "say": "Look at that.",
+   "when": "rarely, at a place of wonder"
+  },
+  {
+   "who": [
+    "Rafe Sedley"
+   ],
+   "part": "winter",
+   "source": "novel",
+   "say": "In the passage, thrust.",
+   "when": "only when it is acted on"
+  },
+  {
+   "who": [
+    "Rafe Sedley"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "How many. Who coughs.",
+   "when": "T1, from Gil's bench"
+  },
+  {
+   "who": [
+    "Corwen Dole, the Doleman"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "It's on the wall. Everything's on the wall.",
+   "when": "at the bar"
+  },
+  {
+   "who": [
+    "Corwen Dole, the Doleman"
+   ],
+   "part": "thaw",
+   "source": "novel",
+   "say": "I didn't stop them.",
+   "when": "asked about the door"
+  },
+  {
+   "who": [
+    "Brede"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "That's Amis's. Leave it stand.",
+   "when": "Q4, of the slane in the sink"
+  },
+  {
+   "who": [
+    "Garth Collier"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "It'll bring them home through fog. Ring it and see how cold you are after.",
+   "when": "at the bell post, in summer"
+  },
+  {
+   "who": [
+    "Ada Wellock"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Look, and keep your hands to yourself. They were here before the fire.",
+   "when": "Q10, of the Sleepers"
+  },
+  {
+   "who": [
+    "Piers Ferrant"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "The timber? You've an eye. So had the last man. Have you seen the Row from the top?",
+   "when": "asked a price"
+  },
+  {
+   "who": [
+    "Brede"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Did they send you to ask, or to carry?",
+   "when": "Q4, at the hut"
+  },
+  {
+   "who": [
+    "Lew Ashby"
+   ],
+   "part": "winter",
+   "source": "lore",
+   "say": "I don't need in. I need the axe back by morning, that's all.",
+   "when": "at the lean-to"
+  },
+  {
+   "who": [
+    "Corwen Dole, the Doleman"
+   ],
+   "part": "winter",
+   "source": "lore",
+   "say": "I fed him. You'd have turned him away at a door. Tell me which of us is Ashbound.",
+   "when": "of Col"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The coal goes out",
+   "part": "winter",
+   "at": [
+    "watchhouse-5",
+    "watchhouse-2"
+   ],
+   "who": [
+    "Ottor Blewitt"
+   ],
+   "beats": [
+    "Dusk. Ottor lifts one coal from the hall hearth into the clay pot on its chain.",
+    "He carries it down the passage. Gil moves his leg to let him by.",
+    "Outside, the coughers shift back three paces from the ring.",
+    "He sets the coal under the laid wood. It takes.",
+    "The same fire burns on both sides of the door."
+   ]
+  },
+  {
+   "title": "The struck measure",
+   "part": "both",
+   "at": [
+    "watchhouse-4"
+   ],
+   "who": [
+    "Joan Tallis"
+   ],
+   "beats": [
+    "A carrier chalks on the board: what he brings, what he wants.",
+    "Joan chalks one line under it.",
+    "She fills the Watch's cup and draws the stick across it. The salt that falls goes back in the sack.",
+    "A witness says the word. The carrier takes the cup."
+   ]
+  },
+  {
+   "title": "The file",
+   "part": "winter",
+   "at": [
+    "causeway-5"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Merrick Thwaite",
+    "Edda Wray"
+   ],
+   "beats": [
+    "Dead Calm. The reeds do not move.",
+    "Feet on the Causeway: many, in step, no voices.",
+    "Forty pass. None looks down.",
+    "The last one stops. A long shield. White eyes. It looks at the reeds.",
+    "It goes on, south."
+   ]
+  },
+  {
+   "title": "Gil's bench",
+   "part": "thaw",
+   "at": [
+    "watchhouse-4"
+   ],
+   "who": [
+    "Rafe Sedley"
+   ],
+   "beats": [
+    "A door made of round shields, riveted edge to edge.",
+    "Inside it, on a nail, a coat of mail.",
+    "Under the mail, a bench worn to the shape of another man.",
+    "The man on it does not lift his left arm. He looks at the company's hands, then their faces.",
+    "He asks how many, and who coughs."
+   ]
+  }
+ ]
+}

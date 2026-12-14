@@ -65,12 +65,28 @@ beyond the breach is drawn. The knock is always given its plain cause.
 
 Col Wray is the recruit the ending hands to the game.
 
-## Still moving
+## The second draft (finished 2026-12-13)
 
-A second draft of the novel is being written in another session (the prologue and chapters 1 to 9 so far). It keeps
-the plot, the cast and the ending. It adds a prologue (the night of the squall, a playable opening), the grey-jawed
-pack leader as a recurring enemy and last fight, and names for the drills. The party sheet will be updated when it
-is done, and the area books' Part One beats should be re-read against it then.
+The novel's second draft is complete in another session, at about 175,300 words. It keeps the plot, the cast and the
+ending. What it adds, as the party sheet records it, and what the area books use:
+
+- A prologue, "The Squall": the night the tower fell, playable as the opening.
+- The old white-eyed ork with the long shield, a recurring enemy from chapter 7, last in the file in chapter 20,
+  dead under the gate in chapter 29.
+- Eight listeners, not six.
+- At the Seal, Merrick strikes the key from below and Rafe holds the old one on the sill.
+- Named joint acts: Front and Second, Let it come, the Long Swing, the Calls, Under water, the Hang, the Signs,
+  Floor and Roof, Set, the Crab, the bellows lure, Ring the pillar.
+- The lead's choices, each with a real loss either way (chapters 8, 11, 14, 19, 20, 22, 25, 27, 28 and 30).
+- What the game inherits a week later: the whistler, unnamed, entered "Not answered", and a yellow dog at the
+  Outside Fire; Agnes Kemble not found and her bill gone from the rack; below sealed; five of the hall pack alive and
+  gone north; the house (forty-odd of the Watchhouse, eleven of the Company, the reed family of four, Col Wray; a
+  third of a fire, no heat-stones, barley on the south bank; the band owing twenty-six measures at one in ten, in
+  eels); Rafe's promise to Aud to keep the Quiet; the door, with the mail hanging inside it and Rafe on the bench.
+
+**The second draft's new particulars are listed for the owner's ruling** in the project doc
+`claude/novel-inventions-for-ruling.md`. Until they are ruled on, an area book that uses one marks its source as the
+party sheet or the novel, never as canon.
 
 ## What this means for the data already made
 

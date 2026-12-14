@@ -79,6 +79,9 @@ story where the game needs it; make a new public repo for the game, separate fro
   1,901 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. New, not ruled on.
 - **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
   (`data/books/README.md`).
+- **Area books (B): 1 of 28.** Z3 the Watchhouse and the Causeway (`data/books/z3.*`, built by
+  `tools/gen_book.js`): 16 people, 20 road beats (15 winter, 5 thaw), 4 choices, 17 side quests, 5 shops, 25 lines,
+  4 cutscenes. New, not ruled on.
 - Five pictures of the look.
 
 ## The work, in order
@@ -90,7 +93,7 @@ story where the game needs it; make a new public repo for the game, separate fro
   (doors, levers, bells, hearths, thresholds); what can be found and how hard it is to find; who stands where at
   each time of day; what hunts and when. One zone per batch, in the order of the road below. Each zone is two
   batches: the places on its zone sheet, then the numbered rooms of its own plans (`data/areas/<zone>-rooms`).
-  The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2, Z1, Z7, Z5, Z6 and Z8a to Z8d done (zone sheets and rooms). **A2 is complete (2026-12-13): all 28 zones, zone sheets and rooms.**
+  The format is in `data/areas/README.md`. **A2 is complete (2026-12-13): all 28 zones, zone sheets and rooms.**
 
 **B. An area book for each of the 28 zones** (format: `data/books/README.md`): its lore in one page; what is
 different after the Seal; its people; its part of the main road for the winter and for the thaw; player choices;
@@ -152,3 +155,7 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-13, twenty-fifth sitting: the five story docs read. **The owner ruled that the game plays both stories in
   order: the winter of S.30 (the novel's road, with Rafe, Merrick and Edda), then the thaw.** Constraints note and
   area book format written. Next: the Z3 book.
+- 2026-12-13, twenty-sixth sitting: `tools/gen_book.js` written (fails on any unknown place, room or person). **The
+  first area book, Z3 the Watchhouse and the Causeway: 16 people, 20 road beats (15 winter, 5 thaw), 4 choices, 17
+  side quests, 5 shops, 25 lines, 4 cutscenes.** Story constraints brought up to the finished second draft. Next: the
+  Z4 book, the Blackfen.

@@ -38,12 +38,14 @@ shut. Nothing beyond the breach is drawn. Every fight costs something. Nothing c
 
 ## Checks
 
-A book is built by `tools/gen_book.js` (to be written with the first book). The build fails if a quest, beat or
-line names a place, room, person or find that is not in `data/areas/`, `data/people.json`, `data/bands.json` or
-`lore/people/README.md`.
+A book is built by `node tools/gen_book.js <zone>` from the hand-written `data/books/<zone>.src.json`, which writes
+`<zone>.json` and the readable `<zone>.md`. The build fails if a person, road beat, choice, quest step, shop, line or
+cutscene names a place or room id that is not in `data/areas/`, or a person who is not in `data/people.json`,
+`data/bands.json` or `lore/people/README.md`, or if anything lacks its `winter`, `thaw` or `both` tag. It does not
+check the wording of a find: that is checked by reading the area sheet.
 
 ## Done
 
 | Zone | Book |
 |---|---|
-| Z3 the Watchhouse and the Causeway | next |
+| Z3 the Watchhouse and the Causeway | done: 16 people, 20 road beats, 4 choices, 17 quests, 5 shops, 25 lines, 4 cutscenes |
