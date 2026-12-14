@@ -1,0 +1,90 @@
+{
+ "made": "by hand, sitting 69",
+ "status": "New, for the owner's ruling, except lines marked as the lore's. The sun's day is the lore's (CANON O8, lore/the-calendar.md); the hours of each part, the clock's pace and the fluecowl's keeper are this game's.",
+ "sun": {
+  "from": "the lore (O8)",
+  "says": "The sun crosses the sky. Day 0 is a coal day; after it, of every twenty days about five are coal days (the dark disc all day), eleven are coin days (a pale disc behind the ash, grey daylight) and four have a clear noon, from about ten in the morning to half past two. Which day is which is fixed by the day's number. Every sunrise and sunset shows the coal sun. By daylight the far haze is dun.",
+  "code": "game/js/sun.js, the same arc and the same hash as the first repository's js/sun3.js",
+  "year": {
+   "from": "8 Sowing, S.30 (day 0)",
+   "to": "14 Sowing, S.31 (day 371)",
+   "coal": 84,
+   "coin": 205,
+   "clear": 83
+  }
+ },
+ "parts": [
+  {
+   "part": "dawn",
+   "from": 5,
+   "to": 7.5,
+   "says": "The coal sun comes up out of the ash, red."
+  },
+  {
+   "part": "day",
+   "from": 7.5,
+   "to": 16.5,
+   "says": "Coin, coal or a clear noon, by the day's number."
+  },
+  {
+   "part": "dusk",
+   "from": 16.5,
+   "to": 19,
+   "says": "The coal sun goes down into the ash."
+  },
+  {
+   "part": "night",
+   "from": 19,
+   "to": 5,
+   "says": "The Quiet (the lore: it runs dusk to dawn). The open rules' darkness outside a light."
+  }
+ ],
+ "clock": {
+  "says": "With ?hour= the clock starts at that hour and runs an hour of the country to a minute of play, paused while a fight is on. ?day= gives the day's number. Without ?hour the light is the one every scene was made under and nothing is gated by the hour, so the story's beats play exactly as before.",
+  "minutes_of_play_per_hour": 1
+ },
+ "light": {
+  "says": "The weather sets the light and the hour moves it, so a miasma stays green and a frost blue at every hour. Dusk is near the scenes' own look. Night closes the fog, darkens the ground to blue-black and makes Edda's lamp worth about half as much again. A coin day is flat and grey, a coal day a brown gloom, a clear noon bright with the sun through. Still water takes the hour's sky."
+ },
+ "when_lines": {
+  "says": "An area sheet's who or hunts line that names dawn, day, dusk or night holds only then; a line that names no part (always, this winter, hard frosts) holds at every hour. A person stands only while the line holds. A hunting pack hunts only while its line holds and its weather lets it (the bestiary's weather table)."
+ },
+ "fires": {
+  "says": "Every lit fire is known: lit by a sheet or by the party, and kept while someone is within four metres of it or left when nobody is. The party can light a cold ring a sheet draws (F). A lit fire is seen at ten times its light and smelled downwind for a mile (the-cold-and-the-dark), and holds a pack off as the sheets' fires do."
+ },
+ "kinds": [
+  {
+   "kind": "Lych-rook",
+   "where": [
+    "z2-25 The Carriers' Pit",
+    "site-z2-25-1"
+   ],
+   "when": "day",
+   "as": "a sign",
+   "says": "A flock of twenty-four on the ground, all facing one way. Close on it and it gets up, beats off a little way and settles, again all one way. The line said on approach is the lore's: where rooks walk behind, Greymaw are behind the rooks.",
+   "count": "24 is new: the lore gives twenty to two hundred"
+  },
+  {
+   "kind": "Peat-boar",
+   "where": [
+    "z2-73 The Low Barrow",
+    "z3-6 Moss Hythe"
+   ],
+   "when": "dawn, dusk",
+   "as": "a fight (kinds.json: SRD 5.1 Boar)",
+   "says": "Two, rooting about their wallow. Shy: within fourteen metres they lift their heads and face the party; within seven, cornered, they charge. Out at any hour in a cinder-squall (the bestiary's weather table: driven out of burning reed).",
+   "count": "two is the game's rule for a line that names no number"
+  },
+  {
+   "kind": "Fluecowl",
+   "where": [
+    "darnel-cross-2 The common room (z2-33, z2-77)",
+    "causeway-7 The toll house (z3-36, z3-67)"
+   ],
+   "when": "when the fire is left",
+   "as": "a sign, with its counters",
+   "says": "After dark, if nobody sits up with the fire (the party, within a few paces of it), it comes down the flue: the fire burns low and blue and gives no heat, none of the smoke goes up. A pot-hook chain hung in the flue keeps it out for the night; salt on the fire drives it off, fast (the sheet and the bestiary). The party carries no salt yet. Pulling it down, the fight under kinds.json (four people to drag one at Darnel Cross), waits for the hearth event at a rest.",
+   "new": "Who sits up at Darnel Cross and at the toll house is not written: the game takes it that nobody does. Darnel Cross's plan draws no hearth: one is laid by rule against the common room's far end wall."
+  }
+ ]
+}
