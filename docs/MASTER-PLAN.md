@@ -119,8 +119,8 @@ to it; where both can be true at different times, both are kept and the time is 
   9 people, 5 road beats (1 winter: chapter 21, Pim at the White Trees; 4 thaw), 4 choices, 20 side quests. Z6 Wexhaven: 10 people,
   6 road beats (all thaw: the lore's Act I, the Burned Quay, and the last scene at Gytha's chair), 4 choices, 16 side
   quests. Z8a Port Sable: 10 people, 5 road beats (all thaw: the crossing, the Forty, the Exchange), 3 choices,
-  15 side quests. Full counts in `data/books/README.md`. New, not
-  ruled on.
+  15 side quests. Full counts in `data/books/README.md`. Approved: Z3, Z4, Z4b (O32);
+  Z2, Z1, Z7, Z5, Z6 (O33). Z8a is new, not ruled on.
 - **Compared with the lore, 2026-12-14** (`docs/LORE-COMPARISON.md`; run again with `node tools/check_lore.js`):
   all 1,899 sheets and both books. Eleven corrections on the sheets, three in the books, two rows of the people
   index; six places where the lore disagrees with itself are listed for the owner.
@@ -244,3 +244,8 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   King's ship stay shut. Joran Tey and Bastien Holm (atlas, new) carried as proposed people. Noticed: the floor-plan
   page's key for z8a 42 still says "look for the bear" (L8 fixed the area sheet, not the page); left for a floor-plan
   pass. Next: Z8b Saint-Aumere and the Wendle.
+- 2026-12-14, 00:53, the owner answered "what needs my ruling": "I approve of all" (O33, in `lore/CANON.md`). The Z2, Z1,
+  Z7, Z5 and Z6 books are approved. Kell Tor stays shut, and so does the Halwen Icehouse's newer brick. Marget may be
+  argued to stay in the vaults. The second listeners' entrance (chapter 26) is to go on the map. The six people the Z2
+  book carried as proposed were already in the index (pull request 37); the book now names the Askes by their index
+  rows. Next: add the listeners' entrance to the map (and the z8a 42 key line, L8), then Z8b.
