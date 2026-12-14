@@ -53,6 +53,12 @@ where one still hangs. Wet stone, heather, lime near the kiln, birch smoke near 
 the west; warm ground that is green in midwinter and steams. Wind over the scarp, a lark where the air is good,
 silence where it is not. Cold stone, warm turf, hot slag dust under the rim.
 
+**Z7, the Citadels and the north.** The rim of the black scarp and its broken track: grey spoil cones and iron
+winding-towers against the sky, roofless terraces, a fortress with no light in it. North of the scarp foot the
+Scald: red vents to the horizon at night, black glass, hollows of still air; and at its end steam on green moss a
+stride from a wall of blue ice. Wind on iron, Greystair's hammers for miles, the Bell-Spire humming; on the Scald,
+nothing. Slag dust, rust and cold stone on the rim; brimstone on the Scald; wet moss at the Edge.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
@@ -62,3 +68,4 @@ silence where it is not. Cold stone, warm turf, hot slag dust under the rim.
 | Z4b | 57 of 57 | 59 of 59, in 16 plans: `z4b-rooms.json` (15 point to the zone sheet) |
 | Z2 | 80 of 80 | 133 of 133, in 27 plans: `z2-rooms.json` (21 point to the zone sheet). Halwen House's room nobody claims is kept shut |
 | Z1 | 67 of 67 | 58 of 58, in 16 plans: `z1-rooms.json` (23 point to the zone sheet). Kell Tor's inside is kept shut |
+| Z7 | 81 of 81 | Not yet |
