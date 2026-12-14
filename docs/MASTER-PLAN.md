@@ -110,7 +110,7 @@ to it; where both can be true at different times, both are kept and the time is 
   1,917 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. Approved (O32, 2026-12-14).
 - **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
   (`data/books/README.md`).
-- **Area books (B): 22 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
+- **Area books (B): 28 of 28, complete (2026-12-14)**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
   20 road beats, 17 side quests. Z4: 18 people, 6 road beats, 31 side quests. Z4b: 18 people, 4 road beats (all
   thaw), 21 side quests. Z2 the Bell Road: 37 people, 14 road beats (9 winter: chapters 10 to 16, 22 and 23; 5
   thaw), 5 choices, 33 side quests, 10 shops, 18 lines, 4 cutscenes. Z1 the highland edge: 6 people, 9 road beats (2
@@ -361,3 +361,11 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   lacks are carried as proposed: Odile Brask, Helis Stroud, Annis Quill, Tobias Wren, Ilse Danner. Kept shut: where
   the Sunk Stair's ledges go; what lies west of Seaverne; whose names are on Annis's list. All new, not ruled on.
   Next: Z9, Z12, Z13, Z14, Z10, Z11; then C, D, E.
+- 2026-12-14, forty-third sitting: **the last six books, and B is complete: 28 of 28.** Z9 the Wrack Shore and Gull's
+  Throat (7 people, 12 quests), Z12 the Marrow Passes (5 people, 12 quests), Z13 the Weald (2 people, 13 quests; the
+  lore's Act II side arc, the Swathe, is its road), Z14 the Hoar and the Bald Hills (3 people, 11 quests; the Hoarfolk
+  are given no lines because they share no words with the south), Z10 the Hanging Tarns (1 person, 5 quests) and Z11
+  the Kettle (nobody, 4 quests). No new names. Kept shut or unset: what is in the sea caves and the roof gallery; whose
+  the tenth Borrowed Name is; who raised the Stone Men; whether the Kettle's basin and its twin were cut; what the tenth
+  fish is for; the lantern under the ice. All new, not ruled on. Next: C, things.
+

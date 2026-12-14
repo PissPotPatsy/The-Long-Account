@@ -70,3 +70,9 @@ check the wording of a find: that is checked by reading the area sheet.
 | Z8l Seaverne | done: 1 people, 3 road beats (all thaw), 2 choices, 6 quests, 1 shops, 2 lines, 4 cutscenes |
 | Z8m a Skerry and its try-works | done: 3 people, 4 road beats (all thaw), 3 choices, 5 quests, 3 shops, 5 lines, 4 cutscenes |
 | Z8n the Sunk Stair | done: 0 people, 3 road beats (all thaw), 1 choices, 2 quests, 0 shops, 0 lines, 4 cutscenes |
+| Z9 the Wrack Shore and Gull's Throat | done: 7 people, 5 road beats (all thaw), 4 choices, 12 quests, 3 shops, 5 lines, 4 cutscenes |
+| Z12 the Marrow Passes | done: 5 people, 5 road beats (all thaw), 3 choices, 12 quests, 2 shops, 4 lines, 4 cutscenes |
+| Z13 the Weald | done: 2 people, 5 road beats (all thaw), 3 choices, 13 quests, 2 shops, 2 lines, 4 cutscenes |
+| Z14 the Hoar and the Bald Hills | done: 3 people, 5 road beats (all thaw), 3 choices, 11 quests, 2 shops, 2 lines, 4 cutscenes |
+| Z10 the Hanging Tarns | done: 1 people, 5 road beats (all thaw), 3 choices, 5 quests, 1 shops, 1 lines, 2 cutscenes |
+| Z11 the Kettle | done: 0 people, 5 road beats (all thaw), 2 choices, 4 quests, 0 shops, 0 lines, 2 cutscenes |

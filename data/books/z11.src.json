@@ -1,0 +1,222 @@
+{
+ "zone": "z11",
+ "name": "Z11, the Kettle",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-third sitting, from the atlas entry and the zone's accepted sheets. All thaw. Nobody lives here and the book moves nobody in: no people, no shops, no lines. Whether the basin was cut is left exactly as the atlas leaves it.",
+ "proposed_people": [],
+ "lore": [
+  "One high valley where snow never lies and a hot spring steams in a stone basin that may be cut or may be natural. Prospectors called it the Kettle. The Weald's fear that the Long Marrow is burning inside has one fact under it here, and it proves only that one valley is warm.",
+  "Citadel prospectors found it in S.-60 and used it as a winter camp. They argued for twenty years about whether the basin was cut. Nobody has lived here since S.4.",
+  "A green bowl in a white range, the only green for a hundred miles, with the basin's rim worn smooth as a cup's, and around it the prospectors' turf huts, fallen in.",
+  "Old magic: none that anyone can show. The basin's rim carries marks that might be tool marks, or might be water.",
+  "Ork packs from the Passes come in winter, sometimes: they feel the cold badly."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nobody is here to say.",
+   "from": "new"
+  }
+ ],
+ "people": [],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The prospectors' trail",
+   "at": [
+    "z11-1"
+   ],
+   "what": "New placement. Nine days from the Lower Gate, by the cairns."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The snow line",
+   "at": [
+    "z11-2",
+    "the-kettle-1"
+   ],
+   "what": "New placement. White turns green in a single step. Tracks stop here: whatever made them walked on warm."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The basin",
+   "at": [
+    "z11-4",
+    "the-kettle-2"
+   ],
+   "what": "New placement. Steaming, its rim worn smooth as a cup's. The lore's wonder is bathing in the Kettle in a blizzard."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "The largest hut",
+   "at": [
+    "z11-3",
+    "the-kettle-3"
+   ],
+   "what": "New placement. The prospectors' cache: a map of the Long Marrow's trails, a set of assay scales, a sack of salt gone hard."
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "The offering ledge",
+   "at": [
+    "z11-5",
+    "the-kettle-4"
+   ],
+   "what": "New placement. A hundred stones from a hundred valleys."
+  }
+ ],
+ "choices": [
+  {
+   "title": "A stone from home",
+   "part": "thaw",
+   "at": [
+    "z11-5"
+   ],
+   "sides": [
+    {
+     "choose": "Leave a stone each, from wherever each calls home",
+     "lose": "Nothing but the stone, if anyone thought to carry one."
+    },
+    {
+     "choose": "Leave nothing",
+     "lose": "Nothing."
+    },
+    {
+     "choose": "Take a stone",
+     "lose": "Another company's offering."
+    }
+   ]
+  },
+  {
+   "title": "Winter in the Kettle",
+   "part": "thaw",
+   "at": [
+    "z11-4"
+   ],
+   "sides": [
+    {
+     "choose": "Rest here, warm, as long as the food lasts",
+     "lose": "Days, and the chance of an ork pack, which feels the cold badly and knows the valley."
+    },
+    {
+     "choose": "Go on at once",
+     "lose": "The only warm night for a hundred miles."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "The map",
+   "giver": "the atlas's hook",
+   "need": "The map shows the prospectors' trail round the Saddle Wall of the Marrow Passes.",
+   "steps": [
+    {
+     "do": "Dig the cache out of the largest hut.",
+     "at": [
+      "the-kettle-3"
+     ]
+    },
+    {
+     "do": "Read the map against the cairns on the way back.",
+     "at": [
+      "z11-1"
+     ]
+    }
+   ],
+   "outcome": "The way round the Saddle Wall without paying a third of the load.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "Cut, or not",
+   "giver": "nobody: the basin",
+   "need": "The prospectors argued for twenty years about whether the basin was cut. The rim carries marks that might be tool marks, or might be water.",
+   "steps": [
+    {
+     "do": "Look at the rim.",
+     "at": [
+      "the-kettle-2"
+     ]
+    },
+    {
+     "do": "Climb toward the vent as far as the ground allows.",
+     "at": [
+      "z11-6",
+      "the-kettle-5"
+     ]
+    }
+   ],
+   "outcome": "No answer. The company may add its own opinion to twenty years of them.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "Cress in midwinter",
+   "giver": "nobody: the outflow",
+   "need": "Watercress grows in the outflow in midwinter.",
+   "steps": [
+    {
+     "do": "Gather it.",
+     "at": [
+      "z11-4"
+     ]
+    }
+   ],
+   "outcome": "Green food, in a white range.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "Walked on warm",
+   "giver": "nobody: the snow line",
+   "need": "Tracks stop at the snow line: whatever made them walked on warm.",
+   "steps": [
+    {
+     "do": "Read the tracks before the valley is entered.",
+     "at": [
+      "z11-2"
+     ]
+    }
+   ],
+   "outcome": "Whether the Kettle is empty tonight.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [],
+ "lines": [],
+ "cutscenes": [
+  {
+   "title": "One step",
+   "part": "thaw",
+   "at": [
+    "z11-2"
+   ],
+   "beats": [
+    "A white range, wind, blown snow.",
+    "A boot comes down on white.",
+    "The next comes down on grass."
+   ]
+  },
+  {
+   "title": "The ledge",
+   "part": "thaw",
+   "at": [
+    "z11-5"
+   ],
+   "beats": [
+    "A rock shelf above steaming water.",
+    "River pebbles, a brick end, a piece of slate.",
+    "A hundred of them, each from somewhere else."
+   ]
+  }
+ ]
+}
