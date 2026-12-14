@@ -29,8 +29,8 @@ for (const ln of fs.readFileSync(path.join(R, 'data/things/named.src.txt'), 'utf
 }
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 const names = new Set(); for (const t of out) { if (names.has(t.name)) { console.error('duplicate name ' + t.name); process.exit(1); } names.add(t.name); }
-fs.writeFileSync(path.join(R, 'data/things/named.json'), JSON.stringify({ made: 'tools/gen_named.js', status: "Gathered from the accepted area sheets and named. The sheet's words are the sheet's; each name and rule is new, not ruled on.", count: out.length, things: out }, null, 1));
-let md = `# Named things\n\nBuilt by \`tools/gen_named.js\` from \`named.src.txt\`. ${out.length} things, each a find on an accepted area sheet. The sheet's words are the sheet's. Each name and each rule is new, not ruled on.\n\n| Thing | Kind | Where | The sheet says | Rule |\n|---|---|---|---|---|\n`;
+fs.writeFileSync(path.join(R, 'data/things/named.json'), JSON.stringify({ made: 'tools/gen_named.js', status: "Gathered from the accepted area sheets and named. The sheet's words are the sheet's; each name and rule is new to this game, approved by the owner (O39).", count: out.length, things: out }, null, 1));
+let md = `# Named things\n\nBuilt by \`tools/gen_named.js\` from \`named.src.txt\`. ${out.length} things, each a find on an accepted area sheet. The sheet's words are the sheet's. Each name and each rule is new to this game, approved by the owner (O39).\n\n| Thing | Kind | Where | The sheet says | Rule |\n|---|---|---|---|---|\n`;
 for (const t of out) md += `| ${t.name} | ${t.kind} | ${t.place_name} (${t.place}) | ${t.the_sheet_says} | ${t.rule} |\n`;
 fs.writeFileSync(path.join(R, 'data/things/named.md'), md);
 const k = {}; for (const t of out) k[t.kind] = (k[t.kind] || 0) + 1;

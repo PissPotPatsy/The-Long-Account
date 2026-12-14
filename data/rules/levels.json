@@ -1,5 +1,5 @@
 {
- "status": "New, not ruled on. Levels on the SRD 5.1 footing (CC BY 4.0, see NOTICE.md): the experience a creature is worth by its challenge, the experience each level needs, and the proficiency bonus are the SRD's tables. Which way each of the three walks, and that the party in the Causeway slice stands at level 3, are read from their numbers and are new.",
+ "status": "New to this game, approved by the owner (O39). Levels on the SRD 5.1 footing (CC BY 4.0, see NOTICE.md): the experience a creature is worth by its challenge, the experience each level needs, and the proficiency bonus are the SRD's tables. Which way each of the three walks, and that the party in the Causeway slice stands at level 3, are read from their numbers and are new.",
  "xp_by_challenge": {
   "0": 10,
   "1/8": 25,
@@ -83,7 +83,7 @@
  },
  "what_the_player_sees": "After a fight: a tally of what it was worth and each one's share. At a new level: the name, the level, the hit points gained and what the way teaches, in the way's own words.",
  "each_their_own": {
-  "status": "New, not ruled on, except what is marked lore. Two who walk the same way do not grow alike: each has their own skills, their own turns in a fight, and their own gain where the open rules offer a feat. The open rules hold one feat only, so these are written for this world and named in its words. None of the novel's three speaks a working in the lore, so none is given one here; the walks that do (Hedge-priest, Fen Healer, Tallier's clerk, Runaway oil-bond, Hewer's grandchild, Register novice of Qesh) bring theirs when such a companion joins.",
+  "status": "New to this game, approved by the owner (O39), except what is marked lore. Two who walk the same way do not grow alike: each has their own skills, their own turns in a fight, and their own gain where the open rules offer a feat. The open rules hold one feat only, so these are written for this world and named in its words. None of the novel's three speaks a working in the lore, so none is given one here; the walks that do (Hedge-priest, Fen Healer, Tallier's clerk, Runaway oil-bond, Hewer's grandchild, Register novice of Qesh) bring theirs when such a companion joins.",
   "rafe": {
    "name": "Rafe Sedley",
    "way": "drilled",

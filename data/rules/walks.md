@@ -1,6 +1,6 @@
 # The walks and the ways of fighting
 
-New, not ruled on. The sixteen walks, their cards, knacks and flaws are the lore's (godot-people.md, the-round-and-the-long-account.md). The lore says there are no classes; the owner asked for the open rules, so each walk stands on one of five ways of fighting, each an open-rules class with its spells taken out. Levels one to five are written. The balance is untried.
+New to this game, approved by the owner (O39). The sixteen walks, their cards, knacks and flaws are the lore's (godot-people.md, the-round-and-the-long-account.md). The lore says there are no classes; the owner asked for the open rules, so each walk stands on one of five ways of fighting, each an open-rules class with its spells taken out. Levels one to five are written. The balance is untried.
 
 Everyone is human (O1): the open rules' human, one more in every ability. Abilities by the open rules' standard set: 15, 14, 13, 12, 10, 8.
 

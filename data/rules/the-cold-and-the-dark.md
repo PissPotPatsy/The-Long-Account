@@ -1,6 +1,6 @@
 # Rest, cold, breath, light, noise and dread
 
-New, not ruled on, except lines marked as the lore's or the plan's. Stands on the open rules (SRD 5.1): rests, hit dice, exhaustion, suffocating, light and vision, extreme cold.
+New to this game, approved by the owner (O39), except lines marked as the lore's or the plan's. Stands on the open rules (SRD 5.1): rests, hit dice, exhaustion, suffocating, light and vision, extreme cold.
 
 ## Rest
 

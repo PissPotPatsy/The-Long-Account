@@ -1,6 +1,6 @@
 # Things: weapons
 
-Built by `tools/gen_things.js`. 347 things. New work, not ruled on, except where the source is the lore.
+Built by `tools/gen_things.js`. 347 things. New work, approved by the owner (O39), except where the source is the lore.
 
 | Thing | From | Made of | Weight | Price | Rule | Look |
 |---|---|---|---|---|---|---|

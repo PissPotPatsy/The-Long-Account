@@ -1,6 +1,6 @@
 # Named things
 
-Built by `tools/gen_named.js` from `named.src.txt`. 155 things, each a find on an accepted area sheet. The sheet's words are the sheet's. Each name and each rule is new, not ruled on.
+Built by `tools/gen_named.js` from `named.src.txt`. 155 things, each a find on an accepted area sheet. The sheet's words are the sheet's. Each name and each rule is new to this game, approved by the owner (O39).
 
 | Thing | Kind | Where | The sheet says | Rule |
 |---|---|---|---|---|

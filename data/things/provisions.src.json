@@ -1,5 +1,5 @@
 {
- "status": "New work, not ruled on. Each line that the bestiary or the lore gives is marked with where it stands. Rules are in the terms of D4 (rest, cold, light and dread) and the open rules' rations.",
+ "status": "New work, approved by the owner (O39). Each line that the bestiary or the lore gives is marked with where it stands. Rules are in the terms of D4 (rest, cold, light and dread) and the open rules' rations.",
  "food": [
   {"name": "Salt Ration", "from": "salt", "stands_on": "lore: one measure sewn into oiled cloth", "feeds": "It is money first. Eaten, it salts a day's meat for one.", "keeps": "for years, dry and away from iron"},
   {"name": "Salt pork", "beast": "Peat-boar", "stands_on": "bestiary: pork keeps through the winter in salt", "feeds": "one person, one day", "keeps": "a winter"},

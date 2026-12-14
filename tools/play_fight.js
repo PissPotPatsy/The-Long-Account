@@ -5,6 +5,9 @@ const fs = require('fs'), path = require('path');
   const { Fight, makeRng } = await import(path.join(__dirname, '..', 'game', 'js', 'fight.js'));
   const data = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'slice', 'causeway-fight.json'), 'utf8'));
   if (process.argv[3]) data.form = process.argv[3];   // file (default), wall, wedge or ring
+  // usage: node tools/play_fight.js [fights] [formation] [level]: the party at a level, with its hit points, bonus and gains
+  if (process.argv[4]) { const { Levels } = await import(path.join(__dirname, '..', 'game', 'js', 'levels.js')); const L = new Levels(JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'rules', 'levels.json'))), JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'data', 'rules', 'walks.json'))).ways);
+    const lv = +process.argv[4]; for (const id in L.who) { L.who[id].level = lv; } data.party = data.party.map((u) => { const g = L.grown(u.id); return { ...u, hp: u.hp + g.hp, atk: u.atk + g.atk, gains: L.gains(u.id) }; }); console.error('party at level', lv, JSON.stringify(data.party.map((u) => [u.id, u.hp, u.atk, u.gains]))); }
   const N = +process.argv[2] || 400; let won = 0, lost = 0, stuck = 0, time = 0, costs = 0, hangs = 0; let sample = null;
   for (let i = 0; i < N; i++) {
     const rng = makeRng(1000 + i), f = new Fight(data, rng); let guard = 0;

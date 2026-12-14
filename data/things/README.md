@@ -1,6 +1,6 @@
 # Things (batch C)
 
-Everything here is new work, not ruled on, except what is marked as the lore's.
+Everything here is new work, approved by the owner (O39), except what is marked as the lore's.
 
 | File | What | Built by | Count |
 |---|---|---|---|

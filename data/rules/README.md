@@ -1,6 +1,6 @@
 # Rules (batch D)
 
-All of this is new work, not ruled on, standing on the open rules (SRD 5.1, see `NOTICE.md`). The world's own
+All of this is new work, approved by the owner (O39), standing on the open rules (SRD 5.1, see `NOTICE.md`). The world's own
 names, kinds, walks and drills are the lore's and the novel's.
 
 | File | What | Built by | Count |
