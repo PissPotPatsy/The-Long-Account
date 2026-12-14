@@ -397,4 +397,9 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   search rolled 10 + 2 against 10 and found "which marker you are at"; all five tabs looked at. The fight still
   plays to its end. **Not done: the game area by area.** Only the Old Causeway is a walkable place. Next: a place
   built from its sheet for each of the Watchhouse's rooms, then outward along the road.
+- 2026-12-14, forty-seventh sitting, continued: **G1 tried with Adobe, and it cannot be done there.** Adobe's own
+  guide for this session says making a picture from words is not available (only extending an existing picture is),
+  and stock pictures would break O22. Canva's credits are spent and Hugging Face's image tools do not answer. No
+  creature pictures were made. The way left open is the game's own painter (`game/js/art.js`), one creature at a
+  time. The game page was published with the book (version 1797236854-41b3).
 
