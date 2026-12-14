@@ -19,7 +19,7 @@
    "from": "novel, chapters 17 and 30"
   },
   {
-   "what": "Dunn, Ansel and Bryce died on the roof in the siege. The old door is gone; the new one is made of Watch shields taken back from dead orks.",
+   "what": "Dunn and Ansel died on the roof in the siege, and Bryce died in it. The old door is gone; the new one is made of Watch shields taken back from dead orks.",
    "from": "novel, chapters 22 and 30"
   },
   {
@@ -92,7 +92,7 @@
    "at": [
     "watchhouse-5"
    ],
-   "looks": "Square-built, sleeves pinned back, a notched tally stick through her belt and a second behind her ear.",
+   "looks": "Square-built, sleeves pinned back, a notched tally stick through her belt and a second one behind her ear.",
    "wants": "Every measure accounted for.",
    "knows": "Where she hid the house's salt when the band came.",
    "sells": "The house's stores, by the barter board.",
@@ -114,7 +114,8 @@
    "name": "Cress",
    "who": "The rag-girl, ten. She boils the refuge's rags and asks every newcomer whether they saw a woman with red thread at her cuff.",
    "at": [
-    "watchhouse-3"
+    "watchhouse-3",
+    "watchhouse-2"
    ],
    "looks": "Red hands, hair cut short with shears against lice, a boiling-stick taller than she is.",
    "wants": "Her mother.",
@@ -122,12 +123,12 @@
   },
   {
    "name": "Winna",
-   "who": "Owner of the slag-iron cooking pot. Her own fate is unsettled; her two children, a girl of about eight and a boy of five, are in the refuge.",
+   "who": "Owner of the slag-iron cooking pot. Her own fate is unsettled; her two children are in the hall, near the hearth, where Ottor lets them sit.",
    "at": [
     "watchhouse-5"
    ],
    "wants": "The children want the pot to be theirs in front of everyone, once.",
-   "looks": "The children wear the same grey wool, cut from one blanket."
+   "looks": "The children (a girl of about eight and a boy of five) wear the same grey wool, cut from one blanket."
   },
   {
    "name": "Edda Wray",
@@ -154,15 +155,17 @@
    "at": [
     "watchhouse-4"
    ],
-   "thaw": "At the Watchhouse with the muster book, on Gil's bench. He is not the deserter on the ledge."
+   "thaw": "At the Watchhouse with the muster book, on Gil's bench. He is not the deserter on the ledge.",
+   "looks": "Lean, the Watch's grey cloak worn to the weave, a wooden targe on his back, the sword he was issued."
   },
   {
    "name": "Merrick Thwaite",
-   "who": "Billman of the Watch, twenty-seven years on the wall: the second of the winter's party.",
+   "who": "A Watch billman, about forty-five, who taught Rafe the passage rule in his first week and his letters the winter after. The second of the winter's party.",
    "at": [
     "watchhouse-2"
    ],
-   "thaw": "Below the gate."
+   "thaw": "Below the gate.",
+   "looks": "Big, loud, a billhook on a pole, a scarf over the mouth from the second chapter on."
   },
   {
    "name": "Corwen Dole, the Doleman",
@@ -325,7 +328,7 @@
    "who": [
     "Rafe Sedley"
    ],
-   "what": "Four walking dead at the Drowned Graves. Rafe speaks the naming into a west wind: the second working. (Novel, chapter 5.)",
+   "what": "Four walking dead at the Drowned Graves. Rafe speaks the naming into a west wind: the second working. (Novel, chapter 5. The atlas shows three figures and three stones there; the party sheet says four. Left for the owner.)",
    "party": "Rafe, Merrick, Edda",
    "tell": "They stand until a name is said or a wind comes.",
    "counter": "The naming, said aloud. A wrong name does nothing.",

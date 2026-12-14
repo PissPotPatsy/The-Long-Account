@@ -1223,7 +1223,7 @@
    "name": "The Hall of Forty",
    "zone": "z7",
    "light": "cold light: a hall under the widest span in the galleries, with long tables",
-   "sound": "none: forty people eating together, nobody speaking",
+   "sound": "none: people eating together, nobody speaking",
    "smell": "lamp-garden food",
    "use": [
     "the long tables: a meal, by the listeners' leave"
@@ -1231,7 +1231,7 @@
    "finds": [],
    "who": [
     {
-     "who": "the listeners, forty, eating together",
+     "who": "the listeners, eating and meeting in silence",
      "where": "the hall",
      "when": "not written"
     }

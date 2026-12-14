@@ -13,7 +13,7 @@ The same place as `z3-7` on the zone sheet.
 - **Smell:** rammed stone, wood smoke
 - **Can be used:** the hard standing: where a company waits to be seen; nothing else
 - **Can be found:** that the stump is sawn, not broken (DC 10: look)
-- **Who:** Gil Rudd watches it from the door, the door (always)
+- **Who:** Gil Rudd watches it from the door, the door (always, in the winter until the longest night); dead by the thaw
 
 ### 2. The Outside Fire
 
@@ -24,7 +24,7 @@ The same place as `z3-10` on the zone sheet.
 - **Smell:** peat smoke, sickness, wet wool
 - **Can be used:** the fire: a short rest outside the wall; the low box: the doorstep due is paid here
 - **Can be found:** the doorstep due, one rag and one stick (DC 10: the low box)
-- **Who:** the coughers the house will not have inside, the hollows round the ring (always)
+- **Who:** the coughers the house will not have inside, the hollows round the ring (always); Ottor Blewitt, the ring (every dusk); Cress, with the coughers, who are kind to her, the ring (dusk)
 
 ### 3. The yard
 
@@ -33,7 +33,7 @@ The same place as `z3-10` on the zone sheet.
 - **Smell:** peat smoke, wet ash
 - **Can be used:** the nail shrine: take a nail and you owe one; the chalked barter board: offers are written and answered here; the ash-post: notched every spring at the deepest drift; the fallen door, face-down by the step: nobody moves it
 - **Can be found:** this year's notch against the others (DC 10: read the post); what is asked for most on the board (DC 10: read it)
-- **Who:** Gil Rudd, the door (always); whoever is trading, the board (day)
+- **Who:** Gil Rudd, the door (always, in the winter until the longest night); dead by the thaw; whoever is trading, the board (day); Cress, the copper in the yard (day)
 
 ### 4. The doorway and the Counting Passage
 
@@ -42,7 +42,7 @@ The same place as `z3-10` on the zone sheet.
 - **Smell:** cold stone, tallow
 - **Can be used:** the gap, 1.35 m wide: one at a time, and nothing wide comes through; the passage: you are counted in it
 - **Can be found:** the cut on the inside jamb: 1.35. DO NOT WIDEN. THE CROWN DID NOT (DC 10: read under the lintel); the clerk's hatch, low in the south wall, bricked up (DC 12: feel the wall); the scars at blade height on both sides (DC 10: look)
-- **Who:** Gil Rudd, the doorway (always)
+- **Who:** Gil Rudd, the doorway (always, in the winter until the longest night); dead by the thaw
 
 ### 5. The hall
 
@@ -51,7 +51,7 @@ The same place as `z3-10` on the zone sheet.
 - **Smell:** peat smoke, wet wool, tallow
 - **Can be used:** the hearth on its plinth: a kept fire, a long rest inside the wall; the warning book: read it or add to it, through its keeper; the muster book; the hall post
 - **Can be found:** the warning book's last entry (DC 10: ask its keeper); the drain cover in front of the hearth (DC 12: look down)
-- **Who:** Margery Reeve, who keeps the warning book, the hall (always); Joan Tallis, who keeps the stores, her salt (day); Ottor Blewitt, the hearth (always); Edda Wray, the hall post (always); Cress, the hall (day); Winna, her pot (day)
+- **Who:** Margery Reeve, who keeps the warning book, the hall (always); Joan Tallis, who keeps the stores, the tally room (day); Ottor Blewitt, the hearth (always); Edda Wray, the hall post (until she is cut free); Winna's two children, near the hearth, where Ottor lets them sit (always); Winna's own fate is unsettled
 
 ### 6. The drain
 
@@ -260,7 +260,7 @@ The same place as `z3-18` on the zone sheet.
 - **Sound:** wind in the north fen
 - **Smell:** wet earth
 - **Can be used:** the stone cross: the parish end; the embankment: the one firm way north
-- **Can be found:** the first bench pair, a hundred paces on (DC 10: walk)
+- **Can be found:** the first bench pair (DC 10: walk on)
 - **What hunts:** Greymaw follow anything carried (always)
 
 ### 2. The bench line
@@ -629,7 +629,7 @@ The same place as `z3-23` on the zone sheet.
 - **Smell:** smoke, cooking, tan-bark
 - **Can be used:** the ladders to the first floor: the town's doors, drawn up at night; the blocked shopfronts: doors, carts and bridge planking
 - **Can be found:** tools and cart parts (DC 12: ask, and pay)
-- **Who:** the town's people, about ninety, the first floors (always)
+- **Who:** the town's people, about ninety, the first floors (always); Piers Ferrant, the top of the ladders (dusk, when he pulls them up); the atlas has him in the livestock square by day
 
 ### 3. The livestock square
 
@@ -778,7 +778,7 @@ The same place as `z3-48` on the zone sheet.
 - **Light:** open; the ramp runs down into shadow
 - **Sound:** a heron's step above
 - **Smell:** wet rubble
-- **Can be used:** the cart ramp, rutted to the axle; the stone-sledge with iron runners: it can be drawn by four
+- **Can be used:** the cart ramp, rutted to the axle; the stone-sledge with iron runners
 - **Can be found:** the stone-sledge (DC 10: the ramp's foot)
 - **What hunts:** Gallows herons on the top step (day)
 
@@ -961,5 +961,5 @@ The same place as `z3-42` on the zone sheet.
 - **Sound:** water through the withies
 - **Smell:** eel, mud
 - **Can be used:** the traps: baited and emptied by somebody; robbing them is noticed
-- **Can be found:** who empties them (DC 15: a bare footprint, a tally cut in a stake)
+- **Can be found:** who empties them (DC 15: watch the traps from cover at dusk; the lore does not say who)
 - **What hunts:** a sluice-pike under the boards (always); weir-otters (dawn)

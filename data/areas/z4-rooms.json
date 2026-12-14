@@ -1837,6 +1837,11 @@
      "who": "the Keepers of the Steps",
      "where": "the wards",
      "when": "always"
+    },
+    {
+     "who": "Mother Hilde Brennock, who leads them",
+     "where": "the hospice",
+     "when": "day"
     }
    ],
    "hunts": []
@@ -1886,6 +1891,11 @@
     }
    ],
    "who": [
+    {
+     "who": "Mother Hilde Brennock, lighting the lamp",
+     "where": "the stair",
+     "when": "dusk"
+    },
     {
      "who": "a Keeper",
      "where": "the lamp",

@@ -1,0 +1,704 @@
+# Sheet lines their own place does not give
+
+Written by `node tools/check_lore.js --write`. Each line below, from an area sheet, uses a word that the atlas text and plan of its own place do not use. This is a list of lines to read, not a list of faults. **word not in the lore** means the word is in no lore file at all: the line is new detail. **worded differently** means the lore has the word somewhere else (a person's entry, a band, the bestiary, another place), or the sheet says the same thing in other words; some of these lines are new detail too. **rules** is an SRD check. Light, sound and smell are new on every sheet and are not listed. Everything on an area sheet is new work until it is ruled on.
+
+639 of 5408 lines: 11 with a word not in the lore, 615 worded differently, 13 rules.
+
+## z1
+
+- `upper-road-1` The switchbacks above Coldbarrow · use · **worded differently**: the switchbacks: the steep pull out of Coldbarrow
+- `upper-road-1` The switchbacks above Coldbarrow · hunts · **worded differently**: slabfleece, always
+- `upper-road-2` The Hewers' Cross · find · **worded differently**: a cold-light mark, worn into its face: look in poor light
+- `upper-road-3` The edge of the venting slopes · find · **worded differently**: whether the air is good: the lark is singing
+- `venting-slopes-1` The lower slope · find · **worded differently**: whether it is on this ground now: fresh meat
+- `venting-slopes-2` The vent line · find · **worded differently**: a crack with a row of small black lizards on the wall above it: a live flue behind
+- `venting-slopes-3` The flower ground · find · **worded differently**: early herbs: gather
+- `venting-slopes-4` The Bloom drifts · hunts · **worded differently**: walking blooms, always, worst in still air
+- `site-z1-4-1` The cut · find · **worded differently**: a warm crack in the bank that steams with no smell of sulphur: do not put a hand in it
+- `site-z1-4-1` The cut · hunts · **worded differently**: vent-adders, a knot, always
+- `site-z1-8-1` The skeps · find · **worded differently**: honey: with smoke, and slowly
+- `site-z1-9-1` The stone · find · **worded differently**: why: a taper held at knee height
+- `site-z1-9-3` The hollow · use · **worded differently**: do not go down without testing the air
+- `site-z1-9-3` The hollow · find · **worded differently**: how bad the air is: a taper held at knee height
+- `site-z1-10-2` The fan · hunts · **worded differently**: pleatbacks, a herd of five, always, they walk to the warmest thing they feel
+- `site-z1-18-1` The hut · use · **worded differently**: nobody sleeps there twice, because the air in it goes bad at night
+- `site-z1-18-1` The hut · find · **worded differently**: how bad the air is: a taper held low
+- `site-z1-27-1` The bend · hunts · **worded differently**: goblins, a dozen or so, always, they scatter at a shout
+- `coldbarrow-3` The smithies' row · find · **worded differently**: whose mark is on a tool: look at the tang
+- `z1-1` The ledge (la_ledge) · use · **worded differently**: the ramp down
+- `z1-1` The ledge (la_ledge) · find · **worded differently**: the shape on the shelf that is not a rock: it turns
+- `z1-4` Marget's peat bank · find · **worded differently**: a warm crack in the bank that steams with no smell of sulphur: do not put a hand in it
+- `z1-4` Marget's peat bank · hunts · **worded differently**: vent-adders, a knot, always
+- `z1-6` The Bloom drifts, the east hollow · hunts · **worded differently**: walking blooms, always, worst in still air
+- `z1-7` The flower ground · find · **worded differently**: early herbs: gather
+- `z1-8` The Warm Skeps · find · **worded differently**: honey: with smoke, and slowly
+- `z1-9` The Boiling Stone · find · **worded differently**: why: a taper held at knee height
+- `z1-10` The Slag Fall · hunts · **worded differently**: pleatbacks, a herd of five, always, they walk to the warmest thing they feel
+- `z1-13` The Bloom drifts, the west hollows · hunts · **worded differently**: teal-guts grazing the caps, always
+- `z1-14` The vent line · find · **worded differently**: a crack with a row of small black lizards on the wall above it: a live flue behind
+- `z1-16` The lower slope: the ogre · find · **worded differently**: whether it is on this ground now: fresh meat
+- `z1-18` The Warm Shieling · use · **worded differently**: nobody sleeps there twice, because the air in it goes bad at night
+- `z1-18` The Warm Shieling · find · **worded differently**: how bad the air is: a taper held low
+- `z1-19` The edge of the venting slopes · find · **worded differently**: whether the air is good: the lark is singing
+- `z1-21` Ork packs coming down in silence · find · **worded differently**: that the birds have stopped: listen
+- `z1-23` The Hewers' Cross · find · **worded differently**: a cold-light mark, worn into its face: look in poor light
+- `z1-27` The Dropping Place · hunts · **worded differently**: goblins, a dozen or so, always, they scatter at a shout
+- `z1-33` A Company carrier dead with his heat-stones · use · **worded differently**: he should be named or limed
+- `z1-34` Ork packs on the Greystair road · find · **worded differently**: their crossing place: prints all one way
+- `z1-36` The Iron Stair's Foot (Z7) · find · **worded differently**: shattered bone on the flat rock, and a stove tile among it: look, and look up
+- `z1-36` The Iron Stair's Foot (Z7) · hunts · **worded differently**: marrowkites, a pair, day
+- `z1-42` Goblins picking the Dropping Place over · find · **worded differently**: what they have dragged aside: a second heap
+- `z1-50` An ogre's half-eaten kill · find · **worded differently**: how fresh: the blood
+- `z1-56` The Iron Stair's black zigzag climbing into cloud · find · **worded differently**: the gap near the top: look before anyone starts
+- `z1-58` A dead carrier with his frame still on · use · **worded differently**: he should be named or limed
+- `z1-63` Vent-adders knotted in a warm crack · find · **worded differently**: that there is no sulphur in the steam: smell it from a pace off
+- `z1-64` A sinkbreath in a dry ditch · find · **worded differently**: that no bird sings here: listen
+- `z1-65` Slabfleece on the switchbacks · find · **worded differently**: which side the old ram is blind on: the horn that has closed over an eye
+- `z1-67` The Charter's Heirs at the fallen post · use · **worded differently**: a toll: they weigh what a company carries and take a ninth
+- `z1-67` The Charter's Heirs at the fallen post · find · **worded differently**: that none of them can read the old chancery hand: offer them a written line
+- `z1-67` The Charter's Heirs at the fallen post · who · **worded differently**: the Charter's Heirs, about fourteen, the fallen post, day
+
+## z12
+
+- `marrow-passes-2` The Climb · who · **worded differently**: Dick Sallis, a carter who still crosses, about sixty, the Marrow Passes (where is not written), not written
+- `marrow-passes-2` The Climb · hunts · **worded differently**: marrowkites, over the switchbacks, always
+- `site-z12-30-3` The sill · find · **worded differently**: that ork sign lies thick up to the sill and there is none inside: look at the ground on both sides: why is not said
+- `site-z12-32-3` The tally wall · find · **worded differently**: that one set of initials has a small crown beside it: somebody in the toll-house was paid: read closely
+- `z12-5` The Climb: switchbacks under cliffs · who · **worded differently**: Dick Sallis, a carter who still crosses, about sixty, the Marrow Passes (where is not written), not written
+- `z12-5` The Climb: switchbacks under cliffs · hunts · **worded differently**: marrowkites, over the switchbacks, always
+- `z12-28` The West Watch · who · **worded differently**: Aldyth Underhay, a Weald scout, about thirty-five, the West Watch, not written
+- `z12-28` The West Watch · who · **worded differently**: Eadric Brack, her second, about nineteen, the West Watch, not written
+- `z12-34` The Stone Men · use · **worded differently**: the figures: neither the orks nor the Dodgers will go among them
+- `z12-38` Ledge-goats above the switchbacks · hunts · **worded differently**: ledge-goats, and the stones they loose, always
+- `z12-39` The Dodgers above a narrow place · who · **worded differently**: Hal Renshaw, who leads them, with the band, not written
+- `z12-39` The Dodgers above a narrow place · who · **worded differently**: Mag Tolliver, second in the Dodgers, with the band, not written
+
+## z13
+
+- `weald-3` A steading · who · **worded differently**: steaders, the steading, always
+- `weald-5` The Deer Yards · hunts · **worded differently**: a teal-gut file, night
+- `site-z13-24-2` The stone · who · **worded differently**: Edwin Hearne, a pitch-boiler, about fifty, the Trade Stone, trade days
+- `site-z13-27-2` The tree · find · **worded differently**: that the scar is the width of a name-post: measure it
+- `site-z13-27-3` The hollow · who · **worded differently**: Wynflaed Hurst, who cuts the names, about seventy, the Hollow Oak, not written
+- `site-z13-29-3` The gap in the line · find · **worded differently**: that the steading whose share it was is the one whose hall stands in the dead wood: match the marks on either side
+- `site-z13-33-3` The saplings · find · **worded differently**: that they are a few years old: look at their growth: whether that means anything is argued at the Moot
+- `z13-3` The dead-edge wolf, following · use · **worded differently**: none: keep the sick in the middle and the pace steady
+- `z13-4` The Deer Yards · hunts · **worded differently**: a teal-gut file, night
+- `z13-8` A steading · who · **worded differently**: steaders, the steading, always
+- `z13-24` The Trade Stone · who · **worded differently**: Edwin Hearne, a pitch-boiler who trades here, about fifty, the Trade Stone, trade days
+- `z13-26` The Standing Dead seen from inside · hunts · **worded differently**: the dead-edge wolf, always
+- `z13-27` The Hollow Oak · who · **worded differently**: Wynflaed Hurst, who cuts the names, about seventy, the Hollow Oak, not written
+- `z13-32` A deer skull on a branch · find · **worded differently**: teal specks in the eye sockets: bloom, from the Deer Yards: look closely
+
+## z14
+
+- `site-z14-25-3` The north face · find · **worded differently**: that there is no mark on it, cut or painted: look it over: why the frost keeps off is not said
+- `site-z14-27-3` The door post · find · **worded differently**: small drawings beside the notches: the hills, a ring, a figure standing in it: look closely: whoever wintered here walked to the great ring and drew what was seen there, and the drawing explains nothing
+- `site-z14-29-1` The windbreaks · who · **worded differently**: the Net-Mother, who heads the family, about fifty, the Fishing Lake, in the season
+- `z14-29` The Fishing Lake · who · **worded differently**: the Net-Mother, who heads the family at the Fishing Lake, about fifty, the Fishing Lake, in the season
+- `z14-30` Sledge-men at a bone-camp · who · **worded differently**: the Sledge-men, about eight men and two sledges, a bone-camp, the dark of the year
+
+## z2
+
+- `saint-veys-fold-4` The walled chapel entrance · find · **worded differently**: that the stone is dressed and laid with care: look at the joints
+- `saint-veys-fold-5` The rear range · use · **worded differently**: none: the doors are packed with rubble for a reason
+- `hollowmere-dam-1` The dam road · use · **worded differently**: the dam road: open, and the wind is the hazard
+- `hollowmere-dam-3` The warden’s house · who · **worded differently**: her sons Reuben and Luke, the house, night
+- `hollowmere-dam-5` The drowned village of Hollow · hunts · **worded differently**: glass-pike in the lake, always
+- `hollowmere-dam-6` The spillway · find · **worded differently**: the den's mouth: the bones are thickest there
+- `darnel-cross-1` The crossroads and its sign · use · **worded differently**: the crossroads: road news is traded here, and it lowers every price
+- `darnel-cross-2` The common room · hunts · **worded differently**: a fluecowl in the flue, when the fire is left
+- `darnel-cross-4` The stable yard · use · **worded differently**: the stable yard: carriers change animals here
+- `spiral-fold-5` The strays’ wall · find · **worded differently**: the two loose stones: only if shown, or by long search
+- `last-gardens-5` The cistern · find · **worded differently**: that its level is falling: the stain above the water
+- `last-gardens-7` The south wall and its apple tree · find · **worded differently**: a handful of small hard apples a year: in autumn, and they are counted
+- `site-z2-9-2` The white road · use · **worded differently**: it can be gathered by anyone
+- `site-z2-21-1` The ruts · use · **worded differently**: the ruts: they hold a wheel and break an ankle
+- `site-z2-25-1` The pit · hunts · **worded differently**: lych-rooks, day
+- `site-z2-31-2` The coach · use · **worded differently**: it is a roof of a kind
+- `site-z2-31-2` The coach · find · **worded differently**: that it matches the one on Darnel Cross's wall: compare them
+- `site-z2-37-1` The stones · find · **worded differently**: which one, and from which side: the turf torn uphill or down
+- `site-z2-61-2` The nave · hunts · **worded differently**: a sinkbreath in the hollow below, always
+- `site-z2-71-2` The gate room · find · **worded differently**: the highest mark, a hand above all the rest, with no date beside it: read the board
+- `bell-road--` The road · use · **worded differently**: the road: nine days from the highland edge to the fen
+- `bell-road--` The road · find · **worded differently**: who is on the road today: watch from a rise
+- `halwen-house-1` The carriage drive · find · **worded differently**: whether you are being watched from the house: a shutter that moves
+- `halwen-house-6` The upper floor · use · **rules** (dexterity): the upper floor: floors that will not bear weight (Dexterity 13, or test each)
+- `halwen-house-6` The upper floor · find · **worded differently**: which floors hold: test each board
+- `halwen-house-10` Kitchen, pantry, scullery and garden office · find · **worded differently**: the garden plans, a fused mass of paper behind a swollen door: force the door, carefully
+- `halwen-house-11` The servants' stair, laundry and service yard · find · **worded differently**: the water's state today: the inspection point
+- `halwen-house-14` The lower culvert · use · **worded differently**: the culvert: a crawl
+- `halwen-house-15` The glasshouse range · find · **worded differently**: glasshouse fittings, many already stolen: search the frames
+- `bell-tender-1` The collapsed chapel · use · **worded differently**: the fall: it can be dug, with labour
+- `rooks-stair-A` The upper gate · find · **worded differently**: what an inspection mark costs today: ask at the shelter
+- `rooks-stair-B` The service cut · find · **worded differently**: that the ladder is broken: look before you trust it
+- `rooks-stair-D` The scree ramp · use · **rules** (dexterity): the scree ramp: bad footing (Dexterity 13), and noisy
+- `rooks-stair-D` The scree ramp · hunts · **worded differently**: the blind quarry-troll hears it, always
+- `rooks-stair-E` The winch · find · **worded differently**: how frayed the carrier is: look at the rope where it runs over the drum
+- `rooks-stair-I` The troll shelf · find · **worded differently**: that the outcrop on the shelf is not an outcrop: watch it
+- `bent-span-5` The warm gorge · find · **worded differently**: fern and watercress: gather
+- `z2-6` Ork packs coming south in silence · find · **worded differently**: that they have passed today: prints all one way, none straggling
+- `z2-8` The seventh tower · find · **worded differently**: bat wings on the belfry floor: look before you climb
+- `z2-8` The seventh tower · hunts · **worded differently**: a clapperhang in the bell, always
+- `z2-9` The Lime Fall · use · **worded differently**: it can be gathered by anyone
+- `z2-16` Greymaw on the detour · find · **worded differently**: where they wait: the skyline, never the hollow
+- `z2-17` The sixth tower, on the slope above the arches · find · **worded differently**: a clean beam and a floor of bronze filings: climb and look
+- `z2-18` The arches seen from the detour · find · **worded differently**: movement under the third arch: watch
+- `z2-21` The Stone Ruts · use · **worded differently**: the ruts: they hold a wheel and break an ankle
+- `z2-22` Rook's Stair, the upper gate · find · **worded differently**: the sign for strangers: the chalked boulder
+- `z2-25` The Carriers' Pit · hunts · **worded differently**: lych-rooks, day
+- `z2-28` A carrier's handcart on the dam track · hunts · **worded differently**: Greymaw from the spillway, night
+- `z2-29` Greymaw in the dry spillway · find · **worded differently**: the den's mouth: the bones are thickest there
+- `z2-30` Hollowmere Dam · who · **worded differently**: her sons Reuben and Luke, the dam, always
+- `z2-31` The Last Coach · use · **worded differently**: it is a roof of a kind
+- `z2-31` The Last Coach · find · **worded differently**: that it matches the one on Darnel Cross's wall: compare them
+- `z2-33` Darnel Cross · hunts · **worded differently**: a fluecowl over the warm chimney, when the fire is left
+- `z2-37` The Halwen Stones · find · **worded differently**: which one, and from which side: the turf torn uphill or down
+- `z2-41` The Last Gardens · who · **worded differently**: Bren Tal, the gate attendant, the gate, day
+- `z2-50` Spoil heaps of grey quarry waste · find · **worded differently**: whether a watcher is posted: a figure on the skyline
+- `z2-50` Spoil heaps of grey quarry waste · who · **worded differently**: a Benchwardens' watcher, the heaps, when they are expecting anyone
+- `z2-51` The gravenback, ranging out of the quarry · find · **worded differently**: its tracks beside the troll's: four feet, the fore ones short
+- `z2-59` A cairn with a cache under it · find · **worded differently**: a tin of salve for foot-rot, a ball of twine and a tally stick notched to forty: under the base stones
+- `z2-60` A drover dead under his cloak · use · **worded differently**: he should be named or limed
+- `z2-61` The Lambing Chapel · hunts · **worded differently**: a sinkbreath in the hollow below, always
+- `z2-62` The Bell Road's towers in a line · find · **worded differently**: which towers still have a bell: it cannot be told from here
+- `z2-70` A carrier dead at a wall-gap · use · **worded differently**: he should be named or limed
+- `z2-71` The Leat-House · find · **worded differently**: the highest mark, a hand above all the rest, with no date beside it: read the board
+- `z2-74` A fallen stretch of field wall · find · **worded differently**: which way it went: the heather is crushed downhill
+- `z2-79` Slabfleece on the drove road · use · **worded differently**: none: give them the road
+- `z2-79` Slabfleece on the drove road · find · **worded differently**: the old ram: one horn has closed over an eye
+- `z2-80` The Dumb Company, their sledge under the sixth tow · use · **worded differently**: a trade: they deal, and will pay a company to ring a tower first
+
+## z3
+
+- `watchhouse-1` The gallows stump and the hard standing · use · **worded differently**: nothing else
+- `watchhouse-1` The gallows stump and the hard standing · who · **worded differently**: Gil Rudd watches it from the door, the door, always, in the winter until the longest night, dead by the thaw
+- `watchhouse-2` The Outside Fire · who · **worded differently**: Cress, with the coughers, who are kind to her, the ring, dusk
+- `watchhouse-3` The yard · use · **worded differently**: the chalked barter board: offers are written and answered here
+- `watchhouse-3` The yard · who · **worded differently**: Gil Rudd, the door, always, in the winter until the longest night, dead by the thaw
+- `watchhouse-3` The yard · who · **worded differently**: whoever is trading, the board, day
+- `watchhouse-3` The yard · who · **worded differently**: Cress, the copper in the yard, day
+- `watchhouse-4` The doorway and the Counting Passage · who · **worded differently**: Gil Rudd, the doorway, always, in the winter until the longest night, dead by the thaw
+- `watchhouse-5` The hall · find · **worded differently**: the warning book's last entry: ask its keeper
+- `watchhouse-5` The hall · who · **worded differently**: Margery Reeve, who keeps the warning book, the hall, always
+- `watchhouse-5` The hall · who · **worded differently**: Joan Tallis, who keeps the stores, the tally room, day
+- `watchhouse-5` The hall · who · **worded differently**: Edda Wray, the hall post, until she is cut free
+- `watchhouse-5` The hall · who · **worded differently**: Winna's two children, near the hearth, where Ottor lets them sit, always, Winna's own fate is unsettled
+- `watchhouse-7` The Naming Stone · use · **worded differently**: this is where the house learns who you are
+- `watchhouse-7` The Naming Stone · who · **worded differently**: travellers, one at a time, the stone, day
+- `watchhouse-8` The Drowned Graves · use · **worded differently**: the naming is done here, aloud
+- `watchhouse-8` The Drowned Graves · find · **worded differently**: which stones bear a name: wade and feel the faces
+- `watchhouse-8` The Drowned Graves · hunts · **worded differently**: the Unnamed, three, always, the rule for them is the Watchhouse's to teach
+- `watchhouse-9` Withy Bottom (the Spore Hollow) · find · **worded differently**: that the pool is clean: taste
+- `watchhouse-9` Withy Bottom (the Spore Hollow) · hunts · **worded differently**: walking blooms, which come and stand, always, worst in still air
+- `watchhouse-10` The Long Stable · use · **worded differently**: the piers: cover, each a pace wide
+- `watchhouse-10` The Long Stable · use · **worded differently**: the names: readable by touch
+- `watchhouse-11` The Causeway Delph · use · **rules** (dexterity): the stepped sides: a way down, slick (Dexterity 12)
+- `watchhouse-11` The Causeway Delph · hunts · **worded differently**: the blind quarry-troll, always, it hunts by sound: keep still
+- `watchhouse-12` The Roofed Gallery · use · **worded differently**: the posts: the only dry standing in the yard in sleet
+- `watchhouse-12` The Roofed Gallery · find · **worded differently**: scratches low on the posts: crouch
+- `watchhouse-13` The East Choke Point · use · **rules** (athletics): the rubble: can be climbed (Athletics 15), loudly
+- `watchhouse-13` The East Choke Point · find · **worded differently**: the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron: it is in plain sight, and it is bait
+- `watchhouse-13` The East Choke Point · hunts · **worded differently**: the ork pack and its old grey-jawed leader, always, they hold the gap in silence
+- `moss-hythe-2` The cut banks · use · **worded differently**: bog-oak: black trunks, hard as iron, a day's work to free one
+- `moss-hythe-2` The cut banks · hunts · **worded differently**: peat-boar on the wet ground below, dawn, dusk
+- `moss-hythe-3` The hut and the last stack · find · **worded differently**: how much of the last stack is left: it is the size of a cottage
+- `moss-hythe-4` The sink · find · **worded differently**: that the slane stands in a sink: the moss round it is unbroken and too green
+- `moss-hythe-4` The sink · hunts · **worded differently**: the sink itself, always
+- `moss-hythe-5` The cutters’ cairn · find · **worded differently**: the newest turf: look
+- `bellwether-yard-1` The drove · use · **worded differently**: the sheep-creeps through the wall foot: a child or a dog goes through
+- `bellwether-yard-2` The great ring · use · **worded differently**: the twelve wedge-shaped pens: most have lost their hurdles
+- `bellwether-yard-4` The bell post · use · **worded differently**: a wether bell can be bought when a drover will part with one, which is rare and costly
+- `bellwether-yard-5` The drovers’ hall · use · **worded differently**: the open end: fallen rafters, firewood
+- `corpseway-6` Saint Ebbe's nave · use · **worded differently**: chapel pitch and tallow torches may be taken, and are meant to be replaced
+- `corpseway-8` Saint Leof's chapel · use · **worded differently**: the doors, nailed shut from the outside: opening them is a choice (tools, noise)
+- `corpseway-8` Saint Leof's chapel · find · **worded differently**: the dead's belongings piled in the nave: once inside
+- `corpseway-9` Crake Ford · find · **worded differently**: the wear of hands on the ford-stone: look
+- `causeway-1` The East Choke Point · use · **rules** (athletics): the rubble: can be climbed (Athletics 15), loudly
+- `causeway-1` The East Choke Point · find · **worded differently**: the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron: it is in plain sight, and it is bait
+- `causeway-1` The East Choke Point · find · **worded differently**: a second way round: see Edda's way
+- `causeway-1` The East Choke Point · hunts · **worded differently**: the ork pack and its old grey-jawed leader, always, they hold the gap in silence
+- `causeway-2` The tower yard · find · **worded differently**: the bell's missing tongue: look inside it
+- `causeway-3` The tower · use · **worded differently**: see the plan's rooms for each floor
+- `causeway-6` The Leaning Team · find · **worded differently**: harness iron: work it free
+- `causeway-7` The toll house · find · **worded differently**: why the fire is watched: look up the flue
+- `causeway-7` The toll house · hunts · **worded differently**: a fluecowl in the flue, when the fire is left
+- `low-harrow-1` The embankment · use · **worded differently**: the old flood bank: the last dry ground, and the last place to leave what you cannot carry over roofs
+- `low-harrow-1` The embankment · find · **worded differently**: where the roof road begins: a plank laid to the first ridge
+- `low-harrow-2` The roof road · use · **rules** (dexterity): the planks, ridge to ridge and sill to sill: one at a time (Dexterity 10, 15 in rain)
+- `low-harrow-2` The roof road · find · **worded differently**: whose the eel lines are: the knots
+- `low-harrow-3` The stone mouth · use · **rules** (athletics): the rope through the stone mouth and across open water: a crossing, hand over hand (Athletics 12)
+- `low-harrow-4` The market cross · find · **worded differently**: that it was bailed today: look
+- `low-harrow-5` The drowned lanes · use · **word not in the lore** (chest-deep): the drowned lanes: wading, chest-deep
+- `low-harrow-5` The drowned lanes · find · **worded differently**: what the handcart carried: wade to it
+- `low-harrow-6` The chapel tower · use · **worded differently**: the bell, hanging in the flooded upper chamber: it can be reached by swimming
+- `low-harrow-6` The chapel tower · find · **worded differently**: whether the bell still has its tongue: dive
+- `low-harrow-9` The drowned end · find · **worded differently**: what the cart carried: wade, in cold that costs warmth
+- `low-harrow-d1` The stake-heads · find · **word not in the lore** (notches'): the notches' meaning: only with a stake-hand's teaching
+- `low-harrow-d5` The way round the ork wall · use · **worded differently**: the line of stake-heads: a way round the ork wall, at low water, single file
+- `low-harrow-d5` The way round the ork wall · hunts · **worded differently**: harrow eels in the deep either side, always
+- `drowned-lantern-1` The landing · who · **worded differently**: the band's lookout, the landing, when they are home
+- `drowned-lantern-3` The taproom · use · **worded differently**: the tally wall: every share the band has given is a notch, and a company's share would be one more
+- `drowned-lantern-3` The taproom · find · **worded differently**: the tally wall's count: thousands: ask instead
+- `drowned-lantern-3` The taproom · who · **worded differently**: Corwen Dole, who measures by tally, the bar, when the band is home
+- `drowned-lantern-3` The taproom · who · **worded differently**: Osgar, Wynn Carrow, Cuddy and Col Wray, the room, when the band is home
+- `drowned-lantern-4` The upper floors · who · **worded differently**: the band's lookouts, the upper floors, when the band is home
+- `drowned-lantern-5` The lantern tower · use · **worded differently**: the lamp-room and its glass: the lamp can be lit, and will be seen from the toll house to Brackenreach
+- `drowned-lantern-7` The brew-cellar · use · **worded differently**: the steps down: do not wade
+- `brackenreach-2` The Upper Row · who · **worded differently**: Piers Ferrant, the top of the ladders, dusk, when he pulls them up, the atlas has him in the livestock square by day
+- `brackenreach-3` The livestock square · find · **worded differently**: who sweeps the cross: watch at dawn
+- `brackenreach-4` The Lower Market · use · **rules** (dexterity): the roofless stores: salvage, on floors that give way (Dexterity 13)
+- `brackenreach-4` The Lower Market · find · **worded differently**: which floors hold: test each
+- `brackenreach-6` The wheelwright's yard · find · **worded differently**: a safe order to draw the timber: prop first
+- `brackenreach-7` The bridge · use · **rules** (athletics): the one rope joining the piers: a crossing, pier to pier (Athletics 13)
+- `brackenreach-7` The bridge · find · **worded differently**: the rope's wear: look at the knots
+- `burning-bank-1` The cutters' banks · hunts · **worded differently**: rustlings in the tools, always
+- `burning-bank-3` The Warm Rows · find · **worded differently**: peat-bricks and bog-oak carvings: offered in trade
+- `burning-bank-6` The Red Seam · hunts · **worded differently**: the heat itself, always
+- `burning-bank-7` The Steam Hollows · find · **worded differently**: the fallen fire-well: follow the draught
+- `site-z3-60-2` The clamp · use · **worded differently**: to open it is to spend it
+- `site-z3-64-1` The smoking yard · use · **worded differently**: the warm ground: dry, and it will not bear everywhere
+- `site-z3-64-2` The upper floor · use · **worded differently**: the bedrooms: dry and warm underfoot, a place to sleep if the floor is tested
+- `site-z3-64-2` The upper floor · find · **worded differently**: whether the floor holds: test each board
+- `site-z3-64-3` The stair down · find · **worded differently**: how bad the air is: a flame held low
+- `site-z3-64-3` The stair down · hunts · **worded differently**: the air itself, always
+- `site-z3-35-1` The marker · use · **worded differently**: the stone, shoulder high: twenty-six years of travellers' names, cut by the Watch
+- `site-z3-35-1` The marker · find · **worded differently**: the last name cut: the freshest cuts
+- `site-z3-42-3` The traps · use · **worded differently**: robbing them is noticed
+- `site-z3-42-3` The traps · hunts · **worded differently**: a sluice-pike under the boards, always
+- `site-z3-42-3` The traps · hunts · **worded differently**: weir-otters, dawn
+- `z3-1` The foot of the Bell Road: from Z2 · use · **worded differently**: the road itself: the last firm camp before the fen
+- `z3-1` The foot of the Bell Road: from Z2 · hunts · **worded differently**: Greymaw from the verges, dusk, night
+- `z3-3` A Watch signal cairn, cold, a cache under it · find · **worded differently**: the dry cache under the flat stone: search the base
+- `z3-3` A Watch signal cairn, cold, a cache under it · find · **worded differently**: whether it was opened lately: moss torn at one edge
+- `z3-4` The Moss Hythe turning, a peat sledge on its side · use · **worded differently**: the sledge: can be righted by two (Strength 13) and dragged
+- `z3-5` A peat stack nobody burns · use · **worded differently**: taking it is noticed at Moss Hythe
+- `z3-5` A peat stack nobody burns · find · **worded differently**: that nobody has burned any in years: grey crust unbroken
+- `z3-5` A peat stack nobody burns · hunts · **worded differently**: ash-rats in the stack, always
+- `z3-6` Moss Hythe · who · **worded differently**: Brede, the peat-cutter, the last stack, day
+- `z3-6` Moss Hythe · hunts · **worded differently**: peat-boar on the wet ground below, dawn, dusk
+- `z3-7` The gallows stump and the hard standing · use · **worded differently**: nothing else
+- `z3-7` The gallows stump and the hard standing · who · **worded differently**: Gil Rudd watches it from the door, the door, always, in the winter until the longest night, dead by the thaw
+- `z3-8` The Long Stable: the ogre · use · **worded differently**: the piers: cover, each a pace wide
+- `z3-8` The Long Stable: the ogre · use · **worded differently**: the names: readable by touch
+- `z3-9` The Causeway Delph: keep still · use · **rules** (dexterity): the stepped sides: a way down, slick (Dexterity 12)
+- `z3-9` The Causeway Delph: keep still · hunts · **worded differently**: the blind quarry-troll, always, it hunts by sound: keep still
+- `z3-10` The Outside Fire · who · **worded differently**: Cress, with the coughers, who are kind to her, the ring, dusk
+- `z3-11` The Wayfarer's Watchhouse · who · **worded differently**: Gil Rudd, the door, always, in the winter until the longest night, dead by the thaw
+- `z3-11` The Wayfarer's Watchhouse · hunts · **worded differently**: what hunts the yard is listed on its own sheet
+- `z3-12` The Roofed Gallery · use · **worded differently**: the posts: the only dry standing in the yard in sleet
+- `z3-12` The Roofed Gallery · find · **worded differently**: scratches low on the posts: crouch
+- `z3-13` Withy Bottom (the Spore Hollow) · find · **worded differently**: that the pool is clean: taste
+- `z3-13` Withy Bottom (the Spore Hollow) · hunts · **worded differently**: walking blooms, which come and stand, always, worst in still air
+- `z3-14` The Naming Stone · use · **worded differently**: this is where the house learns who you are
+- `z3-14` The Naming Stone · who · **worded differently**: travellers, one at a time, the stone, day
+- `z3-15` The Drowned Graves · use · **worded differently**: the naming is done here, aloud
+- `z3-15` The Drowned Graves · find · **worded differently**: which stones bear a name: wade and feel the faces
+- `z3-15` The Drowned Graves · hunts · **worded differently**: the Unnamed, three, always, the rule for them is the Watchhouse's to teach
+- `z3-16` The drove's walled track and a hurdle gate · use · **worded differently**: the hurdle gate: tied with withy, open it and tie it again
+- `z3-16` The drove's walled track and a hurdle gate · use · **worded differently**: the walled track: firm, and hidden from the road
+- `z3-16` The drove's walled track and a hurdle gate · find · **worded differently**: whether a drove came through this year: dung and wool on the withy
+- `z3-16` The drove's walled track and a hurdle gate · who · **worded differently**: drovers, the track, summer
+- `z3-17` Bellwether Yard · find · **worded differently**: that the yoke carried the wether bell: wear on the iron
+- `z3-19` The first pair of benches · use · **worded differently**: the two flat stones: a load can be set down here, and it is the custom to
+- `z3-19` The first pair of benches · find · **worded differently**: wear in the stones from the biers: look
+- `z3-20` The second pair, a warning cut in it · find · **worded differently**: the warning, a hand and a line under it: look: its meaning is not written
+- `z3-22` The Fen Gate (the East Choke Point) and the plunde · use · **rules** (athletics): the rubble: can be climbed (Athletics 15), loudly
+- `z3-22` The Fen Gate (the East Choke Point) and the plunde · find · **worded differently**: the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron: it is in plain sight, and it is bait
+- `z3-22` The Fen Gate (the East Choke Point) and the plunde · hunts · **worded differently**: the ork pack and its old grey-jawed leader, always, they hold the gap in silence
+- `z3-23` Edda's way round the ork wall · use · **worded differently**: the line of stake-heads: a way round the ork wall, at low water, single file
+- `z3-23` Edda's way round the ork wall · hunts · **worded differently**: harrow eels in the deep either side, always
+- `z3-24` The tower yard and the Causeway tower · find · **worded differently**: the bell's missing tongue: look inside it
+- `z3-26` Stake-heads in the reeds · find · **worded differently**: which heads are old: old heads are black and furred
+- `z3-28` The dry ways: on into Z4 · use · **worded differently**: the way on into the drowned middle (Z4), with a guide
+- `z3-30` The Leaning Team · find · **worded differently**: harness iron: work it free
+- `z3-33` Saint Ebbe's at Wick Hollow · use · **worded differently**: chapel pitch and tallow torches may be taken, and are meant to be replaced
+- `z3-35` The Roll Stone · use · **worded differently**: the stone, shoulder high: twenty-six years of travellers' names, cut by the Watch
+- `z3-35` The Roll Stone · find · **worded differently**: the last name cut: the freshest cuts
+- `z3-36` The toll house · find · **worded differently**: why the fire is watched: look up the flue
+- `z3-36` The toll house · hunts · **worded differently**: a fluecowl in the flue, when the fire is left
+- `z3-38` The inn with no name, drowned · find · **worded differently**: whether any name survives: search the beams: the atlas gives none
+- `z3-39` Greymaw at a passing place · find · **worded differently**: the Greymaw before they stand: reeds bent on the lee side
+- `z3-40` The band's boat on the old spur · find · **word not in the lore** (thwart): whether the band is near: wet rope, a warm thwart
+- `z3-41` The Drowned Lantern · find · **worded differently**: whether the band is home: smoke
+- `z3-41` The Drowned Lantern · who · **worded differently**: the Doleman's band, the inn, see its sheet
+- `z3-42` The Eel Weir · use · **worded differently**: robbing them is noticed
+- `z3-42` The Eel Weir · hunts · **worded differently**: a sluice-pike under the boards, always
+- `z3-42` The Eel Weir · hunts · **worded differently**: weir-otters, dawn
+- `z3-43` Gallows herons in the dead trees · use · **worded differently**: none: go by quietly
+- `z3-43` Gallows herons in the dead trees · hunts · **worded differently**: Gallows herons, a dozen, day, their call brings others
+- `z3-48` The cutters' banks of the burning east · hunts · **worded differently**: rustlings in the tools, always
+- `z3-49` A fire-well: down into the Burning Bank · find · **worded differently**: how the Bank folk go down: the rope's wear
+- `z3-49` A fire-well: down into the Burning Bank · hunts · **worded differently**: ash-rats, always
+- `z3-50` A bench pair, a name cut fresh · find · **worded differently**: how lately: no moss in the cuts
+- `z3-51` The Drowned Lantern's tower seen over the water · use · **worded differently**: a look-out: the Lantern can be watched from here unseen
+- `z3-51` The Drowned Lantern's tower seen over the water · find · **worded differently**: movement on the island: watch at dusk
+- `z3-52` Greymaw tracks on the hollow's rim · hunts · **worded differently**: nothing now, even Greymaw will not enter
+- `z3-56` A cairn with a cache under it · find · **worded differently**: the horn and the oiled cloth: lift the base stones
+- `z3-57` A dead cutter with his slane · use · **worded differently**: the dead man should be named or limed
+- `z3-57` A dead cutter with his slane · find · **worded differently**: what killed him: no wound on his back
+- `z3-57` A dead cutter with his slane · hunts · **worded differently**: lychflies, day
+- `z3-59` The Causeway seen from the north · use · **worded differently**: a look-out: every marker and every traveller on the road can be seen from here
+- `z3-59` The Causeway seen from the north · find · **worded differently**: who is on the road: watch a quarter hour
+- `z3-60` The Seed Clamp · find · **worded differently**: that the clay is unbroken: walk round it
+- `z3-62` The Grievance Stones · find · **worded differently**: the newest cut: pale stone
+- `z3-63` A peat sledge with a broken runner · use · **worded differently**: the runner can be mended (tools, an hour)
+- `z3-64` The Sunk Farm · find · **worded differently**: whether the floor will bear: test each board
+- `z3-65` A sluice-pike under the Eel Weir's boards · hunts · **worded differently**: a sluice-pike, always, it takes what breaks the surface
+- `z3-66` Wade-oxen holding a bank on the dry ways · hunts · **worded differently**: wade-oxen, a herd, always, give them the bank; a bull in rut charges
+- `z3-67` A fluecowl in the toll house flue · hunts · **word not in the lore** (unwatched): a fluecowl, when the fire is left unwatched
+
+## z4
+
+- `reedwake-6` The bread posts · use · **worded differently**: the bread posts: a loaf is left here, sometimes, and may be taken by whoever needs it
+- `merewick-1` The patched bridge · use · **worded differently**: the bridge: its supports shift every winter, and mending it is the miller's duty
+- `merewick-2` The millpond and the diversion channel · find · **worded differently**: what is blocking the cut today: look at the sill
+- `merewick-3` The mill · use · **worded differently**: the mill: flour, by the miller's measures, which stand on an open table for anyone to check
+- `merewick-4` The chapel and the record room · find · **word not in the lore** (asker): the shared fragments: the chests are not opened for one asker
+- `merewick-4` The chapel and the record room · who · **worded differently**: Mara Venn, the copyist, the record room, day
+- `merewick-6` The reed plots · find · **worded differently**: a boundary: find the bent willow first
+- `nine-stakes-1` The nine stakes · find · **worded differently**: the fresh rope lashings on the two rotten stakes, which will not hold: test the knots
+- `stakeby-3` The six houses · who · **worded differently**: two or three old stake-hands, perhaps, the houses, not certain
+- `tavins-3` Alder Fold · use · **worded differently**: taking from them is taking from people who are alive at Dunmere
+- `tavins-3` Alder Fold · find · **worded differently**: the wedding blanket: a press
+- `site-z4-5-3` What is in it · use · **worded differently**: the lime: take what the carrying needs
+- `site-z4-10-2` The cut stools · find · **worded differently**: a rod fit for a bier-pole: the older stools
+- `site-z4-15-2` The stakes · hunts · **worded differently**: weir-otters, dawn
+- `site-z4-21-2` The claims · find · **worded differently**: an old claim under the others: lift them without tearing
+- `site-z4-38-2` The roof · use · **worded differently**: the birds give you away
+- `site-z4-38-2` The roof · hunts · **worded differently**: Gallows herons, a rookery, day, their call brings others
+- `site-z4-38-3` The first junction · use · **worded differently**: choose with a stake-hand
+- `site-z4-64-3` Where it goes under · find · **worded differently**: that the planks step into the water on purpose: the slope is even
+- `site-z4-70-2` The line · use · **worded differently**: the line: benches to steer by
+- `site-z4-70-3` The pair with one bench · find · **worded differently**: where it stood: a clean bed in the hump: where it went is not known
+- `site-z4-74-2` The bell · find · **worded differently**: how new the rope is: no wear
+- `saint-orras-steps-3` The corpse-lift · find · **worded differently**: what the mending needs: look at the broken frame from below
+- `saint-orras-steps-4` The Pilgrim Stair · find · **worded differently**: the spring: listen at the third turn
+- `saint-orras-steps-5` The hospice · use · **worded differently**: the hospice: a bed, by the Keepers' leave
+- `saint-orras-steps-5` The hospice · who · **worded differently**: Mother Hilde Brennock, who leads them, the hospice, day
+- `saint-orras-steps-7` The Candle · find · **worded differently**: how much oil is left: ask its keeper
+- `saint-orras-steps-7` The Candle · who · **worded differently**: Mother Hilde Brennock, lighting the lamp, the stair, dusk
+- `dunmere-1` The Lee · find · **worded differently**: corpse-caps: every autumn: do not breathe over them
+- `dunmere-2` The Mere Causeway and the gate · use · **worded differently**: the Mere Causeway: single file
+- `dunmere-2` The Mere Causeway and the gate · find · **worded differently**: the Conditions: listen, or read the arch
+- `dunmere-4` The outer town · hunts · **worded differently**: a fluecowl over the stacks, night
+- `dunmere-6` The inner wall · find · **worded differently**: how the watch changes: watch a night through
+- `dunmere-8` The Moot Hall · who · **worded differently**: Aldous Penk, reeve and chair of the Wardmote, the hall, day
+- `dunmere-9` The church of Saint Wenna the Ferrywoman · find · **worded differently**: that the bell has not been rung since S.2: the rope is tied off and furred with dust
+- `dunmere-10` The Undercroft · find · **worded differently**: where the riot of S.2 happened: scorch and broken stone: what happened is the Dunmere sheet's to say
+- `dunmere-11` The Granary Vault · use · **worded differently**: the lock: it is opened for those the town judges worth it
+- `z4-4` The halfway shelter (the bier-house) · use · **worded differently**: the halfway shelter: a roof, and bier-poles to borrow
+- `z4-6` Greymaw following a stretcher · find · **worded differently**: how many: count when the bank curves
+- `z4-6` Greymaw following a stretcher · hunts · **worded differently**: Greymaw, a pack, always, they close when the bearers set down
+- `z4-8` The last mile, on a bank across open water · use · **worded differently**: the raised bank, straight to the rock: nowhere to step off
+- `z4-9` Saint Orra's Steps: the Foot Gate · find · **worded differently**: that the light is lit tonight: look
+- `z4-10` The Withy Beds · use · **worded differently**: the stools are marked with the penitents' sign, and cutting is by their leave
+- `z4-10` The Withy Beds · find · **worded differently**: this year's cutting: pale wood
+- `z4-11` Harrow eels in a sunk hull · find · **worded differently**: the sunk hull's line: a long shape under the surface
+- `z4-14` Harrow eels in the reed channel · find · **worded differently**: that the bend is deep: the pole finds no bottom
+- `z4-15` The Eel Traps · use · **worded differently**: the withy traps, each tied with a hamlet's colour of rag and emptied at dawn: robbing one is robbing a hamlet
+- `z4-15` The Eel Traps · who · **word not in the lore** (trap-hands): the hamlets' trap-hands, the stakes, dawn
+- `z4-15` The Eel Traps · hunts · **worded differently**: weir-otters, dawn
+- `z4-16` Merewick · find · **worded differently**: that the wheel still turns: listen
+- `z4-16` Merewick · who · **worded differently**: Mara Venn, the copyist, Merewick, see its sheet
+- `z4-17` A bone needle tied to a reed: the healer's path · find · **worded differently**: how lately it was tied: the thread is new
+- `z4-19` A turf stack with a claim chalked on it · use · **worded differently**: the stack: the chalked claim holds it until the bargain stone of the Nine Stakes says otherwise
+- `z4-21` The Claim Post · find · **worded differently**: an old claim under the others: lift them without tearing
+- `z4-22` A Merewick flour cart, its wheel off · use · **rules**: the wheel can be put back by three (Strength 13)
+- `z4-25` Greymaw on the mill road · find · **worded differently**: how many keep pace: count at a bend
+- `z4-28` A stake-marked ford, its stakes leaning · find · **worded differently**: which stakes still stand true: sight along the line
+- `z4-28` A stake-marked ford, its stakes leaning · hunts · **worded differently**: bloodwicks in the shallows, always
+- `z4-29` A drowned barn on a mound · find · **worded differently**: the way onto the mound: the shallow side
+- `z4-30` Saint Leof's at Crake Ford · use · **worded differently**: the doors: opening them is a choice (tools, noise)
+- `z4-30` Saint Leof's at Crake Ford · hunts · **worded differently**: a clapperhang in the bell, always
+- `z4-36` Alder Fold · use · **worded differently**: taking from them is taking from people who are alive at Dunmere
+- `z4-36` Alder Fold · find · **worded differently**: the wedding blanket: a press
+- `z4-38` Heron Holm · use · **worded differently**: the birds give you away
+- `z4-38` Heron Holm · hunts · **worded differently**: Gallows herons, a rookery, day, their call brings others
+- `z4-40` Harrow eels at the drowned lanes · use · **worded differently**: none: do not wade the lanes
+- `z4-41` Low Harrow: the embankment · find · **worded differently**: where the roof road begins: a plank to the first ridge
+- `z4-43` Stakeby · who · **worded differently**: two or three old stake-hands, perhaps, the houses, not certain
+- `z4-50` Reed plots in strips, a boundary at a bent willow · find · **worded differently**: a boundary: find the bent willow first
+- `z4-51` The Lee's shelters against Dunmere's wall · find · **worded differently**: corpse-caps: every autumn: do not breathe over them
+- `z4-52` Bloodwicks in the warm shallows of the ford · use · **worded differently**: the ford's warm shallows: cross fast, or cross elsewhere
+- `z4-53` Crake Ford's shut doors on the rise · find · **worded differently**: that the houses are lived in: smoke from one flue at a time
+- `z4-56` Tavin's well rope, new again · find · **worded differently**: how new the rope is: no wear at the knot
+- `z4-57` A pair of boots at a burners' clearing · find · **worded differently**: whose they are: it is not written: ask at Dunmere
+- `z4-58` Stake-heads notched in the stake-hands' code · find · **worded differently**: the code: only with a stake-hand's teaching
+- `z4-59` Harrow eels where the way runs deep · use · **worded differently**: the staked line: it has to be felt for with the feet
+- `z4-60` Low Harrow's chapel belfry standing out of the wat · use · **worded differently**: a mark to steer by
+- `z4-61` Stakeby's ring of black stake-heads ahead · use · **worded differently**: a sign: no smoke means nobody stayed
+- `z4-62` A stake with a rag on it · use · **worded differently**: do not trust the old line here
+- `z4-63` A dead punter in the reeds · use · **worded differently**: the dead man should be named or limed
+- `z4-65` Low Harrow's belfry over the water · use · **worded differently**: a mark to steer by
+- `z4-66` The Drowned Fair · find · **worded differently**: what a booth's post still holds: a hook, a nail, a tally
+- `z4-70` The Old Corpseway · use · **worded differently**: the benches: rests, if you come by punt
+- `z4-72` The Prentice Stakes · who · **worded differently**: the last stake-hand, by report, the rows, not certain
+- `z4-73` A burial stake going down · find · **worded differently**: the name on the ribbon: it is nearly gone
+- `z4-74` The Fog-Bell · use · **worded differently**: it can be rung, in threes, and cracked as it is gives two notes at once
+- `z4-74` The Fog-Bell · find · **worded differently**: that a true fog-bell rings in threes: listen: the bird calls in twos
+- `z4-75` A sluice-pike at Low Harrow's embankment · find · **worded differently**: the swirl under the board: watch
+- `z4-78` A fluecowl over Dunmere's outer town · find · **word not in the lore** (heat-shimmer): which stack it sits on tonight: a chimney with no heat-shimmer and no bats
+- `z4-79` The Crooked Line's punts in the reeds · use · **worded differently**: a guide can be bought here, and is honest
+- `z4-79` The Crooked Line's punts in the reeds · find · **worded differently**: the punts: four black shapes that are too straight
+- `z4-79` The Crooked Line's punts in the reeds · who · **worded differently**: the Crooked Line, about eleven, the reeds, night, a week before the carriers
+
+## z4b
+
+- `peg-houses-1` The walks between foundations · find · **worded differently**: fish: offered in trade
+- `peg-houses-4` The drying screens · find · **worded differently**: surveyors' brass rods, salvaged from the drowned survey hut: ask what they would take for one
+- `dry-table-1` The raised foundation and its steps · find · **worded differently**: who is waiting, and for what reading: listen
+- `dry-table-3` The long room and the stone table · use · **worded differently**: copies of old sheets that show where the Measures' roads were in earlier years
+- `dry-table-3` The long room and the stone table · find · **worded differently**: where a road ran in an earlier year: ask for the old sheet
+- `dry-table-6` The outside boards · find · **worded differently**: today's warnings: the first board
+- `site-z4b-8-2` The garths · hunts · **worded differently**: weir-otters, dawn
+- `site-z4b-14-1` The wall-tops · use · **rules** (dexterity): the wall-tops: the way, single file (Dexterity 10)
+- `long-cut-2` The maintenance walk · find · **word not in the lore** (probe): a gap: probe ahead with a pole
+- `long-cut-3` The collapses · hunts · **worded differently**: reed-jaws, always, slowest at dawn and after frost
+- `three-plots-3` The Bent Fence · use · **worded differently**: the neighbourhood's borrowed carrying frame, which is lent and must come back
+- `three-mouths-1` The first mouth · find · **worded differently**: how far it is useful: watch a floating stick
+- `three-mouths-3` The third mouth · use · **worded differently**: the third mouth: the repairs can be read, oldest to newest
+- `three-mouths-3` The third mouth · find · **worded differently**: whose repair is the newest: pale timber
+- `three-mouths-5` The King's Sluice · hunts · **worded differently**: a sluice-pike in the pool, always
+- `site-z4b-49-1` The wall-top way · hunts · **worded differently**: reed-jaws in the deep pockets either side, always
+- `z4b-3` The Dry Table · find · **worded differently**: today's sheet: the boards
+- `z4b-6` The drowned survey hut · find · **worded differently**: surveyors' brass rods, some already salvaged by the Peg Houses: dive at low water
+- `z4b-8` The Eel Garths · hunts · **worded differently**: weir-otters, dawn
+- `z4b-11` Harrow eels in the drowned houses · use · **worded differently**: none: do not wade off the bank
+- `z4b-15` The Three Mouths · find · **worded differently**: which mouth is open today: watch the water
+- `z4b-16` The King's Sluice: in under the basin · hunts · **worded differently**: a sluice-pike in the pool, always
+- `z4b-17` A collapse of the Long Cut's wall · hunts · **worded differently**: reed-jaws, always, slowest at dawn and after frost
+- `z4b-18` Reed-jaws in a deep pocket · find · **worded differently**: a head-and-ridge shape that could be timber: watch it for a quarter hour
+- `z4b-18` Reed-jaws in a deep pocket · hunts · **worded differently**: reed-jaws, always, one sideways snap from the reeds, then the water
+- `z4b-20` A reed-jaw slide: a boot above the waterline · use · **worded differently**: none: a slide is a reed-jaw's road and its larder
+- `z4b-20` A reed-jaw slide: a boot above the waterline · hunts · **worded differently**: a reed-jaw, always, it comes back to what it has stored
+- `z4b-21` The narrowed channel and the Low Rack Four · use · **worded differently**: the partnership below it salvages, and deals
+- `z4b-21` The narrowed channel and the Low Rack Four · find · **worded differently**: what they have raised this week: ask
+- `z4b-26` Reed-jaws near the landing · use · **worded differently**: the landing: slap the water with the flat of a pole before stepping down, and do not stand still
+- `z4b-26` Reed-jaws near the landing · find · **worded differently**: stubble that is the wrong colour: look along the reeds
+- `z4b-28` The Bent Fence · use · **worded differently**: the neighbourhood's borrowed carrying frame, which is lent and must come back
+- `z4b-31` The basin's ruled rectangles showing through the w · use · **worded differently**: a look-out: the basin's whole plan
+- `z4b-33` A drowned hedge top in a straight line · use · **worded differently**: a mark to steer by: everything the King's surveyors laid out is straight
+- `z4b-34` Fish and laundry on drying screens · use · **worded differently**: the screens: the post households' fish and laundry
+- `z4b-38` A reed-jaw shape that could be floating timber · find · **worded differently**: whether it is timber: timber turns with the current
+- `z4b-39` A gap in the walk hidden by reeds · find · **word not in the lore** (probe): the gap: probe ahead with a pole
+- `z4b-41` A carrying frame left at a slide · find · **worded differently**: whose mark is on it: look at the yoke
+- `z4b-44` A dead bank-mender · use · **worded differently**: the dead man should be named or limed
+- `z4b-44` A dead bank-mender · find · **worded differently**: who he was: ask on Milebank
+- `z4b-46` The ruled fields seen through the water · find · **worded differently**: a wall you could walk: a line of carp tails
+- `z4b-47` The Culvert Kilns · use · **worded differently**: the wasters: bricks fused into lumps, good for nothing but ballast
+- `z4b-47` The Culvert Kilns · find · **worded differently**: a sound brick among the wasters: sort the heap
+- `z4b-49` The South Base · find · **worded differently**: that it answers the North Base: sight across the basin
+- `z4b-50` A punt staved on a wall-top · use · **word not in the lore** (thwart): its pole and thwart are sound
+- `z4b-51` The Pound · use · **worded differently**: the pen: shelter, milk and a look at the Pound's book, by the household's leave
+- `z4b-54` A woodpile with a tally · use · **worded differently**: the tally chalked on the end log is the account
+- `z4b-57` Wade-oxen on Milebank · use · **worded differently**: the bank they stand on: give it to them
+- `z4b-57` Wade-oxen on Milebank · hunts · **worded differently**: wade-oxen, dawn, a bull in rut charges
+
+## z5
+
+- `whitlow-grange-4` The wintermen’s barracks · who · **worded differently**: Gideon Pask, their captain, Whitlow Grange (where is not written), not written
+- `site-z5-36-2` The tower · find · **worded differently**: that the faggots are bound with the lord's own knot: look at the bindings
+- `site-z5-38-1` The hollows · hunts · **worded differently**: a sinkbreath, in one hollow, always
+- `site-z5-38-3` The gallery end · find · **worded differently**: a thumb printed on its handle in chalk dust: look closely
+- `site-z5-40-2` The cottages · use · **worded differently**: the cottages: little is left, because the village sold what it had
+- `z5-6` Sallow Grange and its toll-post · use · **worded differently**: Tavin's road joins the Trace here
+- `z5-14` Whitlow Grange · who · **worded differently**: Gideon Pask, captain of its wintermen, Whitlow Grange, not written
+- `z5-34` The nine barrows in a line seen from the track · use · **worded differently**: the view: the Kings' Barrows
+- `z5-37` A winterman's grave by a track · find · **worded differently**: which hold's colour it is: know the holds' colours
+- `z5-38` The Flint Pits · hunts · **worded differently**: a sinkbreath, in one hollow, always
+- `z5-47` The Unhired, camped in a chalk pit off the Trace · who · **worded differently**: the Unhired, about sixteen, the chalk pit, not written
+- `z5-47` The Unhired, camped in a chalk pit off the Trace · who · **worded differently**: Bram Otley, who leads them, the chalk pit, not written
+- `z5-47` The Unhired, camped in a chalk pit off the Trace · who · **worded differently**: Cass Dunnock, his second, the chalk pit, not written
+- `z5-47` The Unhired, camped in a chalk pit off the Trace · hunts · **worded differently**: the Unhired, at a hurdle across the Trace, for a toll in rye, not written
+- `z5-48` The Debt's Hands, travelling dark · find · **worded differently**: the company, which shows no light: look for movement, not for a lamp
+- `z5-48` The Debt's Hands, travelling dark · who · **worded differently**: Collector Ishar, who leads them, with the company, not written
+- `z5-48` The Debt's Hands, travelling dark · who · **worded differently**: Tamesh, called the Glass-Bearer, his second, with the company, not written
+
+## z6
+
+- `wexhaven-2` The upper town · hunts · **worded differently**: Corvin Hale's reavers, who will fight, trade or let a company go, not written
+- `wexhaven-6` The customs vaults · who · **worded differently**: Mother Grice, midwife of the vaults, the customs vaults, not written
+- `wexhaven-6` The customs vaults · who · **worded differently**: Enoch Crowder, once a prover of the fleet's stoves, the customs vaults, where he lives, not written
+- `wexhaven-9` The inlet of drowned hulls · hunts · **worded differently**: hull-seals on the drowned decks, always
+- `site-z6-42-2` The face · find · **worded differently**: a second date, added below some of the names: read closely
+- `site-z6-42-3` The top line · find · **worded differently**: under it, smaller and newer: AND WE ARE STILL HERE: read closely
+- `z6-5` The upper town, every chimney broken open · hunts · **worded differently**: Corvin Hale's reavers, who will fight, trade or let a company go, not written
+- `z6-8` The reavers' working camp · who · **worded differently**: Corvin Hale, reaver captain, with his crew, or at Port Sable (which is not written), not written
+- `z6-10` A lane of houses gutted for their stoves · hunts · **worded differently**: Corvin Hale's reavers, if they are working the lane, not written
+- `z6-12` The hoist-shaft shortcut · use · **worded differently**: the shortcut: down to the quay, once it is opened
+- `z6-15` The customs vaults · who · **worded differently**: Mother Grice, midwife of the vaults, the customs vaults, not written
+- `z6-15` The customs vaults · who · **worded differently**: Enoch Crowder, once a prover of the fleet's stoves, the customs vaults, where he lives, not written
+- `z6-23` The inlet of drowned hulls · hunts · **worded differently**: hull-seals on the drowned decks, always
+- `z6-47` Hull-seals on the drowned decks · find · **worded differently**: which hulls they hold: listen for the cough, and look for a polished deck
+- `z6-48` A fluecowl in the upper town · use · **worded differently**: by whom is not written
+- `z6-49` The Quay Children under the black waterfront · who · **worded differently**: the Quay Children, about twenty (the number is never the same two weeks running), under the black waterfront, slack tide
+- `z6-49` The Quay Children under the black waterfront · who · **worded differently**: Siskin, about fourteen, who leads them, with the band, not written
+- `z6-49` The Quay Children under the black waterfront · who · **worded differently**: Pip Stave, about eleven, her second, with the band, not written
+- `z6-50` The Debt's Hands on the hill road at dusk · who · **worded differently**: the Debt's Hands, about six, with Collector Ishar and Tamesh, the hill road, dusk
+
+## z7
+
+- `slagcrown-1` The crown · hunts · **worded differently**: pleatbacks on the heaps, night
+- `slagcrown-8` The hall · find · **worded differently**: the pack behind the high table, before it sees you: look past the chair before walking the hall
+- `dunmarrow-8` The deep forges · find · **worded differently**: which shaft goes down to the road: follow the draught
+- `hobs-height-4` The Tuning Stair · find · **worded differently**: which bell the clapperhang is in: it prefers a bell that still carries
+- `hobs-height-4` The Tuning Stair · hunts · **worded differently**: a clapperhang, in the Spire (which bell is not written), always
+- `hobs-height-7` The belfry · who · **worded differently**: Wat Corley, the belfry, checking the Mother Bell's chain, every day
+- `low-galleries-2` The Listening Post · who · **worded differently**: Dob, with the listeners' string of roundwalkers, the Low Galleries (which gallery is not written), not written
+- `low-galleries-4` The Hall of Forty · use · **worded differently**: the long tables: a meal, by the listeners' leave
+- `low-galleries-5` The Cant Hall · find · **word not in the lore** (study): a sign of the hand-cant: study the walls
+- `black-seam-3` The side passage walled from below · find · **worded differently**: claw-scored rubble, with no mortar: look closely at the stones
+- `black-seam-7` The breach · find · **worded differently**: blocks so close a knife will not go between them: try a blade
+- `scald-5` The Cold Edge · hunts · **worded differently**: hoar-bears, always
+- `iron-stair-2` The lower flights · hunts · **worded differently**: marrowkites, which drop bone on the landings, always
+- `iron-stair-3` The broken landing · find · **worded differently**: how rotten the bridge is: test it before trusting it
+- `iron-stair-3` The broken landing · hunts · **worded differently**: marrowkites, which drop stones on anything holding on, always
+- `iron-stair-6` The Head · hunts · **worded differently**: marrowkites, always
+- `site-z7-61-3` The pen · find · **worded differently**: that the last herd driven in was never let out: the depth of the bone: whether by choice is not known
+- `z7-1` Hob's Height and the Bell-Spire · hunts · **worded differently**: a clapperhang in the Spire, always
+- `z7-2` Goblins out of Hob's Height's shafts · use · **worded differently**: none: the shaft mouths are the goblins' way up
+- `z7-2` Goblins out of Hob's Height's shafts · find · **worded differently**: which mouths are in use: look at the sills
+- `z7-7` Quarry-troll on the rim · find · **worded differently**: the troll, before it hears you: look, and make no noise
+- `z7-9` A fallen winding-tower · find · **worded differently**: that it stood on one of the pitheads west of the crown: look where it fell from
+- `z7-10` Goblins at a spoil heap · find · **worded differently**: slag-iron: turn the lumps over
+- `z7-13` The Slagcrown: the outer gate and barbican · hunts · **worded differently**: pleatbacks on the heaps, night
+- `z7-14` The main shaft: the Deep (own maps) · use · **worded differently**: the cage, on slag-iron chain: it still runs if someone works the winch
+- `z7-18` Quarry-troll drawn by the hammers · find · **worded differently**: the troll, before it hears you: look, and make no noise
+- `z7-19` Greystair's hammers heard on the wind · find · **worded differently**: the way to Greystair: listen
+- `z7-20` Greystair: the upper gate · use · **worded differently**: a mile down to its lower gate on the highland edge
+- `z7-21` The Iron Stair's Head: down to Z1 · hunts · **worded differently**: marrowkites, which drop bone on the landings and stones on anything holding on, always
+- `z7-40` A fallen cairn · find · **worded differently**: where the line goes on: find the next standing cairn
+- `z7-42` The Cold Edge and the frozen herd · who · **worded differently**: Sabra Finch, prospector, the Cold Edge, not written
+- `z7-42` The Cold Edge and the frozen herd · who · **worded differently**: Mun Addy, fowler, his fire on the Cold Edge, not written
+- `z7-49` A winding-tower's cage hanging on slag-iron chain · find · **worded differently**: that the chain is slag-iron: look at the links
+- `z7-78` Pleatbacks on the crown's spoil heaps · find · **worded differently**: that the fires are walking: watch them move
+- `z7-81` Sledge-men loading at the Edge · who · **worded differently**: the Sledge-men, about eight men and two sledges, the Edge, not written
+- `z7-81` Sledge-men loading at the Edge · who · **worded differently**: Jed Ketteridge, who leads them, with the sledges, not written
+- `z7-81` Sledge-men loading at the Edge · who · **worded differently**: Ansel Froude, his sledge-master, with the sledges, not written
+
+## z8a
+
+- `port-sable-1` The Roads · who · **worded differently**: ships' crews, waiting, the Roads, always
+- `port-sable-3` The Quays · hunts · **worded differently**: the law, for a northerner, always
+- `port-sable-4` The Exchange · who · **worded differently**: Lucan Daw, factor of Daw and Sturry, the Exchange, not written
+- `port-sable-5` The Counting-houses · who · **worded differently**: Tamsyn Goss, a notary, about thirty, Port Sable (which house is not written), not written
+- `port-sable-6` The Bloom Quarter · use · **worded differently**: it is not entered
+- `port-sable-7` The Limewalks · hunts · **worded differently**: the Quiet Hands, for whom half the Limewalks will lie, not written
+- `port-sable-8` The Lazaret Rocks · who · **worded differently**: Bryde Hallam, keeper of the Lazaret Rocks, Keeper's Rock, not written
+- `port-sable-8` The Lazaret Rocks · hunts · **worded differently**: hulk-congers, in the sealed hulks, always
+- `port-sable-8` The Lazaret Rocks · hunts · **worded differently**: hull-seals, on the hulks, always
+- `lazaret-2` The Ring · hunts · **worded differently**: hull-seals, always
+- `site-z8a-35-3` The lower terrace · use · **worded differently**: the warden will turn a stone over for a company that settles the dead man's debt
+- `slate-sea-2` The Ice Line · find · **worded differently**: where the line lies this season: ask a pilot, or go and see
+- `z8a-2` The Lazaret Rocks: Keeper's Rock, the Ring · hunts · **worded differently**: hull-seals, on the hulks, always
+- `z8a-3` The Roads, the outer anchorage · who · **worded differently**: ships' crews, waiting, the Roads, always
+- `z8a-5` The Quays · hunts · **worded differently**: the law, for a northerner, always
+- `z8a-6` The Exchange · who · **worded differently**: Lucan Daw, factor of Daw and Sturry, the Exchange, not written
+- `z8a-7` The Counting-houses on the crown · who · **worded differently**: Tamsyn Goss, a notary of Port Sable, about thirty, Port Sable (which house is not written), not written
+- `z8a-8` The Bloom Quarter's wall · use · **worded differently**: it is not entered
+- `z8a-9` The Limewalks · hunts · **worded differently**: the Quiet Hands, for whom half the Limewalks will lie, not written
+- `z8a-35` The Closed Accounts · use · **worded differently**: the graveyard: it has its own sheet
+- `z8a-39` The Compact Stones · who · **worded differently**: Serjeant Petrok Nance, about forty-five, of the Compact patrol, riding the ditch, not written
+- `z8a-43` The Quiet Hands on the lime road · who · **worded differently**: the Quiet Hands, about twelve on a job, the lime road and the pan road, not written
+- `z8a-43` The Quiet Hands on the lime road · who · **worded differently**: Marta Lowick, about forty, signed as Two Taps, who leads them, with the band, not written
+- `z8a-43` The Quiet Hands on the lime road · who · **worded differently**: Jem Carraway, about sixty, called Deaf Jem, her second, with the band, not written
+
+## z8b
+
+- `saint-aumere-4` The Orlen Court · who · **worded differently**: Master Geoffrey Oake, clerk of the chancery, about sixty, Saint-Aumere (the chancery is here), not written
+- `saint-aumere-7` The guest-house · who · **worded differently**: Dame Oriane Vasse, keeper of the guest-house, the guest-house, not written
+- `z8b-10` The guest-house · who · **worded differently**: Dame Oriane Vasse, keeper of the guest-house, about fifty, the guest-house, not written
+- `z8b-11` The palace, the Orlen Court and the treasury vault · who · **worded differently**: Master Geoffrey Oake, clerk of the Orlen chancery in exile, about sixty, Saint-Aumere (the chancery is in the Orlen Court), not written
+- `z8b-21` The Hunger Field · use · **worded differently**: the field: the Gleaners leave a tenth of what they take here
+- `z8b-30` The Exiles' Ground · who · **worded differently**: Brother Osmund Lyle, lay brother of the Priory, keeper of the ground, about forty-five, the Exiles' Ground, not written
+- `z8b-32` The Hidden Clos · who · **worded differently**: Mathurin, the old vine-dresser, about eighty, the Hidden Clos, not written
+- `z8b-33` The Gleaners, in a line across a field · who · **worded differently**: Jehan Tasse, who leads them, with the band, not written
+- `z8b-33` The Gleaners, in a line across a field · who · **worded differently**: Perrine Aubrac, second in the Gleaners, with the band, not written
+
+## z8c
+
+- `sephar-2` The sanctuary · hunts · **worded differently**: temple law, for a northerner carrying cold light, always
+- `sephar-3` The crypt · use · **worded differently**: none: the crypt goes to its walled passage and no further
+- `site-z8c-18-1` The gauge-house · who · **worded differently**: Ibbet, gauge-keeper, about fifty, the Flood Stair, not written
+- `site-z8c-24-2` The pit · find · **worded differently**: that the mould is for a disc larger than any on a roof: measure it by eye
+- `site-z8c-29-2` The line · hunts · **worded differently**: dune-threads, between the pillars, not written
+- `site-z8c-31-3` The last crate · find · **worded differently**: that a reading taken through it would come out as the old registers say it should: know the registers: which temple ordered it is not said
+- `z8c-5` The temple at Qesh and its smoked-glass house · find · **worded differently**: its register of noon light, measured through smoked glass on every clear day since S.1: ask a register-priest
+- `z8c-5` The temple at Qesh and its smoked-glass house · who · **worded differently**: Yaresh, a register-priest of Qesh, about forty, the temple at Qesh, not written
+- `z8c-5` The temple at Qesh and its smoked-glass house · hunts · **worded differently**: temple law, for a northerner carrying cold light, always
+- `z8c-7` The temple at Marrah · use · **worded differently**: its sighting-house
+- `z8c-7` The temple at Marrah · who · **worded differently**: Oshet, a register-priest of Marrah, about sixty, the temple at Marrah, not written
+- `z8c-7` The temple at Marrah · hunts · **worded differently**: temple law, for a northerner carrying cold light, always
+- `z8c-12` The oldest temple: the sanctuary on its mound · hunts · **worded differently**: temple law, for a northerner carrying cold light, always
+- `z8c-18` The Flood Stair · who · **worded differently**: Ibbet, gauge-keeper of the Flood Stair, about fifty, the Flood Stair, not written
+- `z8c-29` The Shadow Stones · hunts · **worded differently**: dune-threads, between the pillars, not written
+- `z8c-37` Low Water men at the Third Sluice · who · **worded differently**: Dehem, who leads them, with the band, not written
+- `z8c-37` Low Water men at the Third Sluice · who · **worded differently**: Sorru, second in the Low Water men, with the band, not written
+
+## z8d
+
+- `halsing-1` Halsing town · who · **worded differently**: Ansgar Voll, a master cutter of the Deeps, about fifty-five, Halsing (where is not written), not written
+- `halsing-1` Halsing town · hunts · **worded differently**: the Proctors, in pairs, asking who was absent from a shift, day
+- `halsing-3` The White Galleries · hunts · **worded differently**: collapse, always
+- `halsing-5` The Sump · hunts · **worded differently**: collapse, always
+- `site-z8d-8-2` The back room · hunts · **worded differently**: the Proctors, who hunt the Low Lodge, not written
+- `site-z8d-8-3` The door · who · **worded differently**: Edith Brode, spokeswoman of the Low Lodge, Halsing (where is not written), not written
+- `site-z8d-25-2` The pit · hunts · **worded differently**: collapse, always
+- `site-z8d-25-3` The half house · find · **worded differently**: that the knotted rope is tied from inside: look at the knot: whether the family went down with the other half or climbed down after it is not known
+- `site-z8d-25-3` The half house · hunts · **worded differently**: collapse, always
+- `site-z8d-27-1` The shelf path · hunts · **worded differently**: the Proctors, who watch the roads to the Lodge Stones and count lanterns, night
+- `site-z8d-29-1` The fence · who · **worded differently**: Jost Brenner, the Company's watchman, about fifty, the Assay Heap, day
+- `z8d-6` Halsing town: the Company's offices, the lanes, th · who · **worded differently**: Ansgar Voll, a master cutter of the Deeps, about fifty-five, Halsing (where is not written), not written
+- `z8d-6` Halsing town: the Company's offices, the lanes, th · hunts · **worded differently**: the Proctors, in pairs, asking who was absent from a shift, day
+- `z8d-8` The Low Lodge's Meeting Room · who · **worded differently**: Edith Brode, spokeswoman of the Low Lodge, Halsing (where is not written), not written
+- `z8d-12` The carters' and bakers' lanes · who · **worded differently**: Tilde Maas, baker to the Low Lodge, about forty, Halsing (where is not written), not written
+- `z8d-24` A bonded hewer's mark on a rock · find · **worded differently**: a hand-sign cut small on the rock, in hewers' hand: look closely
+- `z8d-25` The Crown Hole · hunts · **worded differently**: collapse, always
+- `z8d-27` The Lodge Stones · hunts · **worded differently**: the Proctors, who watch the roads to the Lodge Stones and count lanterns, night
+- `z8d-29` The Assay Heap · who · **worded differently**: Jost Brenner, the Company's watchman, about fifty, the Assay Heap, day
+- `z8d-32` Proctors counting lanterns on the Lodge road · who · **worded differently**: the Proctors, about twenty, the Lodge road, night
+- `z8d-32` Proctors counting lanterns on the Lodge road · who · **worded differently**: Proctor Aldis Wenn, who leads them, with the band, not written
+- `z8d-32` Proctors counting lanterns on the Lodge road · who · **worded differently**: Kasper Ruhl, second in the Proctors, with the band, not written
+
+## z8e
+
+- `gannet-quay-2` The egging ladders · who · **worded differently**: Elowen Kerris, an egger, about nineteen, Gannet Quay (which ladder is not written), not written
+- `z8e-6` The egging ladders up the cliff · who · **worded differently**: Elowen Kerris, an egger, about nineteen, Gannet Quay (which ladder is not written), not written
+
+## z8f
+
+- `kestle-head-1` The light-tower · who · **worded differently**: lightkeepers, feeding the fire, the tower, night
+- `z8f-6` The chain-forge, longest building on the Shore · find · **worded differently**: which chain on the Shore he would not moor to: ask Jago Trevose
+- `z8f-6` The chain-forge, longest building on the Shore · who · **worded differently**: Jago Trevose, chain-smith, about fifty, Kestle Head (where is not written), not written
+- `z8f-7` The light-tower · who · **worded differently**: lightkeepers, feeding the fire, the tower, night
+
+## z8j
+
+- `saltinge-2` The pans · who · **worded differently**: Morwen Pascoe, a salt-raker, about twenty-five, Saltinge (where is not written), not written
+- `z8j-4` The pans · who · **worded differently**: Morwen Pascoe, a salt-raker, about twenty-five, Saltinge (where is not written), not written
+
+## z8m
+
+- `skerries-1` The harbour and its boom · find · **worded differently**: wind-knots, which the boat-wives keep: ask a boat-wife
+- `skerries-1` The harbour and its boom · who · **worded differently**: Eyvar Holm, a Skerry boat-master, about forty-five, the Skerries (where is not written), not written
+- `z8m-2` The harbour and its boom · find · **worded differently**: wind-knots, which the boat-wives keep: ask a boat-wife
+- `z8m-2` The harbour and its boom · who · **worded differently**: Eyvar Holm, a Skerry boat-master, about forty-five, the Skerries (where is not written), not written
+- `z8m-4` The try-works · who · **worded differently**: Odd Brekke, a flenser, about thirty, the Skerries (where is not written), not written
+- `z8m-6` A boat-wife's door, wind-knots hung to dry · who · **worded differently**: Sigrun Ness, a boat-wife of the Skerries, about sixty, the Skerries (which house is not written), not written
+
+## z9
+
+- `gulls-throat-4` The stack · hunts · **worded differently**: hull-seals, hauled out on the stacked wrecks, low water
+- `z9-10` The bond shed on the beach · who · **worded differently**: Sarey Reddle, from the fen, about twenty, waiting to sign, a cove on the Wrack Shore (which cove is not written), not written
+- `z9-19` The stack: the piled wrecks in the cave · hunts · **worded differently**: hull-seals, hauled out on the stacked wrecks, low water
+- `z9-27` The Borrowed Names · who · **worded differently**: Goody Tace Trew, who paints the planks, about seventy-five, the Borrowed Names, not written
+- `z9-35` The False Cradle: a fire on a headland that has no · find · **worded differently**: that the other coves know, and are waiting for a reason: ask at another cove
+- `z9-35` The False Cradle: a fire on a headland that has no · who · **worded differently**: the False Cradle: the Scobies, about seventeen, of four generations, their headland, a mile short of the true chain, not written
+- `z9-35` The False Cradle: a fire on a headland that has no · who · **worded differently**: Dorcas Scobie, who leads them, with the family, not written
+- `z9-35` The False Cradle: a fire on a headland that has no · who · **worded differently**: Davy Scobie, second in the False Cradle, with the family, not written
+- `z9-35` The False Cradle: a fire on a headland that has no · hunts · **worded differently**: the False Cradle, who light the fire only on a thick night, and only when a thaw boat is due, night
+- `z9-36` The Oil-men waiting at a cove · who · **worded differently**: the Oil-men, about seven, with one six-oared boat, the coves, and the shore between, the thaw
+- `z9-36` The Oil-men waiting at a cove · who · **worded differently**: Hroald Skeld, who leads them, with the band, not written
+- `z9-36` The Oil-men waiting at a cove · who · **worded differently**: Inga, second in the Oil-men, with the band, not written
+- `z9-36` The Oil-men waiting at a cove · hunts · **worded differently**: the Oil-men, bond-catchers, for a runaway bond-worker, the thaw
