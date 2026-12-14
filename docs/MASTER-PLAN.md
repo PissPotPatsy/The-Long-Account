@@ -110,7 +110,7 @@ to it; where both can be true at different times, both are kept and the time is 
   1,917 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. Approved (O32, 2026-12-14).
 - **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
   (`data/books/README.md`).
-- **Area books (B): 12 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
+- **Area books (B): 13 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
   20 road beats, 17 side quests. Z4: 18 people, 6 road beats, 31 side quests. Z4b: 18 people, 4 road beats (all
   thaw), 21 side quests. Z2 the Bell Road: 37 people, 14 road beats (9 winter: chapters 10 to 16, 22 and 23; 5
   thaw), 5 choices, 33 side quests, 10 shops, 18 lines, 4 cutscenes. Z1 the highland edge: 6 people, 9 road beats (2
@@ -351,3 +351,6 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   formation is called as an order and costs that turn. `node tools/play_fight.js 300 <formation>`: File 295 won, Wall
   288, Wedge 289, Ring 201, none stuck (the script does not play the Ring well). Which numbers go with which shape is
   new and unruled. Not done: choosing who takes which place; formations for more than three or for ranged weapons.
+- 2026-12-14, forty-first sitting (02:52, the owner: "proceed"): **the Z8e book, Gannet Quay.** A small zone: one port,
+  two named people, 9 places and 5 rooms. 2 people, 4 road beats (all thaw), 3 choices, 7 quests. The atlas's hook, the
+  night quay as a way round the Forty, is the road and the first choice. New, not ruled on. Next: Z8f.
