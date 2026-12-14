@@ -275,3 +275,5 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-14, 01:19, the owner on Kell Tor: "the grain is sealed in with the thing. she went down. the two are alive. I
   approve of the rest" (O35). Design changed to fit: the granaries were emptied to the tenth level in S.1 and the house
   has lived on warm beds; the forty-one went down to where the grain is. Next: K2, the floor plans; then Z8b.
+- 2026-12-14, 01:34, the owner: the calendar and the faiths copied in from the first repository (`lore/the-calendar.md`,
+  `lore/the-faiths.md`, `data/almanac.json`), approved as O36. Lore only; nothing in the game changed.

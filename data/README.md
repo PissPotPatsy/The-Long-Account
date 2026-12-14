@@ -90,3 +90,7 @@
 | Mag Tolliver | Second of the Dodgers | Z12 |  | Bandits, with a scout's eye in both leaders. |
 | Collector Ishar | Leader of the Debt's Hands | Z5 |  | Acolytes with no spells, and a priest whose one small craft is kindle. |
 | Tamesh | Second of the Debt's Hands | Z5 |  | Acolytes with no spells, and a priest whose one small craft is kindle. |
+
+## The almanac
+
+`almanac.json` is the game's year day by day (372 days from 8 Sowing S.30, day 0): date, season by both counts, moon, the sun's face as the game's day number gives it, and feast days, with the novel's dates. It is built in the first repository by `tools/lore/almanac.js` from `lore/the-calendar.md` (approved as O36) and copied here. Nothing loads it yet.
