@@ -91,7 +91,8 @@ story where the game needs it; make a new public repo for the game, separate fro
   5 plans** (`data/areas/z8e.json` to `z8i.json` and their `-rooms` files). **Z8j to Z8n: 39 of 39 places and 20 of 20 rooms
   in 4 plans.** New, not ruled on. The Round is complete.
   **Z9: 36 of 36 places and 27 of 27 rooms in 7 plans.**
-  In all: 794 zone places and 880 rooms of 23 zones; 5 zones to go (Z12, Z13, Z14, Z10, Z11: 116 places).
+  **Z12: 39 of 39 places and 25 of 25 rooms in 8 plans.**
+  In all: 833 zone places and 905 rooms of 24 zones; 4 zones to go (Z13, Z14, Z10, Z11: 77 places).
 - Five pictures of the look.
 
 ## The work, in order
@@ -103,7 +104,7 @@ story where the game needs it; make a new public repo for the game, separate fro
   (doors, levers, bells, hearths, thresholds); what can be found and how hard it is to find; who stands where at
   each time of day; what hunts and when. One zone per batch, in the order of the road below. Each zone is two
   batches: the places on its zone sheet, then the numbered rooms of its own plans (`data/areas/<zone>-rooms`).
-  The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2, Z1, Z7, Z5, Z6 and Z8a to Z8d done (zone sheets and rooms). The whole Round (Z8a to Z8n) and Z9 are done. Z12 next.**
+  The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2, Z1, Z7, Z5, Z6 and Z8a to Z8d done (zone sheets and rooms). The whole Round (Z8a to Z8n), Z9 and Z12 are done. Z13 next.**
 
 **B. An area book for each of the 28 zones**: its lore in one page; its characters; its part of the main road; side
 quests (at least one for each named place); shops with stock and prices; every person's lines; cutscenes as numbered
@@ -179,3 +180,4 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-13, twenty-second sitting: A2 for Z8e to Z8i done (five ports: 45 places, 25 rooms). Next: Z8j to Z8n.
 - 2026-12-13, twenty-second sitting, continued: A2 for Z8j to Z8n done (39 places, 20 rooms). The Round is complete. Next: Z9.
 - 2026-12-13, twenty-third sitting: A2 for Z9 done (36 places, 27 rooms in 7 plans). The Oil-men stand at Z9's coves, not on the Skerry sheet. Next: Z12.
+- 2026-12-13, twenty-third sitting, continued: A2 for Z12 done (39 places, 25 rooms in 8 plans). Next: Z13.
