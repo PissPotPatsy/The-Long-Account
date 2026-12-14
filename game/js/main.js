@@ -66,7 +66,7 @@ function stain(x, z, size, ork, grow, ang, stretch) { if (Math.abs(z) > ROAD_HAL
   m.material.map = stainTexes[Math.floor(Math.random() * stainTexes.length)]; m.material.opacity = 0.9; m.material.needsUpdate = true; m.userData = { size, grow: grow ? 0.12 : 1, age: 0, ork: !!ork, st: stretch || 1, rate: grow || 0.22 };
   m.position.set(x, 0.025 + stains.indexOf(m) * 0.0003, z); m.rotation.y = ang === undefined ? Math.random() * 6.283 : ang; m.scale.set(size * m.userData.grow * m.userData.st, 1, size * m.userData.grow); m.visible = true; return m; }
 // fresh blood is bright and wet; it darkens as it dries. Fast drops leave a streak along the way they flew.
-const FRESH = [new THREE.Color(0x5a0a08), new THREE.Color(0x430808)], DRY = [new THREE.Color(0x2e0706), new THREE.Color(0x230505)];
+const FRESH = [new THREE.Color(0x6a0c09), new THREE.Color(0x520a0a)], DRY = [new THREE.Color(0x400908), new THREE.Color(0x340808)];
 function spray(at, dir, n, ork, force = 1, cone = 1) { for (let i = 0; i < n; i++) { const k = dropI++ % N_DROPS, s = (1.0 + Math.random() * Math.random() * 5.2) * force, up = 0.5 + Math.random() * 3.4, side = (Math.random() - 0.5) * 2.2 * cone;
     drops[k] = { v: new THREE.Vector3(dir.x * s - dir.z * side, up, dir.z * s + dir.x * side + (Math.random() - 0.3) * 0.8 * cone), ork, live: true }; dropPos[k * 3] = at.x + (Math.random() - 0.5) * 0.16; dropPos[k * 3 + 1] = at.y + (Math.random() - 0.5) * 0.3; dropPos[k * 3 + 2] = at.z + 0.1;
     const b = 0.75 + Math.random() * 0.5; dropCol[k * 3] = (ork ? 0.22 : 0.32) * b; dropCol[k * 3 + 1] = 0.015 * b; dropCol[k * 3 + 2] = 0.01 * b; } }
