@@ -1,6 +1,6 @@
 # Rules blocks for every kind and band
 
-Built by `tools/gen_kinds.js` from `kinds.src.txt` and `data/bands.json`. 91 kinds (46 that fight, the rest signs and hazards) and 14 bands. The kinds, tiers and counters are the lore's. Each footing is a creature of the open rules (SRD 5.1) used for its numbers only; the creature keeps the bestiary's own look and ways. Numbers were written from memory of the SRD 5.1 and are not yet checked line by line. New to this game, approved by the owner (O39).
+Built by `tools/gen_kinds.js` from `kinds.src.txt` and `data/bands.json`. 91 kinds (46 that fight, the rest signs and hazards) and 14 bands. The kinds, tiers and counters are the lore's. Each footing is a creature of the open rules (SRD 5.1) used for its numbers only; the creature keeps the bestiary's own look and ways. Numbers are the SRD 5.1's, checked line by line against two web copies of it in sitting 60 (Armour Class, hit points, hit dice, speed, abilities, challenge, every attack); three speeds were corrected (the Priest, the Black bear, the Crocodile). New to this game, approved by the owner (O39).
 
 **What the orks fled** has no block. That door stays shut.
 
@@ -26,7 +26,7 @@ Built by `tools/gen_kinds.js` from `kinds.src.txt` and `data/bands.json`. 91 kin
 | Corpse-cap | I, II if breathed | Small | None. It is a sign or a hazard, not a fight. |  |  |  | none | A growth, not a creature. Disturbed, it throws a spore cloud 10 feet across: a Constitution save (DC 12) or choking (see the cold and breath rules). | Lime the dead. Fire. Wind. |
 | Walking bloom | II, worse in still air | Medium | SRD 5.1: Zombie | 8 | 22 | 20 ft | Slam +3, 1d6+1 bludgeoning | A body, walking, not a creature of any craft. It does not know it is hurt (the zombie's fortitude). When it falls it bursts as a corpse-cap cloud. | Fire, wind, distance. |
 | The Unnamed | not ranked | Medium | SRD 5.1: Shadow | 12 | 16 | 40 ft | none | It is not fought. Its touch is cold, not dark: the damage is cold and the one touched loses a hit die, not Strength. It stands until its name is said or a wind comes. | The naming, or a wind. |
-| Reed-jaw | II, III at a landing | Large | SRD 5.1: Crocodile | 12 | 19 | 20 ft, swim 30 ft | Bite +4, 1d10+2 piercing, and the bitten is grappled (escape DC 12) | A lizard that lies in the reeds with its mouth open and is taken for reeds. It does not chase. It is slowest at dawn and after a frost: its speed is then 5 feet. | Slap the water with the flat of a pole before stepping down. |
+| Reed-jaw | II, III at a landing | Large | SRD 5.1: Crocodile | 12 | 19 | 20 ft, swim 20 ft | Bite +4, 1d10+2 piercing, and the bitten is grappled (escape DC 12) | A lizard that lies in the reeds with its mouth open and is taken for reeds. It does not chase. It is slowest at dawn and after a frost: its speed is then 5 feet. | Slap the water with the flat of a pole before stepping down. |
 | The Follower | not ranked | Huge | SRD 5.1: Giant shark | 13 | 126 | swim 50 ft | none | It is never fought and never seen whole. Its block is used only for a hand at the rail in a calm. | Do not give the sea your dead. Keep hands inboard. |
 | Hoar-bear | III | Large | SRD 5.1: Polar bear | 12 | 42 | 40 ft, swim 30 ft | Two attacks: bite +7, 1d8+5 piercing; claws +7, 2d6+5 slashing | It waits at a door as it waits at a seal hole. It follows a loaded sledge. | Fire, and never going out alone. |
 | Ditch-monitor | II | Medium | SRD 5.1: Giant lizard | 12 | 19 | 30 ft, climb 30 ft | Bite +4, 1d8+2 piercing | Its speed is halved until the sun has warmed it. | Move at dawn. |
@@ -44,7 +44,7 @@ Built by `tools/gen_kinds.js` from `kinds.src.txt` and `data/bands.json`. 91 kin
 | Barrow-hare | I | Small | None. It is a sign or a hazard, not a fight. |  |  |  | none | It does not fight. Speed 50 feet. | None needed. |
 | Ledge-goat | I (II below one) | Medium | SRD 5.1: Goat | 10 | 4 | 40 ft | Ram +3, 1d4+1 bludgeoning | It kicks stones down: 1d6 bludgeoning to a climber below, Dexterity save DC 10 for none. | Do not climb under one. |
 | Eave-bat | I, friend | Tiny | SRD 5.1: Bat | 12 | 1 | 5 ft, fly 30 ft | none | It does not fight. | None needed. |
-| Hull-seal | II on the hulls | Medium | SRD 5.1: Black bear | 11 | 19 | 40 ft | Two attacks: bite +3, 1d6+2 piercing; claws +3, 2d4+2 slashing | It swims at 40 feet and does not climb. It bites and slams. | Leave it its deck. |
+| Hull-seal | II on the hulls | Medium | SRD 5.1: Black bear | 11 | 19 | 40 ft, climb 30 ft | Two attacks: bite +3, 1d6+2 piercing; claws +3, 2d4+2 slashing | It swims at 40 feet and does not climb. It bites and slams. | Leave it its deck. |
 | Lath-deer | I | Medium | SRD 5.1: Deer | 13 | 4 | 50 ft | Bite +2, 1d4 piercing | Starved. It licks salt from sleepers' hands. | None needed. |
 | Pool-holder | III | Large | SRD 5.1: Rhinoceros | 11 | 45 | 40 ft | Gore +7, 2d8+5 bludgeoning | River cattle holding the last deep pools. | Find other water. |
 | Bone-fox | I, friend | Small | SRD 5.1: Jackal | 12 | 3 | 40 ft | none | It does not fight. One that looks behind it is warning you. | None needed. |

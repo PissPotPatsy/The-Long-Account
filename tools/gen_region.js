@@ -138,13 +138,63 @@ for (const S of SITES) {
     fabric: { materials: fab.Materials || '', built: fab['How it is built'] || '', inside: fab.Inside || '', outside: fab.Outside || '', colours: fab.Colours || '', ways: fab['Roads and ways'] || '' },
     new_here: 'Set by rule (tools/gen_region.js, SITES) and new: where the ground outline stands, how the cellar sheet hangs under the first, the cellars\' and the brew-cellar\'s depth, the tower\'s lamp-room height, and the spur\'s line, its being awash and its two knee-deep stretches.' });
 }
-const xs = [...places.map(p => p.at[0]), ...routes.flatMap(r => r.pts.map(p => p[0]))], ys = [...places.map(p => p.at[1]), ...routes.flatMap(r => r.pts.map(p => p[1]))];
+// ---- lands (M1 part six): a plan drawn at the scale of the country (a square is 20 m or more), laid on the ground
+// at its place, in metres from the place's own cell. What the plans do not say is set by rule here, and is new:
+//  - the place's cell is the room its way leads into (its area's middle, else its label), the plan north-up;
+//  - the scale is the plan's own unless that would bring another of the zone's places onto the plan's ground; then
+//    the largest that keeps every other place, and every way that does not come to it, 10 m clear (the zone sheet already draws the country shorter than the
+//    plans: Moss Hythe's track is seven miles in its key and 430 m on the sheet);
+//  - a hut, a hall or a tank drawn as a box is a building at a house's size inside the box (a hut 6 m, a hall 24 m,
+//    a tank 10 m, a fold 20 m on the long side, a stack 4 m across), with what is drawn in or by it scaled with it;
+//  - a gate is 4 m at most; a street the key calls walled is a walled way 5 m wide along its length.
+const LANDS = [{ plan: 'moss-hythe', place: 'z3-6' }, { plan: 'bellwether-yard', place: 'z3-17' }];
+const CAP = { room: 6, hall: 24, tank: 10, fold: 20, heap: 4 };
+const lands = [];
+for (const D of LANDS) {
+  const P = window.PLANS.find((x) => x.id === D.plan), L = P.levels[D.level || 0], place = places.find((x) => x.id === D.place);
+  const sq = /1 square = ([\d.]+) m/.exec(L.note || ''); const u = L.unit || (sq ? +sq[1] / (L.gridStep || 1) : 1);
+  const keyOf = (z) => P.key.find((k) => k.z === z) || {}, into = place.into.to.replace(P.id + '-', '');
+  const midA = (a) => a.r ? [a.r[0] + a.r[2] / 2, a.r[1] + a.r[3] / 2] : a.c ? [a.c[0], a.c[1]] : [a.p.reduce((s, q) => s + q[0], 0) / a.p.length, a.p.reduce((s, q) => s + q[1], 0) / a.p.length];
+  const ar = (L.areas || []).find((a) => String(a.z) === into), zl = (L.zones || []).find((q) => String(q.z) === into), anc = ar ? midA(ar) : zl.at;
+  // the plan's own ground: everything but a band of reed or water the width of the sheet
+  const band = (a) => /reed|water/.test(a.k) && a.r && a.r[2] >= L.w * 0.9, pts = [];
+  for (const a of L.areas || []) { if (band(a)) continue; if (a.r) pts.push([a.r[0], a.r[1]], [a.r[0] + a.r[2], a.r[1] + a.r[3]]); else if (a.c) pts.push([a.c[0] - a.c[2], a.c[1] - a.c[2]], [a.c[0] + a.c[2], a.c[1] + a.c[2]]); else if (a.p) pts.push(...a.p); }
+  for (const w of L.walls || []) pts.push(...w.pts); for (const m of L.marks || []) if (m.at) pts.push(m.at);
+  const bb = [Math.min(...pts.map((q) => q[0])), Math.min(...pts.map((q) => q[1])), Math.max(...pts.map((q) => q[0])), Math.max(...pts.map((q) => q[1]))];
+  // nor may a way of the zone sheet that does not come to this place run across it
+  const segHitsBox = (a, b, B) => { for (let k = 0; k <= 40; k++) { const x = a[0] + (b[0] - a[0]) * k / 40, y = a[1] + (b[1] - a[1]) * k / 40; if (x > B[0] && x < B[2] && y > B[1] && y < B[3]) return true; } return false; };
+  const others = routes.filter((r) => r.kind !== 'listen' && !r.pts.some((q) => Math.hypot(q[0] - place.at[0], q[1] - place.at[1]) < 1));
+  let s = 0; for (let t = u; t > 0.2; t = +(t - 0.05).toFixed(2)) { const m = 10 / t, B = [bb[0] - m, bb[1] - m, bb[2] + m, bb[3] + m], P2 = (q) => [(q[0] - place.at[0]) / t + anc[0], (q[1] - place.at[1]) / t + anc[1]];
+    const ok = places.every((q) => { if (q.id === place.id) return true; const [x, y] = P2(q.at); return !(x > B[0] && x < B[2] && y > B[1] && y < B[3]); }) && others.every((r) => r.pts.every((q, i) => !i || !segHitsBox(P2(r.pts[i - 1]), P2(q), B))); if (ok) { s = t; break; } }
+  const M = (q) => [+((q[0] - anc[0]) * s).toFixed(2), +((q[1] - anc[1]) * s).toFixed(2)];
+  // buildings at a house's size: each box is shrunk about its middle, and what is drawn in or close by it with it
+  const cap = (a) => { const t = (keyOf(a.z).n || '') + ' ' + (keyOf(a.z).d || ''); if (a.k === 'hall') return CAP.hall; if (a.k === 'room') return CAP.room; if (a.k === 'water' && /tank/.test(t)) return CAP.tank; if (a.k === 'yard' && a.r && /fold/i.test(t)) return CAP.fold; return 0; };
+  const shrink = []; for (const a of L.areas || []) { const c = cap(a); if (!c || !a.r) continue; const long = Math.max(a.r[2], a.r[3]) * s; if (long > c) shrink.push({ r: a.r, k: c / long, mid: midA(a) }); }
+  const near = (q, b) => q[0] > b.r[0] - b.r[2] / 2 && q[0] < b.r[0] + b.r[2] * 1.5 && q[1] > b.r[1] - b.r[3] / 2 && q[1] < b.r[1] + b.r[3] * 1.5;
+  const S = (q) => { const b = shrink.find((x) => near(q, x)); return M(b ? [b.mid[0] + (q[0] - b.mid[0]) * b.k, b.mid[1] + (q[1] - b.mid[1]) * b.k] : q); };
+  const rect = (r) => { const b = shrink.find((x) => x.r === r); return b ? [S([r[0], r[1]]), S([r[0] + r[2], r[1] + r[3]])] : [M([r[0], r[1]]), M([r[0] + r[2], r[1] + r[3]])]; };
+  const fab = P.fabric || {}, walled = (z) => /walled/i.test((keyOf(z).d || '') + ' ' + (fab['Roads and ways'] || ''));
+  lands.push({ plan: P.id, name: P.name, place: place.id, at: place.at, anchor: into, unit_plan: u, unit: s, scaled: s < u,
+    bounds: [M([bb[0], bb[1]]), M([bb[2], bb[3]])],
+    areas: (L.areas || []).map((a) => ({ z: a.z || null, room: a.z ? P.id + '-' + a.z : null, k: a.k, name: a.z ? keyOf(a.z).n : null, band: band(a), cells: a.cells || null, house: !!shrink.find((x) => x.r === a.r),
+      walled: a.k === 'street' && !!a.z && walled(a.z),
+      ...(a.r ? { rect: rect(a.r) } : a.c ? { circle: [...M([a.c[0], a.c[1]]), +(Math.min(a.c[2] * s, a.k === 'heap' ? CAP.heap / 2 : 1e9)).toFixed(2)] } : a.p ? { poly: a.p.map(M) } : {}) })),
+    walls: (L.walls || []).map((w) => { const inner = !!shrink.find((x) => w.pts.every((q) => near(q, x))); return { pts: w.pts.map(inner ? S : M), inner }; }),      // a wall is shrunk with a building only when the whole of it is the building's
+    doors: (L.doors || []).map((d) => ({ at: S(d.at), along: d.o === 'v' ? 'z' : 'x', w: +Math.min(4, d.w * s).toFixed(2), kind: d.k || 'door' })),
+    marks: (L.marks || []).map((m) => ({ t: m.t, label: m.label || null, ...(m.at ? { at: S(m.at) } : {}) })),
+    routes: (L.routes || []).map((r) => ({ k: r.k, pts: r.pts.map(M) })),
+    labels: (L.zones || []).map((q) => ({ z: q.z, room: P.id + '-' + q.z, at: M(q.at), name: keyOf(q.z).n })),
+    fabric: { materials: fab.Materials || '', built: fab['How it is built'] || '', inside: fab.Inside || '', outside: fab.Outside || '', colours: fab.Colours || '', ways: fab['Roads and ways'] || '' },
+    new_here: 'Set by rule (tools/gen_region.js, LANDS) and new: where the plan stands (the room its way leads into at its place\'s cell, north up), its scale' + (s < u ? ' (' + s + ' m to a unit where the plan draws ' + u + ', to keep the zone\'s other places and ways off it)' : '') + ', buildings, tanks, folds and stacks at a house\'s size inside their drawn boxes, gates 4 m at most, and the walled way.' });
+}
+const xs = [...places.map(p => p.at[0]), ...routes.flatMap(r => r.pts.map(p => p[0])), ...lands.flatMap((l) => [l.at[0] + l.bounds[0][0] - 40, l.at[0] + l.bounds[1][0] + 40])], ys = [...places.map(p => p.at[1]), ...routes.flatMap(r => r.pts.map(p => p[1])), ...lands.flatMap((l) => [l.at[1] + l.bounds[0][1] - 40, l.at[1] + l.bounds[1][1] + 40])];
 const out = { made: 'tools/gen_region.js', zone, name: plan.name, scale: 'metres; one sheet unit is 16 m; a place stands at its own cell', ground: lv.ground,
-  bounds: { x: [Math.min(...xs), Math.max(...xs)], y: [Math.min(...ys), Math.max(...ys)] }, routes, places, buildings, sites,
+  bounds: { x: [Math.min(...xs), Math.max(...xs)], y: [Math.min(...ys), Math.max(...ys)] }, routes, places, buildings, sites, lands,
   not_in_the_sheet: 'The zone sheet draws routes and places only. Water, reed and the lie of the ground are laid by rule in the game and are new.' };
 fs.mkdirSync(path.join(R, 'data/regions'), { recursive: true });
 fs.writeFileSync(path.join(R, 'data/regions', zone + '.json'), JSON.stringify(out));
 for (const s of sites) console.log('site', s.plan, s.place, 'ground', s.ground.length, 'levels', s.levels.map((l) => l.walls.length + ' walls ' + l.marks.length + ' marks').join(' / '), 'tower', JSON.stringify(s.tower), 'spur', s.spur.pts.length);
+for (const l of lands) console.log('land', l.plan, l.place, 'unit', l.unit, '(plan ' + l.unit_plan + ')', 'bounds', JSON.stringify(l.bounds), 'areas', l.areas.length, 'houses', l.areas.filter((a) => a.house).map((a) => a.name + ' ' + JSON.stringify(a.rect)).join('; '), 'walls', l.walls.length, 'marks', l.marks.length);
 const k = {}; for (const r of routes) k[r.kind] = (k[r.kind] || 0) + r.length;
 for (const b of buildings) console.log('building', b.plan, b.place, 'at', JSON.stringify(b.at), '(' + b.placed + ')', 'half', JSON.stringify(b.half), 'floors', b.floors, 'walls', b.walls.length, 'outer', b.walls.filter((w) => w.outer).length, 'standing', b.walls.filter((w) => w.stands).length, 'doors', b.doors.map((d) => d.kind + (d.outer ? '*' : '') + '@' + d.floor).join(' '), 'marks', b.marks.length);
 console.log('region', zone, 'places', places.length, 'routes', routes.length, JSON.stringify(k), 'bounds', JSON.stringify(out.bounds), 'places more than 60 m from any route:', places.filter(p => p.off_route > 60).map(p => p.id + ':' + p.off_route).join(' ') || 'none');
