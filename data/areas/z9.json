@@ -1,0 +1,969 @@
+{
+ "zone": "z9",
+ "name": "Z9 · The Wrack Shore and Gull's Throat",
+ "sheets": [
+  {
+   "id": "z9-1",
+   "zone": "z9",
+   "n": 1,
+   "name": "The track west: from the fen (C10)",
+   "kind": "Threshold",
+   "cell": [
+    1526,
+    700
+   ],
+   "light": "where the track from the fen reaches the coast country",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the threshold: the track west (C10)",
+    "people from the fen and the Downs have walked this way to sign a bond"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-2",
+   "zone": "z9",
+   "n": 2,
+   "name": "A walker's pack left at the track side",
+   "kind": "Wayside",
+   "cell": [
+    1380,
+    700
+   ],
+   "light": "a pack at the side of the track, weathered",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the pack: somebody came west to sign and put it down here"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-3",
+   "zone": "z9",
+   "n": 3,
+   "name": "The first sight of the sea, and the fire-cradle",
+   "kind": "Wayside",
+   "cell": [
+    1240,
+    690
+   ],
+   "light": "a rise from which the sea shows, with an iron basket on the headland",
+   "sound": "wind; the sea",
+   "smell": "salt",
+   "use": [
+    "the view: the fire-cradles were raised by the Crown's coast-wardens"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-4",
+   "zone": "z9",
+   "n": 4,
+   "name": "Hoar-bears ashore in a pack-ice winter",
+   "kind": "Hunting ground",
+   "cell": [
+    1100,
+    680
+   ],
+   "light": "open ground above the cliffs",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "none: the counter is fire, and never going out alone"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hoar-bears, which wait at doors as they wait at seal holes",
+     "when": "pack-ice winters only"
+    }
+   ]
+  },
+  {
+   "id": "z9-5",
+   "zone": "z9",
+   "n": 5,
+   "name": "A midden of wreck timber",
+   "kind": "Wayside",
+   "cell": [
+    960,
+    660
+   ],
+   "light": "a heap of wreck timber above the cove",
+   "sound": "the sea",
+   "smell": "wet timber",
+   "use": [
+    "the midden"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the wreckers, who say they only salvage",
+     "where": "the cove",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z9-6",
+   "zone": "z9",
+   "n": 6,
+   "name": "The headland fire-cradle",
+   "kind": "Atlas place",
+   "cell": [
+    820,
+    560
+   ],
+   "light": "an iron basket on a stone tower",
+   "sound": "wind",
+   "smell": "ash",
+   "use": [
+    "the fire-cradle: the oldest are slag-iron and hold a fire through the worst rain",
+    "see the sheet \"A wreckers' cove on the Wrack Shore\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-7",
+   "zone": "z9",
+   "n": 7,
+   "name": "The cliff path, with a rope for the bad stretch",
+   "kind": "Atlas place",
+   "cell": [
+    820,
+    680
+   ],
+   "light": "a path down the cliff",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the path",
+    "a rope, on the bad stretch",
+    "see the sheet \"A wreckers' cove on the Wrack Shore\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the cliffs",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z9-8",
+   "zone": "z9",
+   "n": 8,
+   "name": "The huts, roofed with hull planking",
+   "kind": "Atlas place",
+   "cell": [
+    690,
+    690
+   ],
+   "light": "stone huts roofed with hull planking",
+   "sound": "the sea",
+   "smell": "lamp oil, smoke",
+   "use": [
+    "the huts",
+    "see the sheet \"A wreckers' cove on the Wrack Shore\""
+   ],
+   "finds": [
+    {
+     "what": "wind-knots",
+     "dc": 12,
+     "how": "ask in a hut"
+    },
+    {
+     "what": "lamp oil",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [
+    {
+     "who": "a few dozen wreckers",
+     "where": "the huts",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z9-9",
+   "zone": "z9",
+   "n": 9,
+   "name": "The wreck yard",
+   "kind": "Atlas place",
+   "cell": [
+    560,
+    720
+   ],
+   "light": "timber and salvage sorted in heaps",
+   "sound": "the sea",
+   "smell": "wet timber",
+   "use": [
+    "the wreck yard",
+    "see the sheet \"A wreckers' cove on the Wrack Shore\""
+   ],
+   "finds": [
+    {
+     "what": "wreck salvage: what burns and what sells",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "a slag-iron fitting off a lost ship, sometimes",
+     "dc": 15,
+     "how": "search the heaps"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-10",
+   "zone": "z9",
+   "n": 10,
+   "name": "The bond shed on the beach",
+   "kind": "Atlas place",
+   "cell": [
+    430,
+    700
+   ],
+   "light": "a shed on the beach",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the bond shed: passage to the Skerries, at the price of a bond",
+    "see the sheet \"A wreckers' cove on the Wrack Shore\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Skerry boat-masters, with their ledgers",
+     "where": "the bond shed",
+     "when": "each thaw"
+    },
+    {
+     "who": "Sarey Reddle, from the fen, about twenty, waiting to sign",
+     "where": "a cove on the Wrack Shore (which cove is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z9-11",
+   "zone": "z9",
+   "n": 11,
+   "name": "The sea caves behind the cove",
+   "kind": "Atlas place",
+   "cell": [
+    560,
+    600
+   ],
+   "light": "sea caves behind the cove",
+   "sound": "the sea",
+   "smell": "weed",
+   "use": [
+    "none: what the village does not show",
+    "see the sheet \"A wreckers' cove on the Wrack Shore\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-12",
+   "zone": "z9",
+   "n": 12,
+   "name": "The sea: to the Skerries (S6)",
+   "kind": "Threshold",
+   "cell": [
+    300,
+    700
+   ],
+   "light": "the beach at low water",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the sea, to the Skerries (S6), at the price of a bond"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Skerry boat-masters",
+     "where": "the beach",
+     "when": "each thaw"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z9-13",
+   "zone": "z9",
+   "n": 13,
+   "name": "A winch for hauling boats",
+   "kind": "Wayside",
+   "cell": [
+    850,
+    820
+   ],
+   "light": "a winch at the cliff edge",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the winch: for hauling boats",
+    "every cove has one"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-14",
+   "zone": "z9",
+   "n": 14,
+   "name": "Cliffs streaked white with birds and grey with ash",
+   "kind": "Wayside",
+   "cell": [
+    870,
+    960
+   ],
+   "light": "the cliff top between the coves, two hundred feet above the sea; cliffs streaked white with birds and grey with ash",
+   "sound": "birds; the sea",
+   "smell": "salt",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the cliffs",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z9-15",
+   "zone": "z9",
+   "n": 15,
+   "name": "A cove where a boat can land on one tide in three",
+   "kind": "Wayside",
+   "cell": [
+    860,
+    1100
+   ],
+   "light": "a narrow cove seen from above",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "none: on two tides in three it cannot be landed on"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-16",
+   "zone": "z9",
+   "n": 16,
+   "name": "Gull's Throat: the cliff path down",
+   "kind": "Atlas place",
+   "cell": [
+    830,
+    1240
+   ],
+   "light": "a path a boot wide down a two-hundred-foot cliff",
+   "sound": "the sea",
+   "smell": "tar",
+   "use": [
+    "the path",
+    "a rope handrail, tarred",
+    "see the sheet \"Gull's Throat\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the cliffs",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z9-17",
+   "zone": "z9",
+   "n": 17,
+   "name": "The Varrow huts",
+   "kind": "Atlas place",
+   "cell": [
+    700,
+    1260
+   ],
+   "light": "three huts under one long roof of hull planking, a wind-knot hung on each door",
+   "sound": "the sea",
+   "smell": "lamp oil, smoke",
+   "use": [
+    "the Varrow huts",
+    "see the sheet \"Gull's Throat\""
+   ],
+   "finds": [
+    {
+     "what": "wreck salvage of every kind: rope, canvas, chain, lamp oil, a ship's bell, a box of Sable Shore silver marks",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [
+    {
+     "who": "Ide Varrow, the family's matriarch, about seventy",
+     "where": "the Varrow huts",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z9-18",
+   "zone": "z9",
+   "n": 18,
+   "name": "The tide-mouth, passable at low water",
+   "kind": "Atlas place",
+   "cell": [
+    570,
+    1280
+   ],
+   "light": "an arch awash, then for an hour a strip of weed and sand",
+   "sound": "the tide",
+   "smell": "weed",
+   "use": [
+    "the tide-mouth: passable at low water",
+    "see the sheet \"Gull's Throat\""
+   ],
+   "finds": [
+    {
+     "what": "the tide-post, notched",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the tide in the cave",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z9-19",
+   "zone": "z9",
+   "n": 19,
+   "name": "The stack: the piled wrecks in the cave",
+   "kind": "Atlas place",
+   "cell": [
+    440,
+    1290
+   ],
+   "light": "hull on hull, to the roof",
+   "sound": "the sea in the cave",
+   "smell": "wet timber",
+   "use": [
+    "the stack: the piled wrecks in the cave",
+    "see the sheet \"Gull's Throat\""
+   ],
+   "finds": [
+    {
+     "what": "everything that ever went into the cave",
+     "dc": 12,
+     "how": "climb and search"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hull-seals, hauled out on the stacked wrecks",
+     "when": "low water"
+    }
+   ]
+  },
+  {
+   "id": "z9-20",
+   "zone": "z9",
+   "n": 20,
+   "name": "The roof gallery",
+   "kind": "Atlas place",
+   "cell": [
+    440,
+    1180
+   ],
+   "light": "a ledge under the cave roof, reached by one ladder",
+   "sound": "the sea in the cave",
+   "smell": "wet timber",
+   "use": [
+    "none: what the Varrows do not show",
+    "see the sheet \"Gull's Throat\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-21",
+   "zone": "z9",
+   "n": 21,
+   "name": "The Royal Tern, near the stack's bottom",
+   "kind": "Atlas place",
+   "cell": [
+    320,
+    1320
+   ],
+   "light": "a carved stern, a hand above the water at the lowest tide",
+   "sound": "the sea in the cave",
+   "smell": "weed",
+   "use": [
+    "the Royal Tern",
+    "see the sheet \"Gull's Throat\""
+   ],
+   "finds": [
+    {
+     "what": "the Royal Tern's slag-iron galley stove",
+     "dc": 15,
+     "how": "reach it, and lift it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the tide in the cave",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z9-22",
+   "zone": "z9",
+   "n": 22,
+   "name": "A cairn of wreck timber with a cache",
+   "kind": "Wayside",
+   "cell": [
+    1025,
+    1295
+   ],
+   "light": "ship's timbers stacked crosswise on the cliff top",
+   "sound": "wind",
+   "smell": "wet timber",
+   "use": [
+    "the cache in the stack"
+   ],
+   "finds": [
+    {
+     "what": "a flask of lamp oil",
+     "dc": 12,
+     "how": "inside the stack"
+    },
+    {
+     "what": "a fire-steel",
+     "dc": 12,
+     "how": "inside the stack"
+    },
+    {
+     "what": "a coil of salvage line",
+     "dc": 12,
+     "how": "inside the stack"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-23",
+   "zone": "z9",
+   "n": 23,
+   "name": "The headland fires seen in a line",
+   "kind": "Wayside",
+   "cell": [
+    1215,
+    1355
+   ],
+   "light": "a rise from which the fire-cradles show up the coast one behind another, a line of red points at night",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-24",
+   "zone": "z9",
+   "n": 24,
+   "name": "The Wardens' Station",
+   "kind": "Place",
+   "cell": [
+    1410,
+    1410
+   ],
+   "light": "a square stone building alone on the inland slope south-east of Gull's Throat, plainly Crown work, with a mast-step outside and no mast",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the station: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-25",
+   "zone": "z9",
+   "n": 25,
+   "name": "A walker dead on the track west",
+   "kind": "Wayside",
+   "cell": [
+    1390,
+    505
+   ],
+   "light": "somebody lying on the track west",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "none: they walked west to sign a bond and did not arrive"
+   ],
+   "finds": [
+    {
+     "what": "a clean shirt in the pack, kept for the signing",
+     "dc": 10,
+     "how": "look in the pack"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-26",
+   "zone": "z9",
+   "n": 26,
+   "name": "A wreckers' mark on a boundary rock",
+   "kind": "Wayside",
+   "cell": [
+    1400,
+    305
+   ],
+   "light": "a rock painted with a cove's sign",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the rock: salvage past this point is theirs"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-27",
+   "zone": "z9",
+   "n": 27,
+   "name": "The Borrowed Names",
+   "kind": "Place",
+   "cell": [
+    1410,
+    110
+   ],
+   "light": "a burying ground on the moor behind the cliffs, fenced with great curved bones, where every marker is a plank off a ship",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the ground: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Goody Tace Trew, who paints the planks, about seventy-five",
+     "where": "the Borrowed Names",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z9-28",
+   "zone": "z9",
+   "n": 28,
+   "name": "A ship's figurehead set up as a post",
+   "kind": "Wayside",
+   "cell": [
+    415,
+    355
+   ],
+   "light": "a carved figurehead, salt-bleached, planted upright beside the cliff path",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the post"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-29",
+   "zone": "z9",
+   "n": 29,
+   "name": "The Cold Cradle",
+   "kind": "Place",
+   "cell": [
+    270,
+    110
+   ],
+   "light": "an iron fire-basket on a stub of tower at the very end of a narrow headland, with no path to it but the ridge",
+   "sound": "wind; the sea",
+   "smell": "salt",
+   "use": [
+    "the cradle: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the cliffs",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z9-30",
+   "zone": "z9",
+   "n": 30,
+   "name": "A winch with no boat",
+   "kind": "Wayside",
+   "cell": [
+    875,
+    335
+   ],
+   "light": "a boat winch at a cliff top",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "that its rope was run out over the edge and cut",
+     "dc": 10,
+     "how": "look at the rope"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-31",
+   "zone": "z9",
+   "n": 31,
+   "name": "The Fallen Cove",
+   "kind": "Place",
+   "cell": [
+    930,
+    110
+   ],
+   "light": "a row of huts on the cliff top north of the cove, the last four cut through as if by a knife where the ground went into the sea",
+   "sound": "wind; the sea",
+   "smell": "salt",
+   "use": [
+    "the huts: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the cliffs",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z9-32",
+   "zone": "z9",
+   "n": 32,
+   "name": "A hoar-bear's scrape",
+   "kind": "Wayside",
+   "cell": [
+    1330,
+    1240
+   ],
+   "light": "a hollow dug against a bank",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "white hair in the hollow, from a pack-ice winter",
+     "dc": 12,
+     "how": "look in the scrape"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-33",
+   "zone": "z9",
+   "n": 33,
+   "name": "The Oil Cache",
+   "kind": "Place",
+   "cell": [
+    1250,
+    1070
+   ],
+   "light": "a low turf hump in a hollow inland of Gull's Throat, with a weathered post beside it and a cord tied to the post",
+   "sound": "wind",
+   "smell": "turf",
+   "use": [
+    "the hump: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z9-34",
+   "zone": "z9",
+   "n": 34,
+   "name": "Hull-seals in Gull's Throat",
+   "kind": "Hunting ground",
+   "cell": [
+    610,
+    1320
+   ],
+   "light": "bulls hauled out on the stacked wrecks at low water, between you and the stack",
+   "sound": "the sea in the cave",
+   "smell": "weed",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hull-seals",
+     "when": "low water"
+    }
+   ]
+  },
+  {
+   "id": "z9-35",
+   "zone": "z9",
+   "n": 35,
+   "name": "The False Cradle: a fire on a headland that has no cradle",
+   "kind": "Hunting ground",
+   "cell": [
+    310,
+    140
+   ],
+   "light": "a headland that has no cradle; a fire on it",
+   "sound": "the sea",
+   "smell": "smoke",
+   "use": [
+    "none: a company on foot is fed and lied to",
+    "a company that has seen the false fire is not let leave by the cliff path"
+   ],
+   "finds": [
+    {
+     "what": "that the other coves know, and are waiting for a reason",
+     "dc": 15,
+     "how": "ask at another cove"
+    }
+   ],
+   "who": [
+    {
+     "who": "the False Cradle: the Scobies, about seventeen, of four generations",
+     "where": "their headland, a mile short of the true chain",
+     "when": "not written"
+    },
+    {
+     "who": "Dorcas Scobie, who leads them",
+     "where": "with the family",
+     "when": "not written"
+    },
+    {
+     "who": "Davy Scobie, second in the False Cradle",
+     "where": "with the family",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the False Cradle, who light the fire only on a thick night, and only when a thaw boat is due",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "z9-36",
+   "zone": "z9",
+   "n": 36,
+   "name": "The Oil-men waiting at a cove",
+   "kind": "Hunting ground",
+   "cell": [
+    1450,
+    1440
+   ],
+   "light": "a cove; men waiting",
+   "sound": "the sea",
+   "smell": "lamp oil",
+   "use": [
+    "none: they can be paid the bond's worth, shown a quittance, or fought",
+    "they do not take a bribe to look away"
+   ],
+   "finds": [
+    {
+     "what": "that one of them is running from a bond of her own",
+     "dc": 15,
+     "how": "talk to them"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Oil-men, about seven, with one six-oared boat",
+     "where": "the coves, and the shore between",
+     "when": "the thaw"
+    },
+    {
+     "who": "Hroald Skeld, who leads them",
+     "where": "with the band",
+     "when": "not written"
+    },
+    {
+     "who": "Inga, second in the Oil-men",
+     "where": "with the band",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Oil-men, bond-catchers, for a runaway bond-worker",
+     "when": "the thaw"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# An empty sound or smell means "as the zone".
+wreckers-cove 1 = z9-7
+wreckers-cove 2 = z9-6
+wreckers-cove 3 = z9-9
+wreckers-cove 4 ~ stone huts roofed with hull planking ~ ~ lamp oil, smoke ~ the huts: wind-knots hang in every one ~ wind-knots@12@ask in a hut; lamp oil@10@by trade ~ a few dozen wreckers@the huts@not written ~
+wreckers-cove 5 ~ a shed on the beach ~ ~ ~ the bond shed: passage to the Skerries, at the price of a bond ~ ~ the Skerry boat-masters, sitting with their ledgers@the bond shed@each thaw ~
+wreckers-cove 6 = z9-11
+gulls-throat 1 = z9-16
+gulls-throat 2 ~ three huts under one long roof of hull planking, a wind-knot hung on each door ~ ~ lamp oil, smoke ~ Ide Varrow's hut: a galley stove, a table made from a hatch cover, the family's tide book; the grandsons' hut: bunks from four different ships; the sale hut: what the Varrows show ~ wreck salvage of every kind: rope, canvas, chain, lamp oil, a ship's bell, a box of Sable Shore silver marks@10@in the sale hut; the family's tide book@15@ask Ide Varrow ~ Ide Varrow, the family's matriarch, about seventy, who will sell anything but the galley@her hut@not written; her grandsons, who would sell the galley@the grandsons' hut@not written ~
+gulls-throat 3 = z9-18
+gulls-throat 4 ~ dark: hull on hull, to the roof ~ the sea in the cave ~ wet timber ~ the stack: climbed by rope and plank; the Varrows have salvaged it for four generations ~ everything that ever went into the cave@12@climb and search ~ ~ hull-seals, hauled out on the stacked wrecks@low water
+gulls-throat 5 ~ dark: a carved stern, a hand above the water at the lowest tide ~ the sea in the cave ~ weed ~ the Royal Tern, near the stack's bottom ~ her slag-iron galley stove, the most valuable thing on the Wrack Shore, as everybody knows@15@reach it, and lift it ~ ~ the tide in the cave@always
+gulls-throat 6 = z9-20
+site-z9-24 1 ~ a stone socket a hand wide, with iron stays set round it ~ ~ ~ the mast-step ~ a signal lantern's frame, its glass gone@10@look ~ ~
+site-z9-24 2 ~ a room with a hearth, bunks for four, and a wall limewashed and painted with a table ~ ~ ~ the hearth; the bunks ~ the fire roster: every headland by name, and beside each a mark for LIT or DARK@10@read the wall ~ ~
+site-z9-24 3 ~ a strip of the painted plaster cut away with a knife, the width of one line ~ ~ ~ the wall ~ that the line cut out is one cove's@12@count the headlands against the roster; both neighbouring coves say it was the other's ~ ~
+site-z9-27 1 ~ two whale ribs set as an arch ~ ~ ~ the rib gate ~ a pot of lamp-black and a brush, on a hook@10@look ~ Goody Tace Trew, who paints the planks@the Borrowed Names@not written ~
+site-z9-27 2 ~ sixty or more planks in rows, each with a name ~ ~ ~ the planks ~ that the names repeat: there are nine in all, the names of the cove's own first dead, used in turn@12@read the rows ~ ~
+site-z9-27 3 ~ one plank, fresh, its paint still sharp ~ ~ ~ the newest plank ~ a tenth name, one never used before@12@read it against the nine; the woman who paints them will not say where she had it ~ ~
+site-z9-29 1 ~ a ridge a stride wide with a drop on both sides, and a rope's rotted stumps ~ wind; the sea ~ ~ the ridge: the only way out ~ iron pins for a hand-line, every one loose@10@try them ~ ~ the cliffs@always
+site-z9-29 2 ~ a round stub of mortared stone, with rungs ~ ~ ~ the rungs; the fuel store in its foot ~ wreck timber, cut and stacked, dry@10@look in the foot ~ ~
+site-z9-29 3 ~ a basket of black iron a stride across ~ ~ ash ~ the cradle ~ that it is warm, and the ash in it is days old@10@put a hand to it; no cove claims to tend it ~ ~
+site-z9-31 1 ~ a heap of wreck timber, sorted and never burned ~ ~ ~ the midden ~ copper nails, by the handful@10@look; a ship's bell with no clapper@12@search the heap ~ ~
+site-z9-31 2 ~ three huts with their doors shut ~ ~ ~ the huts; the wind-knots still hanging inside ~ that the wind-knots are untied in two huts, and in the third one knot is still tied@12@open the doors ~ ~
+site-z9-31 3 ~ four huts open to the air on the seaward side, their floors ending at the drop ~ wind; the sea ~ ~ none: the floors end at the drop ~ a table standing half over the edge, with a lamp on it, which nobody has gone to fetch@10@look ~ ~ the cliffs@always
+site-z9-33 1 ~ a fold in the moor, out of sight of the cliff path ~ ~ ~ the hollow ~ sledge tracks, old@12@look at the turf ~ ~
+site-z9-33 2 ~ a turf hump over a slab with an iron ring ~ ~ ~ the slab; the ring ~ forty sealed jars of lamp oil, packed in straw@12@lift the slab ~ ~
+site-z9-33 3 ~ a post with a wind-knot tied to it, out in the weather ~ ~ ~ the post ~ that the knot is still tied: whoever hid the oil paid for one breath of wind and left it here, unspent@10@look ~ ~
