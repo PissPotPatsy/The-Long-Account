@@ -55,7 +55,7 @@ class Fig {
     let col = moving ? fr('walk', (this.dist / (STRIDE[this.kind] || 1.55)) % 1) : fr(this.ready ? 'ready' : 'idle', (this.t * 0.45) % 1);
     if (this.anim) { const k = (this.t - this.anim.t0) / this.anim.dur; if (k >= 1 && !this.anim.hold) this.anim = null; else col = fr(this.anim.name, Math.min(0.999, k)); }
     this.tex.offset.set((col % SHEET_COLS) / SHEET_COLS, 1 - (Math.floor(col / SHEET_COLS) + 1) / SHEET_ROWS);
-    this.mesh.position.copy(this.pos); this.mesh.scale.x = this.face * (this.small || 1) * (this.big || 1); this.mesh.scale.y = this.big || 1; this.shadow.position.set(this.pos.x, this.pos.y + 0.02, this.pos.z);
+    this.mesh.position.copy(this.pos); this.mesh.scale.x = this.face * (this.small || 1) * (this.big || 1); this.mesh.scale.y = (this.big || 1) * (this.small || 1);      // small scales the whole figure, not only its width this.shadow.position.set(this.pos.x, this.pos.y + 0.02, this.pos.z);
   }
 }
 
@@ -2154,14 +2154,14 @@ const NAMES = { rafe: 'Rafe', merrick: 'Merrick', edda: 'Edda' }, IX = { rafe: 0
 // them. A beat is staged only when everything it needs is drawn. Story state (which beats are done, who walks) is
 // kept in the browser where it can be. region.html?story starts or carries on the winter; without it the country is
 // open to walk with all three (the test country).
-const STORY_KEY = 'long-account-story-1', STAGED = { W0: stageW0, W1: stageW1, W2: stageW2, W3: stageW3, W10: stageW10, W12: stageW12, W15: stageW15 };
+const STORY_KEY = 'long-account-story-1', STAGED = { W0: stageW0, W1: stageW1, W2: stageW2, W3: stageW3, W10: stageW10, W12: stageW12, W15: stageW15, W22: stageW22 };
 const story = { on: false, done: [], wounds: [], beat: null, run: null };
 function present(id) { if (!story.on) return true; return storyParty().includes(id); }
 function storyParty() { const next = story.beat || (zoneBook && zoneBook.road || []).find((r) => r.part === 'winter' && !story.done.includes(r.id)); const p = next && next.party ? next.party.toLowerCase() : 'rafe, merrick, edda'; return ['rafe', 'merrick', 'edda'].filter((id) => p.includes(id)); }
-function saveStory() { try { localStorage.setItem(STORY_KEY, JSON.stringify({ done: story.done, wounds: story.wounds, spent: story.spent || [], finds: story.finds || [], chill: story.chill || null, learned: story.learned || [], cough: story.cough || null })); } catch (e) { /* no store: this visit only */ } }
+function saveStory() { try { localStorage.setItem(STORY_KEY, JSON.stringify({ done: story.done, wounds: story.wounds, spent: story.spent || [], finds: story.finds || [], chill: story.chill || null, learned: story.learned || [], cough: story.cough || null, warning: story.warning || [] })); } catch (e) { /* no store: this visit only */ } }
 let zoneBook = null;
 function startStory() {
-  try { const s = JSON.parse(localStorage.getItem(STORY_KEY) || 'null'); if (s) { story.done = s.done || []; story.wounds = s.wounds || []; story.spent = s.spent || []; story.finds = s.finds || []; story.chill = s.chill || null; story.learned = s.learned || []; story.cough = s.cough || null; } } catch (e) { /* none */ }
+  try { const s = JSON.parse(localStorage.getItem(STORY_KEY) || 'null'); if (s) { story.done = s.done || []; story.wounds = s.wounds || []; story.spent = s.spent || []; story.finds = s.finds || []; story.chill = s.chill || null; story.learned = s.learned || []; story.cough = s.cough || null; story.warning = s.warning || []; } } catch (e) { /* none */ }
   if (story.done.includes('W3')) { const b = houses.find((h) => h.plan === 'watchhouse'); if (b && lew) w3After(b, false); }      // Lew is dead, and stays dead
   story.on = true; const beats = (zoneBook.road || []).filter((r) => r.part === 'winter');
   // a beat that cannot be staged yet is passed over, and said so: the winter starts at the first one that can
@@ -2365,6 +2365,52 @@ function w15Finish(run) {
     story.wounds.push({ who: 'merrick', where: 'back, four furrows', beat: 'W15' });      // the book's cost stands, however the blows fell
     story.spent = (story.spent || []).concat(['the lamp']); story.finds = (story.finds || []).concat(['the road north open']); story.cough = { who: 'merrick', stage: 'crust', beat: 'W15' };      // N15: the cough's crust begins here
     story.done.push('W15'); story.run = null; saveStory(); state.beatDone = 'W15'; story.nextAt = tNow + 8; }); }
+
+// W22, The north road goes quiet (the book; novel chapter 22 and the novel plan): a scene with no party. Ork packs come
+// south down the Bell Road in silence (the zone sheet's road-pack, sitting 68), and Old Edrin's runner, a girl
+// (held-the-gate.md, 21), sets off south from the Bell-Tender's House to carry the sentence to the Watchhouse: "The
+// north road is going quiet." She carries the runner's staff with a hollow head for messages (Edrin's entry; the
+// book's cutscene "The felt": "a staff with a hollow head over her shoulder"). The company is not here: the camera
+// holds on the house and the road. By rule (new): her look, where Edrin hands it over (outside, by the road), when the
+// pack comes into sight (45 m north along the road), the weather held to ashfall if it is calm (in the Dead Calm orks
+// halt: the bestiary), and the scene's length. Nothing is fought.
+function stageW22(beat) {
+  const b = houses.find((h) => h.plan === 'bell-tender'), pk = orkPacks.find((q) => q.road && q.path);
+  if (!b || !pk) { say('The Bell-Tender\'s House or the road-pack is not drawn here.'); return; }
+  const rd = R.routes.filter((r) => r.kind === 'road').map((r) => ({ r, d: Math.min(...r.pts.map((q) => Math.hypot(q[0] - b.at[0], q[1] - b.at[1]))) })).sort((x, y) => x.d - y.d)[0].r.pts.slice(); if (rd[rd.length - 1][1] < rd[0][1]) rd.reverse();      // the stretch of road the house stands on, run southward
+  const P = []; rd.forEach((q, i) => { if (!i) { P.push(q); return; } const a = rd[i - 1], n = Math.max(1, Math.ceil(Math.hypot(q[0] - a[0], q[1] - a[1]) / 2)); for (let j = 1; j <= n; j++) P.push([a[0] + (q[0] - a[0]) * j / n, a[1] + (q[1] - a[1]) * j / n]); }); pk.path0 = { path: pk.path, k: pk.k, u: pk.u };      // in 2 m steps; the pack's own stretch is given back after the scene
+  let ki = 0, bd = 1e9; P.forEach((q, i) => { const d = Math.hypot(q[0] - b.at[0], q[1] - b.at[1]); if (d < bd) { bd = d; ki = i; } });
+  const rp = P[ki], dx = b.at[0] - rp[0], dz = b.at[1] - rp[1], L = Math.hypot(dx, dz) || 1, st = [rp[0] + dx / L * 2.4, rp[1] + dz / L * 2.4];      // by the road, on the house's side
+  party.forEach((f) => { f.away = true; f.tied = false; f.mesh.visible = f.shadow.visible = false; f.to = null; f.anim = null; });
+  const lead = party[0]; lead.pos.set(st[0] - 2, 0, st[1] - 3); lead.face = -1; trail.length = 0; route = null; camAt.set(lead.pos.x, 0, lead.pos.z);
+  const vw0 = window.__region.view; window.__region.view = { h: 13, d: 21 };      // the scene's camera stands further back and higher, to hold the house, the road and what comes down it (new)
+  let ed = allPeople().find((q) => /Edrin/.test(q.name)); if (ed) { ed.home22 = ed.fig.pos.clone(); ed.fig.setKind('folk-edrin'); } else ed = { fig: new Fig('folk-edrin', 0, 0, -1), name: 'Old Edrin', scene: true };      // he is not stood in the country yet; for the scene he comes out to the road (new)
+  ed.fig.pos.set(st[0] + 0.9, 0, st[1] + 0.3); ed.fig.face = -1; ed.fig.speed = 0; ed.fig.mesh.visible = ed.fig.shadow.visible = true; ed.fig.update(0);
+  const rn = new Fig('folk-r', st[0] - 0.4, st[1] + 0.2, 1); rn.speed = 3.2; rn.small = 0.86; rn.update(0);      // a girl: a little shorter than the grown (new)
+  // the pack: 45 m north of the house along the road, coming south
+  let k = ki, back = 0; while (k > 0 && back < 24) { back += Math.hypot(P[k][0] - P[k - 1][0], P[k][1] - P[k - 1][1]); k--; } pk.k = k; pk.u = 0; pk.beat = true; pk.told = true;
+  for (const d of pk.dogs) { d.fig.pos.set(P[k][0], 0, P[k][1]); d.fig.to = null; d.fig.update(0); }
+  if (wx && wx.id === 'calm') wx.set('ashfall');
+  story.run = { id: 'W22', b, pk, P, ki, rn, ed, rk: ki, ru: 0, step: 'hand', t: 0, vw0 };
+  say(`${beat.title}. The Bell-Tender's House, at the quarry junction.`);
+}
+function w22Step(dt) { const run = story.run; if (!run || run.id !== 'W22') return; run.t += dt; const { P, pk, rn } = run;
+  // the pack walks south, silent, in its file
+  pk.u += 1.3 * dt; while (pk.k < P.length - 1) { const L = Math.hypot(P[pk.k + 1][0] - P[pk.k][0], P[pk.k + 1][1] - P[pk.k][1]); if (pk.u < L) break; pk.u -= L; pk.k++; }
+  const a = P[pk.k], b2 = P[Math.min(P.length - 1, pk.k + 1)], L = Math.hypot(b2[0] - a[0], b2[1] - a[1]) || 1, t = Math.min(1, pk.u / L), hx = a[0] + (b2[0] - a[0]) * t, hz = a[1] + (b2[1] - a[1]) * t, ux = (b2[0] - a[0]) / L, uz = (b2[1] - a[1]) / L;
+  pk.dogs.forEach((d, i) => { const bk = Math.floor(i / 2) * 1.6, sd = (i % 2) * 1.2 - 0.6; d.fig.to = new THREE.Vector3(hx - ux * bk - uz * sd, 0, hz - uz * bk + ux * sd); d.fig.ready = false; d.fig.mesh.visible = d.fig.shadow.visible = true; d.fig.update(dt, 1.6); });
+  if (run.ed) { const f = run.ed.fig; if (run.t > 5.5 && !run.edIn) { f.speed = 1.1; f.to = new THREE.Vector3(run.b.at[0], 0, run.b.at[1]); if (Math.hypot(f.pos.x - run.b.at[0], f.pos.z - run.b.at[1]) < 7 || run.t > 14) { run.edIn = true; f.to = null; f.mesh.visible = f.shadow.visible = false; } } f.update(dt, 1.1); }      // he goes back in to his fire before the road fills (new)
+  if (run.step === 'hand') { if (run.t > 2.2) { run.step = 'run'; say('Old Edrin, to his runner: "The north road is going quiet."'); } rn.update(dt); return; }
+  if (run.step === 'run') { if (run.t > 4.2) { run.ru += 3.2 * dt; while (run.rk < P.length - 1) { const L2 = Math.hypot(P[run.rk + 1][0] - P[run.rk][0], P[run.rk + 1][1] - P[run.rk][1]); if (run.ru < L2) break; run.ru -= L2; run.rk++; } rn.to = new THREE.Vector3(P[Math.min(P.length - 1, run.rk + 1)][0], 0, P[Math.min(P.length - 1, run.rk + 1)][1]); }
+    rn.update(dt, 3.2);
+    if (run.t > 9 && !run.said) { run.said = true; say('Silence where there should be birds. Prints in the road, all one way.'); }
+    if (run.t > 22) { run.step = 'end'; rn.mesh.visible = rn.shadow.visible = false; w22Finish(run); } }
+}
+function w22Finish(run) {
+  card('<h1>The north road goes quiet</h1><p>Orks come south down the Bell Road in silence. Old Edrin\'s runner goes ahead of them with the staff over her shoulder, to the Watchhouse.</p><p><b>The sentence.</b> "The north road is going quiet."</p>', 'Go on', () => {
+    const { pk, ed } = run; window.__region.view = run.vw0 || null; pk.beat = false; if (pk.path0) { pk.path = pk.path0.path; pk.k = 0; pk.u = 0; for (const d of pk.dogs) { d.fig.pos.set(pk.path[0][0], 0, pk.path[0][1]); d.fig.to = null; } } if (ed && ed.home22) { ed.fig.pos.copy(ed.home22); ed.fig.update(0); } else if (ed && ed.scene) ed.fig.mesh.visible = ed.fig.shadow.visible = false; if (ed && ed.home22) { ed.fig.mesh.visible = ed.fig.shadow.visible = true; ed.fig.to = null; }
+    story.warning = (story.warning || []).concat(['The north road is going quiet. (Old Edrin\'s runner)']);      // the warning book's line (the novel plan, chapter 22)
+    story.done.push('W22'); story.run = null; saveStory(); state.beatDone = 'W22'; story.nextAt = tNow + 6; }); }
 
 // the next beat, when one is done
 function nextBeat() { if (story.run && !story.done.includes(story.run.id)) return; story.beat = null; story.run = null; const beats = (zoneBook.road || []).filter((r) => r.part === 'winter');
@@ -2596,7 +2642,7 @@ function w0Finish(run) {
 function storyStep(dt) {
   if (story.nextAt && tNow >= story.nextAt) { story.nextAt = 0; nextBeat(); }      // the next beat, in the game's own time
   if (story.cues && story.cues.length) { const due = story.cues.filter((c) => tNow >= c.at); story.cues = story.cues.filter((c) => tNow < c.at); for (const c of due) c.fn(); }
-  w0Step(dt); w2Step(dt); w3Step(dt); w10Step(dt); w12Step(dt); w15Step(dt);
+  w0Step(dt); w2Step(dt); w3Step(dt); w10Step(dt); w12Step(dt); w15Step(dt); w22Step(dt);
   const run = story.run; if (!run || run.id !== 'W1' || mode !== 'walk') return; const lead = party[0], pk = run.pk; run.t += dt;
   const d = Math.hypot(lead.pos.x - run.fire[0], lead.pos.z - run.fire[1]);
   if (run.t > 5 && !run.seen) { run.seen = true; say('Greymaw. One comes in low with its tail down. It is not tame.'); setTimeout(() => say('Do not whistle. Keep moving to the fire.'), 3800); }

@@ -128,13 +128,16 @@ function pole(g, h1, ang, below, above, head) { const b = at(h1, below, ang + Ma
 
 // The people of a place (new): the same body in four plain dresses, with nothing in the hand.
 let FOLK = null, BARE = false;
-const FOLKS = () => ({ a: { cloth: R.jack, pants: R.hide, head: { hair: R.hairGrey } }, b: { cloth: R.cloak, pants: R.wool, head: { hair: R.hairDark, kerchief: R.rust, skin: R.skinPale } }, c: { cloth: R.watch, pants: R.cloak, head: { hair: R.hairGrey, stubble: true } }, d: { cloth: R.hide, pants: R.wool, head: { hair: R.hairDark, skin: R.skinPale } }, e: { cloth: R.hide, pants: R.cloak, head: { hair: R.hairDark, mouth: ramp('#5f5a50') } } });      // e: the band's, faces wrapped
+const FOLKS = () => ({ a: { cloth: R.jack, pants: R.hide, head: { hair: R.hairGrey } }, b: { cloth: R.cloak, pants: R.wool, head: { hair: R.hairDark, kerchief: R.rust, skin: R.skinPale } }, c: { cloth: R.watch, pants: R.cloak, head: { hair: R.hairGrey, stubble: true } }, d: { cloth: R.hide, pants: R.wool, head: { hair: R.hairDark, skin: R.skinPale } }, e: { cloth: R.hide, pants: R.cloak, head: { hair: R.hairDark, mouth: ramp('#5f5a50') } },
+  r: { cloth: ramp('#5e6248', 0.04), pants: ramp('#4a4038'), head: { hair: ramp('#6b4a30'), scarf: ramp('#8a7448'), skin: R.skinPale }, staff: true },
+  edrin: { cloth: R.wool, pants: ramp('#4f4a42'), head: { hair: ramp('#cfccc4', 0.02), skin: R.skin }, bib: true, beard: true } });      // Old Edrin (his entry): a bell-founder's leather bib he has no right to, a white beard tucked into it      // r: Old Edrin's runner, a girl (held-the-gate.md, 21): a short felted coat the green of lichen, a muffler, and the runner's staff with a hollow head for messages over her shoulder (the book's cutscene). Her look is new      // e: the band's, faces wrapped
 function person(who, p) {
   const W = 96, H = 88, g = new Fine(W, H), B = BODY[who], J = joints(B, p, W, H), sway = (p.hipN || 0) * 3;
   const cloth = FOLK ? FOLK.cloth : who === 'rafe' ? R.watch : who === 'merrick' ? R.jack : who === 'lew' ? R.hide : R.wool, pants0 = who === 'rafe' ? R.cloak : who === 'merrick' ? R.hide : who === 'lew' ? R.wool : R.wool, pants = FOLK ? FOLK.pants : pants0;
   const up = dirOf(J.pel, J.chest), back = [-up[1] * -1, up[0] * -1];                                             // unit vector toward the figure's back
   // far arm, then anything on the back
   if (who === 'rafe') { const c = [J.chest[0] + back[0] * 3.5, J.chest[1] + back[1] * 3.5 + 6]; g.ell(c[0], c[1], 5.2, 6.4, darker(R.wood)); g.ell(c[0], c[1], 1.6, 1.8, R.iron); }
+  if (FOLK && FOLK.staff && !p.fall) { const a0 = [J.chest[0] + 7, J.chest[1] + 11], a1 = [J.chest[0] - 12, J.chest[1] - 15]; g.cap(a0[0], a0[1], 0.8, a1[0], a1[1], 0.75, R.wood); g.ell(a1[0], a1[1], 2.3, 1.7, R.brass); g.ell(a1[0] - 0.3, a1[1] - 0.3, 1.1, 0.8, ramp('#1c1612')); }      // the runner's staff slung over her shoulder behind her; its hollow head holds the message
   drawArm(g, B, J.aF, cloth, true);
   if (who === 'rafe' && !p.fall) { const s = J.chest, k = J.N.k; g.poly([[s[0] - 3, s[1] + 1], [s[0] + 2, s[1] + 1], [J.pel[0] + 1, J.pel[1] + 3], [J.pel[0] - 2 - sway * 0.6, k[1] + 3], [J.pel[0] - 9 - sway, k[1] + 1], [s[0] - 6.5 + back[0], s[1] + 9]], darker(R.cloak), true); }
   drawLeg(g, B, J.F, pants, true); drawLeg(g, B, J.N, pants, false);
@@ -155,7 +158,9 @@ function person(who, p) {
   if (who === 'lew') { const c = J.chest, a = J.pel, n = [up[1], -up[0]];      // a reed-cutter's hook on his belt, and the thatching twine coiled at his hip
     const hk = [belt[0] - B.rT[1] + 0.5, belt[1] + 1]; g.l2(hk[0], hk[1], hk[0] - 0.5, hk[1] + 5, R.wood[1]); g.l2(hk[0] - 0.5, hk[1] + 5, hk[0] + 1.6, hk[1] + 6.4, R.iron[2]); g.ink(hk[0] + 1.6, hk[1] + 6.4, R.steel[3]);
     g.ell(a[0] + n[0] * 2 + 1.5, a[1] + 2, 1.7, 1.3, R.leather); g.hair(a[0] + 0.5, a[1] + 1.5, a[0] + 3, a[1] + 2.5, R.leather[0]); for (let i = 0; i < 4; i++) g.ink(c[0] - 1 + i * 0.8, c[1] + 6 + i * 2.4, R.hide[i % 2 ? 0 : 4]); }
+  if (FOLK && FOLK.bib) { const a = J.pel, c = J.chest; g.poly([[c[0] - 0.2, c[1] - 9], [c[0] + 4.6, c[1] - 8.5], [a[0] + 5.6, a[1] + 6], [a[0] - 0.4, a[1] + 6.5]], ramp('#3e2c1e'), true); g.hair(c[0] + 2, c[1] - 8, a[0] + 2.4, a[1] + 6, '#5a4230'); }      // the leather bib
   drawHead(g, B, J, FOLK ? FOLK.head : who === 'lew' ? { hair: R.hairDark, skin: R.skinPale, mouth: ramp('#8e897c'), thin: true } : who === 'rafe' ? { hair: R.hairDark, stubble: true } : who === 'merrick' ? { hair: R.hairGrey, scarf: R.rust, sway } : { hair: R.hairDark, kerchief: R.ochre, skin: R.skinPale });
+  if (FOLK && FOLK.beard && !p.fall) { const [hx, hy] = J.hd; g.cap(hx + B.head[0] - 1.2, hy + B.head[1] - 0.6, 2.0, J.chest[0] + 2.4, J.chest[1] - 7.5, 1.3, ramp('#dcd8d0', 0.02)); }      // the white beard, tucked into the bib
   // the near arm and what it holds
   const hnd = J.aN.hnd, wa = (p.wAng === undefined ? Math.PI * 0.9 : p.wAng) + (J.rot || 0) * -1;
   if (FOLK) drawArm(g, B, J.aN, cloth, false);   // the people of a place carry nothing in the hand
