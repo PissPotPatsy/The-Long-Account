@@ -290,3 +290,9 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   jointed skeleton at 3 cm to the pixel (a person about sixty pixels, seven and a half heads), limbs tapered and
   shaded, 43 frames each: breathing, a guard stance, a 12-frame walk tied to distance walked, a 10-frame attack per
   weapon, recoil and a fall. Camera brought closer. Waits on the owner's eye.
+- 2026-12-14, 01:51, the owner: "double the resolution. add blood. blood splatter, add a stagger effect when someone takes
+  damage". Figures now drawn at 1.5 cm to the pixel (a person about 120 pixels tall) with a single-pixel pass for
+  faces, hands, seams, boots and scars; 48 frames each. A blow that lands throws blood away from the striker, the
+  road keeps the stains, the fallen pool; the struck one staggers (8 frames), gives ground and comes back, with a
+  short hit-stop and shake. Stagger and blood are shown only and change nothing in the rules. New, unruled: ork
+  blood is drawn a darker red (the lore gives no colour).

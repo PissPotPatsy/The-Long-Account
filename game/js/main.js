@@ -5,7 +5,7 @@ import { buildWorld, buildAsh, walkable, WALL_X, ROAD_HALF } from './world.js';
 import { Frame } from './post.js';
 import { Fight, makeRng } from './fight.js';
 
-const PX = 0.03, $ = (id) => document.getElementById(id);
+const PX = 0.015, $ = (id) => document.getElementById(id);
 const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.setPixelRatio(1);
 const scene = new THREE.Scene(), root = new THREE.Group(); scene.add(root);
@@ -22,7 +22,7 @@ class Fig {
   }
   setSheet(kind) {
     const s = getSheet(kind); this.s = s; const t = new THREE.CanvasTexture(s.canvas); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(1 / SHEET_COLS, 1 / SHEET_ROWS); this.tex = t;
-    const g = new THREE.PlaneGeometry(s.fw * PX, s.fh * PX); g.translate(2 * PX, s.fh * PX / 2 - 5 * PX, 0);
+    const g = new THREE.PlaneGeometry(s.fw * PX, s.fh * PX); g.translate(4 * PX, s.fh * PX / 2 - 10 * PX, 0);
     const old = this.mesh; this.mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide })); this.mesh.rotation.x = -0.2; root.add(this.mesh); if (old) root.remove(old);
   }
   play(act, dur = 0.5) { this.act = act; this.actT = dur; this.actD = dur; }
@@ -49,6 +49,35 @@ const lamp = new THREE.PointLight(0xffa860, 13, 22, 1.5); root.add(lamp);
 const glow = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.3), new THREE.MeshBasicMaterial({ color: 0xffe2b0 })); root.add(glow);
 const trail = []; const keys = {}; let dest = null, mode = 'walk', fight = null, data = null, tNow = 0, queue = [], busy = 0, hurtFx = 0, seed = (Date.now() & 0xffff) + 1, pick = null;
 const camAt = new THREE.Vector3(-22, 0, 0);
+
+// ---- blood. A blow throws drops away from the striker; they fall, and where they land the road keeps the stain.
+// Shown only: it changes nothing in the rules. (Ork blood is drawn a darker red: new, the lore does not give its colour.)
+const later = []; const after = (s, fn) => later.push({ at: tNow + s, fn });
+const N_DROPS = 360, dropPos = new Float32Array(N_DROPS * 3).fill(-99), dropCol = new Float32Array(N_DROPS * 3), drops = []; let dropI = 0;
+const dropGeo = new THREE.BufferGeometry(); dropGeo.setAttribute('position', new THREE.BufferAttribute(dropPos, 3)); dropGeo.setAttribute('color', new THREE.BufferAttribute(dropCol, 3));
+const dropPts = new THREE.Points(dropGeo, new THREE.PointsMaterial({ size: 0.11, sizeAttenuation: true, vertexColors: true })); dropPts.frustumCulled = false; root.add(dropPts);
+function stainTex(seedN) { const c = document.createElement('canvas'); c.width = c.height = 48; const x = c.getContext('2d'), r = makeRng(seedN); const blob = (cx, cy, rad) => { for (let yy = -rad; yy <= rad; yy++) for (let xx = -rad; xx <= rad; xx++) if (xx * xx + yy * yy <= rad * rad + r() * rad) x.fillRect(Math.round(cx + xx), Math.round(cy + yy), 1, 1); };
+  x.fillStyle = '#fff'; blob(24, 24, 5 + r() * 4); for (let i = 0; i < 9; i++) { const a = r() * 6.283, d = 6 + r() * 14; blob(24 + Math.cos(a) * d, 24 + Math.sin(a) * d, 0.6 + r() * 2.6 * (1 - d / 24)); } const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; return t; }
+const stainTexes = [1, 2, 3, 4, 5, 6].map(stainTex), stains = [], stainGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); let stainN = 0;
+function stain(x, z, size, ork, grow) { if (Math.abs(z) > ROAD_HALF + 0.2 && x < WALL_X - 1) return null; let m;
+  if (stains.length < 90) { m = new THREE.Mesh(stainGeo, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); root.add(m); stains.push(m); } else m = stains[stainN++ % stains.length];
+  m.material.map = stainTexes[Math.floor(Math.random() * stainTexes.length)]; m.material.color.setHex(ork ? 0x2c0606 : 0x3d0705); m.material.opacity = 0.86; m.material.needsUpdate = true;
+  m.position.set(x, 0.025 + stains.indexOf(m) * 0.0004, z); m.rotation.y = Math.random() * 6.283; m.userData.size = size; m.userData.grow = grow ? 0.15 : 1; m.scale.setScalar(size * m.userData.grow); m.visible = true; return m; }
+function spray(at, dir, n, ork, force = 1) { for (let i = 0; i < n; i++) { const k = dropI++ % N_DROPS, s = (1.2 + Math.random() * 3.4) * force, up = 0.8 + Math.random() * 3.2, side = (Math.random() - 0.5) * 2.4;
+    drops[k] = { v: new THREE.Vector3(dir.x * s - dir.z * side, up, dir.z * s + dir.x * side + (Math.random() - 0.3) * 0.9), ork, live: true }; dropPos[k * 3] = at.x + (Math.random() - 0.5) * 0.2; dropPos[k * 3 + 1] = at.y + (Math.random() - 0.5) * 0.35; dropPos[k * 3 + 2] = at.z + 0.1;
+    const b = 0.75 + Math.random() * 0.5; dropCol[k * 3] = (ork ? 0.22 : 0.32) * b; dropCol[k * 3 + 1] = 0.015 * b; dropCol[k * 3 + 2] = 0.01 * b; } }
+function bleed(dt) { for (let k = 0; k < N_DROPS; k++) { const d = drops[k]; if (!d || !d.live) continue; d.v.y -= 9.8 * dt; dropPos[k * 3] += d.v.x * dt; dropPos[k * 3 + 1] += d.v.y * dt; dropPos[k * 3 + 2] += d.v.z * dt;
+    if (dropPos[k * 3 + 1] <= 0.03) { d.live = false; if (Math.random() < 0.6) stain(dropPos[k * 3], dropPos[k * 3 + 2], 0.16 + Math.random() * 0.34, d.ork); dropPos[k * 3 + 1] = -99; } }
+  dropGeo.attributes.position.needsUpdate = true; dropGeo.attributes.color.needsUpdate = true;
+  for (const m of stains) if (m.userData.grow < 1) { m.userData.grow = Math.min(1, m.userData.grow + dt * 0.22); m.scale.setScalar(m.userData.size * (0.15 + 0.85 * Math.sqrt(m.userData.grow))); } }
+function pool(f) { stain(f.pos.x + f.face * 0.55, f.pos.z + 0.12, 1.5 + Math.random() * 0.5, f.kind.startsWith('ork'), true); }
+function clearBlood() { for (const m of stains) m.visible = false; for (let k = 0; k < N_DROPS; k++) { dropPos[k * 3 + 1] = -99; if (drops[k]) drops[k].live = false; } later.length = 0; }
+// a blow that lands: the struck one staggers back and gives ground for a moment, then comes back to the line. Shown only.
+let stop = 0, shake = 0;
+function struck(a, b, dmg, crit) { const dir = b.pos.clone().sub(a.pos).setY(0); if (dir.lengthSq() < 0.01) dir.set(a.face, 0, 0); dir.normalize(); const ork = b.kind.startsWith('ork');
+  b.flash = 0.4; b.play('hurt', 0.66); b.knock = { t: 0, dir, amt: Math.min(0.75, 0.3 + dmg * 0.035) * (crit ? 1.4 : 1) };
+  spray(new THREE.Vector3(b.pos.x - dir.x * 0.15, ork ? 1.25 : 1.15, b.pos.z), dir, Math.round(Math.min(90, 16 + dmg * 4) * (crit ? 1.6 : 1)), ork, crit ? 1.35 : 1); stain(b.pos.x + dir.x * 0.3, b.pos.z + 0.1, 0.3 + dmg * 0.03, ork);
+  stop = crit ? 0.11 : 0.06; shake = Math.min(1, 0.35 + dmg * 0.04); }
 
 // ---- the ledger (HUD)
 const ledger = $('ledger'), orders = $('orders'), tell = $('tell'), note = $('note'), marks = $('marks');
@@ -80,10 +109,10 @@ function playEvent(e) {
   if (e.t === 'tell') { tell.textContent = e.text; tell.classList.add('on'); busy = 0.1; }
   else if (e.t === 'ready') busy = 0;
   else if (e.t === 'attack') { const a = figs[e.from], b = figs[e.to]; a.face = b.pos.x >= a.pos.x ? 1 : -1; a.play('attack', 0.8); a.lunge = { t: 0, dir: b.pos.clone().sub(a.pos).setY(0).normalize() }; busy = 0.95;
-    setTimeout(() => { if (e.hit) { b.flash = 1; b.play('hurt', 0.35); floater(e.to, String(e.dmg), e.crit ? 'crit' : ''); if (fight.unit(e.to).side === 'party') hurtFx = 1; } else floater(e.to, 'miss', 'miss'); }, 380);
+    after(0.38, () => { if (e.hit) { struck(a, b, e.dmg, e.crit); floater(e.to, String(e.dmg), e.crit ? 'crit' : ''); if (fight.unit(e.to).side === 'party') hurtFx = 1; } else floater(e.to, 'miss', 'miss'); });
     say(`${fight.unit(e.from).name}: ${e.name}. ${e.roll}${e.adv ? ' (the better of two)' : ''} and ${e.total - e.roll} is ${e.total} against ${e.ac}: ${e.crit ? 'a killing stroke, ' : ''}${e.hit ? e.dmg + ' blood.' : 'turned.'}`, fight.unit(e.from).side); }
-  else if (e.t === 'down') { figs[e.id].down = true; figs[e.id].act = null; say(fight.unit(e.id).name + ' is down.', 'down'); busy = 0.5; }
-  else if (e.t === 'stake') { const b = figs[e.to]; b.flash = 1; floater(e.to, String(e.dmg)); say(`It runs onto Edda's stake: ${e.dmg} blood.`, 'party'); busy = 0.6; }
+  else if (e.t === 'down') { figs[e.id].down = true; figs[e.id].act = null; after(0.55, () => pool(figs[e.id])); say(fight.unit(e.id).name + ' is down.', 'down'); busy = 0.5; }
+  else if (e.t === 'stake') { const b = figs[e.to]; struck(party.edda, b, e.dmg, false); floater(e.to, String(e.dmg)); say(`It runs onto Edda's stake: ${e.dmg} blood.`, 'party'); busy = 0.6; }
   else if (e.t === 'wind') { figs[e.id].play('wind', 99); say(e.text, 'party'); }
   else if (e.t === 'intent') { floater(e.id, e.text, 'intent'); busy = 0.05; }
   else if (e.t === 'joint') { say('The Hang: Rafe drops his point and takes the shield rim in both hands.', 'joint'); busy = 0.6; }
@@ -104,10 +133,10 @@ function endFight(e) {
   $('again').onclick = reset;
 }
 function reset() {
-  $('card').hidden = true; mode = 'walk'; for (const f of Object.values(figs)) f.ready = false; fight = null; queue = []; busy = 0; note.innerHTML = ''; marks.innerHTML = ''; tell.textContent = ''; pick = null; trail.length = 0; $('hint').hidden = false;
+  $('card').hidden = true; mode = 'walk'; for (const f of Object.values(figs)) f.ready = false; fight = null; queue = []; busy = 0; note.innerHTML = ''; marks.innerHTML = ''; tell.textContent = ''; pick = null; trail.length = 0; $('hint').hidden = false; clearBlood();
   const P = { rafe: [-2, 0.2], merrick: [-3.6, -0.3], edda: [-5.2, 0.4] }, O = { ork1: [WALL_X - 0.9, -2.6, 'ork-cleaver'], ork2: [WALL_X + 2.2, -1.4, 'ork-cleaver'], ork3: [WALL_X + 3.4, -2.9, 'ork-shield'] };
-  for (const k in P) { const f = figs[k]; f.pos.set(P[k][0], 0, P[k][1]); f.to = null; f.down = false; f.act = null; f.face = 1; }
-  for (const k in O) { const f = figs[k]; f.pos.set(O[k][0], 0, O[k][1]); f.to = null; f.down = false; f.act = null; f.face = -1; if (k === 'ork3') f.setSheet('ork-shield'); }
+  for (const k in P) { const f = figs[k]; f.pos.set(P[k][0], 0, P[k][1]); f.to = null; f.down = false; f.act = null; f.face = 1; f.knock = null; }
+  for (const k in O) { const f = figs[k]; f.pos.set(O[k][0], 0, O[k][1]); f.to = null; f.down = false; f.act = null; f.face = -1; f.knock = null; if (k === 'ork3') f.setSheet('ork-shield'); }
   drawLedger(); drawOrders();
 }
 
@@ -130,19 +159,23 @@ function walk(dt) {
 function resize() { const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(1, 1280 / w); const W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); frame.size(W, H); ash.uniforms.px.value = H / 360; }
 addEventListener('resize', resize);
 function step(dt) {
-  tNow += dt;
+  if (stop > 0) { stop -= dt; dt *= 0.05; }
+  tNow += dt; for (let i = later.length - 1; i >= 0; i--) if (later[i].at <= tNow) later.splice(i, 1)[0].fn(); bleed(dt);
   if (mode === 'walk') walk(dt);
   if (mode === 'fight') {
     if (busy > 0) busy -= dt; else if (queue.length) { playEvent(queue.shift()); drawOrders(); }
     else { const settled = Object.values(figs).every((f) => !f.to || f.down); if (settled || true) { const was = fight.waiting; fight.tick(dt); take(); if (fight.waiting !== was) drawOrders(); } }
     drawLedger();
   }
-  for (const f of Object.values(figs)) { if (f.lunge) { f.lunge.t += dt; const k = Math.sin(Math.min(1, f.lunge.t / 0.8) * Math.PI) * 0.35; f.off.copy(f.lunge.dir).multiplyScalar(k); if (f.lunge.t >= 0.8) { f.lunge = null; f.off.set(0, 0, 0); } } f.update(dt); }
+  for (const f of Object.values(figs)) { f.off.set(0, 0, 0); if (f.lunge) { f.lunge.t += dt; f.off.addScaledVector(f.lunge.dir, Math.sin(Math.min(1, f.lunge.t / 0.8) * Math.PI) * 0.35); if (f.lunge.t >= 0.8) f.lunge = null; }
+    if (f.knock) { f.knock.t += dt; const u = f.knock.t / 0.66, k = u < 0.22 ? 1 - Math.pow(1 - u / 0.22, 2) : Math.pow(Math.max(0, 1 - (u - 0.22) / 0.78), 1.6); f.off.addScaledVector(f.knock.dir, f.knock.amt * k); if (u >= 1 || f.down) f.knock = f.down ? f.knock : null; if (f.down) f.knock.t = Math.min(f.knock.t, 0.145); }
+    f.update(dt); }
   // the lamp is Edda's, at her belt
   const e = party.edda; glow.visible = false; glow.position.set(e.pos.x, 0.95, e.pos.z + 0.12); lamp.position.set(e.pos.x + 0.6, 2.1, e.pos.z + 1.6); lamp.intensity = 13 + Math.sin(tNow * 9) * 0.8 + Math.sin(tNow * 23) * 0.5;
   const mid = party.rafe.pos.clone(); if (mode === 'fight' && fight) mid.x = fight.fx - 0.3; else mid.x += 2.5;
   camAt.lerp(new THREE.Vector3(mid.x, 0, mid.z * 0.35), Math.min(1, dt * 2.2));
-  camera.position.set(camAt.x, 10.2, camAt.z + 14.5); camera.lookAt(camAt.x, 1.0, camAt.z - 0.6);
+  shake = Math.max(0, shake - dt * 4.5); const jx = Math.sin(tNow * 71) * shake * 0.09, jy = Math.sin(tNow * 93 + 1) * shake * 0.06;
+  camera.position.set(camAt.x + jx, 10.2 + jy, camAt.z + 14.5); camera.lookAt(camAt.x + jx, 1.0 + jy, camAt.z - 0.6);
   ash.uniforms.t.value = tNow; ash.uniforms.c.value.copy(camAt);
   hurtFx = Math.max(0, hurtFx - dt * 2.5);
   if (window.__game.draw !== false) frame.render(tNow, camera.position.distanceTo(new THREE.Vector3(camAt.x, 1, camAt.z)), hurtFx);
