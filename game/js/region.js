@@ -275,6 +275,24 @@ function upland(x, z) { const gg = gal ? galAt(x, z) : null; if (gg && gg.in && 
 // says; the third's and second's are gone. The seventh is rung only from the foot, with a long rope, as its sheet says.
 // New: every size, the chapels' plan, the offset from the road.
 const TOWER_BELL = { eighth: 'hung', seventh: 'hung', sixth: 'hung', fourth: 'broken', third: 'gone', second: 'gone' };
+// The Halwen Stones (z2-37; the atlas and site-z2-37-1): new-cut boundary stones along the road, the Halwen mark on each,
+// "Possession has been resumed" chalked on every one in one hand, one knocked over. The mark's design is not given
+// anywhere in the lore, so each stone shows only its cut panel, not a drawn mark; the chalk is drawn as a hand's
+// strokes, not letters. New: seven stones, 6 m apart on the verge of the place's side, their size and colour, which one
+// lies on its face.
+let halwenStones = null;
+function buildHalwenStones() { halwenStones = null; const p = R.places.find((q) => q.id === 'z2-37'); if (!p) return;
+  let sg = null, bd = 1e9; for (const q of segs) { if (q.kind !== 'road') continue; const dx = q.bx - q.ax, dz = q.bz - q.az, t = Math.max(0, Math.min(1, ((p.at[0] - q.ax) * dx + (p.at[1] - q.az) * dz) / q.L2)), d = Math.hypot(p.at[0] - q.ax - t * dx, p.at[1] - q.az - t * dz); if (d < bd) { bd = d; sg = { q, t }; } } if (!sg) return;
+  const { q, t } = sg, L = Math.sqrt(q.L2), tx = (q.bx - q.ax) / L, tz = (q.bz - q.az) / L, cx = q.ax + (q.bx - q.ax) * t, cz = q.az + (q.bz - q.az) * t, side = ((p.at[0] - cx) * -tz + (p.at[1] - cz) * tx) >= 0 ? 1 : -1, off = ROAD_W / 2 + 0.3;      // on the verge, inside the road's wall
+  const pale = new THREE.MeshLambertMaterial({ color: 0xcfc8b8 }), cut = new THREE.MeshLambertMaterial({ color: 0x8a8476 }), chalk = new THREE.MeshLambertMaterial({ color: 0xf2efe6, emissive: 0x1a1a18 }), G = new THREE.Group(), pts = []; let fallen = null;
+  for (let i = -3; i <= 3; i++) { const x = cx + tx * i * 6 - tz * off * side, z = cz + tz * i * 6 + tx * off * side, y = height(x, z), ry = Math.atan2(tx, tz);
+    if (i === 1) { const fx = x - tz * 0.1 * side, fz = z + tx * 0.1 * side, st = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.24, 1.0), pale); st.position.set(fx, height(fx, fz) + 0.1, fz); st.rotation.y = ry + 1.35; G.add(st); fallen = [fx, fz]; pts.push([x, z]); continue; }      // on its face in the verge: its mark and chalk are under it
+    const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry + (side > 0 ? Math.PI / 2 : -Math.PI / 2);
+    const st = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.95, 0.24), pale); st.position.y = 0.42; g.add(st);
+    const pn = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.02), cut); pn.position.set(0, 0.68, 0.125); g.add(pn);      // the cut panel where the mark is
+    for (let k = 0; k < 3; k++) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.34 - k * 0.07, 0.018, 0.01), chalk); c.position.set(-0.02 + k * 0.02, 0.42 - k * 0.07, 0.128); c.rotation.z = (k % 2 ? -0.06 : 0.05); g.add(c); }      // chalk, in one hand
+    G.add(g); pts.push([x, z]); }
+  root.add(G); halwenStones = { pts, fallen, mid: [cx, cz] }; }
 function buildTowers(sheets) {
   const ash = document.createElement('canvas'); ash.width = ash.height = 64; { const c = ash.getContext('2d'); c.fillStyle = '#56524a'; c.fillRect(0, 0, 64, 64); let q = 9; const rr = () => (q = (q * 16807) % 2147483647) / 2147483647;      // squared rubble stone in courses, weathered grey, lichen on it
     for (let row = 0; row < 4; row++) { let x = -(row % 2) * 9; while (x < 64) { const w = 12 + rr() * 10, k = 150 + rr() * 40; c.fillStyle = `rgb(${k},${k - 4},${k - 12})`; c.fillRect(x + 1, row * 16 + 1, w - 2, 14); for (let j = 0; j < 14; j++) { c.fillStyle = rr() < 0.5 ? 'rgba(60,58,50,0.25)' : 'rgba(210,206,190,0.2)'; c.fillRect(x + 1 + rr() * (w - 3), row * 16 + 1 + rr() * 13, 1 + rr() * 2, 1); } if (rr() < 0.3) { c.fillStyle = 'rgba(150,160,110,0.35)'; c.fillRect(x + 2 + rr() * 6, row * 16 + 3 + rr() * 6, 3 + rr() * 4, 2 + rr() * 3); } x += w; } } }
@@ -507,7 +525,7 @@ function build(zoneData) {
   const dense = (pts, st = 6) => { const o = []; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / st)); for (let k = i === 1 ? 0 : 1; k <= n; k++) o.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } return o; };
   if (COUNTRY === 'upland') { roadM.map = tex(paleRoad()); trackM.map = tex(paleRoad()); trackM.color.set(0xa89e88); const vergeM = new THREE.MeshLambertMaterial({ map: tex(paleRoad()), color: 0x8e8a7c }); const up = (o) => (p) => height(p[0], p[1]) + o - 0.2;      // the pale road between its walls, laid on the hills
     for (const r of R.routes) { if (r.kind === 'listen') continue; const d = dense(r.pts); if (r.kind === 'road') { ribbon(d, ROAD_W + 0.9, up(0.12), vergeM, 2.4); ribbon(d, ROAD_W, up(0.235), roadM, 5); } else ribbon(d, TRACK_W, up(0.225), trackM, 2.4); }
-    buildUpland(zoneData.sheets); buildTowers(zoneData.sheets); }
+    buildUpland(zoneData.sheets); buildTowers(zoneData.sheets); if (R.zone === 'z2') buildHalwenStones(); }
   else for (const r of R.routes) { if (r.kind === 'listen') continue; const d = dense(r.pts); if (r.kind === 'road') { ribbon(d, ROAD_W + 2.4, 0.12, bankM, 2.4); ribbon(d, ROAD_W, 0.23, roadM, 4); } else ribbon(d, TRACK_W, 0.09, trackM, 2.4); }
   for (const L of lands) for (const r of L.routes.filter((q) => COUNTRY !== 'upland' || q.k === 'track' || q.k === 'road')) ribbon(dense(r.pts.map((q) => [L.at[0] + q[0], L.at[1] + q[1]]), COUNTRY === 'upland' ? 1.5 : 6), TRACK_W, COUNTRY === 'upland' ? (p) => height(p[0], p[1]) + 0.03 : 0.09, trackM, 2.4);
   // reed, by rule: thick where the ground goes under water, thin along the verges, none on the ways
@@ -2651,48 +2669,114 @@ function w0Finish(run) {
     story.done.push('W0'); story.run = null; saveStory(); state.beatDone = 'W0'; if (wx) wx.set('ashfall'); story.nextAt = tNow + 3; });
 }
 
-// The book's cutscene "The felt" (data/books/z2.json; part both; at bell-tender-2, Old Edrin), told in the book's own four
-// lines: the bronze bell in its timber frame in the yard, its tongue bound in felt; the old man in the leather bib checks
-// the binding with his fingers, "the way another man checks a horse's leg"; on the road north a runner is already going,
-// the staff with the hollow head over her shoulder; the bell does not ring. A scene with no party, as W22 is staged: it
-// plays once, the first time the company comes within 30 m of the house (or with ?scene=felt), and gives the country
-// back as it was. By rule (new): the 30 m, that it plays once per save, where Edrin comes from (from the house's door side, 6 m off), where the runner is first seen (on the road beside the yard, already going north), the camera, and the cutscene's length.
+// The Bell Road book's four cutscenes (data/books/z2.json "cutscenes"), each told in the book's own lines, said in turn and
+// gathered on the card. Each plays once per save, the first time the company comes near its place (or with
+// ?scene=<name>), and gives the country back as it was (`long-account-scenes-1`). By rule (new): how near, that each
+// plays once, the camera, where each figure starts and walks, and each scene's length.
 const SCENE_KEY = 'long-account-scenes-1';
 let scenes = (() => { try { return JSON.parse(localStorage.getItem(SCENE_KEY) || '[]'); } catch (e) { return []; } })(), cutscene = null;
 const saveScenes = () => { try { localStorage.setItem(SCENE_KEY, JSON.stringify(scenes)); } catch (e) { /* a viewer with no storage sees it again */ } };
+const denseWay = (pts, st = 2) => { const P = []; pts.forEach((q, i) => { if (!i) { P.push(q); return; } const a = pts[i - 1], n = Math.max(1, Math.ceil(Math.hypot(q[0] - a[0], q[1] - a[1]) / st)); for (let j = 1; j <= n; j++) P.push([a[0] + (q[0] - a[0]) * j / n, a[1] + (q[1] - a[1]) * j / n]); }); return P; };
+const nearestIx = (P, x, z) => { let k = 0, d = 1e9; P.forEach((q, i) => { const e = Math.hypot(q[0] - x, q[1] - z); if (e < d) { d = e; k = i; } }); return k; };
+function sceneLook(x, z) { party[0].pos.set(x, height(x, z), z); }      // the hidden lead is where the camera looks, at the ground's own height
+function sceneHold(look, view, show) {      // put the company out of the shot (or, with show, stand them at a spot), and point the camera
+  const keep = party.map((f) => ({ f, p: f.pos.clone(), away: f.away, vis: f.mesh.visible }));
+  party.forEach((f, i) => { f.to = null; f.anim = null; if (show) { f.pos.set(show[0] + i * 0.9, 0, show[1] + (i % 2) * 0.5); f.face = -1; f.update(0); } else { f.away = true; f.mesh.visible = f.shadow.visible = false; } });
+  const lead = party[0]; if (!show) sceneLook(look[0], look[1]); lead.face = 1; trail.length = 0; route = null; camAt.set(look[0] + 2.5, 0, look[1]);
+  const vw0 = window.__region.view; window.__region.view = view; return { keep, vw0 }; }
+function sceneGive(S) { for (const q of S.keep) { q.f.pos.copy(q.p); q.f.away = q.away; q.f.mesh.visible = q.f.shadow.visible = q.vis; q.f.to = null; q.f.update(0); } trail.length = 0; camAt.set(party[0].pos.x, 0, party[0].pos.z); window.__region.view = S.vw0 || null; }
+function sceneCard(S, title, lines) { card(`<h1>${title}</h1>` + lines.map((l) => `<p>${l}</p>`).join(''), 'Go on', () => { if (S.done) S.done(); sceneGive(S); scenes.push(S.id); saveScenes(); cutscene = null; state.sceneDone = S.id; }); }
+function sceneSay(S, at, line) { if (S.t > at && !S.said.includes(line)) { S.said.push(line); say(line); } }
+function sceneWalk(f, S, key, P, sp, dt) { S[key] = (S[key] || 0) + sp * dt; while (S[key + 'k'] < P.length - 1) { const L = Math.hypot(P[S[key + 'k'] + 1][0] - P[S[key + 'k']][0], P[S[key + 'k'] + 1][1] - P[S[key + 'k']][1]); if (S[key] < L) break; S[key] -= L; S[key + 'k']++; } const q = P[Math.min(P.length - 1, S[key + 'k'] + 1)]; f.to = new THREE.Vector3(q[0], 0, q[1]); f.update(dt, sp); }
+function sceneRoad(near) { const rd = R.routes.filter((r) => r.kind === 'road').map((r) => ({ r, d: Math.min(...r.pts.map((q) => Math.hypot(q[0] - near[0], q[1] - near[1]))) })).sort((x, y) => x.d - y.d)[0]; return rd ? rd.r.pts.slice() : null; }
+
+// "The felt" (part both; at bell-tender-2, Old Edrin): the bronze bell in its timber frame in the yard, its tongue bound in
+// felt; the old man in the leather bib checks the binding with his fingers; on the road north a runner is already going,
+// the staff with the hollow head over her shoulder; the bell does not ring. New: 30 m, Edrin coming from the door's side
+// 6 m off, the runner on the road beside the yard.
 function feltAt() { const b = houses.find((h) => h.plan === 'bell-tender'); if (!b) return null; const m = b.marks.find((q) => q.t === 'bell' && /wrapped/i.test(q.label || '')); return m ? { b, bell: [b.at[0] + m.at[0], b.at[1] + m.at[1]] } : null; }
 function sceneFelt() {
   const F = feltAt(); if (!F) { say('The Bell-Tender\'s House is not drawn here.'); return; }
-  const { b, bell } = F, rd = R.routes.filter((r) => r.kind === 'road').map((r) => ({ r, d: Math.min(...r.pts.map((q) => Math.hypot(q[0] - b.at[0], q[1] - b.at[1]))) })).sort((x, y) => x.d - y.d)[0].r.pts.slice(); if (rd[rd.length - 1][1] > rd[0][1]) rd.reverse();      // the road the house stands on, run northward
-  const P = []; rd.forEach((q, i) => { if (!i) { P.push(q); return; } const a = rd[i - 1], n = Math.max(1, Math.ceil(Math.hypot(q[0] - a[0], q[1] - a[1]) / 2)); for (let j = 1; j <= n; j++) P.push([a[0] + (q[0] - a[0]) * j / n, a[1] + (q[1] - a[1]) * j / n]); });
-  let ki = 0, bd = 1e9; P.forEach((q, i) => { const d = Math.hypot(q[0] - b.at[0], q[1] - b.at[1]); if (d < bd) { bd = d; ki = i; } });
-  let k = 0, kd = 1e9; P.forEach((q, i) => { const d = Math.hypot(q[0] - bell[0], q[1] - bell[1]); if (d < kd) { kd = d; k = i; } });      // on the road beside the yard, going north
-  const keep = party.map((f) => ({ f, p: f.pos.clone(), away: f.away, vis: f.mesh.visible }));
-  party.forEach((f) => { f.away = true; f.mesh.visible = f.shadow.visible = false; f.to = null; f.anim = null; });
-  const lead = party[0]; lead.pos.set(bell[0] + 1, 0, bell[1] - 2); lead.face = 1; trail.length = 0; route = null; camAt.set(lead.pos.x + 2.5, 0, lead.pos.z);      // the camera holds the yard and the road beside it
-  const vw0 = window.__region.view; window.__region.view = { h: 11, d: 18 };
+  const { b, bell } = F, rd = sceneRoad(b.at); if (rd[rd.length - 1][1] > rd[0][1]) rd.reverse();      // the road the house stands on, run northward
+  const P = denseWay(rd), k = nearestIx(P, bell[0], bell[1]);      // the runner: on the road beside the yard, going north
+  const H = sceneHold([bell[0] + 1, bell[1] - 2], { h: 11, d: 18 });
   let ed = allPeople().find((q) => /Edrin/.test(q.name)); const home = ed ? ed.fig.pos.clone() : null; if (!ed) ed = { fig: new Fig('folk-edrin', 0, 0, -1), cutscene: true };
   const dr = (b.doors || []).filter((d) => d.outer).map((d) => [b.at[0] + d.at[0], b.at[1] + d.at[1]]).sort((x, y) => Math.hypot(x[0] - bell[0], x[1] - bell[1]) - Math.hypot(y[0] - bell[0], y[1] - bell[1]))[0] || [bell[0] + 4, bell[1]];
-  const ex = bell[0] - dr[0], ez = bell[1] - dr[1], eL = Math.hypot(ex, ez) || 1, src = [bell[0] - ex / eL * Math.min(eL, 6), bell[1] - ez / eL * Math.min(eL, 6)], at = [bell[0] + 0.45, bell[1] + 0.8];      // from the door's side; he stands at the frame's near side, his hands at the bound tongue (new)
-  ed.fig.pos.set(src[0], 0, src[1]); ed.fig.to = null; ed.fig.speed = 1.0; ed.fig.mesh.visible = ed.fig.shadow.visible = true; ed.fig.update(0);
+  const ex = bell[0] - dr[0], ez = bell[1] - dr[1], eL = Math.hypot(ex, ez) || 1, src = [bell[0] - ex / eL * Math.min(eL, 6), bell[1] - ez / eL * Math.min(eL, 6)], at = [bell[0] + 0.45, bell[1] + 0.8];      // he stands at the frame's near side, his hands at the bound tongue (new)
+  const e = ed.fig; e.pos.set(src[0], 0, src[1]); e.to = null; e.speed = 1.0; e.mesh.visible = e.shadow.visible = true; e.update(0);
   const rn = new Fig('folk-r', P[k][0], P[k][1], 1); rn.speed = 2.6; rn.small = 0.86; rn.update(0);
-  cutscene = { id: 'felt', t: 0, P, rk: k, ru: 0, rn, ed, home, at, bell, keep, vw0 };
-  say('A bronze bell in a timber frame in the yard, its tongue bound in felt.');
+  const lines = ['A bronze bell in a timber frame in the yard, its tongue bound in felt.', 'An old man in a leather bib checks the binding with his fingers, the way another man checks a horse\'s leg.', 'On the road north a runner is already going, a staff with a hollow head over her shoulder.', 'The bell does not ring.'];
+  cutscene = { id: 'felt', t: 0, said: [], ...H, rnk: k,
+    step(S, dt) { if (Math.hypot(e.pos.x - at[0], e.pos.z - at[1]) > 0.25 && S.t < 9) e.to = new THREE.Vector3(at[0], 0, at[1]); else { e.to = null; e.face = bell[0] < e.pos.x ? -1 : 1; } e.update(dt, 1.0);
+      sceneWalk(rn, S, 'rn', P, 2.6, dt); sceneSay(S, 0, lines[0]); sceneSay(S, 4.5, lines[1]); sceneSay(S, 9.5, lines[2]); sceneSay(S, 15, lines[3]);
+      if (S.t > 18.5 && !S.end) { S.end = true; sceneCard(S, 'The felt', [lines[0] + ' ' + lines[1], lines[2], lines[3]]); } },
+    done() { rn.mesh.visible = rn.shadow.visible = false; if (home) { e.pos.copy(home); e.to = null; e.update(0); } else e.mesh.visible = e.shadow.visible = false; } };
 }
+
+// "The detour" (part both; at roofed-mile-9 and z2-18): a carrier pays at the mouth and turns off the road onto the
+// sheep-track; below, the arches run down the hill in a row, open like the windows of a cloister; under the third arch,
+// something; the carrier does not look a second time. What is under the arch is not drawn: the book says only
+// "something", and the scene keeps it so. New: the carrier's look (the common carrier, with a pack), that nobody is drawn
+// taking the payment (the book does not say who is paid), the pause at the south mouth, the camera on the valley side.
+function detourAt() { if (!gal) return null; const q = R.places.find((p) => p.id === 'z2-18'); return q ? q.at : null; }
+function sceneDetour() {
+  if (!gal) { say('The Roofed Mile is not drawn here.'); return; }
+  const tr = R.routes.find((r) => r.kind === 'track' && r.pts.some((q) => Math.hypot(q[0] - 900, q[1] - 1200) < 3) && Math.hypot(r.pts[0][0] - gal.sg[0].ax, r.pts[0][1] - gal.sg[0].az) < 3);      // the sheep-track over the hill, mouth to mouth
+  if (!tr) { say('The sheep-track detour is not drawn here.'); return; }
+  const T = denseWay(tr.pts.slice().reverse()), mouth = T[0], q3 = galAt(mouth[0], mouth[1]);      // run from the south mouth
+  const galPt = (s) => { let g = gal.sg[0]; for (const g2 of gal.sg) if (s >= g2.s0) g = g2; const t = s - g.s0; return [g.ax + g.tx * t, g.az + g.tz * t, g]; }, arch3 = galPt(gal.L - 12.5), row = galPt(gal.L - 32);      // the third arch from the south mouth; the row of arches north of it
+  const vd = (() => { const g = galAt(arch3[0] + 1, arch3[1]); return g && g.d > 0 ? -1 : 1; })(), valley = [row[0] + row[2].tz * 7 * vd, row[1] - row[2].tx * 7 * vd];      // 7 m off the arches on the valley side (the side galAt gives as d < 0), looking along the row; the camera low, so the open arches show in their row
+  const H = sceneHold([mouth[0] - 6, mouth[1] + 4], { h: 12, d: 20 });
+  const cr = new Fig('folk-carrier', mouth[0] + 0.5, mouth[1] + 3, -1); cr.speed = 1.3; cr.update(0);
+  const lines = ['A carrier pays at the mouth and turns off the road onto the sheep-track.', 'Below, the arches run down the hill in a row, open like the windows of a cloister.', 'Under the third arch, something.', 'The carrier does not look a second time.'];
+  cutscene = { id: 'detour', t: 0, said: [], ...H, crk: 0,
+    step(S, dt) { const lead = party[0];
+      if (S.t < 3.5) { cr.to = new THREE.Vector3(mouth[0], 0, mouth[1]); cr.update(dt, 1.3); }      // to the mouth, and a pause there
+      else if (S.t > 5) sceneWalk(cr, S, 'cr', T, 1.3, dt); else { cr.to = null; cr.update(dt); }
+      if (S.t > 9 && !S.moved) { S.moved = true; sceneLook(valley[0] - 2.5, valley[1]); window.__region.view = { h: 5, d: 17 }; }      // the camera crosses to the valley side and looks along the arches
+      sceneSay(S, 0.5, lines[0]); sceneSay(S, 10, lines[1]); sceneSay(S, 16, lines[2]); sceneSay(S, 21, lines[3]);
+      if (S.t > 24 && !S.end) { S.end = true; sceneCard(S, 'The detour', lines); } },
+    done() { cr.mesh.visible = cr.shadow.visible = false; } };
+}
+
+// "The Gardens' gate" (part both; at last-gardens-1, Bren Tal): six stone cottages behind walls raised with roof tiles and
+// broken quernstones; green above the nearest beds; a queue at the gate with empty containers; Bren comes out with a strap
+// over his shoulder and looks at their boots first. The company stands at the end of the queue (new: four in the queue,
+// where they stand, their containers' look).
+function gateAt() { const L = lands.find((q) => q.plan === 'last-gardens'); if (!L || !L.spots.gate) return null; return [L.at[0] + L.spots.gate[0], L.at[1] + L.spots.gate[1]]; }
+function sceneGate() {
+  const G = gateAt(); if (!G) { say('The Last Gardens are not drawn here.'); return; }
+  const H = sceneHold([G[0], G[1] + 7], { h: 9, d: 15 }, [G[0] + 1.6, G[1] + 8.2]);
+  const q = [0, 1, 2, 3].map((i) => { const f = new Fig('folk-q' + 'abc'[i % 3], G[0] + (i % 2 ? 0.5 : -0.3), G[1] + 1.8 + i * 1.5, -1); f.speed = 0; f.update(0); return f; });
+  let br = allPeople().find((p) => p.name === 'Bren Tal'); const home = br ? br.fig.pos.clone() : null, vis = br ? br.fig.mesh.visible : false; if (!br) br = { fig: new Fig('folk-bren', 0, 0, 1) };
+  const b = br.fig; b.pos.set(G[0] - 0.4, 0, G[1] - 6); b.to = null; b.mesh.visible = b.shadow.visible = true; b.update(0);
+  const stop = [G[0] + 1.2, G[1] + 6.4];
+  const lines = ['Six stone cottages behind walls raised with roof tiles and broken quernstones.', 'Green above the nearest beds: the first green in miles.', 'A queue at the gate with empty containers.', 'Bren comes out with a strap over his shoulder and looks at their boots first.'];
+  cutscene = { id: 'gate', t: 0, said: [], ...H,
+    step(S, dt) { if (S.t > 9.5) { b.to = Math.hypot(b.pos.x - stop[0], b.pos.z - stop[1]) > 0.3 ? new THREE.Vector3(stop[0], 0, stop[1]) : null; if (!b.to) b.face = 1; } b.update(dt, 1.1); for (const f of q) f.update(dt);
+      sceneSay(S, 0, lines[0]); sceneSay(S, 4, lines[1]); sceneSay(S, 8, lines[2]); sceneSay(S, 13, lines[3]);
+      if (S.t > 19 && !S.end) { S.end = true; sceneCard(S, 'The Gardens\' gate', lines); } },
+    done() { for (const f of q) f.mesh.visible = f.shadow.visible = false; if (home) { b.pos.copy(home); b.to = null; b.update(0); b.mesh.visible = b.shadow.visible = vis; } else b.mesh.visible = b.shadow.visible = false; } };
+}
+
+// "Possession" (part both; at site-z2-37-1): a line of pale new stones along the road, each cut with the Halwen mark; on
+// every one, in one hand, in chalk: Possession has been resumed; one lies on its face in the verge; nobody has set it up
+// again. The stones are built with the country (buildHalwenStones). The camera walks the line.
+function sceneStones() {
+  if (!halwenStones) { say('The Halwen Stones are not drawn here.'); return; }
+  const S0 = halwenStones.pts, a = S0[0], z = S0[S0.length - 1];
+  const H = sceneHold([a[0] - 2, a[1] + 2], { h: 5.5, d: 9 });
+  const lines = ['A line of pale new stones along the road, each cut with the Halwen mark.', 'On every one, in one hand, in chalk: Possession has been resumed.', 'One lies on its face in the verge.', 'Nobody has set it up again.'];
+  cutscene = { id: 'stones', t: 0, said: [], ...H,
+    step(S, dt) { const k = Math.min(1, S.t / 14), lead = party[0], f = halwenStones.fallen; const tx = S.t < 14 ? a[0] + (z[0] - a[0]) * k : f[0], tz = S.t < 14 ? a[1] + (z[1] - a[1]) * k : f[1]; sceneLook(tx - 2, tz + 2);
+      sceneSay(S, 0, lines[0]); sceneSay(S, 5, lines[1]); sceneSay(S, 14.5, lines[2]); sceneSay(S, 19, lines[3]);
+      if (S.t > 22 && !S.end) { S.end = true; sceneCard(S, 'Possession', lines); } } };
+}
+const SCENES = { felt: { at: () => { const F = feltAt(); return F && F.b.at; }, r: 30, play: sceneFelt }, detour: { at: detourAt, r: 25, play: sceneDetour }, gate: { at: gateAt, r: 22, play: sceneGate, ok: () => !clock.part || clock.part === 'day' }, stones: { at: () => halwenStones && halwenStones.mid, r: 24, play: sceneStones } };
 function sceneStep(dt) {
-  if (!cutscene) { if (mode !== 'walk' || story.run || story.nextAt || route || party[0].away || fight || scenes.includes('felt') || (bank && bank.cur === 1) || (under && under.cur === 1)) return; const F = feltAt(); if (F && Math.hypot(party[0].pos.x - F.b.at[0], party[0].pos.z - F.b.at[1]) < 30) sceneFelt(); return; }
-  const S = cutscene; S.t += dt; const e = S.ed.fig;
-  if (Math.hypot(e.pos.x - S.at[0], e.pos.z - S.at[1]) > 0.25 && S.t < 9) e.to = new THREE.Vector3(S.at[0], 0, S.at[1]); else { e.to = null; e.face = S.bell[0] < e.pos.x ? -1 : 1; }
-  e.update(dt, 1.0);
-  if (S.t > 4.5 && !S.s2) { S.s2 = true; say('An old man in a leather bib checks the binding with his fingers, the way another man checks a horse\'s leg.'); }
-  S.ru += 2.6 * dt; while (S.rk < S.P.length - 1) { const L = Math.hypot(S.P[S.rk + 1][0] - S.P[S.rk][0], S.P[S.rk + 1][1] - S.P[S.rk][1]); if (S.ru < L) break; S.ru -= L; S.rk++; }
-  S.rn.to = new THREE.Vector3(S.P[Math.min(S.P.length - 1, S.rk + 1)][0], 0, S.P[Math.min(S.P.length - 1, S.rk + 1)][1]); S.rn.update(dt, 2.6);
-  if (S.t > 9.5 && !S.s3) { S.s3 = true; say('On the road north a runner is already going, a staff with a hollow head over her shoulder.'); }
-  if (S.t > 15 && !S.s4) { S.s4 = true; say('The bell does not ring.'); }
-  if (S.t > 18.5 && !S.end) { S.end = true; card('<h1>The felt</h1><p>A bronze bell in a timber frame in the yard, its tongue bound in felt. An old man in a leather bib checks the binding with his fingers, the way another man checks a horse\'s leg.</p><p>On the road north a runner is already going, a staff with a hollow head over her shoulder.</p><p>The bell does not ring.</p>', 'Go on', () => {
-    S.rn.mesh.visible = S.rn.shadow.visible = false; if (S.home) { e.pos.copy(S.home); e.to = null; e.update(0); } else e.mesh.visible = e.shadow.visible = false;
-    for (const q of S.keep) { q.f.pos.copy(q.p); q.f.away = q.away; q.f.mesh.visible = q.f.shadow.visible = q.vis; q.f.to = null; q.f.update(0); } trail.length = 0; camAt.set(party[0].pos.x, 0, party[0].pos.z);
-    window.__region.view = S.vw0 || null; scenes.push('felt'); saveScenes(); cutscene = null; state.sceneDone = 'felt'; }); }
+  if (!cutscene) { if (mode !== 'walk' || story.run || story.nextAt || route || party[0].away || fight || (bank && bank.cur === 1) || (under && under.cur === 1)) return;
+    for (const [id, sc] of Object.entries(SCENES)) { if (scenes.includes(id)) continue; const at = sc.at(); if (at && Math.hypot(party[0].pos.x - at[0], party[0].pos.z - at[1]) < sc.r && (!sc.ok || sc.ok())) { sc.play(); return; } } return; }
+  const S = cutscene; S.t += dt; S.step(S, dt);
 }
 function storyStep(dt) {
   if (story.nextAt && tNow >= story.nextAt) { story.nextAt = 0; nextBeat(); }      // the next beat, in the game's own time
@@ -2820,7 +2904,7 @@ let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000
 window.__region = { w10Stone, w10Boots, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
-  get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, sceneFelt, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
+  get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, SCENES, get halwenStones() { return halwenStones; }, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
 (async () => {
   const zone = /^z\d+[a-z]?$/.test(hash) ? hash : await zoneFor(hash) || 'z3';
   R = await loadRegion(zone); const z = await loadZone(zone);
@@ -2836,6 +2920,6 @@ window.__region = { w10Stone, w10Boots, clock, flocks, cowls, sinks, taper, clap
   if (lines) { const st = document.createElement('style'); st.textContent = TALK_CSS; document.head.append(st); const v3 = new THREE.Vector3(), ix = { rafe: 0, merrick: 1, edda: 2 };
     talk = new Talk({ lines, layer: document.body, rng: makeRng(91), present, names: { rafe: 'Rafe', merrick: 'Merrick', edda: ['Edda', 'lamp'] }, project: (id) => { const f = party[ix[id]]; if (!f) return null; const r = canvas.getBoundingClientRect(); v3.copy(f.pos); v3.y += 2.45; v3.project(camera); return { x: r.left + (v3.x + 1) / 2 * r.width, y: r.top + (1 - v3.y) / 2 * r.height }; } }); window.__region.talk = talk; }
   if (location.search.includes('story')) startStory();
-  if (QS.get('scene') === 'felt') { scenes = scenes.filter((q) => q !== 'felt'); sceneFelt(); }      // a test: play the cutscene now
+  { const sn = QS.get('scene'); if (sn && SCENES[sn]) { scenes = scenes.filter((q) => q !== sn); SCENES[sn].play(); } }      // a test: play a cutscene now
   book = await openBook({ zone, part: 'winter', rng: makeRng(4242), mod: 2, say, where: () => state.room || (state.near ? state.near.id : R.places[0].id), canSearch: () => !!state.room || (!!state.near && state.near.d < 12), found: (f) => { if (SALT_FIND.test(f.what)) { state.salt = (state.salt || 0) + SALT_MEASURES; say(`${SALT_MEASURES} measures of salt taken up and carried.`); } } });
 })();
