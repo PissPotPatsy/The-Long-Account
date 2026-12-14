@@ -73,4 +73,4 @@ down, a toll chain, voices at a gate. Wet chalk and wet turf; straw and smoke ne
 | Z2 | 80 of 80 | 133 of 133, in 27 plans: `z2-rooms.json` (21 point to the zone sheet). Halwen House's room nobody claims is kept shut |
 | Z1 | 67 of 67 | 58 of 58, in 16 plans: `z1-rooms.json` (23 point to the zone sheet). Kell Tor's inside is kept shut |
 | Z7 | 81 of 81 | 132 of 132, in 25 plans: `z7-rooms.json` (11 point to the zone sheet). `vault-edge` has no sheets, by rule; the walled galleries and Kell Tor's inside are kept shut |
-| Z5 | 48 of 48 | Not yet |
+| Z5 | 48 of 48 | 66 of 66, in 14 plans: `z5-rooms.json` (4 point to the zone sheet). The Salt Trace's fen stretch is here, because Z5's sheet points to it |

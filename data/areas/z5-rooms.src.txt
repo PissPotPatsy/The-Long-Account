@@ -1,0 +1,69 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# plan room = z5-N   means: the same place as that one on the zone sheet
+# An empty sound or smell means "as the zone".
+salt-trace 1 ~ a branch south off the Causeway's east end, by Brackenreach ~ reed, water ~ marsh ~ the first marker post ~ ~ ~
+salt-trace 2 ~ low banks, slumped at the edges ~ reed, water ~ marsh ~ the banks: firm in summer, sinking in winter; marker rags and cairns ~ the next marker@12@look for a rag or a cairn ~ ~ greymaw, following loads@always
+salt-trace 3 ~ a level path beside the water ~ water ~ marsh ~ the towpath: where boats were hauled by horses, now walked ~ ~ the Cinder Factors' carriers, with their waybills@the towpath@not written ~
+salt-trace 4 ~ a ford, a stump, and a bridge of lashed poles ~ water ~ marsh ~ Long Wade, a ford that has moved twice in ten years; the Ferry Stump, where a raft is sometimes left; Pole Bridge, lashed poles the Cinder Factors rebuild every spring ~ where the ford is now@15@sound it before wading; whether a raft is at the Ferry Stump@10@look ~ ~ bloodwicks, at the crossings@always
+salt-trace 5 ~ a grove of pale trunks with no bark, a heron in every crook ~ herons ~ marsh ~ the transfer landing: salt, oil, needles and news from the south; steps cut in one trunk, a lookout over both roads; the fallen salt store ~ the fallen salt store's last sacks, spoiled@10@look; both roads, from the top of the steps@10@climb ~ ~
+salt-trace 6 = z5-2
+kings-barrows 1 ~ a green track along the crest, with the whole Downs on both sides ~ ~ ~ the track: a long view ~ ~ ~
+kings-barrows 2 ~ long humps, doors to the east, a standing stone by each door but one ~ ~ ~ the doors; the name-stones ~ eight name-stones@10@count them; that the fifth barrow has none@10@look at its door ~ ~
+kings-barrows 3 ~ dark: a broken stone door and a low passage, forty paces into the chalk, with side chambers ~ none ~ wet chalk ~ the first chamber, north side: shelves cut in the chalk, swept bare; the second chamber, south side: a stone bench and broken pots; the end chamber, where the king lay ~ an amber necklace, which the robbers missed@15@search the chambers; a bronze torque, which the robbers missed@15@search the chambers; a cup of black glass, which the robbers missed@15@search the chambers ~ ~ the Unnamed, who walk from the end chamber@not written
+kings-barrows 4 ~ a flint cottage with a turf roof at the ridge's end ~ ~ ~ the room: a hearth, and a chair set to face the barrows; the bed-loft, under the turf ~ Garrick Hollin's lantern@10@look; his staff@10@look; a list of the nine names in his hand@12@search the cottage; which grange wall the stones went into@12@ask him: he saw the robbers and could not stop them ~ Garrick Hollin, the last warden, about seventy@the cottage@not written ~
+kings-barrows 5 = z5-29
+whitlow-grange 1 ~ a gate of iron-bound oak with a toll-house built into the wall beside it ~ the chain ~ smoke ~ the toll chain and its lock; the toll room: a hatch onto the road, a ledger, a strongbox bolted to the floor; the gate loft, where the gate-winterman sleeps ~ ~ the gate-winterman@the gate@not written ~
+whitlow-grange 2 ~ the biggest building on the Downs; a roof like a hill of thatch, doors big enough for a laden wagon ~ ~ grain, straw ~ the nave: a threshing floor of beaten chalk, wide enough to turn a wagon; the north aisle: bins of threshed grain, each sealed with the march-lord's seal; the south aisle: sheaves, still in the straw; the seed room: a locked bay at the east end, with next year's seed, which is never sold ~ grain@10@for a price, or for work ~ wintermen, guarding the barn@the barn@always ~
+whitlow-grange 3 ~ a flint house with a panelled hall and a tall chimney ~ ~ smoke, cooking ~ the hall: one long table, the lord's chair at its head, empty; the counting room: levy rolls on shelves to the ceiling; Fell's chamber: a narrow bed and a locked press; the kitchen, at the back, feeding forty ~ Fell's levy rolls@12@read them in the counting room; the march-lord's seal@15@Fell keeps it ~ Ambrose Fell, steward, about sixty@the steward's hall@not written ~
+whitlow-grange 4 ~ a long low range with a door at each end ~ ~ ~ three cot rooms, eight cots each; the arms room: racks, and a grindstone ~ winterman arms: bills, bows, a few Watch swords@10@in the arms room ~ wintermen, paid in grain, many of them deserters and a few of them Watch@the barracks@not written; Gideon Pask, their captain@Whitlow Grange (where is not written)@not written ~
+whitlow-grange 5 ~ a white wall with four grey stones set into it, name side in ~ ~ ~ the east wall ~ the barrow-stones: four grey stones, name side in@12@look along the whitened wall ~ ~
+whitlow-grange 6 ~ eight cottages in a terrace, one room up and one down ~ voices ~ smoke ~ the forge, at one end; the chapel, the size of a cottage, at the other ~ ~ tenants, who work for a share@the row@not written ~
+site-z5-3 1 ~ a post, and a chain across the Trace ~ the chain ~ ~ the chain: the first on the Trace; the toll ~ ~ the steward, who asks the fen's news before the toll@the toll-post@not written ~
+site-z5-3 2 ~ a field in strips, outside the wall ~ ~ wet earth ~ the strips: rye, worked for a share ~ ~ ~
+site-z5-3 3 ~ a wall higher than a man can reach, with one gate ~ ~ ~ the gate ~ ~ wintermen@the gate@always ~
+site-z5-3 4 ~ a timber-framed barn ~ ~ straw ~ the barn: the year's tithe, under lock ~ ~ ~
+site-z5-3 5 ~ a granary on staddle stones, out of reach of rats ~ ~ grain ~ the granary: rye ~ ~ ~
+site-z5-3 6 ~ a house with a hall ~ ~ smoke ~ the hall: the table, and the march-lord's empty chair at its head; the steward's room, at the end of the house ~ ~ ~
+site-z5-3 7 ~ a low range ~ ~ ~ the barracks ~ ~ wintermen, paid in grain to hold the wall@the barracks@not written ~
+site-z5-3 8 ~ a tower at the corner that sees the Trace both ways ~ ~ ~ the tower: the view of the Trace both ways ~ ~ ~
+site-z5-6 1 ~ a post, and a chain across the Trace ~ the chain ~ ~ the chain: the toll ~ ~ ~
+site-z5-6 2 ~ a field in strips, outside the wall ~ ~ wet earth ~ the strips: rye, worked for a share ~ ~ ~
+site-z5-6 3 ~ a wall higher than a man can reach, with one gate ~ ~ ~ the gate ~ ~ wintermen@the gate@always ~
+site-z5-6 4 ~ a timber-framed barn, with a board on it ~ ~ straw ~ the barn: its doors are blessed every spring ~ the board that says so@10@read it ~ ~
+site-z5-6 5 ~ a granary on staddle stones, out of reach of rats ~ ~ grain ~ the granary: rye ~ ~ ~
+site-z5-6 6 ~ a house with a hall ~ ~ smoke ~ the hall: the table, and the march-lord's empty chair at its head; the steward's room, at the end of the house ~ ~ the steward@the steward's house@not written ~
+site-z5-6 7 ~ a low range ~ ~ ~ the barracks ~ ~ wintermen, paid in grain to hold the wall@the barracks@not written ~
+site-z5-6 8 ~ a tower at the corner that sees the Trace both ways ~ ~ ~ the tower: the view of the Trace both ways ~ ~ ~
+site-z5-10 1 ~ a post, and a chain across the Trace ~ the chain ~ ~ the chain: the toll ~ ~ ~
+site-z5-10 2 ~ a field in strips, outside the wall ~ ~ wet earth ~ the strips: rye, worked for a share ~ ~ ~
+site-z5-10 3 ~ a wall higher than a man can reach, with one gate ~ ~ ~ the gate ~ ~ wintermen@the gate@always ~
+site-z5-10 4 ~ a timber-framed barn ~ ~ straw ~ the barn: the year's tithe, under lock ~ ~ ~
+site-z5-10 5 ~ a granary on staddle stones, out of reach of rats ~ ~ grain ~ the granary: rye ~ ~ ~
+site-z5-10 6 ~ a house with a hall ~ ~ smoke ~ the hall: the table, and the march-lord's empty chair at its head; the steward's room, at the end of the house ~ ~ the steward@the steward's house@not written ~
+site-z5-10 7 ~ a low range ~ ~ ~ the barracks ~ two of the wintermen, in Watch cloaks@10@look ~ wintermen, paid in grain to hold the wall@the barracks@not written ~
+site-z5-10 8 ~ a tower at the corner that sees the Trace both ways ~ ~ ~ the tower: the view of the Trace both ways ~ ~ ~
+site-z5-4 1 ~ the outside of Cleeve's wall ~ ~ ~ none: no way in ~ ~ ~
+site-z5-4 2 = z5-4
+site-z5-4 3 ~ a line of people at the gate ~ voices ~ ~ the line: where fen people wait to be let in to work for a share ~ news of the fen@10@ask along the line ~ fen people, waiting@the gate line@not written ~
+site-z5-8 1 ~ a gap in the wall, five paces wide ~ wind in the breach ~ old straw ~ the breach: the way in ~ ~ ~
+site-z5-8 2 ~ a granary, still on its staddle stones ~ ~ ~ none: nothing in it ~ ~ ~
+site-z5-8 3 ~ a hall with a long table ~ none ~ old straw ~ the hall: the table and the chair; the end room, empty ~ the march-lord's chair, still at the head of the table@10@look ~ ~
+site-z5-8 4 ~ a chain lying in the road ~ ~ ~ the toll chain: it lies in the road for anyone to step over ~ ~ ~
+site-z5-12 1 ~ a deep shaft cut through the chalk at the Trace's side ~ ~ ~ the well: water, deep ~ ~ ~
+site-z5-12 2 ~ two ropes, coiled apart ~ ~ ~ the ropes: one for each hold; neither will use the other's ~ ~ ~
+site-z5-12 3 ~ two locks on one lid ~ ~ ~ the lid: it opens only when both holds send a key, or when somebody breaks it ~ ~ ~
+site-z5-36 1 ~ a ring of mown turf with a tether post ~ ~ horse dung ~ the tether post ~ horse dung, fresh@10@look ~ ~
+site-z5-36 2 ~ a door a man must stoop through, and a stair in the wall's thickness ~ ~ dry wood ~ the stair; the firewood store, full ~ that the faggots are bound with the lord's own knot@12@look at the bindings ~ ~
+site-z5-36 3 ~ an iron basket a stride across, laid ready with dry furze under a tarred cloth ~ ~ tar, rust ~ the basket: laid ready since S.3; the steward's order was to light it when the King came back ~ ~ ~
+site-z5-38 1 ~ sixty or so dimples in the turf, each ten paces across ~ ~ ~ the hollows ~ flint flakes in the molehills, sharp as the day they were struck@10@look in the molehills ~ ~ a sinkbreath, in one hollow@always
+site-z5-38 2 ~ one pit dug out again: a white shaft with footholds ~ none ~ wet chalk ~ the footholds ~ three crawling galleries and a floor of chalk rubble, at the bottom@10@climb down ~ ~
+site-z5-38 3 ~ dark: at one gallery's end, a pick of red deer antler lying where it was put down ~ none ~ wet chalk ~ the pick ~ a thumb printed on its handle in chalk dust@12@look closely; that the seam past it was left unworked@10@look ~ ~
+site-z5-40 1 ~ fourteen doors, each with tallies chalked on it under a rain-board ~ ~ old thatch ~ the doors: every one shut ~ that the tallies count mouths, and on every door the count goes down@12@read the doors ~ ~
+site-z5-40 2 ~ one room and a loft each, the thatch lying on the floor ~ ~ old thatch ~ the cottages: little is left, because the village sold what it had ~ pots@10@look; a cradle@10@look ~ ~
+site-z5-40 3 ~ a flint church with the register's desk by the door ~ none ~ ~ the register, on its desk ~ its last entry: a burial, written by the man it buries@12@read the register; the hand changes in the middle of the line ~ ~
+site-z5-42 1 ~ a bank on the facing slope with a worn seat ~ ~ ~ the seat: the best place to see the figure, at dawn ~ ~ ~
+site-z5-42 2 ~ long curved lines in the turf, a different green ~ ~ ~ the figure ~ what the holds say it is@10@ask at the holds; Sallow Grange says a plough-team, Cleeve says a man with a staff, and nobody says a horse ~ ~
+site-z5-42 3 ~ one patch, a few strides across, kept white ~ ~ wet chalk ~ the patch: a round shape, set where a head or a sun would be; whoever scours it comes at night, and scours only that ~ ~ ~
+site-z5-44 1 ~ a gap in a field bank with a counting post ~ ~ ~ the counting post ~ a drover's tally of the stones, cut on the post@10@read it; that the tally is one more than a count gives@12@count the stones ~ ~
+site-z5-44 2 ~ boulders lying all one way, as sheep lie to the wind ~ ~ ~ the boulders ~ half-split stones with the wedges still in, where Whitlow's masons stopped mid-stroke@10@look ~ ~
+site-z5-44 3 ~ one stone standing upright, alone, at the valley head ~ ~ ~ the stone ~ a hollow ground into its top that holds rain, worn glass-smooth@10@look at the top; by what is not known ~ ~

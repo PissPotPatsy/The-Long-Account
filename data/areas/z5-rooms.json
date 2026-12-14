@@ -1,0 +1,1592 @@
+{
+ "zone": "z5",
+ "plans": [
+  {
+   "id": "salt-trace",
+   "name": "The Salt Trace and the White Trees",
+   "rooms": 6
+  },
+  {
+   "id": "kings-barrows",
+   "name": "The Kings’ Barrows",
+   "rooms": 5
+  },
+  {
+   "id": "whitlow-grange",
+   "name": "Whitlow Grange",
+   "rooms": 6
+  },
+  {
+   "id": "site-z5-3",
+   "name": "Cleeve Grange",
+   "rooms": 8
+  },
+  {
+   "id": "site-z5-6",
+   "name": "Sallow Grange",
+   "rooms": 8
+  },
+  {
+   "id": "site-z5-10",
+   "name": "Brockhold",
+   "rooms": 8
+  },
+  {
+   "id": "site-z5-4",
+   "name": "The Gate Camp",
+   "rooms": 3
+  },
+  {
+   "id": "site-z5-8",
+   "name": "Hollow Grange",
+   "rooms": 4
+  },
+  {
+   "id": "site-z5-12",
+   "name": "The Chalk Well",
+   "rooms": 3
+  },
+  {
+   "id": "site-z5-36",
+   "name": "The March Beacon",
+   "rooms": 3
+  },
+  {
+   "id": "site-z5-38",
+   "name": "The Flint Pits",
+   "rooms": 3
+  },
+  {
+   "id": "site-z5-40",
+   "name": "Fallow Street",
+   "rooms": 3
+  },
+  {
+   "id": "site-z5-42",
+   "name": "The Grey Figure",
+   "rooms": 3
+  },
+  {
+   "id": "site-z5-44",
+   "name": "The Stone Flock",
+   "rooms": 3
+  }
+ ],
+ "sheets": [
+  {
+   "id": "salt-trace-1",
+   "plan": "salt-trace",
+   "planName": "The Salt Trace and the White Trees",
+   "room": "1",
+   "name": "The Trace's mouth",
+   "zone": "z5",
+   "light": "a branch south off the Causeway's east end, by Brackenreach",
+   "sound": "reed, water",
+   "smell": "marsh",
+   "use": [
+    "the first marker post"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "salt-trace-2",
+   "plan": "salt-trace",
+   "planName": "The Salt Trace and the White Trees",
+   "room": "2",
+   "name": "The embankments",
+   "zone": "z5",
+   "light": "low banks, slumped at the edges",
+   "sound": "reed, water",
+   "smell": "marsh",
+   "use": [
+    "the banks: firm in summer, sinking in winter",
+    "marker rags and cairns"
+   ],
+   "finds": [
+    {
+     "what": "the next marker",
+     "dc": 12,
+     "how": "look for a rag or a cairn"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "greymaw, following loads",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "salt-trace-3",
+   "plan": "salt-trace",
+   "planName": "The Salt Trace and the White Trees",
+   "room": "3",
+   "name": "The towpath",
+   "zone": "z5",
+   "light": "a level path beside the water",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "the towpath: where boats were hauled by horses, now walked"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Cinder Factors' carriers, with their waybills",
+     "where": "the towpath",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "salt-trace-4",
+   "plan": "salt-trace",
+   "planName": "The Salt Trace and the White Trees",
+   "room": "4",
+   "name": "The three crossings",
+   "zone": "z5",
+   "light": "a ford, a stump, and a bridge of lashed poles",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "Long Wade, a ford that has moved twice in ten years",
+    "the Ferry Stump, where a raft is sometimes left",
+    "Pole Bridge, lashed poles the Cinder Factors rebuild every spring"
+   ],
+   "finds": [
+    {
+     "what": "where the ford is now",
+     "dc": 15,
+     "how": "sound it before wading"
+    },
+    {
+     "what": "whether a raft is at the Ferry Stump",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "bloodwicks, at the crossings",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "salt-trace-5",
+   "plan": "salt-trace",
+   "planName": "The Salt Trace and the White Trees",
+   "room": "5",
+   "name": "The White Trees",
+   "zone": "z5",
+   "light": "a grove of pale trunks with no bark, a heron in every crook",
+   "sound": "herons",
+   "smell": "marsh",
+   "use": [
+    "the transfer landing: salt, oil, needles and news from the south",
+    "steps cut in one trunk, a lookout over both roads",
+    "the fallen salt store"
+   ],
+   "finds": [
+    {
+     "what": "the fallen salt store's last sacks, spoiled",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "both roads, from the top of the steps",
+     "dc": 10,
+     "how": "climb"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "salt-trace-6",
+   "zone": "z5",
+   "name": "The southern reach",
+   "light": "the Trace leaving the fen",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the last stake-marked post",
+    "ahead, the Downs and the sea roads",
+    "see the sheet \"The Salt Trace and the White Trees\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "salt-trace",
+   "planName": "The Salt Trace and the White Trees",
+   "room": "6",
+   "same_as": "z5-2"
+  },
+  {
+   "id": "kings-barrows-1",
+   "plan": "kings-barrows",
+   "planName": "The Kings’ Barrows",
+   "room": "1",
+   "name": "The ridge track",
+   "zone": "z5",
+   "light": "a green track along the crest, with the whole Downs on both sides",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the track: a long view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "kings-barrows-2",
+   "plan": "kings-barrows",
+   "planName": "The Kings’ Barrows",
+   "room": "2",
+   "name": "The nine barrows",
+   "zone": "z5",
+   "light": "long humps, doors to the east, a standing stone by each door but one",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the doors",
+    "the name-stones"
+   ],
+   "finds": [
+    {
+     "what": "eight name-stones",
+     "dc": 10,
+     "how": "count them"
+    },
+    {
+     "what": "that the fifth barrow has none",
+     "dc": 10,
+     "how": "look at its door"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "kings-barrows-3",
+   "plan": "kings-barrows",
+   "planName": "The Kings’ Barrows",
+   "room": "3",
+   "name": "The fifth barrow’s passage",
+   "zone": "z5",
+   "light": "dark: a broken stone door and a low passage, forty paces into the chalk, with side chambers",
+   "sound": "none",
+   "smell": "wet chalk",
+   "use": [
+    "the first chamber, north side: shelves cut in the chalk, swept bare",
+    "the second chamber, south side: a stone bench and broken pots",
+    "the end chamber, where the king lay"
+   ],
+   "finds": [
+    {
+     "what": "an amber necklace, which the robbers missed",
+     "dc": 15,
+     "how": "search the chambers"
+    },
+    {
+     "what": "a bronze torque, which the robbers missed",
+     "dc": 15,
+     "how": "search the chambers"
+    },
+    {
+     "what": "a cup of black glass, which the robbers missed",
+     "dc": 15,
+     "how": "search the chambers"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the Unnamed, who walk from the end chamber",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "kings-barrows-4",
+   "plan": "kings-barrows",
+   "planName": "The Kings’ Barrows",
+   "room": "4",
+   "name": "The warden’s cottage",
+   "zone": "z5",
+   "light": "a flint cottage with a turf roof at the ridge's end",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the room: a hearth, and a chair set to face the barrows",
+    "the bed-loft, under the turf"
+   ],
+   "finds": [
+    {
+     "what": "Garrick Hollin's lantern",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "his staff",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a list of the nine names in his hand",
+     "dc": 12,
+     "how": "search the cottage"
+    },
+    {
+     "what": "which grange wall the stones went into",
+     "dc": 12,
+     "how": "ask him: he saw the robbers and could not stop them"
+    }
+   ],
+   "who": [
+    {
+     "who": "Garrick Hollin, the last warden, about seventy",
+     "where": "the cottage",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "kings-barrows-5",
+   "zone": "z5",
+   "name": "The robbers’ camp",
+   "light": "a hollow below the fifth barrow with a ring of fire-blackened stones",
+   "sound": "wind",
+   "smell": "old ash",
+   "use": [
+    "the fire ring",
+    "see the sheet \"The Kings' Barrows\""
+   ],
+   "finds": [
+    {
+     "what": "a grange's dated receipt that names who bought the stones",
+     "dc": 12,
+     "how": "search the camp"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "kings-barrows",
+   "planName": "The Kings’ Barrows",
+   "room": "5",
+   "same_as": "z5-29"
+  },
+  {
+   "id": "whitlow-grange-1",
+   "plan": "whitlow-grange",
+   "planName": "Whitlow Grange",
+   "room": "1",
+   "name": "The Trace gate",
+   "zone": "z5",
+   "light": "a gate of iron-bound oak with a toll-house built into the wall beside it",
+   "sound": "the chain",
+   "smell": "smoke",
+   "use": [
+    "the toll chain and its lock",
+    "the toll room: a hatch onto the road, a ledger, a strongbox bolted to the floor",
+    "the gate loft, where the gate-winterman sleeps"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the gate-winterman",
+     "where": "the gate",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "whitlow-grange-2",
+   "plan": "whitlow-grange",
+   "planName": "Whitlow Grange",
+   "room": "2",
+   "name": "The great barn",
+   "zone": "z5",
+   "light": "the biggest building on the Downs; a roof like a hill of thatch, doors big enough for a laden wagon",
+   "sound": "as the zone",
+   "smell": "grain, straw",
+   "use": [
+    "the nave: a threshing floor of beaten chalk, wide enough to turn a wagon",
+    "the north aisle: bins of threshed grain, each sealed with the march-lord's seal",
+    "the south aisle: sheaves, still in the straw",
+    "the seed room: a locked bay at the east end, with next year's seed, which is never sold"
+   ],
+   "finds": [
+    {
+     "what": "grain",
+     "dc": 10,
+     "how": "for a price, or for work"
+    }
+   ],
+   "who": [
+    {
+     "who": "wintermen, guarding the barn",
+     "where": "the barn",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "whitlow-grange-3",
+   "plan": "whitlow-grange",
+   "planName": "Whitlow Grange",
+   "room": "3",
+   "name": "The steward’s hall",
+   "zone": "z5",
+   "light": "a flint house with a panelled hall and a tall chimney",
+   "sound": "as the zone",
+   "smell": "smoke, cooking",
+   "use": [
+    "the hall: one long table, the lord's chair at its head, empty",
+    "the counting room: levy rolls on shelves to the ceiling",
+    "Fell's chamber: a narrow bed and a locked press",
+    "the kitchen, at the back, feeding forty"
+   ],
+   "finds": [
+    {
+     "what": "Fell's levy rolls",
+     "dc": 12,
+     "how": "read them in the counting room"
+    },
+    {
+     "what": "the march-lord's seal",
+     "dc": 15,
+     "how": "Fell keeps it"
+    }
+   ],
+   "who": [
+    {
+     "who": "Ambrose Fell, steward, about sixty",
+     "where": "the steward's hall",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "whitlow-grange-4",
+   "plan": "whitlow-grange",
+   "planName": "Whitlow Grange",
+   "room": "4",
+   "name": "The wintermen’s barracks",
+   "zone": "z5",
+   "light": "a long low range with a door at each end",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "three cot rooms, eight cots each",
+    "the arms room: racks, and a grindstone"
+   ],
+   "finds": [
+    {
+     "what": "winterman arms: bills, bows, a few Watch swords",
+     "dc": 10,
+     "how": "in the arms room"
+    }
+   ],
+   "who": [
+    {
+     "who": "wintermen, paid in grain, many of them deserters and a few of them Watch",
+     "where": "the barracks",
+     "when": "not written"
+    },
+    {
+     "who": "Gideon Pask, their captain",
+     "where": "Whitlow Grange (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "whitlow-grange-5",
+   "plan": "whitlow-grange",
+   "planName": "Whitlow Grange",
+   "room": "5",
+   "name": "The east wall",
+   "zone": "z5",
+   "light": "a white wall with four grey stones set into it, name side in",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the east wall"
+   ],
+   "finds": [
+    {
+     "what": "the barrow-stones: four grey stones, name side in",
+     "dc": 12,
+     "how": "look along the whitened wall"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "whitlow-grange-6",
+   "plan": "whitlow-grange",
+   "planName": "Whitlow Grange",
+   "room": "6",
+   "name": "The tenants’ row",
+   "zone": "z5",
+   "light": "eight cottages in a terrace, one room up and one down",
+   "sound": "voices",
+   "smell": "smoke",
+   "use": [
+    "the forge, at one end",
+    "the chapel, the size of a cottage, at the other"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "tenants, who work for a share",
+     "where": "the row",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-3-1",
+   "plan": "site-z5-3",
+   "planName": "Cleeve Grange",
+   "room": "1",
+   "name": "The toll-post",
+   "zone": "z5",
+   "light": "a post, and a chain across the Trace",
+   "sound": "the chain",
+   "smell": "as the zone",
+   "use": [
+    "the chain: the first on the Trace",
+    "the toll"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the steward, who asks the fen's news before the toll",
+     "where": "the toll-post",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-3-2",
+   "plan": "site-z5-3",
+   "planName": "Cleeve Grange",
+   "room": "2",
+   "name": "The outer field",
+   "zone": "z5",
+   "light": "a field in strips, outside the wall",
+   "sound": "as the zone",
+   "smell": "wet earth",
+   "use": [
+    "the strips: rye, worked for a share"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-3-3",
+   "plan": "site-z5-3",
+   "planName": "Cleeve Grange",
+   "room": "3",
+   "name": "The wall",
+   "zone": "z5",
+   "light": "a wall higher than a man can reach, with one gate",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the gate"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "wintermen",
+     "where": "the gate",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-3-4",
+   "plan": "site-z5-3",
+   "planName": "Cleeve Grange",
+   "room": "4",
+   "name": "The tithe barn",
+   "zone": "z5",
+   "light": "a timber-framed barn",
+   "sound": "as the zone",
+   "smell": "straw",
+   "use": [
+    "the barn: the year's tithe, under lock"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-3-5",
+   "plan": "site-z5-3",
+   "planName": "Cleeve Grange",
+   "room": "5",
+   "name": "The granary",
+   "zone": "z5",
+   "light": "a granary on staddle stones, out of reach of rats",
+   "sound": "as the zone",
+   "smell": "grain",
+   "use": [
+    "the granary: rye"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-3-6",
+   "plan": "site-z5-3",
+   "planName": "Cleeve Grange",
+   "room": "6",
+   "name": "The steward’s house",
+   "zone": "z5",
+   "light": "a house with a hall",
+   "sound": "as the zone",
+   "smell": "smoke",
+   "use": [
+    "the hall: the table, and the march-lord's empty chair at its head",
+    "the steward's room, at the end of the house"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-3-7",
+   "plan": "site-z5-3",
+   "planName": "Cleeve Grange",
+   "room": "7",
+   "name": "The wintermen’s barracks",
+   "zone": "z5",
+   "light": "a low range",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the barracks"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "wintermen, paid in grain to hold the wall",
+     "where": "the barracks",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-3-8",
+   "plan": "site-z5-3",
+   "planName": "Cleeve Grange",
+   "room": "8",
+   "name": "The watch tower",
+   "zone": "z5",
+   "light": "a tower at the corner that sees the Trace both ways",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the tower: the view of the Trace both ways"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-6-1",
+   "plan": "site-z5-6",
+   "planName": "Sallow Grange",
+   "room": "1",
+   "name": "The toll-post",
+   "zone": "z5",
+   "light": "a post, and a chain across the Trace",
+   "sound": "the chain",
+   "smell": "as the zone",
+   "use": [
+    "the chain: the toll"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-6-2",
+   "plan": "site-z5-6",
+   "planName": "Sallow Grange",
+   "room": "2",
+   "name": "The outer field",
+   "zone": "z5",
+   "light": "a field in strips, outside the wall",
+   "sound": "as the zone",
+   "smell": "wet earth",
+   "use": [
+    "the strips: rye, worked for a share"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-6-3",
+   "plan": "site-z5-6",
+   "planName": "Sallow Grange",
+   "room": "3",
+   "name": "The wall",
+   "zone": "z5",
+   "light": "a wall higher than a man can reach, with one gate",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the gate"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "wintermen",
+     "where": "the gate",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-6-4",
+   "plan": "site-z5-6",
+   "planName": "Sallow Grange",
+   "room": "4",
+   "name": "The tithe barn",
+   "zone": "z5",
+   "light": "a timber-framed barn, with a board on it",
+   "sound": "as the zone",
+   "smell": "straw",
+   "use": [
+    "the barn: its doors are blessed every spring"
+   ],
+   "finds": [
+    {
+     "what": "the board that says so",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-6-5",
+   "plan": "site-z5-6",
+   "planName": "Sallow Grange",
+   "room": "5",
+   "name": "The granary",
+   "zone": "z5",
+   "light": "a granary on staddle stones, out of reach of rats",
+   "sound": "as the zone",
+   "smell": "grain",
+   "use": [
+    "the granary: rye"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-6-6",
+   "plan": "site-z5-6",
+   "planName": "Sallow Grange",
+   "room": "6",
+   "name": "The steward’s house",
+   "zone": "z5",
+   "light": "a house with a hall",
+   "sound": "as the zone",
+   "smell": "smoke",
+   "use": [
+    "the hall: the table, and the march-lord's empty chair at its head",
+    "the steward's room, at the end of the house"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the steward",
+     "where": "the steward's house",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-6-7",
+   "plan": "site-z5-6",
+   "planName": "Sallow Grange",
+   "room": "7",
+   "name": "The wintermen’s barracks",
+   "zone": "z5",
+   "light": "a low range",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the barracks"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "wintermen, paid in grain to hold the wall",
+     "where": "the barracks",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-6-8",
+   "plan": "site-z5-6",
+   "planName": "Sallow Grange",
+   "room": "8",
+   "name": "The watch tower",
+   "zone": "z5",
+   "light": "a tower at the corner that sees the Trace both ways",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the tower: the view of the Trace both ways"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-10-1",
+   "plan": "site-z5-10",
+   "planName": "Brockhold",
+   "room": "1",
+   "name": "The toll-post",
+   "zone": "z5",
+   "light": "a post, and a chain across the Trace",
+   "sound": "the chain",
+   "smell": "as the zone",
+   "use": [
+    "the chain: the toll"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-10-2",
+   "plan": "site-z5-10",
+   "planName": "Brockhold",
+   "room": "2",
+   "name": "The outer field",
+   "zone": "z5",
+   "light": "a field in strips, outside the wall",
+   "sound": "as the zone",
+   "smell": "wet earth",
+   "use": [
+    "the strips: rye, worked for a share"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-10-3",
+   "plan": "site-z5-10",
+   "planName": "Brockhold",
+   "room": "3",
+   "name": "The wall",
+   "zone": "z5",
+   "light": "a wall higher than a man can reach, with one gate",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the gate"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "wintermen",
+     "where": "the gate",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-10-4",
+   "plan": "site-z5-10",
+   "planName": "Brockhold",
+   "room": "4",
+   "name": "The tithe barn",
+   "zone": "z5",
+   "light": "a timber-framed barn",
+   "sound": "as the zone",
+   "smell": "straw",
+   "use": [
+    "the barn: the year's tithe, under lock"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-10-5",
+   "plan": "site-z5-10",
+   "planName": "Brockhold",
+   "room": "5",
+   "name": "The granary",
+   "zone": "z5",
+   "light": "a granary on staddle stones, out of reach of rats",
+   "sound": "as the zone",
+   "smell": "grain",
+   "use": [
+    "the granary: rye"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-10-6",
+   "plan": "site-z5-10",
+   "planName": "Brockhold",
+   "room": "6",
+   "name": "The steward’s house",
+   "zone": "z5",
+   "light": "a house with a hall",
+   "sound": "as the zone",
+   "smell": "smoke",
+   "use": [
+    "the hall: the table, and the march-lord's empty chair at its head",
+    "the steward's room, at the end of the house"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the steward",
+     "where": "the steward's house",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-10-7",
+   "plan": "site-z5-10",
+   "planName": "Brockhold",
+   "room": "7",
+   "name": "The wintermen’s barracks",
+   "zone": "z5",
+   "light": "a low range",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the barracks"
+   ],
+   "finds": [
+    {
+     "what": "two of the wintermen, in Watch cloaks",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "wintermen, paid in grain to hold the wall",
+     "where": "the barracks",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-10-8",
+   "plan": "site-z5-10",
+   "planName": "Brockhold",
+   "room": "8",
+   "name": "The watch tower",
+   "zone": "z5",
+   "light": "a tower at the corner that sees the Trace both ways",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the tower: the view of the Trace both ways"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-4-1",
+   "plan": "site-z5-4",
+   "planName": "The Gate Camp",
+   "room": "1",
+   "name": "The wall",
+   "zone": "z5",
+   "light": "the outside of Cleeve's wall",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "none: no way in"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-4-2",
+   "zone": "z5",
+   "name": "The shelters",
+   "light": "a row of low humps along the foot of a white wall",
+   "sound": "voices",
+   "smell": "sod, smoke",
+   "use": [
+    "the shelters, of hurdle and sod",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "fen people, waiting to be let in to work for a share",
+     "where": "the shelters",
+     "when": "always"
+    }
+   ],
+   "hunts": [],
+   "plan": "site-z5-4",
+   "planName": "The Gate Camp",
+   "room": "2",
+   "same_as": "z5-4"
+  },
+  {
+   "id": "site-z5-4-3",
+   "plan": "site-z5-4",
+   "planName": "The Gate Camp",
+   "room": "3",
+   "name": "The gate line",
+   "zone": "z5",
+   "light": "a line of people at the gate",
+   "sound": "voices",
+   "smell": "as the zone",
+   "use": [
+    "the line: where fen people wait to be let in to work for a share"
+   ],
+   "finds": [
+    {
+     "what": "news of the fen",
+     "dc": 10,
+     "how": "ask along the line"
+    }
+   ],
+   "who": [
+    {
+     "who": "fen people, waiting",
+     "where": "the gate line",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-8-1",
+   "plan": "site-z5-8",
+   "planName": "Hollow Grange",
+   "room": "1",
+   "name": "The breach",
+   "zone": "z5",
+   "light": "a gap in the wall, five paces wide",
+   "sound": "wind in the breach",
+   "smell": "old straw",
+   "use": [
+    "the breach: the way in"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-8-2",
+   "plan": "site-z5-8",
+   "planName": "Hollow Grange",
+   "room": "2",
+   "name": "The empty granary",
+   "zone": "z5",
+   "light": "a granary, still on its staddle stones",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "none: nothing in it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-8-3",
+   "plan": "site-z5-8",
+   "planName": "Hollow Grange",
+   "room": "3",
+   "name": "The hall",
+   "zone": "z5",
+   "light": "a hall with a long table",
+   "sound": "none",
+   "smell": "old straw",
+   "use": [
+    "the hall: the table and the chair",
+    "the end room, empty"
+   ],
+   "finds": [
+    {
+     "what": "the march-lord's chair, still at the head of the table",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-8-4",
+   "plan": "site-z5-8",
+   "planName": "Hollow Grange",
+   "room": "4",
+   "name": "The chain",
+   "zone": "z5",
+   "light": "a chain lying in the road",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the toll chain: it lies in the road for anyone to step over"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-12-1",
+   "plan": "site-z5-12",
+   "planName": "The Chalk Well",
+   "room": "1",
+   "name": "The well-head",
+   "zone": "z5",
+   "light": "a deep shaft cut through the chalk at the Trace's side",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the well: water, deep"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-12-2",
+   "plan": "site-z5-12",
+   "planName": "The Chalk Well",
+   "room": "2",
+   "name": "The two ropes",
+   "zone": "z5",
+   "light": "two ropes, coiled apart",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the ropes: one for each hold",
+    "neither will use the other's"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-12-3",
+   "plan": "site-z5-12",
+   "planName": "The Chalk Well",
+   "room": "3",
+   "name": "The two locks",
+   "zone": "z5",
+   "light": "two locks on one lid",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the lid: it opens only when both holds send a key, or when somebody breaks it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-36-1",
+   "plan": "site-z5-36",
+   "planName": "The March Beacon",
+   "room": "1",
+   "name": "The beacon green",
+   "zone": "z5",
+   "light": "a ring of mown turf with a tether post",
+   "sound": "as the zone",
+   "smell": "horse dung",
+   "use": [
+    "the tether post"
+   ],
+   "finds": [
+    {
+     "what": "horse dung, fresh",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-36-2",
+   "plan": "site-z5-36",
+   "planName": "The March Beacon",
+   "room": "2",
+   "name": "The tower",
+   "zone": "z5",
+   "light": "a door a man must stoop through, and a stair in the wall's thickness",
+   "sound": "as the zone",
+   "smell": "dry wood",
+   "use": [
+    "the stair",
+    "the firewood store, full"
+   ],
+   "finds": [
+    {
+     "what": "that the faggots are bound with the lord's own knot",
+     "dc": 12,
+     "how": "look at the bindings"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-36-3",
+   "plan": "site-z5-36",
+   "planName": "The March Beacon",
+   "room": "3",
+   "name": "The basket",
+   "zone": "z5",
+   "light": "an iron basket a stride across, laid ready with dry furze under a tarred cloth",
+   "sound": "as the zone",
+   "smell": "tar, rust",
+   "use": [
+    "the basket: laid ready since S.3",
+    "the steward's order was to light it when the King came back"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-38-1",
+   "plan": "site-z5-38",
+   "planName": "The Flint Pits",
+   "room": "1",
+   "name": "The hollows",
+   "zone": "z5",
+   "light": "sixty or so dimples in the turf, each ten paces across",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the hollows"
+   ],
+   "finds": [
+    {
+     "what": "flint flakes in the molehills, sharp as the day they were struck",
+     "dc": 10,
+     "how": "look in the molehills"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a sinkbreath, in one hollow",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z5-38-2",
+   "plan": "site-z5-38",
+   "planName": "The Flint Pits",
+   "room": "2",
+   "name": "The open pit",
+   "zone": "z5",
+   "light": "one pit dug out again: a white shaft with footholds",
+   "sound": "none",
+   "smell": "wet chalk",
+   "use": [
+    "the footholds"
+   ],
+   "finds": [
+    {
+     "what": "three crawling galleries and a floor of chalk rubble, at the bottom",
+     "dc": 10,
+     "how": "climb down"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-38-3",
+   "plan": "site-z5-38",
+   "planName": "The Flint Pits",
+   "room": "3",
+   "name": "The gallery end",
+   "zone": "z5",
+   "light": "dark: at one gallery's end, a pick of red deer antler lying where it was put down",
+   "sound": "none",
+   "smell": "wet chalk",
+   "use": [
+    "the pick"
+   ],
+   "finds": [
+    {
+     "what": "a thumb printed on its handle in chalk dust",
+     "dc": 12,
+     "how": "look closely"
+    },
+    {
+     "what": "that the seam past it was left unworked",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-40-1",
+   "plan": "site-z5-40",
+   "planName": "Fallow Street",
+   "room": "1",
+   "name": "The street",
+   "zone": "z5",
+   "light": "fourteen doors, each with tallies chalked on it under a rain-board",
+   "sound": "as the zone",
+   "smell": "old thatch",
+   "use": [
+    "the doors: every one shut"
+   ],
+   "finds": [
+    {
+     "what": "that the tallies count mouths, and on every door the count goes down",
+     "dc": 12,
+     "how": "read the doors"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-40-2",
+   "plan": "site-z5-40",
+   "planName": "Fallow Street",
+   "room": "2",
+   "name": "The cottages",
+   "zone": "z5",
+   "light": "one room and a loft each, the thatch lying on the floor",
+   "sound": "as the zone",
+   "smell": "old thatch",
+   "use": [
+    "the cottages: little is left, because the village sold what it had"
+   ],
+   "finds": [
+    {
+     "what": "pots",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a cradle",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-40-3",
+   "plan": "site-z5-40",
+   "planName": "Fallow Street",
+   "room": "3",
+   "name": "The church",
+   "zone": "z5",
+   "light": "a flint church with the register's desk by the door",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "the register, on its desk"
+   ],
+   "finds": [
+    {
+     "what": "its last entry: a burial, written by the man it buries",
+     "dc": 12,
+     "how": "read the register",
+     "note": "the hand changes in the middle of the line"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-42-1",
+   "plan": "site-z5-42",
+   "planName": "The Grey Figure",
+   "room": "1",
+   "name": "The viewing bank",
+   "zone": "z5",
+   "light": "a bank on the facing slope with a worn seat",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the seat: the best place to see the figure, at dawn"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-42-2",
+   "plan": "site-z5-42",
+   "planName": "The Grey Figure",
+   "room": "2",
+   "name": "The figure",
+   "zone": "z5",
+   "light": "long curved lines in the turf, a different green",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the figure"
+   ],
+   "finds": [
+    {
+     "what": "what the holds say it is",
+     "dc": 10,
+     "how": "ask at the holds",
+     "note": "Sallow Grange says a plough-team, Cleeve says a man with a staff, and nobody says a horse"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-42-3",
+   "plan": "site-z5-42",
+   "planName": "The Grey Figure",
+   "room": "3",
+   "name": "The one scoured patch",
+   "zone": "z5",
+   "light": "one patch, a few strides across, kept white",
+   "sound": "as the zone",
+   "smell": "wet chalk",
+   "use": [
+    "the patch: a round shape, set where a head or a sun would be",
+    "whoever scours it comes at night, and scours only that"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-44-1",
+   "plan": "site-z5-44",
+   "planName": "The Stone Flock",
+   "room": "1",
+   "name": "The drove gate",
+   "zone": "z5",
+   "light": "a gap in a field bank with a counting post",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the counting post"
+   ],
+   "finds": [
+    {
+     "what": "a drover's tally of the stones, cut on the post",
+     "dc": 10,
+     "how": "read it"
+    },
+    {
+     "what": "that the tally is one more than a count gives",
+     "dc": 12,
+     "how": "count the stones"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-44-2",
+   "plan": "site-z5-44",
+   "planName": "The Stone Flock",
+   "room": "2",
+   "name": "The flock",
+   "zone": "z5",
+   "light": "boulders lying all one way, as sheep lie to the wind",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the boulders"
+   ],
+   "finds": [
+    {
+     "what": "half-split stones with the wedges still in, where Whitlow's masons stopped mid-stroke",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z5-44-3",
+   "plan": "site-z5-44",
+   "planName": "The Stone Flock",
+   "room": "3",
+   "name": "The ram",
+   "zone": "z5",
+   "light": "one stone standing upright, alone, at the valley head",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the stone"
+   ],
+   "finds": [
+    {
+     "what": "a hollow ground into its top that holds rain, worn glass-smooth",
+     "dc": 10,
+     "how": "look at the top",
+     "note": "by what is not known"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}
