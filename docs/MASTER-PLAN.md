@@ -74,6 +74,8 @@ story where the game needs it; make a new public repo for the game, separate fro
   bands on 13 zone sheets, each zone sheet lists its bands and people, and 14 place pages name their keeper. The
   index `lore/people/README.md` has 246 entries (169, the 8 atlas people it lacked, the 69). As data:
   `data/people.json`, `data/bands.json`.
+- Area sheets (A2): **67 of 67 places on the Z3 zone sheet** (`data/areas/z3.json`: 78 things to find, 113 things
+  to use, 48 lines of what hunts). New, not ruled on. The rooms of Z3's own plans are not done.
 - Five pictures of the look.
 
 ## The work, in order
@@ -83,7 +85,9 @@ story where the game needs it; make a new public repo for the game, separate fro
   with the 8 atlas people the index lacked.
 - A2. An **area sheet** for each of the 257 places, as data: light, sound and smell; things that can be used
   (doors, levers, bells, hearths, thresholds); what can be found and how hard it is to find; who stands where at
-  each time of day; what hunts and when. One zone per batch, in the order of the road below.
+  each time of day; what hunts and when. One zone per batch, in the order of the road below. Each zone is two
+  batches: the places on its zone sheet, then the numbered rooms of its own plans (`data/areas/<zone>-rooms`).
+  The format is in `data/areas/README.md`. **Z3: zone sheet done; rooms next.**
 
 **B. An area book for each of the 28 zones**: its lore in one page; its characters; its part of the main road; side
 quests (at least one for each named place); shops with stock and prices; every person's lines; cutscenes as numbered
@@ -133,3 +137,4 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 
 - 2026-12-13: plan written; new repo created (private) and seeded with the lore and the floor plans.
 - 2026-12-13, second sitting: A1 done (people on the map and in the index). Next: A2 for Z3.
+- 2026-12-13, third sitting: A2 for Z3's zone sheet done (67 sheets). Next: A2 for the rooms of Z3's plans, then Z4.
