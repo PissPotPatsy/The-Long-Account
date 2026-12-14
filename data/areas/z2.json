@@ -2005,9 +2005,9 @@
    ],
    "finds": [
     {
-     "what": "what the gauge board last read",
+     "what": "the highest mark, a hand above all the rest, with no date beside it",
      "dc": 12,
-     "how": "the highest stain"
+     "how": "read the board"
     }
    ],
    "who": [],
@@ -2119,8 +2119,12 @@
     {
      "what": "the mark",
      "dc": 10,
-     "how": "look",
-     "note": "what it means is not written"
+     "how": "look"
+    },
+    {
+     "what": "that it is the mark on the centre stone of the Spiral Fold, cut with a different tool",
+     "dc": 15,
+     "how": "only if you have seen the Fold's"
     }
    ],
    "who": [],
