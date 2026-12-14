@@ -66,7 +66,7 @@ let houses = [];
 // a building and where a point stands against it: local metres, and how far outside its walls (0 inside)
 function houseAt(x, z) { for (const b of houses) { const lx = x - b.at[0], lz = z - b.at[1], ex = Math.max(0, Math.abs(lx) - b.half[0]), ez = Math.max(0, Math.abs(lz) - b.half[1]), d = Math.hypot(ex, ez); if (d < 10) return { b, lx, lz, d }; } return null; }
 const PAD = 0.1;
-function height(x, z) { const sf = siteFloor(x, z); if (sf !== null) return sf; const h = ground(x, z), hs = houses.length ? houseAt(x, z) : null; if (!hs) return h; const b = hs.b, pad = b.pad === undefined ? PAD : b.pad;
+function height(x, z) { const sf = siteFloor(x, z); if (sf !== null) return sf; const bf = bank && bank.cur === 1 ? bankFloor(x, z) : null; if (bf !== null) return bf; const h = ground(x, z), hs = houses.length ? houseAt(x, z) : null; if (!hs) return h; const b = hs.b, pad = b.pad === undefined ? PAD : b.pad;
   if (hs.d === 0 && b.cur > 0) return pad + b.cur * b.floor_h;      // on an upper floor
   if (b.water && hs.d > 0) { const wd = Math.hypot(hs.lx - b.water.at[0], hs.lz - b.water.at[1]); if (wd < 5) { const k = Math.min(1, Math.max(0, (5 - wd) / 3)); return pad + ((WATER_Y - 0.5) - pad) * k; } }      // the culvert's arch stands half in water
   const k = Math.min(1, Math.max(0, (10 - hs.d) / 4.5)); return h + (pad - h) * k; }
@@ -93,7 +93,7 @@ const moths = new THREE.Points(new THREE.BufferGeometry().setAttribute('position
 let talk = null, wx = null;
 const herons = [], trail = []; let camY = 0;
 const WADE = 0.75, WADE_PACE = 0.4;          // new: water to the thigh can be waded at 40 parts in 100; deeper, the mere takes a walker
-const canGo = (x, z) => { if (site && site.cur > 0) { const f = siteFloor(x, z), lx = x - site.at[0], lz = z - site.at[1]; if (f === null || (site.cur === 2 && !inR(lx, lz, site.steps))) { if (site.cur === 2 && tNow - (state.wadeSaid || -99) > 6) { state.wadeSaid = tNow; say('The steps down: do not wade. Eels.'); } return false; } return !blocked(x, z); } return height(x, z) > WATER_Y - WADE && !blocked(x, z); };
+const canGo = (x, z) => { if (bank && bank.cur === 1) return bankFloor(x, z) !== null && !blocked(x, z); if (site && site.cur > 0) { const f = siteFloor(x, z), lx = x - site.at[0], lz = z - site.at[1]; if (f === null || (site.cur === 2 && !inR(lx, lz, site.steps))) { if (site.cur === 2 && tNow - (state.wadeSaid || -99) > 6) { state.wadeSaid = tNow; say('The steps down: do not wade. Eels.'); } return false; } return !blocked(x, z); } return height(x, z) > WATER_Y - WADE && !blocked(x, z); };
 const solid = [];       // wall pieces and blocking props, as segments in metres with a half-thickness
 // how far a point stands clear of every solid (negative inside one)
 function clearance(x, z) { let c = 1e9; for (const q of solid) { if (q.b && (q.k || 0) !== q.b.cur) continue; const dx = q.bx - q.ax, dz = q.bz - q.az, L = Math.hypot(dx, dz); let d; if (L < 0.01) d = Math.hypot(x - q.ax, z - q.az); else { const ux = dx / L, uz = dz / L, al = (x - q.ax) * ux + (z - q.az) * uz, pe = Math.abs((x - q.ax) * uz - (z - q.az) * ux), out = al < 0 ? -al : al > L ? al - L : 0, side = pe - q.r; d = out > 0 && side > 0 ? Math.hypot(out, side) : Math.max(out, side); c = Math.min(c, d); continue; } c = Math.min(c, d - q.r); } return c; }      // square-ended, as blocked() is
@@ -210,12 +210,13 @@ function build(zoneData) {
     if ((s.hunts || []).some((h) => /heron/i.test(h.what || ''))) for (let i = 0; i < 2; i++) {      // the sheet names gallows herons here: they stand in the nearest water
       for (let a = 0; a < 40; a++) { const ang = a * 0.7 + i * 2.1 + p.n, rr = 8 + a * 1.2, hx = x + Math.cos(ang) * rr, hz = z + Math.sin(ang) * rr * 0.7; if (height(hx, hz) < WATER_Y - 0.05) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.4), new THREE.MeshLambertMaterial({ map: state.heronTex, alphaTest: 0.5, side: THREE.DoubleSide })); m.position.set(hx, WATER_Y + 0.6, hz); m.rotation.x = -0.15; m.scale.x = i ? -1 : 1; root.add(m); herons.push(m); state.herons++; break; } } }
     const tag = document.createElement('div'); tag.className = 'tag place'; tag.textContent = p.name; tag.hidden = true; marks.append(tag);
-    state.places.push({ ...p, x, z, props, people, tag, hunts: (s.hunts || []).length });
+    state.places.push({ ...p, x, z, props, people, tag, anchors, hunts: (s.hunts || []).length });
   }
   for (const b of houses) buildHouse(b, zoneData);
   if (site) buildSite(site, zoneData);
   for (const L of lands) buildLand(L, zoneData);
   standPeople();
+  if (R.deeps && R.deeps[0]) buildBank(R.deeps[0], zoneData);
   // Lew Ashby (his sheet: "in the game, at the Outside Fire's edge"), three paces from the fire, the coughers' rule
   { const of = state.places.find((p) => p.id === 'z3-10'); if (of) { let fx = of.x, fz = of.z, bd = 1e9; for (const [x, z] of litFires) { const d = Math.hypot(x - of.x, z - of.z); if (d < bd) { bd = d; fx = x; fz = z; } } lew = new Fig('lew', fx + 2.4, fz + 0.6, -1); lew.speed = 0; lew.update(0); state.lewAt = [fx + 2.4, fz + 0.6]; } }
   buildDen();
@@ -662,6 +663,132 @@ function standPeople() {
       if (!crowd) held.add(name); } }
   state.people = { stood, skipped };
 }
+// ---- a deep (M1 part seven): a plan that lies under the ground, entered down a shaft from a place above
+// (data/regions/<zone>.json deeps). The Burning Bank first, under the fire-well at z3-49: the cutters' ladder down
+// the fire-well to the Ash Halls, soft grey ash that keeps every footprint under a crust of root-mat; the Warm Rows,
+// rooms cut into a cooled peat wall at the fire's edge, reed in the doorways and a cooking hole glowing in each floor;
+// the Black Wood, bog-oak trunks floor to roof; the Sleepers, brown faces and folded hands in the peat walls; the Red
+// Seam, the live face glowing and the floor cracking into fire; the Steam Hollows, hot black pools under a hole of sky;
+// and the Trackway, split oak laid on the old bog, running down and east into the Bell Pool, where the planks go on
+// under the black water and nobody has followed them. Nothing is drawn past what the plan draws, and the Trackway is
+// given no end. New and by rule: every height (the floor falls 4.5 m from the halls to the pool), the walls' heights,
+// where the pools in the Hollows lie, which Sleeper holds the bell, the fires lit, where the Bank folk sit.
+let bank = null;
+const BANK_KEEP = new Set();
+function bankFloor(x, z) {
+  const b = bank; if (!b || !b.built || b.cur !== 1) return null; const lx = x - b.at[0], lz = z - b.at[1];
+  if (lx < b.bb[0] || lx > b.bb[2] || lz < b.bb[1] || lz > b.bb[3]) return null;
+  if (!b.areas.some((a) => a.k !== 'water' && inA(a, lx, lz)) && !b.hollow(lx, lz)) return null;
+  return b.y + b.fall(lx, lz);
+}
+const bankPool = (lx, lz) => bank.pools.some((p) => Math.hypot(lx - p[0], lz - p[1]) < p[2]);
+function buildBank(B, zoneData) {
+  const up = state.places.find((p) => p.id === B.under), fw = up && up.anchors && up.anchors['the fire-well'];
+  const b = bank = { ...B, cur: 0, built: false, rooms: {}, people: [], cut: [], lights: [], pools: [], roof: true, floors: 2, at: fw ? [fw[0], fw[1]] : [up.x, up.z] };
+  const G = new THREE.Group(); G.position.set(b.at[0], 0, b.at[1]); G.visible = false; root.add(G); b.group = G; BANK_KEEP.add(G);
+  const rnd = makeRng(4049), box = (w, h, d, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry; G.add(o); return o; };
+  const mat = (cv, rx, ry, color) => new THREE.MeshLambertMaterial({ map: tex(cv, rx, ry), color: color || 0xffffff });
+  for (const a of b.areas) if (a.room && zoneData.sheets.get(a.room)) b.rooms[a.room] = zoneData.sheets.get(a.room);
+  const A = (z) => b.areas.find((a) => a.z === z), floorA = b.areas.filter((a) => a.k !== 'water');
+  const xs = b.areas.flatMap((a) => a.poly ? a.poly.map((q) => q[0]) : a.circle ? [a.circle[0] - a.circle[2], a.circle[0] + a.circle[2]] : []), zs = b.areas.flatMap((a) => a.poly ? a.poly.map((q) => q[1]) : a.circle ? [a.circle[1] - a.circle[2], a.circle[1] + a.circle[2]] : []);
+  b.bb = [Math.min(...xs) - 2, Math.min(...zs) - 2, Math.max(...xs) + 2, Math.max(...zs) + 2];
+  // the floor falls along the way from the ladder to the pool: level through the halls and the Rows, then down
+  const main = b.routes.find((r) => r.k === 'main').pts, runs = [0]; for (let i = 1; i < main.length; i++) runs.push(runs[i - 1] + Math.hypot(main[i][0] - main[i - 1][0], main[i][1] - main[i - 1][1])); const total = runs[runs.length - 1];
+  const along = (lx, lz) => { let best = 1e9, at = 0; for (let i = 1; i < main.length; i++) { const a = main[i - 1], c = main[i], dx = c[0] - a[0], dz = c[1] - a[1], l2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((lx - a[0]) * dx + (lz - a[1]) * dz) / l2)), d = Math.hypot(lx - a[0] - dx * t, lz - a[1] - dz * t); if (d < best) { best = d; at = runs[i - 1] + t * Math.sqrt(l2); } } return at / total; };
+  b.fall = (lx, lz) => { const t = along(lx, lz); return t < 0.36 ? 0 : -4.5 * Math.min(1, (t - 0.36) / 0.6); };
+  // the Steam Hollows: their floor is the ground between the hot pools; the pools lie off the way
+  const sh = A(7), bp = A(9); b.hollow = (lx, lz) => ((!!sh && inPoly(lx, lz, sh.poly)) || (!!bp && inA(bp, lx, lz))) && !bankPool(lx, lz);      // the Hollows and the Bell Pool's chamber: ground round the water
+  const distRoute = (x, z) => Math.min(...b.routes.map((r) => { let d = 1e9; for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], c = r.pts[i], dx = c[0] - a[0], dz = c[1] - a[1], l2 = dx * dx + dz * dz || 1, t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l2)); d = Math.min(d, Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t)); } return d; }));
+  if (sh) for (let tries = 0; tries < 400 && b.pools.length < 5; tries++) { const xs2 = sh.poly.map((q) => q[0]), zs2 = sh.poly.map((q) => q[1]), x = Math.min(...xs2) + rnd() * (Math.max(...xs2) - Math.min(...xs2)), z = Math.min(...zs2) + rnd() * (Math.max(...zs2) - Math.min(...zs2)), r = 2.6 + rnd() * 2.4;
+    if (inPoly(x, z, sh.poly) && distRoute(x, z) > r + 2.2 && b.pools.every((p) => Math.hypot(p[0] - x, p[1] - z) > p[2] + r + 1.5)) b.pools.push([x, z, r]); }
+  if (bp) b.pools.push([bp.circle[0] + 1.5, bp.circle[1], bp.circle[2] - 4.2]);      // the Bell Pool: black water in its round chamber, a walk of ground round it
+  // the floor: one mesh over the plan's ground, tinted by what it is
+  const tint = (lx, lz) => { const a = b.areas.filter((q) => inA(q, lx, lz)).sort((p, q) => sizeA(p) - sizeA(q))[0], k = a ? a.z : 0; return { 2: [0.74, 0.72, 0.69], 3: [0.22, 0.16, 0.11], 4: [0.09, 0.08, 0.07], 5: [0.17, 0.11, 0.07], 6: [0.26, 0.08, 0.05], 7: [0.1, 0.1, 0.1], 8: [0.07, 0.06, 0.05], 9: [0.08, 0.08, 0.09] }[k] || [0.5, 0.48, 0.46]; };      // grey ash in the halls; black and peat-brown beyond
+  { const st = 1.5, nx = Math.ceil((b.bb[2] - b.bb[0]) / st), nz = Math.ceil((b.bb[3] - b.bb[1]) / st), P = [], C = [], I = [], ok = [];
+    for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) { const x = b.bb[0] + i * st, z = b.bb[1] + j * st, inside = floorA.some((a) => inA(a, x, z, 0.8)) || b.hollow(x, z), pool = b.pools.some((p) => Math.hypot(x - p[0], z - p[1]) < p[2] - 0.6), n = noise(x * 5, z * 5);
+      P.push(x, b.y + b.fall(x, z) - (pool ? 1.2 : 0) + n * 0.06, z); const c = tint(x, z), v = 0.85 + n * 0.3; C.push(c[0] * v, c[1] * v, c[2] * v); ok.push(inside); }
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const k = j * (nx + 1) + i, q = [k, k + 1, k + nx + 1, k + nx + 2]; if (q.some((v) => !ok[v])) continue; I.push(q[0], q[2], q[1], q[1], q[2], q[3]); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); const uv = []; for (let i = 0; i < P.length; i += 3) uv.push(P[i] / 3, P[i + 2] / 3); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(I); g.computeVertexNormals();
+    const ac = document.createElement('canvas'); ac.width = ac.height = 64; { const c = ac.getContext('2d'); c.fillStyle = '#b8b4ae'; c.fillRect(0, 0, 64, 64); for (let i = 0; i < 900; i++) { c.fillStyle = ['#c9c5bf', '#a7a39d', '#d6d2cc', '#9a958f', '#bdb8b1'][i % 5]; c.fillRect(rnd() * 64, rnd() * 64, 1, 1); } for (let i = 0; i < 14; i++) { c.fillStyle = 'rgba(60,56,52,0.35)'; c.beginPath(); c.ellipse(rnd() * 64, rnd() * 64, 1.4, 2.6, rnd() * 3, 0, 7); c.fill(); } }      // soft ash, a footprint here and there
+    const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(ac), vertexColors: true })); m.position.set(-b.at[0] * 0 , 0, 0); G.add(m); }
+  // the walls: peat, black and brown, standing to the root-mat roof; the live face glowing red; every piece drops to the sill when it stands between the camera and the party
+  const peatCv = document.createElement('canvas'); peatCv.width = 32; peatCv.height = 64; { const c = peatCv.getContext('2d'); for (let y = 0; y < 64; y += 3) { c.fillStyle = ['#241c17', '#2f241c', '#1b1512', '#3a2d22'][(y / 3) % 4]; c.fillRect(0, y, 32, 3); } for (let i = 0; i < 40; i++) { c.fillStyle = '#120e0c'; c.fillRect(rnd() * 32, rnd() * 64, 1 + rnd() * 4, 1); } for (let i = 0; i < 12; i++) { c.fillStyle = '#4a3a2a'; c.fillRect(rnd() * 32, rnd() * 64, 1, 3 + rnd() * 5); } }
+  const peatM = mat(peatCv, 1, 1), peatMs = {}, peatOf = (l, h) => { const k = Math.round(l) + ':' + Math.round(h); return peatMs[k] || (peatMs[k] = mat(peatCv, Math.max(1, l / 1.6), Math.max(1, h / 3.2))); }, seam = A(6), glowM = new THREE.MeshLambertMaterial({ map: tex(peatCv, 1.4, 1.6), color: 0x6a3020, emissive: 0x7a2006, emissiveIntensity: 0.9 }); b.glowM = glowM;
+  const nearSeam = (x, z) => seam && (inPoly(x, z, seam.poly) || seam.poly.some((q) => Math.hypot(q[0] - x, q[1] - z) < 14));
+  const wall = (p, q, h, t, gaps = []) => { const dx = q[0] - p[0], dz = q[1] - p[1], L = Math.hypot(dx, dz); if (L < 0.2) return; const ux = dx / L, uz = dz / L, runs = []; let c = 0; for (const [g0, g1] of gaps.sort((m, n) => m[0] - n[0])) { if (g0 > c) runs.push([c, g0]); c = Math.max(c, g1); } if (c < L) runs.push([c, L]);
+    for (const [f0, f1] of runs) { const n = Math.max(1, Math.round((f1 - f0) / 2.2)), l = (f1 - f0) / n; for (let i = 0; i < n; i++) { const m = f0 + (i + 0.5) * l, mx = p[0] + ux * m, mz = p[1] + uz * m, y0 = b.y + b.fall(mx, mz) - 0.3, hh = h + rnd() * 0.6; const o = box(l + 0.05, hh, t, nearSeam(mx, mz) ? glowM : peatOf(l, hh), mx, y0 + hh / 2, mz, -Math.atan2(uz, ux)); b.cut.push({ o, h: hh, y0, mx, mz }); }
+      solid.push({ ax: b.at[0] + p[0] + ux * f0, az: b.at[1] + p[1] + uz * f0, bx: b.at[0] + p[0] + ux * f1, bz: b.at[1] + p[1] + uz * f1, r: t / 2, k: 1, b }); } };
+  const gapsOn = (p, q) => { const dx = q[0] - p[0], dz = q[1] - p[1], L = Math.hypot(dx, dz) || 1, out = []; for (const d of b.doors) { const al = (d.at[0] - p[0]) * dx / L + (d.at[1] - p[1]) * dz / L, off = Math.abs((d.at[0] - p[0]) * dz / L - (d.at[1] - p[1]) * dx / L); if (off < 0.6 && al > 0 && al < L) out.push([al - d.w / 2 - 0.4, al + d.w / 2 + 0.4]); } return out; };
+  for (const w of b.walls) for (let i = 1; i < w.pts.length; i++) wall(w.pts[i - 1], w.pts[i], w.w >= 3 ? 5.2 : 2.8, w.w >= 3 ? 1.4 : 0.6, gapsOn(w.pts[i - 1], w.pts[i]));
+  { const ah = A(2); if (ah) wall(ah.poly[0], ah.poly[ah.poly.length - 1], 5.2, 1.4); }      // the Ash Halls' west end, where the plan draws no wall: the peat closes it (new)
+  if (bp) { const [cx, cz, r] = bp.circle, deck = A(8), ends = deck ? [deck.poly[2], deck.poly[3]] : [], an = ends.map((q) => Math.atan2(q[1] - cz, q[0] - cx)), a0 = Math.max(...an), a1 = Math.min(...an) + Math.PI * 2, n = 20;
+    for (let i = 0; i < n; i++) { const t0 = a0 + (a1 - a0) * i / n, t1 = a0 + (a1 - a0) * (i + 1) / n; wall([cx + Math.cos(t0) * r, cz + Math.sin(t0) * r], [cx + Math.cos(t1) * r, cz + Math.sin(t1) * r], 5.2, 1.4); } }      // the round chamber, open only where the Trackway comes in
+  // the shaft: the fire-well's sides going up into the dark, the cutters' ladder, the light of the pit's mouth far above
+  const pit = b.areas.find((a) => a.k === 'pit'); if (pit) { const [px, pz, pr] = pit.circle; for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; if (Math.sin(a) > -0.2) continue; box(2.6, 26, 1.2, peatOf(2.6, 26), px + Math.cos(a) * (pr + 0.4), b.y + 13, pz + Math.sin(a) * (pr + 0.4), -a + Math.PI / 2); }
+    const lx = px - 1.2, lz = pz - pr + 0.9; for (const o of [-0.3, 0.3]) box(0.08, 28, 0.08, mat(tile('wood', 64), 1, 12, 0x6e5a48), lx + o, b.y + 14, lz); for (let i = 0; i < 70; i++) box(0.6, 0.05, 0.05, mat(tile('wood', 64), 1, 1, 0x6e5a48), lx, b.y + 0.3 + i * 0.4, lz);
+    const sky = new THREE.PointLight(0xc89070, 10, 22, 1.5); sky.position.set(px, b.y + 8, pz); G.add(sky); b.lights.push({ l: sky, base: 10 }); b.foot = [px + 0.8, pz + 2.4]; }
+  // what the plan marks
+  const bodyM = new THREE.MeshLambertMaterial({ color: 0x8a5a34, emissive: 0x140a04 }), handM = new THREE.MeshLambertMaterial({ color: 0x9a6a3e, emissive: 0x140a04 }), bronze = new THREE.MeshLambertMaterial({ color: 0x8a6a2c, emissive: 0x1a1006 }); let sleeper = 0;
+  for (const m of b.marks) { const [mx, mz] = m.at, y0 = b.y + b.fall(mx, mz);
+    if (m.t === 'col') { const h = 7 + rnd() * 1.5, t = new THREE.Mesh(new THREE.CylinderGeometry(0.45 + rnd() * 0.2, 0.7 + rnd() * 0.3, h, 9), new THREE.MeshLambertMaterial({ color: 0x141110 })); t.position.set(mx, y0 + h / 2 - 0.2, mz); t.rotation.z = (rnd() - 0.5) * 0.06; G.add(t); solid.push({ ax: b.at[0] + mx, az: b.at[1] + mz, bx: b.at[0] + mx, bz: b.at[1] + mz, r: 0.7, k: 1, b }); }      // a bog-oak trunk, black and hard as iron, floor to roof
+    else if (m.t === 'grave') {      // a Sleeper: brown as leather, hands folded, laid in the peat wall; the first holds a small bronze bell
+      const g = new THREE.Group(); g.position.set(mx, y0, mz); G.add(g); const ledge = new THREE.Mesh(new THREE.BoxGeometry(2.4, 0.9, 1.1), peatOf(2.4, 0.9)); ledge.position.y = 0.45; g.add(ledge);
+      const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.22, 1.3, 4, 8), bodyM); body.rotation.z = Math.PI / 2; body.position.set(0, 1.08, 0); g.add(body); const head = new THREE.Mesh(new THREE.SphereGeometry(0.17, 8, 6), bodyM); head.position.set(-0.92, 1.12, 0); g.add(head);
+      const hands = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.08, 0.22), handM); hands.position.set(-0.2, 1.32, 0); g.add(hands);
+      if (sleeper++ === 0) { const bl = new THREE.Mesh(new THREE.ConeGeometry(0.08, 0.14, 8), bronze); bl.position.set(-0.2, 1.42, 0); g.add(bl); }
+      g.rotation.y = rnd() * 0.6 - 0.3; solid.push({ ax: b.at[0] + mx, az: b.at[1] + mz, bx: b.at[0] + mx, bz: b.at[1] + mz, r: 1.0, k: 1, b }); }
+    else if (m.t === 'fire') { for (let i = 0; i < 7; i++) box(0.22, 0.08, 0.16, new THREE.MeshLambertMaterial({ color: 0x2a1c14, emissive: 0x9a3a0c, emissiveIntensity: 0.9 }), mx + Math.cos(i * 0.9) * 0.3, y0 + 0.04, mz + Math.sin(i * 0.9) * 0.25, i);      // a cooking hole dug down to the heat
+      const f = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.38, 6), new THREE.MeshBasicMaterial({ color: 0xff9a3c, transparent: true, opacity: 0.8 })); f.position.set(mx, y0 + 0.2, mz); G.add(f); b.lights.push({ fire: f });
+    }
+    else if (m.t === 'vent') { const v = new THREE.Mesh(new THREE.CircleGeometry(1.1, 14), new THREE.MeshBasicMaterial({ color: 0xff5a14 })); v.rotation.x = -Math.PI / 2; v.position.set(mx, y0 + 0.04, mz); G.add(v); b.lights.push({ vent: v });
+      for (let k = 0; k < 4; k++) { const sm = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex(), transparent: true, depthWrite: false, color: 0xd8c8b8 })); sm.position.set(b.at[0] + mx, y0 + 0.8 + k * 1.1, b.at[1] + mz); sm.scale.set(1.6 + k * 0.7, 1.6 + k * 0.7, 1); sm.userData = { y0: sm.position.y, k }; root.add(sm); smoke.push(sm); BANK_KEEP.add(sm); b.steam = (b.steam || []).concat(sm); } }
+    else if (m.t === 'danger') { for (let i = 0; i < 9; i++) { const c = box(0.12, 0.02, 1.4 + rnd() * 2.4, new THREE.MeshBasicMaterial({ color: 0xff6a18 }), mx + (rnd() - 0.5) * 6, y0 + 0.03, mz + (rnd() - 0.5) * 5, rnd() * 3); } }      // the floor cracking into fire
+  }
+  for (const d of b.doors) { const y0 = b.y + b.fall(d.at[0], d.at[1]); for (let i = 0; i < 9; i++) { const r = box(0.05, 1.7 + rnd() * 0.3, 0.05, new THREE.MeshLambertMaterial({ color: [0x8a7a4a, 0x6f6238, 0x9a8a58][i % 3] }), d.at[0] - d.w / 2 + (i + 0.5) * d.w / 9, y0 + 0.9 + 0.35, d.at[1] - 0.2); r.rotation.z = (rnd() - 0.5) * 0.12; } }      // reed hung in every doorway of the Rows
+  // the Red Seam's heat and light, the Rows' glow, the grey of the sky through the Hollows
+  const lit = (c, i, d, x, z, y) => { const l = new THREE.PointLight(c, 0, d, 1.4); l.position.set(x, y, z); G.add(l); b.lights.push({ l, base: i }); };
+  if (seam) { const cx = seam.poly.reduce((s, q) => s + q[0], 0) / seam.poly.length, cz = seam.poly.reduce((s, q) => s + q[1], 0) / seam.poly.length; lit(0xff4a14, 60, 46, cx, cz, b.y + b.fall(cx, cz) + 4); }
+  { const wr = A(3); if (wr) { const cx = wr.poly.reduce((s, q) => s + q[0], 0) / wr.poly.length, cz = wr.poly.reduce((s, q) => s + q[1], 0) / wr.poly.length; lit(0xffa050, 26, 28, cx, cz - 2, b.y + 3); } }
+  if (sh) { const cx = sh.poly.reduce((s, q) => s + q[0], 0) / sh.poly.length, cz = sh.poly.reduce((s, q) => s + q[1], 0) / sh.poly.length; lit(0x9aa8b4, 22, 34, cx, cz, b.y + b.fall(cx, cz) + 9); }
+  { const ah = A(2); if (ah) { const cx = ah.poly.reduce((s, q) => s + q[0], 0) / ah.poly.length, cz = ah.poly.reduce((s, q) => s + q[1], 0) / ah.poly.length; lit(0x8e949a, 14, 34, cx, cz, b.y + 9);      // grey light let down through the root-mat roof
+    } }
+  // the hot black pools, steam over them; the Bell Pool black and still
+  for (const [px, pz, pr] of b.pools) { const isBell = bp && Math.hypot(px - bp.circle[0], pz - bp.circle[1]) < 3, y0 = b.y + b.fall(px, pz) - 0.35, w = new THREE.Mesh(new THREE.CircleGeometry(pr, 24), new THREE.MeshLambertMaterial({ color: isBell ? 0x05070a : 0x0c0d0e, emissive: isBell ? 0x000000 : 0x090605 })); w.rotation.x = -Math.PI / 2; w.position.set(px, y0, pz); G.add(w);
+    for (let i = 0; i < 16; i++) { const a = i / 16 * Math.PI * 2; solid.push({ ax: b.at[0] + px + Math.cos(a) * pr, az: b.at[1] + pz + Math.sin(a) * pr, bx: b.at[0] + px + Math.cos(a + Math.PI / 8) * pr, bz: b.at[1] + pz + Math.sin(a + Math.PI / 8) * pr, r: 0.15, k: 1, b }); }
+    if (!isBell) for (let k = 0; k < 6; k++) { const sm = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex(), transparent: true, depthWrite: false, color: 0xe8e4de })); sm.position.set(b.at[0] + px + (rnd() - 0.5) * pr, y0 + 0.6 + k * 0.9, b.at[1] + pz + (rnd() - 0.5) * pr); sm.scale.set(2.2 + k * 0.6, 2.2 + k * 0.6, 1); sm.userData = { y0: sm.position.y, k }; root.add(sm); smoke.push(sm); BANK_KEEP.add(sm); b.steam = (b.steam || []).concat(sm); } }
+  // the Trackway: split oak laid across the old bog, going down and east into the Bell Pool; under the water the planks go on, darker, and are lost
+  { const deck = A(8), trk = main.filter((q) => deck && (inPoly(q[0], q[1], deck.poly) || (bp && Math.hypot(q[0] - bp.circle[0], q[1] - bp.circle[1]) < bp.circle[2]))); const pts = [];
+    if (deck) { const start = deck.poly.reduce((m, q) => q[0] < m[0] ? q : m, deck.poly[0]); pts.push([(deck.poly[0][0] + deck.poly[4][0]) / 2, (deck.poly[0][1] + deck.poly[4][1]) / 2], ...trk.slice(0, -1)); }
+    if (bp) { const [cx, cz] = bp.circle; pts.push([cx - 4, cz - 0.6], [cx + 5, cz + 0.6]); }
+    const oak = mat(tile('wood', 64), 1, 1, 0x3a2e24); let run = 0; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], c = pts[i], L = Math.hypot(c[0] - a[0], c[1] - a[1]), n = Math.max(1, Math.round(L / 0.42)), ang = -Math.atan2(c[1] - a[1], c[0] - a[0]);
+      for (let k = 0; k < n; k++) { const t = (k + 0.5) / n, x = a[0] + (c[0] - a[0]) * t, z = a[1] + (c[1] - a[1]) * t, under = bankPool(x, z), y = b.y + b.fall(x, z) + 0.06 - (under ? 0.6 + (run + t * L) * 0 + Math.min(1.4, Math.hypot(x - (bp ? bp.circle[0] - 4 : x), 0) * 0.2) : 0);
+        const p = box(0.34, 0.08, 2.4 + (rnd() - 0.5) * 0.3, under ? new THREE.MeshLambertMaterial({ color: 0x1a1612, transparent: true, opacity: Math.max(0.05, 0.5 - Math.hypot(x - (bp ? bp.circle[0] - 4 : x), 0) * 0.06) }) : oak, x, y, z, ang); p.rotation.z = (rnd() - 0.5) * 0.04; }
+      run += L; } b.track = pts; }
+  // the Bank folk, about thirty, most of them coughing, in the Rows; Ada Wellock, who leads them, among them
+  { const fires = b.marks.filter((m) => m.t === 'fire'), sheet = b.rooms[b.plan + '-3']; let i = 0;
+    for (const w of (sheet && sheet.who) || []) { const name = w.who.split(/,| who /)[0].trim(), n = /about thirty/.test(w.who) ? fires.length * 2 : 1;
+      for (let k = 0; k < n; k++) { const f0 = fires[i % fires.length].at, a = (i * 2.3) % 6.28, x = f0[0] + Math.cos(a) * 1.4, z = f0[1] + Math.sin(a) * 1.0 + 0.6; let h = 0; for (const c of name + i) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+        const fg = new Fig('folk-' + 'abcd'[h % 4], b.at[0] + x, b.at[1] + z, Math.cos(a) > 0 ? -1 : 1); fg.speed = 0; fg.pos.y = b.y; fg.mesh.visible = fg.shadow.visible = false; b.people.push({ fig: fg, name: /^the Bank folk/.test(name) ? 'the Bank folk' : name, room: b.plan + '-3' }); BANK_KEEP.add(fg.mesh); BANK_KEEP.add(fg.shadow); i++; } } }
+  b.built = true; state.bank = { plan: b.plan, at: b.at, pools: b.pools.length, people: b.people.length, walls: b.cut.length };
+}
+function bankRoomAt(x, z) { const b = bank; if (!b || !b.built || b.cur !== 1) return null; const lx = x - b.at[0], lz = z - b.at[1]; const a = b.areas.filter((q) => q.room && b.rooms[q.room] && inA(q, lx, lz, 1)).sort((p, q) => sizeA(p) - sizeA(q))[0] || (b.hollow(lx, lz) ? b.areas.find((q) => q.z === 7) : null); return { b, id: a ? a.room : null, inside: true }; }
+// down the fire-well's ladder (Q) and up it again (E)
+function bankClimb(dir) { const b = bank; if (!b || !b.built) return false; const lead = party[0], lx = lead.pos.x - b.at[0], lz = lead.pos.z - b.at[1];
+  const go = (cur, x, z, line) => { b.cur = cur; party.forEach((f, i) => { f.pos.set(x - i * 0.8, 0, z + (i % 2) * 0.5); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); state.room = null; bankShow(); say(line); return true; };
+  if (b.cur === 0 && Math.hypot(lx, lz) < 4.5) { if (dir > 0) return false; return go(1, b.at[0] + b.foot[0], b.at[1] + b.foot[1], 'Down the cutters\' ladder. The Ash Halls: soft grey ash that keeps every footprint, and the warm.'); }
+  if (b.cur === 1 && Math.hypot(lx - b.foot[0], lz - b.foot[1]) < 5) { if (dir < 0) { say('The ladder goes up the fire-well.'); return true; } return go(0, b.at[0] + 0.4, b.at[1] + 3.6, 'Up the ladder, out at the fire-well\'s lip.'); }
+  return false; }
+// below, the country above is put away: only the deep, the party and their lamp are drawn
+function bankShow() { const b = bank, down = b.cur === 1; for (const p of party) { BANK_KEEP.add(p.mesh); BANK_KEEP.add(p.shadow); } BANK_KEEP.add(lamp); BANK_KEEP.add(moths); BANK_KEEP.add(hemi);
+  if (down) { b.hidden = root.children.filter((o) => o.visible && !BANK_KEEP.has(o) && !o.isDirectionalLight); for (const o of b.hidden) o.visible = false; }
+  else if (b.hidden) { for (const o of b.hidden) o.visible = true; b.hidden = null; }
+  b.group.visible = down; for (const p of b.people) p.fig.mesh.visible = p.fig.shadow.visible = down; for (const s of b.steam || []) s.visible = down; frame.noWater = down; frame.water.visible = !down; }
+function bankView(dt) { const b = bank; if (!b || !b.built || b.cur !== 1) return; const lead = party[0], lx = lead.pos.x - b.at[0], lz = lead.pos.z - b.at[1];
+  scene.fog.color.set(0x120d0b); scene.fog.density = 0.022; state.indoors = true;
+  for (const c of b.cut) { const low = c.mz > lz - 0.6 && c.mz - lz < 14 && Math.abs(c.mx - lx) < 20; c.o.scale.y = low ? 0.5 / c.h : 1; c.o.position.y = low ? c.y0 + 0.25 : c.y0 + c.h / 2; }
+  for (const q of b.lights) { if (q.l) q.l.intensity = q.base * (0.85 + 0.15 * Math.sin(tNow * 1.3 + q.base)); if (q.fire) q.fire.scale.set(1, 0.85 + Math.sin(tNow * 11 + q.fire.id) * 0.15, 1); if (q.vent) q.vent.material.color.setRGB(1, 0.3 + 0.12 * Math.sin(tNow * 2 + q.vent.id), 0.06); }
+  b.glowM.emissiveIntensity = 0.75 + 0.3 * Math.sin(tNow * 0.9);      // the live face pulses slowly as air reaches it
+  for (const p of b.people) if (Math.hypot(p.fig.pos.x - lead.pos.x, p.fig.pos.z - lead.pos.z) < 60) p.fig.update(dt); }
 function buildYard(b, box, mat, stoneCv, wood, wool, dark) {
   const L = b.layers[0], [ox, oz] = b.at, Y = LEANTO, logM = new THREE.MeshLambertMaterial({ color: 0x6b5442 }), endM = new THREE.MeshLambertMaterial({ color: 0xb59a74 });
   // the woodpile: split logs, ends out
@@ -818,7 +945,7 @@ function roomAt(x, z) { const hs = houseAt(x, z); if (!hs) return null; const { 
     const a = b.areas.find((q) => q.room && q.rect && (q.floor || 0) === b.cur && b.rooms[q.room] && lx >= q.rect[0][0] && lx <= q.rect[1][0] && lz >= q.rect[0][1] && lz <= q.rect[1][1]); return { b, id: a ? a.room : b.room, inside: true }; }
   return hs.d < 7 ? { b, id: b.yard || null, inside: false } : null; }
 // the stair: up or down a floor, the party with you
-function climb(dir) { if (siteClimb(dir)) return true; const lead = party[0], hs = houseAt(lead.pos.x, lead.pos.z); if (!hs || !hs.b.stair || hs.d > 0) return false; const b = hs.b, [sx, sz] = b.stair;
+function climb(dir) { if (bankClimb(dir)) return true; if (siteClimb(dir)) return true; const lead = party[0], hs = houseAt(lead.pos.x, lead.pos.z); if (!hs || !hs.b.stair || hs.d > 0) return false; const b = hs.b, [sx, sz] = b.stair;
   if (Math.hypot(hs.lx - sx, hs.lz - sz) > 2.6) { say('The stair is in the north-west corner.'); return false; }
   const to = b.cur + dir; if (to < 0 || to >= b.floors) { say(dir > 0 ? 'The stair ends here.' : 'This is the ground floor.'); return false; }
   b.cur = to; const px = b.at[0] + sx + 1.35, pz = b.at[1] + sz + 1.2; party.forEach((f, i) => { f.pos.set(px + (i % 2) * 0.7, 0, pz + i * 0.55); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(px, 0, pz);
@@ -856,6 +983,7 @@ function setHunters(zoneData) {
   state.packs = packs.length; state.dogs = packs.reduce((n, q) => n + q.dogs.length, 0); state.packKinds = packs.map((q) => q.kind + '@' + q.place);
 }
 function hunt(dt) {
+  if (bank && bank.cur === 1) return;      // below the ground nothing of the country hunts the party
   const lead = party[0], outFor = (k) => !wx || OUT[k || 'greymaw'].includes(wx.id), held = state.indoors || litFires.some((f) => Math.hypot(f[0] - lead.pos.x, f[1] - lead.pos.z) < 5);
   for (const pk of packs) { const live = pk.dogs.filter((d) => !d.gone), out = outFor(pk.kind);
     if (story.run && pk !== story.run.pk && !pk.spent) { for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = false; continue; }      // while a beat runs, its pack is the pack
@@ -1247,16 +1375,16 @@ function step(dt) {
   if (route && !lead.to && mode === 'walk') { while (route.pts[route.i] && route.i < route.pts.length - 1 && clearance(route.pts[route.i][0], route.pts[route.i][1]) < 0.3) route.i++;      // a route point under a wall is passed over
     const p = route.pts[route.i++]; if (p) lead.to = new THREE.Vector3(p[0], 0, p[1]); else { state.routeDone = route.id; route = null; } }
   const w = nearWay(lead.pos.x, lead.pos.z), on = w.d <= (w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2) + 0.4;
-  const foot = weatherLook(dt), deep = siteFloor(lead.pos.x, lead.pos.z) === null && height(lead.pos.x, lead.pos.z) < WATER_Y - 0.05; state.wading = deep;
+  const foot = weatherLook(dt), deep = siteFloor(lead.pos.x, lead.pos.z) === null && !(bank && bank.cur === 1) && height(lead.pos.x, lead.pos.z) < WATER_Y - 0.05; state.wading = deep;
   const sp = 2.3 * (deep ? WADE_PACE : on ? 1 : OFF_ROAD) * (keys.shift || state.run ? (deep ? 1 : RUN) : 1) * foot; state.onWay = on ? w.kind : null;
   const before = lead.dist; lead.update(dt, sp); state.walked += lead.dist - before;
-  if (lead.to && !(site && site.cur > 0) && height(lead.pos.x + Math.sign(lead.to.x - lead.pos.x) * 0.4, lead.pos.z + Math.sign(lead.to.z - lead.pos.z) * 0.4) <= WATER_Y - WADE && !route) { lead.to = null; if (tNow - (state.deepSaid || -99) > 12) { state.deepSaid = tNow; say('Too deep. The mere takes a walker here: go round, or find where it shallows.'); } }
+  if (lead.to && !(site && site.cur > 0) && !(bank && bank.cur === 1) && height(lead.pos.x + Math.sign(lead.to.x - lead.pos.x) * 0.4, lead.pos.z + Math.sign(lead.to.z - lead.pos.z) * 0.4) <= WATER_Y - WADE && !route) { lead.to = null; if (tNow - (state.deepSaid || -99) > 12) { state.deepSaid = tNow; say('Too deep. The mere takes a walker here: go round, or find where it shallows.'); } }
   // the others walk where the lead walked, so they come through a door the way the lead did
   if (!trail.length || Math.hypot(trail[trail.length - 1][0] - lead.pos.x, trail[trail.length - 1][1] - lead.pos.z) > 0.25) { trail.push([lead.pos.x, lead.pos.z]); if (trail.length > 60) trail.shift(); }
   for (let i = 1; i < party.length; i++) { const b = party[i]; if (b.away) { if (b.tied) b.update(dt, 0); continue; } if (b.busy) { b.update(dt, 2.2); continue; } const k = trail.length - 1 - 5 * i; if (k >= 0) { const [tx, tz] = trail[k]; if (Math.hypot(tx - b.pos.x, tz - b.pos.z) > 0.3) b.to = new THREE.Vector3(tx, 0, tz); } else if (party[i - 1].pos.distanceTo(b.pos) > 1.35) b.to = party[i - 1].pos.clone().add(new THREE.Vector3(-party[i - 1].face * 1.1, 0, 0)); b.update(dt, sp * 1.08); }
   // rooms: inside a building the book follows the room; the roof lifts away, the floors above are hidden and the
   // near walls drop to the sill
-  { const rm = roomAt(lead.pos.x, lead.pos.z) || siteRoomAt(lead.pos.x, lead.pos.z) || landRoomAt(lead.pos.x, lead.pos.z), id = rm ? rm.id : null; if (id !== state.room) { state.room = id; const sh = rm && rm.b.rooms[id]; if (sh) say(`${sh.name}. ${sh.smell ? sh.smell[0].toUpperCase() + sh.smell.slice(1) + '.' : sh.light || ''}`); }
+  { const rm = bankRoomAt(lead.pos.x, lead.pos.z) || roomAt(lead.pos.x, lead.pos.z) || siteRoomAt(lead.pos.x, lead.pos.z) || landRoomAt(lead.pos.x, lead.pos.z), id = rm ? rm.id : null; if (id !== state.room) { state.room = id; const sh = rm && rm.b.rooms[id]; if (sh) say(`${sh.name}. ${sh.smell ? sh.smell[0].toUpperCase() + sh.smell.slice(1) + '.' : sh.light || ''}`); }
     for (const b of houses) { const inside = !!(rm && rm.b === b && rm.inside), key = inside + ':' + b.cur;
       const hidesParty = !inside && Math.abs(lead.pos.x - b.at[0]) < b.half[0] + 2.5 && lead.pos.z < b.at[1] + b.half[1] && lead.pos.z > b.at[1] - b.half[1] - 5 && (b.floors * b.floor_h > 4.5 || lead.pos.z < b.at[1] - b.half[1] + 1.2);
       const view = inside ? 'in' : hidesParty ? 'cut' : 'out', key2 = view + ':' + b.cur;
@@ -1266,7 +1394,7 @@ function step(dt) {
       for (const q of b.people || []) q.fig.update(dt); }
     state.indoors = !!(rm && rm.inside && (rm.b.roof || rm.b.cur < rm.b.floors - 1)); state.floor = rm && rm.inside ? rm.b.cur : 0;
     if (rm && rm.b === site) state.indoors = site.cur === 1 || site.cur === 2 || (site.cur === 0 && inR(lead.pos.x - site.at[0], lead.pos.z - site.at[1], site.tap)); }
-  siteView(dt); landView();
+  if (!(bank && bank.cur === 1)) siteView(dt); landView(); bankView(dt);
   // the nearest place: its name comes up on approach, and the book follows it
   let best = null, bd = 1e9; for (const p of state.places) { const d = Math.hypot(p.x - lead.pos.x, p.z - lead.pos.z); p.d = d; if (d < bd) { bd = d; best = p; } }
   if (best && bd < 45 && state.near !== best) { state.near = best; say(best.name); }
@@ -1299,7 +1427,7 @@ let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000
 window.__region = { get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
-  get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get lands() { return lands; }, landRoomAt, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
+  get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
 (async () => {
   const zone = /^z\d+[a-z]?$/.test(hash) ? hash : await zoneFor(hash) || 'z3';
   R = await loadRegion(zone); const z = await loadZone(zone);

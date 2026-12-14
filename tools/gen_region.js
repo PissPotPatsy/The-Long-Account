@@ -49,7 +49,7 @@ const BUILD = [
 const WIDTH = { road: 5.0, track: 1.8 };
 const nearestWay = (p) => { let best = null; for (const r of routes) { if (r.kind === 'listen') continue; for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i], dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)), q = [a[0] + t * dx, a[1] + t * dy], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (!best || d < best.d) best = { d, q, kind: r.kind, route: r.id }; } } return best; };
 const buildings = [];
-for (const B of BUILD) {
+for (const B of BUILD.filter((x) => places.some((p) => p.id === x.place))) {
   const P = window.PLANS.find((x) => x.id === B.plan), L = P.levels[B.level], place = places.find((x) => x.id === B.place);
   const sq = /1 square = ([\d.]+) m/.exec(L.note || ''); const u = L.unit || (sq ? +sq[1] / (L.gridStep || 1) : 1);
   const fl = B.floors || [[0, 0]], f0 = fl[0];
@@ -109,7 +109,7 @@ for (const B of BUILD) {
 //    the place (its listen line), awash, with two short stretches knee-deep.
 const SITES = [{ plan: 'drowned-lantern', place: 'z3-41', below: { sheet: 1, depth: 3.2, deeper: { area: 7, depth: 6.0 } }, towerH: 11, spurFrom: 'r9', roofed: [3] }];
 const sites = [];
-for (const S of SITES) {
+for (const S of SITES.filter((x) => places.some((p) => p.id === x.place))) {
   const P = window.PLANS.find((x) => x.id === S.plan), place = places.find((x) => x.id === S.place), L0 = P.levels[0], L1 = P.levels[S.below.sheet];
   const unit = (L) => { const sq = /1 square = ([\d.]+) m/.exec(L.note || ''); return L.unit || (sq ? +sq[1] / (L.gridStep || 1) : 1); };
   const u0 = unit(L0), u1 = unit(L1), g = (L0.areas || []).find((a) => a.k === 'ground' && a.p);
@@ -150,7 +150,7 @@ for (const S of SITES) {
 const LANDS = [{ plan: 'moss-hythe', place: 'z3-6' }, { plan: 'bellwether-yard', place: 'z3-17' }];
 const CAP = { room: 6, hall: 24, tank: 10, fold: 20, heap: 4 };
 const lands = [];
-for (const D of LANDS) {
+for (const D of LANDS.filter((x) => places.some((p) => p.id === x.place))) {
   const P = window.PLANS.find((x) => x.id === D.plan), L = P.levels[D.level || 0], place = places.find((x) => x.id === D.place);
   const sq = /1 square = ([\d.]+) m/.exec(L.note || ''); const u = L.unit || (sq ? +sq[1] / (L.gridStep || 1) : 1);
   const keyOf = (z) => P.key.find((k) => k.z === z) || {}, into = place.into.to.replace(P.id + '-', '');
@@ -187,13 +187,34 @@ for (const D of LANDS) {
     fabric: { materials: fab.Materials || '', built: fab['How it is built'] || '', inside: fab.Inside || '', outside: fab.Outside || '', colours: fab.Colours || '', ways: fab['Roads and ways'] || '' },
     new_here: 'Set by rule (tools/gen_region.js, LANDS) and new: where the plan stands (the room its way leads into at its place\'s cell, north up), its scale' + (s < u ? ' (' + s + ' m to a unit where the plan draws ' + u + ', to keep the zone\'s other places and ways off it)' : '') + ', buildings, tanks, folds and stacks at a house\'s size inside their drawn boxes, gates 4 m at most, and the walled way.' });
 }
+// ---- deeps (M1 part seven): a plan that lies under the ground, entered by a shaft from a place above (the Burning
+// Bank, under the fire-well at z3-49). Laid in metres from the shaft the plan draws, under the place's own fire-well.
+// New and by rule: the scale (1.5 m to the plan's unit, where it draws 10: at that scale the Warm Rows' rooms, cut 8
+// units apart, are rooms of 12 m, and the way from the ladder to the Bell Pool is about 280 m); how far down it lies;
+// how the floor falls from the halls to the pool; and which band of the sheet is the ground above, not the deep.
+const DEEPS = [{ plan: 'burning-bank', place: 'z3-48', under: 'z3-49', unit: 1.5, y: -30, shaft: [30, 20] }];
+const deeps = [];
+for (const D of DEEPS.filter((x) => places.some((p) => p.id === x.place))) {
+  const P = window.PLANS.find((x) => x.id === D.plan), L = P.levels[0], keyOf = (z) => P.key.find((k) => k.z === z) || {}, u = D.unit;
+  const M = (q) => [+((q[0] - D.shaft[0]) * u).toFixed(2), +((q[1] - D.shaft[1]) * u).toFixed(2)];
+  const above = (a) => a.r && a.r[2] >= L.w * 0.9;      // the band across the top of the sheet is the cutters' banks, on the ground above
+  deeps.push({ plan: P.id, name: P.name, place: D.place, under: D.under, unit: u, unit_plan: 10, y: D.y,
+    areas: (L.areas || []).filter((a) => !above(a)).map((a) => ({ z: a.z || null, room: a.z ? P.id + '-' + a.z : null, k: a.k, name: a.z ? keyOf(a.z).n : null,
+      ...(a.r ? { rect: [M([a.r[0], a.r[1]]), M([a.r[0] + a.r[2], a.r[1] + a.r[3]])] } : a.c ? { circle: [...M([a.c[0], a.c[1]]), +(a.c[2] * u).toFixed(2)] } : a.p ? { poly: a.p.map(M) } : {}) })),
+    walls: (L.walls || []).map((w) => ({ pts: w.pts.map(M), w: w.w })), doors: (L.doors || []).map((d) => ({ at: M(d.at), along: d.o === 'v' ? 'z' : 'x', w: +(d.w * u).toFixed(2) })),
+    marks: (L.marks || []).filter((m) => m.at && m.at[1] > 14).map((m) => ({ t: m.t, at: M(m.at) })), routes: (L.routes || []).map((r) => ({ k: r.k, pts: r.pts.map(M) })),
+    text: (L.text || []).map((t) => ({ at: M(t.at), s: t.s })),
+    fabric: { inside: (P.fabric || {}).Inside || '', colours: (P.fabric || {}).Colours || '', ways: (P.fabric || {})['Roads and ways'] || '' },
+    new_here: 'Set by rule (tools/gen_region.js, DEEPS) and new: the scale (1.5 m to the plan\'s unit), the depth, where the shaft stands under its place\'s fire-well, and the floor falling from the halls to the pool.' });
+}
 const xs = [...places.map(p => p.at[0]), ...routes.flatMap(r => r.pts.map(p => p[0])), ...lands.flatMap((l) => [l.at[0] + l.bounds[0][0] - 40, l.at[0] + l.bounds[1][0] + 40])], ys = [...places.map(p => p.at[1]), ...routes.flatMap(r => r.pts.map(p => p[1])), ...lands.flatMap((l) => [l.at[1] + l.bounds[0][1] - 40, l.at[1] + l.bounds[1][1] + 40])];
 const out = { made: 'tools/gen_region.js', zone, name: plan.name, scale: 'metres; one sheet unit is 16 m; a place stands at its own cell', ground: lv.ground,
-  bounds: { x: [Math.min(...xs), Math.max(...xs)], y: [Math.min(...ys), Math.max(...ys)] }, routes, places, buildings, sites, lands,
+  bounds: { x: [Math.min(...xs), Math.max(...xs)], y: [Math.min(...ys), Math.max(...ys)] }, routes, places, buildings, sites, lands, deeps,
   not_in_the_sheet: 'The zone sheet draws routes and places only. Water, reed and the lie of the ground are laid by rule in the game and are new.' };
 fs.mkdirSync(path.join(R, 'data/regions'), { recursive: true });
 fs.writeFileSync(path.join(R, 'data/regions', zone + '.json'), JSON.stringify(out));
 for (const s of sites) console.log('site', s.plan, s.place, 'ground', s.ground.length, 'levels', s.levels.map((l) => l.walls.length + ' walls ' + l.marks.length + ' marks').join(' / '), 'tower', JSON.stringify(s.tower), 'spur', s.spur.pts.length);
+for (const d of deeps) console.log('deep', d.plan, 'under', d.under, 'areas', d.areas.length, 'walls', d.walls.length, 'doors', d.doors.length, 'marks', d.marks.length, 'routes', d.routes.map((r) => r.k).join(','));
 for (const l of lands) console.log('land', l.plan, l.place, 'unit', l.unit, '(plan ' + l.unit_plan + ')', 'bounds', JSON.stringify(l.bounds), 'areas', l.areas.length, 'houses', l.areas.filter((a) => a.house).map((a) => a.name + ' ' + JSON.stringify(a.rect)).join('; '), 'walls', l.walls.length, 'marks', l.marks.length);
 const k = {}; for (const r of routes) k[r.kind] = (k[r.kind] || 0) + r.length;
 for (const b of buildings) console.log('building', b.plan, b.place, 'at', JSON.stringify(b.at), '(' + b.placed + ')', 'half', JSON.stringify(b.half), 'floors', b.floors, 'walls', b.walls.length, 'outer', b.walls.filter((w) => w.outer).length, 'standing', b.walls.filter((w) => w.stands).length, 'doors', b.doors.map((d) => d.kind + (d.outer ? '*' : '') + '@' + d.floor).join(' '), 'marks', b.marks.length);
