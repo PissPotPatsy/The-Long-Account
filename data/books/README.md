@@ -55,3 +55,4 @@ check the wording of a find: that is checked by reading the area sheet.
 | Z1 the highland edge | done: 6 people, 9 road beats (2 winter, 7 thaw: the game's prologue on the ledge), 4 choices, 18 quests, 3 shops, 7 lines, 4 cutscenes |
 | Z7 the Citadels | done: 12 people, 9 road beats (5 winter: chapters 24, 26 to 29; 4 thaw), 4 choices, 23 quests, 3 shops, 9 lines, 4 cutscenes |
 | Z5 the Salt Trace and the Downs | done: 9 people, 5 road beats (1 winter: chapter 21; 4 thaw), 4 choices, 20 quests, 3 shops, 9 lines, 4 cutscenes |
+| Z6 Wexhaven and the Burned Quay | done: 10 people, 6 road beats (all thaw: Act I), 4 choices, 16 quests, 3 shops, 7 lines, 4 cutscenes |
