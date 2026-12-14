@@ -98,12 +98,53 @@ for (const B of BUILD) {
     fabric: { materials: fab.Materials || '', built, inside: fab.Inside || '', outside: fab.Outside || '', colours: fab.Colours || '' },
     new_here: 'Set by rule (tools/gen_region.js) and new: where it stands, wall thickness, door and roof height, floor height, which inner walls are timber, walls added where a sheet draws a door but not its wall, and the tower\'s water gate.' });
 }
+// ---- sites (M1 part five): a great complex drawn on more than one sheet, with ground of its own and rooms below
+// ground, written as the plan draws it, sheet by sheet, in metres from its place's own cell. What the plans do not say
+// is set by rule here and marked new in the output:
+//  - the place's cell is the middle of the sheet's ground outline;
+//  - a lower sheet hangs under the first with the two stairs it draws over one another (the stair down on sheet 1, the
+//    stair up on sheet 2), its floor 3.2 m below the ground and a sheet's own lower room 2.8 m below that;
+//  - a round room drawn as a circle is a round tower; its lamp-room stands 11 m up;
+//  - the spur drawn coming onto the ground runs back to the nearest road along the zone sheet's own line of sight to
+//    the place (its listen line), awash, with two short stretches knee-deep.
+const SITES = [{ plan: 'drowned-lantern', place: 'z3-41', below: { sheet: 1, depth: 3.2, deeper: { area: 7, depth: 6.0 } }, towerH: 11, spurFrom: 'r9', roofed: [3] }];
+const sites = [];
+for (const S of SITES) {
+  const P = window.PLANS.find((x) => x.id === S.plan), place = places.find((x) => x.id === S.place), L0 = P.levels[0], L1 = P.levels[S.below.sheet];
+  const unit = (L) => { const sq = /1 square = ([\d.]+) m/.exec(L.note || ''); return L.unit || (sq ? +sq[1] / (L.gridStep || 1) : 1); };
+  const u0 = unit(L0), u1 = unit(L1), g = (L0.areas || []).find((a) => a.k === 'ground' && a.p);
+  const c0 = g ? [g.p.reduce((s, q) => s + q[0], 0) / g.p.length, g.p.reduce((s, q) => s + q[1], 0) / g.p.length] : [L0.w / 2, L0.h / 2];
+  const M0 = (q) => [+((q[0] - c0[0]) * u0).toFixed(2), +((q[1] - c0[1]) * u0).toFixed(2)];
+  const sDown = (L0.stairs || [])[0], sUp = (L1.stairs || [])[0], mid = (r) => [r[0] + r[2] / 2, r[1] + r[3] / 2];
+  const off = M0(mid(sDown.r)), up = mid(sUp.r), M1 = (q) => [+(off[0] + (q[0] - up[0]) * u1).toFixed(2), +(off[1] + (q[1] - up[1]) * u1).toFixed(2)];
+  const keyOf = (z) => P.key.find((k) => k.z === z) || {};
+  const sheet = (L, M, u) => ({ name: L.name, unit: u,
+    areas: (L.areas || []).map((a) => ({ z: a.z || null, room: a.z ? P.id + '-' + a.z : null, k: a.k, name: a.z ? keyOf(a.z).n : null, cells: a.cells || null, ...(a.r ? { rect: [M([a.r[0], a.r[1]]), M([a.r[0] + a.r[2], a.r[1] + a.r[3]])] } : a.c ? { circle: [...M([a.c[0], a.c[1]]), +(a.c[2] * u).toFixed(2)] } : a.p ? { poly: a.p.map(M) } : {}) })),
+    walls: (L.walls || []).map((w) => ({ pts: w.pts.map(M), thick: +Math.min(0.9, Math.max(0.2, (w.w || 2) * u * 0.5)).toFixed(2) })),
+    doors: (L.doors || []).map((d) => ({ at: M(d.at), along: d.o === 'v' ? 'z' : 'x', w: +(d.w * u).toFixed(2), kind: d.k || 'door' })),
+    stairs: (L.stairs || []).map((s) => ({ rect: [M([s.r[0], s.r[1]]), M([s.r[0] + s.r[2], s.r[1] + s.r[3]])], d: s.d })),
+    marks: (L.marks || []).map((m) => ({ t: m.t, label: m.label || null, s: m.s || 1, ...(m.at ? { at: M(m.at) } : {}), ...(m.r ? { rect: [M([m.r[0], m.r[1]]), M([m.r[0] + m.r[2], m.r[1] + m.r[3]])] } : {}) })),
+    routes: (L.routes || []).map((r) => ({ k: r.k, pts: r.pts.map(M) })), text: (L.text || []).map((t) => ({ at: M(t.at), s: t.s })) });
+  const s0 = sheet(L0, M0, u0), s1 = sheet(L1, M1, u1);
+  for (const zl of L0.zones || []) { const q = M0(zl.at), a = s0.areas.find((x) => !x.z && x.rect && q[0] >= x.rect[0][0] && q[0] <= x.rect[1][0] && q[1] >= x.rect[0][1] && q[1] <= x.rect[1][1]); if (a) Object.assign(a, { z: zl.z, room: P.id + '-' + zl.z, name: keyOf(zl.z).n }); }      // a room the sheet labels in its zone list rather than its areas
+  // the spur: the zone sheet's line of sight to the place, from the road it leaves, onto the landing's own spur end
+  const land = s0.routes.find((r) => r.k === 'road'), spurEnd = land ? [place.at[0] + land.pts[0][0], place.at[1] + land.pts[0][1]] : place.at;
+  const ls = routes.find((r) => r.id === S.spurFrom), sp = ls ? ls.pts.slice(0, -1).concat([spurEnd]) : [spurEnd];
+  const fab = P.fabric || {};
+  sites.push({ plan: P.id, name: P.name, place: place.id, at: place.at, placed: 'the middle of its ground outline at its place\'s own cell (new)',
+    ground: s0.areas.find((a) => a.k === 'ground').poly, levels: [{ y: 0, ...s0 }, { y: -S.below.depth, deeper: { area: S.below.deeper.area, y: -S.below.deeper.depth }, ...s1 }],
+    tower: (() => { const c = s0.areas.find((a) => a.circle); return c ? { at: [c.circle[0], c.circle[1]], r: c.circle[2], room: c.room, lamp_y: S.towerH } : null; })(),
+    roofed: S.roofed.map((z) => P.id + '-' + z), spur: { pts: sp, from: ls ? ls.id : null, awash: true, knee: [[0.35, 0.42], [0.7, 0.76]] },
+    fabric: { materials: fab.Materials || '', built: fab['How it is built'] || '', inside: fab.Inside || '', outside: fab.Outside || '', colours: fab.Colours || '', ways: fab['Roads and ways'] || '' },
+    new_here: 'Set by rule (tools/gen_region.js, SITES) and new: where the ground outline stands, how the cellar sheet hangs under the first, the cellars\' and the brew-cellar\'s depth, the tower\'s lamp-room height, and the spur\'s line, its being awash and its two knee-deep stretches.' });
+}
 const xs = [...places.map(p => p.at[0]), ...routes.flatMap(r => r.pts.map(p => p[0]))], ys = [...places.map(p => p.at[1]), ...routes.flatMap(r => r.pts.map(p => p[1]))];
 const out = { made: 'tools/gen_region.js', zone, name: plan.name, scale: 'metres; one sheet unit is 16 m; a place stands at its own cell', ground: lv.ground,
-  bounds: { x: [Math.min(...xs), Math.max(...xs)], y: [Math.min(...ys), Math.max(...ys)] }, routes, places, buildings,
+  bounds: { x: [Math.min(...xs), Math.max(...xs)], y: [Math.min(...ys), Math.max(...ys)] }, routes, places, buildings, sites,
   not_in_the_sheet: 'The zone sheet draws routes and places only. Water, reed and the lie of the ground are laid by rule in the game and are new.' };
 fs.mkdirSync(path.join(R, 'data/regions'), { recursive: true });
 fs.writeFileSync(path.join(R, 'data/regions', zone + '.json'), JSON.stringify(out));
+for (const s of sites) console.log('site', s.plan, s.place, 'ground', s.ground.length, 'levels', s.levels.map((l) => l.walls.length + ' walls ' + l.marks.length + ' marks').join(' / '), 'tower', JSON.stringify(s.tower), 'spur', s.spur.pts.length);
 const k = {}; for (const r of routes) k[r.kind] = (k[r.kind] || 0) + r.length;
 for (const b of buildings) console.log('building', b.plan, b.place, 'at', JSON.stringify(b.at), '(' + b.placed + ')', 'half', JSON.stringify(b.half), 'floors', b.floors, 'walls', b.walls.length, 'outer', b.walls.filter((w) => w.outer).length, 'standing', b.walls.filter((w) => w.stands).length, 'doors', b.doors.map((d) => d.kind + (d.outer ? '*' : '') + '@' + d.floor).join(' '), 'marks', b.marks.length);
 console.log('region', zone, 'places', places.length, 'routes', routes.length, JSON.stringify(k), 'bounds', JSON.stringify(out.bounds), 'places more than 60 m from any route:', places.filter(p => p.off_route > 60).map(p => p.id + ':' + p.off_route).join(' ') || 'none');
