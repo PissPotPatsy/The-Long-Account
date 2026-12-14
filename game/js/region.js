@@ -1328,7 +1328,7 @@ function standPeople() {
   for (const P of pending) { const { p, s, x, z, anchors, people, land } = P;
     const list = [...(s.who || []).map((w) => ({ ...w, room: p.id })), ...(land ? Object.entries(land.rooms).flatMap(([room, sh]) => (sh.who || []).map((w) => ({ ...w, room }))) : [])];
     const pref = (w) => /always/.test(w.when) ? 0 : /\bday\b/.test(w.when) ? 1 : 2; list.sort((a, b) => pref(a) - pref(b));
-    const nm0 = (w) => w.who.split(/,| who | with /)[0].trim(), inRoom = new Set(list.filter((w) => w.room !== p.id).map(nm0)); for (let i = list.length - 1; i >= 0; i--) if (list[i].room === p.id && inRoom.has(nm0(list[i]))) list.splice(i, 1);      // one a plan's own room puts somewhere stands there, not where the zone sheet's line for the whole place would
+    const nm0 = (w) => w.who.split(/,| who | with /)[0].trim(), inRoom = new Set(list.filter((w) => w.room !== p.id).flatMap((w) => [nm0(w), ...nm0(w).split(/ and /).map((q) => q.trim())])); for (let i = list.length - 1; i >= 0; i--) if (list[i].room === p.id && inRoom.has(nm0(list[i]))) list.splice(i, 1);      // one a plan's own room puts somewhere stands there, not where the zone sheet's line for the whole place would
     const seen = new Set();
     for (const w of list) { if (!w.when) continue;      // a sheet line naming a thing, not a person
       if (/^if\b/i.test(w.when)) { skipped.push(w.who + ' (' + w.when + ')'); continue; }
@@ -1338,12 +1338,15 @@ function standPeople() {
       if (/^Edda\b/.test(name) || seen.has(name) || (!crowd && [...held].some((h) => name === h || name.startsWith(h + ' ')))) continue; seen.add(name);      // one the house holds is not stood again, whatever the line goes on to say of him
       const where = (w.where || '').toLowerCase(); let at = null, r = 1.8;
       for (const [re, keys, rr] of WHERE_AT) if (re.test(where)) { for (const k of keys) { const q = land && land.spots[k] ? [land.at[0] + land.spots[k][0], land.at[1] + land.spots[k][1]] : anchors[k]; if (q) { at = q; r = rr || 1.8; break; } } if (at) break; }
+      if (!at && land && land.spots[where.replace(/^the /, '')]) { const q = land.spots[where.replace(/^the /, '')]; at = [land.at[0] + q[0], land.at[1] + q[1]]; r = 2.2; }      // the plan's own spot by the sheet's own word ('the hall')
+      if (!at && land && w.room !== p.id && !(land.areas || []).some((a) => a.room === w.room) && /upper floor/i.test((land.rooms[w.room] || {}).name || '')) { skipped.push(w.who + ' (' + (land.rooms[w.room] || {}).name + ': not drawn to walk in)'); continue; }      // a room the game does not build (Halwen's upper floor) stands nobody yet
+      if (!at && land && w.room !== p.id) { const ar = (land.areas || []).find((a) => a.room === w.room && a.rect); if (ar) { const [[x0, z0], [x1, z1]] = ar.rect; at = [land.at[0] + (x0 + x1) / 2, land.at[1] + (z0 + z1) / 2]; r = Math.max(1.2, Math.min(3, Math.min(x1 - x0, z1 - z0) / 2 - 1)); } }      // a plan's own room with no named spot: its own floor (new)
       if (!at && /track|passing|road|way/.test(where)) { let bd = 1e9; for (const q of segs) { if (q.land) continue; const dx = q.bx - q.ax, dz = q.bz - q.az, t = Math.max(0, Math.min(1, ((x - q.ax) * dx + (z - q.az) * dz) / q.L2)), px = q.ax + dx * t, pz = q.az + dz * t, d = Math.hypot(x - px, z - pz); if (d < bd) { bd = d; const l = Math.hypot(dx, dz) || 1; at = [px - dz / l * 3, pz + dx / l * 3]; } } r = 1.4; }      // on the verge of the way they pass on
       if (!at) { const first = Object.values(anchors)[0]; at = first || [x, z - 1.4]; r = 2.2; }
-      const kin = /Gutter Kin/.test(name), n = /one at a time/.test(w.who) ? 1 : crowd ? 3 : / and /.test(name) ? 2 : 1, names = kin ? KIN.filter((k) => !(k === 'Sere' && storyHas('W14'))) : / and /.test(name) && !crowd ? name.split(/ and /) : Array(n).fill(name);      // the Gutter Kin are the six their members' file names, each as themselves (lore/gutter-kin-members.md); Sere is not stood once the story has played W14
+      const kin = /Gutter Kin/.test(name), nw = (name.match(/^(two|three|four|five|six|seven)\b/i) || [])[1], n = /one at a time/.test(w.who) ? 1 : nw && !/households/.test(name) ? Math.min(4, NUMS[nw.toLowerCase()]) : crowd ? 3 : / and /.test(name) ? 2 : 1, names = kin ? KIN.filter((k) => !(k === 'Sere' && storyHas('W14'))) : / and /.test(name) ? name.split(/ and /).flatMap((q) => { const m = q.match(/^(two|three|four|five|six|seven)\b/i); return m ? Array(Math.min(4, NUMS[m[1].toLowerCase()])).fill(q.trim()) : [q.trim()]; }) : Array(n).fill(name);      // 'Serjeant Oren Vale and four retainers': him, and the four      // the Gutter Kin are the six their members' file names, each as themselves (lore/gutter-kin-members.md); Sere is not stood once the story has played W14
       names.forEach((nm, i) => { let h = 0; for (const c of nm + i) h = (h * 31 + c.charCodeAt(0)) >>> 0; const band = /Doleman|band/i.test(w.who);
         for (let tr = 0; tr < 10; tr++) { const a = i * 2.2 + tr * 0.7 + p.n * 0.37, fx = at[0] + Math.cos(a) * r * (1 + tr * 0.12), fz = at[1] + Math.sin(a) * r * (r > 2.4 ? 1 : 0.75) * (1 + tr * 0.12); if (!dry(fx, fz) || blocked(fx, fz)) continue;
-          const f = new Fig(band ? 'folk-e' : kin ? KIN_KIND[nm] : /Edrin/.test(nm) ? 'folk-edrin' : /Ossa Denn/.test(nm) ? 'folk-ossa' : 'folk-' + 'abcd'[h % 4], fx, fz, fx < at[0] ? 1 : -1); f.speed = 0; if (/child/i.test(nm)) f.small = 0.72; f.update(0); people.push({ fig: f, name: nm, who: w.who, where: w.where, when: w.when }); stood++; (state.peopleAt = state.peopleAt || []).push([nm, Math.round(fx), Math.round(fz)]); break; } });
+          const f = new Fig(band ? 'folk-e' : kin ? KIN_KIND[nm] : kindFor(nm, names.indexOf(nm) === i ? 0 : 1, h), fx, fz, fx < at[0] ? 1 : -1); f.speed = 0; if (/child/i.test(nm)) f.small = 0.72; f.update(0); people.push({ fig: f, name: nm, who: w.who, where: w.where, when: w.when }); stood++; (state.peopleAt = state.peopleAt || []).push([nm, Math.round(fx), Math.round(fz)]); break; } });
       if (!crowd) held.add(name); } }
   state.people = { stood, skipped };
 }
@@ -1663,8 +1666,8 @@ function buildHouse(b, zoneData) {
       let list = null; if (key) list = Array.isArray(spots[key][0]) ? spots[key] : [spots[key]];
       else { const ar = b.areas.find((a) => a.room === room && a.rect && !(a.floor > 0)); if (ar) { const [[x0, z0], [x1, z1]] = ar.rect, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, rx = Math.max(0.3, (x1 - x0) / 2 - 0.9), rz = Math.max(0.3, (z1 - z0) / 2 - 0.9); const nx = (x1 - x0) <= (z1 - z0) ? rx * 0.45 : 0, nz = nx ? 0 : rz * 0.45; list = [[cx + nx, cz + nz], [cx - rx * 0.6, cz + rz * 0.5], [cx + rx * 0.6, cz - rz * 0.4], [cx - rx * 0.3, cz - rz * 0.6]]; } }      // a room with no hand-placed spots: its own floor, spread from the middle, the first a little off the ridge line so the roof's beam does not hide them (new)
       if (!list) continue; seen.add(name);
-      const crowd = /\b(households|people|carriers|travellers|folk)\b/i.test(name), many = /two\b/i.test(name) ? 2 : crowd ? 3 : 1, kindOf = (h) => /Edrin/.test(name) ? 'folk-edrin' : /Ossa Denn/.test(name) ? 'folk-ossa' : 'folk-' + 'abcd'[h % 4];      // a crowd is stood as three, as in the country (new); a person drawn as themselves where the game has them
-      for (let i = 0; i < many; i++) { const [px, pz] = list[i % list.length]; let h = 0; for (const c of name + i) h = (h * 31 + c.charCodeAt(0)) >>> 0; const f = new Fig(kindOf(h), ox + px, oz + pz, px > 1 ? 1 : -1); f.speed = 0; if (/child/i.test(name)) f.small = 0.72; f.update(0); b.people.push({ fig: f, name, room, when: who.when }); } } }
+      const crowd = /\b(households|people|carriers|travellers|folk)\b/i.test(name), many = /two\b/i.test(name) ? 2 : crowd ? 3 : 1, kindOf = (h, i) => kindFor(name, i, h);      // a crowd is stood as three, as in the country (new); a person drawn as themselves where the game has them
+      for (let i = 0; i < many; i++) { const [px, pz] = list[i % list.length]; let h = 0; for (const c of name + i) h = (h * 31 + c.charCodeAt(0)) >>> 0; const f = new Fig(kindOf(h, i), ox + px, oz + pz, px > 1 ? 1 : -1); f.speed = 0; if (/child/i.test(name)) f.small = 0.72; f.update(0); b.people.push({ fig: f, name, room, when: who.when }); } } }
 }
 // which of a building's rooms a point is in: the plan's own areas on the floor the party stands on, else the
 // building's own room; near the water gate, the culvert; just outside, the yard
@@ -1758,6 +1761,9 @@ function setCrawler() {
 // at a hearth that is left after dark (a sign, with its counters). Fires are a state the game knows: lit or cold,
 // kept or left.
 const hourFor = (pk) => clock.hour == null || whenHolds(pk.when, clock.part || dayPart(clock.hour));
+const PERSON_KIND = [[/Edrin/, 'folk-edrin'], [/Ossa Denn/, 'folk-ossa'], [/Sabeth Rill/, 'folk-sabeth'], [/Coll Hathe/, 'folk-coll'], [/^Reuben\b/, 'folk-reuben'], [/^Luke\b/, 'folk-luke'], [/Sella Morn/, 'folk-sella'], [/Bren Tal/, 'folk-bren'], [/Oren Vale/, 'folk-oren']];      // people the lore gives a look to, drawn as themselves (art.js FOLKS)
+const kindFor = (nm, i, h) => { for (const [re, k] of PERSON_KIND) if (re.test(nm)) return k; if (/hired escorts/.test(nm) && i === 0) return 'folk-desk'; return 'folk-' + 'abcd'[h % 4]; };      // the first of Brother Coll's escorts carries his travelling desk
+const NUMS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7 };
 const KIN = ['Hesh Split-Lip', 'Sere', 'Kett', 'Brik', 'Iss', 'Moth'], KIN_KIND = { 'Hesh Split-Lip': 'folk-hesh', Sere: 'folk-sere', Kett: 'folk-kett', Brik: 'folk-brik', Iss: 'folk-iss', Moth: 'folk-moth' };
 const storyHas = (id) => { try { const s = JSON.parse(localStorage.getItem('long-account-story-1') || 'null'); return !!(s && (s.done || []).includes(id)); } catch (e) { return false; } };
 const allPeople = () => [...state.places.flatMap((p) => p.people || []), ...houses.flatMap((b) => b.people || [])];
@@ -2645,6 +2651,49 @@ function w0Finish(run) {
     story.done.push('W0'); story.run = null; saveStory(); state.beatDone = 'W0'; if (wx) wx.set('ashfall'); story.nextAt = tNow + 3; });
 }
 
+// The book's cutscene "The felt" (data/books/z2.json; part both; at bell-tender-2, Old Edrin), told in the book's own four
+// lines: the bronze bell in its timber frame in the yard, its tongue bound in felt; the old man in the leather bib checks
+// the binding with his fingers, "the way another man checks a horse's leg"; on the road north a runner is already going,
+// the staff with the hollow head over her shoulder; the bell does not ring. A scene with no party, as W22 is staged: it
+// plays once, the first time the company comes within 30 m of the house (or with ?scene=felt), and gives the country
+// back as it was. By rule (new): the 30 m, that it plays once per save, where Edrin comes from (from the house's door side, 6 m off), where the runner is first seen (on the road beside the yard, already going north), the camera, and the cutscene's length.
+const SCENE_KEY = 'long-account-scenes-1';
+let scenes = (() => { try { return JSON.parse(localStorage.getItem(SCENE_KEY) || '[]'); } catch (e) { return []; } })(), cutscene = null;
+const saveScenes = () => { try { localStorage.setItem(SCENE_KEY, JSON.stringify(scenes)); } catch (e) { /* a viewer with no storage sees it again */ } };
+function feltAt() { const b = houses.find((h) => h.plan === 'bell-tender'); if (!b) return null; const m = b.marks.find((q) => q.t === 'bell' && /wrapped/i.test(q.label || '')); return m ? { b, bell: [b.at[0] + m.at[0], b.at[1] + m.at[1]] } : null; }
+function sceneFelt() {
+  const F = feltAt(); if (!F) { say('The Bell-Tender\'s House is not drawn here.'); return; }
+  const { b, bell } = F, rd = R.routes.filter((r) => r.kind === 'road').map((r) => ({ r, d: Math.min(...r.pts.map((q) => Math.hypot(q[0] - b.at[0], q[1] - b.at[1]))) })).sort((x, y) => x.d - y.d)[0].r.pts.slice(); if (rd[rd.length - 1][1] > rd[0][1]) rd.reverse();      // the road the house stands on, run northward
+  const P = []; rd.forEach((q, i) => { if (!i) { P.push(q); return; } const a = rd[i - 1], n = Math.max(1, Math.ceil(Math.hypot(q[0] - a[0], q[1] - a[1]) / 2)); for (let j = 1; j <= n; j++) P.push([a[0] + (q[0] - a[0]) * j / n, a[1] + (q[1] - a[1]) * j / n]); });
+  let ki = 0, bd = 1e9; P.forEach((q, i) => { const d = Math.hypot(q[0] - b.at[0], q[1] - b.at[1]); if (d < bd) { bd = d; ki = i; } });
+  let k = 0, kd = 1e9; P.forEach((q, i) => { const d = Math.hypot(q[0] - bell[0], q[1] - bell[1]); if (d < kd) { kd = d; k = i; } });      // on the road beside the yard, going north
+  const keep = party.map((f) => ({ f, p: f.pos.clone(), away: f.away, vis: f.mesh.visible }));
+  party.forEach((f) => { f.away = true; f.mesh.visible = f.shadow.visible = false; f.to = null; f.anim = null; });
+  const lead = party[0]; lead.pos.set(bell[0] + 1, 0, bell[1] - 2); lead.face = 1; trail.length = 0; route = null; camAt.set(lead.pos.x + 2.5, 0, lead.pos.z);      // the camera holds the yard and the road beside it
+  const vw0 = window.__region.view; window.__region.view = { h: 11, d: 18 };
+  let ed = allPeople().find((q) => /Edrin/.test(q.name)); const home = ed ? ed.fig.pos.clone() : null; if (!ed) ed = { fig: new Fig('folk-edrin', 0, 0, -1), cutscene: true };
+  const dr = (b.doors || []).filter((d) => d.outer).map((d) => [b.at[0] + d.at[0], b.at[1] + d.at[1]]).sort((x, y) => Math.hypot(x[0] - bell[0], x[1] - bell[1]) - Math.hypot(y[0] - bell[0], y[1] - bell[1]))[0] || [bell[0] + 4, bell[1]];
+  const ex = bell[0] - dr[0], ez = bell[1] - dr[1], eL = Math.hypot(ex, ez) || 1, src = [bell[0] - ex / eL * Math.min(eL, 6), bell[1] - ez / eL * Math.min(eL, 6)], at = [bell[0] + 0.45, bell[1] + 0.8];      // from the door's side; he stands at the frame's near side, his hands at the bound tongue (new)
+  ed.fig.pos.set(src[0], 0, src[1]); ed.fig.to = null; ed.fig.speed = 1.0; ed.fig.mesh.visible = ed.fig.shadow.visible = true; ed.fig.update(0);
+  const rn = new Fig('folk-r', P[k][0], P[k][1], 1); rn.speed = 2.6; rn.small = 0.86; rn.update(0);
+  cutscene = { id: 'felt', t: 0, P, rk: k, ru: 0, rn, ed, home, at, bell, keep, vw0 };
+  say('A bronze bell in a timber frame in the yard, its tongue bound in felt.');
+}
+function sceneStep(dt) {
+  if (!cutscene) { if (mode !== 'walk' || story.run || story.nextAt || route || party[0].away || fight || scenes.includes('felt') || (bank && bank.cur === 1) || (under && under.cur === 1)) return; const F = feltAt(); if (F && Math.hypot(party[0].pos.x - F.b.at[0], party[0].pos.z - F.b.at[1]) < 30) sceneFelt(); return; }
+  const S = cutscene; S.t += dt; const e = S.ed.fig;
+  if (Math.hypot(e.pos.x - S.at[0], e.pos.z - S.at[1]) > 0.25 && S.t < 9) e.to = new THREE.Vector3(S.at[0], 0, S.at[1]); else { e.to = null; e.face = S.bell[0] < e.pos.x ? -1 : 1; }
+  e.update(dt, 1.0);
+  if (S.t > 4.5 && !S.s2) { S.s2 = true; say('An old man in a leather bib checks the binding with his fingers, the way another man checks a horse\'s leg.'); }
+  S.ru += 2.6 * dt; while (S.rk < S.P.length - 1) { const L = Math.hypot(S.P[S.rk + 1][0] - S.P[S.rk][0], S.P[S.rk + 1][1] - S.P[S.rk][1]); if (S.ru < L) break; S.ru -= L; S.rk++; }
+  S.rn.to = new THREE.Vector3(S.P[Math.min(S.P.length - 1, S.rk + 1)][0], 0, S.P[Math.min(S.P.length - 1, S.rk + 1)][1]); S.rn.update(dt, 2.6);
+  if (S.t > 9.5 && !S.s3) { S.s3 = true; say('On the road north a runner is already going, a staff with a hollow head over her shoulder.'); }
+  if (S.t > 15 && !S.s4) { S.s4 = true; say('The bell does not ring.'); }
+  if (S.t > 18.5 && !S.end) { S.end = true; card('<h1>The felt</h1><p>A bronze bell in a timber frame in the yard, its tongue bound in felt. An old man in a leather bib checks the binding with his fingers, the way another man checks a horse\'s leg.</p><p>On the road north a runner is already going, a staff with a hollow head over her shoulder.</p><p>The bell does not ring.</p>', 'Go on', () => {
+    S.rn.mesh.visible = S.rn.shadow.visible = false; if (S.home) { e.pos.copy(S.home); e.to = null; e.update(0); } else e.mesh.visible = e.shadow.visible = false;
+    for (const q of S.keep) { q.f.pos.copy(q.p); q.f.away = q.away; q.f.mesh.visible = q.f.shadow.visible = q.vis; q.f.to = null; q.f.update(0); } trail.length = 0; camAt.set(party[0].pos.x, 0, party[0].pos.z);
+    window.__region.view = S.vw0 || null; scenes.push('felt'); saveScenes(); cutscene = null; state.sceneDone = 'felt'; }); }
+}
 function storyStep(dt) {
   if (story.nextAt && tNow >= story.nextAt) { story.nextAt = 0; nextBeat(); }      // the next beat, in the game's own time
   if (story.cues && story.cues.length) { const due = story.cues.filter((c) => tNow >= c.at); story.cues = story.cues.filter((c) => tNow < c.at); for (const c of due) c.fn(); }
@@ -2744,7 +2793,7 @@ function step(dt) {
   for (const p of state.places) if (p.d < 70) for (const q of p.people) q.fig.update(dt);
   if (lew && !(story.run && story.run.id === 'W3') && lew.pos.distanceTo(lead.pos) < 70) lew.update(dt);
   for (const m of smoke) { const u = m.userData, t = (tNow * 0.25 + u.k * 0.25) % 1; m.position.y = u.y0 - u.k * 0.9 + t * 3.6; m.material.rotation += dt * 0.1; }
-  hunt(dt); restStep(dt); fightStep(dt); storyStep(dt);
+  hunt(dt); restStep(dt); fightStep(dt); storyStep(dt); sceneStep(dt);
   if (den.at) { if (mode === 'walk') for (const f of Object.values(den.orks)) f.update(dt);
     if (mode === 'walk' && !den.spent && slice && Math.abs(lead.pos.z - den.at[1]) < 9 && lead.pos.x > den.at[0] - 13.5 && lead.pos.x < den.at[0] + 8) startDen(); }
   for (const pk of packs) if (pk.spent) for (const d of pk.dogs) { if (d.fled && !d.gone) { d.fig.update(dt, 5); if (d.fig.pos.distanceTo(party[0].pos) > 35) d.gone = true; } else if (d.down) d.fig.update(dt); }
@@ -2771,7 +2820,7 @@ let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000
 window.__region = { w10Stone, w10Boots, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
-  get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
+  get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, sceneFelt, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
 (async () => {
   const zone = /^z\d+[a-z]?$/.test(hash) ? hash : await zoneFor(hash) || 'z3';
   R = await loadRegion(zone); const z = await loadZone(zone);
@@ -2787,5 +2836,6 @@ window.__region = { w10Stone, w10Boots, clock, flocks, cowls, sinks, taper, clap
   if (lines) { const st = document.createElement('style'); st.textContent = TALK_CSS; document.head.append(st); const v3 = new THREE.Vector3(), ix = { rafe: 0, merrick: 1, edda: 2 };
     talk = new Talk({ lines, layer: document.body, rng: makeRng(91), present, names: { rafe: 'Rafe', merrick: 'Merrick', edda: ['Edda', 'lamp'] }, project: (id) => { const f = party[ix[id]]; if (!f) return null; const r = canvas.getBoundingClientRect(); v3.copy(f.pos); v3.y += 2.45; v3.project(camera); return { x: r.left + (v3.x + 1) / 2 * r.width, y: r.top + (1 - v3.y) / 2 * r.height }; } }); window.__region.talk = talk; }
   if (location.search.includes('story')) startStory();
+  if (QS.get('scene') === 'felt') { scenes = scenes.filter((q) => q !== 'felt'); sceneFelt(); }      // a test: play the cutscene now
   book = await openBook({ zone, part: 'winter', rng: makeRng(4242), mod: 2, say, where: () => state.room || (state.near ? state.near.id : R.places[0].id), canSearch: () => !!state.room || (!!state.near && state.near.d < 12), found: (f) => { if (SALT_FIND.test(f.what)) { state.salt = (state.salt || 0) + SALT_MEASURES; say(`${SALT_MEASURES} measures of salt taken up and carried.`); } } });
 })();
