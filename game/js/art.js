@@ -72,6 +72,7 @@ const BODY = {
   rafe: { s: 1, thigh: 15, shin: 15, torso: 17, neck: 2.2, upper: 10, fore: 9, rT: [5.0, 4.0], rThigh: [3.3, 2.6], rShin: [2.4, 1.8], rArm: [2.3, 1.8], rFore: [1.8, 1.5], head: [3.9, 4.6] },
   merrick: { s: 1.07, thigh: 15.5, shin: 15.5, torso: 18.5, neck: 2, upper: 11, fore: 9.5, rT: [6.6, 5.6], rThigh: [4.0, 3.1], rShin: [2.9, 2.2], rArm: [3.0, 2.3], rFore: [2.3, 1.9], head: [4.3, 4.9] },
   edda: { s: 0.95, thigh: 14, shin: 14, torso: 16.5, neck: 2, upper: 9.5, fore: 8.5, rT: [5.4, 5.0], rThigh: [3.6, 2.8], rShin: [2.6, 2.0], rArm: [2.6, 2.1], rFore: [2.1, 1.7], head: [3.9, 4.5] },
+  goblin: { s: 0.8, thigh: 10.5, shin: 11, torso: 12.5, neck: 1.6, upper: 9.5, fore: 10.5, rT: [3.4, 2.6], rThigh: [2.2, 1.5], rShin: [1.5, 1.1], rArm: [1.45, 1.05], rFore: [1.15, 0.85], head: [3.9, 3.9] },
   ork: { s: 1, thigh: 15, shin: 15, torso: 21, neck: 0.5, upper: 14, fore: 13, rT: [8.2, 6.6], rThigh: [4.8, 3.6], rShin: [3.3, 2.5], rArm: [4.7, 3.6], rFore: [3.7, 3.1], head: [5.2, 5.4] }
 };
 const at = (p, len, a) => [p[0] + len * Math.sin(a), p[1] + len * Math.cos(a)];
@@ -197,12 +198,15 @@ const lerp = (a, b, k) => a + (b - a) * k, ease = (k) => k * k * (3 - 2 * k);
 function between(keys, t) { const n = keys.length - 1, f = Math.min(n - 1e-6, Math.max(0, t * n)), i = Math.floor(f), u = f - i, K = (j) => keys[Math.max(0, Math.min(n, j))], a = K(i - 1), b = K(i), c = K(i + 1), d = K(i + 2), o = {}, v = (q, key) => q[key] === undefined ? b[key] : q[key];
   for (const key in b) { const p0 = v(a, key), p1 = b[key], p2 = v(c, key), p3 = v(d, key); o[key] = 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u * u * u); } if (o.fall !== undefined) o.fall = Math.max(0, Math.min(1, o.fall)); return o; }
 const HOLD = {   // how each one carries the weapon at rest: near shoulder, elbow, weapon angle (from straight down, pi is straight up)
+  goblin: { shN: 0.55, elN: 1.05, wAng: 1.75 },
   rafe: { shN: 0.15, elN: 0.55, wAng: 2.35 }, merrick: { shN: 0.45, elN: 1.35, wAng: 3.05 }, edda: { shN: 0.5, elN: 2.05, wAng: 3.75 }, ork: { shN: 0.2, elN: 0.5, wAng: 2.6 }
 };
-function stand(who, t, ready) { const b = Math.sin(t * Math.PI * 2), h = HOLD[who], o = who === 'ork';
+function stand(who, t, ready) { if (who === 'goblin') { const q = stand('ork', t, ready), h = HOLD.goblin, b = Math.sin(t * Math.PI * 2); return { ...q, hipN: ready ? 0.7 : 0.55, kneeN: ready ? 1.25 : 1.0, hipF: ready ? -0.05 : 0.1, kneeF: ready ? 1.0 : 0.85, lean: (ready ? 0.72 : 0.6) + b * 0.02, head: 0.45, shN: h.shN + (ready ? 0.3 : 0) + b * 0.03, elN: h.elN + (ready ? 0.2 : 0), shF: ready ? 0.6 : 0.35, elF: ready ? 1.3 : 1.0, wAng: h.wAng + (ready ? 0.1 : 0) + b * 0.02 }; }
+  const b = Math.sin(t * Math.PI * 2), h = HOLD[who], o = who === 'ork';
   return { hipN: ready ? 0.42 : 0.16, kneeN: ready ? 0.5 : 0.12, hipF: ready ? -0.36 : -0.12, kneeF: ready ? 0.22 : 0.06, lean: (o ? 0.36 : 0.03) + (ready ? 0.12 : 0) + b * 0.012, head: o ? 0.1 : 0, breath: b * 0.55,
     shN: h.shN + (ready ? 0.35 : 0) + b * 0.02, elN: h.elN + (ready ? 0.25 : 0) + b * 0.03, shF: (o ? 0.35 : -0.08) + (ready ? 0.5 : 0), elF: (o ? 0.9 : 0.25) + (ready ? 0.7 : 0) - b * 0.03, wAng: h.wAng + (ready ? -0.45 : 0) + b * 0.015 }; }
-function walkPose(who, t) { const a = t * Math.PI * 2, o = who === 'ork', h = HOLD[who], A = o ? 0.44 : 0.5, sw = Math.sin(a), far = Math.sin(a + Math.PI);
+function walkPose(who, t) { if (who === 'goblin') { const q = walkPose('ork', t), h = HOLD.goblin; return { ...q, hipN: q.hipN + 0.35, kneeN: q.kneeN + 0.5, hipF: q.hipF + 0.35, kneeF: q.kneeF + 0.5, lean: q.lean + 0.3, head: 0.45, shN: h.shN + (q.shN - HOLD.ork.shN), elN: h.elN, wAng: h.wAng }; }
+  const a = t * Math.PI * 2, o = who === 'ork', h = HOLD[who], A = o ? 0.44 : 0.5, sw = Math.sin(a), far = Math.sin(a + Math.PI);
   const knee = (x) => 0.1 + 0.95 * Math.pow(Math.max(0, Math.cos(x)), 1.3) * (Math.sin(x) < 0.3 ? 1 : 0.55);
   return { hipN: A * sw + 0.05, kneeN: knee(a), hipF: A * far + 0.05, kneeF: knee(a + Math.PI), lean: (o ? 0.4 : 0.07) + Math.cos(a * 2) * 0.015, head: o ? 0.08 : -0.02, breath: 0,
     shN: h.shN - sw * 0.14, elN: h.elN + sw * 0.05, shF: (o ? 0.3 : 0) + sw * (o ? 0.3 : 0.5), elF: (o ? 0.85 : 0.3) + Math.max(0, sw) * 0.3, wAng: h.wAng + sw * 0.04 }; }
@@ -210,6 +214,7 @@ function attackPose(who, t) { const r = stand(who, 0, true);
   const K = { rafe: [r, { ...r, hipN: 0.2, kneeN: 0.35, hipF: -0.3, lean: -0.06, shN: -0.75, elN: 1.75, wAng: 1.75 }, { ...r, hipN: 0.95, kneeN: 0.95, hipF: -0.62, kneeF: 0.1, lean: 0.34, shN: 1.42, elN: 0.12, wAng: 1.62, shF: -0.5, elF: 0.4 }, { ...r, hipN: 0.92, kneeN: 0.9, hipF: -0.6, kneeF: 0.1, lean: 0.36, shN: 1.5, elN: 0.05, wAng: 1.6, shF: -0.55, elF: 0.4 }, { ...r, hipN: 0.6, kneeN: 0.65, lean: 0.2, shN: 0.9, elN: 0.6, wAng: 1.9 }, r],
     merrick: [r, { ...r, lean: -0.1, shN: 2.55, elN: 0.5, wAng: 3.6, shF: 2.2, elF: 0.6 }, { ...r, lean: -0.12, shN: 2.75, elN: 0.35, wAng: 3.75, shF: 2.4, elF: 0.5 }, { ...r, hipN: 0.7, kneeN: 0.8, hipF: -0.5, lean: 0.36, shN: 1.25, elN: 0.25, wAng: 1.72, shF: 1.0, elF: 0.6 }, { ...r, hipN: 0.7, kneeN: 0.85, hipF: -0.5, lean: 0.4, shN: 1.05, elN: 0.3, wAng: 1.5, shF: 0.9, elF: 0.6 }, r],
     edda: [r, { ...r, hipN: 0.25, kneeN: 0.4, lean: -0.16, shN: 2.9, elN: 0.7, wAng: 4.35, shF: 2.6, elF: 0.9 }, { ...r, hipN: 0.2, kneeN: 0.35, lean: -0.2, shN: 3.05, elN: 0.6, wAng: 4.55, shF: 2.7, elF: 0.9 }, { ...r, hipN: 0.8, kneeN: 0.95, hipF: -0.5, lean: 0.45, shN: 1.0, elN: 0.2, wAng: 1.35, shF: 0.8, elF: 0.5 }, { ...r, hipN: 0.82, kneeN: 1.05, hipF: -0.5, lean: 0.52, shN: 0.7, elN: 0.2, wAng: 1.05, shF: 0.6, elF: 0.5, crouch: 1 }, r],
+    goblin: [r, { ...r, hipN: 0.15, kneeN: 0.9, hipF: -0.2, kneeF: 0.9, lean: 0.55, crouch: 4, shN: 0.0, elN: 1.6, wAng: 2.6, ear: 2 }, { ...r, hipN: 1.05, kneeN: 0.6, hipF: -0.85, kneeF: 0.2, lean: 0.85, crouch: 3, shN: 1.55, elN: 0.05, wAng: 1.55 }, { ...r, hipN: 0.95, kneeN: 0.7, hipF: -0.7, kneeF: 0.3, lean: 0.8, crouch: 3, shN: 1.45, elN: 0.15, wAng: 1.6 }, { ...r, hipN: -0.2, kneeN: 0.6, hipF: -0.6, kneeF: 0.7, lean: 0.4, crouch: 3, shN: 0.4, elN: 1.2, wAng: 2.0 }, r],
     ork: [r, { ...r, lean: 0.2, shN: 2.6, elN: 0.8, wAng: 4.0 }, { ...r, lean: 0.16, shN: 2.8, elN: 0.7, wAng: 4.2 }, { ...r, hipN: 0.8, kneeN: 0.9, hipF: -0.5, lean: 0.62, shN: 1.2, elN: 0.2, wAng: 1.6 }, { ...r, hipN: 0.8, kneeN: 0.95, hipF: -0.5, lean: 0.68, shN: 0.85, elN: 0.2, wAng: 1.15 }, r] };
   return between(K[who], t); }
 // the stagger: the blow snaps the head and chest back, the near foot gives ground, the body folds over the hurt, and comes back to guard
@@ -294,12 +299,54 @@ function dogHurt(t) { const r = dogStand(0, true);
 function dogFall(t) { const r = dogStand(0, true), down = { ...r, crouch: 0, aF: 1.35, bF: 0.1, aFf: 1.2, bFf: 0.2, aH: 1.15, bH: 0.1, aHf: 1.0, bHf: 0.2, head: 0.85, jaw: 0.15, tail: 0.6, hackle: 0, ear: 0, breath: 0 };
   return between([r, { ...r, dx: -2, head: -0.5, lift: 2, jaw: 0.8, tail: -0.6, ear: 2 }, { ...r, crouch: 7, aF: 0.5, bF: 1.3, aFf: 0.45, bFf: 1.2, aH: 0.7, bH: 1.1, aHf: 0.6, bHf: 1.0, head: 0.6, jaw: 0.3, tail: -0.3 }, { ...down, aF: 1.0, aH: 0.9 }, down, down], t); }
 
+
+// The goblin (lore/bestiary.md): a beast, 1.20 to 1.40 m, narrow-built, long in the fingers and forearm, with large
+// mobile ears that fold when damaged and stay folded; skin grey to grey-green that takes ash so well a still one is
+// hard to see; large eyes that shine back torchlight. Frail, quick, carries what it took from the dead: a knife, a
+// rag of stolen cloth. Drawn in the game's own hand on the people's rig, hunched, the knife held low.
+const GOB = { skin: ramp('#6d7264', 0.04), skinD: ramp('#5a5f53'), rag: ramp('#3f3a33'), eye: '#e8dc9a', ash: '#9b9a93' };
+function goblinFig(p) {
+  const W = 96, H = 88, g = new Fine(W, H), B = BODY.goblin, J = joints(B, p, W, H), S = GOB.skin, Sd = darker(GOB.skin);
+  const up = dirOf(J.pel, J.chest), n = [up[1], -up[0]];
+  // far arm and leg, darker
+  const leg = (L, r) => { g.cap(L.h[0], L.h[1], B.rThigh[0], L.k[0], L.k[1], B.rThigh[1], r); g.cap(L.k[0], L.k[1], B.rShin[0], L.a[0], L.a[1], B.rShin[1], r); g.cap(L.a[0], L.a[1] + 0.4, 1.2, L.toe[0] + 1.6, L.toe[1] + 0.6, 0.75, r);      // bare: a knobbed knee, a thin shin, a long foot
+    g.dot(L.k[0] + 0.8, L.k[1], r[4]); for (let i = 0; i < 3; i++) g.dot(L.toe[0] + 2.5, L.toe[1] + 0.2 + i * 0.5 - 0.5, '#2a2622'); };
+  drawArm(g, B, J.aF, Sd, true, Sd); leg(J.F, Sd); leg(J.N, S);
+  // the body: a narrow chest over a pinched belly, the spine showing along the back
+  g.cap(J.pel[0], J.pel[1], B.rT[1], J.chest[0], J.chest[1] + 1.2, B.rT[0], S);
+  for (let i = 0; i < 6; i++) { const q = [J.pel[0] + up[0] * i * 2.2 - n[0] * (B.rT[0] - 0.4), J.pel[1] + up[1] * i * 2.2 - n[1] * (B.rT[0] - 0.4)]; g.dot(q[0], q[1], S[4]); g.dot(q[0] + 0.5, q[1] + 0.5, S[0]); }    // the knuckles of the spine
+  for (let i = 0; i < 4; i++) g.hair(J.chest[0] + n[0] * 0.5 + up[0] * (-1 - i * 1.6), J.chest[1] + 2 - up[1] * (i * 1.6), J.chest[0] + n[0] * 2.6 + up[0] * (-1.5 - i * 1.6), J.chest[1] + 3.2 - up[1] * (i * 1.6), S[1]);    // ribs
+  // the rag: stolen cloth knotted over one shoulder and round the hips, the hem torn
+  { const c = J.chest, a = J.pel; g.poly([[c[0] - 3.4, c[1] - 0.5], [c[0] + 2.6, c[1] + 0.4], [a[0] + 3.4, a[1] + 1.5], [a[0] + 2.6, a[1] + 5.5], [a[0] - 1, a[1] + 4.2], [a[0] - 3.6, a[1] + 6], [a[0] - 3.8, a[1] + 1]], GOB.rag, true);
+    for (let i = 0; i < 7; i++) g.ink(a[0] - 3.4 + i * 1.1, a[1] + 4.6 + (i % 2) * 1.1, GOB.rag[i % 2 ? 0 : 3]); g.hair(c[0] - 3, c[1], a[0] + 2.8, a[1] + 1, GOB.rag[3]); g.hair(c[0] + 2, c[1] + 0.5, a[0] - 2, a[1] + 3, GOB.rag[0]); }
+  // the head: a high round skull over a small pointed face; large eyes that catch the light; the ears long and mobile
+  const [hx, hy] = J.hd, [rx, ry] = B.head, D = '#141416';
+  g.cap(J.neck[0], J.neck[1] + 1, 1.3, hx - 0.6, hy + 1.6, 1.4, Sd);
+  g.poly([[hx - 2.2, hy - 2.4], [hx - 0.8, hy - 1.6], [hx - 4.2, hy + 2.2], [hx - 5.2, hy + 1.2]], Sd, true); g.hair(hx - 2, hy - 1.8, hx - 4.4, hy + 1.4, Sd[0]);      // the far ear, torn once and folded down, and it stays folded
+  g.ell(hx, hy - 0.2, rx, ry - 0.4, S); g.ell(hx + 1.4, hy + 1.6, 2.6, 2.0, S);                                                                            // a high round skull over a short, wide face
+  { const ex = hx + 1.9, ey = hy - 0.5; g.ell(ex, ey, 1.4, 1.2, ['#141416', '#1c1c1f', '#26241f', '#3a362b', '#4a4535']); g.dot(ex + 0.5, ey - 0.4, GOB.eye); g.dot(ex - 0.1, ey + 0.1, '#9a8f58'); g.hair(ex - 1.6, ey - 1.7, ex + 1.5, ey - 1.5, S[0]); }      // the eye, large, shining back
+  g.dot(hx + rx + 0.4, hy + 0.9, S[4]); g.dot(hx + rx + 0.4, hy + 1.4, D); g.hair(hx + 0.8, hy + 2.9, hx + rx + 0.2, hy + 2.6, D); g.dot(hx + rx - 0.4, hy + 3.1, R.tooth[3]); g.dot(hx + 2, hy + 3.2, R.tooth[2]);    // a pinched nose, a wide thin mouth, two teeth
+  { const ea = (p.ear || 0) * 0.6; g.poly([[hx - 0.6, hy - 3.4], [hx - 0.1, hy + 0.4], [hx - 3.4, hy + 0.6 + ea * 0.6], [hx - 6.8 - ea, hy - 2.4 + ea * 2.4], [hx - 7.6 - ea, hy - 4.2 + ea * 2.4], [hx - 4.4, hy - 4.2 + ea]], S, true);       // the near ear, large and swept back; flat when it darts
+    g.hair(hx - 0.8, hy - 3, hx - 7.2 - ea, hy - 4 + ea * 2.4, S[4]); g.hair(hx - 1.4, hy - 1.2, hx - 6 - ea, hy - 2.8 + ea * 2.2, '#7d5650'); g.hair(hx - 1.6, hy - 0.4, hx - 5 - ea, hy - 1.6 + ea * 2, '#6a4a45'); g.dot(hx - 5.6 - ea, hy - 2.2 + ea * 2, S[0]); }
+  for (let i = 0; i < 5; i++) g.ink(hx - rx + 0.8 + i * 1.3, hy - ry + 1 + (i % 2), S[4]);
+  // the near arm: long, thin, the knife held low and forward
+  const hnd = J.aN.hnd, wa = (p.wAng === undefined ? 1.75 : p.wAng) - (J.rot || 0);
+  { const t = at(hnd, 8.5, wa), b = at(hnd, 1.8, wa), nn = [Math.cos(wa), -Math.sin(wa)]; g.cap(at(hnd, -2, wa)[0], at(hnd, -2, wa)[1], 0.75, b[0], b[1], 0.75, R.tooth); g.poly([[b[0] - nn[0] * 0.9, b[1] - nn[1] * 0.9], [b[0] + nn[0] * 1.1, b[1] + nn[1] * 1.1], [t[0], t[1]]], R.steel, true); g.hair(b[0], b[1], t[0], t[1], R.steel[4]); }   // a stolen knife on a bone grip
+  drawArm(g, B, J.aN, S, false, S);
+  { const A = J.aN, d = dirOf(A.e, A.hnd); for (let i = 0; i < 3; i++) g.hair(A.hnd[0] + d[0] * 1, A.hnd[1] + d[1] * 1 + i * 0.6 - 0.6, A.hnd[0] + d[0] * 3.4, A.hnd[1] + d[1] * 3.4 + i * 0.7 - 0.4, S[i % 2 ? 1 : 3]); }   // the long fingers
+  // ash in the skin: a still one is hard to see
+  for (let i = 0; i < 40; i++) { const a = (i * 7919 % 97) / 97, b2 = (i * 104729 % 89) / 89, q = [J.pel[0] + (J.chest[0] - J.pel[0]) * b2 + n[0] * (a - 0.5) * 5, J.pel[1] + (J.chest[1] - J.pel[1]) * b2 + (a - 0.5) * 3]; g.ink(q[0], q[1], GOB.ash); }
+  for (let i = 0; i < 10; i++) g.ink(hx - rx + 1 + (i * 37 % 7), hy - ry + 1 + (i * 13 % 6), GOB.ash);
+  return g;
+}
+const GOBK = (r) => ({ ...r, crouch: 2.5 });
+
 // one strip per figure. ANIM gives [first frame, count] for each movement.
 export const ANIM = { idle: [0, 16], ready: [16, 16], walk: [32, 22], attack: [54, 20], hurt: [74, 18], fall: [92, 24] }, FRAMES = 116, SHEET_COLS = 16, SHEET_ROWS = 8;
 export function sheet(kind) {
-  const isDog = kind === 'greymaw', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = isOrk ? 224 : 192, fh = isOrk ? 200 : 176;
+  const isDog = kind === 'greymaw', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = isOrk ? 224 : 192, fh = isOrk ? 200 : 176;
   const c = document.createElement('canvas'); c.width = fw * SHEET_COLS; c.height = fh * SHEET_ROWS; const ctx = c.getContext('2d');
-  const draw = (p) => isDog ? dogFig(p) : isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
+  const draw = (p) => isDog ? dogFig(p) : isGob ? goblinFig(p) : isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
   const put = (i, p) => { const g = draw(p); g.softOutline(); g.blit(ctx, (i % SHEET_COLS) * fw, Math.floor(i / SHEET_COLS) * fh); };
   for (const [name, [s, n]] of Object.entries(ANIM)) for (let i = 0; i < n; i++) { const t = name === 'idle' || name === 'ready' || name === 'walk' ? i / n : i / (n - 1);
     put(s + i, isDog ? (name === 'idle' ? dogStand(t, false) : name === 'ready' ? dogStand(t, true) : name === 'walk' ? dogWalk(t) : name === 'attack' ? dogAttack(t) : name === 'hurt' ? dogHurt(t) : dogFall(t)) : name === 'idle' ? stand(who, t, false) : name === 'ready' ? stand(who, t, true) : name === 'walk' ? walkPose(who, t) : name === 'attack' ? attackPose(who, t) : name === 'hurt' ? hurtPose(who, t) : fallPose(who, t)); }
