@@ -62,7 +62,7 @@ story where the game needs it; make a new public repo for the game, separate fro
 | The floor plans | Artifact https://claude.ai/artifact/6LNbcr1u9eQXDyB38uRqnk: 257 plans, 290 sheets, 1,901 key entries |
 | Status of the map pass | Project doc `claude/map-design-status.md` |
 | Creatures, people | Project docs `claude/bestiary-additions*.md`, `claude/bestiary-reed-jaw.md`, `claude/people-additions.md` |
-| The novel and story work | Another session. Project docs `claude/novel-plan.md`, `claude/held-the-gate-rpg-sheet.md` and `claude/novel-inventions-for-ruling.md` (the last two appeared on 2026-12-13 and have not been read here yet), and the old repo's `docs/`. **Read before writing any main-story beat** |
+| The novel and story work | Another session. Project docs `claude/novel-plan.md`, `claude/held-the-gate-rpg-sheet.md`, `claude/novel-inventions-for-ruling.md`, `claude/novel-audit-2026-12-13.md`, `claude/novel-second-draft-guide.md`. Read on 2026-12-13; what they fix is in `docs/STORY-CONSTRAINTS.md`. The second draft is still being written there |
 
 ## What is done (2026-12-13)
 
@@ -74,30 +74,11 @@ story where the game needs it; make a new public repo for the game, separate fro
   bands on 13 zone sheets, each zone sheet lists its bands and people, and 14 place pages name their keeper. The
   index `lore/people/README.md` has 246 entries (169, the 8 atlas people it lacked, the 69). As data:
   `data/people.json`, `data/bands.json`.
-- Area sheets (A2): **67 of 67 places on the Z3 zone sheet** (`data/areas/z3.json`: 78 things to find, 113 things
-  to use, 48 lines of what hunts) and **94 of 94 rooms in Z3's 13 plans** (`data/areas/z3-rooms.json`: 133 things
-  to find, 172 to use). **79 of 79 places on the Z4 zone sheet** (`data/areas/z4.json`) and **83 of 83 rooms in
-  Z4's 18 plans** (`data/areas/z4-rooms.json`). **57 of 57 places on the Z4b zone sheet** (`data/areas/z4b.json`) and **59 of 59 rooms
-  in Z4b's 16 plans** (`data/areas/z4b-rooms.json`). **80 of 80 places on the Z2 zone sheet** (`data/areas/z2.json`) and **133 of 133 rooms
-  in Z2's 27 plans** (`data/areas/z2-rooms.json`). **67 of 67 places on the Z1 zone sheet** (`data/areas/z1.json`) and **58 of 58 rooms
-  in Z1's 16 plans** (`data/areas/z1-rooms.json`). **81 of 81 places on the Z7 zone sheet** (`data/areas/z7.json`) and **132 of 132 rooms in
-  Z7's 25 plans** (`data/areas/z7-rooms.json`; the Vault edge has no sheets, by rule). **48 of 48 places on the Z5 zone sheet**
-  (`data/areas/z5.json`) and **66 of 66 rooms in Z5's 14 plans** (`data/areas/z5-rooms.json`). **50 of 50 places on the Z6 zone sheet**
-  (`data/areas/z6.json`) and **44 of 44 rooms in Z6's 10 plans** (`data/areas/z6-rooms.json`). **43 of 43 places on the Z8a zone sheet**
-  (`data/areas/z8a.json`) and **40 of 40 rooms in Z8a's 10 plans** (`data/areas/z8a-rooms.json`). **33 of 33 places on the Z8b zone sheet**
-  (`data/areas/z8b.json`) and **34 of 34 rooms in Z8b's 10 plans** (`data/areas/z8b-rooms.json`). **37 of 37 places on the Z8c zone sheet**
-  (`data/areas/z8c.json`) and **31 of 31 rooms in Z8c's 10 plans** (`data/areas/z8c-rooms.json`). **32 of 32 places on the Z8d zone sheet**
-  (`data/areas/z8d.json`) and **34 of 34 rooms in Z8d's 10 plans** (`data/areas/z8d-rooms.json`). **Z8e to Z8i: 45 of 45 places and 25 of 25 rooms in
-  5 plans** (`data/areas/z8e.json` to `z8i.json` and their `-rooms` files). **Z8j to Z8n: 39 of 39 places and 20 of 20 rooms
-  in 4 plans.** New, not ruled on. The Round is complete.
-  **Z9: 36 of 36 places and 27 of 27 rooms in 7 plans.**
-  **Z12: 39 of 39 places and 25 of 25 rooms in 8 plans.**
-  **Z13: 34 of 34 places and 27 of 27 rooms in 8 plans.**
-  **Z14, Z10 and Z11: 43 of 43 places and 32 of 32 rooms in 9 plans.** Eight plans
-  missed earlier were added at the same sitting (25 rooms: three Z3 sites, the lost towns' index, the Nailhouse, the
-  King's Measures' index, the Long Marrow's index, the Slate Sea).
-  **A2 is complete: 910 of 910 zone places and 989 rooms in 228 of 229 plans** (the 229th is `vault-edge`, which has
-  no sheets by rule). 910 + 989 + its 2 entries = the page's 1,901 key entries.
+- **Area sheets (A2): complete, 2026-12-13.** All 910 zone places and 989 rooms in 228 of 229 plans have a sheet
+  (`data/areas/`; the 229th plan is `vault-edge`, which has none by rule). 910 + 989 + its 2 entries = the page's
+  1,901 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. New, not ruled on.
+- **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
+  (`data/books/README.md`).
 - Five pictures of the look.
 
 ## The work, in order
@@ -111,9 +92,11 @@ story where the game needs it; make a new public repo for the game, separate fro
   batches: the places on its zone sheet, then the numbered rooms of its own plans (`data/areas/<zone>-rooms`).
   The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2, Z1, Z7, Z5, Z6 and Z8a to Z8d done (zone sheets and rooms). **A2 is complete (2026-12-13): all 28 zones, zone sheets and rooms.**
 
-**B. An area book for each of the 28 zones**: its lore in one page; its characters; its part of the main road; side
-quests (at least one for each named place); shops with stock and prices; every person's lines; cutscenes as numbered
-beats. Order of the road: Z3 the Watchhouse and the Causeway, Z4 the Blackfen, Z4b the Measures, Z2 the Bell Road,
+**B. An area book for each of the 28 zones** (format: `data/books/README.md`): its lore in one page; what is
+different after the Seal; its people; its part of the main road for the winter and for the thaw; player choices;
+side quests (at least one for each named place); shops with stock and prices; every person's lines; cutscenes as
+numbered beats. Before each book, read the zone's own lore files (for Z3: `lore/people/the-watchhouse.md`,
+`lore/act-one-the-outskirts.md`, `lore/items-and-texts.md`). Order of the road: Z3 the Watchhouse and the Causeway, Z4 the Blackfen, Z4b the Measures, Z2 the Bell Road,
 Z1 the highland edge, Z7 the Citadels, Z5 the Downs, Z6 Wexhaven, then the Round (Z8a to Z8n), Z9, Z12, Z13, Z14,
 Z10, Z11.
 
@@ -130,8 +113,9 @@ Z10, Z11.
 **D. Rules.** D1 classes and backgrounds. D2 a stat block for each of the 94 kinds and the 14 bands. D3 joint acts.
 D4 rest, cold, light and dread.
 
-**E. Story.** Read what the other session has. Then the game's main road from the thaw of S.30, act by act, tied to
-the area books. Nothing here may contradict the novel *Held the Gate*.
+**E. Story.** The game plays both stories in order (owner, 2026-12-13): Part One is the winter of S.30, the novel's
+road; Part Two is the thaw. `docs/STORY-CONSTRAINTS.md` holds what may not be contradicted. The main road is
+written zone by zone in the area books and gathered here act by act afterwards.
 
 **F. The game.** F1 one scene in the new look (the Old Causeway) with a party that walks. F2 one fight on the field
 under the rules. F3 data loaders for C and B. Then area by area.
@@ -153,38 +137,18 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - Picture-making: the Canva credits are spent. The Hugging Face connector from Claude's directory runs with its
   Spaces tools off ("gradio=none"); the owner has been told how to add it as a custom connector
   (`https://huggingface.co/mcp?login`) and add an image Space at huggingface.co/settings/mcp.
-- The other session's story work now shows in the project docs (`claude/held-the-gate-rpg-sheet.md`,
-  `claude/novel-inventions-for-ruling.md`). Say if there is more elsewhere.
+- Confirm, or overrule: with both stories played in order, Part Two (the thaw) takes place after the Seal. An
+  older design note says The Long Account "assumes no ending".
 - The old repo's published page and `playtest` tag (see the status note).
 
 ## Sittings
 
-- 2026-12-13: plan written; new repo created (private) and seeded with the lore and the floor plans.
-- 2026-12-13, second sitting: A1 done (people on the map and in the index). Next: A2 for Z3.
-- 2026-12-13, third sitting: A2 for Z3's zone sheet done (67 sheets). Next: A2 for the rooms of Z3's plans, then Z4.
-- 2026-12-13, fourth sitting: A2 for the 94 rooms of Z3's 13 plans done. Next: A2 for Z4's zone sheet, then its rooms.
-- 2026-12-13, fifth sitting: A2 for Z4's zone sheet done (79 sheets). Next: the rooms of Z4's plans, then Z4b.
-- 2026-12-13, sixth sitting: A2 for the 83 rooms of Z4's 18 plans done. Next: Z4b's zone sheet, then its rooms.
-- 2026-12-13, seventh sitting: A2 for Z4b's zone sheet done (57 sheets). Next: the rooms of Z4b's plans, then Z2.
-- 2026-12-13, eighth sitting: A2 for the 59 rooms of Z4b's 16 plans done. Next: Z2's zone sheet, then its rooms.
-- 2026-12-13, ninth sitting: A2 for Z2's zone sheet done (80 sheets). Next: the rooms of Z2's plans (a large set: split in two if over 90), then Z1.
-- 2026-12-13, tenth sitting: A2 for 88 rooms in 21 of Z2's plans done. Next: Z2's six large plans (same src file), then Z1.
-- 2026-12-13, eleventh sitting: A2 for the 45 rooms of Z2's six large plans done (Z2 complete). Next: Z1's zone sheet.
-- 2026-12-13, twelfth sitting: A2 for Z1's zone sheet done (67 sheets). Next: the rooms of Z1's plans, then Z7.
-- 2026-12-13, thirteenth sitting: A2 for the 58 rooms of Z1's 16 plans done. Next: Z7's zone sheet (two batches if large).
-- 2026-12-13, fourteenth sitting: A2 for Z7's zone sheet done (81 sheets). Next: Z7's rooms in two batches (the Citadels and the Deep, then the wilds and small sites), then Z5.
-- 2026-12-13, fifteenth sitting: A2 for 69 rooms of the four Citadels and the Deep done. Next: Z7's wilds and small sites (same src file), then Z5.
-- 2026-12-13, sixteenth sitting: A2 for the other 63 rooms of Z7 done (Z7 complete: 132 rooms in 25 plans). Next: Z5's zone sheet.
-- 2026-12-13, seventeenth sitting: A2 for Z5's zone sheet done (48 sheets). The owner on the old kinds' looks: "yes the look is good" (the goblin, ork, ogre and troll stand as they are). Next: Z5's rooms, then Z6.
-- 2026-12-13, eighteenth sitting: A2 for the 66 rooms of Z5's 14 plans done. Noticed: the Kings' Barrows show eight name-stones standing and one barrow without, while Whitlow's east wall holds four barrow-stones; left as written, for the owner. Next: Z6's zone sheet.
-- 2026-12-13, nineteenth sitting: A2 for Z6 done, zone sheet (50) and rooms (44 in 10 plans) in one pull request. Next: the Round, Z8a first.
-- 2026-12-13, twentieth sitting: A2 for Z8a done, zone sheet (43) and rooms (40 in 10 plans). Next: Z8b.
-- 2026-12-13, twentieth sitting, continued: A2 for Z8b done, zone sheet (33) and rooms (34 in 10 plans). Next: Z8c.
-- 2026-12-13, twenty-first sitting: A2 for Z8c done, zone sheet (37) and rooms (31 in 10 plans). Next: Z8d.
-- 2026-12-13, twenty-first sitting, continued: A2 for Z8d done, zone sheet (32) and rooms (34 in 10 plans). Next: Z8e to Z8n.
-- 2026-12-13, twenty-second sitting: A2 for Z8e to Z8i done (five ports: 45 places, 25 rooms). Next: Z8j to Z8n.
-- 2026-12-13, twenty-second sitting, continued: A2 for Z8j to Z8n done (39 places, 20 rooms). The Round is complete. Next: Z9.
-- 2026-12-13, twenty-third sitting: A2 for Z9 done (36 places, 27 rooms in 7 plans). The Oil-men stand at Z9's coves, not on the Skerry sheet. Next: Z12.
-- 2026-12-13, twenty-third sitting, continued: A2 for Z12 done (39 places, 25 rooms in 8 plans). Next: Z13.
-- 2026-12-13, twenty-third sitting, continued: A2 for Z13 done (34 places, 27 rooms in 8 plans). Next: Z14.
-- 2026-12-13, twenty-fourth sitting: A2 for Z14, Z10 and Z11 done, and eight plans missed earlier given their sheets. **A2 is complete: 910 zone places, 989 rooms.** Next: batch B, the area books, starting with reading `claude/novel-plan.md` and the four unread story docs, then the Z3 book.
+- 2026-12-13, first sitting: plan written; new repo created (private) and seeded with the lore and the floor plans.
+- Second sitting: A1 done (people on the map and in the index; pull request 1).
+- Third to twenty-fourth sittings: A2, the area sheets, zone by zone (pull requests 2 to 28). The owner on the old
+  kinds' looks: "yes the look is good" (the goblin, ork, ogre and troll stand as they are). Noticed and left as
+  written for the owner: the Kings' Barrows show eight name-stones standing while Whitlow's east wall holds four
+  barrow-stones.
+- 2026-12-13, twenty-fifth sitting: the five story docs read. **The owner ruled that the game plays both stories in
+  order: the winter of S.30 (the novel's road, with Rafe, Merrick and Edda), then the thaw.** Constraints note and
+  area book format written. Next: the Z3 book.

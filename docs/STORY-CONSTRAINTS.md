@@ -1,0 +1,79 @@
+# What the game may not contradict
+
+Written 2026-12-13 at the twenty-fifth sitting, from the project docs of the novel *Held the Gate*
+(`claude/novel-plan.md`, `claude/held-the-gate-rpg-sheet.md`, `claude/novel-inventions-for-ruling.md`,
+`claude/novel-audit-2026-12-13.md`, `claude/novel-second-draft-guide.md`). Those docs are the source; this page is
+a working note for the game. Where it and they disagree, they are right.
+
+## The owner's ruling on the game's story (2026-12-13, 23:12 Detroit time)
+
+Asked which story the game's area books should be written for, the owner answered: **"Both, in that order."**
+
+- **Part One, the winter of S.30.** The player's party is Rafe Sedley, Merrick Thwaite and Edda Wray, with Aud as a
+  guest, from the night the tower fell to the Seal. This is the novel's road, chapter by chapter, as laid out in the
+  party and encounter sheet.
+- **Part Two, the thaw of S.30.** It opens a week into the thaw (O11), when the Weight Gate is shut. A new company
+  starts on the ledge. Rafe is not the deserter on the ledge; at the thaw he is at the Watchhouse with the muster
+  book (O11).
+
+One consequence to confirm with the owner: an older design note says The Long Account "assumes no ending". With
+both parts played in order, Part Two takes place in the world the Seal left. The area books are written that way
+unless the owner says otherwise.
+
+## Dates
+
+- The Causeway tower fell in the autumn of S.29.
+- The novel is the winter of S.30 and ends at the thaw of S.30.
+- The Long Account (Part Two here) opens a week into that thaw.
+
+## What the novel fixes (approved by the owner, "I approve of all", 2026-12-13)
+
+- **The ending is the Seal.** Rafe finishes the Weight Gate across the Black Seam. Merrick stays below the gate to
+  drop it, and Rafe never sees what happens to him. The warning book's entry 30 reads *Sealed. We do not know
+  against what. R. Sedley* (O12). The muster book's last lines are Rafe's and Margery's.
+- **The three workings**, each spoken aloud, each used once, each paid for with the chill: the ward (Margery), the
+  naming (Rafe), cold light (Rafe).
+- **Who dies or is lost on the road** (the game does not bring them back): Lew Ashby (chapter 3); Jude Marle (13);
+  Sere (14); Harne (16); Gil Rudd (17); Osgar, drowned by Edda (18); Pim Haddow (21); Dunn, Ansel and Bryce in the
+  siege (22); Nessa Lowde (24); a listener boy (26); Merrick Thwaite (29). Edda takes a wound in the thigh in 27 and
+  does not walk again in the book.
+- **What has changed by the thaw:** the Weight Gate is shut and the Black Seam is lost; the breathing hollow at
+  Greystair has stopped, which is why the Bloomery Company leaves; the Watchhouse has a new door made of Watch
+  shields; of six heat-stones two cracked, three were sold for seed barley and one burned out; the band came back
+  twenty-six strong, having buried nine; Col Wray turned on the band at the door; Corwen Dole owes Joan twenty-six
+  measures.
+- **Rules the book gives the game:** in the passage, thrust; every action has a noise cost; Dead Calm; the
+  cinder-squall; never strike a walking bloom at arm's length or in still air; every fight costs something; beasts
+  are never talked to, and only people can be bargained with.
+- **The party's roles and the named drills** (the game's joint acts) are in the party sheet and the second-draft
+  guide: Front and Second, Let it come, the Crab, the Long Swing, Set the stake, the Calls, the Hang, Under water,
+  the Signs.
+
+## The three shut doors
+
+Who made the Vaults is never said. What the orks fled is never seen. Why the dead rise is never explained. Nothing
+beyond the breach is drawn. The knock is always given its plain cause.
+
+## Threads the novel leaves open on purpose, for the game
+
+1. Agnes Kemble and the order.
+2. Kell Tor.
+3. Who whistles to the dogs.
+4. The lady's surveyor.
+5. The band.
+6. The orks that went south.
+
+Col Wray is the recruit the ending hands to the game.
+
+## Still moving
+
+A second draft of the novel is being written in another session (the prologue and chapters 1 to 9 so far). It keeps
+the plot, the cast and the ending. It adds a prologue (the night of the squall, a playable opening), the grey-jawed
+pack leader as a recurring enemy and last fight, and names for the drills. The party sheet will be updated when it
+is done, and the area books' Part One beats should be re-read against it then.
+
+## What this means for the data already made
+
+The area sheets in `data/areas/` describe each place as the atlas gives it. That is Part One's ground. For Part Two,
+each area book carries a short list, "after the Seal", of what is different in that zone, and nothing in an area
+sheet is rewritten.
