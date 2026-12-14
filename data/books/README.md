@@ -59,3 +59,4 @@ check the wording of a find: that is checked by reading the area sheet.
 | Z8a Port Sable and the Sable Shore | done: 10 people, 5 road beats (all thaw), 3 choices, 15 quests, 4 shops, 6 lines, 4 cutscenes |
 | Z8b Saint-Aumere and the Wendle | done: 9 people, 6 road beats (all thaw), 4 choices, 18 quests, 4 shops, 9 lines, 4 cutscenes |
 | Z8c Sephar | done: 7 people, 6 road beats (all thaw), 4 choices, 18 quests, 3 shops, 8 lines, 4 cutscenes |
+| Z8d Halsing and the White Deeps | done: 7 people, 8 road beats (all thaw), 5 choices, 16 quests, 3 shops, 9 lines, 4 cutscenes |
