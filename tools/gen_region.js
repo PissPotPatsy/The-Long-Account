@@ -171,7 +171,10 @@ const LANDS = [{ plan: 'moss-hythe', place: 'z3-6' }, { plan: 'bellwether-yard',
   // west side, 3 m back. The Split Kiln stands east of the road and south of the track to Hollowmere, so neither runs through its cottages or its cut; the Last Gardens stand east of the road, clear of it, where the plan
   // would otherwise put the road through the cottages and the beds. The Bent Span's timbered lane is set on the road.
   { plan: 'saint-veys-fold', place: 'z2-7', turn: -1, shift: [-3, 0], whole: true }, { plan: 'split-kiln', place: 'z2-27', shift: [24, 20] }, { plan: 'charcoal-lodge', place: 'z2-40' },
-  { plan: 'last-gardens', place: 'z2-41', shift: [34, 0] }, { plan: 'bent-span', place: 'z2-2', shift: [-20, 0] }, { plan: 'spiral-fold', place: 'z2-36' }];
+  { plan: 'last-gardens', place: 'z2-41', shift: [34, 0] }, { plan: 'bent-span', place: 'z2-2', shift: [-20, 0] }, { plan: 'spiral-fold', place: 'z2-36' },
+  // Hollowmere Dam (M2 part three): laid at the scale that keeps the zone's other places and ways off it, shifted so the
+  // track from the Split Kiln comes onto the dam road at its west end rather than across the valley (new); its valley is cut by region.js
+  { plan: 'hollowmere-dam', place: 'z2-30', shift: [66, 0] }];
 const CAP = { room: 6, hall: 24, tank: 10, fold: 20, heap: 4 };
 const lands = [];
 for (const D of LANDS.filter((x) => places.some((p) => p.id === x.place))) {
