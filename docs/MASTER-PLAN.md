@@ -413,4 +413,14 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   Plain and new: the ground is guessed from the sheet's words, not taken from the floor plan; people stand in a row,
   not where the sheet says; the ways out follow room numbers, because no data says which room opens on which; rooms
   have no furniture. Next: real adjacency and props from the floor plans' data.
+- 2026-12-14, forty-ninth sitting: **F5, true ways out, ground from the plans, and props.** `tools/gen_ways.js` reads
+  the floor plans' own data into `data/ways/`: 1,004 rooms in 228 plans, 635 with ways (495 from the plans' own
+  connection lists, 140 inferred from the nearest drawn rooms and marked so), and an index of every place id's zone.
+  475 rooms are not drawn as numbered areas, so their ground is still guessed from the sheet's words and their ways
+  have no side. `place.js` now takes a place id alone, puts each way out on the side the other room is drawn, takes
+  floor and walls from the plan's word for the room, stands people at the hearth, door, post, board or book when the
+  sheet says so, and draws plain props for door, board, book, post, stone, table, bench, bell, well and stump when
+  the sheet's use lines name them. Looked at: the hall, the yard, the Naming Stone, the hard standing, the Drowned
+  Lantern's taproom, the Causeway tower. Still plain: props are boxes; no enemies stand in places. Next: fights in
+  places.
 

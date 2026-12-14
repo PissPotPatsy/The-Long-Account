@@ -49,3 +49,6 @@ export function test(rng, mod, dc, edge = 0) {
   const die = edge > 0 ? Math.max(a, b) : edge < 0 ? Math.min(a, b) : a;
   return { die, total: die + mod, dc, pass: die + mod >= dc };
 }
+// F5. The ways between rooms (data/ways, built from the floor plans), and the zone of any place id.
+export const loadWays = (zone) => get(`ways/${zone}.json`);
+export async function zoneFor(id) { const ix = await get('ways/index.json'); return ix ? ix[id] || null : null; }
