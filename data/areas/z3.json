@@ -1236,9 +1236,10 @@
    ],
    "finds": [
     {
-     "what": "what the nameless inn was called",
+     "what": "whether any name survives",
      "dc": 20,
-     "how": "a painted beam inside"
+     "how": "search the beams",
+     "note": "the atlas gives none"
     }
    ],
    "who": [],
@@ -1371,7 +1372,8 @@
     {
      "what": "who empties them",
      "dc": 15,
-     "how": "a bare footprint, a tally cut in a stake"
+     "how": "watch the traps from cover at dusk",
+     "note": "the lore does not say who"
     }
    ],
    "who": [],
