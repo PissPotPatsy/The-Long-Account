@@ -59,3 +59,5 @@ site-z4b-55 3 ~ a tall headstone looking east ~ wind ~ wet stone ~ the headstone
 site-z4b-4 1 ~ a round earth mound ~ wind ~ turf ~ the mound: height, and a dry camp ~ ~ ~
 site-z4b-4 2 ~ open on top; a stone table ~ wind ~ wet stone ~ the sighting table: grooved toward each of the basin's marks ~ what each groove points at@12@sight along it ~ ~
 site-z4b-4 3 = z4b-4
+# One plan added at the twenty-fourth sitting: the basin's own index sheet.
+kings-measures - ~ from a height at low water, the whole old field system showing through the surface in a pattern of perfect rectangles, like a ledger ruled across the land ~ water ~ marsh ~ the basin: the Crown's great drainage scheme, walled into measured fields two centuries ago; after S.0 nobody kept the sluices and the water came back a field at a time; each named place has its own sheet ~ the pattern of the old fields@12@look from a height at low water ~ ~

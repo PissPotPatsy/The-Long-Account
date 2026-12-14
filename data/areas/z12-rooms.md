@@ -1,6 +1,6 @@
 # Area sheets: the rooms of The Marrow Passes's own plans
 
-Built from `z12-rooms.src.txt` by `tools/gen_areas.js z12 rooms`. 25 rooms in 8 plans. New work, not yet ruled on.
+Built from `z12-rooms.src.txt` by `tools/gen_areas.js z12 rooms`. 26 rooms in 9 plans. New work, not yet ruled on.
 
 ## The Marrow Passes
 
@@ -229,3 +229,13 @@ The same place as `z12-18` on the zone sheet.
 - **Smell:** as the zone
 - **Can be used:** none
 - **Can be found:** that there are no pick marks and no chisel marks (DC 12: feel the surface; either water did this, or it was cut and then finished in a way that leaves none)
+
+## The Long Marrow and the Warm Valley
+
+### 1. The Warm Valley
+
+- **Light:** one high valley where snow never lies, with a hot spring steaming in a stone basin
+- **Sound:** water
+- **Smell:** steam
+- **Can be used:** the Warm Valley: prospectors called it the Kettle; the basin may be cut or may be natural; see the Kettle's own sheet
+- **Can be found:** prospectors' caches under the cairns: picks, assay scales, rope (DC 12: look under a cairn)

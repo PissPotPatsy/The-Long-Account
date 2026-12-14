@@ -40,6 +40,11 @@
    "id": "site-z12-36",
    "name": "The Second Basin",
    "rooms": 3
+  },
+  {
+   "id": "long-marrow",
+   "name": "The Long Marrow and the Warm Valley",
+   "rooms": 1
   }
  ],
  "sheets": [
@@ -694,6 +699,31 @@
      "dc": 12,
      "how": "feel the surface",
      "note": "either water did this, or it was cut and then finished in a way that leaves none"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "long-marrow-1",
+   "plan": "long-marrow",
+   "planName": "The Long Marrow and the Warm Valley",
+   "room": "1",
+   "name": "The Warm Valley",
+   "zone": "z12",
+   "light": "one high valley where snow never lies, with a hot spring steaming in a stone basin",
+   "sound": "water",
+   "smell": "steam",
+   "use": [
+    "the Warm Valley: prospectors called it the Kettle",
+    "the basin may be cut or may be natural",
+    "see the Kettle's own sheet"
+   ],
+   "finds": [
+    {
+     "what": "prospectors' caches under the cairns: picks, assay scales, rope",
+     "dc": 12,
+     "how": "look under a cairn"
     }
    ],
    "who": [],

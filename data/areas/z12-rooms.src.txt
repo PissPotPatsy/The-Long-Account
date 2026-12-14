@@ -25,3 +25,5 @@ site-z12-34 3 ~ the newest figure, standing apart, uphill, built of darker stone
 site-z12-36 1 ~ a shelf of rock above the trail, with a prospectors' ring of sitting stones ~ ~ ~ the sitting stones ~ a broken dram cup@10@look; a gaming die@12@search the ring ~ ~
 site-z12-36 2 ~ a bowl of rock, dry, smooth as a quern ~ ~ ~ the basin ~ a notch at the lip, where water would run out, worn as if by long flow@10@look ~ ~
 site-z12-36 3 ~ the inside of the bowl, smooth all over ~ ~ ~ none ~ that there are no pick marks and no chisel marks@12@feel the surface; either water did this, or it was cut and then finished in a way that leaves none ~ ~
+# One plan added at the twenty-fourth sitting: the Long Marrow's index sheet. The Kettle has its own sheets (Z11).
+long-marrow 1 ~ one high valley where snow never lies, with a hot spring steaming in a stone basin ~ water ~ steam ~ the Warm Valley: prospectors called it the Kettle; the basin may be cut or may be natural; see the Kettle's own sheet ~ prospectors' caches under the cairns: picks, assay scales, rope@12@look under a cairn ~ ~

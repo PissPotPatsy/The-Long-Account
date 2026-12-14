@@ -1,0 +1,561 @@
+{
+ "zone": "z14",
+ "plans": [
+  {
+   "id": "site-z14-15",
+   "name": "The Shore Camp",
+   "rooms": 3
+  },
+  {
+   "id": "site-z14-18",
+   "name": "The Herd That Lay Down",
+   "rooms": 3
+  },
+  {
+   "id": "site-z14-21",
+   "name": "The Stone Tents",
+   "rooms": 3
+  },
+  {
+   "id": "site-z14-23",
+   "name": "The Sledge Train",
+   "rooms": 3
+  },
+  {
+   "id": "site-z14-25",
+   "name": "The Warm Stone",
+   "rooms": 3
+  },
+  {
+   "id": "site-z14-27",
+   "name": "The Winter Hut",
+   "rooms": 3
+  },
+  {
+   "id": "site-z14-29",
+   "name": "The Fishing Lake",
+   "rooms": 3
+  }
+ ],
+ "sheets": [
+  {
+   "id": "site-z14-15-1",
+   "plan": "site-z14-15",
+   "planName": "The Shore Camp",
+   "room": "1",
+   "name": "The beach ridge",
+   "zone": "z14",
+   "light": "a shingle bank with sledges drawn up on it",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the beach ridge"
+   ],
+   "finds": [
+    {
+     "what": "harpoon shafts, lashed in bundles",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-15-2",
+   "plan": "site-z14-15",
+   "planName": "The Shore Camp",
+   "room": "2",
+   "name": "The frames",
+   "zone": "z14",
+   "light": "twelve frames of whale rib, each over a stone ring",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the frames"
+   ],
+   "finds": [
+    {
+     "what": "blubber lamps of soapstone",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a drying rack",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-15-3",
+   "plan": "site-z14-15",
+   "planName": "The Shore Camp",
+   "room": "3",
+   "name": "The seaward frame",
+   "zone": "z14",
+   "light": "the frame nearest the ice, hung with seal skulls, all facing out",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the seaward frame"
+   ],
+   "finds": [
+    {
+     "what": "that one skull is not a seal's: it is a hoar-bear's, and it faces inland",
+     "dc": 12,
+     "how": "look along the skulls"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-18-1",
+   "plan": "site-z14-18",
+   "planName": "The Herd That Lay Down",
+   "room": "1",
+   "name": "The rim",
+   "zone": "z14",
+   "light": "a low rim with a line of carved antlers set along it",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the rim"
+   ],
+   "finds": [
+    {
+     "what": "one antler for each family that lost its herd here",
+     "dc": 10,
+     "how": "count them"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-18-2",
+   "plan": "site-z14-18",
+   "planName": "The Herd That Lay Down",
+   "room": "2",
+   "name": "The bones",
+   "zone": "z14",
+   "light": "thousands of animals, lying as they lay down",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "harness bells of bone on some of the skulls",
+     "dc": 12,
+     "how": "look among the skulls"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-18-3",
+   "plan": "site-z14-18",
+   "planName": "The Herd That Lay Down",
+   "room": "3",
+   "name": "The clear lane",
+   "zone": "z14",
+   "light": "a lane a stride wide, kept open through the bones, end to end",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the lane: it runs north to south"
+   ],
+   "finds": [
+    {
+     "what": "that it is the line the ice-walkers took when they left",
+     "dc": 15,
+     "how": "follow it to both ends"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-21-1",
+   "plan": "site-z14-21",
+   "planName": "The Stone Tents",
+   "room": "1",
+   "name": "The rise",
+   "zone": "z14",
+   "light": "a dry gravel rise, the only one for a mile",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the rise"
+   ],
+   "finds": [
+    {
+     "what": "a hearth of blackened stones, old",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-21-2",
+   "plan": "site-z14-21",
+   "planName": "The Stone Tents",
+   "room": "2",
+   "name": "The nine rings",
+   "zone": "z14",
+   "light": "boulders set edge to edge, frost-heaved",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the nine rings"
+   ],
+   "finds": [
+    {
+     "what": "that frost lies inside these rings as it does outside",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-21-3",
+   "plan": "site-z14-21",
+   "planName": "The Stone Tents",
+   "room": "3",
+   "name": "The ninth ring",
+   "zone": "z14",
+   "light": "the last ring: smaller stones, closer set, with a flat stone at its centre",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the ninth ring: a copy of the great ring, built long ago"
+   ],
+   "finds": [
+    {
+     "what": "that its flat stone frosts like any other",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-23-1",
+   "plan": "site-z14-23",
+   "planName": "The Sledge Train",
+   "room": "1",
+   "name": "The lead sledge",
+   "zone": "z14",
+   "light": "a long sledge with a carved prow-post",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the lead sledge"
+   ],
+   "finds": [
+    {
+     "what": "tent poles and a rolled cover",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-23-2",
+   "plan": "site-z14-23",
+   "planName": "The Sledge Train",
+   "room": "2",
+   "name": "The train",
+   "zone": "z14",
+   "light": "eight more sledges, each lashed down under hide",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the train"
+   ],
+   "finds": [
+    {
+     "what": "bedding and cooking stones",
+     "dc": 10,
+     "how": "under the hides"
+    },
+    {
+     "what": "children's sledges, nested inside the large ones",
+     "dc": 10,
+     "how": "under the hides"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-23-3",
+   "plan": "site-z14-23",
+   "planName": "The Sledge Train",
+   "room": "3",
+   "name": "The traces",
+   "zone": "z14",
+   "light": "nine sets of harness laid out on the snow as if for hitching",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the traces"
+   ],
+   "finds": [
+    {
+     "what": "that they are laid for reindeer",
+     "dc": 10,
+     "how": "look at the harness",
+     "note": "whoever set them out knew there were none, and did it anyway"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-25-1",
+   "plan": "site-z14-25",
+   "planName": "The Warm Stone",
+   "room": "1",
+   "name": "The moss ring",
+   "zone": "z14",
+   "light": "a hand-wide band of green round the stone's foot",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the moss ring"
+   ],
+   "finds": [
+    {
+     "what": "that nothing is left here: no fat, no antler",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-25-2",
+   "plan": "site-z14-25",
+   "planName": "The Warm Stone",
+   "room": "2",
+   "name": "The stone",
+   "zone": "z14",
+   "light": "a rough boulder, unworked, dry on a day when everything else is rimed",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the stone"
+   ],
+   "finds": [
+    {
+     "what": "that it is not warm to the hand: it is only never frosted",
+     "dc": 10,
+     "how": "touch it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-25-3",
+   "plan": "site-z14-25",
+   "planName": "The Warm Stone",
+   "room": "3",
+   "name": "The north face",
+   "zone": "z14",
+   "light": "the north face, the same as the others",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "that there is no mark on it, cut or painted",
+     "dc": 12,
+     "how": "look it over",
+     "note": "why the frost keeps off is not said"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-27-1",
+   "plan": "site-z14-27",
+   "planName": "The Winter Hut",
+   "room": "1",
+   "name": "The pole",
+   "zone": "z14",
+   "light": "a pole with a rag, and a Citadel prospectors' cairn at its foot",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the pole",
+    "the cairn"
+   ],
+   "finds": [
+    {
+     "what": "a cache: lamp oil, gone thick",
+     "dc": 12,
+     "how": "under the cairn"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-27-2",
+   "plan": "site-z14-27",
+   "planName": "The Winter Hut",
+   "room": "2",
+   "name": "The hut",
+   "zone": "z14",
+   "light": "one room, a turf bench, a stove made from a slag-iron kettle",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the bench",
+    "the stove"
+   ],
+   "finds": [
+    {
+     "what": "assay bags, empty",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a calendar cut on the door post",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-27-3",
+   "plan": "site-z14-27",
+   "planName": "The Winter Hut",
+   "room": "3",
+   "name": "The door post",
+   "zone": "z14",
+   "light": "the door post: a calendar for a whole winter, a notch a day",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the door post"
+   ],
+   "finds": [
+    {
+     "what": "small drawings beside the notches: the hills, a ring, a figure standing in it",
+     "dc": 12,
+     "how": "look closely",
+     "note": "whoever wintered here walked to the great ring and drew what was seen there, and the drawing explains nothing"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-29-1",
+   "plan": "site-z14-29",
+   "planName": "The Fishing Lake",
+   "room": "1",
+   "name": "The windbreaks",
+   "zone": "z14",
+   "light": "five crescent walls of stone, knee high, each with a hide seat",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the windbreaks"
+   ],
+   "finds": [
+    {
+     "what": "lines of sinew and bone hooks",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Net-Mother, who heads the family, about fifty",
+     "where": "the Fishing Lake",
+     "when": "in the season"
+    },
+    {
+     "who": "a Hoarfolk family, unnamed",
+     "where": "the windbreaks",
+     "when": "in the season"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z14-29-2",
+   "plan": "site-z14-29",
+   "planName": "The Fishing Lake",
+   "room": "2",
+   "name": "The holes",
+   "zone": "z14",
+   "light": "a row of holes a hand wide, each with its ice-chisel standing in it",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the holes"
+   ],
+   "finds": [
+    {
+     "what": "char, under the ice",
+     "dc": 12,
+     "how": "fish a hole"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the ice",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z14-29-3",
+   "plan": "site-z14-29",
+   "planName": "The Fishing Lake",
+   "room": "3",
+   "name": "The rack",
+   "zone": "z14",
+   "light": "a drying rack of whale ribs, hung with split fish",
+   "sound": "as the zone",
+   "smell": "fish",
+   "use": [
+    "the rack"
+   ],
+   "finds": [
+    {
+     "what": "that one fish in every ten is hung apart, on the north end: it is not for people",
+     "dc": 12,
+     "how": "count along the rack"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}

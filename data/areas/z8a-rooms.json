@@ -50,6 +50,11 @@
    "id": "site-z8a-41",
    "name": "The Refused Camp",
    "rooms": 3
+  },
+  {
+   "id": "slate-sea",
+   "name": "The Slate Sea",
+   "rooms": 3
   }
  ],
  "sheets": [
@@ -1132,6 +1137,89 @@
    ],
    "who": [],
    "hunts": []
+  },
+  {
+   "id": "slate-sea-1",
+   "plan": "slate-sea",
+   "planName": "The Slate Sea",
+   "room": "1",
+   "name": "The Narrows of Sable",
+   "zone": "z8a",
+   "light": "the coast pinching in toward Port Sable, with three rocks offshore",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the Narrows of Sable: every ship passes within sight of the chain"
+   ],
+   "finds": [
+    {
+     "what": "the chain",
+     "dc": 10,
+     "how": "look to the harbour mouth"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "slate-sea-2",
+   "plan": "slate-sea",
+   "planName": "The Slate Sea",
+   "room": "2",
+   "name": "The Ice Line",
+   "zone": "z8a",
+   "light": "the edge of the winter pack: plates and floes",
+   "sound": "ice working",
+   "smell": "cold",
+   "use": [
+    "the Ice Line: drawn on new charts in pencil, because it moves"
+   ],
+   "finds": [
+    {
+     "what": "where the line lies this season",
+     "dc": 15,
+     "how": "ask a pilot, or go and see"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the ice",
+     "when": "winter"
+    }
+   ]
+  },
+  {
+   "id": "slate-sea-3",
+   "plan": "slate-sea",
+   "planName": "The Slate Sea",
+   "room": "3",
+   "name": "The Royal Roads",
+   "zone": "z8a",
+   "light": "old slag-iron buoys in open water",
+   "sound": "the buoys, ringing faintly in a swell",
+   "smell": "salt",
+   "use": [
+    "the Royal Roads: an open-sea anchorage marked by the buoys"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Unpaid, who meet here",
+     "where": "the Royal Roads",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Unpaid",
+     "when": "not written"
+    },
+    {
+     "what": "the Follower, which trails any hull with dying aboard",
+     "when": "always"
+    }
+   ]
   }
  ]
 }

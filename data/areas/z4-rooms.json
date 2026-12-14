@@ -90,6 +90,16 @@
    "id": "dunmere",
    "name": "Dunmere",
    "rooms": 11
+  },
+  {
+   "id": "lost-towns",
+   "name": "The four lost towns",
+   "rooms": 4
+  },
+  {
+   "id": "nailhouse",
+   "name": "The Nailhouse",
+   "rooms": 7
   }
  ],
  "sheets": [
@@ -2285,6 +2295,310 @@
     }
    ],
    "who": [],
+   "hunts": []
+  },
+  {
+   "id": "lost-towns-R",
+   "plan": "lost-towns",
+   "planName": "The four lost towns",
+   "room": "R",
+   "name": "Reedwake",
+   "zone": "z4",
+   "light": "posts in rows in open water",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "Reedwake: the posts in rows, the boat-shed on its island, the chapel barge grounded in the mud",
+    "see the Reedwake sheet"
+   ],
+   "finds": [
+    {
+     "what": "return-bread, left on mooring posts",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "lost-towns-N",
+   "plan": "lost-towns",
+   "planName": "The four lost towns",
+   "room": "N",
+   "name": "The Nailhouse",
+   "zone": "z4",
+   "light": "a low slag island with a nail-plate roof on it",
+   "sound": "hammers",
+   "smell": "coal smoke",
+   "use": [
+    "the Nailhouse: the forge house, the scrap yard, the nail-loft, the flooded bog-iron pits",
+    "see the Nailhouse sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "lost-towns-B",
+   "plan": "lost-towns",
+   "planName": "The four lost towns",
+   "room": "B",
+   "name": "Bellwether Yard",
+   "zone": "z4",
+   "light": "a ring of stone pens round a bare bell post",
+   "sound": "wind",
+   "smell": "marsh",
+   "use": [
+    "Bellwether Yard: the ring of stone pens, the drovers' hall, the bell post in the middle",
+    "see the Bellwether Yard sheet"
+   ],
+   "finds": [
+    {
+     "what": "what drovers say: a wether bell from Hob's Height brings a flock home through fog",
+     "dc": 10,
+     "how": "ask a drover"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "lost-towns-S",
+   "plan": "lost-towns",
+   "planName": "The four lost towns",
+   "room": "S",
+   "name": "The Nine Stakes",
+   "zone": "z4",
+   "light": "nine stakes and a cutters' row",
+   "sound": "wind in reed",
+   "smell": "cut reed",
+   "use": [
+    "the Nine Stakes: the nine stakes, the cutters' row, the drying racks, and the bargain stone where trades are sworn",
+    "see the Nine Stakes sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "nailhouse-1",
+   "plan": "nailhouse",
+   "planName": "The Nailhouse",
+   "room": "1",
+   "name": "The landing",
+   "zone": "z4",
+   "light": "a grey-black bank a cart wide, with reed on both sides",
+   "sound": "reed",
+   "smell": "slag, marsh",
+   "use": [
+    "the landing: where the carters' spur comes onto the island over a slag causeway",
+    "a hitching rail made from a cart axle"
+   ],
+   "finds": [
+    {
+     "what": "wheel ruts",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "carters",
+     "where": "the landing",
+     "when": "some days"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "nailhouse-2",
+   "plan": "nailhouse",
+   "planName": "The Nailhouse",
+   "room": "2",
+   "name": "The scrap yard",
+   "zone": "z4",
+   "light": "a fenced square of beaten slag with a roofed corner",
+   "sound": "iron on iron",
+   "smell": "rust",
+   "use": [
+    "the beam scale, hung from a tripod: carters trade bent nails, hinge plates and chain links by weight"
+   ],
+   "finds": [
+    {
+     "what": "heaps sorted by kind: bent nails, hinge plates, chain links, rims",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "nailhouse-3",
+   "plan": "nailhouse",
+   "planName": "The Nailhouse",
+   "room": "3",
+   "name": "The forge house",
+   "zone": "z4",
+   "light": "squat, thick-walled, with one wide door and no windows on the weather side",
+   "sound": "hammers; the bellows",
+   "smell": "coal smoke, hot iron",
+   "use": [
+    "the two hearths, side by side under one hood, each with its own anvil on an oak block",
+    "the treadle between them: a plank on a pivot that works both bellows, polished by forty years of Haskett feet",
+    "the quench: a stone trough of black water by the door",
+    "the tool wall: tongs, swages and nail-headers, each on its nail, each nail with a notch for its tool"
+   ],
+   "finds": [
+    {
+     "what": "nails, rims and spear-heads, the cheapest honest iron in the fen",
+     "dc": 10,
+     "how": "by trade, and a spear-head only after eating at her table"
+    },
+    {
+     "what": "greased tools",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "Hulda Haskett, the eldest smith",
+     "where": "the forge house",
+     "when": "not written"
+    },
+    {
+     "who": "Ware Haskett, her son, who works the treadle",
+     "where": "the forge house",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "nailhouse-4",
+   "plan": "nailhouse",
+   "planName": "The Nailhouse",
+   "room": "4",
+   "name": "The nail-loft",
+   "zone": "z4",
+   "light": "a plank floor under the nail-plate roof, warm from the forge below, reached by a ladder",
+   "sound": "hammers, below",
+   "smell": "tar, warm iron",
+   "use": [
+    "the nail-loft: every nail is counted and tallied by the hundred"
+   ],
+   "finds": [
+    {
+     "what": "nails in hundreds, in tarred bags",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "Ware's tally boards",
+     "dc": 12,
+     "how": "read them"
+    },
+    {
+     "what": "bent nails set aside, which people buy to leave at roadside shrines",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [
+    {
+     "who": "Ware Haskett, who keeps the count",
+     "where": "the nail-loft",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "nailhouse-5",
+   "plan": "nailhouse",
+   "planName": "The Nailhouse",
+   "room": "5",
+   "name": "The slag heaps",
+   "zone": "z4",
+   "light": "mossed humps with fresh black faces where they have been dug",
+   "sound": "reed",
+   "smell": "slag",
+   "use": [
+    "the slag heaps"
+   ],
+   "finds": [
+    {
+     "what": "slag-iron, picked out by eye: heavier than the rest, with a blue skin",
+     "dc": 15,
+     "how": "pick it out"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "nailhouse-6",
+   "plan": "nailhouse",
+   "planName": "The Nailhouse",
+   "room": "6",
+   "name": "The bog-iron pits",
+   "zone": "z4",
+   "light": "three round ponds the colour of rust, steaming a little on cold mornings",
+   "sound": "none",
+   "smell": "iron",
+   "use": [
+    "none: flooded",
+    "the deepest has never been sounded"
+   ],
+   "finds": [
+    {
+     "what": "a sounding line, cut, on the bank of the deepest",
+     "dc": 10,
+     "how": "look",
+     "note": "nothing anyone has brought up"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "nailhouse-7",
+   "plan": "nailhouse",
+   "planName": "The Nailhouse",
+   "room": "7",
+   "name": "The houses",
+   "zone": "z4",
+   "light": "four turf houses with their backs to the wind and their doors to each other",
+   "sound": "voices",
+   "smell": "bread, peat smoke",
+   "use": [
+    "Hulda's house, the largest: one room, a box bed, the family's ledger of who was fed",
+    "Ware's house: a workbench under the window with nail-headers half made",
+    "Agna's house: mostly a cart shed, with a bed at the back",
+    "the guest house: kept swept for carters, four pegs, four pallets",
+    "a shared bread oven"
+   ],
+   "finds": [
+    {
+     "what": "the family's ledger of who was fed",
+     "dc": 12,
+     "how": "ask at Hulda's table"
+    }
+   ],
+   "who": [
+    {
+     "who": "about twenty people",
+     "where": "the houses",
+     "when": "always"
+    },
+    {
+     "who": "Agna Haskett, who goes out on the carts to the White Trees",
+     "where": "her house",
+     "when": "not written"
+    }
+   ],
    "hunts": []
   }
  ]

@@ -1,6 +1,6 @@
 # Area sheets: the rooms of The Blackfen: the drowned middle, west and south's own plans
 
-Built from `z4-rooms.src.txt` by `tools/gen_areas.js z4 rooms`. 83 rooms in 18 plans. New work, not yet ruled on.
+Built from `z4-rooms.src.txt` by `tools/gen_areas.js z4 rooms`. 94 rooms in 20 plans. New work, not yet ruled on.
 
 ## Reedwake
 
@@ -753,3 +753,97 @@ The same place as `z4-55` on the zone sheet.
 - **Smell:** dry grain
 - **Can be used:** the lock: it is opened for those the town judges worth it
 - **Can be found:** seed grain (DC 20: only by the town's leave)
+
+## The four lost towns
+
+### R. Reedwake
+
+- **Light:** posts in rows in open water
+- **Sound:** water
+- **Smell:** marsh
+- **Can be used:** Reedwake: the posts in rows, the boat-shed on its island, the chapel barge grounded in the mud; see the Reedwake sheet
+- **Can be found:** return-bread, left on mooring posts (DC 10: look)
+
+### N. The Nailhouse
+
+- **Light:** a low slag island with a nail-plate roof on it
+- **Sound:** hammers
+- **Smell:** coal smoke
+- **Can be used:** the Nailhouse: the forge house, the scrap yard, the nail-loft, the flooded bog-iron pits; see the Nailhouse sheet
+
+### B. Bellwether Yard
+
+- **Light:** a ring of stone pens round a bare bell post
+- **Sound:** wind
+- **Smell:** marsh
+- **Can be used:** Bellwether Yard: the ring of stone pens, the drovers' hall, the bell post in the middle; see the Bellwether Yard sheet
+- **Can be found:** what drovers say: a wether bell from Hob's Height brings a flock home through fog (DC 10: ask a drover)
+
+### S. The Nine Stakes
+
+- **Light:** nine stakes and a cutters' row
+- **Sound:** wind in reed
+- **Smell:** cut reed
+- **Can be used:** the Nine Stakes: the nine stakes, the cutters' row, the drying racks, and the bargain stone where trades are sworn; see the Nine Stakes sheet
+
+## The Nailhouse
+
+### 1. The landing
+
+- **Light:** a grey-black bank a cart wide, with reed on both sides
+- **Sound:** reed
+- **Smell:** slag, marsh
+- **Can be used:** the landing: where the carters' spur comes onto the island over a slag causeway; a hitching rail made from a cart axle
+- **Can be found:** wheel ruts (DC 10: look)
+- **Who:** carters, the landing (some days)
+
+### 2. The scrap yard
+
+- **Light:** a fenced square of beaten slag with a roofed corner
+- **Sound:** iron on iron
+- **Smell:** rust
+- **Can be used:** the beam scale, hung from a tripod: carters trade bent nails, hinge plates and chain links by weight
+- **Can be found:** heaps sorted by kind: bent nails, hinge plates, chain links, rims (DC 10: look)
+
+### 3. The forge house
+
+- **Light:** squat, thick-walled, with one wide door and no windows on the weather side
+- **Sound:** hammers; the bellows
+- **Smell:** coal smoke, hot iron
+- **Can be used:** the two hearths, side by side under one hood, each with its own anvil on an oak block; the treadle between them: a plank on a pivot that works both bellows, polished by forty years of Haskett feet; the quench: a stone trough of black water by the door; the tool wall: tongs, swages and nail-headers, each on its nail, each nail with a notch for its tool
+- **Can be found:** nails, rims and spear-heads, the cheapest honest iron in the fen (DC 10: by trade, and a spear-head only after eating at her table); greased tools (DC 10: look)
+- **Who:** Hulda Haskett, the eldest smith, the forge house (not written); Ware Haskett, her son, who works the treadle, the forge house (not written)
+
+### 4. The nail-loft
+
+- **Light:** a plank floor under the nail-plate roof, warm from the forge below, reached by a ladder
+- **Sound:** hammers, below
+- **Smell:** tar, warm iron
+- **Can be used:** the nail-loft: every nail is counted and tallied by the hundred
+- **Can be found:** nails in hundreds, in tarred bags (DC 10: by trade); Ware's tally boards (DC 12: read them); bent nails set aside, which people buy to leave at roadside shrines (DC 10: by trade)
+- **Who:** Ware Haskett, who keeps the count, the nail-loft (not written)
+
+### 5. The slag heaps
+
+- **Light:** mossed humps with fresh black faces where they have been dug
+- **Sound:** reed
+- **Smell:** slag
+- **Can be used:** the slag heaps
+- **Can be found:** slag-iron, picked out by eye: heavier than the rest, with a blue skin (DC 15: pick it out)
+
+### 6. The bog-iron pits
+
+- **Light:** three round ponds the colour of rust, steaming a little on cold mornings
+- **Sound:** none
+- **Smell:** iron
+- **Can be used:** none: flooded; the deepest has never been sounded
+- **Can be found:** a sounding line, cut, on the bank of the deepest (DC 10: look; nothing anyone has brought up)
+
+### 7. The houses
+
+- **Light:** four turf houses with their backs to the wind and their doors to each other
+- **Sound:** voices
+- **Smell:** bread, peat smoke
+- **Can be used:** Hulda's house, the largest: one room, a box bed, the family's ledger of who was fed; Ware's house: a workbench under the window with nail-headers half made; Agna's house: mostly a cart shed, with a bed at the back; the guest house: kept swept for carters, four pegs, four pallets; a shared bread oven
+- **Can be found:** the family's ledger of who was fed (DC 12: ask at Hulda's table)
+- **Who:** about twenty people, the houses (always); Agna Haskett, who goes out on the carts to the White Trees, her house (not written)

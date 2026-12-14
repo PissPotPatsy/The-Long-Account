@@ -1,0 +1,170 @@
+{
+ "zone": "z11",
+ "name": "Z11 · The Kettle",
+ "sheets": [
+  {
+   "id": "z11-1",
+   "zone": "z11",
+   "n": 1,
+   "name": "The prospectors' trail: from the Marrow Passes (Z12)",
+   "kind": "Threshold",
+   "cell": [
+    190,
+    374
+   ],
+   "light": "where the trail from the pass road comes over into the valley",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the threshold: the prospectors' trail, from the Marrow Passes",
+    "the cairns mark it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z11-2",
+   "zone": "z11",
+   "n": 2,
+   "name": "The snow line",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    290
+   ],
+   "light": "snow ending in a line you can stand astride",
+   "sound": "none",
+   "smell": "warm ground",
+   "use": [
+    "the snow line",
+    "see the sheet \"The Kettle\""
+   ],
+   "finds": [
+    {
+     "what": "that tracks stop here: whatever made them walked on warm",
+     "dc": 12,
+     "how": "follow the tracks to the line"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z11-3",
+   "zone": "z11",
+   "n": 3,
+   "name": "The prospectors' huts, fallen in",
+   "kind": "Atlas place",
+   "cell": [
+    130,
+    210
+   ],
+   "light": "green humps with door-holes",
+   "sound": "none",
+   "smell": "turf",
+   "use": [
+    "the huts, fallen in",
+    "see the sheet \"The Kettle\""
+   ],
+   "finds": [
+    {
+     "what": "a map of the Long Marrow's trails",
+     "dc": 12,
+     "how": "in the largest hut"
+    },
+    {
+     "what": "a set of assay scales",
+     "dc": 12,
+     "how": "in the largest hut"
+    },
+    {
+     "what": "a sack of salt, gone hard",
+     "dc": 10,
+     "how": "in the largest hut"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z11-4",
+   "zone": "z11",
+   "n": 4,
+   "name": "The basin",
+   "kind": "Atlas place",
+   "cell": [
+    210,
+    180
+   ],
+   "light": "a stone bowl the size of a threshing floor, full of steaming water",
+   "sound": "water",
+   "smell": "steam",
+   "use": [
+    "the basin",
+    "see the sheet \"The Kettle\""
+   ],
+   "finds": [
+    {
+     "what": "watercress in the outflow, in midwinter",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z11-5",
+   "zone": "z11",
+   "n": 5,
+   "name": "The offering ledge",
+   "kind": "Atlas place",
+   "cell": [
+    280,
+    130
+   ],
+   "light": "a shelf of rock with a row of small stones on it, none of them from here",
+   "sound": "none",
+   "smell": "steam",
+   "use": [
+    "the offering ledge",
+    "see the sheet \"The Kettle\""
+   ],
+   "finds": [
+    {
+     "what": "a stone each from home: river pebbles, a brick end, a piece of slate",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z11-6",
+   "zone": "z11",
+   "n": 6,
+   "name": "The vent",
+   "kind": "Atlas place",
+   "cell": [
+    200,
+    70
+   ],
+   "light": "bare cracked ground that shimmers",
+   "sound": "none",
+   "smell": "hot stone",
+   "use": [
+    "none: nothing lives on it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the vent, where the ground is too hot to stand on",
+     "when": "always"
+    }
+   ]
+  }
+ ]
+}

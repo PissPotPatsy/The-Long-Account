@@ -1,0 +1,7 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# An empty sound or smell means "as the zone".
+the-kettle 1 = z11-2
+the-kettle 2 = z11-4
+the-kettle 3 = z11-3
+the-kettle 4 = z11-5
+the-kettle 5 = z11-6

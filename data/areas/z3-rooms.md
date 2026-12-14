@@ -1,6 +1,6 @@
 # Area sheets: the rooms of The Watchhouse and the Causeway's own plans
 
-Built from `z3-rooms.src.txt` by `tools/gen_areas.js z3 rooms`. 94 rooms in 13 plans. New work, not yet ruled on.
+Built from `z3-rooms.src.txt` by `tools/gen_areas.js z3 rooms`. 103 rooms in 16 plans. New work, not yet ruled on.
 
 ## The Wayfarer's Watchhouse and its ground
 
@@ -880,3 +880,86 @@ The same place as `z3-48` on the zone sheet.
 - **Can be used:** the stair down: the air is bad, and nobody who went down to look has said more than that the kitchen is as it was left
 - **Can be found:** how bad the air is (DC 12: a flame held low)
 - **What hunts:** the air itself (always)
+
+## The Roll Stone
+
+### 1. The marker
+
+The same place as `z3-35` on the zone sheet.
+
+- **Light:** open
+- **Sound:** wind
+- **Smell:** wet stone
+- **Can be used:** the stone, shoulder high: twenty-six years of travellers' names, cut by the Watch
+- **Can be found:** a name you are looking for (DC 15: read every face); the last name cut (DC 12: the freshest cuts)
+
+### 2. The names
+
+- **Light:** names cut in rows, a year beside each
+- **Sound:** wind
+- **Smell:** wet stone
+- **Can be used:** the names: cut by the Watch over twenty-six years
+- **Can be found:** every traveller found dead on the road between the tower and the toll house, with the year beside each (DC 12: read the rows)
+
+### 3. The blank face
+
+- **Light:** one face left blank
+- **Sound:** wind
+- **Smell:** wet stone
+- **Can be used:** none: the side kept for the years to come
+- **Can be found:** that nothing has been cut on it since the tower fell (DC 10: look)
+
+## The Spent Beacon
+
+### 1. The cairn
+
+- **Light:** a cairn on the road's north verge, halfway between the toll house and the far reach
+- **Sound:** wind
+- **Smell:** wet stone
+- **Can be used:** the cairn
+
+### 2. The fire-basket
+
+The same place as `z3-37` on the zone sheet.
+
+- **Light:** open; the basket shows for a mile
+- **Sound:** wind in the iron
+- **Smell:** rust
+- **Can be used:** the fire-basket: it can be laid and lit, and will be seen at the toll house and the far reach
+- **Can be found:** that it has been cold for years (DC 10: look)
+
+### 3. The dry fuel
+
+- **Light:** a bundle lashed under the basket
+- **Sound:** wind
+- **Smell:** as the zone
+- **Can be used:** the bundle
+- **Can be found:** dry fuel (DC 10: look under the basket)
+
+## The Eel Weir
+
+### 1. The channel
+
+- **Light:** a slow brown channel, south of the road
+- **Sound:** water
+- **Smell:** eel, mud
+- **Can be used:** the channel
+- **Can be found:** eels (DC 12: fish the channel)
+
+### 2. The withy fence
+
+- **Light:** a V of withies staked across the channel
+- **Sound:** water through the withies
+- **Smell:** eel, mud
+- **Can be used:** the fence
+
+### 3. The traps
+
+The same place as `z3-42` on the zone sheet.
+
+- **Light:** open
+- **Sound:** water through the withies
+- **Smell:** eel, mud
+- **Can be used:** the traps: baited and emptied by somebody; robbing them is noticed
+- **Can be found:** who empties them (DC 15: a bare footprint, a tally cut in a stake)
+- **What hunts:** a sluice-pike under the boards (always); weir-otters (dawn)

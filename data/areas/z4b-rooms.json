@@ -80,6 +80,11 @@
    "id": "site-z4b-4",
    "name": "The Surveyors’ Mound",
    "rooms": 3
+  },
+  {
+   "id": "kings-measures",
+   "name": "The King's Measures",
+   "rooms": 1
   }
  ],
  "sheets": [
@@ -1588,6 +1593,31 @@
    "planName": "The Surveyors’ Mound",
    "room": "3",
    "same_as": "z4b-4"
+  },
+  {
+   "id": "kings-measures--",
+   "plan": "kings-measures",
+   "planName": "The King's Measures",
+   "room": "-",
+   "name": "The basin",
+   "zone": "z4b",
+   "light": "from a height at low water, the whole old field system showing through the surface in a pattern of perfect rectangles, like a ledger ruled across the land",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "the basin: the Crown's great drainage scheme, walled into measured fields two centuries ago",
+    "after S.0 nobody kept the sluices and the water came back a field at a time",
+    "each named place has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the pattern of the old fields",
+     "dc": 12,
+     "how": "look from a height at low water"
+    }
+   ],
+   "who": [],
+   "hunts": []
   }
  ]
 }
