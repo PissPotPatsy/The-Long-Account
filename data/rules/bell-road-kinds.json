@@ -1,0 +1,41 @@
+{
+ "made": "by hand, sitting 71",
+ "status": "New, for the owner's ruling, except lines marked as the bestiary's, a sheet's or kinds.json's.",
+ "kinds": [
+  {
+   "kind": "Clapperhang",
+   "where": "z2-8 the seventh tower (and z2-76, its hunting ground)",
+   "as": "a sign, then a fight",
+   "signs": "The bell rope swings with no wind (the bestiary); bat wings on the belfry floor (the sheet's find).",
+   "counter": "The sheet: ring only from the foot, with a long rope. F at the rope's foot rings it: the bell gives a wool note, a thud like a struck sack, and it comes down the rope, where it is slow and can be killed (the bestiary).",
+   "fight": "kinds.json: SRD 5.1 Mimic at half its hit points (29), AC 12, Pseudopod +5 for 1d8+3. Slow on the rope: Dexterity 4 in the fight (new). Badly hurt it goes back up the rope to its bell (new). Fought and won (worth 450).",
+   "not_built": "The top landing, where it drops on whoever steps (the towers are not climbed); its sticking; the bite's acid.",
+   "drawn": "116 frames: a long pale hanging body like a wet fleece, soft folds, four short limbs each with one black hook, the lower end its head with a round mouth and two ear-flaps that lift toward sound.",
+   "also": "Inside the tower the walls between the camera and the party drop away, as a house's do."
+  },
+  {
+   "kind": "Slabfleece",
+   "where": "z2-79 on the drove road",
+   "as": "a flock, and a fight with the old ram",
+   "count": "Thirty (the sheet: thirty or so): the old ram and twenty-nine ewes, the ewes drawn smaller (new).",
+   "behaviour": "The flock grazes on the road and gives way before the company (the bestiary: the flock is wary). The old ram faces the company within 14 m and charges within 5 (the bestiary: the rams are not wary).",
+   "counter": "The sheet: give them the road; going round costs nothing. The bestiary: stand with a wall or a drop at your side, not your back.",
+   "fight": "kinds.json: SRD 5.1 Giant goat with the felt's Armour Class 14; Ram +5 for 2d4+3. Fought and won (worth 100).",
+   "not_played": "The blind-horn side (attacks from that side have advantage) and the wall or drop at your side: the fight does not know sides yet.",
+   "drawn": "116 frames: a grey slab-sided block of felt on thin black legs, the slabs swinging and seamed, moss and dirt in them; a black face low on the neck; the pale horn round twice and in toward the skull."
+  },
+  {
+   "kind": "Glass-pike",
+   "where": "hollowmere-dam-5, the lake over the drowned village",
+   "as": "a sight",
+   "says": "A drift of small shadows with nothing casting them (the bestiary), as the Forge brief's shoal of faint shadows: three shoals of fourteen (new) circling the drowned tower's top, unseen at night. They do not attack people (kinds.json). Not drawn as a figure.",
+   "not_built": "Fishing them (good eating, fried whole), and thin ice: the lake is open water here."
+  },
+  {
+   "kind": "Gravenback",
+   "where": "z2-51, ranging out of the quarry",
+   "as": "not drawn",
+   "why": "The bestiary has no entry for it (the additions left it as it was). The lore gives it four weight-bearing legs and two short grasping forelimbs, a kill-thief that takes what the troll leaves (the atlas), and a withdrawal procedure with numbers on a custom footing (lore/rooks-stair-quarry-supplement.md), not the SRD's. Its look, its size and an SRD footing are unwritten. It is not invented here; it waits for the owner or a bestiary entry."
+  }
+ ]
+}

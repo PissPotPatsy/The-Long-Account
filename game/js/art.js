@@ -625,9 +625,78 @@ function sinkAttack(t) { return between([{ ...SKB }, { ...SKB, breath: 1.6, open
 function sinkHurt(t) { return between([{ ...SKB }, { ...SKB, clamp: 1, sag: 0.25, breath: -0.6 }, { ...SKB, clamp: 0.5, sag: 0.1 }, { ...SKB }], t); }      // cut, it clamps its slits and sinks a little
 function sinkFall(t) { return between([{ ...SKB }, { ...SKB, open: 1.2, breath: 1 }, { ...SKB, open: 0.8, sag: 0.5 }, { ...SKB, open: 0.4, sag: 1 }, { ...SKB, open: 0.4, sag: 1 }], t); }      // the last breath goes out of it and it lies flat as a spoiled loaf
 
+// ---- the clapperhang (lore/bestiary-additions/1-monsters-animals.md): it hangs inside a bell where the clapper should
+// be. A long pale body like a wet fleece hung from a hook, boneless-looking, grey-white, the length of a tall man,
+// tapering to a blunt end that sways; four short limbs folded against it, each ending in a single black hook; its head
+// is the lower end: no eyes, a round mouth, and two flaps like the ears of a hound that lift toward sound. 2 m long,
+// 0.35 m thick (the Forge brief). Drawn hanging from the top of its frame (the crown of the bell, or the rope).
+const CLAP = { skin: ramp('#b9b5ab', 0.03), skinD: ramp('#948f86'), wet: '#e4e1d8', fold: '#6f6a62', hook: ramp('#1d1b1a'), mouth: ['#120d0d', '#1d1515', '#2c2020', '#4a3434', '#6a4a4a'], ear: ramp('#a8a297') };
+const CPB = { sway: 0, curl: 0, ears: 0, mouth: 0, reach: 0, climb: 0, drop: 0, heap: 0, hooks: 0 };
+function clapFig(p) {
+  const W = 96, H = 88, g = new Fine(W, H), top = 2 + (p.drop || 0) * 10, cx = 48, len = 66 * (1 - (p.curl || 0) * 0.35) * (1 - (p.heap || 0) * 0.6), sw = p.sway || 0;
+  const at2 = (t) => [cx + Math.sin(t * 2.2) * sw * 6 * t + (p.reach || 0) * 5 * t * t, top + t * len];      // the body hangs from the top and sways from it; reaching, the lower end swings out
+  // the body: a hanging fleece, thickest a third of the way down, tapering to the blunt lower end
+  const n = 14; for (let i = 0; i < n; i++) { const t0 = i / n, t1 = (i + 1) / n, a = at2(t0), b = at2(t1), r = (t) => 5.8 * Math.sin(Math.min(1, t * 1.6 + 0.12) * Math.PI * 0.9) + 1.6; g.cap(a[0], a[1], r(t0), b[0], b[1], r(t1), i % 4 === 3 ? CLAP.skinD : CLAP.skin); }
+  let q = 23; const rr = () => (q = (q * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 16; i++) { const t = 0.08 + i * 0.055, c = at2(t), w = 5.2 * Math.sin(Math.min(1, t * 1.6 + 0.12) * Math.PI * 0.9); g.hair(c[0] - w + 0.8, c[1] + 0.6, c[0] + w - 0.8, c[1] + 1.2 + rr() * 1.2, CLAP.fold); g.hair(c[0] - w + 1.6, c[1] - 0.2, c[0] - 1, c[1], CLAP.wet); }      // soft folds like wet wool, a wet shine on the lit side
+  for (let i = 0; i < 40; i++) { const t = rr(), c = at2(t); g.ink(c[0] - 4 + rr() * 8, c[1] - 1 + rr() * 2, rr() < 0.5 ? CLAP.wet : CLAP.fold); }
+  // four short limbs folded against it, each a single black hook; the upper pair grip above, and open to climb
+  const hk = p.hooks || 0, cl = p.climb || 0;
+  for (const [t, side, up] of [[0.06, -1, 1], [0.06, 1, 1], [0.38, -1, 0], [0.38, 1, 0]]) { const c = at2(t), w = 4.6, ext = up ? 3 + Math.sin(cl * Math.PI * 2 + side) * 2 * (cl ? 1 : 0) : 1.5 + hk * 4, sx = c[0] + side * w, ex = sx + side * ext * 0.6, ey = c[1] + (up ? -ext : ext * 0.5);
+    g.cap(sx, c[1], 1.3, ex, ey, 0.9, CLAP.skinD); g.cap(ex, ey, 0.8, ex - side * 1.2, ey + (up ? -1.8 : 2), 0.35, CLAP.hook); g.dot(ex - side * 1.2, ey + (up ? -1.8 : 2), CLAP.hook[4]); }
+  // the head at the lower end: no eyes; the round mouth; two ear-flaps that lift toward sound
+  const e = at2(1), ea = p.ears || 0, mo = p.mouth || 0;
+  for (const s of [-1, 1]) g.poly([[e[0] + s * 1.2, e[1] - 3], [e[0] + s * (3.6 + ea * 2.4), e[1] - 2 + ea * -4.5], [e[0] + s * (4.4 + ea * 1.6), e[1] + 2 - ea * 4], [e[0] + s * 1.8, e[1] + 0.5]], CLAP.ear);
+  g.ell(e[0], e[1] + 0.6, 1.2 + mo * 1.6, 0.9 + mo * 1.6, CLAP.mouth); if (mo > 0.4) for (let i = 0; i < 8; i++) { const a = i / 8 * Math.PI * 2; g.dot(e[0] + Math.cos(a) * (1.1 + mo * 1.3), e[1] + 0.6 + Math.sin(a) * (0.8 + mo * 1.3), '#d6cfc0'); }      // a ring of small teeth inside the round mouth
+  if (p.heap) for (let i = 0; i < 10; i++) { const x = cx - 10 + rr() * 20; g.cap(x, 82, 2.2, x + (rr() - 0.5) * 6, 81, 1.6, CLAP.skin); }      // fallen, it lies in a slack heap
+  return g;
+}
+function clapStand(t, ready) { const b = Math.sin(t * Math.PI * 2); return ready ? { ...CPB, sway: 0.6 * b, ears: 1, mouth: 0.2 + 0.2 * Math.max(0, b), hooks: 0.4 } : { ...CPB, sway: 0.2 * b, ears: 0.15 * Math.max(0, Math.sin(t * Math.PI * 6)) }; }      // still for weeks; roused, the ear-flaps lift toward the sound
+function clapWalk(t) { return { ...CPB, climb: t, sway: 0.4 * Math.sin(t * Math.PI * 2), ears: 0.6, hooks: 0.6 }; }      // down the rope, hook over hook
+function clapAttack(t) { const r = clapStand(0, true); return between([r, { ...r, curl: 0.3, reach: -0.6, mouth: 0.3 }, { ...r, reach: 1.2, mouth: 1, hooks: 1, ears: 1 }, { ...r, reach: 0.8, mouth: 0.6, hooks: 1 }, r], t); }      // it draws up and swings its lower end out, the mouth open and the hooks out
+function clapHurt(t) { const r = clapStand(0, true); return between([r, { ...r, curl: 0.6, ears: 0, mouth: 0.8, sway: -1 }, { ...r, curl: 0.2, sway: 0.5 }, r], t); }
+function clapFall(t) { const r = clapStand(0, true); return between([r, { ...r, curl: 0.5, mouth: 1 }, { ...r, drop: 3, curl: 0.2, ears: 0 }, { ...r, drop: 6, heap: 1, ears: 0, mouth: 0.3 }, { ...r, drop: 6, heap: 1, ears: 0, mouth: 0.3 }], t); }      // it lets go and drops in a slack heap
+
+// ---- the slabfleece (same file): upland sheep gone wild, unshorn for thirty years. A ram the height of a man's chest
+// under a fleece never cut, felted into grey slabs a hand thick that hang to the ground and clack like boards when it
+// runs; the horns kept growing, round twice and in toward the skull, and on the old rams one horn has closed over an
+// eye. Ewes are smaller and trail their fleece. 0.9 m at the shoulder; the Forge brief: a grey slab-sided block on thin
+// black legs, horns pale and spiralled, one over an eye; slabs swing. Facing +x.
+const SLAB = { felt: ramp('#77746b', 0.02), feltD: ramp('#5c5a53'), seam: '#2f2d29', moss: '#5f6648', leg: ramp('#1e1c1b'), face: ramp('#2b2826'), horn: ramp('#cdc3a8', 0.05), eye: '#c9b98a' };
+const SFB = { aF: 0, bF: 0, aFf: 0, bFf: 0, aH: 0, bH: 0, aHf: 0, bHf: 0, bob: 0, dx: 0, head: 0, swing: 0, lean: 0, down: 0, graze: 0 };
+function slabFig(p) {
+  const W = 96, H = 88, g = new Fine(W, H), gy = H - 5, cx = 44 + (p.dx || 0), dn = p.down || 0, bob = p.bob || 0;
+  const S = [cx + 13, gy - 26 + bob + dn * 12], Hp = [cx - 13, gy - 25 + bob + dn * 12], sw = p.swing || 0;
+  const leg = (top, a, b) => { const k = at(top, 8, a + b * 0.4), f = at(k, 8, a - b * 0.9); return { top, k, f }; };
+  const L = [leg([S[0], S[1] + 10], p.aFf, p.bFf), leg([Hp[0], Hp[1] + 10], p.aHf - 0.1, p.bHf), leg([S[0] + 1, S[1] + 10], p.aF, p.bF), leg([Hp[0] + 1, Hp[1] + 10], p.aH - 0.1, p.bH)];
+  const legD = (q, c) => { if (dn > 0.5) return; g.cap(q.top[0], q.top[1], 1.4, q.k[0], q.k[1], 1.1, c); g.cap(q.k[0], q.k[1], 1.0, q.f[0], q.f[1], 0.8, c); g.ell(q.f[0] + 0.5, q.f[1] - 0.3, 1.3, 0.7, SLAB.leg); };      // thin black legs under the felt
+  for (const q of L) legD(q, SLAB.leg);      // all four first: the felt hangs over them, and only the shanks show below
+  // the fleece: a slab-sided block, the slabs a hand thick hanging almost to the ground, each with a dark seam
+  const top = Math.min(S[1], Hp[1]) - 6, bot = gy - 7 + dn * 5;
+  g.poly([[Hp[0] - 10, top + 4], [S[0] + 6, top], [S[0] + 9, top + 6], [S[0] + 8, bot - 2], [Hp[0] - 11, bot]], SLAB.felt);
+  for (let i = 0; i < 9; i++) { const x0 = Hp[0] - 10 + i * 3.6 + Math.sin(sw * 6 + i) * sw * 0.9, x1 = x0 + 3.3, sway = Math.sin(sw * Math.PI * 2 + i * 0.8) * sw * 1.6;
+    g.poly([[x0, top + 3 + (i % 2)], [x1, top + 2 + (i % 3) * 0.5], [x1 + sway, bot - (i % 3) * 0.8], [x0 + sway, bot - ((i + 1) % 3) * 0.8]], i % 3 === 1 ? SLAB.feltD : SLAB.felt); g.hair(x1, top + 3, x1 + sway, bot - 1, SLAB.seam, true); }
+  let q = 31; const rr = () => (q = (q * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 40; i++) g.ink(Hp[0] - 9 + rr() * 30, top + 2 + rr() * (bot - top - 3), rr() < 0.3 ? SLAB.moss : rr() < 0.6 ? SLAB.feltD[0] : SLAB.felt[4]);      // moss and dirt in the felt, the lit edges of the slabs
+  // the head: long and black-faced, low on the neck; the horns round twice and in toward the skull, one over the eye
+  const hd = (p.head || 0) + (p.graze || 0), Hc = [S[0] + 12 + (p.lean || 0) * 2, S[1] + 2 + hd * 9];
+  g.cap(S[0] + 6, S[1] - 1, 4.5, Hc[0] - 2, Hc[1], 3.2, SLAB.feltD); g.cap(Hc[0] - 1, Hc[1], 2.6, Hc[0] + 5, Hc[1] + 2.6 + hd, 1.7, SLAB.face);
+  g.dot(Hc[0] + 5.2, Hc[1] + 2.4 + hd, '#0c0b0b');
+  for (let k = 0; k < 2; k++) { const c = [Hc[0] - 1.6 + k * 0.6, Hc[1] - 1.2], R0 = 3.6 - k * 0.5; for (let i = 0; i < 26; i++) { const a = -0.6 + i * 0.42, r = R0 * (1 - i / 34), x = c[0] + Math.cos(a) * r, y = c[1] + Math.sin(a) * r * 0.9; g.ell(x, y, 1.0 - i * 0.02, 0.9 - i * 0.02, SLAB.horn); if (i % 3 === 0) g.dot(x, y, SLAB.horn[1]); } }      // two turns of pale ridged horn, curling in over the eye
+  if (!p.blindSide) g.dot(Hc[0] + 1.6, Hc[1] + 0.2, SLAB.eye);
+  if (p.graze) for (let i = 0; i < 5; i++) g.hair(Hc[0] + 4 + i * 0.5, gy, Hc[0] + 4.4 + i * 0.5, gy - 2, '#6e7258', true);      // the heather it is tearing at
+  return g;
+}
+function slabStand(t, ready) { const b = Math.sin(t * Math.PI * 2); return ready ? { ...SFB, bob: b * 0.2, head: -0.15, aF: -0.05, aH: 0.1 } : { ...SFB, bob: b * 0.15, graze: 1, swing: 0.1 * b }; }      // grazing; roused, the head comes up
+function slabWalk(t) { const L = (ph) => { const a = (t + ph) * Math.PI * 2; return [0.36 * Math.sin(a), Math.max(0, Math.cos(a)) * 0.7]; }; const [aF, bF] = L(0), [aFf, bFf] = L(0.5), [aH, bH] = L(0.5), [aHf, bHf] = L(0);
+  return { ...SFB, aF, bF, aFf, bFf, aH, bH, aHf, bHf, bob: -Math.abs(Math.sin(t * Math.PI * 2)) * 0.6, swing: t, head: 0.1 }; }      // the slabs swing and clack as it goes
+function slabAttack(t) { const r = slabStand(0, true); return between([r, { ...r, head: 0.6, lean: -1, aH: 0.4, aHf: 0.4, bH: 0.4 }, { ...r, dx: 8, head: 0.55, lean: 1, swing: 0.5, aF: 0.5, aFf: 0.4, aH: -0.4 }, { ...r, dx: 10, head: 0.1, swing: 0.8 }, { ...r, dx: 6 }, r], t); }      // head down, and the charge: it hits with the horns' boss
+function slabHurt(t) { const r = slabStand(0, true); return between([r, { ...r, dx: -3, head: -0.4, swing: 0.6 }, { ...r, dx: -1 }, r], t); }
+function slabFall(t) { const r = slabStand(0, true), d = { ...r, down: 1, head: 0.9, swing: 0 }; return between([r, { ...r, dx: -2, head: -0.3 }, { ...d, down: 0.5 }, d, d], t); }
+
 // one strip per figure. ANIM gives [first frame, count] for each movement.
-// the kinds drawn in sittings 69 and 70: each has its own figure and its six movements, 116 frames
-const NEW_KINDS = { boar: { fig: boarFig, stand: boarStand, walk: boarWalk, attack: boarAttack, hurt: boarHurt, fall: boarFall, fw: 192, fh: 176 }, rook: { fig: rookFig, stand: rookStand, walk: rookWalk, attack: rookAttack, hurt: rookHurt, fall: rookFall, fw: 96, fh: 80 }, fluecowl: { fig: cowlFig, stand: cowlStand, walk: cowlWalk, attack: cowlAttack, hurt: cowlHurt, fall: cowlFall, fw: 192, fh: 176 }, sinkbreath: { fig: sinkFig, stand: sinkStand, walk: sinkWalk, attack: sinkAttack, hurt: sinkHurt, fall: sinkFall, fw: 192, fh: 176 } };
+// the kinds drawn in sittings 69 to 71: each has its own figure and its six movements, 116 frames
+const NEW_KINDS = { boar: { fig: boarFig, stand: boarStand, walk: boarWalk, attack: boarAttack, hurt: boarHurt, fall: boarFall, fw: 192, fh: 176 }, rook: { fig: rookFig, stand: rookStand, walk: rookWalk, attack: rookAttack, hurt: rookHurt, fall: rookFall, fw: 96, fh: 80 }, fluecowl: { fig: cowlFig, stand: cowlStand, walk: cowlWalk, attack: cowlAttack, hurt: cowlHurt, fall: cowlFall, fw: 192, fh: 176 }, sinkbreath: { fig: sinkFig, stand: sinkStand, walk: sinkWalk, attack: sinkAttack, hurt: sinkHurt, fall: sinkFall, fw: 192, fh: 176 }, clapperhang: { fig: clapFig, stand: clapStand, walk: clapWalk, attack: clapAttack, hurt: clapHurt, fall: clapFall, fw: 192, fh: 176 }, slabfleece: { fig: slabFig, stand: slabStand, walk: slabWalk, attack: slabAttack, hurt: slabHurt, fall: slabFall, fw: 192, fh: 176 } };
 export const ANIM = { idle: [0, 16], ready: [16, 16], walk: [32, 22], attack: [54, 20], hurt: [74, 18], fall: [92, 24] }, FRAMES = 116, SHEET_COLS = 16, SHEET_ROWS = 8;
 export function sheet(kind) {
   const NEW3 = NEW_KINDS[kind] || null, isDog = kind === 'greymaw', isTroll = kind === 'troll', isCrw = kind === 'crawler', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind === 'lew-bare' ? 'lew' : kind; BARE = kind === 'lew-bare'; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = NEW3 ? NEW3.fw : isTroll ? 256 : isOrk ? 224 : 192, fh = NEW3 ? NEW3.fh : isTroll ? 208 : isOrk ? 200 : 176;
