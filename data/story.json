@@ -1,0 +1,4245 @@
+{
+ "made": "tools/gen_story.js",
+ "status": "Gathered from the 28 area books. Part One is the novel's road (approved, O31). Part Two's acts and endings are the lore's; its beats are the books', approved or not as each book is.",
+ "counts": {
+  "books": 28,
+  "winter_beats": 33,
+  "chapters": 31,
+  "thaw_beats": 130,
+  "winter_choices": 13,
+  "thaw_choices": 76,
+  "quests": 358
+ },
+ "part_one": [
+  {
+   "chapter": 0,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W0",
+   "title": "The Squall",
+   "at": [
+    "causeway-3"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Merrick Thwaite"
+   ],
+   "what": "The tutorial. The night the tower fell: Rafe and Merrick hold the guardroom passage, Front and Second, with Stott at the stair door behind them. It teaches the passage rule, the two-rank drill and a retreat, and ends on the question the game never settles: was the order given. (Novel, second draft, prologue.)",
+   "party": "Rafe, Merrick"
+  },
+  {
+   "chapter": 1,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W1",
+   "title": "The Outside Fire",
+   "at": [
+    "z3-10",
+    "watchhouse-2"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Merrick Thwaite"
+   ],
+   "what": "A greymaw pack paces the two across the south wet to the fire. (Novel, chapter 1.)",
+   "party": "Rafe, Merrick",
+   "tell": "One comes in low with its tail down. It is not tame.",
+   "counter": "Do not whistle. Keep moving to the fire.",
+   "cost": "Merrick's left forearm.",
+   "finds": "The Outside Fire; the three-paces rule for coughers."
+  },
+  {
+   "chapter": 2,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W2",
+   "title": "In the passage, thrust",
+   "at": [
+    "watchhouse-4",
+    "watchhouse-5"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Merrick Thwaite",
+    "Edda Wray"
+   ],
+   "what": "Goblins hold the Watchhouse passage and hall. (Novel, chapter 2.)",
+   "party": "Rafe, Merrick",
+   "tell": "They wait for a turned back and go for a hand or an ankle.",
+   "counter": "Hold the passage; Merrick strikes over Rafe's shoulder.",
+   "cost": "A shiv through Rafe's left forearm.",
+   "finds": "Edda freed from the hall post. The drain found, not shut."
+  },
+  {
+   "chapter": 3,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W3",
+   "title": "The drain",
+   "at": [
+    "watchhouse-6",
+    "watchhouse-3"
+   ],
+   "who": [
+    "Lew Ashby",
+    "Margery Reeve",
+    "Edda Wray"
+   ],
+   "what": "A goblin swarm comes up the hearth drain and out of the yard ditch at once. Margery speaks the ward: the first working. (Novel, chapter 3.)",
+   "party": "Rafe, Merrick, Edda, Lew",
+   "tell": "The salt line darkens before the ward fails.",
+   "counter": "Stone the drain from above; Edda drives the last stones.",
+   "cost": "Lew Ashby. Sixty pinches of salt. A cord of wood.",
+   "finds": "The fence-maul. Lew's axe."
+  },
+  {
+   "chapter": 4,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W4",
+   "title": "Winna's pot",
+   "at": [
+    "watchhouse-10",
+    "z3-8"
+   ],
+   "who": [
+    "Winna"
+   ],
+   "what": "The fen ogre at the Long Stable. It is not killed. (Novel, chapter 4.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "Its head goes down between its shoulders, then a charge it cannot steer.",
+   "counter": "Put stone piers between you and it; make it bring a pier down on itself.",
+   "cost": "Merrick's bill shaft; three or four of his ribs.",
+   "finds": "The pot. T. Gale's helmet. The fog-calls."
+  },
+  {
+   "chapter": 5,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W5",
+   "title": "Three names",
+   "at": [
+    "watchhouse-8",
+    "watchhouse-7"
+   ],
+   "who": [
+    "Rafe Sedley"
+   ],
+   "what": "Four walking dead at the Drowned Graves. Rafe speaks the naming into a west wind: the second working. (Novel, chapter 5.) Three are the atlas's Unnamed, one per stone, and Rafe names them, as the chapter's title says. The fourth has no stone here, so it has no name to say; the west wind lays it down, as the party sheet's tell allows: they stand until a name is said or a wind comes. (Claude's decision, 2026-12-14, at the owner's word; new.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "They stand until a name is said or a wind comes.",
+   "counter": "The naming, said aloud. A wrong name does nothing.",
+   "cost": "Rafe shakes for an hour. Merrick's cough turns wet.",
+   "finds": "The short re-hafted bill."
+  },
+  {
+   "chapter": 6,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W6",
+   "title": "The dry ways",
+   "at": [
+    "low-harrow-d3",
+    "low-harrow-d5"
+   ],
+   "who": [
+    "Edda Wray"
+   ],
+   "what": "A harrow eel in the passing, and an ork sentry on the wall. Edda leads the party round by her own stakes. (Novel, chapter 6.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "The water bulges before it takes a leg.",
+   "counter": "Cut by feel, keep silent; cough under water.",
+   "cost": "Merrick's calf, ringed with holes; a boot.",
+   "finds": "The way round the ork wall. The Cold Passing secret."
+  },
+  {
+   "chapter": 7,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W7",
+   "title": "The gap",
+   "at": [
+    "causeway-1",
+    "z3-22"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Merrick Thwaite",
+    "Edda Wray"
+   ],
+   "what": "The Causeway pack and its old leader, fought in a cinder-squall with salt as the lure. (Novel, chapter 7; six orks in the second draft.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "Cleavers come in file; a shield ork goes round behind.",
+   "counter": "The Hang: Rafe on the shield rim, the bill to the throat, the maul to the skull.",
+   "cost": "Merrick's left shoulder; Edda's arm; the last of Joan's salt.",
+   "finds": "Seven sacks of salt. Crown mail. The roster slate."
+  },
+  {
+   "chapter": 8,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W8",
+   "title": "The tower",
+   "at": [
+    "causeway-3",
+    "causeway-2"
+   ],
+   "who": [
+    "Agnes Kemble"
+   ],
+   "what": "Two orks in the tower, and the Watch's dead fruited in the guardroom. Kemble is not there. (Novel, chapter 8.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "An ork above you on a stair has the height.",
+   "counter": "Stab up under the kneecap and roll; burn the spored room.",
+   "cost": "Merrick breathes the grey. Forty sacks of salt, if they are burned.",
+   "finds": "A Watch round shield. Stott's knife. The bell's tongue."
+  },
+  {
+   "chapter": 9,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W9",
+   "title": "The road opens",
+   "at": [
+    "causeway-5"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Merrick Thwaite",
+    "Edda Wray"
+   ],
+   "what": "Greymaw on a wagon crew, and a whistle from the reeds. (Novel, chapter 9.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "Two notes, and the dogs turn toward it.",
+   "counter": "Cut the traces; get the boy out from under the bed.",
+   "cost": "A coughing family voted out.",
+   "finds": "The first Bright Hour. Six heat-stones. The errand north for lime."
+  },
+  {
+   "chapter": 10,
+   "zone": "z2",
+   "zone_name": "Z2, the Bell Road country",
+   "id": "W10",
+   "title": "Lime",
+   "at": [
+    "split-kiln-5",
+    "split-kiln-1"
+   ],
+   "who": [
+    "Madge Furlow"
+   ],
+   "what": "The blind quarry-troll over the chalk cut. Rafe and Edda go; Merrick is kept back from the lime. Two notes call a dog off Merrick's hand at the kiln, and a yellow Greymaw dog with one white foot comes to it. (Novel, chapter 10.)",
+   "party": "Rafe, Edda",
+   "tell": "Ears turn before it moves. It goes to the last sound.",
+   "counter": "Walk barefoot; throw a stone to move it; lead it to the lime sump.",
+   "cost": "Four of Rafe's left ribs; the Watch shield.",
+   "finds": "Half a cart of lime. Enough for one ground."
+  },
+  {
+   "chapter": 11,
+   "zone": "z2",
+   "zone_name": "Z2, the Bell Road country",
+   "id": "W11",
+   "title": "The Last Gardens",
+   "at": [
+    "last-gardens-1",
+    "halwen-house-12"
+   ],
+   "who": [
+    "Bren Tal"
+   ],
+   "what": "A starving boy with a table knife in the dark of Halwen's service passage. He wears an old Halwen livery coat that was never his, and he is not one of the Remnant. (Novel, chapter 11.)",
+   "party": "Rafe",
+   "tell": "None. He wants the boots.",
+   "counter": "There is no good counter. This one is a choice.",
+   "cost": "Rafe kills a child nobody will name.",
+   "finds": "Clean linen. The Gardens' gate."
+  },
+  {
+   "chapter": 12,
+   "zone": "z2",
+   "zone_name": "Z2, the Bell Road country",
+   "id": "W12",
+   "title": "The culvert",
+   "at": [
+    "halwen-house-13",
+    "halwen-house-14"
+   ],
+   "who": [
+    "Sella Morn"
+   ],
+   "what": "Goblins digging at the cistern seam. Merrick cannot fit; Rafe and Edda go in. The joint act Floor and Roof is first used here. (Novel, chapter 12.)",
+   "party": "Rafe, Edda",
+   "tell": "Eyes shine back the lamp; they come along the pipe one at a time.",
+   "counter": "Floor and Roof: Rafe prone with the point, Edda ramming the cudgel over his back.",
+   "cost": "Rafe's cheek opened eye to ear; Edda's calf bitten.",
+   "finds": "Shared water points. White linen for Merrick's arm."
+  },
+  {
+   "chapter": 13,
+   "zone": "z2",
+   "zone_name": "Z2, the Bell Road country",
+   "id": "W13",
+   "title": "The Kin",
+   "at": [
+    "halwen-house-15"
+   ],
+   "who": [
+    "Hesh Split-Lip",
+    "Jude Marle"
+   ],
+   "what": "The Gutter Kin's trench at night, wired at ankle and throat height. Edda reads the wires. Rafe uses Let it come on the charging hand. (Novel, chapter 13.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "Wires at ankle height; they do not shout.",
+   "counter": "Read the terms aloud twice and keep to them.",
+   "cost": "Jude Marle, a hired road hand. Rafe's welcome above the yard.",
+   "finds": "The Kin agree to go if all six go."
+  },
+  {
+   "chapter": 14,
+   "zone": "z2",
+   "zone_name": "Z2, the Bell Road country",
+   "id": "W14",
+   "title": "The approved load",
+   "at": [
+    "z2-39",
+    "charcoal-lodge-3"
+   ],
+   "who": [
+    "Sere",
+    "Hesh Split-Lip",
+    "Rauth Kell",
+    "Tern Roke",
+    "Brik"
+   ],
+   "what": "Escorting the Kin's move down the lower track, with the Grey Lash's frame. Rauth Kell lifts the child's bundle. Edda's Set is first used here. After Sere's death a whistle sounds, and Hesh charges Rafe: 'Find him, Watch.' (Novel, chapter 14.)",
+   "party": "Rafe, Merrick, Edda, escorting",
+   "tell": "They take the one who drops the load and runs wide.",
+   "counter": "Keep the frame together; nobody runs.",
+   "cost": "Sere.",
+   "finds": "The second Bright Hour. Five reach the lodge."
+  },
+  {
+   "chapter": 15,
+   "zone": "z2",
+   "zone_name": "Z2, the Bell Road country",
+   "id": "W15",
+   "title": "The third arch",
+   "at": [
+    "z2-14",
+    "roofed-mile-6"
+   ],
+   "who": [],
+   "what": "The thing in the roof of the Roofed Mile. It is driven off, not killed, and never named. (Novel, chapter 15.) The same chapter has the Old Charcoal Lodge serving five bowls for six after Brik comes back, and a bell code scratched in Edrin's gutter lead.",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "Grit sifts down; a dragging sound overhead. It comes to a cough.",
+   "counter": "Quicklime in the face, then lamp oil and fire.",
+   "cost": "Merrick's back raked in four furrows; the lamp.",
+   "finds": "The road north open. The first of the crust."
+  },
+  {
+   "chapter": 16,
+   "zone": "z2",
+   "zone_name": "Z2, the Bell Road country",
+   "id": "W16",
+   "title": "The Fold",
+   "at": [
+    "saint-veys-fold-5",
+    "saint-veys-fold-2"
+   ],
+   "who": [
+    "Brother Coll Hathe",
+    "Harne",
+    "Dack",
+    "Aldith"
+   ],
+   "what": "The ork den in the Fold's rear range. The Crab is first used here. Coll Hathe carries one stone. (Novel, chapter 16.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "The den goes quiet before you see it.",
+   "counter": "Refuse the raid; fight back to back in the corridor only to bring men out; wall the court instead.",
+   "cost": "The priest's man Harne; Dack's arm.",
+   "finds": "Hewer's lamp with its wick cut. The court walled."
+  },
+  {
+   "chapter": 17,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W17",
+   "title": "The bargain",
+   "at": [
+    "watchhouse-4"
+   ],
+   "who": [
+    "Gil Rudd",
+    "Corwen Dole, the Doleman"
+   ],
+   "what": "The band at the door on the longest night. Gil holds it open. (Novel, chapter 17.)",
+   "party": "Rafe, Merrick, Edda, Gil",
+   "tell": "The talker keeps talking while others go round.",
+   "counter": "Hold the passage.",
+   "cost": "Gil Rudd. The house's trust in Edda.",
+   "finds": "Gil's bench. The truth about the Cold Passing salt."
+  },
+  {
+   "chapter": 18,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W18",
+   "title": "The Drowned Lantern",
+   "at": [
+    "drowned-lantern-7",
+    "drowned-lantern-3"
+   ],
+   "who": [
+    "Osgar",
+    "Edda Wray"
+   ],
+   "what": "Osgar in the brew-cellar, and an eel. (Novel, chapter 18.)",
+   "party": "Rafe, Edda",
+   "tell": "The carter's hitch draws tighter as the load shifts.",
+   "counter": "Use the rope against the man who tied it.",
+   "cost": "Two fingers of Rafe's left hand.",
+   "finds": "Dole's tally wall. Edda's share. The healer's needles."
+  },
+  {
+   "chapter": 19,
+   "zone": "z4",
+   "zone_name": "Z4, the Blackfen: the drowned middle, west and south",
+   "id": "W19",
+   "title": "The letters",
+   "at": [
+    "z4-37",
+    "z4-39"
+   ],
+   "who": [
+    "Rauth Kell",
+    "Perrin Holt",
+    "Edda Wray"
+   ],
+   "what": "Rauth Kell and two hired road hands come after the letters on the dry ways. The party fights on ground Edda knows. (Novel, chapter 19. The novel's white stake and its bend are not yet a place on the sheet; they are set here at the first junction as a proposal.)",
+   "party": "Rafe, Merrick, Edda, Perrin",
+   "tell": "A short flat spear cast to stop the carrier, not to kill.",
+   "counter": "Fight on ground Edda knows; let the bog take the pursuit.",
+   "cost": "A spear through Perrin's thigh.",
+   "finds": "Three letters and four painted elevations get out."
+  },
+  {
+   "chapter": 20,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W20",
+   "title": "The crossing",
+   "at": [
+    "causeway-5"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Merrick Thwaite",
+    "Edda Wray"
+   ],
+   "what": "Forty orks cross the Causeway in a Dead Calm, going south. The old white-eyed ork with the long shield is last in the file, and looks at the reeds, and goes on. (Novel, chapter 20.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "None. They are not hunting.",
+   "counter": "Lie in the reeds. Do not cough.",
+   "cost": "Merrick nearly smothered.",
+   "finds": "The knowledge that the orks are going south."
+  },
+  {
+   "chapter": 21,
+   "zone": "z5",
+   "zone_name": "Z5, the Salt Trace and the Downs",
+   "id": "W21",
+   "title": "Pim",
+   "at": [
+    "salt-trace-4",
+    "salt-trace-5"
+   ],
+   "who": [
+    "Pim Haddow",
+    "Ned Parr",
+    "Merrick Thwaite"
+   ],
+   "what": "Pim Haddow in the lookout he cut at the White Trees, alive and dying of a wound gone bad. He says Kemble gave the order, and that the bell never rang that night; Rafe remembers it ringing, and it is left open. Across water, the whistler makes the Watch's sign for HOLD to Pim. (Novel, chapter 21.)",
+   "party": "Rafe, Merrick, Edda, Pim",
+   "tell": "They circle the tree with the cut steps.",
+   "counter": "Fight from the lookout; keep the wounded man up.",
+   "cost": "Rafe's forearm bitten again. Pim Haddow, of an old bite.",
+   "finds": "The muster book's truth, as far as Pim knew it."
+  },
+  {
+   "chapter": 22,
+   "zone": "z2",
+   "zone_name": "Z2, the Bell Road country",
+   "id": "W22",
+   "title": "The north road goes quiet",
+   "at": [
+    "z2-6",
+    "bell-tender-3"
+   ],
+   "who": [
+    "Old Edrin"
+   ],
+   "what": "Ork packs come south down the road in silence, and Old Edrin's runner carries the sentence to the Watchhouse: 'The north road is going quiet.' (Novel, chapter 22, and the novel plan.)"
+  },
+  {
+   "chapter": 22,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W22",
+   "title": "The north road goes quiet",
+   "at": [
+    "watchhouse-4",
+    "watchhouse-5"
+   ],
+   "who": [
+    "Margery Reeve",
+    "Joan Tallis"
+   ],
+   "what": "A hundred orks at the Watchhouse: a defence over several waves. The ward is spoken a second time. (Novel, chapter 22.)",
+   "party": "Rafe, Merrick, Edda, the house",
+   "tell": "They climb the roof where the planks are weak. They light no fires.",
+   "counter": "Two ranks in the passage; salt thrown as a lure.",
+   "cost": "Dunn, Ansel, Bryce. The door. The last salt.",
+   "finds": "A Watch shield. The errand north with the handcart."
+  },
+  {
+   "chapter": 23,
+   "zone": "z1",
+   "zone_name": "Z1, the highland edge and the ledge",
+   "id": "W23",
+   "title": "Take nothing you cannot carry",
+   "at": [
+    "coldbarrow-4",
+    "coldbarrow-5",
+    "coldbarrow-2"
+   ],
+   "who": [
+    "Oram, the widow"
+   ],
+   "what": "Coldbarrow, after the Bent Span (Z2). Goblins among the slaughter hooks. The hoist and chain are chosen over the shutters and food. (Novel, chapter 23.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "Hooks chime before anything moves.",
+   "counter": "Edda calls the ground; burn the drain with lamp oil.",
+   "cost": "The chapter's costs, across the Span and Coldbarrow: Lew's axe; the rope; the handcart; the remnant's oil.",
+   "finds": "The Coldbarrow hoist (four quarters) and chain (eleven stone)."
+  },
+  {
+   "chapter": 23,
+   "zone": "z2",
+   "zone_name": "Z2, the Bell Road country",
+   "id": "W23",
+   "title": "Take nothing you cannot carry",
+   "at": [
+    "bent-span-6",
+    "bent-span-2"
+   ],
+   "who": [
+    "Royce Aske",
+    "Ivett Aske",
+    "Arn Aske",
+    "Gilda Aske"
+   ],
+   "what": "The falling bank at the Bent Span, on the way north to Coldbarrow. Edda calls the ground. (Novel, chapter 23; Coldbarrow's half is the Z1 book's.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "Not given for the Span; the chapter's other tell is Coldbarrow's (hooks chime before anything moves).",
+   "counter": "Edda calls the ground.",
+   "cost": "The chapter's costs, across the Span and Coldbarrow: Lew's axe; the rope; the handcart; the remnant's oil.",
+   "finds": "The way north."
+  },
+  {
+   "chapter": 24,
+   "zone": "z7",
+   "zone_name": "Z7, the Citadels and the north",
+   "id": "W24",
+   "title": "The hammers",
+   "at": [
+    "greystair-9",
+    "greystair-5"
+   ],
+   "who": [
+    "Tobin Crane",
+    "Aud",
+    "Nessa Lowde"
+   ],
+   "what": "Greystair and the Bloomery Company; Aud has come down to beg them to stop. The furnace night: two trolls. The bellows lure is first used here. (Novel, chapter 24.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "They come to the hammers, then to a child's cry.",
+   "counter": "Draw one onto the planks over the breathing hollow; be silent for the other.",
+   "cost": "Nessa Lowde.",
+   "finds": "The furnace worked only under weather. The listener's slate."
+  },
+  {
+   "chapter": 25,
+   "zone": "z1",
+   "zone_name": "Z1, the highland edge and the ledge",
+   "id": "W25",
+   "title": "The venting slopes",
+   "at": [
+    "z1-6",
+    "venting-slopes-1",
+    "z1-17"
+   ],
+   "who": [],
+   "what": "The slopes in bloom; the brass tags; blooms that were Tobin's people, six in the fourth hollow; the ogre; Kell Tor's tarn lights; Merrick picks a primrose for Rafe, and says his last spoken words, 'Look at that.' Edda cuts his jack open at the lacing. (Novel, chapter 25.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "Blooms turn slowly to sound. The ogre charges a sound and cannot steer.",
+   "counter": "Fire on a spear's length, only for the ones on the path. Bait the ogre into a heap that is really stone. Do not kill it.",
+   "cost": "Most of the torch fuel. Rafe's old wound opened for good. Merrick's fever.",
+   "finds": "Sixty brass tags. Merrick's last spoken words."
+  },
+  {
+   "chapter": 26,
+   "zone": "z7",
+   "zone_name": "Z7, the Citadels and the north",
+   "id": "W26",
+   "title": "The Quiet",
+   "at": [
+    "z7-82",
+    "low-galleries-10",
+    "low-galleries-2"
+   ],
+   "who": [
+    "Aud"
+   ],
+   "what": "Aud meets them at the foot of the scarp, at a crack hung with three leather curtains beside a shut iron postern: a second listeners' entrance the atlas does not have, now on the map as place 82 (O33). The troll pair in the long drift, in a Dead Calm: a boss that is never fought. (Novel, chapter 26.)",
+   "party": "Rafe, Merrick, Edda, Aud",
+   "tell": "Ears open to their full width and turn.",
+   "counter": "Walk flat-footed; a thrown stone moves one; make no sound at all.",
+   "cost": "A listener boy. The chill.",
+   "finds": "The third working: cold light. The hand-sign look."
+  },
+  {
+   "chapter": 27,
+   "zone": "z7",
+   "zone_name": "Z7, the Citadels and the north",
+   "id": "W27",
+   "title": "The Slagcrown",
+   "at": [
+    "slagcrown-8",
+    "slagcrown-9",
+    "slagcrown-12"
+   ],
+   "who": [
+    "Dunstan Kerr",
+    "Edric Voss"
+   ],
+   "what": "Across the hall, down the pit stair, Kerr's party found dead at the drift-head; back up, where Rafe tries to wall the stair arch with benches and the pack of eleven comes out from under Vane's tables. The Seam Roll: 'did not answer', and the tags find their names. Rafe gives Aud tag 412. (Novel, chapter 27.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "They wait under the boards until the party splits. Shield raps signal the pack.",
+   "counter": "Fight in the aisles between the tables; ring a slag-iron pillar to freeze them for one turn.",
+   "cost": "Edda's thigh, to the bone: she does not walk again in the book. The Watch shield, split.",
+   "finds": "The Seam Roll. The tags matched to names. Kerr's tag."
+  },
+  {
+   "chapter": 28,
+   "zone": "z7",
+   "zone_name": "Z7, the Citadels and the north",
+   "id": "W28",
+   "title": "The Weight Gate",
+   "at": [
+    "slagcrown-13",
+    "black-seam-2"
+   ],
+   "who": [
+    "Merrick Thwaite"
+   ],
+   "what": "The three accounts of the gate's purpose; the trip set below the gate, which can only be dropped from the wrong side. Aud walks Rafe down to look at the breach: he sees the wall, five steps and the breath, and goes no further. Eight listeners haul; four refuse. Merrick, not knowing Rafe, fights him on the scaffold. The last course is hung. (Novel, chapter 28.)",
+   "party": "Rafe, Merrick, eight listeners",
+   "tell": "Rafe knows every move in order: hook, butt, long thrust, and the right shoulder drops before a swing.",
+   "counter": "Guard only. Never strike. It ends when something in the rigging needs his hands.",
+   "cost": "Rafe's side, bleeding for the rest of the book.",
+   "finds": "The last course hung. The gate ready."
+  },
+  {
+   "chapter": 29,
+   "zone": "z7",
+   "zone_name": "Z7, the Citadels and the north",
+   "id": "W29",
+   "title": "The Mouth",
+   "at": [
+    "black-seam-2",
+    "slagcrown-12"
+   ],
+   "who": [
+    "Merrick Thwaite",
+    "Aud",
+    "Edda Wray"
+   ],
+   "what": "Dead Calm. Drawing the props; orks from above, white goblins from below. The old white-eyed ork arrives with Edda's stake already in its shoulder and is held on the sill by the Hang while Merrick, back for a few breaths, signs IN THE PASSAGE, THRUST and GO, and strikes the key from below. One knock. (Novel, chapter 29.)",
+   "party": "Rafe, Merrick, Aud, eight listeners; Edda alone above",
+   "tell": "Each prop drawn is a map-wide alarm.",
+   "counter": "Hold the drift below the gate with point and bill while the props come out. Someone must strike the key from the wrong side.",
+   "cost": "Merrick. The Black Seam. The listeners' dead.",
+   "finds": "The gate shut. The breath stopped."
+  },
+  {
+   "chapter": 30,
+   "zone": "z3",
+   "zone_name": "Z3, the Watchhouse and the Causeway",
+   "id": "W30",
+   "title": "The thaw",
+   "at": [
+    "watchhouse-4"
+   ],
+   "who": [
+    "Rafe Sedley",
+    "Col Wray"
+   ],
+   "what": "Three of the band's hard men at the door. Rafe holds it alone, and the boy turns on them from behind. Then the book, and the muster. (Novel, chapter 30.)",
+   "party": "Rafe alone, then Col",
+   "tell": "The talker keeps talking while others go round.",
+   "counter": "Hold the passage alone with the point.",
+   "cost": "The heat-stones for good.",
+   "finds": "The third Bright Hour. The muster book's last lines."
+  }
+ ],
+ "part_two": [
+  {
+   "id": "prologue",
+   "name": "Prologue: the ledge",
+   "lore": "The first week of the thaw, S.30. The game opens on the ledge in the painting, and the first thing it asks is to look.",
+   "beats": [
+    {
+     "zone": "z1",
+     "zone_name": "Z1, the highland edge and the ledge",
+     "id": "T1",
+     "title": "The view",
+     "at": [
+      "z1-1"
+     ],
+     "who": [],
+     "what": "The lore's own prologue (The Long Account, step 1). The first week of the thaw, S.30. The players stand on frosted rock at the highland edge and the first thing the game asks of them is to look: the coal sun, the Slagcrown beneath it, the venting fires, a teal hollow below. No prompt appears until every player has looked at the Citadel; anyone who has not is nudged by the line Look west."
+    },
+    {
+     "zone": "z1",
+     "zone_name": "Z1, the highland edge and the ledge",
+     "id": "T2",
+     "title": "The errand",
+     "at": [
+      "z1-1"
+     ],
+     "who": [],
+     "what": "The lore's prologue, step 2. Gytha Marrin has sent them north for one of the four who came back. Marget Sayle's bothy is under the ledge. With no choices made, the two on the ledge are an old Watch deserter with a glim-marked blade (not Rafe Sedley) and a young causeway carter with a spear and the company's shield."
+    },
+    {
+     "zone": "z1",
+     "zone_name": "Z1, the highland edge and the ledge",
+     "id": "T3",
+     "title": "The way down",
+     "at": [
+      "z1-3",
+      "z1-1"
+     ],
+     "who": [],
+     "what": "The lore's prologue, step 3. Hoarfrost footing. Cold light beside a lantern, if anyone has the working. One walking bloom in the teal hollow, which the path skirts. It teaches distance and wind, not fighting."
+    },
+    {
+     "zone": "z1",
+     "zone_name": "Z1, the highland edge and the ledge",
+     "id": "T4",
+     "title": "The asking",
+     "at": [
+      "z1-2"
+     ],
+     "who": [
+      "Marget Sayle"
+     ],
+     "what": "The lore's prologue, step 4. Marget does not want to come. What the players promise her is the first entry in the Account, with a name on it."
+    },
+    {
+     "zone": "z1",
+     "zone_name": "Z1, the highland edge and the ledge",
+     "id": "T5",
+     "title": "The carry",
+     "at": [
+      "z1-3",
+      "z1-1"
+     ],
+     "who": [
+      "Marget Sayle"
+     ],
+     "what": "The lore's prologue, step 5. She cannot manage the ledge path. Getting her up it is the first two-person load."
+    },
+    {
+     "zone": "z1",
+     "zone_name": "Z1, the highland edge and the ledge",
+     "id": "T6",
+     "title": "The look back",
+     "at": [
+      "z1-1"
+     ],
+     "who": [
+      "Marget Sayle"
+     ],
+     "what": "The lore's prologue, step 6. At the top she turns and looks at the Slagcrown once, and says nothing. The title comes up: THE LONG ACCOUNT. The walk south down the Bell Road, across the fen and down the Salt Trace is the first leg on the Chart."
+    },
+    {
+     "zone": "z1",
+     "zone_name": "Z1, the highland edge and the ledge",
+     "id": "T7",
+     "title": "SOUTH",
+     "at": [
+      "coldbarrow-7",
+      "coldbarrow-6"
+     ],
+     "who": [
+      "Oram, the widow"
+     ],
+     "what": "New placement. Carrying Marget south, the company comes down through Coldbarrow, where the last five hold the store, and reads the painted words inside the north gate."
+    }
+   ]
+  },
+  {
+   "id": "walk",
+   "name": "The walk south",
+   "lore": "The first leg on the Chart: down the Bell Road, across the fen and down the Salt Trace. It teaches days, food and weather. Every place on it is the world the Seal left.",
+   "beats": [
+    {
+     "zone": "z2",
+     "zone_name": "Z2, the Bell Road country",
+     "id": "T1",
+     "title": "Down from the ledge",
+     "at": [
+      "z2-1",
+      "bent-span-2"
+     ],
+     "who": [
+      "Royce Aske",
+      "Ivett Aske",
+      "Arn Aske",
+      "Gilda Aske"
+     ],
+     "what": "New placement. A company coming south from the ledge reaches the Bell Road at Coldbarrow's south road and the Bent Span, where the Aske household asks its price."
+    },
+    {
+     "zone": "z2",
+     "zone_name": "Z2, the Bell Road country",
+     "id": "T2",
+     "title": "A surveyor on the upper road",
+     "at": [
+      "bell-road--",
+      "z2-62"
+     ],
+     "who": [
+      "Marda Cale"
+     ],
+     "what": "New. The report went south, and the lore says Lady Maudren's surveyor is then on the upper road by spring. Where he is now, and who has seen him, is not written. The Grey Lash may have been asked to haul for him; that is new and for the owner."
+    },
+    {
+     "zone": "z2",
+     "zone_name": "Z2, the Bell Road country",
+     "id": "T3",
+     "title": "Halwen after the Kin",
+     "at": [
+      "halwen-house-3",
+      "halwen-house-15"
+     ],
+     "who": [
+      "Oren Vale, Serjeant",
+      "Dema Rusk"
+     ],
+     "what": "New. The glasshouse range is empty of the Kin. The Remnant and the Garden Hands share the water at agreed points. What Lady Maudren sends up the road in spring follows from the report, and is not yet written."
+    },
+    {
+     "zone": "z2",
+     "zone_name": "Z2, the Bell Road country",
+     "id": "T4",
+     "title": "Five bowls",
+     "at": [
+      "charcoal-lodge-3"
+     ],
+     "who": [
+      "Hesh Split-Lip"
+     ],
+     "what": "New. The Kin at the Old Charcoal Lodge, five of the six. Hesh asks whether the Watch found him. The warning book says 'Not answered'."
+    },
+    {
+     "zone": "z2",
+     "zone_name": "Z2, the Bell Road country",
+     "id": "T5",
+     "title": "The felt",
+     "at": [
+      "bell-tender-3"
+     ],
+     "who": [
+      "Old Edrin"
+     ],
+     "what": "New. Old Edrin and his bell, its tongue still wrapped. He will explain, at length, why not, and then perhaps once (the lore's hook)."
+    },
+    {
+     "zone": "z3",
+     "zone_name": "Z3, the Watchhouse and the Causeway",
+     "id": "T1",
+     "title": "The asking",
+     "at": [
+      "z3-10",
+      "watchhouse-4"
+     ],
+     "who": [
+      "Rafe Sedley"
+     ],
+     "what": "New. A week into the thaw the company comes down the Bell Road to the Outside Fire and asks at the door. The man on the bench is Rafe. He asks what Gil asked: how many, and who coughs."
+    },
+    {
+     "zone": "z3",
+     "zone_name": "Z3, the Watchhouse and the Causeway",
+     "id": "T2",
+     "title": "Not answered",
+     "at": [
+      "watchhouse-5"
+     ],
+     "who": [
+      "Margery Reeve"
+     ],
+     "what": "New. Margery shows the page where Hesh's charge is entered, and under it the two words. She does not ask the company to take it up. She tells them what is known and what is not."
+    },
+    {
+     "zone": "z3",
+     "zone_name": "Z3, the Watchhouse and the Causeway",
+     "id": "T3",
+     "title": "The debt in eels",
+     "at": [
+      "drowned-lantern-1",
+      "drowned-lantern-3"
+     ],
+     "who": [
+      "Joan Tallis",
+      "Corwen Dole, the Doleman"
+     ],
+     "what": "New. Joan sends the company to the Drowned Lantern to see the month's payment weighed. The band is twenty-six strong and its lookouts are on the upper floors."
+    },
+    {
+     "zone": "z3",
+     "zone_name": "Z3, the Watchhouse and the Causeway",
+     "id": "T4",
+     "title": "The yellow dog",
+     "at": [
+      "watchhouse-2"
+     ],
+     "who": [
+      "Ottor Blewitt"
+     ],
+     "what": "New. At dusk two notes come out of the reeds. The dog at the Outside Fire lifts its head and lies down again."
+    },
+    {
+     "zone": "z3",
+     "zone_name": "Z3, the Watchhouse and the Causeway",
+     "id": "T5",
+     "title": "The bill that is not on the rack",
+     "at": [
+      "causeway-3"
+     ],
+     "who": [
+      "Agnes Kemble"
+     ],
+     "what": "New. In the tower the rack has a place for a serjeant's bill and no bill in it. Nothing here says where it went."
+    },
+    {
+     "zone": "z4",
+     "zone_name": "Z4, the Blackfen: the drowned middle, west and south",
+     "id": "T1",
+     "title": "West with the names",
+     "at": [
+      "z4-1",
+      "saint-orras-steps-9"
+     ],
+     "who": [
+      "Margery Reeve",
+      "Brother Bede"
+     ],
+     "what": "New. The house writes down its dead. Margery gives the company the winter's names to carry down the Corpseway to the Register Hall, where Brother Bede cuts them."
+    },
+    {
+     "zone": "z4",
+     "zone_name": "Z4, the Blackfen: the drowned middle, west and south",
+     "id": "T2",
+     "title": "The revised register",
+     "at": [
+      "merewick-4"
+     ],
+     "who": [
+      "Mara Venn"
+     ],
+     "what": "The lore's own quest (II.l). A flood-damaged Causeway parish register from the Watchhouse's salvage lists households admitted in S.3 and later struck through as departed; an older sheet records the same households as refused. Mara Venn can read the hand and date the ink."
+    },
+    {
+     "zone": "z4",
+     "zone_name": "Z4, the Blackfen: the drowned middle, west and south",
+     "id": "T3",
+     "title": "What went south",
+     "at": [
+      "dunmere-2",
+      "nine-stakes-6"
+     ],
+     "who": [
+      "Ysolde Vey"
+     ],
+     "what": "New. The company asks at the kept roads what crossed the Causeway in the Dead Calm. What the south fen answers is not written: this beat is a question, and the story batch must answer it without opening the door on what the orks fled."
+    },
+    {
+     "zone": "z4",
+     "zone_name": "Z4, the Blackfen: the drowned middle, west and south",
+     "id": "T4",
+     "title": "A hand for the stakes",
+     "at": [
+      "stakeby-4",
+      "z4-58"
+     ],
+     "who": [
+      "Edda Wray",
+      "Stakeby's stake-hands"
+     ],
+     "what": "New. Edda will tell the way and will not walk it. The dry ways can be kept again only if a stake-hand comes back to Stakeby (lore)."
+    },
+    {
+     "zone": "z4",
+     "zone_name": "Z4, the Blackfen: the drowned middle, west and south",
+     "id": "T5",
+     "title": "Seed",
+     "at": [
+      "dunmere-11",
+      "dunmere-8"
+     ],
+     "who": [
+      "Aldous Penk"
+     ],
+     "what": "New. The house has barley on the south bank and little else. Dunmere's Granary Vault holds seed grain and is opened for those the town judges worth it."
+    },
+    {
+     "zone": "z4b",
+     "zone_name": "Z4b, the Drowned Measures",
+     "id": "T1",
+     "title": "Down the quarry branch",
+     "at": [
+      "z4b-1",
+      "z4b-31"
+     ],
+     "who": [],
+     "what": "New placement. The company comes down the quarry branch from Rook's Stair, a one-day leg on the Chart, and sees the basin's ruled rectangles showing through the water."
+    },
+    {
+     "zone": "z4b",
+     "zone_name": "Z4b, the Drowned Measures",
+     "id": "T2",
+     "title": "The boards at the Dry Table",
+     "at": [
+      "dry-table-6",
+      "dry-table-1"
+     ],
+     "who": [
+      "Ulla Renn"
+     ],
+     "what": "The lore's place, met first. The first board's warnings are free; the second board's services and debts are larger. Clients wait on the steps. A company can buy a reading, or earn one."
+    },
+    {
+     "zone": "z4b",
+     "zone_name": "Z4b, the Drowned Measures",
+     "id": "T3",
+     "title": "At dusk, a hire",
+     "at": [
+      "z4b-13",
+      "three-plots-1"
+     ],
+     "who": [
+      "Hadrin Mott",
+      "Sella Vey"
+     ],
+     "what": "The lore's own adventure, placed here: at dusk Hadrin hires the party to escort Sella to an orchard drainage opening, witness its condition and return her assessment to Milebank. A real debris obstruction is backing water toward three occupied plots."
+    },
+    {
+     "zone": "z4b",
+     "zone_name": "Z4b, the Drowned Measures",
+     "id": "T4",
+     "title": "Another parish's book",
+     "at": [
+      "z4b-10"
+     ],
+     "who": [
+      "Mara Venn"
+     ],
+     "what": "The atlas's hook, joined to the Z4 book: the drowned church's register, in a tin box in the vestry, for Mara Venn of Merewick. By boat, at low water, if you dare."
+    },
+    {
+     "zone": "z5",
+     "zone_name": "Z5, the Salt Trace and the Downs",
+     "id": "T1",
+     "title": "Out of the fen",
+     "at": [
+      "salt-trace-5",
+      "z5-2"
+     ],
+     "who": [],
+     "what": "New. South along the Trace's fen stretch to the White Trees, where Pim's lookout steps are still cut in the trunk, then out of the fen onto chalk at the last stake-marked post. The atlas's hook: in The Long Account, the Trace is the way south to Wexhaven."
+    },
+    {
+     "zone": "z5",
+     "zone_name": "Z5, the Salt Trace and the Downs",
+     "id": "T2",
+     "title": "The first chain",
+     "at": [
+      "z5-3",
+      "z5-4"
+     ],
+     "who": [],
+     "what": "New. Cleeve Grange's toll-post: its steward asks the fen's news before the toll. Against its wall, the Gate Camp, where fen people wait to be let in to work for a share."
+    },
+    {
+     "zone": "z5",
+     "zone_name": "Z5, the Salt Trace and the Downs",
+     "id": "T3",
+     "title": "Whitlow's toll",
+     "at": [
+      "z5-13",
+      "whitlow-grange-1"
+     ],
+     "who": [
+      "Ambrose Fell"
+     ],
+     "what": "New placement. Down the Trace between toll-posts, mile by mile, to Whitlow's gate of iron-bound oak. The toll takes a third of a carrier's load (atlas). Paying it, working it off, or going round by the ridge track is the player's."
+    },
+    {
+     "zone": "z5",
+     "zone_name": "Z5, the Salt Trace and the Downs",
+     "id": "T4",
+     "title": "On to Wexhaven",
+     "at": [
+      "z5-16"
+     ],
+     "who": [],
+     "what": "New. The Trace runs on south to Wexhaven: the next book."
+    }
+   ]
+  },
+  {
+   "id": "act1",
+   "name": "Act I: the Burned Quay",
+   "lore": "The thaw of S.30. The question: what does the world owe the people it shut out?",
+   "beats": [
+    {
+     "zone": "z6",
+     "zone_name": "Z6, Wexhaven and the Burned Quay",
+     "id": "T1",
+     "title": "Down the Trace",
+     "at": [
+      "z6-2",
+      "z6-3",
+      "wexhaven-1"
+     ],
+     "who": [
+      "Marget Sayle"
+     ],
+     "what": "The end of the first Chart leg: the last grange-hold's toll-post, then the first sight of the inlet, masts standing out of grey water at every angle. The upper town first: grey roofs with no smoke, every chimney broken open where a stove was pulled out."
+    },
+    {
+     "zone": "z6",
+     "zone_name": "Z6, Wexhaven and the Burned Quay",
+     "id": "T2",
+     "title": "The stove",
+     "at": [
+      "constance-1",
+      "constance-4",
+      "z6-25"
+     ],
+     "who": [],
+     "what": "The lore's Act I, 1: the first landing at Wexhaven is the drowned hull of the royal ship Constance. The company lifts her slag-iron galley stove at low water. It teaches the two-person load, the tide as a clock, and the hulk-conger.",
+     "tell": "It holds one dark space and strikes whatever enters it.",
+     "counter": "Bait it out with meat on a line, or wait for low tide.",
+     "cost": "The tide coming back; the stove's weight on a sloping, wet deck.",
+     "finds": "The stove."
+    },
+    {
+     "zone": "z6",
+     "zone_name": "Z6, Wexhaven and the Burned Quay",
+     "id": "T3",
+     "title": "The reavers",
+     "at": [
+      "z6-8",
+      "z6-31"
+     ],
+     "who": [
+      "Corvin Hale"
+     ],
+     "what": "The lore's Act I, 2: Corvin Hale's crew is stripping the upper town. The company can fight them, trade with them (they sell a chart of the harbour chains), or sail in their wake and say nothing. A reaver the company spared at Wexhaven is in Port Sable in the summer."
+    },
+    {
+     "zone": "z6",
+     "zone_name": "Z6, Wexhaven and the Burned Quay",
+     "id": "T4",
+     "title": "The barrels and the witness",
+     "at": [
+      "wexhaven-6",
+      "z6-14"
+     ],
+     "who": [
+      "Gytha Marrin",
+      "Marget Sayle"
+     ],
+     "what": "The lore's Act I, 3: Gytha's commission, with the witness now aboard. The first admissions argument: Marget is one more mouth and she is sick."
+    },
+    {
+     "zone": "z6",
+     "zone_name": "Z6, Wexhaven and the Burned Quay",
+     "id": "T5",
+     "title": "Out of the inlet",
+     "at": [
+      "wexhaven-7",
+      "z6-27"
+     ],
+     "who": [
+      "Wat Hebble"
+     ],
+     "what": "New placement. The Small Mercy off Wat Hebble's slip and out by the inlet's mouth to the first sea leg. The crossing and the Forty are the Round's books."
+    },
+    {
+     "zone": "z8a",
+     "zone_name": "Z8a, Port Sable and the Sable Shore",
+     "id": "T1",
+     "title": "The crossing",
+     "at": [
+      "slate-sea-1",
+      "z8a-1"
+     ],
+     "who": [],
+     "what": "The lore's Act I, 4: the first Dead Calm at sea. The Follower, if anyone aboard is dying. The first choice about a body."
+    },
+    {
+     "zone": "z8a",
+     "zone_name": "Z8a, Port Sable and the Sable Shore",
+     "id": "T2",
+     "title": "The Forty",
+     "at": [
+      "lazaret-1",
+      "lazaret-2"
+     ],
+     "who": [
+      "Bryde Hallam"
+     ],
+     "what": "The lore's Act I, 5: every northern hull must lie forty days at the Lazaret Rocks. The company can wait and lose a third of the summer. It can buy a clean bill with a stove plate or with receipts. Or it can run the chain at night, and be outlaws on the Sable Shore from then on."
+    },
+    {
+     "zone": "z8a",
+     "zone_name": "Z8a, Port Sable and the Sable Shore",
+     "id": "T3",
+     "title": "The chain comes down",
+     "at": [
+      "z8a-4",
+      "z8a-28",
+      "z8a-5"
+     ],
+     "who": [],
+     "what": "New placement. The chain rising out of the water at dusk, streaming weed, and the Quays: anything, for silver. Passage anywhere. The law is hard on a northerner without a clean bill."
+    }
+   ]
+  },
+  {
+   "id": "act2",
+   "name": "Act II: the Round",
+   "lore": "The short summer and the harvest, in any order. The question: who answers for a debt when the debtor has become three courts and a rumour?",
+   "beats": [
+    {
+     "zone": "z8a",
+     "zone_name": "Z8a, Port Sable and the Sable Shore",
+     "id": "T4",
+     "title": "The Exchange",
+     "at": [
+      "port-sable-4"
+     ],
+     "who": [
+      "Lucan Daw",
+      "Tamsyn Goss"
+     ],
+     "what": "The lore's Act II: at the Exchange, silver at a hundredth; enough grain to feed the fen parishes for one winter, delivered. The receipts become claims the buyers will press for land. The fen is fed, and sold. Whether to sell is the company's, and it need not be decided here."
+    },
+    {
+     "zone": "z8a",
+     "zone_name": "Z8a, Port Sable and the Sable Shore",
+     "id": "T5",
+     "title": "Up the Wendle",
+     "at": [
+      "wendlemouth-1",
+      "z8a-21"
+     ],
+     "who": [
+      "Bastien Holm"
+     ],
+     "what": "New placement. Wendlemouth, and passage up the river to Saint-Aumere: the next book."
+    },
+    {
+     "zone": "z8b",
+     "zone_name": "Z8b, Saint-Aumere and the Wendle",
+     "id": "T1",
+     "title": "Up the Wendle",
+     "at": [
+      "z8b-1",
+      "z8b-2",
+      "z8b-3",
+      "z8b-5"
+     ],
+     "who": [],
+     "what": "New placement. The river road from Wendlemouth: terraces brown with rye where vines once stood, the old wine presses idle, a gibbet at the crossroads from the Third Hunger. The first sight of what the Sour Years did."
+    },
+    {
+     "zone": "z8b",
+     "zone_name": "Z8b, Saint-Aumere and the Wendle",
+     "id": "T2",
+     "title": "The granary gate",
+     "at": [
+      "z8b-6",
+      "z8b-7",
+      "z8b-8"
+     ],
+     "who": [],
+     "what": "New placement. Into the river town past the Queen's Granary, the largest building in the city after the palace, with the hungry at its gate and guards set against them. Whoever holds the grain rules."
+    },
+    {
+     "zone": "z8b",
+     "zone_name": "Z8b, Saint-Aumere and the Wendle",
+     "id": "T3",
+     "title": "The Petitioners' Steps",
+     "at": [
+      "z8b-13",
+      "site-z8b-13-2",
+      "site-z8b-13-3"
+     ],
+     "who": [
+      "Master Geoffrey Oake"
+     ],
+     "what": "New placement. Orlen's refugees wait on the steps, numbered by the day they came. The company is given a number. Master Oake reads the receipts at the seal door."
+    },
+    {
+     "zone": "z8b",
+     "zone_name": "Z8b, Saint-Aumere and the Wendle",
+     "id": "T4",
+     "title": "The Orlen Court",
+     "at": [
+      "saint-aumere-3",
+      "saint-aumere-4"
+     ],
+     "who": [
+      "Ysabeau, Queen",
+      "Osbert, called the Fifth",
+      "Master Geoffrey Oake"
+     ],
+     "what": "The lore's Act II: Osbert's seal on every receipt, payment in full, upon restoration, and a writ to carry north. Paper for paper. The writ reasserts the old assessments on the people who are owed. Whether to take either is the company's, and it need not be decided here."
+    },
+    {
+     "zone": "z8b",
+     "zone_name": "Z8b, Saint-Aumere and the Wendle",
+     "id": "T5",
+     "title": "The register hall",
+     "at": [
+      "saint-aumere-5"
+     ],
+     "who": [
+      "Lambert Strand, Prior"
+     ],
+     "what": "The atlas's wonder: shelves of Orlen's parish books, with every name the fen ever wrote down, a whole kingdom filed in a foreign city. The Prior lets the company look for one name, and watches which shelf they go to."
+    },
+    {
+     "zone": "z8b",
+     "zone_name": "Z8b, Saint-Aumere and the Wendle",
+     "id": "T6",
+     "title": "A roof for the winter",
+     "at": [
+      "saint-aumere-7"
+     ],
+     "who": [
+      "Dame Oriane Vasse"
+     ],
+     "what": "The lore's wintering: the guest-house at Saint-Aumere is one of three roofs the company may choose, with the Limewalks and the bunkhouses at Halsing. Each roof is a set of obligations, and each enters Act III through a different door. Dame Oriane opens the reckoning on the first night."
+    },
+    {
+     "zone": "z8c",
+     "zone_name": "Z8c, Sephar",
+     "id": "T1",
+     "title": "The river's mouth",
+     "at": [
+      "z8c-1",
+      "z8c-2",
+      "z8c-3"
+     ],
+     "who": [],
+     "what": "New placement. The sea leg ends at a landing with a sun-disc on its post, the first sign of whose country this is. A brown river a mile wide between green strips, and beyond them desert. The canals are low and stinking, because the flood has failed."
+    },
+    {
+     "zone": "z8c",
+     "zone_name": "Z8c, Sephar",
+     "id": "T2",
+     "title": "Cold light at the gate",
+     "at": [
+      "z8c-2",
+      "z8c-13"
+     ],
+     "who": [],
+     "what": "New placement, on the atlas's danger: temple law, for a northerner who carries cold light. The company learns it at the landing, from the temple servants, before it learns anything else. What it carries, it hides, declares or leaves aboard."
+    },
+    {
+     "zone": "z8c",
+     "zone_name": "Z8c, Sephar",
+     "id": "T3",
+     "title": "The canals at dawn",
+     "at": [
+      "z8c-4",
+      "z8c-9",
+      "z8c-19"
+     ],
+     "who": [],
+     "what": "The atlas's fifth place. The ditch-monitors are slow until the sun warms them: move at dawn. One lies in a house's doorway."
+    },
+    {
+     "zone": "z8c",
+     "zone_name": "Z8c, Sephar",
+     "id": "T4",
+     "title": "Noon on a temple roof",
+     "at": [
+      "z8c-5",
+      "z8c-8"
+     ],
+     "who": [
+      "Yaresh"
+     ],
+     "what": "The atlas's wonder: priests round the smoked glass, measuring a red sun. Yaresh shows the company Qesh's register, and the slow brightening since S.24. He wants a witness."
+    },
+    {
+     "zone": "z8c",
+     "zone_name": "Z8c, Sephar",
+     "id": "T5",
+     "title": "The Garden of Hours",
+     "at": [
+      "z8c-10",
+      "sephar-1"
+     ],
+     "who": [
+      "The Guest"
+     ],
+     "what": "The scene the lore's Act II is built around. The company hands the Guest one receipt. It is the one from Merewick, with 'Still waiting. S.19.' written under it in charcoal. He asks whose hand that is. He has nothing; he offers to write 'I owe this' and sign it. The game never tells the players whether he is Aldric IV."
+    },
+    {
+     "zone": "z8c",
+     "zone_name": "Z8c, Sephar",
+     "id": "T6",
+     "title": "The two glasses",
+     "at": [
+      "z8c-5",
+      "z8c-6",
+      "z8c-7"
+     ],
+     "who": [
+      "Yaresh",
+      "Oshet"
+     ],
+     "what": "The lore's side arc: carrying Qesh's smoked glass to Marrah, so the registers are compared for the first time. Half the disagreement turns out to be the instruments. The other half remains."
+    },
+    {
+     "zone": "z8e",
+     "zone_name": "Z8e, Gannet Quay",
+     "id": "T1",
+     "title": "The short chain",
+     "at": [
+      "z8e-1",
+      "z8e-2",
+      "z8e-3"
+     ],
+     "who": [],
+     "what": "New placement. The Shore by coaster, or the company's own hull standing off: a harbour wall like a hook, a short chain, and the harbourmaster's men on the quay, who watch who lands and take the fee."
+    },
+    {
+     "zone": "z8e",
+     "zone_name": "Z8e, Gannet Quay",
+     "id": "T2",
+     "title": "The smallest counting-house",
+     "at": [
+      "z8e-5",
+      "gannet-quay-4"
+     ],
+     "who": [
+      "Ruan Pellow, Harbourmaster"
+     ],
+     "what": "New placement. A rail, a scale for down, and a slate with the day's price of eggs. Ruan Pellow names his fee without naming what it is for."
+    },
+    {
+     "zone": "z8e",
+     "zone_name": "Z8e, Gannet Quay",
+     "id": "T3",
+     "title": "The night quay",
+     "at": [
+      "z8e-7",
+      "gannet-quay-5"
+     ],
+     "who": [],
+     "what": "The atlas's hook: a way round the Forty. A ledge round the headland, a spring led along the cliff, and a mooring ring newer than the rock it is set in. Fresh water for northern hulls that cannot lie forty days."
+    },
+    {
+     "zone": "z8e",
+     "zone_name": "Z8e, Gannet Quay",
+     "id": "T4",
+     "title": "Every bird at once",
+     "at": [
+      "z8e-6",
+      "gannet-quay-2"
+     ],
+     "who": [
+      "Elowen Kerris"
+     ],
+     "what": "The atlas's wonder: the cliff at dawn when every bird lifts at once. Elowen Kerris is on the ropes above, and has seen what came in after dark."
+    },
+    {
+     "zone": "z8f",
+     "zone_name": "Z8f, Kestle Head",
+     "id": "T1",
+     "title": "The fire thirty miles out",
+     "at": [
+      "z8f-1",
+      "z8f-7"
+     ],
+     "who": [],
+     "what": "New placement. The great tower's fire, seen from the sea long before the rock under it."
+    },
+    {
+     "zone": "z8f",
+     "zone_name": "Z8f, Kestle Head",
+     "id": "T2",
+     "title": "Sold at the gate",
+     "at": [
+      "z8f-2",
+      "z8f-8",
+      "kestle-head-5"
+     ],
+     "who": [],
+     "what": "New placement. The fishers' quay below the wall: two or three boats, and fish sold at the gate and not inside it. The garrison at the gate is hard on a northerner; one who cannot show a clean bill sees the lock-up in the garrison yard."
+    },
+    {
+     "zone": "z8f",
+     "zone_name": "Z8f, Kestle Head",
+     "id": "T3",
+     "title": "The longest building on the Shore",
+     "at": [
+      "z8f-6",
+      "kestle-head-2"
+     ],
+     "who": [
+      "Odile Brask",
+      "Jago Trevose"
+     ],
+     "what": "The atlas's wonder: a harbour chain half-forged, each link the size of a man, laid out the length of the forge. Five hearths, each with its own gang and its own great hammer."
+    },
+    {
+     "zone": "z8f",
+     "zone_name": "Z8f, Kestle Head",
+     "id": "T4",
+     "title": "A link for the Chainmaster",
+     "at": [
+      "kestle-head-2"
+     ],
+     "who": [
+      "Odile Brask"
+     ],
+     "what": "The atlas's hook: bring Odile a slag-iron link and learn how every chain on the Shore can be broken."
+    },
+    {
+     "zone": "z8g",
+     "zone_name": "Z8g, Corvane",
+     "id": "T1",
+     "title": "A mile out to sea",
+     "at": [
+      "z8g-1",
+      "z8g-2"
+     ],
+     "who": [],
+     "what": "New placement. The smell first, then black try-pot sheds along the shore and a harbour full of oil-barges."
+    },
+    {
+     "zone": "z8g",
+     "zone_name": "Z8g, Corvane",
+     "id": "T2",
+     "title": "The day's price",
+     "at": [
+      "z8g-5",
+      "corvane-3"
+     ],
+     "who": [
+      "Helis Stroud"
+     ],
+     "what": "The atlas's hook: fuel for the voyage, at a price. The Factor's ledgers show Skerry oil bought, and sold on at three times."
+    },
+    {
+     "zone": "z8g",
+     "zone_name": "Z8g, Corvane",
+     "id": "T3",
+     "title": "The brightest town on the Round",
+     "at": [
+      "z8g-8",
+      "z8g-6"
+     ],
+     "who": [],
+     "what": "The atlas's wonder: Corvane at night, every window lit with cheap oil."
+    },
+    {
+     "zone": "z8h",
+     "zone_name": "Z8h, Lisk",
+     "id": "T1",
+     "title": "White everything",
+     "at": [
+      "z8h-1",
+      "z8h-2",
+      "z8h-5"
+     ],
+     "who": [],
+     "what": "New placement. Salt-pans in square ranks, Greys working barefoot in the brine, kilns smoking behind the town."
+    },
+    {
+     "zone": "z8h",
+     "zone_name": "Z8h, Lisk",
+     "id": "T2",
+     "title": "The Lisk Limewalks",
+     "at": [
+      "z8h-6",
+      "lisk-3"
+     ],
+     "who": [
+      "Annis Quill"
+     ],
+     "what": "New placement. Huts of lime-washed wattle along the kilns. Mother Annis takes her list out of its barrel for anyone who comes from the north."
+    },
+    {
+     "zone": "z8h",
+     "zone_name": "Z8h, Lisk",
+     "id": "T3",
+     "title": "Sung in hewers' hand",
+     "at": [
+      "z8h-8",
+      "z8h-7"
+     ],
+     "who": [],
+     "what": "The atlas's wonder: the Greys singing in hewers' hand, silently, at a burial. The dead-carts went out at dawn."
+    },
+    {
+     "zone": "z8i",
+     "zone_name": "Z8i, Marlstow",
+     "id": "T1",
+     "title": "The glow from the sea",
+     "at": [
+      "z8i-1",
+      "z8i-8"
+     ],
+     "who": [],
+     "what": "The atlas's wonder: the lower town at night, teal in every window, seen from the sea before the harbour is."
+    },
+    {
+     "zone": "z8i",
+     "zone_name": "Z8i, Marlstow",
+     "id": "T2",
+     "title": "A town that does not speak of it",
+     "at": [
+      "z8i-7",
+      "marlstow-1"
+     ],
+     "who": [],
+     "what": "New placement. The upper town and its quay: trade, as on any quay. Nobody here will speak of the lower town."
+    },
+    {
+     "zone": "z8i",
+     "zone_name": "Z8i, Marlstow",
+     "id": "T3",
+     "title": "The wall with no gate",
+     "at": [
+      "z8i-5",
+      "z8i-6",
+      "marlstow-2",
+      "marlstow-4"
+     ],
+     "who": [
+      "Pieter Lusk, Wallwarden"
+     ],
+     "what": "New placement. The walk along the top, the watch with torches, and the lime-house. Pieter Lusk says what he wants done."
+    },
+    {
+     "zone": "z8i",
+     "zone_name": "Z8i, Marlstow",
+     "id": "T4",
+     "title": "The fishermen's steps",
+     "at": [
+      "z8i-2",
+      "marlstow-5",
+      "z8i-3"
+     ],
+     "who": [],
+     "what": "The atlas's way in: wet steps with an old hand-rope down to the lower quay, and the first of the caps."
+    },
+    {
+     "zone": "z8j",
+     "zone_name": "Z8j, Saltinge",
+     "id": "T1",
+     "title": "Like herons",
+     "at": [
+      "z8j-1",
+      "z8j-8",
+      "z8j-5"
+     ],
+     "who": [],
+     "what": "New placement. Flat grey marsh to the horizon, and stilt-walkers crossing it like herons to a small town on the only gravel bank."
+    },
+    {
+     "zone": "z8j",
+     "zone_name": "Z8j, Saltinge",
+     "id": "T2",
+     "title": "A cargo is a winter",
+     "at": [
+      "z8j-6",
+      "saltinge-4",
+      "saltinge-1"
+     ],
+     "who": [],
+     "what": "The atlas's hook: salt, cheap, drying on slats and then bagged. Salt is the fen's money."
+    },
+    {
+     "zone": "z8j",
+     "zone_name": "Z8j, Saltinge",
+     "id": "T3",
+     "title": "The one safe line",
+     "at": [
+      "z8j-4",
+      "z8j-2",
+      "saltinge-3"
+     ],
+     "who": [
+      "Morwen Pascoe"
+     ],
+     "what": "New placement. Morwen Pascoe takes the company across the flats by the one safe line, with the tide behind them."
+    },
+    {
+     "zone": "z8k",
+     "zone_name": "Z8k, Brineholt",
+     "id": "T1",
+     "title": "Plates on the sterns",
+     "at": [
+      "z8k-1",
+      "z8k-2",
+      "z8k-3"
+     ],
+     "who": [],
+     "what": "New placement. A walled harbour with a castle on a rock, and reaver ships with northern stove-plates nailed to their sterns. The reavers are licensed, and dangerous on their own quay."
+    },
+    {
+     "zone": "z8k",
+     "zone_name": "Z8k, Brineholt",
+     "id": "T2",
+     "title": "Each one a house",
+     "at": [
+      "z8k-5",
+      "brineholt-5"
+     ],
+     "who": [],
+     "what": "The atlas's wonder: the stove market, Greystair plates in rows, each one a house."
+    },
+    {
+     "zone": "z8k",
+     "zone_name": "Z8k, Brineholt",
+     "id": "T3",
+     "title": "Plate Street",
+     "at": [
+      "z8k-6",
+      "brineholt-3"
+     ],
+     "who": [
+      "Corvin Hale"
+     ],
+     "what": "The atlas's hook: sell a story of the north in Plate Street and hear one back. The only talk on the Shore of Orlen as a place."
+    },
+    {
+     "zone": "z8k",
+     "zone_name": "Z8k, Brineholt",
+     "id": "T4",
+     "title": "The licence-house",
+     "at": [
+      "z8k-4",
+      "brineholt-2"
+     ],
+     "who": [
+      "Tobias Wren"
+     ],
+     "what": "New placement. Tobias Wren offers silver for what the company has seen, and writes as it talks."
+    },
+    {
+     "zone": "z8l",
+     "zone_name": "Z8l, Seaverne",
+     "id": "T1",
+     "title": "The chain that does not close",
+     "at": [
+      "z8l-1",
+      "z8l-2",
+      "seaverne-2"
+     ],
+     "who": [],
+     "what": "New placement. The half-chain: the only harbour chain on the Shore that does not close. A northern hull comes in by the gap."
+    },
+    {
+     "zone": "z8l",
+     "zone_name": "Z8l, Seaverne",
+     "id": "T2",
+     "title": "Painted strangely",
+     "at": [
+      "z8l-3"
+     ],
+     "who": [],
+     "what": "The atlas's wonder: ships from beyond the Round, painted strangely, sailing in with things nobody on the Shore has a word for."
+    },
+    {
+     "zone": "z8l",
+     "zone_name": "Z8l, Seaverne",
+     "id": "T3",
+     "title": "The passage market",
+     "at": [
+      "z8l-4",
+      "seaverne-1",
+      "z8l-5"
+     ],
+     "who": [
+      "Ilse Danner"
+     ],
+     "what": "The atlas's hook: passage beyond the Round, for anyone who can pay. Ilse Danner will sell a berth, or say she can."
+    },
+    {
+     "zone": "z8n",
+     "zone_name": "Z8n, the Sunk Stair",
+     "id": "T1",
+     "title": "Out from the Skerries",
+     "at": [
+      "z8n-1",
+      "z8n-2"
+     ],
+     "who": [],
+     "what": "New placement. A rock white with birds, and no landing but the cave."
+    },
+    {
+     "zone": "z8n",
+     "zone_name": "Z8n, the Sunk Stair",
+     "id": "T2",
+     "title": "The cave mouth",
+     "at": [
+      "z8n-3",
+      "skerries-4"
+     ],
+     "who": [],
+     "what": "New placement. The way in, at the right state of the tide."
+    },
+    {
+     "zone": "z8n",
+     "zone_name": "Z8n, the Sunk Stair",
+     "id": "T3",
+     "title": "The top ledge",
+     "at": [
+      "z8n-5",
+      "skerries-5"
+     ],
+     "who": [],
+     "what": "The Sunk Stair. A fish lies on the top ledge. Where the ledges go is not written, and the company goes no further than it can see."
+    }
+   ]
+  },
+  {
+   "id": "act2side",
+   "name": "Act II: the side arcs and the wilds",
+   "lore": "Each a landing or two: the Skerries, the Weald, the Wrack Shore, and the ways that lead off the chart. Kell Tor is entered late in the game (O34).",
+   "beats": [
+    {
+     "zone": "z8m",
+     "zone_name": "Z8m, a Skerry and its try-works",
+     "id": "T1",
+     "title": "The boom",
+     "at": [
+      "z8m-1",
+      "z8m-2",
+      "z8m-3"
+     ],
+     "who": [
+      "Eyvar Holm"
+     ],
+     "what": "New placement. From the Wrack Shore, to a harbour whose boom has been shut since S.2 and boats drawn up and guarded at night. The company lands by Eyvar Holm's leave, at a price."
+    },
+    {
+     "zone": "z8m",
+     "zone_name": "Z8m, a Skerry and its try-works",
+     "id": "T2",
+     "title": "The only light",
+     "at": [
+      "z8m-4",
+      "skerries-2",
+      "z8m-5"
+     ],
+     "who": [
+      "Odd Brekke"
+     ],
+     "what": "New placement. The try-works: oil, the only light, rendered by bond-workers, many of them Orlen's. Odd Brekke knows each by name and home parish."
+    },
+    {
+     "zone": "z8m",
+     "zone_name": "Z8m, a Skerry and its try-works",
+     "id": "T3",
+     "title": "One bond",
+     "at": [
+      "z8m-5",
+      "z8m-2"
+     ],
+     "who": [
+      "Eyvar Holm",
+      "Odd Brekke"
+     ],
+     "what": "The lore's Act II side arc: buying out one oil-bond, and learning what the keep has cost."
+    },
+    {
+     "zone": "z8m",
+     "zone_name": "Z8m, a Skerry and its try-works",
+     "id": "T4",
+     "title": "One breath of wind",
+     "at": [
+      "z8m-6"
+     ],
+     "who": [
+      "Sigrun Ness"
+     ],
+     "what": "New placement. A boat-wife's door, wind-knots hung to dry. Sigrun Ness sells one knot to a company, once."
+    },
+    {
+     "zone": "z9",
+     "zone_name": "Z9, the Wrack Shore and Gull's Throat",
+     "id": "T1",
+     "title": "The track west",
+     "at": [
+      "z9-1",
+      "z9-2",
+      "z9-25"
+     ],
+     "who": [],
+     "what": "New placement. The track from the fen: a walker's pack put down at the side, and further on a walker dead, with a clean shirt in the pack, kept for the signing."
+    },
+    {
+     "zone": "z9",
+     "zone_name": "Z9, the Wrack Shore and Gull's Throat",
+     "id": "T2",
+     "title": "The first sight of the sea",
+     "at": [
+      "z9-3",
+      "z9-6",
+      "z9-23"
+     ],
+     "who": [],
+     "what": "New placement. The sea, and a fire-cradle on the headland; from the height, the headland fires seen in a line."
+    },
+    {
+     "zone": "z9",
+     "zone_name": "Z9, the Wrack Shore and Gull's Throat",
+     "id": "T3",
+     "title": "The bond shed",
+     "at": [
+      "z9-7",
+      "z9-8",
+      "z9-10",
+      "wreckers-cove-5"
+     ],
+     "who": [
+      "Sarey Reddle"
+     ],
+     "what": "New placement. Down the cliff path by its rope to a wreckers' cove. On the beach the Skerry boat-masters sit with their ledgers, and Sarey Reddle from the fen waits to sign."
+    },
+    {
+     "zone": "z9",
+     "zone_name": "Z9, the Wrack Shore and Gull's Throat",
+     "id": "T4",
+     "title": "Gull's Throat",
+     "at": [
+      "z9-16",
+      "z9-17",
+      "z9-18",
+      "z9-19"
+     ],
+     "who": [
+      "Ide Varrow"
+     ],
+     "what": "New placement. The Varrows' cove: the tide-post, the tide-mouth passable at low water, and the stack of piled wrecks in the cave. Ide Varrow will sell anything, and shows what she chooses."
+    },
+    {
+     "zone": "z9",
+     "zone_name": "Z9, the Wrack Shore and Gull's Throat",
+     "id": "T5",
+     "title": "To the Skerries",
+     "at": [
+      "z9-12"
+     ],
+     "who": [],
+     "what": "The sea leg to the Skerries, at the price of a bond, or by a boat-master's leave."
+    },
+    {
+     "zone": "z12",
+     "zone_name": "Z12, the Marrow Passes",
+     "id": "T1",
+     "title": "The Lower Gate",
+     "at": [
+      "z12-1",
+      "z12-2",
+      "z12-3",
+      "marrow-passes-1"
+     ],
+     "who": [],
+     "what": "New placement. A Crown toll-house and wall, and an ork pack at it. The company sees the pack before the pack sees it, if it is careful."
+    },
+    {
+     "zone": "z12",
+     "zone_name": "Z12, the Marrow Passes",
+     "id": "T2",
+     "title": "The Climb",
+     "at": [
+      "z12-5",
+      "marrow-passes-2",
+      "z12-37",
+      "z12-38"
+     ],
+     "who": [
+      "Dick Sallis"
+     ],
+     "what": "New placement. Switchbacks under cliffs, marrowkites overhead, ledge-goats above: where they stand, the rock is sound. Dick Sallis is on the road with a cart."
+    },
+    {
+     "zone": "z12",
+     "zone_name": "Z12, the Marrow Passes",
+     "id": "T3",
+     "title": "Round the Saddle Wall",
+     "at": [
+      "z12-13",
+      "z12-8",
+      "z12-9",
+      "marrow-passes-3"
+     ],
+     "who": [
+      "Hal Renshaw",
+      "Mag Tolliver"
+     ],
+     "what": "New placement. The road is walled at the Saddle. The way round is the prospectors' trail, by the cairns, or the Dodgers' way, for a third of the load."
+    },
+    {
+     "zone": "z12",
+     "zone_name": "Z12, the Marrow Passes",
+     "id": "T4",
+     "title": "The Saddle",
+     "at": [
+      "z12-14",
+      "z12-15",
+      "z12-27"
+     ],
+     "who": [],
+     "what": "New placement. Orlen below one side and the Weald below the other: grey behind, and ahead a forest a third dead and standing."
+    },
+    {
+     "zone": "z12",
+     "zone_name": "Z12, the Marrow Passes",
+     "id": "T5",
+     "title": "The Weald Steps",
+     "at": [
+      "z12-18",
+      "z12-17",
+      "z12-19",
+      "marrow-passes-4"
+     ],
+     "who": [
+      "Aldyth Underhay"
+     ],
+     "what": "New placement. Down toward the Weald under the eyes of its scouts, who watch the passes."
+    },
+    {
+     "zone": "z13",
+     "zone_name": "Z13, the Weald",
+     "id": "T1",
+     "title": "The Standing Dead",
+     "at": [
+      "z13-1",
+      "z13-2",
+      "z13-26",
+      "z13-3"
+     ],
+     "who": [],
+     "what": "New placement. Down the Weald Steps into grey trees, dead and standing. The dead-edge wolf follows: keep the sick in the middle and the pace steady."
+    },
+    {
+     "zone": "z13",
+     "zone_name": "Z13, the Weald",
+     "id": "T2",
+     "title": "Grey, then green",
+     "at": [
+      "z13-5",
+      "z13-19"
+     ],
+     "who": [],
+     "what": "New placement. The hard line: one step grey, the next green."
+    },
+    {
+     "zone": "z13",
+     "zone_name": "Z13, the Weald",
+     "id": "T3",
+     "title": "A steading",
+     "at": [
+      "z13-8",
+      "weald-3",
+      "z13-9"
+     ],
+     "who": [],
+     "what": "New placement. Timber, pitch and charcoal, and the name-post in the yard, its faces covered in names, oldest at the bottom."
+    },
+    {
+     "zone": "z13",
+     "zone_name": "Z13, the Weald",
+     "id": "T4",
+     "title": "The Swathe",
+     "at": [
+      "z13-6",
+      "weald-2",
+      "z13-7"
+     ],
+     "who": [],
+     "what": "The lore's Act II side arc: cutting a steading's Swathe before the Brand-wind, with no fire allowed. A burned-out steading down the track shows what skipping it costs."
+    },
+    {
+     "zone": "z13",
+     "zone_name": "Z13, the Weald",
+     "id": "T5",
+     "title": "The Moot-ground",
+     "at": [
+      "z13-12",
+      "weald-4",
+      "z13-13"
+     ],
+     "who": [],
+     "what": "New placement. A copy of every steading's post, news of the Grass, and steaders watching the west."
+    },
+    {
+     "zone": "z14",
+     "zone_name": "Z14, the Hoar and the Bald Hills",
+     "id": "T1",
+     "title": "The Cold Edge",
+     "at": [
+      "z14-1",
+      "z14-2"
+     ],
+     "who": [],
+     "what": "New placement. Off the Scald onto frost. The Hoarfolk cairns, a carved antler on each: skins and seal-oil lamps, traded for salt, with nobody there."
+    },
+    {
+     "zone": "z14",
+     "zone_name": "Z14, the Hoar and the Bald Hills",
+     "id": "T2",
+     "title": "The ice-walkers' line",
+     "at": [
+      "z14-4",
+      "z14-5",
+      "z14-28",
+      "z14-3"
+     ],
+     "who": [],
+     "what": "New placement. A frozen lake crossed on the line of marks, small cairns showing where the ice bears, and a bear on the ice, waiting as they wait at seal holes."
+    },
+    {
+     "zone": "z14",
+     "zone_name": "Z14, the Hoar and the Bald Hills",
+     "id": "T3",
+     "title": "A Hoarfolk camp",
+     "at": [
+      "z14-6",
+      "z14-7"
+     ],
+     "who": [],
+     "what": "New placement. A camp where no word is shared. Trade is by laying salt down and waiting."
+    },
+    {
+     "zone": "z14",
+     "zone_name": "Z14, the Hoar and the Bald Hills",
+     "id": "T4",
+     "title": "The Bald Hills",
+     "at": [
+      "z14-24",
+      "z14-8",
+      "z14-10"
+     ],
+     "who": [],
+     "what": "New placement. Hills with no snow on their tops: warm ground, and the smaller rings."
+    },
+    {
+     "zone": "z14",
+     "zone_name": "Z14, the Hoar and the Bald Hills",
+     "id": "T5",
+     "title": "The great ring",
+     "at": [
+      "z14-9"
+     ],
+     "who": [],
+     "what": "New placement. The great ring and the flat stone, where seal fat is left in the dark of the year. The sea ice lies further north, and the book stops here."
+    },
+    {
+     "zone": "z10",
+     "zone_name": "Z10, the Hanging Tarns",
+     "id": "T1",
+     "title": "The upland track",
+     "at": [
+      "z10-1"
+     ],
+     "who": [],
+     "what": "New placement. Ten or eleven days off the Bell Road."
+    },
+    {
+     "zone": "z10",
+     "zone_name": "Z10, the Hanging Tarns",
+     "id": "T2",
+     "title": "The memorial wall",
+     "at": [
+      "z10-2",
+      "hanging-tarns-1"
+     ],
+     "who": [],
+     "what": "New placement. The valley mouth, and the prospectors' names cut on the wall's inner face."
+    },
+    {
+     "zone": "z10",
+     "zone_name": "Z10, the Hanging Tarns",
+     "id": "T3",
+     "title": "The stair of seven",
+     "at": [
+      "z10-5",
+      "hanging-tarns-2"
+     ],
+     "who": [],
+     "what": "New placement. Black, slate, green, white, blue, jade, and the last clear as glass. In frost the spill-lips are a stair."
+    },
+    {
+     "zone": "z10",
+     "zone_name": "Z10, the Hanging Tarns",
+     "id": "T4",
+     "title": "The hut above the third tarn",
+     "at": [
+      "z10-6",
+      "hanging-tarns-5"
+     ],
+     "who": [
+      "Ulric Tibb"
+     ],
+     "what": "New placement. Ulric Tibb, smoked char and ice chisels."
+    },
+    {
+     "zone": "z10",
+     "zone_name": "Z10, the Hanging Tarns",
+     "id": "T5",
+     "title": "The lowest ice",
+     "at": [
+      "z10-3",
+      "z10-4",
+      "hanging-tarns-4"
+     ],
+     "who": [],
+     "what": "New placement. Lying on the ice over the camp: roofs, a sluice box, a wheelbarrow, a lantern on its hook."
+    },
+    {
+     "zone": "z11",
+     "zone_name": "Z11, the Kettle",
+     "id": "T1",
+     "title": "The prospectors' trail",
+     "at": [
+      "z11-1"
+     ],
+     "who": [],
+     "what": "New placement. Nine days from the Lower Gate, by the cairns."
+    },
+    {
+     "zone": "z11",
+     "zone_name": "Z11, the Kettle",
+     "id": "T2",
+     "title": "The snow line",
+     "at": [
+      "z11-2",
+      "the-kettle-1"
+     ],
+     "who": [],
+     "what": "New placement. White turns green in a single step. Tracks stop here: whatever made them walked on warm."
+    },
+    {
+     "zone": "z11",
+     "zone_name": "Z11, the Kettle",
+     "id": "T3",
+     "title": "The basin",
+     "at": [
+      "z11-4",
+      "the-kettle-2"
+     ],
+     "who": [],
+     "what": "New placement. Steaming, its rim worn smooth as a cup's. The lore's wonder is bathing in the Kettle in a blizzard."
+    },
+    {
+     "zone": "z11",
+     "zone_name": "Z11, the Kettle",
+     "id": "T4",
+     "title": "The largest hut",
+     "at": [
+      "z11-3",
+      "the-kettle-3"
+     ],
+     "who": [],
+     "what": "New placement. The prospectors' cache: a map of the Long Marrow's trails, a set of assay scales, a sack of salt gone hard."
+    },
+    {
+     "zone": "z11",
+     "zone_name": "Z11, the Kettle",
+     "id": "T5",
+     "title": "The offering ledge",
+     "at": [
+      "z11-5",
+      "the-kettle-4"
+     ],
+     "who": [],
+     "what": "New placement. A hundred stones from a hundred valleys."
+    },
+    {
+     "zone": "z7",
+     "zone_name": "Z7, the Citadels and the north",
+     "id": "T1",
+     "title": "Asking the listeners",
+     "at": [
+      "low-galleries-1",
+      "low-galleries-8"
+     ],
+     "who": [
+      "Aud",
+      "Dob"
+     ],
+     "what": "The atlas's hook: in The Long Account, the listeners are who the company asks about the north. New placement: at the Greystair mouth, in the thaw, with the Quiet kept. They do not explain the Vaults."
+    },
+    {
+     "zone": "z7",
+     "zone_name": "Z7, the Citadels and the north",
+     "id": "T2",
+     "title": "The shut gate",
+     "at": [
+      "slagcrown-13"
+     ],
+     "who": [],
+     "what": "New. The Weight Gate is shut. The drift-head is quiet. Below it nothing is set down, and this book does not go there."
+    },
+    {
+     "zone": "z7",
+     "zone_name": "Z7, the Citadels and the north",
+     "id": "T3",
+     "title": "A cold furnace",
+     "at": [
+      "greystair-9",
+      "greystair-10"
+     ],
+     "who": [],
+     "what": "New. Greystair's bloomery is cold and the Company's camp empty; the breathing hollow has stopped. What the Company left behind is for the things batch (C)."
+    },
+    {
+     "zone": "z7",
+     "zone_name": "Z7, the Citadels and the north",
+     "id": "T4",
+     "title": "The surveyor's bearings",
+     "at": [
+      "greystair-1",
+      "slagcrown-10"
+     ],
+     "who": [
+      "The surveyor"
+     ],
+     "what": "New. The report went south, and the lore says Lady Maudren's surveyor is on the upper road by spring, marking the drifts toward the Black Seam. The seam is lost behind the gate; his bearings are still the best map of the deep anyone has made since S.0."
+    }
+   ]
+  },
+  {
+   "id": "act3",
+   "name": "Act III: the eleven days",
+   "lore": "Winter into the thaw of S.31. The question: what do the living owe people they will never meet?",
+   "beats": [
+    {
+     "zone": "z8d",
+     "zone_name": "Z8d, Halsing and the White Deeps",
+     "id": "T1",
+     "title": "The carting road",
+     "at": [
+      "z8d-1",
+      "z8d-2",
+      "z8d-3",
+      "z8d-17"
+     ],
+     "who": [],
+     "what": "New placement. Up from Saint-Aumere by the carting road, marked in snow by salt-block cairns, past the Company's toll. From the pass: grey mountains with white scars, and Halsing's steam."
+    },
+    {
+     "zone": "z8d",
+     "zone_name": "Z8d, Halsing and the White Deeps",
+     "id": "T2",
+     "title": "The steward's numbers",
+     "at": [
+      "z8d-6",
+      "halsing-1"
+     ],
+     "who": [
+      "Ines Corrant"
+     ],
+     "what": "The lore's Act II and III: Ines Corrant makes the case for the ore in numbers. Forty thousand people in the valley towns heat with wood, and the wood went to the terraces for rye. Last winter's dead are in her ledger by parish."
+    },
+    {
+     "zone": "z8d",
+     "zone_name": "Z8d, Halsing and the White Deeps",
+     "id": "T3",
+     "title": "Leather on a door",
+     "at": [
+      "z8d-8",
+      "site-z8d-8-3",
+      "site-z8d-8-2"
+     ],
+     "who": [
+      "Edith Brode"
+     ],
+     "what": "The Low Lodge's door is hung with leather, as the listeners hang theirs: a sign a northerner will know. Behind it Edith Brode makes the case against: unknown ground, wrong air, the right of refusal."
+    },
+    {
+     "zone": "z8d",
+     "zone_name": "Z8d, Halsing and the White Deeps",
+     "id": "T4",
+     "title": "Down to the Wall",
+     "at": [
+      "z8d-10",
+      "halsing-3",
+      "halsing-4",
+      "halsing-5",
+      "halsing-7"
+     ],
+     "who": [
+      "Ansgar Voll"
+     ],
+     "what": "Ansgar Voll takes the company down: the White Galleries under a hundred lamps, the Chapel Gallery's saints weeping brine in the warm draught, the Sump, and the Wall. Close-jointed stone across the seam. Lamps that lean toward the crack. Cold light gutters. Nothing past the stone is seen."
+    },
+    {
+     "zone": "z8d",
+     "zone_name": "Z8d, Halsing and the White Deeps",
+     "id": "T5",
+     "title": "The turn",
+     "at": [
+      "halsing-7"
+     ],
+     "who": [
+      "Marget Sayle"
+     ],
+     "what": "The lore's turn of Act II: at the harvest the seam at the White Deeps meets the wall. The news reaches the company wherever it is. Marget says: now."
+    },
+    {
+     "zone": "z8d",
+     "zone_name": "Z8d, Halsing and the White Deeps",
+     "id": "T6",
+     "title": "A roof in the bunkhouses",
+     "at": [
+      "z8d-7",
+      "site-z8d-8-1"
+     ],
+     "who": [],
+     "what": "The lore's wintering: the bunkhouses at Halsing are one of three roofs, with the Limewalks and the guest-house at Saint-Aumere. Each roof is a set of obligations, and each enters Act III through a different door. This one is the hewers'."
+    },
+    {
+     "zone": "z8d",
+     "zone_name": "Z8d, Halsing and the White Deeps",
+     "id": "T7",
+     "title": "The eleven days",
+     "at": [
+      "halsing-7",
+      "halsing-6",
+      "z8d-6"
+     ],
+     "who": [
+      "Ines Corrant",
+      "Edith Brode"
+     ],
+     "what": "The lore's Act III. Fire-setting begins at the thaw. It took eleven days to break the wall at the Slagcrown, and the Company's engineers have planned for the same. Each day, each person in the company can do one thing."
+    },
+    {
+     "zone": "z8d",
+     "zone_name": "Z8d, Halsing and the White Deeps",
+     "id": "T8",
+     "title": "Marget before the Lodge",
+     "at": [
+      "z8d-27",
+      "site-z8d-27-2"
+     ],
+     "who": [
+      "Marget Sayle",
+      "Edith Brode",
+      "Ines Corrant"
+     ],
+     "what": "The hinge of the game, as the lore gives it. The hewers ask what she saw. She will not describe it. She says what she is willing to say, and it is short. Corrant's answer is fair: then you have told us nothing. The players cannot make Marget say more. A warning without proof is all the north has."
+    }
+   ]
+  },
+  {
+   "id": "last",
+   "name": "The last scene",
+   "lore": "The same in every ending. The Burned Quay, the thaw of S.31, and Gytha Marrin's chair, with her in it or not. Paid. Owing. Refused by.",
+   "beats": [
+    {
+     "zone": "z6",
+     "zone_name": "Z6, Wexhaven and the Burned Quay",
+     "id": "T6",
+     "title": "Her chair",
+     "at": [
+      "z6-14"
+     ],
+     "who": [
+      "Gytha Marrin"
+     ],
+     "what": "The lore: the last scene of every ending is here, at her chair, with her in it or not. The game ends at the next thaw, back where it started, with the company writing down what was paid."
+    }
+   ]
+  }
+ ],
+ "choices": {
+  "winter": [
+   {
+    "zone": "z1",
+    "title": "What goes north",
+    "at": [
+     "coldbarrow-2"
+    ],
+    "sides": [
+     {
+      "choose": "The hoist and chain",
+      "lose": "The iron shutters and the food: the house's windows stay open to the next winter.",
+      "book": true
+     },
+     {
+      "choose": "The shutters, or the food",
+      "lose": "The only tools in the north that could finish the Slagcrown's gate (atlas)."
+     }
+    ]
+   },
+   {
+    "zone": "z1",
+    "title": "Which three of the six to burn",
+    "at": [
+     "z1-6"
+    ],
+    "sides": [
+     {
+      "choose": "Burn the three on the path",
+      "lose": "Three of the Company's dead, burned, and most of the torch fuel."
+     },
+     {
+      "choose": "Burn none, and go round",
+      "lose": "Time and the path; blooms turn slowly to sound."
+     }
+    ]
+   },
+   {
+    "zone": "z2",
+    "title": "In the dark of the service passage",
+    "at": [
+     "halwen-house-12"
+    ],
+    "sides": [
+     {
+      "choose": "Thrust at the shape",
+      "lose": "A starving boy in old livery, whom nobody will name.",
+      "book": true
+     },
+     {
+      "choose": "Wait for the light",
+      "lose": "The knife, if it was meant for you."
+     }
+    ]
+   },
+   {
+    "zone": "z2",
+    "title": "Which end of the frame",
+    "at": [
+     "z2-39"
+    ],
+    "sides": [
+     {
+      "choose": "Stand at Tern's end",
+      "lose": "What it costs is the chapter's to set; the party sheet names the choice and not its losses (for the story batch, E)."
+     },
+     {
+      "choose": "Stand at Brik's end",
+      "lose": "As above."
+     }
+    ]
+   },
+   {
+    "zone": "z2",
+    "title": "The Fold's den",
+    "at": [
+     "saint-veys-fold-5"
+    ],
+    "sides": [
+     {
+      "choose": "Wall the court",
+      "lose": "The den stays, behind stone.",
+      "book": true
+     },
+     {
+      "choose": "Raid the den",
+      "lose": "Men in a corridor against a pack."
+     }
+    ]
+   },
+   {
+    "zone": "z3",
+    "title": "The forty sacks",
+    "at": [
+     "causeway-3"
+    ],
+    "sides": [
+     {
+      "choose": "Burn the spored salt with the room",
+      "lose": "Forty sacks of salt the house needs for the winter.",
+      "book": true
+     },
+     {
+      "choose": "Carry the sacks home",
+      "lose": "The certainty that nothing in them fruits in the store."
+     }
+    ]
+   },
+   {
+    "zone": "z3",
+    "title": "The file in the Dead Calm",
+    "at": [
+     "causeway-5"
+    ],
+    "sides": [
+     {
+      "choose": "Open the hand on the hilt and lie still",
+      "lose": "Nothing that night; forty orks reach the south.",
+      "book": true
+     },
+     {
+      "choose": "Strike",
+      "lose": "The party. Any noise in a Dead Calm alerts everything on the map."
+     }
+    ]
+   },
+   {
+    "zone": "z3",
+    "title": "The door",
+    "at": [
+     "watchhouse-4"
+    ],
+    "sides": [
+     {
+      "choose": "Open the door in the siege",
+      "lose": "The door, and the men on the roof.",
+      "book": true
+     },
+     {
+      "choose": "Keep it barred",
+      "lose": "Whoever is outside it."
+     }
+    ]
+   },
+   {
+    "zone": "z3",
+    "title": "What to write in the muster",
+    "at": [
+     "watchhouse-5"
+    ],
+    "sides": [
+     {
+      "choose": "Dead: Thwaite, M., billman. Held the gate.",
+      "lose": "The plain truth that it was not seen.",
+      "book": true
+     },
+     {
+      "choose": "Did not answer",
+      "lose": "The line he is owed."
+     }
+    ]
+   },
+   {
+    "zone": "z4",
+    "title": "The white-stake bend",
+    "at": [
+     "z4-39"
+    ],
+    "sides": [
+     {
+      "choose": "Drop the point and hurry Rauth Kell onto the bend",
+      "lose": "A man goes into the bog by a trick, and it is the party's doing.",
+      "book": true
+     },
+     {
+      "choose": "Fight him fair",
+      "lose": "Open ground, against a door fighter with a spear, with a wounded carrier behind."
+     }
+    ]
+   },
+   {
+    "zone": "z7",
+    "title": "The hammers",
+    "at": [
+     "greystair-9"
+    ],
+    "sides": [
+     {
+      "choose": "Work the furnace only under weather",
+      "lose": "Iron when the weather allows, and not otherwise.",
+      "book": true
+     },
+     {
+      "choose": "Silence the hammers, or leave it",
+      "lose": "The Company's heat, or the listeners' Quiet (the lore's III.2)."
+     }
+    ]
+   },
+   {
+    "zone": "z7",
+    "title": "Ring the pillar",
+    "at": [
+     "slagcrown-8"
+    ],
+    "sides": [
+     {
+      "choose": "Ring it",
+      "lose": "The shield; and when one rings every ork looks toward the stair to the deep.",
+      "book": true
+     },
+     {
+      "choose": "Fight the pack plate by plate",
+      "lose": "More blood among the tables."
+     }
+    ]
+   },
+   {
+    "zone": "z7",
+    "title": "Who strikes the key",
+    "at": [
+     "black-seam-2"
+    ],
+    "sides": [
+     {
+      "choose": "Hold the drift while the key is struck",
+      "lose": "Merrick: he strikes it from below.",
+      "book": true
+     },
+     {
+      "choose": "Offer to strike it yourself",
+      "lose": "Nothing changes. The second draft: the player holds; he does not get to choose who stays."
+     }
+    ]
+   }
+  ],
+  "thaw": {
+   "prologue": [
+    {
+     "zone": "z1",
+     "title": "What to promise Marget",
+     "at": [
+      "z1-2"
+     ],
+     "sides": [
+      {
+       "choose": "Promise what you can keep",
+       "lose": "She may not come."
+      },
+      {
+       "choose": "Promise more",
+       "lose": "It is the first entry in the Account, with a name on it, and the Account is the ending (lore)."
+      }
+     ]
+    },
+    {
+     "zone": "z1",
+     "title": "The Charter Stones",
+     "at": [
+      "z1-67"
+     ],
+     "sides": [
+      {
+       "choose": "Pay the ninth",
+       "lose": "A ninth of what you carry, taken politely the first time."
+      },
+      {
+       "choose": "Argue the Charter, or go round through the heaps",
+       "lose": "A fight with fourteen, or the pleatbacks' ground."
+      }
+     ]
+    }
+   ],
+   "act2side": [
+    {
+     "zone": "z10",
+     "title": "The cold dive",
+     "at": [
+      "z10-4"
+     ],
+     "sides": [
+      {
+       "choose": "Cut a hole and dive for the strongbox and ledger",
+       "lose": "Warmth, on thin ice, with harrow eels in the lower tarns."
+      },
+      {
+       "choose": "Look, and leave the camp as it is kept",
+       "lose": "The ledger, which records a lesser seam of slag-iron ore still in the valley wall."
+      },
+      {
+       "choose": "Ask Ulric first",
+       "lose": "His answer."
+      }
+     ]
+    },
+    {
+     "zone": "z10",
+     "title": "Ulric's brother",
+     "at": [
+      "z10-6"
+     ],
+     "sides": [
+      {
+       "choose": "Read him the name from the wall",
+       "lose": "Whatever he has kept by never going down."
+      },
+      {
+       "choose": "Tell him only that it is there",
+       "lose": "Nothing."
+      },
+      {
+       "choose": "Say nothing of the wall",
+       "lose": "Nothing."
+      }
+     ]
+    },
+    {
+     "zone": "z10",
+     "title": "The seam",
+     "at": [
+      "z10-2"
+     ],
+     "sides": [
+      {
+       "choose": "Carry word of the seam to the Slagcrown",
+       "lose": "Ulric's valley, when the prospectors come back."
+      },
+      {
+       "choose": "Keep it in the Account and nowhere else",
+       "lose": "Ore the citadels need."
+      },
+      {
+       "choose": "Leave the ledger under the ice",
+       "lose": "Both."
+      }
+     ]
+    },
+    {
+     "zone": "z11",
+     "title": "A stone from home",
+     "at": [
+      "z11-5"
+     ],
+     "sides": [
+      {
+       "choose": "Leave a stone each, from wherever each calls home",
+       "lose": "Nothing but the stone, if anyone thought to carry one."
+      },
+      {
+       "choose": "Leave nothing",
+       "lose": "Nothing."
+      },
+      {
+       "choose": "Take a stone",
+       "lose": "Another company's offering."
+      }
+     ]
+    },
+    {
+     "zone": "z11",
+     "title": "Winter in the Kettle",
+     "at": [
+      "z11-4"
+     ],
+     "sides": [
+      {
+       "choose": "Rest here, warm, as long as the food lasts",
+       "lose": "Days, and the chance of an ork pack, which feels the cold badly and knows the valley."
+      },
+      {
+       "choose": "Go on at once",
+       "lose": "The only warm night for a hundred miles."
+      }
+     ]
+    },
+    {
+     "zone": "z12",
+     "title": "A third of the load",
+     "at": [
+      "z12-39"
+     ],
+     "sides": [
+      {
+       "choose": "Hire the Dodgers",
+       "lose": "A third of everything carried."
+      },
+      {
+       "choose": "Take the prospectors' trail by the cairns",
+       "lose": "Time, and the risk of the trail."
+      },
+      {
+       "choose": "Try the Lower Gate and the road",
+       "lose": "The ork pack."
+      }
+     ]
+    },
+    {
+     "zone": "z12",
+     "title": "The strongbox from S.5",
+     "at": [
+      "z12-6"
+     ],
+     "sides": [
+      {
+       "choose": "Open it",
+       "lose": "Nothing but the doing. It has lain under its cart since S.5."
+      },
+      {
+       "choose": "Carry it to Dick Sallis, who may know whose it was",
+       "lose": "Its weight, up the Climb."
+      },
+      {
+       "choose": "Leave it",
+       "lose": "Whatever is in it."
+      }
+     ]
+    },
+    {
+     "zone": "z12",
+     "title": "The scouts' question",
+     "at": [
+      "z12-28"
+     ],
+     "sides": [
+      {
+       "choose": "Tell the West Watch what is coming up the road behind",
+       "lose": "Nothing."
+      },
+      {
+       "choose": "Tell them nothing",
+       "lose": "Their leave to go down the Steps."
+      },
+      {
+       "choose": "Tell them about the Dodgers' Hole",
+       "lose": "The Dodgers."
+      }
+     ]
+    },
+    {
+     "zone": "z13",
+     "title": "Whose Swathe",
+     "at": [
+      "z13-6"
+     ],
+     "sides": [
+      {
+       "choose": "Cut the Swathe of the steading that asked",
+       "lose": "Days of the short summer, with axes only."
+      },
+      {
+       "choose": "Cut the gap in the Fire-Break instead",
+       "lose": "The steading that asked, which may be burned out for it."
+      },
+      {
+       "choose": "Cut neither",
+       "lose": "Nothing of the company's. The Brand-wind does not wait."
+      }
+     ]
+    },
+    {
+     "zone": "z13",
+     "title": "The Deer Yards",
+     "at": [
+      "z13-4"
+     ],
+     "sides": [
+      {
+       "choose": "Speak at the Moot for burning them",
+       "lose": "The steadings that hunt there."
+      },
+      {
+       "choose": "Speak for leaving them",
+       "lose": "The steadings downwind."
+      },
+      {
+       "choose": "Say what the north knows of bloom, and let the Moot decide",
+       "lose": "Nothing."
+      }
+     ]
+    },
+    {
+     "zone": "z13",
+     "title": "The Cut Name",
+     "at": [
+      "z13-31"
+     ],
+     "sides": [
+      {
+       "choose": "Ask the one in the hut their name",
+       "lose": "Their welcome."
+      },
+      {
+       "choose": "Do not ask",
+       "lose": "Nothing."
+      },
+      {
+       "choose": "Carry word of them to the Moot",
+       "lose": "Their peace."
+      }
+     ]
+    },
+    {
+     "zone": "z14",
+     "title": "The carved antler",
+     "at": [
+      "z14-2"
+     ],
+     "sides": [
+      {
+       "choose": "Take the antler from the cairn",
+       "lose": "The ice-walkers will want it back."
+      },
+      {
+       "choose": "Leave it, and leave salt",
+       "lose": "Salt."
+      },
+      {
+       "choose": "Carry it north and give it back at a camp",
+       "lose": "Days on the ice."
+      }
+     ]
+    },
+    {
+     "zone": "z14",
+     "title": "The bone-camp",
+     "at": [
+      "z14-30"
+     ],
+     "sides": [
+      {
+       "choose": "Leave the Sledge-men alone",
+       "lose": "Nothing: they will leave a company alone that leaves them alone."
+      },
+      {
+       "choose": "Tell them whose herd they are loading",
+       "lose": "Their patience."
+      },
+      {
+       "choose": "Stop them",
+       "lose": "Eight men, and the bear that follows a loaded sledge."
+      }
+     ]
+    },
+    {
+     "zone": "z14",
+     "title": "The flat stone",
+     "at": [
+      "z14-9"
+     ],
+     "sides": [
+      {
+       "choose": "Leave seal fat on it, as is done",
+       "lose": "The fat."
+      },
+      {
+       "choose": "Leave nothing",
+       "lose": "Nothing that the lore names."
+      },
+      {
+       "choose": "Sleep in the ring, on warm ground",
+       "lose": "A night there."
+      }
+     ]
+    },
+    {
+     "zone": "z7",
+     "title": "The Swearing Stone",
+     "at": [
+      "low-galleries-8"
+     ],
+     "sides": [
+      {
+       "choose": "Swear the listeners' terms",
+       "lose": "Every bell you keep is wrapped, and the road home is kept quiet, for as long as you live."
+      },
+      {
+       "choose": "Do not swear",
+       "lose": "The listeners' road, and their answers."
+      }
+     ]
+    },
+    {
+     "zone": "z8m",
+     "title": "Which bond",
+     "at": [
+      "z8m-5"
+     ],
+     "sides": [
+      {
+       "choose": "Buy out the one Odd names",
+       "lose": "Silver or oil from the Account, and every other name he knows."
+      },
+      {
+       "choose": "Buy out the one who asks loudest",
+       "lose": "The same, and Odd's good opinion."
+      },
+      {
+       "choose": "Buy out none",
+       "lose": "Nothing. Keep is charged against them, and the bonds run on."
+      }
+     ]
+    },
+    {
+     "zone": "z8m",
+     "title": "What the keep has cost",
+     "at": [
+      "skerries-1"
+     ],
+     "sides": [
+      {
+       "choose": "Say it at the harbour, in front of the boat-owners",
+       "lose": "The welcome of the island."
+      },
+      {
+       "choose": "Carry it to the Boat-Thing",
+       "lose": "A year, since it meets once."
+      },
+      {
+       "choose": "Write it in the Account and say nothing",
+       "lose": "Nothing here."
+      }
+     ]
+    },
+    {
+     "zone": "z8m",
+     "title": "The wind-knot",
+     "at": [
+      "z8m-6"
+     ],
+     "sides": [
+      {
+       "choose": "Buy the one knot",
+       "lose": "Silver, and it can be untied only once."
+      },
+      {
+       "choose": "Offer her an apprentice from the company",
+       "lose": "A member of the company, if they have the breath for it."
+      },
+      {
+       "choose": "Leave the knots on the door",
+       "lose": "One breath of wind, on a Dead Calm day."
+      }
+     ]
+    },
+    {
+     "zone": "z9",
+     "title": "Sarey's bond",
+     "at": [
+      "z9-10"
+     ],
+     "sides": [
+      {
+       "choose": "Let her sign",
+       "lose": "Seven years of hers, with keep charged against them."
+      },
+      {
+       "choose": "Pay her passage so she need not",
+       "lose": "Silver from the Account."
+      },
+      {
+       "choose": "Talk her into going home",
+       "lose": "Her one way out of the fen, as she sees it."
+      }
+     ]
+    },
+    {
+     "zone": "z9",
+     "title": "The Royal Tern's stove",
+     "at": [
+      "gulls-throat-5"
+     ],
+     "sides": [
+      {
+       "choose": "Buy it from the Varrows",
+       "lose": "More than the company has, most likely. Not set."
+      },
+      {
+       "choose": "Take it out at low water",
+       "lose": "The Varrows, and the tide: the mouth is passable at low water only."
+      },
+      {
+       "choose": "Leave it near the stack's bottom",
+       "lose": "The most valuable thing on the Wrack Shore."
+      }
+     ]
+    },
+    {
+     "zone": "z9",
+     "title": "The false fire",
+     "at": [
+      "z9-35"
+     ],
+     "sides": [
+      {
+       "choose": "Say nothing and walk on",
+       "lose": "The next ship that steers for it."
+      },
+      {
+       "choose": "Tell the other coves, who know and are waiting for a reason",
+       "lose": "The Scobies: about seventeen, of four generations."
+      },
+      {
+       "choose": "Put the fire out",
+       "lose": "A night on that headland, and the Scobies' welcome."
+      }
+     ]
+    },
+    {
+     "zone": "z9",
+     "title": "The Oil-men",
+     "at": [
+      "z9-36"
+     ],
+     "sides": [
+      {
+       "choose": "Pay the bond's worth",
+       "lose": "Silver."
+      },
+      {
+       "choose": "Show a quittance",
+       "lose": "Nothing, if it is good."
+      },
+      {
+       "choose": "Fight them",
+       "lose": "Blood: about seven, with one boat."
+      }
+     ]
+    }
+   ],
+   "walk": [
+    {
+     "zone": "z2",
+     "title": "The split beam",
+     "at": [
+      "darnel-cross-3"
+     ],
+     "sides": [
+      {
+       "choose": "Take the upper storey down",
+       "lose": "It yields timber but might bring the building down (lore)."
+      },
+      {
+       "choose": "Prop the beam",
+       "lose": "The danger stays in place over seven households."
+      }
+     ]
+    },
+    {
+     "zone": "z2",
+     "title": "The sluice",
+     "at": [
+      "hollowmere-dam-2"
+     ],
+     "sides": [
+      {
+       "choose": "Open it a little each week",
+       "lose": "Low Harrow's drowned lanes flood further and the north-east meres drain (atlas)."
+      },
+      {
+       "choose": "Leave it shut",
+       "lose": "The weep grows, and the dam is not saved."
+      }
+     ]
+    },
+    {
+     "zone": "z4",
+     "title": "What to tell Cress",
+     "at": [
+      "merewick-7"
+     ],
+     "sides": [
+      {
+       "choose": "Tell her what the register says",
+       "lose": "Nothing says it is the same woman, and what she fears is being told wrong."
+      },
+      {
+       "choose": "Tell her nothing",
+       "lose": "She goes on asking every newcomer."
+      }
+     ]
+    },
+    {
+     "zone": "z4",
+     "title": "The two sheets",
+     "at": [
+      "merewick-4"
+     ],
+     "sides": [
+      {
+       "choose": "Copy both pages into the warning book",
+       "lose": "The Watchhouse's own past becomes part of every argument about the door."
+      },
+      {
+       "choose": "Burn them",
+       "lose": "The only proof that the account was revised."
+      },
+      {
+       "choose": "Find the families' descendants (two at Merewick, one at the Nine Stakes)",
+       "lose": "The choice passes to people with a grievance and no page."
+      }
+     ]
+    },
+    {
+     "zone": "z4",
+     "title": "Saint Leof's doors",
+     "at": [
+      "corpseway-8"
+     ],
+     "sides": [
+      {
+       "choose": "Draw the nails",
+       "lose": "Tools and noise, with Crake Ford's forty people behind their own shut doors, and a nave untouched since S.2 is touched."
+      },
+      {
+       "choose": "Leave them nailed",
+       "lose": "The curate's book of the names in order stays where nobody can read it."
+      }
+     ]
+    },
+    {
+     "zone": "z4b",
+     "title": "The opening that must stay shut",
+     "at": [
+      "three-plots-1",
+      "z4b-21"
+     ],
+     "sides": [
+      {
+       "choose": "Open it now",
+       "lose": "The downstream exposure is unmeasured, and the Low Rack Four never heard the work was coming."
+      },
+      {
+       "choose": "Warn downstream first, or wait for another observation",
+       "lose": "The water keeps backing toward the three plots while you do, and Hadrin's posted promise is broken."
+      }
+     ]
+    },
+    {
+     "zone": "z4b",
+     "title": "The choked Mouth",
+     "at": [
+      "z4b-15",
+      "z4b-37"
+     ],
+     "sides": [
+      {
+       "choose": "Clear it",
+       "lose": "The water falls for three households and rises for two others (atlas)."
+      },
+      {
+       "choose": "Leave it",
+       "lose": "The three households stay wet."
+      }
+     ]
+    },
+    {
+     "zone": "z4b",
+     "title": "The Rootstone Witness",
+     "at": [
+      "z4b-27"
+     ],
+     "sides": [
+      {
+       "choose": "Document it in place",
+       "lose": "Time, a witness, and a second visit; the bronze stays in the water."
+      },
+      {
+       "choose": "Prise it off",
+       "lose": "Removing an undocumented plate destroys its positional value even if the bronze remains (lore)."
+      }
+     ]
+    },
+    {
+     "zone": "z4b",
+     "title": "Free or fresh",
+     "at": [
+      "dry-table-6"
+     ],
+     "sides": [
+      {
+       "choose": "Take the free warning only",
+       "lose": "It says what is immediately lethal, not whether the load will cross."
+      },
+      {
+       "choose": "Pay for a detailed reading",
+       "lose": "The price, and the knowledge that poorer people get the same reading after it has changed."
+      }
+     ]
+    },
+    {
+     "zone": "z5",
+     "title": "Whitlow's toll",
+     "at": [
+      "whitlow-grange-1"
+     ],
+     "sides": [
+      {
+       "choose": "Pay it",
+       "lose": "A third of the load."
+      },
+      {
+       "choose": "Work it off on the wall for Gideon Pask",
+       "lose": "A week, paid in rye."
+      },
+      {
+       "choose": "Go round by the ridge track",
+       "lose": "The road; and the ridge track passes the fifth barrow."
+      }
+     ]
+    },
+    {
+     "zone": "z5",
+     "title": "The name-stones",
+     "at": [
+      "whitlow-grange-5"
+     ],
+     "sides": [
+      {
+       "choose": "Take the barrow-stones out of Whitlow's wall",
+       "lose": "Whatever Fell wants in exchange (atlas), and part of a wall."
+      },
+      {
+       "choose": "Leave them",
+       "lose": "The fifth barrow stays walked."
+      }
+     ]
+    },
+    {
+     "zone": "z5",
+     "title": "The levy rolls",
+     "at": [
+      "whitlow-grange-3"
+     ],
+     "sides": [
+      {
+       "choose": "Leave them in the steward's hall",
+       "lose": "Nothing."
+      },
+      {
+       "choose": "Take them",
+       "lose": "Fell's trust; and the rolls name every family in the Downs, which is what the Collectors would kill for (atlas)."
+      }
+     ]
+    },
+    {
+     "zone": "z5",
+     "title": "The Unhired",
+     "at": [
+      "z5-47"
+     ],
+     "sides": [
+      {
+       "choose": "Pay their toll",
+       "lose": "Rye, for a tally stick that no hold honours."
+      },
+      {
+       "choose": "Find them work",
+       "lose": "A hold's trust, perhaps: they will fight a hold's wintermen on sight."
+      },
+      {
+       "choose": "Fight them",
+       "lose": "Sixteen bills on a mile of open chalk."
+      }
+     ]
+    }
+   ],
+   "act1": [
+    {
+     "zone": "z6",
+     "title": "The reavers",
+     "at": [
+      "z6-8"
+     ],
+     "sides": [
+      {
+       "choose": "Fight them",
+       "lose": "Blood; and the reavers remember."
+      },
+      {
+       "choose": "Trade with them",
+       "lose": "The price of their chart; and the Quay Children rob a company that sails with reavers."
+      },
+      {
+       "choose": "Sail in their wake and say nothing",
+       "lose": "Nothing said; the vaults start hostile to anyone who looks like a reaver."
+      }
+     ]
+    },
+    {
+     "zone": "z6",
+     "title": "The harbour chains",
+     "at": [
+      "z6-49"
+     ],
+     "sides": [
+      {
+       "choose": "Feed the Quay Children",
+       "lose": "Food; they show the harbour's chains for nothing."
+      },
+      {
+       "choose": "Buy Corvin Hale's chart",
+       "lose": "The price; and the children."
+      }
+     ]
+    },
+    {
+     "zone": "z6",
+     "title": "One more mouth",
+     "at": [
+      "wexhaven-6"
+     ],
+     "sides": [
+      {
+       "choose": "Keep Marget aboard",
+       "lose": "One more mouth, and she is sick."
+      },
+      {
+       "choose": "Argue to leave her in the vaults",
+       "lose": "New: the witness and her one word. Whether the game allows it is the owner's to rule."
+      }
+     ]
+    },
+    {
+     "zone": "z6",
+     "title": "The cracked plates",
+     "at": [
+      "site-z6-44-3"
+     ],
+     "sides": [
+      {
+       "choose": "Leave them where they are",
+       "lose": "Iron the company could sell."
+      },
+      {
+       "choose": "Take them, or sell their place to the reavers",
+       "lose": "Enoch Crowder's help, and his ear for a plate's ring."
+      }
+     ]
+    },
+    {
+     "zone": "z8a",
+     "title": "The Forty",
+     "at": [
+      "lazaret-1"
+     ],
+     "sides": [
+      {
+       "choose": "Wait forty days",
+       "lose": "A third of the summer."
+      },
+      {
+       "choose": "Buy a clean bill with a stove plate",
+       "lose": "A plate, which in the south is not counted: inherited, hidden, killed for."
+      },
+      {
+       "choose": "Buy a clean bill with receipts",
+       "lose": "Receipts out of Gytha's barrels."
+      },
+      {
+       "choose": "Run the chain at night",
+       "lose": "The law: outlaws on the Sable Shore from then on."
+      }
+     ]
+    },
+    {
+     "zone": "z8a",
+     "title": "Sell at a hundredth",
+     "at": [
+      "port-sable-4"
+     ],
+     "sides": [
+      {
+       "choose": "Sell and sail",
+       "lose": "The fen's land claims, to Daw and Sturry; but grain ships go north and the fen eats for a winter."
+      },
+      {
+       "choose": "Keep the receipts",
+       "lose": "The winter's grain, for now."
+      }
+     ]
+    },
+    {
+     "zone": "z8a",
+     "title": "Relieve Bryde Hallam",
+     "at": [
+      "lazaret-1"
+     ],
+     "sides": [
+      {
+       "choose": "Find her relief",
+       "lose": "New: the cost is not set."
+      },
+      {
+       "choose": "Leave her to the Rocks",
+       "lose": "What she would tell you of the sealed hulks."
+      }
+     ]
+    }
+   ],
+   "act2": [
+    {
+     "zone": "z8b",
+     "title": "Osbert's seal",
+     "at": [
+      "saint-aumere-4"
+     ],
+     "sides": [
+      {
+       "choose": "Take the seal on every receipt",
+       "lose": "Nothing now. The receipts become paper for paper: payment in full, upon restoration."
+      },
+      {
+       "choose": "Refuse the seal",
+       "lose": "The court's goodwill, and the only answer Vauclere has offered."
+      }
+     ]
+    },
+    {
+     "zone": "z8b",
+     "title": "The writ",
+     "at": [
+      "saint-aumere-3"
+     ],
+     "sides": [
+      {
+       "choose": "Carry the writ north",
+       "lose": "The fen's trust: it reasserts the old assessments on the people who are owed."
+      },
+      {
+       "choose": "Leave it on the table",
+       "lose": "The Queen's favour, and whatever the guest-house would have forgiven."
+      },
+      {
+       "choose": "Take it and never deliver it",
+       "lose": "Not set. The chancery will ask, in time, what became of it."
+      }
+     ]
+    },
+    {
+     "zone": "z8b",
+     "title": "The Gleaners at the gate",
+     "at": [
+      "z8b-33"
+     ],
+     "sides": [
+      {
+       "choose": "Stand aside",
+       "lose": "Nothing. An estate that opens its gate to them loses a tenth and no more."
+      },
+      {
+       "choose": "Feed them",
+       "lose": "Food from the company's own stores."
+      },
+      {
+       "choose": "Join the line",
+       "lose": "A night, and the estates' goodwill."
+      },
+      {
+       "choose": "Stand with the estate against them",
+       "lose": "The Gleaners' goodwill, and perhaps blood: about thirty in a Hunger."
+      }
+     ]
+    },
+    {
+     "zone": "z8b",
+     "title": "The wintering roof",
+     "at": [
+      "saint-aumere-7"
+     ],
+     "sides": [
+      {
+       "choose": "Winter at the guest-house",
+       "lose": "A debt to the house, kept exactly."
+      },
+      {
+       "choose": "Winter elsewhere",
+       "lose": "This door into Act III. The Limewalks and Halsing are the other two."
+      }
+     ]
+    },
+    {
+     "zone": "z8c",
+     "title": "The Guest's paper",
+     "at": [
+      "sephar-1"
+     ],
+     "sides": [
+      {
+       "choose": "Let him write 'I owe this' and sign it",
+       "lose": "Nothing at the Exchange, where it is worth nothing. It is the only thing Gytha asked for, if he is the King."
+      },
+      {
+       "choose": "Refuse it",
+       "lose": "The one answer that is an answer, and the old man's hope of being believed."
+      },
+      {
+       "choose": "Ask him to prove who he is first",
+       "lose": "Not set. He knows what a king would know; so would a chaplain."
+      }
+     ]
+    },
+    {
+     "zone": "z8c",
+     "title": "Cold light",
+     "at": [
+      "z8c-2"
+     ],
+     "sides": [
+      {
+       "choose": "Leave it aboard",
+       "lose": "Its use, the whole time ashore."
+      },
+      {
+       "choose": "Hide it and carry it",
+       "lose": "Nothing, unless it is seen: then the company is a thief of the sun, under temple law."
+      },
+      {
+       "choose": "Declare it to the temple servants",
+       "lose": "The light itself, most likely. Not set."
+      }
+     ]
+    },
+    {
+     "zone": "z8c",
+     "title": "The darker glass",
+     "at": [
+      "site-z8c-31-3"
+     ],
+     "sides": [
+      {
+       "choose": "Tell Yaresh",
+       "lose": "His trust in his own house's instrument, or in the company."
+      },
+      {
+       "choose": "Tell Oshet",
+       "lose": "Qesh's hope, on a crate nobody has explained."
+      },
+      {
+       "choose": "Tell nobody",
+       "lose": "Nothing that can be shown."
+      }
+     ]
+    },
+    {
+     "zone": "z8c",
+     "title": "Water by the hour",
+     "at": [
+      "z8c-37"
+     ],
+     "sides": [
+      {
+       "choose": "Pay Dehem",
+       "lose": "Grain or oil, and a little deference."
+      },
+      {
+       "choose": "Deal with Sorru at night",
+       "lose": "Nothing on the clay; Sorru's neck, if Dehem learns of it."
+      },
+      {
+       "choose": "Buy one of them from the others",
+       "lose": "Not set. Everything is for sale, including each other."
+      },
+      {
+       "choose": "Go without",
+       "lose": "A boat that does not pay sits on the mud where the ditch-monitors come."
+      }
+     ]
+    },
+    {
+     "zone": "z8e",
+     "title": "Water at the night quay",
+     "at": [
+      "z8e-7"
+     ],
+     "sides": [
+      {
+       "choose": "Pay Ruan's fee and water by night",
+       "lose": "The fee, and the Forty's clean bill: the hull has not lain its days."
+      },
+      {
+       "choose": "Lie the Forty at the Lazaret Rocks instead",
+       "lose": "A third of the summer."
+      },
+      {
+       "choose": "Water without paying",
+       "lose": "The harbourmaster's men, from then on."
+      }
+     ]
+    },
+    {
+     "zone": "z8e",
+     "title": "What the Compact would pay to know",
+     "at": [
+      "z8e-5"
+     ],
+     "sides": [
+      {
+       "choose": "Keep Ruan's secret",
+       "lose": "Nothing. The night quay stays open to the next northern hull."
+      },
+      {
+       "choose": "Sell it to the Compact",
+       "lose": "Ruan's neck, and the only way round the Forty."
+      }
+     ]
+    },
+    {
+     "zone": "z8e",
+     "title": "Elowen's brother",
+     "at": [
+      "z8e-6"
+     ],
+     "sides": [
+      {
+       "choose": "Give her enough to buy his bond out",
+       "lose": "Silver from the company's own."
+      },
+      {
+       "choose": "Buy what she has seen from the cliff",
+       "lose": "Less silver, and her good opinion."
+      },
+      {
+       "choose": "Neither",
+       "lose": "What she saw come in after dark."
+      }
+     ]
+    },
+    {
+     "zone": "z8f",
+     "title": "The slag-iron link",
+     "at": [
+      "kestle-head-2"
+     ],
+     "sides": [
+      {
+       "choose": "Give Odile a slag-iron link to test",
+       "lose": "The link, which in the south is inherited, hidden and killed for. She tests it to breaking."
+      },
+      {
+       "choose": "Show it and keep it",
+       "lose": "Her goodwill, and what she would have told."
+      },
+      {
+       "choose": "Never show it",
+       "lose": "Nothing. The chains stay as strong as they look."
+      }
+     ]
+    },
+    {
+     "zone": "z8f",
+     "title": "How the chains can be broken",
+     "at": [
+      "z8f-6"
+     ],
+     "sides": [
+      {
+       "choose": "Carry what Odile tells to no one",
+       "lose": "Nothing."
+      },
+      {
+       "choose": "Use it at a harbour mouth",
+       "lose": "The law of every port on the Shore, from then on."
+      },
+      {
+       "choose": "Tell the Greys",
+       "lose": "Not set. The quays would learn what the Greys know."
+      }
+     ]
+    },
+    {
+     "zone": "z8f",
+     "title": "No clean bill",
+     "at": [
+      "z8f-8"
+     ],
+     "sides": [
+      {
+       "choose": "Show the bill",
+       "lose": "Nothing, if the company has one."
+      },
+      {
+       "choose": "Stay at the fishers' quay, outside the wall",
+       "lose": "Everything inside it."
+      },
+      {
+       "choose": "Go in without one",
+       "lose": "A night in the lock-up, at the least."
+      }
+     ]
+    },
+    {
+     "zone": "z8g",
+     "title": "Fuel for the voyage",
+     "at": [
+      "corvane-3"
+     ],
+     "sides": [
+      {
+       "choose": "Buy lamp oil at the Factor's price",
+       "lose": "Silver, at three times what the Skerries were paid."
+      },
+      {
+       "choose": "Borrow an oil-barge",
+       "lose": "A debt to the exchange, or the law of the port if it is not asked for."
+      },
+      {
+       "choose": "Skim the cheapest grade at the rendering pits",
+       "lose": "A day, and the smell."
+      }
+     ]
+    },
+    {
+     "zone": "z8g",
+     "title": "Three times",
+     "at": [
+      "z8g-5"
+     ],
+     "sides": [
+      {
+       "choose": "Tell the Skerry boat-masters what their oil sells for",
+       "lose": "The Factor's goodwill."
+      },
+      {
+       "choose": "Say nothing",
+       "lose": "Nothing."
+      }
+     ]
+    },
+    {
+     "zone": "z8h",
+     "title": "Annis's list",
+     "at": [
+      "lisk-3"
+     ],
+     "sides": [
+      {
+       "choose": "Carry the list north",
+       "lose": "Room in the Account's barrels, and the telling of each name at the other end."
+      },
+      {
+       "choose": "Copy the names the company knows",
+       "lose": "A day, and the rest of the list."
+      },
+      {
+       "choose": "Leave it where it is kept",
+       "lose": "Nothing. It stays dry in its barrel."
+      }
+     ]
+    },
+    {
+     "zone": "z8h",
+     "title": "A name on the list",
+     "at": [
+      "z8h-6"
+     ],
+     "sides": [
+      {
+       "choose": "Read it for a name someone in the fen is waiting for",
+       "lose": "Not knowing."
+      },
+      {
+       "choose": "Do not look",
+       "lose": "Knowing."
+      }
+     ]
+    },
+    {
+     "zone": "z8i",
+     "title": "The lower town",
+     "at": [
+      "marlstow-3"
+     ],
+     "sides": [
+      {
+       "choose": "Burn it for Pieter",
+       "lose": "A whole quarter's goods, and whatever the upper town says after."
+      },
+      {
+       "choose": "Go in for what was left",
+       "lose": "The risk of the lower town: still air, spores, blooms."
+      },
+      {
+       "choose": "Go in first, then burn it",
+       "lose": "Time in the lower town, twice."
+      },
+      {
+       "choose": "Leave it behind its wall",
+       "lose": "Nothing. The teal stays in the windows."
+      }
+     ]
+    },
+    {
+     "zone": "z8j",
+     "title": "A cargo of salt",
+     "at": [
+      "saltinge-4"
+     ],
+     "sides": [
+      {
+       "choose": "Fill the hold with salt",
+       "lose": "Silver, and the room for anything else."
+      },
+      {
+       "choose": "Take what the company can carry",
+       "lose": "Most of a winter."
+      },
+      {
+       "choose": "Buy none",
+       "lose": "The fen's money, at the cheapest it will ever be."
+      }
+     ]
+    },
+    {
+     "zone": "z8j",
+     "title": "A pan of her own",
+     "at": [
+      "z8j-4"
+     ],
+     "sides": [
+      {
+       "choose": "Stake Morwen to a pan",
+       "lose": "Silver from the company's own."
+      },
+      {
+       "choose": "Hire her for the crossing and no more",
+       "lose": "Nothing but the fee."
+      }
+     ]
+    },
+    {
+     "zone": "z8k",
+     "title": "A story of the north",
+     "at": [
+      "brineholt-3"
+     ],
+     "sides": [
+      {
+       "choose": "Tell it true",
+       "lose": "What the reavers will do with a true account of where the stoves are."
+      },
+      {
+       "choose": "Tell it false",
+       "lose": "Nothing, unless a reaver sails on it and comes back."
+      },
+      {
+       "choose": "Tell nothing, and listen",
+       "lose": "The story the company would have heard back."
+      }
+     ]
+    },
+    {
+     "zone": "z8k",
+     "title": "Wren's book",
+     "at": [
+      "brineholt-2"
+     ],
+     "sides": [
+      {
+       "choose": "Sell him the story",
+       "lose": "The story: it is his, in his book, to sell on with the next licence."
+      },
+      {
+       "choose": "Refuse",
+       "lose": "His silver."
+      },
+      {
+       "choose": "Ask to read the book instead",
+       "lose": "Not set. He buys stories; he has not said he lends them."
+      }
+     ]
+    },
+    {
+     "zone": "z8k",
+     "title": "A plate in the market",
+     "at": [
+      "brineholt-5"
+     ],
+     "sides": [
+      {
+       "choose": "Buy one back",
+       "lose": "Silver, never a little."
+      },
+      {
+       "choose": "Name the house it came from, aloud",
+       "lose": "The market's welcome."
+      },
+      {
+       "choose": "Walk past",
+       "lose": "Nothing."
+      }
+     ]
+    },
+    {
+     "zone": "z8l",
+     "title": "A berth west",
+     "at": [
+      "seaverne-1"
+     ],
+     "sides": [
+      {
+       "choose": "Buy a berth",
+       "lose": "Silver, for a berth that may or may not exist. The Account is not carried west."
+      },
+      {
+       "choose": "Buy one for somebody else",
+       "lose": "Silver, and that person."
+      },
+      {
+       "choose": "Buy none",
+       "lose": "Nothing. The game does not go beyond the Round."
+      }
+     ]
+    },
+    {
+     "zone": "z8l",
+     "title": "Seaverne's vote",
+     "at": [
+      "seaverne-5"
+     ],
+     "sides": [
+      {
+       "choose": "Speak for Seaverne's vote",
+       "lose": "The older seats' goodwill."
+      },
+      {
+       "choose": "Speak against it",
+       "lose": "Seaverne's."
+      },
+      {
+       "choose": "Keep out of it",
+       "lose": "Nothing."
+      }
+     ]
+    },
+    {
+     "zone": "z8n",
+     "title": "The fish on the top ledge",
+     "at": [
+      "skerries-5"
+     ],
+     "sides": [
+      {
+       "choose": "Leave it",
+       "lose": "Nothing."
+      },
+      {
+       "choose": "Take it",
+       "lose": "Not set. Somebody, or something, put it there."
+      },
+      {
+       "choose": "Leave something beside it",
+       "lose": "Whatever is left."
+      }
+     ]
+    }
+   ],
+   "act3": [
+    {
+     "zone": "z8d",
+     "title": "The refusal",
+     "at": [
+      "z8d-27",
+      "z8d-12"
+     ],
+     "sides": [
+      {
+       "choose": "The Lodge strikes, and the town's carters and bakers stand with it",
+       "lose": "The valley winters cold, and the game gives the count. The Company evicts the hewers' families in spring. It needs Marget heard, and a spokesman who is not forsworn. It does not prove the wall mattered: next year there is another steward."
+      }
+     ]
+    },
+    {
+     "zone": "z8d",
+     "title": "On their own hazard",
+     "at": [
+      "z8d-6",
+      "halsing-7"
+     ],
+     "sides": [
+      {
+       "choose": "Amend the charter on Orlen's old clause: volunteers, double pay, the dependants' covenant paid in advance, and a gate built before the breach",
+       "lose": "The Account is spent on strangers. The wall is opened on the twelfth day. It does not show what the draught brings: the game ends on the lamps."
+      }
+     ]
+    },
+    {
+     "zone": "z8d",
+     "title": "Drown it",
+     "at": [
+      "halsing-6"
+     ],
+     "sides": [
+      {
+       "choose": "Break the pumps on a Dead Calm night",
+       "lose": "The ore is under water for years. The hewers lose their wages and are blamed. The company is hunted in three realms and can never present the Account. It does not prove anything was behind the stone."
+      }
+     ]
+    },
+    {
+     "zone": "z8d",
+     "title": "A name for the Proctors",
+     "at": [
+      "z8d-32"
+     ],
+     "sides": [
+      {
+       "choose": "Lie to them",
+       "lose": "Nothing, if the lie holds."
+      },
+      {
+       "choose": "Bribe them with Company paper",
+       "lose": "The paper."
+      },
+      {
+       "choose": "Give them a name",
+       "lose": "A price the giver learns later."
+      }
+     ]
+    },
+    {
+     "zone": "z8d",
+     "title": "The wintering roof",
+     "at": [
+      "z8d-7"
+     ],
+     "sides": [
+      {
+       "choose": "Winter in the bunkhouses",
+       "lose": "The Company's goodwill: the company is counted with the bonded."
+      },
+      {
+       "choose": "Winter elsewhere",
+       "lose": "This door into Act III."
+      }
+     ]
+    }
+   ]
+  }
+ },
+ "endings_the_lore_gives": [
+  "The refusal",
+  "On their own hazard",
+  "Drown it",
+  "Sell and sail",
+  "Go home"
+ ],
+ "never_shown": [
+  "Whether the Guest is Aldric IV.",
+  "What is under the White Deeps.",
+  "Who made the Vaults, what the orks fled, why the Unnamed rise."
+ ]
+}

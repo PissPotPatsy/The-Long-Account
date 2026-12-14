@@ -176,7 +176,7 @@ shut. Taken before Z8b, because the owner asked for it.
 **D. Rules. Done 2026-12-14** (`data/rules/README.md`). D1 classes and backgrounds. D2 a stat block for each of the 94 kinds and the 14 bands. D3 joint acts.
 D4 rest, cold, light and dread.
 
-**E. Story.** The game plays both stories in order (owner, 2026-12-13): Part One is the winter of S.30, the novel's
+**E. Story. Gathered 2026-12-14** in `docs/STORY.md` and `data/story.json` by `tools/gen_story.js`. The game plays both stories in order (owner, 2026-12-13): Part One is the winter of S.30, the novel's
 road; Part Two is the thaw. `docs/STORY-CONSTRAINTS.md` holds what may not be contradicted. The main road is
 written zone by zone in the area books and gathered here act by act afterwards.
 
@@ -384,4 +384,9 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   ruling: walks stand on ways, since the lore says no classes and the owner asked for the open rules; the troll does
   not regenerate; the Unnamed's touch takes warmth. Creature numbers are from memory of the SRD 5.1, unchecked.
   Balance is untried. Next: E, the story gathered act by act.
+- 2026-12-14, forty-sixth sitting: **E, the story gathered.** `tools/gen_story.js` orders what the 28 books hold and
+  adds nothing: Part One, 33 winter beats over all 31 chapters (prologue to 30) with 13 choices; Part Two, 130 thaw
+  beats placed once each in the lore's acts (prologue 7, the walk south 23, Act I 8, Act II 45, side arcs and wilds
+  38, Act III 8, the last scene 1) with 76 choices; 358 side quests counted. The five endings are the lore's,
+  unchanged. Next: F, the game.
 
