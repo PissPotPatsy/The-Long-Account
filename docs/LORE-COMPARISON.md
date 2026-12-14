@@ -66,23 +66,26 @@ second time.
 **In the people index** (`lore/people/README.md`)
 
 - Gil Rudd and Sere were still marked Alive. Both die on the page under the owner's ruling N17 (chapters 17 and
-  14). Their state now reads "Dies in the novel", as Lew Ashby's and Pim Haddow's already did. These two rows are
-  the only change made to a lore file.
+  14). Their state now reads "Dies in the novel", as Lew Ashby's and Pim Haddow's already did. Osgar's row was
+  changed the same way after the decisions below (L5), and one line of Hawise Scarth's entry in
+  `lore/people/the-fen.md` (L3). Those are the only changes made to lore files.
 
-## Where the lore disagrees with itself (for the owner)
+## Where the lore disagrees with itself: decided
 
-1. **The Drowned Graves: three or four.** The atlas and the old game's map give three Unnamed and three stones.
-   The party sheet gives four walking dead in chapter 5, whose title is "Three Names". The sheets keep three; the
-   Z3 book quotes four and says so.
-2. **Piers Ferrant: the square or the Row.** See above. Both are now on the sheets.
-3. **Hawise Scarth's book.** The atlas says where it is now is not written. The people file puts it in her hut.
-4. **Winna's pot.** The plan lists it in the hall; her entry puts it in the ogre's bone heap until it is brought
-   back. Both are true at different times of the winter; the sheets do not say which time they show.
-5. **Osgar.** The index marks him Alive. The game's story note has him drowned by Edda in chapter 18, but ruling
-   N17's list of deaths does not name him. His row is left as it was.
-6. **The index's other states.** Margery, Joan and the house are "at the hall" in their entries, but for the first
-   two chapters the house is held by goblins and they are at the Outside Fire. The entries say so; the sheets show
-   the house as it is once retaken.
+The owner left these to Claude ("ill let you decide what to do with the disagreements", 2026-12-13, 23:53). The
+decisions are L1 to L9 in `docs/MASTER-PLAN.md`, and the owner can overrule any of them. In short:
+
+1. **The Drowned Graves:** three stand, one per stone; four walk in chapter 5, and the fourth, with no stone, is
+   laid down by the wind. Nothing stands there in the thaw.
+2. **Piers Ferrant:** the square by day, the ladders at dusk. Both.
+3. **Hawise Scarth's book:** where it is now is not written. The people file was brought into line.
+4. **Winna's pot:** in the bone heap until chapter 4, in the hall after.
+5. **Osgar:** dies in chapter 18. The index now says so.
+6. **The house in chapters 1 and 2:** the sheets show it retaken; the goblin-held house is a road beat.
+
+Three older questions were settled at the same time: the Kings' Barrows and Whitlow's wall do not disagree (L7);
+the "look for the bear" line at Port Sable is replaced (L8); Part Two follows the Seal, and carries the winter's
+choices as the player made them (L9).
 
 ## What the area sheets do not carry
 

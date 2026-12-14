@@ -195,7 +195,7 @@ toll-keeper are retired with it.
 | Orenna Sedge | Bank keeper | The Drowned Measures | Alive | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
 | Osbert III, Iron Osbert | King, S.-82 to S.-44 |  | Dead | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
 | Osbert, called the Fifth | Said to be Aldric IV's grandson | Saint-Aumere | Alive | [`the-round.md`](the-round.md) |
-| Osgar | The band's second | The Drowned Lantern | Alive | [`godot-people.md` §3](../godot-people.md) |
+| Osgar | The band's second | The Drowned Lantern | Dies in the novel | [`godot-people.md` §3](../godot-people.md) |
 | Oshet | A register-priest of Marrah | The temple at Marrah | Alive | [`people-additions`](../people-additions/README.md) |
 | Osric Brayne | Last Crown warden of the waystation | Gone south | Unknown | [`the-watchhouse.md`](the-watchhouse.md) |
 | Ossa Denn, Farrier | Farrier who dates the split beam | Darnel Cross | Alive | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |

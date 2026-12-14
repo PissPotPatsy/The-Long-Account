@@ -259,7 +259,8 @@
     "the hearth on its plinth: a kept fire, a long rest inside the wall",
     "the warning book: read it or add to it, through its keeper",
     "the muster book",
-    "the hall post"
+    "the hall post",
+    "Winna's pot, from chapter 4 on, when it is brought back from the Long Stable"
    ],
    "finds": [
     {
@@ -391,9 +392,9 @@
    "who": [],
    "hunts": [
     {
-     "what": "the Unnamed, three",
-     "when": "always",
-     "note": "the rule for them is the Watchhouse's to teach"
+     "what": "the Unnamed, three, one per stone",
+     "when": "the winter until chapter 5, when they are named",
+     "note": "the rule for them is the Watchhouse's to teach; once named they are only bodies, so none stand here in the thaw"
     }
    ],
    "plan": "watchhouse",
@@ -452,6 +453,11 @@
    "finds": [
     {
      "what": "the Gnawed Bone Heap and Gale's kettle hat",
+     "dc": 10,
+     "how": "follow the smell"
+    },
+    {
+     "what": "Winna's pot, in the bone heap until chapter 4",
      "dc": 10,
      "how": "follow the smell"
     },
@@ -2012,9 +2018,19 @@
      "when": "when the band is home"
     },
     {
-     "who": "Osgar, Wynn Carrow, Cuddy and Col Wray",
+     "who": "Wynn Carrow and Cuddy",
      "where": "the room",
      "when": "when the band is home"
+    },
+    {
+     "who": "Osgar",
+     "where": "the room",
+     "when": "when the band is home, in the winter until chapter 18"
+    },
+    {
+     "who": "Col Wray",
+     "where": "the room",
+     "when": "when the band is home, until he turns on the band at the door in chapter 30"
     }
    ],
    "hunts": []
