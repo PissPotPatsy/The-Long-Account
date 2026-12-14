@@ -59,6 +59,10 @@ Scald: red vents to the horizon at night, black glass, hollows of still air; and
 stride from a wall of blue ice. Wind on iron, Greystair's hammers for miles, the Bell-Spire humming; on the Scald,
 nothing. Slag dust, rust and cold stone on the rim; brimstone on the Scald; wet moss at the Edge.
 
+**Z5, the Salt Trace and the Downs.** Chalk and turf: open green downs, white where the turf has slipped; whitened
+hold walls on rises, each watch tower in sight of the next; the White Horse on the highest down. Wind over open
+down, a toll chain, voices at a gate. Wet chalk and wet turf; straw and smoke near a hold.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
@@ -69,3 +73,4 @@ nothing. Slag dust, rust and cold stone on the rim; brimstone on the Scald; wet 
 | Z2 | 80 of 80 | 133 of 133, in 27 plans: `z2-rooms.json` (21 point to the zone sheet). Halwen House's room nobody claims is kept shut |
 | Z1 | 67 of 67 | 58 of 58, in 16 plans: `z1-rooms.json` (23 point to the zone sheet). Kell Tor's inside is kept shut |
 | Z7 | 81 of 81 | 132 of 132, in 25 plans: `z7-rooms.json` (11 point to the zone sheet). `vault-edge` has no sheets, by rule; the walled galleries and Kell Tor's inside are kept shut |
+| Z5 | 48 of 48 | Not yet |

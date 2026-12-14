@@ -1,0 +1,49 @@
+# num ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+1 ~ where the Salt Trace comes out of the fen onto chalk ~ wind ~ wet chalk ~ the threshold: the fen stretch behind is a Chart leg (C1) ~ ~ ~
+2 ~ the Trace leaving the fen ~ wind ~ wet chalk ~ the last stake-marked post; ahead, the Downs and the sea roads; see the sheet "The Salt Trace and the White Trees" ~ ~ ~
+3 ~ a walled farm on a rise, the first on the Trace ~ a chain across the road; voices at the wall ~ straw, smoke ~ the toll-post: the first chain on the Trace; the steward asks the fen's news before the toll, and what a company says here is carried south ahead of it; it has its own sheet ~ ~ a steward, wintermen and tenants@the hold@always; fen people, waiting@the Gate Camp against the wall@always ~
+4 ~ a row of low humps along the foot of a white wall ~ voices ~ sod, smoke ~ the shelters, of hurdle and sod; it has its own sheet ~ ~ fen people, waiting to be let in to work for a share@the shelters@always ~
+5 ~ open down beside the Trace ~ wind ~ wet turf ~ none ~ the greymaw, before they close@12@watch behind the load ~ ~ greymaw, following loads@always
+6 ~ a walled farm on a rise, with a board on its barn ~ a chain across the road; voices ~ straw, smoke ~ the toll-post; the tithe barn, whose doors are blessed every spring; Tavin's road joins the Trace here; it has its own sheet ~ the board on the barn, which says its doors are blessed every spring@10@read it ~ a steward, wintermen and tenants@the hold@always ~
+7 ~ a staddle stone lying in the road ~ wind ~ wet chalk ~ the stone: a granary stands on stones like it ~ ~ ~
+8 ~ a breached wall, an empty granary on its staddle stones, a chain lying in the road ~ wind in the breach ~ old straw ~ the chain: it lies in the road for anyone to step over; it has its own sheet ~ the march-lord's chair, still at the head of the hall table@10@look in the hall ~ ~
+9 ~ a chain across the Trace ~ the chain; voices ~ wet chalk ~ the chain: the toll; they can be talked to ~ ~ wintermen: hired guards paid in grain, many of them deserters@the chain@always ~ wintermen, at the chain@always
+10 ~ a walled farm on a rise ~ a chain across the road; voices ~ straw, smoke ~ the toll-post; it has its own sheet ~ two of its wintermen, in Watch cloaks@10@look at the chain ~ a steward, wintermen and tenants@the hold@always ~
+11 ~ a rise from which the next hold's watch tower shows ~ wind ~ wet turf ~ the view: each tower can see the next, so news outruns a walker ~ ~ ~
+12 ~ a well-head with one lid and two locks ~ wind ~ wet chalk ~ the well: deep, cut through the chalk; a rope each and two locks, for two holds that do not speak; the lid opens only when both holds send a key, or when somebody breaks it; it has its own sheet ~ ~ ~
+13 ~ a gate of iron-bound oak with a toll-house built into the wall beside it ~ the chain ~ smoke ~ the toll chain and its lock; see the sheet "Whitlow Grange" ~ ~ ~
+14 ~ a barn roof like a hill of thatch, its doors big enough for a laden wagon; a wall higher than a man can reach, whitened every spring ~ a walled town's noise ~ straw, smoke ~ the gate: a walled town for four hundred; Whitlow Grange has its own sheets ~ ~ Ambrose Fell, steward@Whitlow Grange@not written; Gideon Pask, captain of its wintermen@Whitlow Grange@not written ~
+15 ~ a chain across the road where one hold's mile ends ~ the chain ~ wet chalk ~ the chain: every hold takes a toll on its mile ~ ~ wintermen@the chain@always ~
+16 ~ where the Trace runs on south ~ wind ~ wet chalk ~ the threshold: a Chart leg (C2) to Wexhaven ~ ~ ~
+17 ~ where Tavin's road comes in from the fen ~ wind ~ wet chalk ~ the threshold: a Chart leg (C4) ~ ~ ~
+18 ~ a Crown milestone on the Downs road ~ wind ~ wet turf ~ the milestone: the Crown measured this road; nobody has kept it since S.2 ~ ~ ~
+19 ~ open country on the Downs road ~ wind ~ wet turf ~ none ~ ~ ~ greymaw@always
+20 ~ a dew-pond on the open down ~ wind ~ wet chalk ~ the pond: water, on downs that are chalk and dry ~ ~ ~
+21 ~ where the ridge track leaves the road for the high Downs ~ wind ~ wet turf ~ the ridge track: to the White Horse and the Kings' Barrows ~ ~ ~
+22 ~ a post on a rise ~ wind ~ wet turf ~ the lookout ~ ~ one winterman, on watch@the post@day ~
+23 ~ strips of rye sown in the thaw mud of an outer field ~ voices ~ wet earth ~ the strips ~ ~ tenants, working for a share@the strips@not written ~
+24 ~ an outer field beyond a hold's wall ~ wind ~ wet earth ~ none ~ ~ ~ greymaw, which come in from the open country@always
+25 ~ a horse a quarter of a mile long cut into the turf of the highest down, down to the white chalk ~ wind ~ wet chalk ~ the Horse: nobody knows who cut it or when; the holds keep it scoured every spring, each its own stretch, though they agree on nothing else ~ ~ ~
+26 ~ a stretch of the White Horse's outline, cut clean to the chalk ~ wind ~ wet chalk ~ the stretch: every hold scours its own each spring ~ ~ people of the holds, scouring@each hold's own stretch@spring ~
+27 ~ green humps in a line along the ridge, white chalk showing where the turf has slipped ~ wind ~ wet turf ~ the barrows: nine in a line; the Kings' Barrows have their own sheet ~ that the fifth door is broken, and the chalk round it trodden in a ring@12@look along the line ~ ~
+28 ~ the fifth barrow, its door broken ~ none ~ wet chalk ~ none: the Unnamed walk here, since the name-stones were taken ~ ~ ~ the Unnamed@not written
+29 ~ a hollow below the fifth barrow with a ring of fire-blackened stones ~ wind ~ old ash ~ the fire ring; see the sheet "The Kings' Barrows" ~ a grange's dated receipt that names who bought the stones@12@search the camp ~ ~
+30 ~ a flint cottage with a turf roof at the ridge's end ~ wind ~ wet turf ~ the cottage; see the sheet "The Kings' Barrows" ~ Garrick Hollin's lantern@10@look; his staff@10@look; a list of the nine names in his hand@12@search the cottage ~ Garrick Hollin, the last warden, about seventy@the cottage@not written ~
+31 ~ where the ferry path comes in from Crake Ford ~ wind ~ wet chalk ~ the threshold: a Chart leg (C5) ~ ~ ~
+32 ~ a grave by the road ~ wind ~ wet turf ~ the grave: a winterman lies in it, and his arms were taken before he was buried ~ ~ ~
+33 ~ white chalk showing where the turf has slipped on a barrow's side ~ wind ~ wet chalk ~ none ~ ~ ~
+34 ~ nine long green mounds in a line along the ridge, seen from the track ~ wind ~ wet turf ~ the view: the Kings' Barrows ~ ~ ~
+35 ~ a shepherd's cairn of field flints ~ wind ~ wet turf ~ the cache under the cairn ~ a sheep-bell@12@under the cairn; a twist of dried herb gone to dust@12@under the cairn; a bone whistle@12@under the cairn ~ ~
+36 ~ a round flint tower on the last high down before the coast country, with a rusted iron basket on its head ~ wind ~ rust ~ the beacon: laid ready since S.3; the steward's order was to light it when the King came back; it has its own sheet ~ ~ ~
+37 ~ a grave with a spear-shaft for a marker and a hold's colour tied to it ~ wind ~ wet turf ~ the grave ~ which hold's colour it is@12@know the holds' colours ~ ~
+38 ~ a field of saucer-shaped hollows on the south-west down, dozens of them, each with a rim of grassed spoil ~ wind ~ wet turf ~ the pits: it has its own sheet ~ ~ ~ a sinkbreath, in one hollow@always
+39 ~ a rise from which the Horse shows whole on the highest down, small and white as a chalk mark on a slate ~ wind ~ wet turf ~ the view ~ ~ ~
+40 ~ a village street in a fold of the eastern downs, every roof fallen in and every door standing shut ~ wind ~ old thatch ~ the street: it has its own sheet ~ ~ ~
+41 ~ a round dew-pond lined with puddled chalk, and a stone seat ~ wind ~ wet chalk ~ the pond: water; the seat ~ the words cut in the seat: SHUT THE GATE@10@read it ~ ~
+42 ~ the north down: in low light or light snow a shape a furlong long shows in the turf; in flat light there is nothing there at all ~ wind ~ wet turf ~ the figure: it has its own sheet ~ the shape@15@come in low light or light snow ~ ~
+43 ~ a grange wagon overturned on a staddle stone it was carrying ~ wind ~ wet wood ~ none ~ the staddle stone, through the wagon's bed@10@look ~ ~
+44 ~ a valley floor scattered with grey boulders that from the ridge look exactly like a flock lying down ~ wind ~ wet turf ~ the valley: it has its own sheet ~ that the flock is stone@10@go down from the ridge ~ ~
+45 ~ a flock on the skyline above the Horse ~ wind ~ wet turf ~ the flock: shorn, one is a year's felt, if you can hold it ~ ~ ~ slabfleece@always
+46 ~ old hollows; one has no hares near it ~ none ~ none ~ none: test the air before you go down ~ which hollow has no hares near it@12@watch the hares ~ ~ a sinkbreath@always
+47 ~ a chalk pit off the Trace ~ voices ~ smoke ~ none: they can be paid, fed, or offered work; they will fight a hold's wintermen on sight ~ that they will not burn a granary, whatever it costs them@15@talk to them ~ the Unhired, about sixteen@the chalk pit@not written; Bram Otley, who leads them@the chalk pit@not written; Cass Dunnock, his second@the chalk pit@not written ~ the Unhired, at a hurdle across the Trace, for a toll in rye@not written
+48 ~ the north down; a company travelling dark ~ none ~ none ~ none: they can be argued with; they keep a count ~ the company, which shows no light@15@look for movement, not for a lamp ~ the Debt's Hands, about six@travelling@not written; Collector Ishar, who leads them@with the company@not written; Tamesh, called the Glass-Bearer, his second@with the company@not written ~ the Debt's Hands, who collect light: lamps, lanterns, lenses, mirrors, window glass, oil@not written; the dark, for a company with no lantern@night
