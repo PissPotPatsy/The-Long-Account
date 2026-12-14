@@ -54,3 +54,4 @@ check the wording of a find: that is checked by reading the area sheet.
 | Z2 the Bell Road | done: 37 people, 14 road beats (9 winter, 5 thaw), 5 choices, 33 quests, 10 shops, 18 lines, 4 cutscenes |
 | Z1 the highland edge | done: 6 people, 9 road beats (2 winter, 7 thaw: the game's prologue on the ledge), 4 choices, 18 quests, 3 shops, 7 lines, 4 cutscenes |
 | Z7 the Citadels | done: 12 people, 9 road beats (5 winter: chapters 24, 26 to 29; 4 thaw), 4 choices, 23 quests, 3 shops, 9 lines, 4 cutscenes |
+| Z5 the Salt Trace and the Downs | done: 9 people, 5 road beats (1 winter: chapter 21; 4 thaw), 4 choices, 20 quests, 3 shops, 9 lines, 4 cutscenes |
