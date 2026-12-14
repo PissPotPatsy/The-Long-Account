@@ -105,7 +105,8 @@
     {
      "who": "Gil Rudd watches it from the door",
      "where": "the door",
-     "when": "always"
+     "when": "always, in the winter until the longest night",
+     "note": "dead by the thaw"
     }
    ],
    "hunts": [],
@@ -137,6 +138,16 @@
      "who": "the coughers the house will not have inside",
      "where": "the hollows round the ring",
      "when": "always"
+    },
+    {
+     "who": "Ottor Blewitt",
+     "where": "the ring",
+     "when": "every dusk"
+    },
+    {
+     "who": "Cress, with the coughers, who are kind to her",
+     "where": "the ring",
+     "when": "dusk"
     }
    ],
    "hunts": [],
@@ -177,11 +188,17 @@
     {
      "who": "Gil Rudd",
      "where": "the door",
-     "when": "always"
+     "when": "always, in the winter until the longest night",
+     "note": "dead by the thaw"
     },
     {
      "who": "whoever is trading",
      "where": "the board",
+     "when": "day"
+    },
+    {
+     "who": "Cress",
+     "where": "the copper in the yard",
      "when": "day"
     }
    ],
@@ -222,7 +239,8 @@
     {
      "who": "Gil Rudd",
      "where": "the doorway",
-     "when": "always"
+     "when": "always, in the winter until the longest night",
+     "note": "dead by the thaw"
     }
    ],
    "hunts": []
@@ -263,7 +281,7 @@
     },
     {
      "who": "Joan Tallis, who keeps the stores",
-     "where": "her salt",
+     "where": "the tally room",
      "when": "day"
     },
     {
@@ -274,17 +292,13 @@
     {
      "who": "Edda Wray",
      "where": "the hall post",
-     "when": "always"
+     "when": "until she is cut free"
     },
     {
-     "who": "Cress",
-     "where": "the hall",
-     "when": "day"
-    },
-    {
-     "who": "Winna",
-     "where": "her pot",
-     "when": "day"
+     "who": "Winna's two children",
+     "where": "near the hearth, where Ottor lets them sit",
+     "when": "always",
+     "note": "Winna's own fate is unsettled"
     }
    ],
    "hunts": []
@@ -947,9 +961,9 @@
    ],
    "finds": [
     {
-     "what": "the first bench pair, a hundred paces on",
+     "what": "the first bench pair",
      "dc": 10,
-     "how": "walk"
+     "how": "walk on"
     }
    ],
    "who": [],
@@ -2157,6 +2171,12 @@
      "who": "the town's people, about ninety",
      "where": "the first floors",
      "when": "always"
+    },
+    {
+     "who": "Piers Ferrant",
+     "where": "the top of the ladders",
+     "when": "dusk, when he pulls them up",
+     "note": "the atlas has him in the livestock square by day"
     }
    ],
    "hunts": []
@@ -2640,7 +2660,7 @@
    "smell": "wet rubble",
    "use": [
     "the cart ramp, rutted to the axle",
-    "the stone-sledge with iron runners: it can be drawn by four"
+    "the stone-sledge with iron runners"
    ],
    "finds": [
     {
@@ -3148,7 +3168,8 @@
     {
      "what": "who empties them",
      "dc": 15,
-     "how": "a bare footprint, a tally cut in a stake"
+     "how": "watch the traps from cover at dusk",
+     "note": "the lore does not say who"
     }
    ],
    "who": [],

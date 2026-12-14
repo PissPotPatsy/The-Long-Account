@@ -603,7 +603,7 @@ The same place as `z4-68` on the zone sheet.
 - **Smell:** herbs, sickness, smoke
 - **Can be used:** the hospice: a bed, by the Keepers' leave; the garth: herbs; Staunch, if a Keeper will teach it
 - **Can be found:** herbs from the garth (DC 10: ask)
-- **Who:** about twenty sick, many with the cough, the hospice (always); the Keepers of the Steps, the wards (always)
+- **Who:** about twenty sick, many with the cough, the hospice (always); the Keepers of the Steps, the wards (always); Mother Hilde Brennock, who leads them, the hospice (day)
 
 ### 6. The Chapel of Saint Orra
 
@@ -620,7 +620,7 @@ The same place as `z4-68` on the zone sheet.
 - **Smell:** lamp oil
 - **Can be used:** the Candle: the lamp is lit every night with the fen's offered oil; oil may be offered
 - **Can be found:** how much oil is left (DC 12: ask its keeper)
-- **Who:** a Keeper, the lamp (night)
+- **Who:** Mother Hilde Brennock, lighting the lamp, the stair (dusk); a Keeper, the lamp (night)
 
 ### 8. The Upper Ossuary
 

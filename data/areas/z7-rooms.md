@@ -365,10 +365,10 @@ The same place as `z7-24` on the zone sheet.
 ### 4. The Hall of Forty
 
 - **Light:** cold light: a hall under the widest span in the galleries, with long tables
-- **Sound:** none: forty people eating together, nobody speaking
+- **Sound:** none: people eating together, nobody speaking
 - **Smell:** lamp-garden food
 - **Can be used:** the long tables: a meal, by the listeners' leave
-- **Who:** the listeners, forty, eating together, the hall (not written)
+- **Who:** the listeners, eating and meeting in silence, the hall (not written)
 
 ### 5. The Cant Hall
 

@@ -107,7 +107,7 @@ toll-keeper are retired with it.
 | Garrick Hollin | The last warden | The Kings' Barrows | Alive | [`9-the-wilds-between.md`](../atlas/9-the-wilds-between.md) |
 | Garth Collier | Drover | Bellwether Yard (summer) | Alive | [`the-fen.md`](the-fen.md) |
 | Gideon Pask | Captain of Whitlow Grange's wintermen | Whitlow Grange | Alive | [`people-additions`](../people-additions/README.md) |
-| Gil Rudd | Door-warden | The Watchhouse | Alive | [`the-watchhouse.md`](the-watchhouse.md) |
+| Gil Rudd | Door-warden | The Watchhouse | Dies in the novel | [`the-watchhouse.md`](the-watchhouse.md) |
 | Gise Marrable | Lamp-woman, companion (Act III) | The highlands | Alive | [`godot-people.md` §4](../godot-people.md) |
 | Godric II | The Chartering King |  | Dead, S.-181 | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
 | Goody Tace Trew | Who paints the planks of the Borrowed Names | The Borrowed Names | Alive | [`people-additions`](../people-additions/README.md) |
@@ -223,7 +223,7 @@ toll-keeper are retired with it.
 | Sarey Reddle | From the fen, waiting at a cove to sign | A cove on the Wrack Shore | Alive | [`people-additions`](../people-additions/README.md) |
 | Sella Morn | Keeper of the water | The Last Gardens | Alive | [`the-last-gardens.md`](../the-last-gardens.md) |
 | Sella Vey | Cutwarden opening keeper | The Drowned Measures | Alive | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
-| Sere | The elder who fears becoming an object | Halwen House | Alive | [`gutter-kin-members.md`](../gutter-kin-members.md) |
+| Sere | The elder who fears becoming an object | Halwen House | Dies in the novel | [`gutter-kin-members.md`](../gutter-kin-members.md) |
 | Serjeant Petrok Nance | Of the Compact patrol that rides the ditch at the Compact Stones | The Compact Stones | Alive | [`people-additions`](../people-additions/README.md) |
 | Seth Tench | Who keeps goats in the Pound | The Pound | Alive | [`people-additions`](../people-additions/README.md) |
 | Sib Arden | Says she came back from silence | The reed hamlets beyond Merewick | Alive | [`the-fen.md`](the-fen.md) |

@@ -105,7 +105,7 @@
    "at": [
     "merewick-5"
    ],
-   "wants": "A living witness to the requisition, which would settle the claim."
+   "knows": "A living witness to the requisition would settle the claim (the lore's hook)."
   },
   {
    "name": "Sib Arden",
@@ -184,11 +184,11 @@
   },
   {
    "name": "Nan Curlew",
-   "who": "About forty-five, leader of the Crooked Line, the stake-shifters. A stake-hand's daughter who was never taken on. She can find every true stake in the fen and hates each one.",
+   "who": "About forty-five, leader of the Crooked Line, the stake-shifters. A stake-hand's daughter who was never taken on. She can find every true stake in the fen and hates each one. The Crooked Line go peat-brown from boot to hood and pole flat black punts with no rowlocks.",
    "at": [
     "z4-79"
    ],
-   "looks": "Tall, hollow-cheeked, peat-brown from boot to hood.",
+   "looks": "Tall, hollow-cheeked.",
    "sells": "A guide. The guide is honest: a company that pays is led true."
   },
   {

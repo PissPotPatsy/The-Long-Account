@@ -83,6 +83,9 @@ story where the game needs it; make a new public repo for the game, separate fro
   road beats (15 winter, 5 thaw), 4 choices, 17 side quests, 5 shops, 25 lines, 4 cutscenes. Z4 the Blackfen: 18
   people, 6 road beats (1 winter, 5 thaw), 4 choices, 31 side quests, 9 shops, 20 lines, 4 cutscenes. New, not
   ruled on.
+- **Compared with the lore, 2026-12-14** (`docs/LORE-COMPARISON.md`; run again with `node tools/check_lore.js`):
+  all 1,899 sheets and both books. Eleven corrections on the sheets, three in the books, two rows of the people
+  index; six places where the lore disagrees with itself are listed for the owner.
 - Five pictures of the look.
 
 ## The work, in order
@@ -133,7 +136,7 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 2. Take the next unfinished batch. Check the lore before writing. Write it as data in the repo, with a readable page.
 3. Run the checks: names against the lore, JSON loads, counts, the page check if the floor plans changed.
 4. Commit to a branch in `The-Long-Account`, open a pull request, merge it (the owner has said to keep going).
-5. Update the counts here and write one line under "Sittings".
+5. Run `node tools/check_lore.js` and read what it flags. Update the counts here and write one line under "Sittings".
 
 ## Waiting on the owner
 
@@ -164,3 +167,6 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   (chapter 19, the dry ways); the rest is side country in the winter and the thaw's open ground. Ten quests are the
   lore's own hooks. For the owner: the atlas says where Hawise Scarth's book is now is not written, and the people
   file puts it in her hut. Next: the Z4b book, the Measures.
+- 2026-12-14, the owner asked: "compare everything with the lore". Done before the next book: `tools/check_lore.js`,
+  `docs/LORE-COMPARISON.md` and the list of 639 lines to read. Each later book runs the checker before it ships.
+  Next: the Z4b book, the Measures.

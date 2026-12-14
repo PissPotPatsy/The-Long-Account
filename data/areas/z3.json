@@ -219,7 +219,8 @@
     {
      "who": "Gil Rudd watches it from the door",
      "where": "the door",
-     "when": "always"
+     "when": "always, in the winter until the longest night",
+     "note": "dead by the thaw"
     }
    ],
    "hunts": []
@@ -328,6 +329,16 @@
      "who": "the coughers the house will not have inside",
      "where": "the hollows round the ring",
      "when": "always"
+    },
+    {
+     "who": "Ottor Blewitt",
+     "where": "the ring",
+     "when": "every dusk"
+    },
+    {
+     "who": "Cress, with the coughers, who are kind to her",
+     "where": "the ring",
+     "when": "dusk"
     }
    ],
    "hunts": []
@@ -360,7 +371,8 @@
     {
      "who": "Gil Rudd",
      "where": "the door",
-     "when": "always"
+     "when": "always, in the winter until the longest night",
+     "note": "dead by the thaw"
     },
     {
      "who": "Ottor Blewitt",
@@ -612,9 +624,9 @@
    ],
    "finds": [
     {
-     "what": "the first bench pair, a hundred paces on",
+     "what": "the first bench pair",
      "dc": 10,
-     "how": "walk"
+     "how": "walk on"
     }
    ],
    "who": [],
