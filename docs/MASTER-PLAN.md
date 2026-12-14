@@ -110,7 +110,7 @@ to it; where both can be true at different times, both are kept and the time is 
   1,901 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. Approved (O32, 2026-12-14).
 - **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
   (`data/books/README.md`).
-- **Area books (B): 8 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
+- **Area books (B): 9 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
   20 road beats, 17 side quests. Z4: 18 people, 6 road beats, 31 side quests. Z4b: 18 people, 4 road beats (all
   thaw), 21 side quests. Z2 the Bell Road: 37 people, 14 road beats (9 winter: chapters 10 to 16, 22 and 23; 5
   thaw), 5 choices, 33 side quests, 10 shops, 18 lines, 4 cutscenes. Z1 the highland edge: 6 people, 9 road beats (2
@@ -118,7 +118,8 @@ to it; where both can be true at different times, both are kept and the time is 
   Citadels: 12 people, 9 road beats (5 winter: chapters 24 and 26 to 29; 4 thaw), 4 choices, 23 side quests. Z5 the Salt Trace and the Downs:
   9 people, 5 road beats (1 winter: chapter 21, Pim at the White Trees; 4 thaw), 4 choices, 20 side quests. Z6 Wexhaven: 10 people,
   6 road beats (all thaw: the lore's Act I, the Burned Quay, and the last scene at Gytha's chair), 4 choices, 16 side
-  quests. Full counts in `data/books/README.md`. New, not
+  quests. Z8a Port Sable: 10 people, 5 road beats (all thaw: the crossing, the Forty, the Exchange), 3 choices,
+  15 side quests. Full counts in `data/books/README.md`. New, not
   ruled on.
 - **Compared with the lore, 2026-12-14** (`docs/LORE-COMPARISON.md`; run again with `node tools/check_lore.js`):
   all 1,899 sheets and both books. Eleven corrections on the sheets, three in the books, two rows of the people
@@ -238,3 +239,8 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-14, thirty-third sitting: **the Z6 book, Wexhaven.** The novel does not come here, so it is all thaw: the
   lore's Act I (the stove, the reavers, the barrels and the witness) and the ending at Gytha's chair, with a quest
   for every accepted site. Next: the Round, Z8a.
+- 2026-12-14, thirty-fourth sitting: **the Z8a book, Port Sable and the Sable Shore.** All thaw: the lore's Act I
+  steps 4 and 5 (the crossing, the Forty) and Port Sable's part of Act II (the Exchange). Hulk Number Nine and the
+  King's ship stay shut. Joran Tey and Bastien Holm (atlas, new) carried as proposed people. Noticed: the floor-plan
+  page's key for z8a 42 still says "look for the bear" (L8 fixed the area sheet, not the page); left for a floor-plan
+  pass. Next: Z8b Saint-Aumere and the Wendle.
