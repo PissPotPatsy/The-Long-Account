@@ -1,0 +1,1118 @@
+{
+ "zone": "z7",
+ "name": "Z7, the Citadels and the north",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's, the atlas's or the novel's. Written 2026-12-14 at the thirty-first sitting. The novel's last road runs here: chapters 24 and 26 to 29. The three shut doors stay shut; nothing beyond the breach is described.",
+ "lore": [
+  "The Citadels stand on the rim of the scarp above the highland edge: the Slagcrown, a black city ringed by nine spoil heaps each with an iron winding-tower; Greystair, a hillside of grey terraces like a giant's stair over a hollow that breathed warm air; Dunmarrow, a squat black fortress whose forge-chimneys stand like teeth, cold since S.2 and held by ork packs; Hob's Height, a needle of rock with its town wound round it like the thread of a screw and the Mother Bell at its top; and Kell Tor in the east, mortared shut from the inside since S.1. The rim's broken track is a week on foot from end to end.",
+  "Under the scarp run the hewers' works: the Hewers' Road; the Low Galleries, where the listeners live in the Quiet under cold light; and below the Slagcrown the Eleventh Gallery and the Black Seam drift, where Ebba Cray's crew found the seam in S.-2. Six went through the breach with her and four came back. The atlas stops at the breach.",
+  "The listeners keep the Quiet. Outsiders swear their terms at the Swearing Stone: keep the Quiet on the road home, and wrap any bell you keep, for as long as you live. They name their dead in hand-cant. Asked what the orks fled, Aud signs below, and then we do not know.",
+  "North of the scarp foot is the Scald: fumaroles, the Glass Field, the Sinks where the still air kills, and the Cairn Line, safe only where the cairns still stand and only with cold light in the Sinks, because a flame on the Scald kills. Beyond it the Cold Edge, where steam rises off the moss a stride from a wall of ice with a frozen herd under it, and the Hoar beyond that."
+ ],
+ "after_the_seal": [
+  {
+   "what": "The Weight Gate is shut across the Black Seam. Merrick Thwaite stayed below it to strike the key; Rafe never saw what happened to him. One knock.",
+   "from": "novel, chapter 29"
+  },
+  {
+   "what": "Edda's stake, Merrick's bill and the old ork's long shield are under the gate. The old ork died there.",
+   "from": "novel, chapter 29"
+  },
+  {
+   "what": "The breathing hollow at Greystair has stopped breathing, and the Bloomery Company is walking south.",
+   "from": "novel, chapters 28 to 30"
+  },
+  {
+   "what": "Five of the Slagcrown's hall pack live and have gone north without the old one.",
+   "from": "party sheet, second draft"
+  },
+  {
+   "what": "Nessa Lowde died on the furnace night; a listener boy was taken in the long drift; Dunstan Kerr's party was found dead at the drift-head.",
+   "from": "novel, chapters 24, 26 and 27"
+  },
+  {
+   "what": "Ysolt Voss wears tag 412, her father's (novel, chapter 30). Aud's three slates are on Margery's board.",
+   "from": "novel, chapter 30; party sheet, second draft"
+  },
+  {
+   "what": "The Seam Roll's eleven leaves of 'did not answer' have their tags matched to names.",
+   "from": "novel, chapter 27"
+  }
+ ],
+ "people": [
+  {
+   "name": "Aud",
+   "who": "A listener, who leads the listeners so far as anyone does. She refuses to burn. Her name is a sign, a hand cupped behind the ear. She is Edric Voss's granddaughter.",
+   "at": [
+    "low-galleries-2"
+   ],
+   "looks": "Pale from the dark, wrapped tools, felt on her boots, speaks in the hand-cant.",
+   "wants": "The Quiet kept."
+  },
+  {
+   "name": "Dob",
+   "who": "A listener who leads the listeners' string of roundwalkers in the Low Galleries. Gentle, wordless for hours, stubborn about the ponies' rest. A guide below ground who stops when the ponies stop.",
+   "at": [
+    "low-galleries-2"
+   ],
+   "looks": "small, pale as a root, in felt boots and a coat of pony-hair rope",
+   "wants": "a mare in foal brought up to grass before she drops"
+  },
+  {
+   "name": "Ysolt Voss",
+   "who": "Edric Voss's daughter, Aud's mother. She has gone to the shaft head at every change of shift since she was sixteen.",
+   "at": [
+    "low-galleries-3"
+   ],
+   "thaw": "She wears tag 412."
+  },
+  {
+   "name": "Wat Corley",
+   "who": "A listener, an old man who lives alone on the Spiral at Hob's Height and keeps the bells wrapped, as his people swore to, climbing to the belfry every day to check the Mother Bell's chain.",
+   "at": [
+    "hobs-height-3",
+    "hobs-height-7"
+   ],
+   "knows": "If the Mother Bell is ever rung, he will know before anyone."
+  },
+  {
+   "name": "Tobin Crane",
+   "who": "He was a boy in Greystair when it fell. He leads forty Coldbarrow and Dunmarrow folk who relit Greystair's bloomery, and answered the listeners' pleas with the Company's children. He banked the furnace for three weeks while the packs passed. He will not speak to Rafe at the end.",
+   "at": [
+    "greystair-9"
+   ],
+   "looks": "Forge-burned forearms, a Greystair stove-plate bolted to his chest as armour.",
+   "thaw": "Walking south with the Company."
+  },
+  {
+   "name": "Nessa Lowde",
+   "who": "Of the Bloomery Company. Her hammer song: 'Strike it while it's white / Turn it to the light.'",
+   "at": [
+    "greystair-9"
+   ],
+   "thaw": "Dead on the furnace night (chapter 24)."
+  },
+  {
+   "name": "Dunstan Kerr",
+   "who": "Leader of Tobin's advance party.",
+   "at": [
+    "slagcrown-12"
+   ],
+   "thaw": "Found dead at the drift-head with his party (chapter 27)."
+  },
+  {
+   "name": "The surveyor",
+   "who": "Lady Maudren's surveyor, who marks the drifts toward the Black Seam for spring and offers to pay the Bloomery Company for Greystair's drifts.",
+   "at": [
+    "greystair-1"
+   ],
+   "looks": "A long coat with too many pockets, a brass sighting-staff, a cough he blames on the altitude."
+  },
+  {
+   "name": "Jed Ketteridge",
+   "who": "Leader of the Sledge-men, carriers who once traded salt for skins with the ice-walkers and now take the skins without the salt. Cheerful; a carrier of the upper Bell Road who says he is only saving what would rot.",
+   "at": [
+    "cold-edge-5"
+   ],
+   "looks": "frost-scarred across both cheeks"
+  },
+  {
+   "name": "Ansel Froude",
+   "who": "His sledge-master, silent, who has started leaving a block of salt at each camp they strip.",
+   "at": [
+    "cold-edge-5"
+   ]
+  },
+  {
+   "name": "Sabra Finch",
+   "who": "Prospector on the Cold Edge, tireless, sanguine, a liar about how close she is. She rebuilds the prospectors' cairns of one spur each thaw, and knows the four spurs into the Scald and what each ends at. The Assayers' Hut stands empty and she does not sleep in it.",
+   "at": [
+    "cold-edge-1"
+   ],
+   "looks": "wind-cut face, a hide coat pieced from three animals, an assayer's touchstone on a cord and a satchel of rock that is all, so far, worthless",
+   "wants": "one true reading before her father's debts fall due"
+  },
+  {
+   "name": "Mun Addy",
+   "who": "Fowler of the Cold Edge, garrulous, generous, frightened of bears and unashamed of it.",
+   "at": [
+    "cold-edge-2"
+   ],
+   "looks": "bent, goose-greased, a coat quilted with down that leaks at every seam so that he sheds white as he walks",
+   "wants": "company at his fire",
+   "sells": "Smoked goose, and the news of who has gone up the Cairn Line and not come down."
+  }
+ ],
+ "road": [
+  {
+   "id": "W24",
+   "part": "winter",
+   "title": "The hammers",
+   "at": [
+    "greystair-9",
+    "greystair-5"
+   ],
+   "who": [
+    "Tobin Crane",
+    "Aud",
+    "Nessa Lowde"
+   ],
+   "what": "Greystair and the Bloomery Company; Aud has come down to beg them to stop. The furnace night: two trolls. The bellows lure is first used here. (Novel, chapter 24.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "They come to the hammers, then to a child's cry.",
+   "counter": "Draw one onto the planks over the breathing hollow; be silent for the other.",
+   "cost": "Nessa Lowde.",
+   "finds": "The furnace worked only under weather. The listener's slate."
+  },
+  {
+   "id": "W26",
+   "part": "winter",
+   "title": "The Quiet",
+   "at": [
+    "low-galleries-10",
+    "low-galleries-2"
+   ],
+   "who": [
+    "Aud"
+   ],
+   "what": "Aud meets them at the foot of the scarp, at a crack hung with three leather curtains beside a shut iron postern: a second listeners' entrance the atlas does not have, not yet set on any sheet. The troll pair in the long drift, in a Dead Calm: a boss that is never fought. (Novel, chapter 26.)",
+   "party": "Rafe, Merrick, Edda, Aud",
+   "tell": "Ears open to their full width and turn.",
+   "counter": "Walk flat-footed; a thrown stone moves one; make no sound at all.",
+   "cost": "A listener boy. The chill.",
+   "finds": "The third working: cold light. The hand-sign look."
+  },
+  {
+   "id": "W27",
+   "part": "winter",
+   "title": "The Slagcrown",
+   "at": [
+    "slagcrown-8",
+    "slagcrown-9",
+    "slagcrown-12"
+   ],
+   "who": [
+    "Dunstan Kerr",
+    "Edric Voss"
+   ],
+   "what": "Across the hall, down the pit stair, Kerr's party found dead at the drift-head; back up, where Rafe tries to wall the stair arch with benches and the pack of eleven comes out from under Vane's tables. The Seam Roll: 'did not answer', and the tags find their names. Rafe gives Aud tag 412. (Novel, chapter 27.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "They wait under the boards until the party splits. Shield raps signal the pack.",
+   "counter": "Fight in the aisles between the tables; ring a slag-iron pillar to freeze them for one turn.",
+   "cost": "Edda's thigh, to the bone: she does not walk again in the book. The Watch shield, split.",
+   "finds": "The Seam Roll. The tags matched to names. Kerr's tag."
+  },
+  {
+   "id": "W28",
+   "part": "winter",
+   "title": "The Weight Gate",
+   "at": [
+    "slagcrown-13",
+    "black-seam-2"
+   ],
+   "who": [
+    "Merrick Thwaite"
+   ],
+   "what": "The three accounts of the gate's purpose; the trip set below the gate, which can only be dropped from the wrong side. Aud walks Rafe down to look at the breach: he sees the wall, five steps and the breath, and goes no further. Eight listeners haul; four refuse. Merrick, not knowing Rafe, fights him on the scaffold. The last course is hung. (Novel, chapter 28.)",
+   "party": "Rafe, Merrick, eight listeners",
+   "tell": "Rafe knows every move in order: hook, butt, long thrust, and the right shoulder drops before a swing.",
+   "counter": "Guard only. Never strike. It ends when something in the rigging needs his hands.",
+   "cost": "Rafe's side, bleeding for the rest of the book.",
+   "finds": "The last course hung. The gate ready."
+  },
+  {
+   "id": "W29",
+   "part": "winter",
+   "title": "The Mouth",
+   "at": [
+    "black-seam-2",
+    "slagcrown-12"
+   ],
+   "who": [
+    "Merrick Thwaite",
+    "Aud",
+    "Edda Wray"
+   ],
+   "what": "Dead Calm. Drawing the props; orks from above, white goblins from below. The old white-eyed ork arrives with Edda's stake already in its shoulder and is held on the sill by the Hang while Merrick, back for a few breaths, signs IN THE PASSAGE, THRUST and GO, and strikes the key from below. One knock. (Novel, chapter 29.)",
+   "party": "Rafe, Merrick, Aud, eight listeners; Edda alone above",
+   "tell": "Each prop drawn is a map-wide alarm.",
+   "counter": "Hold the drift below the gate with point and bill while the props come out. Someone must strike the key from the wrong side.",
+   "cost": "Merrick. The Black Seam. The listeners' dead.",
+   "finds": "The gate shut. The breath stopped."
+  },
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "Asking the listeners",
+   "at": [
+    "low-galleries-1",
+    "low-galleries-8"
+   ],
+   "who": [
+    "Aud",
+    "Dob"
+   ],
+   "what": "The atlas's hook: in The Long Account, the listeners are who the company asks about the north. New placement: at the Greystair mouth, in the thaw, with the Quiet kept. They do not explain the Vaults."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The shut gate",
+   "at": [
+    "slagcrown-13"
+   ],
+   "what": "New. The Weight Gate is shut. The drift-head is quiet. Below it nothing is set down, and this book does not go there."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "A cold furnace",
+   "at": [
+    "greystair-9",
+    "greystair-10"
+   ],
+   "what": "New. Greystair's bloomery is cold and the Company's camp empty; the breathing hollow has stopped. What the Company left behind is for the things batch (C)."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "The surveyor's bearings",
+   "at": [
+    "greystair-1",
+    "slagcrown-10"
+   ],
+   "who": [
+    "The surveyor"
+   ],
+   "what": "New. The report went south, and the lore says Lady Maudren's surveyor is on the upper road by spring, marking the drifts toward the Black Seam. The seam is lost behind the gate; his bearings are still the best map of the deep anyone has made since S.0."
+  }
+ ],
+ "choices": [
+  {
+   "title": "The hammers",
+   "part": "winter",
+   "at": [
+    "greystair-9"
+   ],
+   "sides": [
+    {
+     "choose": "Work the furnace only under weather",
+     "lose": "Iron when the weather allows, and not otherwise.",
+     "book": true
+    },
+    {
+     "choose": "Silence the hammers, or leave it",
+     "lose": "The Company's heat, or the listeners' Quiet (the lore's III.2)."
+    }
+   ]
+  },
+  {
+   "title": "Ring the pillar",
+   "part": "winter",
+   "at": [
+    "slagcrown-8"
+   ],
+   "sides": [
+    {
+     "choose": "Ring it",
+     "lose": "The shield; and when one rings every ork looks toward the stair to the deep.",
+     "book": true
+    },
+    {
+     "choose": "Fight the pack plate by plate",
+     "lose": "More blood among the tables."
+    }
+   ]
+  },
+  {
+   "title": "Who strikes the key",
+   "part": "winter",
+   "at": [
+    "black-seam-2"
+   ],
+   "sides": [
+    {
+     "choose": "Hold the drift while the key is struck",
+     "lose": "Merrick: he strikes it from below.",
+     "book": true
+    },
+    {
+     "choose": "Offer to strike it yourself",
+     "lose": "Nothing changes. The second draft: the player holds; he does not get to choose who stays."
+    }
+   ]
+  },
+  {
+   "title": "The Swearing Stone",
+   "part": "thaw",
+   "at": [
+    "low-galleries-8"
+   ],
+   "sides": [
+    {
+     "choose": "Swear the listeners' terms",
+     "lose": "Every bell you keep is wrapped, and the road home is kept quiet, for as long as you live."
+    },
+    {
+     "choose": "Do not swear",
+     "lose": "The listeners' road, and their answers."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "Did not answer",
+   "giver": "nobody",
+   "need": "The Seam Roll in the Slagcrown's counting house: 'did not answer', in a dozen hands. Brass tags from the drifts and the Dropping Place (Z1) carry numbers.",
+   "steps": [
+    {
+     "do": "Read the Roll.",
+     "at": [
+      "slagcrown-9"
+     ]
+    },
+    {
+     "do": "Match a tag's number to the lamp-room board.",
+     "at": [
+      "slagcrown-7"
+     ]
+    },
+    {
+     "do": "Read the name aloud.",
+     "at": [
+      "slagcrown-9"
+     ]
+    }
+   ],
+   "outcome": "A quest that ends in names read aloud, not in a reward (party sheet). 'Did not answer' is what a clerk writes when a man is owed something (novel).",
+   "reward": "none: names"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "The lamp-room",
+   "giver": "nobody",
+   "need": "Every hewer's lamp was numbered to the lamp-room. One came down to the Dropping Place (Z1).",
+   "steps": [
+    {
+     "do": "Find whose lamp a number is.",
+     "at": [
+      "slagcrown-7"
+     ]
+    }
+   ],
+   "outcome": "A name to carry south.",
+   "reward": "none"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The refuge register",
+   "giver": "nobody",
+   "need": "Greystair's refuge register, still chained to its desk.",
+   "steps": [
+    {
+     "do": "Climb the great stair; the top flight is broken off.",
+     "at": [
+      "greystair-3"
+     ]
+    },
+    {
+     "do": "Read the register.",
+     "at": [
+      "greystair-6"
+     ]
+    }
+   ],
+   "outcome": "The names of those Greystair took in. Copying it is new work for the company; carrying it off would mean breaking the chain.",
+   "reward": "C2: a copy"
+  },
+  {
+   "id": "Q4",
+   "part": "both",
+   "title": "The marks",
+   "giver": "nobody",
+   "need": "Dunmarrow's Marking Hall: the marks themselves, if someone could copy them out alive. Ork packs hold the fortress.",
+   "steps": [
+    {
+     "do": "Go in by the wicket in the packed gate.",
+     "at": [
+      "z7-24"
+     ]
+    },
+    {
+     "do": "Copy the marks in the Marking Hall.",
+     "at": [
+      "dunmarrow-5"
+     ]
+    },
+    {
+     "do": "See the armouries: Watch swords and helmets by the hundred, marked blades, mail.",
+     "at": [
+      "dunmarrow-6"
+     ]
+    }
+   ],
+   "outcome": "The words of the marks are not known to anyone left alive (atlas). What a copy is good for is the crafts' (C4).",
+   "reward": "C2: a copy of the marks; a marked blade"
+  },
+  {
+   "id": "Q5",
+   "part": "both",
+   "title": "The Mother Bell's chain",
+   "giver": "Wat Corley",
+   "need": "Wat climbs to the belfry every day to check the Mother Bell's chain. A clapperhang is in the Spire, which bell is not written.",
+   "steps": [
+    {
+     "do": "Climb the Spiral with Wat.",
+     "at": [
+      "hobs-height-3"
+     ],
+     "who": [
+      "Wat Corley"
+     ]
+    },
+    {
+     "do": "Find which bell the clapperhang is in, on the Tuning Stair.",
+     "at": [
+      "hobs-height-4"
+     ]
+    },
+    {
+     "do": "See that the chain holds.",
+     "at": [
+      "hobs-height-7"
+     ]
+    }
+   ],
+   "outcome": "If the Mother Bell is ever rung, Wat will know before anyone (lore). It is not rung here.",
+   "reward": "none"
+  },
+  {
+   "id": "Q6",
+   "part": "both",
+   "title": "Haddon's books",
+   "giver": "nobody",
+   "need": "In the Haddons' hall at Hob's Height, Haddon's Keeping books.",
+   "steps": [
+    {
+     "do": "Read them in the hall.",
+     "at": [
+      "hobs-height-5"
+     ]
+    }
+   ],
+   "outcome": "Adam Haddon led his people out in S.1 (people index). What the books say is for the story batch (E).",
+   "reward": "C2: Haddon's Keeping books"
+  },
+  {
+   "id": "Q7",
+   "part": "both",
+   "title": "A bell light enough to carry",
+   "giver": "nobody",
+   "need": "The Ringing Field: bells as big as a cart, failures green with age, and a few waiting bells upright on stone stools.",
+   "steps": [
+    {
+     "do": "Walk down the founders' track past the wrapped bells.",
+     "at": [
+      "z7-3"
+     ]
+    },
+    {
+     "do": "Take a small carrying bell, light enough to carry.",
+     "at": [
+      "ringing-field-3"
+     ]
+    },
+    {
+     "do": "Wrap it, if you have sworn.",
+     "at": [
+      "ringing-field-3"
+     ]
+    }
+   ],
+   "outcome": "The atlas's hook: ring one to call the Bell Road, once. Whether anyone does is the player's, and the listeners would not.",
+   "reward": "C2: a small carrying bell"
+  },
+  {
+   "id": "Q8",
+   "part": "both",
+   "title": "The Iron Stair",
+   "giver": "nobody",
+   "need": "A black zigzag of iron and rock down the scarp face, with a gap near the top. Marrowkites over the head.",
+   "steps": [
+    {
+     "do": "Cross the broken landing; test how rotten the bridge is.",
+     "at": [
+      "iron-stair-3"
+     ]
+    },
+    {
+     "do": "Take a slag-iron plate from the marked landings, if you can carry one.",
+     "at": [
+      "iron-stair-4"
+     ]
+    }
+   ],
+   "outcome": "The atlas's hook: a shortcut to the pitheads for anyone with a head for heights. Bring a plate down.",
+   "reward": "C3: a slag-iron plate"
+  },
+  {
+   "id": "Q9",
+   "part": "both",
+   "title": "The Hall of the Lodges",
+   "giver": "nobody",
+   "need": "On the Hewers' Road, the Hall of the Lodges, and a name on the roll.",
+   "steps": [
+    {
+     "do": "Walk the road unseen from the Greystair branch.",
+     "at": [
+      "hewers-road-4"
+     ]
+    },
+    {
+     "do": "Read the roll.",
+     "at": [
+      "hewers-road-7"
+     ]
+    },
+    {
+     "do": "Stand on the Lodge Cairn above it on the rim.",
+     "at": [
+      "site-z7-17-3"
+     ]
+    }
+   ],
+   "outcome": "The road is how anyone in the north moves unseen (atlas).",
+   "reward": "none: a name"
+  },
+  {
+   "id": "Q10",
+   "part": "both",
+   "title": "The Cairn Line",
+   "giver": "Sabra Finch",
+   "need": "The old prospectors' track across the Scald, safe only where the cairns still stand. A flame on the Scald kills.",
+   "steps": [
+    {
+     "do": "Start at the scarp foot.",
+     "at": [
+      "z7-31"
+     ]
+    },
+    {
+     "do": "Shelter at the prospectors' hut, under the cold-light mark.",
+     "at": [
+      "site-z7-34-2"
+     ]
+    },
+    {
+     "do": "Pass the Sinks with cold light.",
+     "at": [
+      "z7-36"
+     ]
+    },
+    {
+     "do": "Read the paper in the tin at the line's end: a name and a date.",
+     "at": [
+      "cold-edge-1"
+     ]
+    }
+   ],
+   "outcome": "Mun Addy keeps the news of who has gone up the Cairn Line and not come down.",
+   "reward": "none"
+  },
+  {
+   "id": "Q11",
+   "part": "both",
+   "title": "The carved antler",
+   "giver": "nobody",
+   "need": "A Hoarfolk carved antler at the Cold Edge's cairns, which the ice-walkers will want back.",
+   "steps": [
+    {
+     "do": "Find it among the skins and seal-oil lamps.",
+     "at": [
+      "cold-edge-5"
+     ]
+    },
+    {
+     "do": "Carry it to the Ice-walkers' Camp, where a carved antler stands on a cairn and signs are drawn in the ash.",
+     "at": [
+      "site-z7-32-2",
+      "site-z7-32-3"
+     ]
+    }
+   ],
+   "outcome": "The Hoarfolk share no words with the south; what the signs say is for anyone who will read them, and is not written here.",
+   "reward": "none"
+  },
+  {
+   "id": "Q12",
+   "part": "both",
+   "title": "Salt at the camps",
+   "giver": "Ansel Froude",
+   "need": "The Sledge-men strip the bone-camps. Ansel has started leaving a block of salt at each camp they strip. Two sledges did not come back last winter and were found set upright in the snow, loaded, with nothing taken.",
+   "steps": [
+    {
+     "do": "Find the Sledge-men loading at the Edge.",
+     "at": [
+      "z7-81"
+     ],
+     "who": [
+      "Jed Ketteridge",
+      "Ansel Froude"
+     ]
+    },
+    {
+     "do": "Hire on as guards, or leave them alone.",
+     "at": [
+      "z7-81"
+     ]
+    }
+   ],
+   "outcome": "The hoar-bear follows a loaded sledge (lore). What the Hoarfolk do about the Sledge-men is not known.",
+   "reward": "not set: they hire guards"
+  },
+  {
+   "id": "Q13",
+   "part": "both",
+   "title": "The Green Hollow",
+   "giver": "nobody",
+   "need": "A round hollow of green moss on the Cold Edge, steaming, with frost in a clean ring round its lip and antler tines pushed upright into the frost.",
+   "steps": [
+    {
+     "do": "See the tines.",
+     "at": [
+      "site-z7-58-1"
+     ]
+    },
+    {
+     "do": "Drink at the seep, as southern prospectors did.",
+     "at": [
+      "site-z7-58-3"
+     ]
+    }
+   ],
+   "outcome": "Why the tines were set is not written.",
+   "reward": "none"
+  },
+  {
+   "id": "Q14",
+   "part": "both",
+   "title": "The Drift Wall",
+   "giver": "nobody",
+   "need": "Two lines of low stones funnelling to a round pen. The last herd driven in was never let out.",
+   "steps": [
+    {
+     "do": "Walk the walls to the pen.",
+     "at": [
+      "site-z7-61-2",
+      "site-z7-61-3"
+     ]
+    }
+   ],
+   "outcome": "Why it was never let out is not written.",
+   "reward": "C2: a herder's antler-handled switch"
+  },
+  {
+   "id": "Q15",
+   "part": "both",
+   "title": "The Leaving Ground",
+   "giver": "nobody",
+   "need": "Rings of stones where tents stood, a neat stack under a frozen hide in every ring, and one ring with no stack: somebody came back, took what was theirs, lit one fire, and left again by the same line.",
+   "steps": [
+    {
+     "do": "Look, and take nothing.",
+     "at": [
+      "site-z7-63-2",
+      "site-z7-63-3"
+     ]
+    }
+   ],
+   "outcome": "The stacks are the Hoarfolk's. Taking from them is what the Sledge-men do.",
+   "reward": "none"
+  },
+  {
+   "id": "Q16",
+   "part": "both",
+   "title": "The Last Cairn",
+   "giver": "nobody",
+   "need": "The biggest cairn in the north, with a slate whose OUT column is three times the length of the other, and the last name in it not a Citadel name.",
+   "steps": [
+    {
+     "do": "Read the slate.",
+     "at": [
+      "site-z7-65-3"
+     ]
+    },
+    {
+     "do": "Take what the cache holds, and leave what you can.",
+     "at": [
+      "site-z7-65-2"
+     ]
+    }
+   ],
+   "outcome": "Whose the last name is, is not written.",
+   "reward": "C3: lamp oil, hard bread, a coil of line"
+  },
+  {
+   "id": "Q17",
+   "part": "both",
+   "title": "The Assayers' Hut",
+   "giver": "nobody",
+   "need": "A stone hut with an iron door under the Marrow, and a furnace chimney too large for it. Whoever left meant to keep something out, not in.",
+   "steps": [
+    {
+     "do": "Open the iron door.",
+     "at": [
+      "site-z7-67-1"
+     ]
+    },
+    {
+     "do": "Look in the stamp box.",
+     "at": [
+      "site-z7-67-3"
+     ]
+    }
+   ],
+   "outcome": "Kell Tor's grading stamps, if they are still in it. Kell Tor itself is not entered.",
+   "reward": "C2: grading stamps, if there"
+  },
+  {
+   "id": "Q18",
+   "part": "both",
+   "title": "The Brimstone Diggings",
+   "giver": "nobody",
+   "need": "Pits on the western Scald with yellow spoil brighter than anything else in the country, and in the deepest a floor of black glass the diggers did not try to break.",
+   "steps": [
+    {
+     "do": "Take brimstone from the spoil heaps.",
+     "at": [
+      "site-z7-70-2"
+     ]
+    },
+    {
+     "do": "Leave the glass floor unbroken.",
+     "at": [
+      "site-z7-70-3"
+     ]
+    }
+   ],
+   "outcome": "Why they did not break it is not written.",
+   "reward": "C3: brimstone"
+  },
+  {
+   "id": "Q19",
+   "part": "both",
+   "title": "The seventh post",
+   "giver": "nobody",
+   "need": "A row of hacked posts north of Dunmarrow, each with a small punch-mark beside its cut: passed. The seventh's cut face is as smooth as planed wood, and has no mark.",
+   "steps": [
+    {
+     "do": "Read the posts from the masters' bench.",
+     "at": [
+      "site-z7-73-1",
+      "site-z7-73-2"
+     ]
+    },
+    {
+     "do": "Look at the seventh.",
+     "at": [
+      "site-z7-73-3"
+     ]
+    }
+   ],
+   "outcome": "What cut it, and why it did not pass, is not written.",
+   "reward": "none"
+  },
+  {
+   "id": "Q20",
+   "part": "both",
+   "title": "Hob's Seat",
+   "giver": "nobody",
+   "need": "A rock like a great chair over the Scald, its seat worn to a polish, and in a niche small bells, one for every master founder; the row is not full.",
+   "steps": [
+    {
+     "do": "Sit, and hear the hum.",
+     "at": [
+      "site-z7-75-2"
+     ]
+    },
+    {
+     "do": "Count the bells in the niche.",
+     "at": [
+      "site-z7-75-3"
+     ]
+    }
+   ],
+   "outcome": "Nobody is left to add one.",
+   "reward": "none"
+  },
+  {
+   "id": "Q21",
+   "part": "both",
+   "title": "NOT THIS ONE",
+   "giver": "nobody",
+   "need": "A capped shaft with half a winding-frame and no spoil to speak of. On the cap, the Lodge masters' signs round a mark, and three words: NOT THIS ONE.",
+   "steps": [
+    {
+     "do": "Read the cap.",
+     "at": [
+      "site-z7-77-3"
+     ]
+    },
+    {
+     "do": "See the spoil: ordinary rock, and no ore.",
+     "at": [
+      "site-z7-77-2"
+     ]
+    }
+   ],
+   "outcome": "Why they refused it is not written, and the cap stays on.",
+   "reward": "none"
+  },
+  {
+   "id": "Q22",
+   "part": "both",
+   "title": "The Breathing Holes",
+   "giver": "nobody",
+   "need": "Stone-capped shafts on the rim breathing warm air; put an ear to one and the road below is heard. Goblins use them.",
+   "steps": [
+    {
+     "do": "Listen at the hole.",
+     "at": [
+      "site-z7-8-3"
+     ]
+    }
+   ],
+   "outcome": "What is on the road below, heard from above.",
+   "reward": "none"
+  },
+  {
+   "id": "Q23",
+   "part": "both",
+   "title": "The Bald Hills",
+   "giver": "nobody",
+   "need": "The largest ring has a flat stone at its centre that is never frosted. Seal fat is left on it in the dark of the year. The Hoarfolk will not say why.",
+   "steps": [
+    {
+     "do": "Cross the Scald to the hills.",
+     "at": [
+      "z7-39"
+     ]
+    },
+    {
+     "do": "Find a Hoarfolk camp.",
+     "at": [
+      "bald-hills-3"
+     ]
+    }
+   ],
+   "outcome": "They share no words with the south. The quest does not answer why.",
+   "reward": "C3: skins, by trade"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "Tobin Crane",
+   "part": "winter",
+   "at": [
+    "greystair-9"
+   ],
+   "how": "The bloomery sells what it makes, while the furnace works.",
+   "stock": [
+    {
+     "what": "Heat-stones",
+     "price": "not set"
+    },
+    {
+     "what": "Plates",
+     "price": "not set"
+    },
+    {
+     "what": "Bloom-iron",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "Mun Addy",
+   "part": "both",
+   "at": [
+    "cold-edge-2"
+   ],
+   "how": "At his fire.",
+   "stock": [
+    {
+     "what": "Smoked edge-goose",
+     "price": "not set"
+    },
+    {
+     "what": "News of the Cairn Line",
+     "price": "not set; company at his fire"
+    }
+   ]
+  },
+  {
+   "keeper": "The listeners",
+   "part": "both",
+   "at": [
+    "low-galleries-4"
+   ],
+   "how": "Nothing is sold. A meal at the long tables, by the listeners' leave.",
+   "stock": [
+    {
+     "what": "Lamp-garden food: white cress, blind roots, a grey vine with small sweet berries",
+     "price": "by leave"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Aud"
+   ],
+   "part": "both",
+   "source": "lore",
+   "say": "Below. We do not know.",
+   "when": "in hand-cant, asked what the orks fled"
+  },
+  {
+   "who": [
+    "Nessa Lowde"
+   ],
+   "part": "winter",
+   "source": "novel",
+   "say": "Strike it while it's white / Turn it to the light",
+   "when": "her hammer song"
+  },
+  {
+   "who": [
+    "Merrick Thwaite"
+   ],
+   "part": "winter",
+   "source": "novel",
+   "say": "In the passage, thrust. Go.",
+   "when": "W29, in signs"
+  },
+  {
+   "who": [
+    "Tobin Crane"
+   ],
+   "part": "winter",
+   "source": "new",
+   "say": "Tell them to stop, then. Then tell my children why they're cold.",
+   "when": "W24"
+  },
+  {
+   "who": [
+    "Dob"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "(He signs: they rest. We rest.)",
+   "when": "when the ponies stop"
+  },
+  {
+   "who": [
+    "Mun Addy"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Sit, sit. Goose? I'm frightened of bears, I don't mind saying. Who's gone up the Line this year? I'll tell you.",
+   "when": "at his fire"
+  },
+  {
+   "who": [
+    "Sabra Finch"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Close now. One more spur.",
+   "when": "always"
+  },
+  {
+   "who": [
+    "Jed Ketteridge"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "It'd only rot. We're saving it.",
+   "when": "at the Edge"
+  },
+  {
+   "who": [
+    "Wat Corley"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Mind the chain. Don't touch the tongue.",
+   "when": "in the belfry"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The crown",
+   "part": "both",
+   "at": [
+    "z7-11",
+    "z7-13"
+   ],
+   "beats": [
+    "Nine grey cones on the rim, each with an iron tower, like the points of a crown.",
+    "Behind them the black city.",
+    "The outer gate stands open.",
+    "Nobody closes it."
+   ]
+  },
+  {
+   "title": "The hammers carry",
+   "part": "winter",
+   "at": [
+    "z7-19",
+    "greystair-9"
+   ],
+   "who": [
+    "Nessa Lowde"
+   ],
+   "beats": [
+    "Night on the rim. Far off, a hammer, then another.",
+    "In the bloomery a woman sings with the strokes.",
+    "On the high ground, a blind head lifts.",
+    "It goes toward the sound."
+   ]
+  },
+  {
+   "title": "One knock",
+   "part": "winter",
+   "at": [
+    "black-seam-2"
+   ],
+   "beats": [
+    "The gate down across the drift.",
+    "Silence.",
+    "One knock, from below.",
+    "Rafe does not knock back."
+   ]
+  },
+  {
+   "title": "Tag 412",
+   "part": "thaw",
+   "at": [
+    "low-galleries-3"
+   ],
+   "who": [
+    "Ysolt Voss"
+   ],
+   "beats": [
+    "A leather door in the dark.",
+    "A woman past forty at the shaft head, as at every change of shift since she was sixteen.",
+    "A brass tag on a thong at her neck.",
+    "She does not go up the shaft. She stays."
+   ]
+  }
+ ],
+ "built_from": "z7.src.json"
+}
