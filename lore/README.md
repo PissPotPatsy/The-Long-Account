@@ -45,6 +45,19 @@ and the second draft with everything it invented ("approve all").
   The manuscript is in the Claude Doc "Ashen Wilds: the novel (the winter of S.30)", not in this repository.
 - [Its two leads](people/the-novel.md): Rafe Sedley and Merrick Thwaite.
 
+## The calendar and the faiths (2026-12-14)
+
+Approved by the owner under O36 (`CANON.md`): "I approve of all proposals". Written in the first repository and copied
+here.
+
+- [The calendar](the-calendar.md): thirteen months of twenty-eight days and the kept night; the seasons by both counts;
+  the moon; the four counts and when each turns; every feast day; *Held the Gate* dated; the game's year dated, from
+  8 Sowing S.30 (day 0) to the thaw of S.31. The day-by-day almanac is `data/almanac.json`.
+- [The faiths](the-faiths.md): the Keeping and its six branches, the listeners and the Quiet, the Tally, the Weald's
+  name-posts, Sephar's Unconquered Day, Boat-law; the dead by faith; the workings by faith; and how the faiths come into
+  the game (oath forms, feast days at the hearth, standing with each side, eleven quest seeds, twelve words). Vauclere's
+  own faith stays open.
+
 ## Previously preserved
 
 - [Keeping and Merewick](keeping-and-merewick.md): structured consolidation, not a verbatim transcript; its Mara Venn and Harl are the only ones (O11).
