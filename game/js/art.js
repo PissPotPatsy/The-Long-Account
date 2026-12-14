@@ -250,7 +250,11 @@ function fallPose(who, t) { const r = { ...stand(who, 0, true), crouch: 0, fall:
 // The Greymaw (lore/bestiary.md): wild dogs of hound stock gone rangy, 0.60 to 0.80 m at the shoulder, coats matted
 // grey by the ash, many with an old collar grown into the neck. Drawn on the same fine grid as the people (a coarse
 // unit is 3 cm), side on, facing the way it goes. Testers: they stalk head-low with the hackles up.
-const DOGR = { coat: ramp('#66645e', 0.03), belly: ramp('#7f7b73', 0.05), back: ramp('#4f4d49'), muzzle: ramp('#4a4845'), collar: ramp('#3b2d23'), tongue: ramp('#7e4644'), tooth: R.tooth, eye: '#c8a24a' };
+// The yellow Greymaw with one white foot (the novel, chapters 10 and 30: it stays a dog). Its coat's shade and which
+// foot is white are not given: a dun yellow and the near forefoot, by rule (new).
+const DOGR_YELLOW = { coat: ramp('#97824e', 0.05), belly: ramp('#ad9965', 0.06), back: ramp('#7a6740'), muzzle: ramp('#655638'), collar: ramp('#3b2d23'), tongue: ramp('#7e4644'), tooth: R.tooth, eye: '#c8a24a' }, WHITE = ramp('#d8d4ca', 0.02);
+let DOGW = false;
+let DOGR = { coat: ramp('#66645e', 0.03), belly: ramp('#7f7b73', 0.05), back: ramp('#4f4d49'), muzzle: ramp('#4a4845'), collar: ramp('#3b2d23'), tongue: ramp('#7e4644'), tooth: R.tooth, eye: '#c8a24a' };
 function dogFig(p) {
   const W = 96, H = 88, g = new Fine(W, H), gy = H - 5, cx = 42 + (p.dx || 0), cr = p.crouch || 0, bob = p.bob || 0;
   const S0 = [cx + 11, gy - 21.5 + cr + bob], H0 = [cx - 12, gy - 23.5 + cr * 0.8 + bob + (p.pitch || 0) * 6];
@@ -289,6 +293,7 @@ function dogFig(p) {
   g.dot(Hb[0] + 2.2, Hb[1] - 1, '#0c0c0e'); g.dot(Hb[0] + 2.7, Hb[1] - 1, DOGR.eye); g.hair(Hb[0] + 1.4, Hb[1] - 1.7, Hb[0] + 3, Hb[1] - 1.9, C[0]);     // the eye, under a heavy brow
   { const e = p.ear || 0, b0 = [Hb[0] - 1.6, Hb[1] - 3.2]; g.poly([[b0[0] - 1.6, b0[1] + 0.6], [b0[0] + 1.8, b0[1] - 0.2], [b0[0] - 2.6 - e * 0.5, b0[1] - 3.2 + e * 1.8]], Cd); g.hair(b0[0] - 1, b0[1], b0[0] - 2.2 - e * 0.5, b0[1] - 2.6 + e * 1.6, C[0]); }
   legH(HN, C); legF(FN, C);
+  if (DOGW) { g.cap(FN.w[0], FN.w[1] - 1.2, 1.4, FN.paw[0], FN.paw[1], 1.5, WHITE); g.ell(FN.paw[0] + 0.6, FN.paw[1] + 0.3, 1.9, 1.1, WHITE); }      // the one white foot
   // the coat: matted, the ash in it; hackles up along the spine when it is stalking
   let q = 17; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
   for (let i = 0; i < 150; i++) { const t = r(), x = Hp[0] - 4 + (S[0] + 4 - (Hp[0] - 4)) * t, y = Hp[1] - 4 + (S[1] - Hp[1]) * t + r() * 13; g.hair(x, y, x - 1.2 - r(), y + 1.4 + r(), r() < 0.5 ? C[1] : r() < 0.6 ? C[3] : '#9c9890'); }
@@ -699,13 +704,13 @@ function slabFall(t) { const r = slabStand(0, true), d = { ...r, down: 1, head: 
 const NEW_KINDS = { boar: { fig: boarFig, stand: boarStand, walk: boarWalk, attack: boarAttack, hurt: boarHurt, fall: boarFall, fw: 192, fh: 176 }, rook: { fig: rookFig, stand: rookStand, walk: rookWalk, attack: rookAttack, hurt: rookHurt, fall: rookFall, fw: 96, fh: 80 }, fluecowl: { fig: cowlFig, stand: cowlStand, walk: cowlWalk, attack: cowlAttack, hurt: cowlHurt, fall: cowlFall, fw: 192, fh: 176 }, sinkbreath: { fig: sinkFig, stand: sinkStand, walk: sinkWalk, attack: sinkAttack, hurt: sinkHurt, fall: sinkFall, fw: 192, fh: 176 }, clapperhang: { fig: clapFig, stand: clapStand, walk: clapWalk, attack: clapAttack, hurt: clapHurt, fall: clapFall, fw: 192, fh: 176 }, slabfleece: { fig: slabFig, stand: slabStand, walk: slabWalk, attack: slabAttack, hurt: slabHurt, fall: slabFall, fw: 192, fh: 176 } };
 export const ANIM = { idle: [0, 16], ready: [16, 16], walk: [32, 22], attack: [54, 20], hurt: [74, 18], fall: [92, 24] }, FRAMES = 116, SHEET_COLS = 16, SHEET_ROWS = 8;
 export function sheet(kind) {
-  const NEW3 = NEW_KINDS[kind] || null, isDog = kind === 'greymaw', isTroll = kind === 'troll', isCrw = kind === 'crawler', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind === 'lew-bare' ? 'lew' : kind; BARE = kind === 'lew-bare'; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = NEW3 ? NEW3.fw : isTroll ? 256 : isOrk ? 224 : 192, fh = NEW3 ? NEW3.fh : isTroll ? 208 : isOrk ? 200 : 176;
-  const c = document.createElement('canvas'); c.width = fw * SHEET_COLS; c.height = fh * SHEET_ROWS; const ctx = c.getContext('2d');
+  const NEW3 = NEW_KINDS[kind] || null, isDog = kind === 'greymaw' || kind === 'greymaw-yellow', DOG0 = DOGR, yel = kind === 'greymaw-yellow', isTroll = kind === 'troll', isCrw = kind === 'crawler', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind === 'lew-bare' ? 'lew' : kind; BARE = kind === 'lew-bare'; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = NEW3 ? NEW3.fw : isTroll ? 256 : isOrk ? 224 : 192, fh = NEW3 ? NEW3.fh : isTroll ? 208 : isOrk ? 200 : 176;
+  if (yel) { DOGR = DOGR_YELLOW; DOGW = true; } const c = document.createElement('canvas'); c.width = fw * SHEET_COLS; c.height = fh * SHEET_ROWS; const ctx = c.getContext('2d');
   const draw = (p) => NEW3 ? NEW3.fig(p) : isCrw ? crawlerFig(p) : isTroll ? trollFig(p) : isDog ? dogFig(p) : isGob ? goblinFig(p) : isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
   const put = (i, p) => { const g = draw(p); g.softOutline(); g.blit(ctx, (i % SHEET_COLS) * fw, Math.floor(i / SHEET_COLS) * fh); };
   for (const [name, [s, n]] of Object.entries(ANIM)) for (let i = 0; i < n; i++) { const t = name === 'idle' || name === 'ready' || name === 'walk' ? i / n : i / (n - 1);
     put(s + i, NEW3 ? (name === 'idle' ? NEW3.stand(t, false) : name === 'ready' ? NEW3.stand(t, true) : NEW3[name](t)) : isCrw ? (name === 'idle' ? crawlerStand(t, false) : name === 'ready' ? crawlerStand(t, true) : name === 'walk' ? crawlerWalk(t) : name === 'attack' ? crawlerAttack(t) : name === 'hurt' ? crawlerHurt(t) : crawlerFall(t)) : isTroll ? (name === 'idle' ? trollStand(t, false) : name === 'ready' ? trollStand(t, true) : name === 'walk' ? trollWalk(t) : name === 'attack' ? trollAttack(t) : name === 'hurt' ? trollHurt(t) : trollFall(t)) : isDog ? (name === 'idle' ? dogStand(t, false) : name === 'ready' ? dogStand(t, true) : name === 'walk' ? dogWalk(t) : name === 'attack' ? dogAttack(t) : name === 'hurt' ? dogHurt(t) : dogFall(t)) : name === 'idle' ? stand(who, t, false) : name === 'ready' ? stand(who, t, true) : name === 'walk' ? walkPose(who, t) : name === 'attack' ? attackPose(who, t) : name === 'hurt' ? hurtPose(who, t) : fallPose(who, t)); }
-  FOLK = null; BARE = false; return { canvas: c, fw, fh, n: FRAMES };
+  FOLK = null; BARE = false; DOGR = DOG0; DOGW = false; return { canvas: c, fw, fh, n: FRAMES };
 }
 
 export function reedTuft(seed) {
