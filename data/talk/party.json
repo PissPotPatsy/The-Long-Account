@@ -1,0 +1,448 @@
+{
+ "status": "New, not ruled on, except lines marked source 'lore' (Edda's, from lore/godot-people.md) and the novel's own words (the Calls: here, still, back; 'In the passage, thrust'). The party talks as it walks and calls out in a fight. Shown as words over the speaker; there is no sound yet. In a Dead Calm nobody speaks: the Signs are used.",
+ "walk": [
+  [
+   {
+    "who": "merrick",
+    "say": "Twenty-seven years on that wall and I never once walked the road for the pleasure of it."
+   },
+   {
+    "who": "rafe",
+    "say": "You're not now."
+   }
+  ],
+  [
+   {
+    "who": "edda",
+    "say": "Mind the edge. It looks like ground for a yard further than it is."
+   },
+   {
+    "who": "rafe",
+    "say": "Seen."
+   }
+  ],
+  [
+   {
+    "who": "rafe",
+    "say": "Count the markers. If we lose the light we count them back."
+   }
+  ],
+  [
+   {
+    "who": "merrick",
+    "say": "My chest says rain."
+   },
+   {
+    "who": "edda",
+    "say": "Your chest says rain every day."
+   },
+   {
+    "who": "merrick",
+    "say": "And most days it's right."
+   }
+  ],
+  [
+   {
+    "who": "edda",
+    "say": "Lead on. I'm behind you.",
+    "source": "lore"
+   }
+  ],
+  [
+   {
+    "who": "edda",
+    "say": "Soft, on the left. Keep to the stone.",
+    "tag": "road"
+   }
+  ],
+  [
+   {
+    "who": "rafe",
+    "say": "Keep the lamp low. Anything out there sees it before we see them."
+   }
+  ],
+  [
+   {
+    "who": "merrick",
+    "say": "Hold a moment."
+   },
+   {
+    "who": "rafe",
+    "say": "Take it."
+   },
+   {
+    "who": "merrick",
+    "say": "...Right. Go on."
+   }
+  ],
+  [
+   {
+    "who": "edda",
+    "say": "Somebody drove these stakes straight. Look at the line of them."
+   },
+   {
+    "who": "merrick",
+    "say": "Somebody was paid to."
+   }
+  ],
+  [
+   {
+    "who": "rafe",
+    "say": "Did you see it, or did somebody tell you?"
+   },
+   {
+    "who": "merrick",
+    "say": "Saw it."
+   },
+   {
+    "who": "rafe",
+    "say": "Then say what you saw and nothing else."
+   }
+  ],
+  [
+   {
+    "who": "edda",
+    "say": "Water's up since the frost."
+   },
+   {
+    "who": "rafe",
+    "say": "Then it's up at the low places too. We go round."
+   }
+  ],
+  [
+   {
+    "who": "merrick",
+    "say": "When did you last eat?"
+   },
+   {
+    "who": "rafe",
+    "say": "I'll eat at a fire."
+   }
+  ],
+  [
+   {
+    "who": "edda",
+    "say": "Reed's bent over there. Not wind."
+   },
+   {
+    "who": "rafe",
+    "say": "Eyes on it. Keep walking."
+   }
+  ],
+  [
+   {
+    "who": "merrick",
+    "say": "Quiet, isn't it."
+   },
+   {
+    "who": "edda",
+    "say": "Don't say so."
+   }
+  ],
+  [
+   {
+    "who": "rafe",
+    "say": "Off the road we go at half the pace. Say if you want the stone back.",
+    "tag": "off"
+   }
+  ],
+  [
+   {
+    "who": "edda",
+    "say": "This is the wet. It takes boots first.",
+    "tag": "off"
+   }
+  ],
+  [
+   {
+    "who": "merrick",
+    "say": "I'd give a measure of salt for dry feet.",
+    "tag": "off"
+   },
+   {
+    "who": "edda",
+    "say": "You haven't got a measure of salt."
+   }
+  ],
+  [
+   {
+    "who": "edda",
+    "say": "About time. My feet were going into the ground.",
+    "source": "lore",
+    "tag": "start"
+   }
+  ],
+  [
+   {
+    "who": "rafe",
+    "say": "There's a place ahead. We look before we walk in.",
+    "tag": "near"
+   }
+  ],
+  [
+   {
+    "who": "merrick",
+    "say": "Somebody's fire, by the smell."
+   },
+   {
+    "who": "rafe",
+    "say": "Or somebody's roof."
+   }
+  ],
+  [
+   {
+    "who": "edda",
+    "say": "If we pass a lintel I'm touching it. Don't wait on me."
+   }
+  ],
+  [
+   {
+    "who": "merrick",
+    "say": "You've gone quiet."
+   },
+   {
+    "who": "rafe",
+    "say": "I'm listening."
+   }
+  ],
+  [
+   {
+    "who": "rafe",
+    "say": "Front and Second if it comes to it. Edda takes what gets round."
+   }
+  ],
+  [
+   {
+    "who": "edda",
+    "say": "A debt's a debt. I'll carry my share of the load."
+   }
+  ]
+ ],
+ "fight": {
+  "start": [
+   {
+    "who": "rafe",
+    "say": "In the passage, thrust.",
+    "tag": "passage",
+    "source": "novel"
+   },
+   {
+    "who": "rafe",
+    "say": "Front. Merrick, Second. Edda, watch our backs."
+   },
+   {
+    "who": "merrick",
+    "say": "On your shoulder."
+   },
+   {
+    "who": "edda",
+    "say": "Keep its eyes on you. I'll take the back of it.",
+    "source": "lore"
+   }
+  ],
+  "flank_seen": [
+   {
+    "who": "edda",
+    "say": "One's gone wide! North side, coming round!"
+   },
+   {
+    "who": "edda",
+    "say": "Behind! It's working round behind!"
+   },
+   {
+    "who": "merrick",
+    "say": "Shield's left the file. Edda, it's yours."
+   }
+  ],
+  "flank_unseen": [
+   {
+    "who": "merrick",
+    "say": "Where's the third? Where's the third?"
+   },
+   {
+    "who": "rafe",
+    "say": "Count them! One's missing!"
+   }
+  ],
+  "flank_arrives": [
+   {
+    "who": "edda",
+    "say": "Here! It's on me!"
+   },
+   {
+    "who": "edda",
+    "say": "Back! It's behind us!"
+   }
+  ],
+  "wind": [
+   {
+    "who": "edda",
+    "say": "Winding up. Give me a breath."
+   },
+   {
+    "who": "edda",
+    "say": "Hold it there. Hold it there."
+   }
+  ],
+  "swing_hit": [
+   {
+    "who": "edda",
+    "say": "Down you go."
+   },
+   {
+    "who": "merrick",
+    "say": "That's the shield gone."
+   }
+  ],
+  "guard": [
+   {
+    "who": "rafe",
+    "say": "On me. Let it hit the board."
+   },
+   {
+    "who": "rafe",
+    "say": "Behind the shield. Both of you."
+   }
+  ],
+  "count": [
+   {
+    "who": "rafe",
+    "say": "It chops next. High. Be ready."
+   },
+   {
+    "who": "rafe",
+    "say": "Watch its shoulder. It drops before it swings."
+   }
+  ],
+  "hook": [
+   {
+    "who": "merrick",
+    "say": "Shield's down! Now, now!"
+   },
+   {
+    "who": "merrick",
+    "say": "Got its legs. Finish it."
+   }
+  ],
+  "hit_taken": [
+   {
+    "who": "rafe",
+    "say": "I'm cut. Still standing."
+   },
+   {
+    "who": "merrick",
+    "say": "It's nothing. Keep your place."
+   },
+   {
+    "who": "edda",
+    "say": "Hold. I've had worse off a mallet."
+   }
+  ],
+  "badly_hurt": [
+   {
+    "who": "rafe",
+    "say": "I can't lift the arm. Cover me."
+   },
+   {
+    "who": "merrick",
+    "say": "Rafe. I'm bleeding more than I'd like."
+   },
+   {
+    "who": "edda",
+    "say": "I'm going soft in the legs. Don't let it past me."
+   }
+  ],
+  "ally_down": [
+   {
+    "who": "rafe",
+    "say": "Man down! Close up, close up!"
+   },
+   {
+    "who": "merrick",
+    "say": "Get in front! Get in front!"
+   },
+   {
+    "who": "edda",
+    "say": "Leave them lie. Kill it first."
+   }
+  ],
+  "enemy_down": [
+   {
+    "who": "merrick",
+    "say": "One."
+   },
+   {
+    "who": "rafe",
+    "say": "Next. Don't look at it."
+   },
+   {
+    "who": "edda",
+    "say": "That's it finished."
+   }
+  ],
+  "miss": [
+   {
+    "who": "merrick",
+    "say": "Damn the thing."
+   },
+   {
+    "who": "rafe",
+    "say": "Again."
+   }
+  ],
+  "joint": [
+   {
+    "who": "rafe",
+    "say": "Hang! Hang it!"
+   },
+   {
+    "who": "merrick",
+    "say": "Rim's yours, Rafe. Go!"
+   }
+  ],
+  "form": [
+   {
+    "who": "rafe",
+    "say": "Change! On my word, move!"
+   },
+   {
+    "who": "rafe",
+    "say": "Close it up. You know your places."
+   }
+  ],
+  "cough": [
+   {
+    "who": "rafe",
+    "say": "Merrick. Breathe."
+   },
+   {
+    "who": "edda",
+    "say": "He's coughing. They'll have heard."
+   }
+  ],
+  "stake": [
+   {
+    "who": "edda",
+    "say": "Let it come. Let it come."
+   },
+   {
+    "who": "edda",
+    "say": "It ran right onto it."
+   }
+  ],
+  "won": [
+   {
+    "who": "rafe",
+    "say": "Count heads. Then count wounds."
+   },
+   {
+    "who": "merrick",
+    "say": "Still three of us."
+   },
+   {
+    "who": "edda",
+    "say": "Wipe the iron before it dries."
+   }
+  ]
+ }
+}
