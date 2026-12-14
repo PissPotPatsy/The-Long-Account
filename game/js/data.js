@@ -53,3 +53,4 @@ export function test(rng, mod, dc, edge = 0) {
 export const loadWays = (zone) => get(`ways/${zone}.json`);
 export async function zoneFor(id) { const ix = await get('ways/index.json'); return ix ? ix[id] || null : null; }
 export const loadSlice = () => get('slice/causeway-fight.json');   // the party's own numbers, until D1's walks are wired in
+export const loadRegion = (zone) => get(`regions/${zone}.json`);   // M1: a whole zone as one frame, in metres
