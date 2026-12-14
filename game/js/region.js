@@ -64,11 +64,12 @@ function nearWay(x, z) {       // distance to the nearest road or track, and whi
 function nearPlace(x, z) { let best = 1e9, p = null; for (const q of R.places) { const d = Math.hypot(x - q.at[0], z - q.at[1]); if (d < best) { best = d; p = q; } } return { d: best, p }; }
 let houses = [];
 // a building and where a point stands against it: local metres, and how far outside its walls (0 inside)
-function houseAt(x, z) { for (const b of houses) { const lx = x - b.at[0], lz = z - b.at[1], ex = Math.max(0, Math.abs(lx) - b.half[0]), ez = Math.max(0, Math.abs(lz) - b.half[1]), d = Math.hypot(ex, ez); if (d < 10) return { b, lx, lz, d }; } return null; }
+function houseAt(x, z) { for (const b of houses) { const lx = x - b.at[0], lz = z - b.at[1], ex = Math.max(0, Math.abs(lx) - b.half[0]), ez = Math.max(0, Math.abs(lz) - b.half[1]), d = Math.hypot(ex, ez); if (d < (COUNTRY === 'upland' ? 20 : 10)) return { b, lx, lz, d }; } return null; }
 const PAD = 0.1;
 function height(x, z) { const sf = siteFloor(x, z); if (sf !== null) return sf; const bf = bank && bank.cur === 1 ? bankFloor(x, z) : null; if (bf !== null) return bf; const h = ground(x, z), hs = houses.length ? houseAt(x, z) : null; if (!hs) return h; const b = hs.b, pad = b.pad === undefined ? PAD : b.pad;
   if (hs.d === 0 && b.cur > 0) return pad + b.cur * b.floor_h;      // on an upper floor
   if (b.water && hs.d > 0) { const wd = Math.hypot(hs.lx - b.water.at[0], hs.lz - b.water.at[1]); if (wd < 5) { const k = Math.min(1, Math.max(0, (5 - wd) / 3)); return pad + ((WATER_Y - 0.5) - pad) * k; } }      // the culvert's arch stands half in water
+  if (COUNTRY === 'upland') { const t = Math.min(1, Math.max(0, (hs.d - 2.5) / 15)), k = 1 - t * t * (3 - 2 * t); return h + (pad - h) * k; }      // in the hills a house's yard is levelled gently into the slope
   const k = Math.min(1, Math.max(0, (10 - hs.d) / 4.5)); return h + (pad - h) * k; }
 // the upland (the Bell Road country and every zone that is not fen): firm ground climbing north in long grey swells,
 // the ways laid on it at an easy grade, the ground beside a way falling or rising to meet it over a few metres. New
