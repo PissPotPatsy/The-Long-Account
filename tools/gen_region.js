@@ -174,7 +174,12 @@ const LANDS = [{ plan: 'moss-hythe', place: 'z3-6' }, { plan: 'bellwether-yard',
   { plan: 'last-gardens', place: 'z2-41', shift: [34, 0] }, { plan: 'bent-span', place: 'z2-2', shift: [-20, 0] }, { plan: 'spiral-fold', place: 'z2-36' },
   // Hollowmere Dam (M2 part three): laid at the scale that keeps the zone's other places and ways off it, shifted so the
   // track from the Split Kiln comes onto the dam road at its west end rather than across the valley (new); its valley is cut by region.js
-  { plan: 'hollowmere-dam', place: 'z2-30', shift: [66, 0] }];
+  { plan: 'hollowmere-dam', place: 'z2-30', shift: [66, 0] },
+  // Halwen House and Rook's Stair (M2 part four), each from its first sheet; their second sheets are read by region.js
+  // Halwen House's sheet 2 lies under its service yard, its stair under the water inspection point (the grate); Rook's
+  // Stair's sheet 2 gives the benches' heights, and the pit is set clear of the quarry branch road on its south side,
+  // a short track (new) going up from the road to its upper gate.
+  { plan: 'halwen-house', place: 'z2-42', below: { sheet: 1, under: [86, 58], depth: 4.2 } }, { plan: 'rooks-stair', place: 'z2-22', shift: [30, 6], heights: 1, link: [48, 2] }];
 const CAP = { room: 6, hall: 24, tank: 10, fold: 20, heap: 4 };
 const lands = [];
 for (const D of LANDS.filter((x) => places.some((p) => p.id === x.place))) {
@@ -209,11 +214,23 @@ for (const D of LANDS.filter((x) => places.some((p) => p.id === x.place))) {
       ...(a.r ? { rect: rect(a.r) } : a.c ? { circle: [...M([a.c[0], a.c[1]]), +(Math.min(a.c[2] * s, a.k === 'heap' ? CAP.heap / 2 : 1e9)).toFixed(2)] } : a.p ? { poly: a.p.map(M) } : {}) })),
     walls: (L.walls || []).map((w) => { const inner = !!shrink.find((x) => w.pts.every((q) => near(q, x))); return { pts: w.pts.map(inner ? S : M), inner }; }),      // a wall is shrunk with a building only when the whole of it is the building's
     doors: (L.doors || []).map((d) => ({ at: S(d.at), along: d.o === 'v' ? 'z' : 'x', w: +Math.min(4, d.w * s).toFixed(2), kind: d.k || 'door' })),
-    marks: (L.marks || []).map((m) => ({ t: m.t, label: m.label || null, ...(m.at ? { at: S(m.at) } : {}) })),
+    marks: (L.marks || []).map((m) => ({ t: m.t, label: m.label || null, ...(m.at ? { at: S(m.at) } : {}), ...(m.r ? { rect: [S([m.r[0], m.r[1]]), S([m.r[0] + m.r[2], m.r[1] + m.r[3]])] } : {}) })),
     routes: (L.routes || []).map((r) => ({ k: r.k, pts: r.pts.map(M) })),
     labels: (L.zones || []).map((q) => ({ z: q.z, room: P.id + '-' + q.z, at: M(q.at), name: keyOf(q.z).n })),
     fabric: { materials: fab.Materials || '', built: fab['How it is built'] || '', inside: fab.Inside || '', outside: fab.Outside || '', colours: fab.Colours || '', ways: fab['Roads and ways'] || '' },
     new_here: 'Set by rule (tools/gen_region.js, LANDS) and new: where the plan stands (the room its way leads into at its place\'s cell, north up), its scale' + (s < u ? ' (' + s + ' m to a unit where the plan draws ' + u + ', to keep the zone\'s other places and ways off it)' : '') + ', buildings, tanks, folds and stacks at a house\'s size inside their drawn boxes, gates 4 m at most, and the walled way.' });
+  { const Ld = lands[lands.length - 1];
+    // a sheet below (Halwen House's service works): in metres from its stair, the stair set under a point of the first sheet
+    if (D.below) { const L2 = P.levels[D.below.sheet], sq2 = /1 square = ([\d.]+) m/.exec(L2.note || ''), u2 = L2.unit || (sq2 ? +sq2[1] / (L2.gridStep || 1) : 1), st = (L2.stairs || [])[0], c2 = st ? [st.r[0] + st.r[2] / 2, st.r[1] + st.r[3] / 2] : [0, 0];
+      const M2 = (q) => [+((q[0] - c2[0]) * u2).toFixed(2), +((q[1] - c2[1]) * u2).toFixed(2)], keyOf2 = (z) => P.key.find((k) => String(k.z) === String(z)) || {};
+      Ld.below = { at: M(D.below.under), depth: D.below.depth, unit: u2, name: L2.name,
+        areas: (L2.areas || []).map((a) => ({ z: a.z || null, room: a.z ? P.id + '-' + a.z : null, k: a.k, name: a.z ? keyOf2(a.z).n : null, ...(a.r ? { rect: [M2([a.r[0], a.r[1]]), M2([a.r[0] + a.r[2], a.r[1] + a.r[3]])] } : {}) })),
+        walls: (L2.walls || []).map((w) => ({ pts: w.pts.map(M2), w: w.w || 2 })), stair: st ? { rect: [M2([st.r[0], st.r[1]]), M2([st.r[0] + st.r[2], st.r[1] + st.r[3]])] } : null,
+        marks: (L2.marks || []).map((m) => ({ t: m.t, label: m.label || null, at: M2(m.at) })), routes: (L2.routes || []).map((r) => ({ k: r.k, pts: r.pts.map(M2) })), text: (L2.text || []).map((t) => ({ at: M2(t.at), s: t.s })), cap: L2.cap || '' }; }
+    // heights a second sheet gives in words ("A, upper bench +8 m")
+    if (D.heights) { const L2 = P.levels[D.heights], hs = {}; for (const t of L2.text || []) { const m = /^([A-Z]),.*?([+\u2212-]?\d+(?:\.\d+)?) m/.exec(t.s); if (m) hs[m[1]] = +m[2].replace('\u2212', '-'); } Ld.heights = hs; }
+    // a short track from the nearest way up to a point of the plan (new)
+    if (D.link) { const q = M(D.link), ab = [place.at[0] + q[0], place.at[1] + q[1]], w = nearestWay(ab); Ld.routes.push({ k: 'track', pts: [[+(w.q[0] - place.at[0]).toFixed(2), +(w.q[1] - place.at[1]).toFixed(2)], q], link: true }); } }
 }
 // ---- deeps (M1 part seven): a plan that lies under the ground, entered by a shaft from a place above (the Burning
 // Bank, under the fire-well at z3-49). Laid in metres from the shaft the plan draws, under the place's own fire-well.
