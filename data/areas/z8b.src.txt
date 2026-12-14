@@ -1,0 +1,34 @@
+# num ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+1 ~ where the river road comes in from Wendlemouth ~ the river ~ river mud ~ the threshold: the river road (S2) ~ ~ ~
+2 ~ a gibbet at a crossroads ~ wind ~ rye ~ none: it was put up in the last Hunger rising and has not been taken down ~ ~ ~
+3 ~ a wine press standing idle on the terraces ~ wind ~ rye ~ none: the vines failed in S.2 ~ ~ ~
+4 ~ a small shrine in a terrace wall ~ wind ~ rye ~ the shrine: it has its own sheet ~ that its offerings have changed from grapes to ears of rye@10@look ~ ~
+5 ~ rye growing on terraces built for vines; the terraces are brown with it ~ wind ~ rye ~ the terraces ~ ~ field hands@the terraces@not written ~
+6 ~ cloth halls and granaries along the river ~ the river ~ river mud ~ the river town; see the sheet "Saint-Aumere" ~ ~ guards@the granaries@not written ~
+7 ~ a granary under guard ~ the river ~ grain ~ the Queen's Granary: the Queen's grain; see the sheet "Saint-Aumere" ~ ~ guards@the granary@not written ~
+8 ~ the gate of the Queen's Granary ~ a crowd ~ grain ~ none: a Hunger is the danger here ~ ~ hungry people@the gate@not written; the guards set against them@the gate@not written ~ the hungry, in a Hunger@not written
+9 ~ a priory ~ wind ~ rye ~ the Priory of the Keeping in Exile; see the sheet "Saint-Aumere" ~ Orlen's registers: every name the fen ever wrote down@12@ask at the Priory ~ Prior Lambert Strand@the Priory@not written ~
+10 ~ a guest-house ~ wind ~ rye ~ the guest-house: a wintering roof, and a debt for it; see the sheet "Saint-Aumere" ~ ~ Dame Oriane Vasse, keeper of the guest-house, about fifty@the guest-house@not written ~
+11 ~ a palace on the hill ~ wind ~ rye ~ the palace, the Orlen Court and the treasury vaults: one complex; see the sheet "Saint-Aumere" ~ ~ Queen Ysabeau@the palace@not written; Osbert, called the Fifth@the Orlen Court@not written; Master Geoffrey Oake, clerk of the Orlen chancery in exile, about sixty@Saint-Aumere (the chancery is in the Orlen Court)@not written ~ the court@not written
+12 ~ Orlen's banners on the palace wing, seen from the hill road ~ wind ~ rye ~ the view: Osbert's household flies them ~ ~ ~
+13 ~ a wide stair with people sitting on it in order ~ voices ~ rye ~ the steps: it has its own sheet ~ ~ Orlen's refugees, numbered by the day they came@the steps@not written ~
+14 ~ a cloth town's tall half-timbered hall above the road ~ wind ~ rye ~ the hall ~ ~ its weavers@the hall@not written ~
+15 ~ a gibbet post with its iron cage empty ~ wind ~ rye ~ none: from the last Hunger ~ ~ ~
+16 ~ a press of oak and stone under a tiled roof, its screw rusted fast ~ wind ~ rust ~ none ~ ~ ~
+17 ~ thin rye standing on terraces built for vines ~ wind ~ rye ~ none: it grows badly ~ ~ ~
+18 ~ a low door in a bank at the head of a dead vineyard, with a year chalked on it ~ wind ~ rye ~ the door: it has its own sheet ~ the year chalked on the door@10@read it ~ ~
+19 ~ the royal city on its hill above the river, the palace at the top ~ the river ~ river mud ~ the view ~ ~ ~
+20 ~ a length of terrace wall slumped over the road, the vine stocks still in the spill, dead ~ wind ~ rye ~ the spill: it lies over the road ~ ~ ~
+21 ~ a fallow field with one long low mound across it, and rye ears laid along the top of the mound in a row ~ wind ~ rye ~ the field: the Gleaners leave a tenth of what they take here; it has its own sheet ~ ~ ~
+22 ~ a carrier pinned by his own bale where a bank gave way ~ wind ~ rye ~ none: he is dead ~ the cloth, which is good@10@look ~ ~
+23 ~ a vineyard's corner stone ~ wind ~ rye ~ the stone ~ a vine leaf and a maker's mark, cut in it@10@look ~ ~
+24 ~ the stone lower floor of a mill beside a stream, roofless and scorched, with a great wheel fallen sideways in its pit ~ the stream ~ char ~ the mill: it has its own sheet ~ ~ ~
+25 ~ a heap of old vine prunings by a hut ~ wind ~ rye ~ the cache in the heap ~ a pruning hook@12@inside the heap; a flask@12@inside the heap; a tinderbox@12@inside the heap ~ ~
+26 ~ at the foot of a terraced hillside, one wall unlike the rest: huge blocks fitted without mortar, with every later terrace built on its shoulders ~ wind ~ rye ~ the wall: it has its own sheet ~ ~ ~
+27 ~ the tall half-timbered hall of a cloth town, showing over the next ridge ~ wind ~ rye ~ the view ~ ~ ~
+28 ~ a round stone tower with a pointed roof, alone in a field of nettles and burned foundations ~ doves ~ nettles ~ the tower: it has its own sheet ~ ~ ~
+29 ~ a grain cart on its side with every sack slit and emptied ~ wind ~ rye ~ none: the Hungers are numbered, and this is not one of them yet ~ ~ ~
+30 ~ a small walled graveyard on the hill east of the city, where every stone faces the same way, and it is not the way of the graves round it ~ wind ~ rye ~ the graveyard: it has its own sheet ~ ~ Brother Osmund Lyle, lay brother of the Priory, keeper of the ground, about forty-five@the Exiles' Ground@not written ~
+31 ~ a stone bench under a dead vine arbour ~ wind ~ rye ~ the bench ~ four lines cut in it, in praise of a year's wine@10@read them ~ ~
+32 ~ a worked-out quarry south of the river town; behind a wall with a locked door, a few rows of vines in leaf ~ wind ~ rye ~ the door: locked; it has its own sheet ~ ~ Mathurin, the old vine-dresser, about eighty@the Hidden Clos@not written ~
+33 ~ a field, and a line of people across it, at a walk ~ none ~ rye ~ none: they can be joined, fed or stood aside for; an estate that opens its gate to them loses a tenth and no more ~ that they will not enter a house with a newborn in it@15@talk to them ~ the Gleaners, about thirty in a Hunger and six between@in a line across a field@not written; Jehan Tasse, who leads them@with the band@not written; Perrine Aubrac, second in the Gleaners@with the band@not written ~ the Gleaners, who go through an estate in a night in a Hunger and leave the walls standing@not written

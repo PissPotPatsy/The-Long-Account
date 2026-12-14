@@ -1,0 +1,844 @@
+{
+ "zone": "z8b",
+ "name": "Z8b · Saint-Aumere and the Wendle",
+ "sheets": [
+  {
+   "id": "z8b-1",
+   "zone": "z8b",
+   "n": 1,
+   "name": "The river road: from Wendlemouth (S2)",
+   "kind": "Threshold",
+   "cell": [
+    10,
+    1200
+   ],
+   "light": "where the river road comes in from Wendlemouth",
+   "sound": "the river",
+   "smell": "river mud",
+   "use": [
+    "the threshold: the river road (S2)"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-2",
+   "zone": "z8b",
+   "n": 2,
+   "name": "A gibbet at the crossroads from the Third Hunger",
+   "kind": "Wayside",
+   "cell": [
+    160,
+    1160
+   ],
+   "light": "a gibbet at a crossroads",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "none: it was put up in the last Hunger rising and has not been taken down"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-3",
+   "zone": "z8b",
+   "n": 3,
+   "name": "An idle wine press on the terraces",
+   "kind": "Wayside",
+   "cell": [
+    310,
+    1110
+   ],
+   "light": "a wine press standing idle on the terraces",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "none: the vines failed in S.2"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-4",
+   "zone": "z8b",
+   "n": 4,
+   "name": "The Pressers' Shrine",
+   "kind": "Place",
+   "cell": [
+    450,
+    1060
+   ],
+   "light": "a small shrine in a terrace wall",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the shrine: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that its offerings have changed from grapes to ears of rye",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-5",
+   "zone": "z8b",
+   "n": 5,
+   "name": "Rye on the wine terraces",
+   "kind": "Wayside",
+   "cell": [
+    590,
+    1010
+   ],
+   "light": "rye growing on terraces built for vines; the terraces are brown with it",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the terraces"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "field hands",
+     "where": "the terraces",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8b-6",
+   "zone": "z8b",
+   "n": 6,
+   "name": "The river town: cloth halls and granaries under guard",
+   "kind": "Atlas place",
+   "cell": [
+    720,
+    950
+   ],
+   "light": "cloth halls and granaries along the river",
+   "sound": "the river",
+   "smell": "river mud",
+   "use": [
+    "the river town",
+    "see the sheet \"Saint-Aumere\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "guards",
+     "where": "the granaries",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8b-7",
+   "zone": "z8b",
+   "n": 7,
+   "name": "The Queen's Granary",
+   "kind": "Atlas place",
+   "cell": [
+    860,
+    900
+   ],
+   "light": "a granary under guard",
+   "sound": "the river",
+   "smell": "grain",
+   "use": [
+    "the Queen's Granary: the Queen's grain",
+    "see the sheet \"Saint-Aumere\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "guards",
+     "where": "the granary",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8b-8",
+   "zone": "z8b",
+   "n": 8,
+   "name": "Hungry at the granary gate",
+   "kind": "Hunting ground",
+   "cell": [
+    900,
+    790
+   ],
+   "light": "the gate of the Queen's Granary",
+   "sound": "a crowd",
+   "smell": "grain",
+   "use": [
+    "none: a Hunger is the danger here"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "hungry people",
+     "where": "the gate",
+     "when": "not written"
+    },
+    {
+     "who": "the guards set against them",
+     "where": "the gate",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the hungry, in a Hunger",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z8b-9",
+   "zone": "z8b",
+   "n": 9,
+   "name": "The Priory of the Keeping in Exile",
+   "kind": "Atlas place",
+   "cell": [
+    950,
+    680
+   ],
+   "light": "a priory",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the Priory of the Keeping in Exile",
+    "see the sheet \"Saint-Aumere\""
+   ],
+   "finds": [
+    {
+     "what": "Orlen's registers: every name the fen ever wrote down",
+     "dc": 12,
+     "how": "ask at the Priory"
+    }
+   ],
+   "who": [
+    {
+     "who": "Prior Lambert Strand",
+     "where": "the Priory",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8b-10",
+   "zone": "z8b",
+   "n": 10,
+   "name": "The guest-house",
+   "kind": "Atlas place",
+   "cell": [
+    820,
+    650
+   ],
+   "light": "a guest-house",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the guest-house: a wintering roof, and a debt for it",
+    "see the sheet \"Saint-Aumere\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Dame Oriane Vasse, keeper of the guest-house, about fifty",
+     "where": "the guest-house",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8b-11",
+   "zone": "z8b",
+   "n": 11,
+   "name": "The palace, the Orlen Court and the treasury vaults",
+   "kind": "Great complex",
+   "cell": [
+    1000,
+    520
+   ],
+   "light": "a palace on the hill",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the palace, the Orlen Court and the treasury vaults: one complex",
+    "see the sheet \"Saint-Aumere\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Queen Ysabeau",
+     "where": "the palace",
+     "when": "not written"
+    },
+    {
+     "who": "Osbert, called the Fifth",
+     "where": "the Orlen Court",
+     "when": "not written"
+    },
+    {
+     "who": "Master Geoffrey Oake, clerk of the Orlen chancery in exile, about sixty",
+     "where": "Saint-Aumere (the chancery is in the Orlen Court)",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the court",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z8b-12",
+   "zone": "z8b",
+   "n": 12,
+   "name": "Osbert's banners seen from the hill road",
+   "kind": "Wayside",
+   "cell": [
+    900,
+    600
+   ],
+   "light": "Orlen's banners on the palace wing, seen from the hill road",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the view: Osbert's household flies them"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-13",
+   "zone": "z8b",
+   "n": 13,
+   "name": "The Petitioners' Steps",
+   "kind": "Place",
+   "cell": [
+    1000,
+    600
+   ],
+   "light": "a wide stair with people sitting on it in order",
+   "sound": "voices",
+   "smell": "rye",
+   "use": [
+    "the steps: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Orlen's refugees, numbered by the day they came",
+     "where": "the steps",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8b-14",
+   "zone": "z8b",
+   "n": 14,
+   "name": "A cloth town's tall hall above the road",
+   "kind": "Wayside",
+   "cell": [
+    235,
+    1135
+   ],
+   "light": "a cloth town's tall half-timbered hall above the road",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the hall"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "its weavers",
+     "where": "the hall",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8b-15",
+   "zone": "z8b",
+   "n": 15,
+   "name": "A gibbet at a crossroads",
+   "kind": "Wayside",
+   "cell": [
+    645,
+    515
+   ],
+   "light": "a gibbet post with its iron cage empty",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "none: from the last Hunger"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-16",
+   "zone": "z8b",
+   "n": 16,
+   "name": "An idle wine press",
+   "kind": "Wayside",
+   "cell": [
+    465,
+    380
+   ],
+   "light": "a press of oak and stone under a tiled roof, its screw rusted fast",
+   "sound": "wind",
+   "smell": "rust",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-17",
+   "zone": "z8b",
+   "n": 17,
+   "name": "Rye on the wine terraces",
+   "kind": "Wayside",
+   "cell": [
+    290,
+    245
+   ],
+   "light": "thin rye standing on terraces built for vines",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "none: it grows badly"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-18",
+   "zone": "z8b",
+   "n": 18,
+   "name": "The Last Vintage",
+   "kind": "Place",
+   "cell": [
+    110,
+    110
+   ],
+   "light": "a low door in a bank at the head of a dead vineyard, with a year chalked on it",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the door: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the year chalked on the door",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-19",
+   "zone": "z8b",
+   "n": 19,
+   "name": "Saint-Aumere seen from the valley",
+   "kind": "Wayside",
+   "cell": [
+    1045,
+    1070
+   ],
+   "light": "the royal city on its hill above the river, the palace at the top",
+   "sound": "the river",
+   "smell": "river mud",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-20",
+   "zone": "z8b",
+   "n": 20,
+   "name": "A terrace wall fallen across the road",
+   "kind": "Wayside",
+   "cell": [
+    1225,
+    1240
+   ],
+   "light": "a length of terrace wall slumped over the road, the vine stocks still in the spill, dead",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the spill: it lies over the road"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-21",
+   "zone": "z8b",
+   "n": 21,
+   "name": "The Hunger Field",
+   "kind": "Place",
+   "cell": [
+    1410,
+    1410
+   ],
+   "light": "a fallow field with one long low mound across it, and rye ears laid along the top of the mound in a row",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the field: the Gleaners leave a tenth of what they take here",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-22",
+   "zone": "z8b",
+   "n": 22,
+   "name": "A cloth-carrier dead under a bale",
+   "kind": "Wayside",
+   "cell": [
+    1135,
+    385
+   ],
+   "light": "a carrier pinned by his own bale where a bank gave way",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "none: he is dead"
+   ],
+   "finds": [
+    {
+     "what": "the cloth, which is good",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-23",
+   "zone": "z8b",
+   "n": 23,
+   "name": "A boundary stone with a vine leaf cut in it",
+   "kind": "Wayside",
+   "cell": [
+    1275,
+    245
+   ],
+   "light": "a vineyard's corner stone",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the stone"
+   ],
+   "finds": [
+    {
+     "what": "a vine leaf and a maker's mark, cut in it",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-24",
+   "zone": "z8b",
+   "n": 24,
+   "name": "The Burned Mill",
+   "kind": "Place",
+   "cell": [
+    1410,
+    110
+   ],
+   "light": "the stone lower floor of a mill beside a stream, roofless and scorched, with a great wheel fallen sideways in its pit",
+   "sound": "the stream",
+   "smell": "char",
+   "use": [
+    "the mill: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-25",
+   "zone": "z8b",
+   "n": 25,
+   "name": "A cairn of prunings with a cache",
+   "kind": "Wayside",
+   "cell": [
+    825,
+    315
+   ],
+   "light": "a heap of old vine prunings by a hut",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the cache in the heap"
+   ],
+   "finds": [
+    {
+     "what": "a pruning hook",
+     "dc": 12,
+     "how": "inside the heap"
+    },
+    {
+     "what": "a flask",
+     "dc": 12,
+     "how": "inside the heap"
+    },
+    {
+     "what": "a tinderbox",
+     "dc": 12,
+     "how": "inside the heap"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-26",
+   "zone": "z8b",
+   "n": 26,
+   "name": "The First Terrace",
+   "kind": "Place",
+   "cell": [
+    650,
+    110
+   ],
+   "light": "at the foot of a terraced hillside, one wall unlike the rest: huge blocks fitted without mortar, with every later terrace built on its shoulders",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the wall: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-27",
+   "zone": "z8b",
+   "n": 27,
+   "name": "A cloth town's hall seen over the hill",
+   "kind": "Wayside",
+   "cell": [
+    210,
+    870
+   ],
+   "light": "the tall half-timbered hall of a cloth town, showing over the next ridge",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-28",
+   "zone": "z8b",
+   "n": 28,
+   "name": "The Dovecote",
+   "kind": "Place",
+   "cell": [
+    110,
+    630
+   ],
+   "light": "a round stone tower with a pointed roof, alone in a field of nettles and burned foundations",
+   "sound": "doves",
+   "smell": "nettles",
+   "use": [
+    "the tower: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-29",
+   "zone": "z8b",
+   "n": 29,
+   "name": "A cart of rye sacks, slit",
+   "kind": "Wayside",
+   "cell": [
+    1205,
+    745
+   ],
+   "light": "a grain cart on its side with every sack slit and emptied",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "none: the Hungers are numbered, and this is not one of them yet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-30",
+   "zone": "z8b",
+   "n": 30,
+   "name": "The Exiles' Ground",
+   "kind": "Place",
+   "cell": [
+    1410,
+    890
+   ],
+   "light": "a small walled graveyard on the hill east of the city, where every stone faces the same way, and it is not the way of the graves round it",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the graveyard: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Brother Osmund Lyle, lay brother of the Priory, keeper of the ground, about forty-five",
+     "where": "the Exiles' Ground",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8b-31",
+   "zone": "z8b",
+   "n": 31,
+   "name": "A bench with a vintner's verse",
+   "kind": "Wayside",
+   "cell": [
+    815,
+    1180
+   ],
+   "light": "a stone bench under a dead vine arbour",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the bench"
+   ],
+   "finds": [
+    {
+     "what": "four lines cut in it, in praise of a year's wine",
+     "dc": 10,
+     "how": "read them"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8b-32",
+   "zone": "z8b",
+   "n": 32,
+   "name": "The Hidden Clos",
+   "kind": "Place",
+   "cell": [
+    910,
+    1410
+   ],
+   "light": "a worked-out quarry south of the river town; behind a wall with a locked door, a few rows of vines in leaf",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the door: locked",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Mathurin, the old vine-dresser, about eighty",
+     "where": "the Hidden Clos",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8b-33",
+   "zone": "z8b",
+   "n": 33,
+   "name": "The Gleaners, in a line across a field",
+   "kind": "Hunting ground",
+   "cell": [
+    1450,
+    1440
+   ],
+   "light": "a field, and a line of people across it, at a walk",
+   "sound": "none",
+   "smell": "rye",
+   "use": [
+    "none: they can be joined, fed or stood aside for",
+    "an estate that opens its gate to them loses a tenth and no more"
+   ],
+   "finds": [
+    {
+     "what": "that they will not enter a house with a newborn in it",
+     "dc": 15,
+     "how": "talk to them"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Gleaners, about thirty in a Hunger and six between",
+     "where": "in a line across a field",
+     "when": "not written"
+    },
+    {
+     "who": "Jehan Tasse, who leads them",
+     "where": "with the band",
+     "when": "not written"
+    },
+    {
+     "who": "Perrine Aubrac, second in the Gleaners",
+     "where": "with the band",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Gleaners, who go through an estate in a night in a Hunger and leave the walls standing",
+     "when": "not written"
+    }
+   ]
+  }
+ ]
+}

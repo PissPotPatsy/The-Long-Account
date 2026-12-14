@@ -73,6 +73,10 @@ Limewalks smoking below; black rocks in a grey sea, white with birds and lime, r
 road past lime-sheds, salt-cod racks and boundary stones. The sea, the chain at dusk, the Exchange's opening bell,
 dead-carts at dawn. Lime everywhere; pitch and sawn oak at Pennick; bread at Wendlemouth in harvest.
 
+**Z8b, Saint-Aumere and the Wendle.** A river valley of wine terraces brown with thin rye, dead vines and idle
+presses; a royal city on its hill above the river with the palace at the top; cloth halls and guarded granaries
+along the water. The river, wind on the terraces, a crowd at a granary gate. Rye where there was must.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
@@ -86,3 +90,4 @@ dead-carts at dawn. Lime everywhere; pitch and sawn oak at Pennick; bread at Wen
 | Z5 | 48 of 48 | 66 of 66, in 14 plans: `z5-rooms.json` (4 point to the zone sheet). The Salt Trace's fen stretch is here, because Z5's sheet points to it |
 | Z6 | 50 of 50 | 44 of 44, in 10 plans: `z6-rooms.json` (12 point to the zone sheet). The typical grange-hold plan is here, because Z6's sheet points to it |
 | Z8a | 43 of 43 | 40 of 40, in 10 plans: `z8a-rooms.json` (9 point to the zone sheet). The Bloom Quarter is not entered |
+| Z8b | 33 of 33 | 34 of 34, in 10 plans: `z8b-rooms.json` (4 point to the zone sheet). The treasury vaults are not seen |

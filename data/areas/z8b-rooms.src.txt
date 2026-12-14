@@ -1,0 +1,37 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# plan room = z8b-N   means: the same place as that one on the zone sheet
+# An empty sound or smell means "as the zone".
+saint-aumere 1 = z8b-6
+saint-aumere 2 = z8b-7
+saint-aumere 3 ~ a palace on the hill ~ ~ ~ the palace ~ ~ Queen Ysabeau, Queen of Vauclere@the palace@not written ~ the court@not written
+saint-aumere 4 ~ a wing hung with Orlen's banners ~ ~ ~ the throne room, north: a throne nobody else sits in; the chancery, south: issuing paper under his seal ~ ~ Osbert, called the Fifth@the Orlen Court@not written; Master Geoffrey Oake, clerk of the chancery, about sixty@Saint-Aumere (the chancery is here)@not written ~
+saint-aumere 5 ~ a priory ~ ~ ~ the register hall, north: every name the fen ever wrote down, filed in a foreign city; the south range: the Keeping in Exile's own rooms ~ a name in Orlen's registers@12@ask in the register hall ~ Prior Lambert Strand@the Priory@not written ~
+saint-aumere 6 ~ not seen: vaults under the palace ~ ~ ~ none: where the treasury ships' cargo went; nobody will say what remains ~ ~ ~
+saint-aumere 7 ~ a guest-house ~ ~ ~ the hall, west; the sleeping rooms, east: a wintering roof, and a debt for it ~ ~ Dame Oriane Vasse, keeper of the guest-house@the guest-house@not written ~
+site-z8b-4 1 = z8b-4
+site-z8b-4 2 ~ a saint with a pruning knife ~ ~ ~ the vine-dressers' saint ~ ~ ~
+site-z8b-4 3 ~ a shelf of offerings ~ ~ ~ the shelf ~ ears of rye, where grapes were left@10@look ~ ~
+site-z8b-13 1 = z8b-13
+site-z8b-13 2 ~ people waiting, each in a numbered place ~ ~ ~ the places: numbered by the day they came ~ ~ Orlen's refugees@the numbered places@not written ~
+site-z8b-13 3 ~ a door at the top ~ ~ ~ the seal door: where a paper is sealed under Osbert's seal, when it is ~ ~ ~
+site-z8b-18 1 ~ vine stocks in rows up the slope, black and brittle ~ ~ ~ the rows ~ a vine-dresser's knife in a stump@10@look ~ ~
+site-z8b-18 2 ~ an oak door with S.1 chalked on it and a bar across ~ ~ wine ~ the door; the bar ~ a vaulted cellar behind it, and the smell of wine@10@lift the bar ~ ~
+site-z8b-18 3 ~ dark: the top tier, nine barrels set apart, each with a cloth over the bung ~ none ~ wine ~ the nine barrels ~ that the cloths are fresh: somebody tends these nine, tops them up, and has told no one@12@look at the cloths ~ ~
+site-z8b-21 1 ~ a gate off its hinges, propped open ~ ~ ~ the gate ~ a notice board with the notice torn off@10@look ~ ~
+site-z8b-21 2 ~ a hundred paces of mound, waist high ~ ~ ~ the mound ~ rye ears laid along it, some this year's@10@look ~ ~
+site-z8b-21 3 ~ the far end, where the mound is fresh ~ ~ ~ none ~ that it has been lengthened since the Third Hunger@12@look at the earth; nobody in the valley will say for whom ~ ~
+site-z8b-24 1 ~ a stone-lined leat, dry, with its sluice board gone ~ ~ ~ the leat ~ a miller's eel-trap@10@look ~ ~
+site-z8b-24 2 ~ stone walls to the first floor, the fulling stocks standing in a row ~ ~ char ~ the fulling stocks ~ fuller's earth, in a bin@10@look; a bolt of cloth burned to a crust@10@look ~ ~
+site-z8b-24 3 ~ the wheel on its side in the pit, half under water ~ the stream ~ ~ the wheel pit ~ a strongbox wedged under the wheel, door open, empty@12@look under the wheel; that it was opened with its own key@15@look at the lock ~ ~
+site-z8b-26 1 ~ a path along the wall's foot, worn into a trench ~ ~ ~ the path ~ wine-cups, broken, hundreds, trodden into the path@10@look down ~ ~
+site-z8b-26 2 ~ nine courses of great blocks, the joints too tight for a knife ~ ~ ~ the wall ~ builders' marks on some blocks: a few strokes each, in no script the court uses@12@look along the courses ~ ~
+site-z8b-26 3 ~ the corner block, cut with a shallow basin ~ ~ ~ the basin: the first pressing of each year was poured here, until S.2 ~ that it is stained dark red to a depth no washing would reach@10@look ~ ~
+site-z8b-28 1 ~ burned footings of a house and barns, nettle-grown ~ ~ nettles ~ the footings ~ a hearth-back cast with a coat of arms, cracked@12@search the footings ~ ~
+site-z8b-28 2 ~ a doorless round tower, the potence ladder still turning on its post ~ doves ~ ~ the potence ladder ~ doves, by the hundred@10@look; eggs@10@climb the ladder ~ ~
+site-z8b-28 3 ~ at the top of the ladder, under the tiles, a plank floor ~ doves ~ ~ the plank floor ~ a bed, a jug and a child's slate@12@climb to the cap; that somebody hid here during the burning, long enough to practise their letters@12@read the slate ~ ~
+site-z8b-30 1 ~ an iron gate with a bell-pull and no bell ~ ~ ~ the gate ~ that the bell was taken down@10@look; nobody at the Priory will say when ~ Brother Osmund Lyle, keeper of the ground@the Exiles' Ground@not written ~
+site-z8b-30 2 ~ forty or fifty slabs, each with a name and an Orlen office: chamberlain, almoner, master of the King's ships ~ ~ ~ the rows ~ that the dates run from S.3 on@10@read the slabs ~ ~
+site-z8b-30 3 ~ one slab in the first row, cut with a name and three offices and no year of death ~ ~ ~ the slab ~ that the grass over it has never been lifted@12@look at the turf; that the name is of a man still seen at the Orlen Court@15@know the Court ~ ~
+site-z8b-32 1 ~ a cart track into a quarry, blocked with brush ~ ~ ~ the track ~ fresh footprints, one person's@12@look at the ground ~ ~
+site-z8b-32 2 ~ six rows of vines on stakes inside a high wall, every leaf whole ~ ~ ~ the rows ~ grapes, small and sour@10@in the season ~ Mathurin, the old vine-dresser@the Hidden Clos@not written ~
+site-z8b-32 3 ~ a stone well in the corner, with a windlass ~ ~ ~ the well: ordinary cold water ~ that the quarry walls hold the day's heat and keep the frost off the rows, which may be all the secret there is@12@feel the walls at dusk ~ ~
