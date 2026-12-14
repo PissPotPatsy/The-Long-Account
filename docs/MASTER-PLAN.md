@@ -404,4 +404,13 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   time. The game page was published with the book (version 1797236854-41b3).
 - 2026-12-14, 03:28, the owner: "I approve of all" (O38). Approved: the books Z8d to Z8n, seven atlas people now in
   the index, the formations. Not covered, since he had not yet been told of them: the last six books, C and D.
+- 2026-12-14, forty-eighth sitting: **F4, a place built from its sheet.** `game/place.html#<zone>/<place id>` and
+  `game/js/place.js` make a walkable room from any area sheet: floor and walls, a hearth where the sheet has a fire,
+  the people the sheet puts there as named figures (four plain dresses added to `art.js`, new), E to speak (the
+  book's own line if it has one), B and F for the book and the search, and a post at each end leading to the plan's
+  room before and after. Looked at: the hall, the yard, the Outside Fire and the Drowned Graves (nobody, as its
+  sheet says); in the hall a walk to Margery Reeve, her line, two searches found, and leaving east to the drain.
+  Plain and new: the ground is guessed from the sheet's words, not taken from the floor plan; people stand in a row,
+  not where the sheet says; the ways out follow room numbers, because no data says which room opens on which; rooms
+  have no furniture. Next: real adjacency and props from the floor plans' data.
 

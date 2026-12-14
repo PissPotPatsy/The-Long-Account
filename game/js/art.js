@@ -122,35 +122,39 @@ const dirOf = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hyp
 function blade(g, hand, ang, len, w, rmp, guard) { const tip = at(hand, len, ang), base = at(hand, 2.2, ang); g.cap(hand[0], hand[1], 0.9, at(hand, -2.5, ang)[0], at(hand, -2.5, ang)[1], 0.9, R.wood); if (guard) { const n = [Math.cos(ang), -Math.sin(ang)]; g.l2(base[0] - n[0] * 2.2, base[1] - n[1] * 2.2, base[0] + n[0] * 2.2, base[1] + n[1] * 2.2, R.brass[2]); } g.cap(base[0], base[1], w, tip[0], tip[1], 0.5, rmp); const n2 = [Math.cos(ang), -Math.sin(ang)]; g.hair(base[0] - n2[0] * 0.5, base[1] - n2[1] * 0.5, tip[0], tip[1], rmp[4]); g.hair(base[0] + n2[0] * 0.5, base[1] + n2[1] * 0.5, at(hand, len * 0.7, ang)[0] + n2[0] * 0.5, at(hand, len * 0.7, ang)[1] + n2[1] * 0.5, rmp[1]); const pm = at(hand, -3, ang); g.ell(pm[0], pm[1], 0.9, 0.9, R.brass); }
 function pole(g, h1, ang, below, above, head) { const b = at(h1, below, ang + Math.PI), t = at(h1, above, ang); g.l2(b[0], b[1], t[0], t[1], R.wood[2], true); g.l2(b[0], b[1], t[0], t[1], R.wood[3]); head(t, ang); }
 
+// The people of a place (new): the same body in four plain dresses, with nothing in the hand.
+let FOLK = null;
+const FOLKS = () => ({ a: { cloth: R.jack, pants: R.hide, head: { hair: R.hairGrey } }, b: { cloth: R.cloak, pants: R.wool, head: { hair: R.hairDark, kerchief: R.rust, skin: R.skinPale } }, c: { cloth: R.watch, pants: R.cloak, head: { hair: R.hairGrey, stubble: true } }, d: { cloth: R.hide, pants: R.wool, head: { hair: R.hairDark, skin: R.skinPale } } });
 function person(who, p) {
   const W = 96, H = 88, g = new Fine(W, H), B = BODY[who], J = joints(B, p, W, H), sway = (p.hipN || 0) * 3;
-  const cloth = who === 'rafe' ? R.watch : who === 'merrick' ? R.jack : R.wool, pants = who === 'rafe' ? R.cloak : who === 'merrick' ? R.hide : R.wool;
+  const cloth = FOLK ? FOLK.cloth : who === 'rafe' ? R.watch : who === 'merrick' ? R.jack : R.wool, pants0 = who === 'rafe' ? R.cloak : who === 'merrick' ? R.hide : R.wool, pants = FOLK ? FOLK.pants : pants0;
   const up = dirOf(J.pel, J.chest), back = [-up[1] * -1, up[0] * -1];                                             // unit vector toward the figure's back
   // far arm, then anything on the back
   if (who === 'rafe') { const c = [J.chest[0] + back[0] * 3.5, J.chest[1] + back[1] * 3.5 + 6]; g.ell(c[0], c[1], 5.2, 6.4, darker(R.wood)); g.ell(c[0], c[1], 1.6, 1.8, R.iron); }
   drawArm(g, B, J.aF, cloth, true);
   if (who === 'rafe' && !p.fall) { const s = J.chest, k = J.N.k; g.poly([[s[0] - 3, s[1] + 1], [s[0] + 2, s[1] + 1], [J.pel[0] + 1, J.pel[1] + 3], [J.pel[0] - 2 - sway * 0.6, k[1] + 3], [J.pel[0] - 9 - sway, k[1] + 1], [s[0] - 6.5 + back[0], s[1] + 9]], darker(R.cloak), true); }
   drawLeg(g, B, J.F, pants, true); drawLeg(g, B, J.N, pants, false);
-  if (who === 'edda') { const a = J.pel, kn = [(J.N.k[0] + J.F.k[0]) / 2, Math.max(J.N.k[1], J.F.k[1])]; g.poly([[a[0] - 5.4, a[1] - 2], [a[0] + 5.2, a[1] - 2], [Math.max(J.N.k[0], J.F.k[0]) + 4.5, kn[1] + 2.5], [Math.min(J.N.k[0], J.F.k[0]) - 4.8, kn[1] + 2.5]], R.wool, true); }
+  if ((who === 'edda' && !FOLK)) { const a = J.pel, kn = [(J.N.k[0] + J.F.k[0]) / 2, Math.max(J.N.k[1], J.F.k[1])]; g.poly([[a[0] - 5.4, a[1] - 2], [a[0] + 5.2, a[1] - 2], [Math.max(J.N.k[0], J.F.k[0]) + 4.5, kn[1] + 2.5], [Math.min(J.N.k[0], J.F.k[0]) - 4.8, kn[1] + 2.5]], R.wool, true); }
   // torso
   g.cap(J.pel[0], J.pel[1], B.rT[1], J.chest[0], J.chest[1] + 1.5, B.rT[0], cloth);
   if (who === 'merrick') { g.cap(J.pel[0], J.pel[1] + 1, B.rT[1] + 0.4, J.pel[0], J.pel[1] + 6, B.rT[1] + 0.9, R.jack); for (let i = 0; i < 6; i++) for (let k = -1; k <= 1; k++) { const q = [J.pel[0] + up[0] * (i * 3.6) + k * 3.2, J.pel[1] + up[1] * (i * 3.6) + 3]; if (g.g2(Math.round(q[0]), Math.round(q[1]))) g.s2(q[0], q[1], R.jack[0]); } }
   if (who === 'rafe') { for (let i = 0; i < 5; i++) g.s2(J.pel[0] + up[0] * (3 + i * 3) + 2.5, J.pel[1] + up[1] * (3 + i * 3), R.brass[2]); g.cap(J.chest[0] - 3.8, J.chest[1] + 1.5, 2.6, J.chest[0] + 3.2, J.chest[1] + 1.2, 2.4, R.cloak); }
-  if (who === 'edda') { const a = J.pel, c = J.chest; g.poly([[c[0] + 0.5, c[1] + 4], [c[0] + 4.6, c[1] + 4.5], [a[0] + 5.2, a[1] + 12], [a[0] + 0.5, a[1] + 12.5]], R.apron, true); g.l2(c[0] + 1, c[1] + 4, c[0] - 2, c[1] + 0.5, R.apron[1]); }
+  if ((who === 'edda' && !FOLK)) { const a = J.pel, c = J.chest; g.poly([[c[0] + 0.5, c[1] + 4], [c[0] + 4.6, c[1] + 4.5], [a[0] + 5.2, a[1] + 12], [a[0] + 0.5, a[1] + 12.5]], R.apron, true); g.l2(c[0] + 1, c[1] + 4, c[0] - 2, c[1] + 0.5, R.apron[1]); }
   const belt = [J.pel[0] + up[0] * 2.5, J.pel[1] + up[1] * 2.5]; g.l2(belt[0] - B.rT[1], belt[1] + up[0] * B.rT[1], belt[0] + B.rT[1], belt[1] - up[0] * B.rT[1], R.leather[1]); g.s2(belt[0] + B.rT[1] - 1, belt[1], R.brass[3]);
-  if (who === 'edda') { g.f2(Math.round(belt[0] + 3), Math.round(belt[1] + 1), 3, 4, R.iron[1]); g.f2(Math.round(belt[0] + 4), Math.round(belt[1] + 2), 1, 2, '#ffd89a'); }
+  if ((who === 'edda' && !FOLK)) { g.f2(Math.round(belt[0] + 3), Math.round(belt[1] + 1), 3, 4, R.iron[1]); g.f2(Math.round(belt[0] + 4), Math.round(belt[1] + 2), 1, 2, '#ffd89a'); }
   { const c = J.chest, a = J.pel, n = [up[1], -up[0]], w = B.rT[1];                                                 // cloth, at the single pixel: folds, seams, stitching
     g.hair(c[0] - n[0] * 1 , c[1] + 4, a[0] + n[0] * (w - 1.5), a[1] - 4, cloth[1]); g.hair(c[0] + n[0] * 2, c[1] + 5, a[0] + n[0] * (w - 0.5), a[1] - 6, cloth[3]);
     g.hair(c[0] - n[0] * 3, c[1] + 6, a[0] - n[0] * 2, a[1] - 3, cloth[1]); g.hair(belt[0] - w, belt[1] + up[0] * w + 0.5, belt[0] + w, belt[1] - up[0] * w + 0.5, R.leather[0]); g.hair(belt[0] - w, belt[1] + up[0] * w - 0.5, belt[0] + w, belt[1] - up[0] * w - 0.5, R.leather[4]);
     if (who === 'rafe') { g.hair(c[0] - 3, c[1] + 1, a[0] + 4, a[1] - 3, R.leather[2]); g.hair(c[0] - 3, c[1] + 1.5, a[0] + 4, a[1] - 2.5, R.leather[0]); g.hair(c[0] + 1, c[1] - 0.5, c[0] + 3.5, c[1] + 1, R.cloak[4]); g.hair(c[0] - 4, c[1] + 0.5, c[0] - 1, c[1] - 0.5, R.cloak[3]); }
     if (who === 'merrick') for (let i = 0; i < 7; i++) g.hair(a[0] + up[0] * (i * 3) - n[0] * (w - 1), a[1] + up[1] * (i * 3) + 1.5, a[0] + up[0] * (i * 3) + n[0] * (w - 1), a[1] + up[1] * (i * 3) + 1.5, R.jack[i % 2 ? 1 : 3]);
-    if (who === 'edda') { g.hair(c[0] + 1.5, c[1] + 5, a[0] + 1.5, a[1] + 12, R.apron[0]); g.hair(c[0] + 4, c[1] + 5.5, a[0] + 4.6, a[1] + 11.5, R.apron[4]); for (let i = 0; i < 6; i++) g.ink(a[0] - 4 + i * 1.8, Math.max(J.N.k[1], J.F.k[1]) + 2, R.wool[i % 2 ? 0 : 4]); } }
-  drawHead(g, B, J, who === 'rafe' ? { hair: R.hairDark, stubble: true } : who === 'merrick' ? { hair: R.hairGrey, scarf: R.rust, sway } : { hair: R.hairDark, kerchief: R.ochre, skin: R.skinPale });
+    if ((who === 'edda' && !FOLK)) { g.hair(c[0] + 1.5, c[1] + 5, a[0] + 1.5, a[1] + 12, R.apron[0]); g.hair(c[0] + 4, c[1] + 5.5, a[0] + 4.6, a[1] + 11.5, R.apron[4]); for (let i = 0; i < 6; i++) g.ink(a[0] - 4 + i * 1.8, Math.max(J.N.k[1], J.F.k[1]) + 2, R.wool[i % 2 ? 0 : 4]); } }
+  drawHead(g, B, J, FOLK ? FOLK.head : who === 'rafe' ? { hair: R.hairDark, stubble: true } : who === 'merrick' ? { hair: R.hairGrey, scarf: R.rust, sway } : { hair: R.hairDark, kerchief: R.ochre, skin: R.skinPale });
   // the near arm and what it holds
   const hnd = J.aN.hnd, wa = (p.wAng === undefined ? Math.PI * 0.9 : p.wAng) + (J.rot || 0) * -1;
+  if (FOLK) drawArm(g, B, J.aN, cloth, false);   // the people of a place carry nothing in the hand
   if (who === 'rafe') { blade(g, hnd, wa, 19, 1.25, R.steel, true); drawArm(g, B, J.aN, cloth, false); }
   if (who === 'merrick') { pole(g, hnd, wa, 15, 31, (t, a) => { const n = [Math.cos(a), -Math.sin(a)], b = at(t, -7, a); g.poly([[b[0], b[1]], [b[0] + n[0] * 4.6, b[1] + n[1] * 4.6], [at(t, -1, a)[0] + n[0] * 3.2, at(t, -1, a)[1] + n[1] * 3.2], [t[0], t[1]]], R.steel, true); const hk = at(t, -4.5, a); g.l2(hk[0] - n[0] * 1, hk[1] - n[1] * 1, hk[0] - n[0] * 3.4, hk[1] - n[1] * 3.4 + 1.4, R.steel[3]); g.l2(t[0], t[1], at(t, 4, a)[0], at(t, 4, a)[1], R.steel[4]); }); drawArm(g, B, J.aN, cloth, false); }
-  if (who === 'edda') { pole(g, hnd, wa, 7, 20, (t, a) => { const n = [Math.cos(a), -Math.sin(a)]; g.cap(t[0] - n[0] * 3.6, t[1] - n[1] * 3.6, 2.5, t[0] + n[0] * 3.6, t[1] + n[1] * 3.6, 2.5, R.iron); }); drawArm(g, B, J.aN, cloth, false); }
+  if ((who === 'edda' && !FOLK)) { pole(g, hnd, wa, 7, 20, (t, a) => { const n = [Math.cos(a), -Math.sin(a)]; g.cap(t[0] - n[0] * 3.6, t[1] - n[1] * 3.6, 2.5, t[0] + n[0] * 3.6, t[1] + n[1] * 3.6, 2.5, R.iron); }); drawArm(g, B, J.aN, cloth, false); }
   return g;
 }
 
@@ -231,13 +235,13 @@ function fallPose(who, t) { const r = { ...stand(who, 0, true), crouch: 0, fall:
 // one strip per figure. ANIM gives [first frame, count] for each movement.
 export const ANIM = { idle: [0, 16], ready: [16, 16], walk: [32, 22], attack: [54, 20], hurt: [74, 18], fall: [92, 24] }, FRAMES = 116, SHEET_COLS = 16, SHEET_ROWS = 8;
 export function sheet(kind) {
-  const isOrk = kind.startsWith('ork'), who = isOrk ? 'ork' : kind, fw = isOrk ? 224 : 192, fh = isOrk ? 200 : 176;
+  const isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = isOrk ? 224 : 192, fh = isOrk ? 200 : 176;
   const c = document.createElement('canvas'); c.width = fw * SHEET_COLS; c.height = fh * SHEET_ROWS; const ctx = c.getContext('2d');
   const draw = (p) => isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
   const put = (i, p) => { const g = draw(p); g.softOutline(); g.blit(ctx, (i % SHEET_COLS) * fw, Math.floor(i / SHEET_COLS) * fh); };
   for (const [name, [s, n]] of Object.entries(ANIM)) for (let i = 0; i < n; i++) { const t = name === 'idle' || name === 'ready' || name === 'walk' ? i / n : i / (n - 1);
     put(s + i, name === 'idle' ? stand(who, t, false) : name === 'ready' ? stand(who, t, true) : name === 'walk' ? walkPose(who, t) : name === 'attack' ? attackPose(who, t) : name === 'hurt' ? hurtPose(who, t) : fallPose(who, t)); }
-  return { canvas: c, fw, fh, n: FRAMES };
+  FOLK = null; return { canvas: c, fw, fh, n: FRAMES };
 }
 
 export function reedTuft(seed) {

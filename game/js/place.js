@@ -1,0 +1,136 @@
+// F4. A place built from its sheet. The address is place.html#<zone>/<place id>, for example #z3/watchhouse-5.
+// The sheet gives the light, the people and the finds; the book gives who they are. What the sheet does not give
+// is new and plain: the ground is guessed from the sheet's own words, and the ways out are the plan's rooms in
+// the order of their numbers, because the data does not yet say which room opens on which.
+import * as THREE from '../vendor/three.module.js';
+import { sheet, tile, ANIM, SHEET_COLS, SHEET_ROWS } from './art.js';
+import { Frame } from './post.js';
+import { loadZone, at } from './data.js';
+import { openBook } from './book.js';
+import { makeRng } from './fight.js';
+
+const PX = 0.015, $ = (id) => document.getElementById(id);
+const [zoneId, placeId] = (location.hash.replace(/^#/, '') || 'z3/watchhouse-5').split('/');
+const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.setPixelRatio(1);
+const scene = new THREE.Scene(), root = new THREE.Group(); scene.add(root);
+const camera = new THREE.PerspectiveCamera(31, 16 / 9, 2, 300);
+const frame = new Frame(renderer, scene, root, camera);
+const W = 15, D = 8;                                   // the plate, in metres
+const say = (t) => { const e = $('tell'); e.textContent = t; e.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => e.classList.remove('on'), 5200); };
+
+const texOf = (kind, size, rx, rz) => { const t = new THREE.CanvasTexture(tile(kind, size)); t.magFilter = THREE.NearestFilter; t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, rz); return t; };
+const sheets = {}; const getSheet = (k) => sheets[k] || (sheets[k] = sheet(k));
+class Fig {
+  constructor(kind, x, z, face = 1) {
+    const s = getSheet(kind); this.kind = kind; this.pos = new THREE.Vector3(x, 0, z); this.to = null; this.face = face; this.t = Math.random() * 3; this.dist = 0; this.speed = 2.3;
+    const t = new THREE.CanvasTexture(s.canvas); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; t.repeat.set(1 / SHEET_COLS, 1 / SHEET_ROWS); this.tex = t;
+    const g = new THREE.PlaneGeometry(s.fw * PX, s.fh * PX); g.translate(4 * PX, s.fh * PX / 2 - 10 * PX, 0);
+    this.mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide })); this.mesh.rotation.x = -0.2; root.add(this.mesh);
+    const sh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 16), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.scale.y = 0.55; this.shadow = sh; root.add(sh);
+  }
+  update(dt) {
+    this.t += dt; let moving = false;
+    if (this.to) { const d = this.to.clone().sub(this.pos); d.y = 0; const L = d.length(); if (L > 0.05) { const st = Math.min(L, this.speed * dt); this.pos.addScaledVector(d.normalize(), st); this.dist += st; moving = true; if (Math.abs(d.x) > 0.2) this.face = d.x > 0 ? 1 : -1; } else this.to = null; }
+    const fr = (name, k) => ANIM[name][0] + Math.min(ANIM[name][1] - 1, Math.floor(k * ANIM[name][1]));
+    const col = moving ? fr('walk', (this.dist / 1.55) % 1) : fr('idle', (this.t * 0.45) % 1);
+    this.tex.offset.set((col % SHEET_COLS) / SHEET_COLS, 1 - (Math.floor(col / SHEET_COLS) + 1) / SHEET_ROWS);
+    this.mesh.position.copy(this.pos); this.mesh.scale.x = this.face * (this.small || 1); this.shadow.position.set(this.pos.x, 0.02, this.pos.z);
+  }
+}
+
+const state = { ready: false, sheet: null, people: [], exits: [], indoor: false, ground: '', fire: false };
+const party = []; const keys = {}; let tNow = 0, book = null, leaving = false;
+const camAt = new THREE.Vector3(0, 0, 0);
+
+function groundOf(s) {
+  const words = [s.name, s.light, ...(s.use || [])].join(' ').toLowerCase();
+  const indoor = /\bhall\b|passage|\broom\b|cellar|loft|vault|chapel|taproom|inside the wall|kitchen|store\b/.test(words) && !/yard|open/.test(s.light.toLowerCase());
+  const kind = indoor ? 'wood' : /water|mere|pool|graves|delph|bottom|hollow/.test(words) ? 'mud' : /road|causeway|standing|yard|stable|gallery|choke/.test(words) ? 'road' : 'grit';
+  return { indoor, kind, fire: /hearth|fire/.test(words) };
+}
+
+function build(z) {
+  const a = at(z, placeId), s = a.sheet; state.sheet = s;
+  const g = groundOf(s); Object.assign(state, { indoor: g.indoor, ground: g.kind, fire: g.fire });
+  scene.fog = new THREE.FogExp2(g.indoor ? 0x0b0a09 : 0x24282b, g.indoor ? 0.03 : 0.018);
+  renderer.setClearColor(g.indoor ? 0x070606 : 0x2a2f33);
+  const size = g.kind === 'road' ? 256 : g.kind === 'wood' ? 64 : 128, m = g.kind === 'road' ? 4 : g.kind === 'wood' ? 1 : 2.4;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshLambertMaterial({ map: texOf(g.kind, size, W / m, D / m) })); floor.rotation.x = -Math.PI / 2; root.add(floor);
+  const apron = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: g.indoor ? 0x060505 : 0x23262a })); apron.rotation.x = -Math.PI / 2; apron.position.y = -0.03; root.add(apron);
+  root.add(new THREE.HemisphereLight(g.indoor ? 0x4a4c52 : 0x8a96a3, 0x3a3530, g.indoor ? 0.55 : 1.2));
+  if (g.indoor) {       // three walls and the posts of a hall; the fourth wall is the one we look through
+    const wm = new THREE.MeshLambertMaterial({ map: texOf('grit', 128, 6, 1.4) }), tm = new THREE.MeshLambertMaterial({ map: texOf('wood', 64, 1, 6), color: 0x6a5a4c });
+    const wall = (w, x, z, ry) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, 3.4), wm); q.position.set(x, 1.7, z); q.rotation.y = ry; root.add(q); };
+    wall(W, 0, -D / 2, 0); wall(D, -W / 2, 0, Math.PI / 2); wall(D, W / 2, 0, -Math.PI / 2);
+    for (const x of [-W / 4, W / 4]) { const p = new THREE.Mesh(new THREE.BoxGeometry(0.28, 3.4, 0.28), tm); p.position.set(x, 1.7, -1.2); root.add(p); }
+  } else { const sun = new THREE.DirectionalLight(0xff9a6a, 0.7); sun.position.set(-30, 18, -40); root.add(sun); }
+  if (g.fire) {         // a hearth on its plinth, or a fire on the ground: stones, embers and a light that moves
+    const fx = g.indoor ? -W / 2 + 2.2 : 0, fz = g.indoor ? -D / 2 + 1.4 : -1.5;
+    const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.3, 10), new THREE.MeshLambertMaterial({ color: 0x4a4744 })); pl.position.set(fx, 0.15, fz); root.add(pl);
+    const em = new THREE.Mesh(new THREE.SphereGeometry(0.34, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffa24a })); em.scale.y = 0.45; em.position.set(fx, 0.36, fz); root.add(em);
+    state.lamp = new THREE.PointLight(0xff9a50, 26, 16, 1.6); state.lamp.position.set(fx, 1.1, fz + 0.4); root.add(state.lamp); state.firePos = [fx, fz];
+  }
+  // the people the sheet puts here, standing where there is room; each is one figure, named as the sheet names them
+  const marks = $('marks'); let n = 0;
+  for (const w of s.who || []) {
+    const name = w.who.split(/,| who | with /)[0].trim(), isEdda = /^Edda\b/.test(name);
+    if (isEdda) continue;                       // she walks with the party from chapter 3 on, so she is not drawn twice
+    let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const x = -W / 2 + 3 + ((n * 2.9) % (W - 5)), zz = -D / 2 + 1.6 + (n % 2) * 1.1;
+    const f = new Fig(isEdda ? 'edda' : 'folk-' + 'abcd'[h % 4], x, zz, x > 0 ? -1 : 1); f.speed = 0; if (/child/i.test(name)) { f.mesh.scale.y = 0.72; f.small = 0.72; }
+    const tag = document.createElement('div'); tag.className = 'tag'; tag.textContent = name; marks.append(tag);
+    const known = z.book.people.find((p) => name.startsWith(p.name) || p.name.startsWith(name));
+    state.people.push({ fig: f, name, where: w.where, when: w.when, who: known ? known.who : w.who, line: known ? (z.book.lines.find((l) => l.who.includes(known.name)) || {}).say : null, tag }); n++;
+  }
+  // the ways out: the plan's other rooms, the one before on the west side and the one after on the east
+  const plan = s.plan, rooms = plan ? [...z.sheets.values()].filter((r) => r.plan === plan) : [];
+  const i = rooms.findIndex((r) => r.id === placeId);
+  for (const [r, side] of [[rooms[i - 1], -1], [rooms[i + 1], 1]]) if (r) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.3, 0.16), new THREE.MeshLambertMaterial({ color: 0x1d1b1a })); post.position.set(side * (W / 2 - 0.3), 1.15, 1.6); root.add(post);
+    const tag = document.createElement('div'); tag.className = 'tag way'; tag.textContent = (side < 0 ? '← ' : '') + r.name + (side > 0 ? ' →' : ''); marks.append(tag);
+    state.exits.push({ id: r.id, name: r.name, side, tag, pos: new THREE.Vector3(side * (W / 2 - 0.3), 2.5, 1.6) });
+  }
+  party.push(new Fig('rafe', -1.2, 2.2), new Fig('merrick', -2.5, 2.4), new Fig('edda', -3.8, 2.2));
+  $('title').textContent = s.name; $('sub').textContent = z.name.replace(/^Z\w+, /, '');
+  state.ready = true;
+}
+
+const walkable = (x, z) => Math.abs(x) <= W / 2 - 0.2 && z >= -D / 2 + (state.indoor ? 1.9 : 0.4) && z <= D / 2 - 0.3;
+function talk() {
+  const lead = party[0]; let best = null, bd = 2.2;
+  for (const p of state.people) { const d = p.fig.pos.distanceTo(lead.pos); if (d < bd) { bd = d; best = p; } }
+  if (!best) { say('Nobody is near enough to speak to.'); return null; }
+  say(best.line ? `${best.name}: "${best.line}"` : `${best.name}. ${best.who}`); return best.name;
+}
+function step(dt) {
+  if (!state.ready) return; tNow += dt;
+  const lead = party[0]; let dx = 0, dz = 0;
+  if (keys.arrowleft || keys.a) dx -= 1; if (keys.arrowright || keys.d) dx += 1; if (keys.arrowup || keys.w) dz -= 1; if (keys.arrowdown || keys.s) dz += 1;
+  if (dx || dz) { const L = Math.hypot(dx, dz), nx = lead.pos.x + dx / L * 0.6, nz = lead.pos.z + dz / L * 0.6; if (walkable(nx, nz)) lead.to = new THREE.Vector3(nx, 0, nz); else if (walkable(nx, lead.pos.z)) lead.to = new THREE.Vector3(nx, 0, lead.pos.z); }
+  for (let i = 1; i < party.length; i++) { const a = party[i - 1], b = party[i]; if (a.pos.distanceTo(b.pos) > 1.35) b.to = a.pos.clone().add(new THREE.Vector3(-a.face * 1.1, 0, i % 2 ? 0.25 : -0.2)); }
+  for (const f of party) f.update(dt); for (const p of state.people) p.fig.update(dt);
+  for (const e of state.exits) if (!leaving && Math.abs(lead.pos.x - e.pos.x) < 0.7) { leaving = true; say('To ' + e.name + '.'); if (!step.still) setTimeout(() => { location.hash = `#${zoneId}/${e.id}`; location.reload(); }, 500); state.leftTo = e.id; }
+  if (state.lamp) state.lamp.intensity = 24 + Math.sin(tNow * 9) * 1.6 + Math.sin(tNow * 23) * 1.1;
+  camAt.lerp(new THREE.Vector3(lead.pos.x * 0.55, 0, 0.3), Math.min(1, dt * 2.2));
+  camera.position.set(camAt.x, 9.4, camAt.z + 13.2); camera.lookAt(camAt.x, 1.0, camAt.z - 0.8);
+  if (window.__place.draw !== false) frame.render(tNow, camera.position.distanceTo(new THREE.Vector3(camAt.x, 1, lead.pos.z)), 0);
+  const r = canvas.getBoundingClientRect(), v = new THREE.Vector3();
+  const put = (el, pos, dy) => { v.copy(pos); v.y += dy; v.project(camera); el.style.left = Math.max(70, Math.min(r.width - 70, (v.x + 1) / 2 * r.width)) + 'px'; el.style.top = ((1 - v.y) / 2 * r.height) + 'px'; };
+  for (const p of state.people) put(p.tag, p.fig.pos, 2.35 * (p.fig.small || 1)); for (const e of state.exits) put(e.tag, e.pos, 0);
+}
+function resize() { const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(1, 1280 / w); const Wp = Math.max(2, Math.round(w * k)), Hp = Math.max(2, Math.round(h * k)); renderer.setSize(Wp, Hp, false); camera.aspect = Wp / Hp; camera.updateProjectionMatrix(); frame.size(Wp, Hp); }
+addEventListener('resize', resize);
+addEventListener('keydown', (e) => { keys[e.key.toLowerCase()] = true; if (e.key.toLowerCase() === 'e') talk(); });
+addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
+canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && walkable(p.x, p.z)) party[0].to = p; });
+let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
+
+window.__place = { step, party, state, talk, get book() { return book; } };
+(async () => {
+  const z = await loadZone(zoneId);
+  if (!z || !z.sheets.get(placeId)) { say(`No sheet for ${zoneId}/${placeId}.`); $('title').textContent = 'No such place'; return; }
+  build(z); resize(); step.still = location.search.includes('still'); for (let i = 0; i < 3; i++) step(0.016);
+  if (!step.still) requestAnimationFrame(loop);
+  book = await openBook({ zone: zoneId, part: 'winter', rng: makeRng(placeId.length * 7919 + 13), mod: 2, say, where: () => placeId, canSearch: () => true });
+})();
