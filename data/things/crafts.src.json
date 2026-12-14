@@ -1,5 +1,5 @@
 {
- "status": "The workings, the marks and what each does in play are the lore's (the-round-and-the-long-account.md, O4). Their turns, distances and costs in the open rules' terms are new, not ruled on. The lore's figures were written for a game played in real time; here they are turned into rounds and feet.",
+ "status": "The workings, the marks and what each does in play are the lore's (the-round-and-the-long-account.md, O4). Their turns, distances and costs in the open rules' terms are new to this game, approved by the owner (O39). The lore's figures were written for a game played in real time; here they are turned into rounds and feet.",
  "rules_of_all": [
   {"rule": "Spoken, so heard.", "lore": "Every working is spoken aloud, so it can be heard.", "in_play": "A working cannot be done by someone who cannot speak: gagged, silenced, mouth blistered by a clamp-newt, or at the silent stage of ash-lung. Each has a distance it is heard at. In a Dead Calm that distance is ten times as far."},
   {"rule": "It chills.", "lore": "Every working takes warmth from the one who speaks it, which the fen calls the chill.", "in_play": "The cost is paid in hit dice. A speaker with none left takes one level of exhaustion instead. Hit dice spent on a working come back as any others do."},

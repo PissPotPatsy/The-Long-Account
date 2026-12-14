@@ -3,7 +3,7 @@
 // by each maker of the world who could make it, in that maker's own material, priced in that country's money.
 // Output: data/things/catalogue.json and one readable page per class in data/things/.
 // Rules footing: SRD 5.1 (see NOTICE.md). Weapon and armour rows checked against web copies of the SRD 5.1 tables on 2026-12-14; gear rows are from memory.
-// Everything here is new work, not ruled on, except entries marked source "lore".
+// Everything here is new work, approved by the owner (O39), except entries marked source "lore".
 'use strict';
 const fs = require('fs'), path = require('path');
 const OUT = path.join(__dirname, '..', 'data', 'things');
@@ -411,13 +411,13 @@ const counts = {};
 for (const t of things) counts[t.class] = (counts[t.class] || 0) + 1;
 const byMaker = {};
 for (const t of things) byMaker[t.maker] = (byMaker[t.maker] || 0) + 1;
-fs.writeFileSync(path.join(OUT, 'catalogue.json'), JSON.stringify({ made: 'tools/gen_things.js', status: 'New work, not ruled on, except entries whose source is "lore".', count: things.length, counts, by_maker: byMaker, money: MONEY, makers: MAKERS, things }, null, 1));
+fs.writeFileSync(path.join(OUT, 'catalogue.json'), JSON.stringify({ made: 'tools/gen_things.js', status: 'New work, approved by the owner (O39), except entries whose source is "lore".', count: things.length, counts, by_maker: byMaker, money: MONEY, makers: MAKERS, things }, null, 1));
 const fmtP = p => p.amount == null ? p.unit : `${p.amount} ${p.unit}${p.amount === 1 ? '' : p.unit.startsWith('night') ? '' : ''}`;
 const groups = { weapon: 'weapons', armour: 'armour-and-shields', shield: 'armour-and-shields', garment: 'clothes', ring: 'rings-and-neckwear', neckwear: 'rings-and-neckwear', tool: 'tools-and-lights', light: 'tools-and-lights', 'trade tools': 'tools-and-lights', ammunition: 'tools-and-lights' };
 const pages = {};
 for (const t of things) { const g = t.maker === 'lore' ? 'the-lores-own' : groups[t.class] || 'tools-and-lights'; (pages[g] = pages[g] || []).push(t); }
 for (const [g, list] of Object.entries(pages)) {
-  let md = `# Things: ${g.replace(/-/g, ' ')}\n\nBuilt by \`tools/gen_things.js\`. ${list.length} things. New work, not ruled on, except where the source is the lore.\n\n| Thing | From | Made of | Weight | Price | Rule | Look |\n|---|---|---|---|---|---|---|\n`;
+  let md = `# Things: ${g.replace(/-/g, ' ')}\n\nBuilt by \`tools/gen_things.js\`. ${list.length} things. New work, approved by the owner (O39), except where the source is the lore.\n\n| Thing | From | Made of | Weight | Price | Rule | Look |\n|---|---|---|---|---|---|---|\n`;
   for (const t of list) {
     const r = t.rule || {};
     const rule = r.srd ? `${r.srd}${r.damage ? ': ' + r.damage + (r.properties && r.properties !== 'none' ? '; ' + r.properties : '') : ''}${r.armour_class ? ': AC ' + r.armour_class + (r.stealth === 'disadvantage' ? '; stealth disadvantage' : '') + (r.strength && r.strength !== 'none' ? '; ' + r.strength : '') : ''}` : r.warmth != null ? `warmth ${r.warmth}${r.sheds_wet ? ', sheds wet' : ''}${r.masks_breath ? ', masks breath' : ''}${r.quiet ? '' : ', loud'}` : r.same_rule_as ? 'as ' + r.same_rule_as : (r.footing || '');

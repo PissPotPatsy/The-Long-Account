@@ -1,6 +1,6 @@
 # The crafts
 
-The workings, the marks and what each does in play are the lore's (the-round-and-the-long-account.md, O4). Their turns, distances and costs in the open rules' terms are new, not ruled on. The lore's figures were written for a game played in real time; here they are turned into rounds and feet.
+The workings, the marks and what each does in play are the lore's (the-round-and-the-long-account.md, O4). Their turns, distances and costs in the open rules' terms are new to this game, approved by the owner (O39). The lore's figures were written for a game played in real time; here they are turned into rounds and feet.
 
 ## What is true of every working
 

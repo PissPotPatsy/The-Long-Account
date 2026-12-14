@@ -11,6 +11,8 @@ export class Levels {
   hpPer(id) { const w = this.who[id], die = this.ways[w.way].hit_die; return ({ d6: 4, d8: 5, d10: 6, d12: 7 })[die] + w.con; }
   // what a level above the slice's own has added to the numbers a fight uses
   grown(id) { const w = this.who[id], P = this.L.proficiency; return { hp: (w.level - w.base) * this.hpPer(id), atk: P[w.level - 1] - P[w.base - 1], level: w.level }; }
+  // the named gains each has earned by their level (data/rules/levels.json each_their_own)
+  gains(id) { const w = this.who[id], own = ((this.L.each_their_own || {})[id] || {}).own || {}; return Object.entries(own).filter(([lv]) => w.level >= +lv).map(([, g]) => g.name); }
   award(total, ids) { const each = Math.floor(total / ids.length), ups = []; for (const id of ids) { const w = this.who[id]; if (!w) continue; w.xp += each; const nl = this.levelFor(w.xp); while (w.level < nl) { w.level++; ups.push({ id, level: w.level, hp: this.hpPer(id), learns: (this.ways[w.way].levels[String(w.level)] || []), own: ((this.L.each_their_own[id] || {}).own || {})[String(w.level)] || null, way: this.ways[w.way].name }); } }
     try { const s = {}; for (const id in this.who) s[id] = this.who[id].xp; localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { /* no store */ } return { total, each, ups }; }
   forget() { try { localStorage.removeItem(KEY); } catch (e) { /* none */ } for (const id in this.who) { const w = this.who[id]; w.level = w.base; w.xp = this.L.xp_for_level[w.base - 1]; } }

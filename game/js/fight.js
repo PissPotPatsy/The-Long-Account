@@ -14,7 +14,7 @@ export const FORMS = {
 };
 export class Fight {
   constructor(data, rng) {
-    this.data = data; this.form = FORMS[data.form] ? data.form : 'file'; this.rng = rng || Math.random; this.time = 0; this.events = []; this.over = null; this.waiting = null;
+    this.data = data; this.packBreaks = data.enemies.some((e) => e.breaks) ? (rng || Math.random)() < 0.75 : false; this.form = FORMS[data.form] ? data.form : 'file'; this.rng = rng || Math.random; this.time = 0; this.events = []; this.over = null; this.waiting = null;
     const mk = (u, side, i) => ({ ...u, side, rank: i, max: u.hp, gauge: side === 'party' ? 40 + 20 * i * 0 + 15 * (2 - i) : 10 + 25 * (2 - i), rate: 100 / (5.2 - 0.45 * mod(u.dex)), down: false, guard: false, braced: false, wind: null, held: false,
       counted: false, prone: false, shieldDown: 0, shieldBroken: false, slashed: false, flank: side === 'enemy' && u.kind === 'shield' ? 0 : -1, surprise: false, guardedTurns: 0 });
     this.party = data.party.map((u, i) => mk(u, 'party', i)); this.enemies = data.enemies.map((u, i) => mk(u, 'enemy', i));
@@ -32,6 +32,7 @@ export class Fight {
   inner() { const a = this.standing(); return this.form === 'ring' && a.length === 3 ? a[2] : null; }                   // the one inside the ring, while two stand round them
   setForm(f) { if (!FORMS[f] || f === this.form) return false; this.form = f; if (f === 'wall') for (const e of this.enemies) if (!e.down && e.flank === 1) { e.flank = 0; this.emit({ t: 'say', id: e.id, text: 'It finds no way round the wall, and comes back to the file.' }); } return true; }
   flanker() { return this.enemies.find((u) => !u.down && u.flank >= 2); }
+  has(u, gain) { return !!(u && u.gains && u.gains.includes(gain)); }          // a gain of level 4 or 5 (data/rules/levels.json, each_their_own)
   acOf(u, ignoreShield) { let a = u.ac; if (u.shield && !u.shieldBroken && !u.shieldDown && !ignoreShield) a += u.shield; if (u.guard) a += 2; return a; }
   attack(from, to, o = {}) {
     let adv = !!o.adv || to.prone || to.counted; const dis = !!o.dis;
@@ -39,9 +40,14 @@ export class Fight {
     const crit = r === 20, total = r + from.atk + (o.plus || 0), ac = this.acOf(to, o.ignoreShield);
     const hit = r !== 1 && (crit || total >= ac); let dmg = 0;
     if (hit) { dmg = this.roll(o.dmg || from.dmg, crit) + (o.extra ? this.roll(o.extra, crit) : 0); to.hp = Math.max(0, to.hp - dmg); }
+    if (hit && to.side === 'enemy') to.struck = true;
     if (to.counted) to.counted = false; if (to.prone && hit) to.prone = false;
     this.emit({ t: 'attack', from: from.id, to: to.id, act: o.act, name: o.name, roll: r, total, ac, hit, crit, dmg, adv });
     if (hit && to.hp === 0) { to.down = true; to.gauge = 0; to.wind = null; this.emit({ t: 'down', id: to.id }); }
+    // a pack that breaks (the lore's Greymaw: "most packs break off if one is badly hurt"): when one of it is down or
+    // badly hurt, the rest of it runs, and the fight is over. Whether this pack is one that breaks was settled at the start.
+    if (hit && to.side === 'enemy' && to.breaks && this.packBreaks && !this.broke && (to.down || to.hp <= to.max / 2)) { this.broke = true;
+      for (const e of this.enemies) if (e.breaks && !e.down) { e.down = true; e.fled = true; e.gauge = 0; this.emit({ t: 'flee', id: e.id, text: `${e.name} breaks off and runs.` }); } }
     return hit;
   }
   // what the player may choose for a hero whose gauge is full
@@ -74,13 +80,16 @@ export class Fight {
     if (actId.startsWith('form:')) { const k = actId.slice(5); if (!this.setForm(k)) return false; u.gauge = 0; this.emit({ t: 'form', id, form: k, text: u.name + ' calls ' + FORMS[k].name + '.' }); return true; }
     const point = this.form === 'wedge' && u === this.front() && this.standing().length > 1;                              // the shoulders Help the point
     if (actId === 'hold') { u.held = true; this.emit({ t: 'say', id, text: u.name + ' holds, ready.' }); return true; }
-    if (actId === 'thrust') { this.attack(u, t, { act: 'thrust', name: 'Thrust', adv: point, plus: this.data.passage && this.form === 'file' ? 2 : 0, extra: this.data.passage && this.form === 'file' ? [1, 4, 0] : null }); spend(); }
+    if (actId === 'thrust') { const o = { act: 'thrust', name: 'Thrust', adv: point, plus: this.data.passage && this.form === 'file' ? 2 : 0, extra: this.data.passage && this.form === 'file' ? [1, 4, 0] : null }; this.attack(u, t, o);
+      if (this.has(u, 'Two thrusts')) { const t2 = !t.down ? t : this.engaged(); if (t2 && !t2.down) this.attack(u, t2, { ...o, name: 'The second thrust' }); }      // Two thrusts (level 5)
+      spend(); }
     else if (actId === 'guard') { u.guard = true; this.emit({ t: 'say', id, text: 'Rafe sets his shield across the road.' }); spend(); }
     else if (actId === 'count') { t.counted = true; for (const e of this.enemies) if (!e.down) this.emit({ t: 'intent', id: e.id, text: this.intent(e) }); spend(); u.gauge = 35; }
     else if (actId === 'over') { this.attack(u, t, { act: 'over', name: 'Over the shoulder', adv: point, ignoreShield: true }); spend(); }
     else if (actId === 'hook') {
-      const hit = this.attack(u, t, { act: 'hook', name: 'Hook', adv: point, dmg: [1, 4, 0] });
+      const hit = this.attack(u, t, { act: 'hook', name: 'Hook', adv: point || (this.has(u, 'Old hand') && t.shield && t.struck), dmg: [1, 4, 0] });      // Old hand (level 4): a shield already struck is hooked with advantage
       if (hit && !t.down) { if (t.shield && !t.shieldBroken) { t.shieldDown = 2; this.emit({ t: 'say', id: t.id, text: 'The shield comes down.' }); } else { t.prone = true; t.gauge = Math.floor(t.gauge / 2); this.emit({ t: 'say', id: t.id, text: 'It goes down on one knee.' }); } }
+      if (hit && !t.down && this.has(u, 'Hook and strike')) this.attack(u, t, { act: 'over', name: 'Hook and strike', ignoreShield: true });      // level 5
       spend();
     }
     else if (actId === 'swing') { u.wind = t.id; u.gauge = 30; this.emit({ t: 'wind', id, to: t.id, text: 'Edda draws the maul back.' }); }
@@ -103,7 +112,8 @@ export class Fight {
     return e.slashed ? 'The chop, overhead.' : 'A slash, to open.';
   }
   enemyTurn(e) {
-    e.gauge = 0; if (e.shieldDown) e.shieldDown--; if (e.prone) { e.prone = false; this.emit({ t: 'say', id: e.id, text: 'It gets its feet under it.' }); return; }
+    e.gauge = 0; if (e.shieldDown) e.shieldDown--; if (e.pinned) { e.pinned = false; this.emit({ t: 'say', id: e.id, text: 'It tears itself off the stake.' }); return; }      // Driven home: it loses this turn
+    if (e.prone) { e.prone = false; this.emit({ t: 'say', id: e.id, text: 'It gets its feet under it.' }); return; }
     if (e.flank >= 0 && e.flank < 2 && this.form !== 'wall') { e.flank++; if (e.flank === 1) { this.emit({ t: 'flank', id: e.id, step: 1, text: 'The shield ork leaves the file and goes wide, north.' });
       // a call-out (new): the rearmost of those behind the front who is not winding up a blow sees it go and shouts. The front is busy with what is in front of him. Nobody free, a squall or a miasma: nobody calls it, and Edda's Call is the remedy. A thing called out is not a surprise when it arrives.
       const rear = this.standing().slice(1).filter((u) => !u.wind).slice(-1)[0]; if (rear && !this.called && !this.data.deaf && !this.data.blind) { this.called = true; this.emit({ t: 'callout', id: rear.id, about: e.id, seen: true }); } else if (!this.called) this.emit({ t: 'callout', id: null, about: e.id, seen: false }); } else { e.surprise = !this.called; this.emit({ t: 'flank', id: e.id, step: 2, text: e.surprise ? 'It is behind the rear rank.' : 'It comes round, and is met.' }); } return; }
@@ -113,8 +123,9 @@ export class Fight {
       target = this.form === 'ring' && A.length > 1 ? A[1] : A[A.length - 1]; o.adv = e.surprise && !guarded; e.surprise = false; }
     else { if (!all.includes(e)) { this.emit({ t: 'say', id: e.id, text: 'It shoves at the back of the file.', quiet: true }); e.gauge = 40; return; } target = this.form === 'wall' ? (A[all.indexOf(e)] || A[0]) : this.front(); }
     if (!target) return;
-    if (target.braced) { target.braced = false; const dmg = this.roll([2, 6, 3]); e.hp = Math.max(0, e.hp - dmg); this.emit({ t: 'stake', from: target.id, to: e.id, dmg }); if (e.hp === 0) { e.down = true; this.emit({ t: 'down', id: e.id }); } this.check(); return; }
-    const g = this.party.find((u) => u.guard && !u.down); if (g && g !== target) { this.emit({ t: 'say', id: g.id, text: 'Rafe takes it on the shield.', quiet: true }); target = g; }
+    if (target.braced) { target.braced = false; const dmg = this.roll([2, 6, 3]); e.hp = Math.max(0, e.hp - dmg); this.emit({ t: 'stake', from: target.id, to: e.id, dmg }); if (e.hp === 0) { e.down = true; this.emit({ t: 'down', id: e.id }); } else if (this.has(target, 'Driven home')) { e.pinned = true; this.emit({ t: 'say', id: e.id, text: 'It hangs on the stake.' }); } this.check(); return; }
+    const g = this.party.find((u) => u.guard && !u.down); if (g && g !== target && (this.form !== 'wall' || this.has(g, 'Board-wise'))) {      // the Guard covers the ranks behind; in the Wall they stand beside him, and only Board-wise (level 4) covers them
+      this.emit({ t: 'say', id: g.id, text: 'Rafe takes it on the shield.', quiet: true }); target = g; }
     if (target.guard) target.guardedTurns++; else target.guardedTurns = 0;
     this.attack(e, target, o); e.slashed = !e.slashed;
     if (target.wind && !target.down && this.events[this.events.length - 1].hit) { /* a hit does not stop the swing */ }
@@ -138,7 +149,9 @@ export class Fight {
       if (u.gauge < 100) { u.gauge = Math.min(100, u.gauge + u.rate * dt); if (u.cough && u.gauge > 30 && u.gauge < 95 && this.rng() < u.cough * dt) { u.gauge = Math.max(0, u.gauge - 30); this.emit({ t: 'cough', id: u.id, text: 'Merrick coughs, and loses his breath.' }); } }
       if (u.gauge >= 100) {
         if (u.side === 'enemy') { this.enemyTurn(u); if (this.over) return null; }
-        else if (u.wind) { const t = this.unit(u.wind), eng = this.engaged(), fl = this.flanker(); const tt = t && !t.down && (this.engagedAll().includes(t) || t === eng || t === fl) ? t : (eng || fl); u.wind = null; u.gauge = 0; if (tt) { const hit = this.attack(u, tt, { act: 'swing', name: 'The Long Swing', extra: [2, 6, 0] }); if (hit && tt.shield && !tt.shieldBroken) { tt.shieldBroken = true; this.emit({ t: 'say', id: tt.id, text: 'The shield splits.' }); } this.check(); if (this.over) return null; } }
+        else if (u.wind) { const t = this.unit(u.wind), eng = this.engaged(), fl = this.flanker(); const tt = t && !t.down && (this.engagedAll().includes(t) || t === eng || t === fl) ? t : (eng || fl); u.wind = null; u.gauge = 0; if (tt) { const hit = this.attack(u, tt, { act: 'swing', name: 'The Long Swing', extra: [2, 6, 0] }); if (hit && tt.shield && !tt.shieldBroken) { tt.shieldBroken = true; this.emit({ t: 'say', id: tt.id, text: 'The shield splits.' }); }
+          if (hit && tt.down && this.has(u, 'The follow-through')) { const nx = this.engagedAll().find((e) => !e.down) || this.engaged() || this.flanker(); if (nx) this.attack(u, nx, { act: 'swing', name: 'The follow-through', extra: [2, 6, 0] }); }      // level 5
+          this.check(); if (this.over) return null; } }
         else if (!u.held) { this.waiting = u.id; this.emit({ t: 'ready', id: u.id }); return u.id; }
       }
     }

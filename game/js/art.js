@@ -232,15 +232,77 @@ function fallPose(who, t) { const r = { ...stand(who, 0, true), crouch: 0, fall:
     { ...r, lean: 0.2, head: 0.7, hipN: 0.5, kneeN: 1.95, hipF: 0.25, kneeF: 1.9, shN: 0.0, elN: 0.05, shF: -0.05, elF: 0.1, wAng: 1.5 },
     { ...down, fall: 0.5, lean: -0.15, head: 0.2, hipN: 0.45, kneeN: 1.4, hipF: 0.2, kneeF: 1.2, shN: -0.3, shF: 0.3 }, { ...down, kneeN: 0.6 }, down], t); }
 
+
+// The Greymaw (lore/bestiary.md): wild dogs of hound stock gone rangy, 0.60 to 0.80 m at the shoulder, coats matted
+// grey by the ash, many with an old collar grown into the neck. Drawn on the same fine grid as the people (a coarse
+// unit is 3 cm), side on, facing the way it goes. Testers: they stalk head-low with the hackles up.
+const DOGR = { coat: ramp('#66645e', 0.03), belly: ramp('#7f7b73', 0.05), back: ramp('#4f4d49'), muzzle: ramp('#4a4845'), collar: ramp('#3b2d23'), tongue: ramp('#7e4644'), tooth: R.tooth, eye: '#c8a24a' };
+function dogFig(p) {
+  const W = 96, H = 88, g = new Fine(W, H), gy = H - 5, cx = 42 + (p.dx || 0), cr = p.crouch || 0, bob = p.bob || 0;
+  const S0 = [cx + 11, gy - 21.5 + cr + bob], H0 = [cx - 12, gy - 23.5 + cr * 0.8 + bob + (p.pitch || 0) * 6];
+  const fore = (S, a, b) => { const e = at(S, 9, a), w = at(e, 9, a - b * 0.9), paw = at(w, 3, a - b * 1.7 + 0.95); return { S, e, w, paw }; };
+  const hind = (Hp, a, b) => { const k = at(Hp, 9, a + 0.35 + b * 0.3), h = at(k, 10, a - 0.55 - b * 0.55), m = at(h, 6, a + 0.15 + b * 0.35), paw = [m[0] + 2.2, m[1] + 0.6]; return { Hp, k, h, m, paw }; };
+  let FN = fore(S0, p.aF, p.bF), FF = fore(S0, p.aFf, p.bFf), HN = hind(H0, p.aH, p.bH), HF = hind(H0, p.aHf, p.bHf);
+  const low = Math.max(FN.paw[1], FF.paw[1], HN.paw[1], HF.paw[1]), drop = (gy - 1) - low;          // the lowest paw stands on the ground
+  const sh = (q) => [q[0], q[1] + drop], S = sh(S0), Hp = sh(H0); FN = fore(S, p.aF, p.bF); FF = fore(S, p.aFf, p.bFf); HN = hind(Hp, p.aH, p.bH); HF = hind(Hp, p.aHf, p.bHf);
+  const C = DOGR.coat, Cd = darker(C), Cdd = darker(Cd);
+  const legF = (L, rmp) => { g.cap(L.S[0], L.S[1] + 2, 3.2, L.e[0], L.e[1], 2.2, rmp); g.cap(L.e[0], L.e[1], 1.9, L.w[0], L.w[1], 1.4, rmp); g.cap(L.w[0], L.w[1], 1.4, L.paw[0], L.paw[1], 1.5, rmp); g.ell(L.paw[0] + 0.6, L.paw[1] + 0.3, 1.9, 1.1, rmp); };
+  const legH = (L, rmp) => { g.cap(L.Hp[0], L.Hp[1], 5.2, L.k[0], L.k[1], 3.0, rmp); g.cap(L.k[0], L.k[1], 2.4, L.h[0], L.h[1], 1.5, rmp); g.cap(L.h[0], L.h[1], 1.4, L.m[0], L.m[1], 1.3, rmp); g.cap(L.m[0], L.m[1], 1.3, L.paw[0], L.paw[1], 1.4, rmp); g.ell(L.paw[0] + 0.3, L.paw[1] + 0.2, 1.8, 1.0, rmp); };
+  // the tail hangs low and swings; tucked when hurt
+  const ta = (p.tail || 0); let tp = [Hp[0] - 3.5, Hp[1] - 1.8], tr = 1.9; const tail = [tp];
+  for (let i = 0; i < 4; i++) { const a = -0.95 - ta * 0.9 + i * (0.2 - ta * 0.05) + Math.sin((p.wag || 0) + i * 0.7) * 0.1; tp = at(tp, 4.0, a); tail.push(tp); }
+  for (let i = 1; i < tail.length; i++) g.cap(tail[i - 1][0], tail[i - 1][1], tr, tail[i][0], tail[i][1], tr - 0.35, Cd), tr -= 0.35;
+  legH(HF, Cdd); legF(FF, Cdd);
+  // the body: a deep chest, ribs showing, a tucked waist, a narrow loin
+  const neckB = [S[0] + 2.5, S[1] - 4.5], hd = p.head || 0, Hb = [S[0] + 8.5 + hd * 1.5, S[1] - 11 + hd * 9 - (p.lift || 0)];
+  g.cap(S[0] - 1, S[1] + 1.5, 7.4, Hp[0] + 3, Hp[1] + 0.5, 5.0, C); g.ell(S[0] - 0.5, S[1] + 3.2 + (p.breath || 0) * 0.3, 6.6, 6.9, C); g.ell(Hp[0], Hp[1] + 0.2, 5.6, 6.0, C);
+  g.ell(S[0] - 1.2, S[1] + 6.5 + (p.breath || 0) * 0.3, 4.4, 3.2, DOGR.belly);
+  g.cap(S[0] - 2, S[1] - 3.6, 2.6, Hp[0] + 1, Hp[1] - 3.4, 2.4, DOGR.back);                                      // the darker saddle
+  for (let i = 0; i < 5; i++) g.hair(S[0] - 5 + i * 1.6, S[1] + 0.5, S[0] - 6 + i * 1.6, S[1] + 6.5, C[1]);                    // ribs under the coat
+  g.hair(S[0] + 3, S[1] + 9, Hp[0] + 6, Hp[1] + 3.2, Cd[0]);                                                                   // the tucked belly line
+  // neck and head: a long hound skull, a long muzzle, folded ears
+  g.cap(neckB[0], neckB[1] + 2, 4.6, Hb[0] - 1.5, Hb[1] + 1.5, 3.4, C);
+  { const d = dirOf(neckB, Hb), n = [d[1], -d[0]], m = [neckB[0] + (Hb[0] - neckB[0]) * 0.55, neckB[1] + (Hb[1] - neckB[1]) * 0.55];        // the old collar, grown in
+    if (p.collar !== false) { g.l2(m[0] - n[0] * 3.6, m[1] - n[1] * 3.6, m[0] + n[0] * 3.4, m[1] + n[1] * 3.4, DOGR.collar[1], true); g.hair(m[0] - n[0] * 3.4 + d[0], m[1] - n[1] * 3.4 + d[1], m[0] + n[0] * 3.2 + d[0], m[1] + n[1] * 3.2 + d[1], DOGR.collar[0]); g.ell(m[0] + n[0] * 3.3 + d[0] * 0.4, m[1] + n[1] * 3.3 + 0.8, 0.9, 0.9, R.iron);
+      for (let i = 0; i < 6; i++) g.hair(m[0] - n[0] * (3 - i) - d[0] * 1.2, m[1] - n[1] * (3 - i) - d[1] * 1.2, m[0] - n[0] * (3 - i) + d[0] * 0.4, m[1] - n[1] * (3 - i) + d[1] * 0.4, C[i % 2 ? 3 : 1]); } }
+  const jaw = p.jaw || 0, mA = 0.18 + hd * 0.5, tip = [Hb[0] + 9 * Math.cos(mA), Hb[1] + 9 * Math.sin(mA) + 1.2];
+  g.ell(Hb[0], Hb[1], 4.4, 3.7, C);
+  if (jaw > 0.05) { const ja = mA + jaw * 0.55, jt = [Hb[0] + 1 + 8 * Math.cos(ja), Hb[1] + 2.6 + 8 * Math.sin(ja)]; g.cap(Hb[0] + 1, Hb[1] + 2.4, 1.8, jt[0], jt[1], 1.0, DOGR.muzzle); g.cap(Hb[0] + 2, Hb[1] + 2.3, 1.2, jt[0] - 1.5, jt[1] - 0.8, 0.7, DOGR.tongue);
+    for (let i = 1; i < 5; i++) { const q = i / 5; g.dot(Hb[0] + 2 + (jt[0] - Hb[0] - 2) * q, Hb[1] + 1.5 + (jt[1] - Hb[1] - 1.5) * q, DOGR.tooth[3]); } }
+  g.cap(Hb[0] + 1.5, Hb[1] + 0.4, 2.9, tip[0], tip[1], 1.6, C); g.cap(Hb[0] + 3, Hb[1] + 1.8, 1.8, tip[0] - 0.5, tip[1] + 0.6, 1.1, DOGR.muzzle);
+  if (jaw > 0.05) for (let i = 1; i < 5; i++) { const q = i / 5; g.dot(Hb[0] + 2.5 + (tip[0] - Hb[0] - 2.5) * q, Hb[1] + 2.4 + (tip[1] - Hb[1] - 1.8) * q, DOGR.tooth[3]); }
+  g.ell(tip[0] + 0.3, tip[1] - 0.2, 1.1, 0.9, ['#0e0e10', '#141416', '#1d1d20', '#2c2c30', '#45454a']);                     // the nose
+  g.dot(Hb[0] + 2.2, Hb[1] - 1, '#0c0c0e'); g.dot(Hb[0] + 2.7, Hb[1] - 1, DOGR.eye); g.hair(Hb[0] + 1.4, Hb[1] - 1.7, Hb[0] + 3, Hb[1] - 1.9, C[0]);     // the eye, under a heavy brow
+  { const e = p.ear || 0, b0 = [Hb[0] - 1.6, Hb[1] - 3.2]; g.poly([[b0[0] - 1.6, b0[1] + 0.6], [b0[0] + 1.8, b0[1] - 0.2], [b0[0] - 2.6 - e * 0.5, b0[1] - 3.2 + e * 1.8]], Cd); g.hair(b0[0] - 1, b0[1], b0[0] - 2.2 - e * 0.5, b0[1] - 2.6 + e * 1.6, C[0]); }
+  legH(HN, C); legF(FN, C);
+  // the coat: matted, the ash in it; hackles up along the spine when it is stalking
+  let q = 17; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 150; i++) { const t = r(), x = Hp[0] - 4 + (S[0] + 4 - (Hp[0] - 4)) * t, y = Hp[1] - 4 + (S[1] - Hp[1]) * t + r() * 13; g.hair(x, y, x - 1.2 - r(), y + 1.4 + r(), r() < 0.5 ? C[1] : r() < 0.6 ? C[3] : '#9c9890'); }
+  if (p.hackle) for (let i = 0; i < 16; i++) { const t = 0.35 + i / 15 * 0.65, x = Hp[0] + (S[0] - Hp[0]) * t + (i % 3) * 0.3, y = Hp[1] - 5.2 + (S[1] - 6.8 - (Hp[1] - 5.2)) * t, h = (0.6 + ((i * 7) % 5) / 6) * p.hackle * Math.sin(t * Math.PI); g.hair(x, y + 0.6, x - 0.7, y - h, i % 3 ? DOGR.back[1] : C[3], true); }
+  for (const L of [FN, HN]) { g.ink(L.paw[0] + 1.8, L.paw[1] + 0.6, '#0e0e10'); g.ink(L.paw[0] + 1.2, L.paw[1] + 0.8, '#0e0e10'); }
+  return g;
+}
+const DOGBASE = { aF: 0.05, bF: 0, aFf: -0.08, bFf: 0, aH: 0, bH: 0, aHf: 0.1, bHf: 0, crouch: 0, bob: 0, head: 0, lift: 0, jaw: 0, tail: 0, wag: 0, ear: 0, hackle: 0, breath: 0, dx: 0, pitch: 0 };
+function dogStand(t, ready) { const b = Math.sin(t * Math.PI * 2); return { ...DOGBASE, breath: b, bob: b * 0.25, head: ready ? 0.45 + b * 0.03 : 0.05 + Math.max(0, Math.sin(t * Math.PI * 4)) * 0.05, tail: ready ? -0.15 : 0.05, wag: t * 6, ear: ready ? 1 : 0, hackle: ready ? 1 : 0, crouch: ready ? 2.2 : 0, aF: ready ? 0.12 : 0.05, aH: ready ? 0.18 : 0 }; }
+function dogWalk(t) { const L = (ph) => { const a = (t + ph) * Math.PI * 2; return [0.48 * Math.sin(a), Math.max(0, Math.cos(a)) * 1.05]; }; const [aH, bH] = L(0), [aF, bF] = L(0.25), [aHf, bHf] = L(0.5), [aFf, bFf] = L(0.75);
+  return { ...DOGBASE, aF, bF, aFf, bFf, aH, bH, aHf, bHf, bob: -Math.abs(Math.sin(t * Math.PI * 4)) * 0.6, head: 0.3 + Math.sin(t * Math.PI * 4) * 0.04, tail: -0.05, wag: t * 4, ear: 0.6, hackle: 0.5, crouch: 0.8 }; }
+function dogAttack(t) { const r = dogStand(0, true);
+  return between([r, { ...r, crouch: 4.5, aF: -0.25, aH: 0.5, bH: 0.3, head: 0.55, ear: 1.4 }, { ...r, dx: 6, crouch: -0.5, aF: 0.95, bF: 0.35, aFf: 0.75, aH: -0.7, aHf: -0.55, head: -0.15, lift: 1.5, jaw: 1, pitch: -0.15 },
+    { ...r, dx: 8.5, crouch: 0.5, aF: 0.65, aFf: 0.5, aH: -0.45, aHf: -0.35, head: 0.15, jaw: 0.25 }, { ...r, dx: 7.5, head: 0.35, jaw: 0.25, aF: 0.4, aH: -0.2 }, r], t); }
+function dogHurt(t) { const r = dogStand(0, true);
+  return between([r, { ...r, dx: -3.5, crouch: 3.5, head: -0.45, lift: 2, jaw: 0.7, tail: -0.75, aH: 0.35, bH: 0.4, aF: -0.2, ear: 2 }, { ...r, dx: -2.5, crouch: 2.5, head: 0.15, tail: -0.5 }, { ...r, dx: -0.8 }, r], t); }
+function dogFall(t) { const r = dogStand(0, true), down = { ...r, crouch: 0, aF: 1.35, bF: 0.1, aFf: 1.2, bFf: 0.2, aH: 1.15, bH: 0.1, aHf: 1.0, bHf: 0.2, head: 0.85, jaw: 0.15, tail: 0.6, hackle: 0, ear: 0, breath: 0 };
+  return between([r, { ...r, dx: -2, head: -0.5, lift: 2, jaw: 0.8, tail: -0.6, ear: 2 }, { ...r, crouch: 7, aF: 0.5, bF: 1.3, aFf: 0.45, bFf: 1.2, aH: 0.7, bH: 1.1, aHf: 0.6, bHf: 1.0, head: 0.6, jaw: 0.3, tail: -0.3 }, { ...down, aF: 1.0, aH: 0.9 }, down, down], t); }
+
 // one strip per figure. ANIM gives [first frame, count] for each movement.
 export const ANIM = { idle: [0, 16], ready: [16, 16], walk: [32, 22], attack: [54, 20], hurt: [74, 18], fall: [92, 24] }, FRAMES = 116, SHEET_COLS = 16, SHEET_ROWS = 8;
 export function sheet(kind) {
-  const isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = isOrk ? 224 : 192, fh = isOrk ? 200 : 176;
+  const isDog = kind === 'greymaw', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = isOrk ? 224 : 192, fh = isOrk ? 200 : 176;
   const c = document.createElement('canvas'); c.width = fw * SHEET_COLS; c.height = fh * SHEET_ROWS; const ctx = c.getContext('2d');
-  const draw = (p) => isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
+  const draw = (p) => isDog ? dogFig(p) : isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
   const put = (i, p) => { const g = draw(p); g.softOutline(); g.blit(ctx, (i % SHEET_COLS) * fw, Math.floor(i / SHEET_COLS) * fh); };
   for (const [name, [s, n]] of Object.entries(ANIM)) for (let i = 0; i < n; i++) { const t = name === 'idle' || name === 'ready' || name === 'walk' ? i / n : i / (n - 1);
-    put(s + i, name === 'idle' ? stand(who, t, false) : name === 'ready' ? stand(who, t, true) : name === 'walk' ? walkPose(who, t) : name === 'attack' ? attackPose(who, t) : name === 'hurt' ? hurtPose(who, t) : fallPose(who, t)); }
+    put(s + i, isDog ? (name === 'idle' ? dogStand(t, false) : name === 'ready' ? dogStand(t, true) : name === 'walk' ? dogWalk(t) : name === 'attack' ? dogAttack(t) : name === 'hurt' ? dogHurt(t) : dogFall(t)) : name === 'idle' ? stand(who, t, false) : name === 'ready' ? stand(who, t, true) : name === 'walk' ? walkPose(who, t) : name === 'attack' ? attackPose(who, t) : name === 'hurt' ? hurtPose(who, t) : fallPose(who, t)); }
   FOLK = null; return { canvas: c, fw, fh, n: FRAMES };
 }
 

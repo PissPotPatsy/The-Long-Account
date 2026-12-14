@@ -1,6 +1,6 @@
 # Joint acts
 
-The names, who uses them and what each is are the novel's (approved, O31). What each does in the open rules' terms is new, not ruled on. A joint act is learned by the people who will do it together, at a fire, from someone who knows it.
+The names, who uses them and what each is are the novel's (approved, O31). What each does in the open rules' terms is new to this game, approved by the owner (O39). A joint act is learned by the people who will do it together, at a fire, from someone who knows it.
 
 | Act | Who | What it is (the novel) | Needs | Costs | What it does | Taught | Footing |
 |---|---|---|---|---|---|---|---|

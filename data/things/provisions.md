@@ -1,6 +1,6 @@
 # Food, drink, physic and what is made from what
 
-New work, not ruled on. Each line that the bestiary or the lore gives is marked with where it stands. Rules are in the terms of D4 (rest, cold, light and dread) and the open rules' rations.
+New work, approved by the owner (O39). Each line that the bestiary or the lore gives is marked with where it stands. Rules are in the terms of D4 (rest, cold, light and dread) and the open rules' rations.
 
 ## Food
 

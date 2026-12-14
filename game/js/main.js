@@ -182,7 +182,7 @@ function playEvent(e) {
   layout();
 }
 function startFight() {
-  mode = 'fight'; dest = null; if (talk) talk.call('start', { who: 'rafe', tag: 'passage', every: 0 }); for (const f of Object.values(figs)) f.ready = true; for (const f of Object.values(party)) f.speed = 2.3; for (const o of Object.values(orks)) o.home = -1; fight = new Fight({ ...data, form, party: data.party.map((u) => { const g = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + g.hp, atk: u.atk + g.atk }; }) }, makeRng(seed++)); fight.fx = Math.min(party.rafe.pos.x + 1, WALL_X - 7.5); take(); layout();
+  mode = 'fight'; dest = null; if (talk) talk.call('start', { who: 'rafe', tag: 'passage', every: 0 }); for (const f of Object.values(figs)) f.ready = true; for (const f of Object.values(party)) f.speed = 2.3; for (const o of Object.values(orks)) o.home = -1; fight = new Fight({ ...data, form, party: data.party.map((u) => { const g = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + g.hp, atk: u.atk + g.atk, gains: levels ? levels.gains(u.id) : [] }; }) }, makeRng(seed++)); fight.fx = Math.min(party.rafe.pos.x + 1, WALL_X - 7.5); take(); layout();
   drawForms(); $('hint').hidden = true; say('The den has gone quiet. Then they come out of the gap.', 'enemy'); document.body.classList.add('fighting');
 }
 function endFight(e) {

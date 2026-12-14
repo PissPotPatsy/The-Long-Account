@@ -1,6 +1,6 @@
 # Rules blocks for every kind and band
 
-Built by `tools/gen_kinds.js` from `kinds.src.txt` and `data/bands.json`. 91 kinds (46 that fight, the rest signs and hazards) and 14 bands. The kinds, tiers and counters are the lore's. Each footing is a creature of the open rules (SRD 5.1) used for its numbers only; the creature keeps the bestiary's own look and ways. Numbers were written from memory of the SRD 5.1 and are not yet checked line by line. New, not ruled on.
+Built by `tools/gen_kinds.js` from `kinds.src.txt` and `data/bands.json`. 91 kinds (46 that fight, the rest signs and hazards) and 14 bands. The kinds, tiers and counters are the lore's. Each footing is a creature of the open rules (SRD 5.1) used for its numbers only; the creature keeps the bestiary's own look and ways. Numbers were written from memory of the SRD 5.1 and are not yet checked line by line. New to this game, approved by the owner (O39).
 
 **What the orks fled** has no block. That door stays shut.
 
