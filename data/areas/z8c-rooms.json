@@ -1,0 +1,781 @@
+{
+ "zone": "z8c",
+ "plans": [
+  {
+   "id": "sephar",
+   "name": "Sephar's temples and the Garden of Hours",
+   "rooms": 4
+  },
+  {
+   "id": "site-z8c-6",
+   "name": "The Glass-Carriers’ Path",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8c-11",
+   "name": "The Embassy Quay",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8c-18",
+   "name": "The Flood Stair",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8c-21",
+   "name": "The Sand Temple",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8c-24",
+   "name": "The Disc Foundry",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8c-27",
+   "name": "The Six Slips",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8c-29",
+   "name": "The Shadow Stones",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8c-31",
+   "name": "The Stranded Barge",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8c-33",
+   "name": "The Monitor Pit",
+   "rooms": 3
+  }
+ ],
+ "sheets": [
+  {
+   "id": "sephar-1",
+   "plan": "sephar",
+   "planName": "Sephar's temples and the Garden of Hours",
+   "room": "1",
+   "name": "The Garden of Hours",
+   "zone": "z8c",
+   "light": "a walled garden of sundials and shadow-courts, at the Throne's seat",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the Guest's room: his chair",
+    "the south room, behind it"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Guest, who lives here as surety for the Debt of Light",
+     "where": "the Garden of Hours",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "sephar-2",
+   "zone": "z8c",
+   "name": "The sanctuary",
+   "light": "a sanctuary on a mound, under a bronze sun-disc",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the sanctuary",
+    "a smoked-glass sighting-house on its roof",
+    "see the sheet \"Sephar's temples and the Garden of Hours\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "temple law, for a northerner carrying cold light",
+     "when": "always"
+    }
+   ],
+   "plan": "sephar",
+   "planName": "Sephar's temples and the Garden of Hours",
+   "room": "2",
+   "same_as": "z8c-12"
+  },
+  {
+   "id": "sephar-3",
+   "plan": "sephar",
+   "planName": "Sephar's temples and the Garden of Hours",
+   "room": "3",
+   "name": "The crypt",
+   "zone": "z8c",
+   "light": "dark: a crypt where the temple's brick meets grey fitted stone",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "none: the crypt goes to its walled passage and no further"
+   ],
+   "finds": [
+    {
+     "what": "the join, where brick meets grey fitted stone",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "sephar-4",
+   "plan": "sephar",
+   "planName": "Sephar's temples and the Garden of Hours",
+   "room": "4",
+   "name": "The walled passage",
+   "zone": "z8c",
+   "light": "dark: a walled-up passage with a sun-disc pressed into the mortar",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "none: walled by Sepharine masons, and not opened"
+   ],
+   "finds": [
+    {
+     "what": "the sun-disc pressed into the mortar",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-6-1",
+   "plan": "site-z8c-6",
+   "planName": "The Glass-Carriers’ Path",
+   "room": "1",
+   "name": "The canal",
+   "zone": "z8c",
+   "light": "a low canal, between Qesh and Marrah",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ditch-monitors",
+     "when": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "site-z8c-6-2",
+   "zone": "z8c",
+   "name": "The bank path",
+   "light": "an empty path beside a low canal",
+   "sound": "none",
+   "smell": "canal mud",
+   "use": [
+    "the path: the canal bank between Qesh and Marrah",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ditch-monitors",
+     "when": "dawn"
+    }
+   ],
+   "plan": "site-z8c-6",
+   "planName": "The Glass-Carriers’ Path",
+   "room": "2",
+   "same_as": "z8c-6"
+  },
+  {
+   "id": "site-z8c-6-3",
+   "plan": "site-z8c-6",
+   "planName": "The Glass-Carriers’ Path",
+   "room": "3",
+   "name": "The two ends",
+   "zone": "z8c",
+   "light": "a temple at each end",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the two ends: Qesh at one, Marrah at the other"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-11-1",
+   "zone": "z8c",
+   "name": "The quay",
+   "light": "an empty quay, swept",
+   "sound": "the river",
+   "smell": "river mud",
+   "use": [
+    "the quay: six mooring rings, each with a lamp-bracket",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z8c-11",
+   "planName": "The Embassy Quay",
+   "room": "1",
+   "same_as": "z8c-11"
+  },
+  {
+   "id": "site-z8c-11-2",
+   "plan": "site-z8c-11",
+   "planName": "The Embassy Quay",
+   "room": "2",
+   "name": "The six mooring rings",
+   "zone": "z8c",
+   "light": "six mooring rings",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the rings: one for each ship of the Embassy of Lamps, which sailed north in S.9"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-11-3",
+   "plan": "site-z8c-11",
+   "planName": "The Embassy Quay",
+   "room": "3",
+   "name": "The lamp-brackets",
+   "zone": "z8c",
+   "light": "a lamp-bracket beside each ring",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the brackets: lamps are still lit on them on that day each year"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-18-1",
+   "plan": "site-z8c-18",
+   "planName": "The Flood Stair",
+   "room": "1",
+   "name": "The gauge-house",
+   "zone": "z8c",
+   "light": "one whitewashed room with a book-rest",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the gauge-house",
+    "the book-rest"
+   ],
+   "finds": [
+    {
+     "what": "the flood book, in a hand that changes every generation",
+     "dc": 12,
+     "how": "ask the gauge-keeper"
+    }
+   ],
+   "who": [
+    {
+     "who": "Ibbet, gauge-keeper, about fifty",
+     "where": "the Flood Stair",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-18-2",
+   "plan": "site-z8c-18",
+   "planName": "The Flood Stair",
+   "room": "2",
+   "name": "The stair",
+   "zone": "z8c",
+   "light": "ninety steps round four walls, each with its high-water line and year",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the stair"
+   ],
+   "finds": [
+    {
+     "what": "that above a certain step the lines are near the top, and below it every line is lower than the one before",
+     "dc": 12,
+     "how": "read the lines going down"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-18-3",
+   "plan": "site-z8c-18",
+   "planName": "The Flood Stair",
+   "room": "3",
+   "name": "The bottom step",
+   "zone": "z8c",
+   "light": "the lowest step, under a hand of water",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the bottom step"
+   ],
+   "finds": [
+    {
+     "what": "a line cut on it for a year that has not come yet, lower than any",
+     "dc": 15,
+     "how": "feel under the water",
+     "note": "nobody admits to cutting it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-21-1",
+   "plan": "site-z8c-21",
+   "planName": "The Sand Temple",
+   "room": "1",
+   "name": "The dune",
+   "zone": "z8c",
+   "light": "a slope of sand up to the second step",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the dune"
+   ],
+   "finds": [
+    {
+     "what": "potsherds",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-21-2",
+   "plan": "site-z8c-21",
+   "planName": "The Sand Temple",
+   "room": "2",
+   "name": "The upper steps",
+   "zone": "z8c",
+   "light": "three steps clear of the sand, a doorway on the third",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the doorway"
+   ],
+   "finds": [
+    {
+     "what": "a chamber with its walls painted in columns of noon readings, year after year",
+     "dc": 10,
+     "how": "go in"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-21-3",
+   "plan": "site-z8c-21",
+   "planName": "The Sand Temple",
+   "room": "3",
+   "name": "The last column",
+   "zone": "z8c",
+   "light": "the last wall, where the readings stop partway down",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the last column"
+   ],
+   "finds": [
+    {
+     "what": "that they stop generations before the Dim",
+     "dc": 15,
+     "how": "read the years"
+    },
+    {
+     "what": "that in the final years written the figures were already falling",
+     "dc": 15,
+     "how": "read the figures"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-24-1",
+   "plan": "site-z8c-24",
+   "planName": "The Disc Foundry",
+   "room": "1",
+   "name": "The gate",
+   "zone": "z8c",
+   "light": "a gate of palm planks, sealed with a temple seal in clay",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the gate: sealed"
+   ],
+   "finds": [
+    {
+     "what": "that the seal is whole",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-24-2",
+   "plan": "site-z8c-24",
+   "planName": "The Disc Foundry",
+   "room": "2",
+   "name": "The pit",
+   "zone": "z8c",
+   "light": "a round pit a disc's width across, with the mould still in it",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the pit"
+   ],
+   "finds": [
+    {
+     "what": "that the mould is for a disc larger than any on a roof",
+     "dc": 12,
+     "how": "measure it by eye"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-24-3",
+   "plan": "site-z8c-24",
+   "planName": "The Disc Foundry",
+   "room": "3",
+   "name": "The fallen disc",
+   "zone": "z8c",
+   "light": "a disc twice a man's height, lying face down",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the disc: its face cannot be seen without turning it",
+    "the foundrymen sealed the yard the day they cast it, and the temples have never sent for it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-27-1",
+   "plan": "site-z8c-27",
+   "planName": "The Six Slips",
+   "room": "1",
+   "name": "The bank road",
+   "zone": "z8c",
+   "light": "a paved road along the bank from the Embassy Quay",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the road"
+   ],
+   "finds": [
+    {
+     "what": "offerings of oil, in sealed jars",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-27-2",
+   "plan": "site-z8c-27",
+   "planName": "The Six Slips",
+   "room": "2",
+   "name": "The slips",
+   "zone": "z8c",
+   "light": "six slipways, their timbers greased as if a hull were due",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the slips"
+   ],
+   "finds": [
+    {
+     "what": "a ship's name on a board at each",
+     "dc": 10,
+     "how": "read the boards"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-27-3",
+   "plan": "site-z8c-27",
+   "planName": "The Six Slips",
+   "room": "3",
+   "name": "The sixth lamp",
+   "zone": "z8c",
+   "light": "five lamps burning; the sixth post has a lamp that is trimmed, filled and never lit",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the sixth lamp: the tender will not say why"
+   ],
+   "finds": [
+    {
+     "what": "that the sixth ship's board has been turned to face the wall",
+     "dc": 12,
+     "how": "look behind the post"
+    }
+   ],
+   "who": [
+    {
+     "who": "Halu, lamp-tender, about thirty",
+     "where": "the Six Slips",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-29-1",
+   "plan": "site-z8c-29",
+   "planName": "The Shadow Stones",
+   "room": "1",
+   "name": "The first pillar",
+   "zone": "z8c",
+   "light": "a pillar a man's height, with a pavement of nine slabs",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the first pillar"
+   ],
+   "finds": [
+    {
+     "what": "noon lines scratched on the slabs, one for each season",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-29-2",
+   "plan": "site-z8c-29",
+   "planName": "The Shadow Stones",
+   "room": "2",
+   "name": "The line",
+   "zone": "z8c",
+   "light": "nine pillars, each taller than the last",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the line: their noon shadows should touch the same scratched line on the same day, and they did"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "dune-threads, between the pillars",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "site-z8c-29-3",
+   "plan": "site-z8c-29",
+   "planName": "The Shadow Stones",
+   "room": "3",
+   "name": "The newest scratches",
+   "zone": "z8c",
+   "light": "on every pavement, a second set of lines beside the old, sharper",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the newest scratches"
+   ],
+   "finds": [
+    {
+     "what": "that the shadows fall short of the old lines now",
+     "dc": 12,
+     "how": "come at noon"
+    },
+    {
+     "what": "that somebody has been marking by how much, each year since S.1",
+     "dc": 15,
+     "how": "count the new lines"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-31-1",
+   "plan": "site-z8c-31",
+   "planName": "The Stranded Barge",
+   "room": "1",
+   "name": "The dry canal",
+   "zone": "z8c",
+   "light": "a canal bed of cracked mud between brick banks",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the canal bed"
+   ],
+   "finds": [
+    {
+     "what": "a barge pole",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "footprints, baked hard",
+     "dc": 12,
+     "how": "look at the mud"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-31-2",
+   "plan": "site-z8c-31",
+   "planName": "The Stranded Barge",
+   "room": "2",
+   "name": "The barge",
+   "zone": "z8c",
+   "light": "forty feet of hull, sound, its steering oar shipped",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the barge"
+   ],
+   "finds": [
+    {
+     "what": "crates of smoked glass in sheets, packed in chaff",
+     "dc": 10,
+     "how": "look in the hold"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-31-3",
+   "plan": "site-z8c-31",
+   "planName": "The Stranded Barge",
+   "room": "3",
+   "name": "The last crate",
+   "zone": "z8c",
+   "light": "one crate, marked for Marrah with Qesh's seal over it",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the last crate"
+   ],
+   "finds": [
+    {
+     "what": "glass smoked far darker than the rest",
+     "dc": 12,
+     "how": "open the crate"
+    },
+    {
+     "what": "that a reading taken through it would come out as the old registers say it should",
+     "dc": 15,
+     "how": "know the registers",
+     "note": "which temple ordered it is not said"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-33-1",
+   "plan": "site-z8c-33",
+   "planName": "The Monitor Pit",
+   "room": "1",
+   "name": "The rim",
+   "zone": "z8c",
+   "light": "a parapet round the tank, with a gate at the stair",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the gate",
+    "a rack of long hooked poles"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8c-33-2",
+   "plan": "site-z8c-33",
+   "planName": "The Monitor Pit",
+   "room": "2",
+   "name": "The water",
+   "zone": "z8c",
+   "light": "green water with ledges at three heights",
+   "sound": "as the zone",
+   "smell": "green water",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ditch-monitors on every ledge, the largest as long as a boat",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z8c-33-3",
+   "plan": "site-z8c-33",
+   "planName": "The Monitor Pit",
+   "room": "3",
+   "name": "The feeding platform",
+   "zone": "z8c",
+   "light": "a platform over the deep end, with a ring set in it",
+   "sound": "as the zone",
+   "smell": "green water",
+   "use": [
+    "the platform",
+    "the ring"
+   ],
+   "finds": [
+    {
+     "what": "that the ring is worn bright on one side, as by a rope let down often: the temple fed them",
+     "dc": 12,
+     "how": "look at the ring",
+     "note": "why a house of the Day keeps beasts of the ditch is not explained"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ditch-monitors",
+     "when": "always"
+    }
+   ]
+  }
+ ]
+}

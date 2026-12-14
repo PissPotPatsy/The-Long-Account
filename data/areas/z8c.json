@@ -1,0 +1,971 @@
+{
+ "zone": "z8c",
+ "name": "Z8c · Sephar and the Garden of Hours",
+ "sheets": [
+  {
+   "id": "z8c-1",
+   "zone": "z8c",
+   "n": 1,
+   "name": "The river: from the sea (S3)",
+   "kind": "Threshold",
+   "cell": [
+    760,
+    10
+   ],
+   "light": "where the sea meets the great river",
+   "sound": "the river",
+   "smell": "river mud",
+   "use": [
+    "the threshold: the sea leg (S3) ends here"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-2",
+   "zone": "z8c",
+   "n": 2,
+   "name": "The river's mouth landing, a sun-disc on its post",
+   "kind": "Wayside",
+   "cell": [
+    760,
+    150
+   ],
+   "light": "a landing at the river's mouth, a bronze sun-disc on its post",
+   "sound": "the river",
+   "smell": "river mud",
+   "use": [
+    "the landing",
+    "the disc is the first sign of whose country this is"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "temple servants",
+     "where": "the landing",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8c-3",
+   "zone": "z8c",
+   "n": 3,
+   "name": "A canal low and stinking, the flood failed",
+   "kind": "Wayside",
+   "cell": [
+    760,
+    290
+   ],
+   "light": "a canal lying low",
+   "sound": "none",
+   "smell": "stinking mud",
+   "use": [
+    "none: the flood has failed"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-4",
+   "zone": "z8c",
+   "n": 4,
+   "name": "Ditch-monitors on the canals at dawn",
+   "kind": "Hunting ground",
+   "cell": [
+    760,
+    430
+   ],
+   "light": "the canal banks at first light",
+   "sound": "none",
+   "smell": "canal mud",
+   "use": [
+    "the banks: move at dawn, before the sun warms them"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ditch-monitors, slow until the sun warms them",
+     "when": "day"
+    }
+   ]
+  },
+  {
+   "id": "z8c-5",
+   "zone": "z8c",
+   "n": 5,
+   "name": "The temple at Qesh and its smoked-glass house",
+   "kind": "Atlas place",
+   "cell": [
+    500,
+    560
+   ],
+   "light": "a stepped temple with a smoked-glass sighting-house on its roof",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the temple at Qesh",
+    "its sighting-house"
+   ],
+   "finds": [
+    {
+     "what": "its register of noon light, measured through smoked glass on every clear day since S.1",
+     "dc": 12,
+     "how": "ask a register-priest"
+    },
+    {
+     "what": "that the register shows slow brightening since S.24",
+     "dc": 15,
+     "how": "read the register"
+    }
+   ],
+   "who": [
+    {
+     "who": "Yaresh, a register-priest of Qesh, about forty",
+     "where": "the temple at Qesh",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "temple law, for a northerner carrying cold light",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8c-6",
+   "zone": "z8c",
+   "n": 6,
+   "name": "The Glass-Carriers' Path",
+   "kind": "Place",
+   "cell": [
+    760,
+    560
+   ],
+   "light": "an empty path beside a low canal",
+   "sound": "none",
+   "smell": "canal mud",
+   "use": [
+    "the path: the canal bank between Qesh and Marrah",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ditch-monitors",
+     "when": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "z8c-7",
+   "zone": "z8c",
+   "n": 7,
+   "name": "The temple at Marrah",
+   "kind": "Atlas place",
+   "cell": [
+    1020,
+    560
+   ],
+   "light": "a stepped temple, like Qesh's",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the temple at Marrah",
+    "its sighting-house"
+   ],
+   "finds": [
+    {
+     "what": "its register of noon light, which shows no brightening",
+     "dc": 15,
+     "how": "read the register"
+    }
+   ],
+   "who": [
+    {
+     "who": "Oshet, a register-priest of Marrah, about sixty",
+     "where": "the temple at Marrah",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "temple law, for a northerner carrying cold light",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8c-8",
+   "zone": "z8c",
+   "n": 8,
+   "name": "A sighting-house on a temple roof",
+   "kind": "Wayside",
+   "cell": [
+    640,
+    560
+   ],
+   "light": "a smoked-glass sighting-house on a temple roof",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the sighting-house: every temple roof has one"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "a priest",
+     "where": "the sighting-house",
+     "when": "noon"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8c-9",
+   "zone": "z8c",
+   "n": 9,
+   "name": "A ditch-monitor in a house's doorway",
+   "kind": "Hunting ground",
+   "cell": [
+    900,
+    560
+   ],
+   "light": "a mud-brick house with a ditch-monitor lying in its doorway",
+   "sound": "none",
+   "smell": "canal mud",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "one ditch-monitor, which has lost its fear of the living",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8c-10",
+   "zone": "z8c",
+   "n": 10,
+   "name": "The Garden of Hours, where the Guest lives",
+   "kind": "Great complex",
+   "cell": [
+    760,
+    760
+   ],
+   "light": "a walled garden of sundials and shadow-courts",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the Garden of Hours",
+    "see the sheet \"Sephar's temples and the Garden of Hours\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Guest, who lives here as surety for the Debt of Light",
+     "where": "the Garden of Hours",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8c-11",
+   "zone": "z8c",
+   "n": 11,
+   "name": "The Embassy Quay",
+   "kind": "Place",
+   "cell": [
+    640,
+    900
+   ],
+   "light": "an empty quay, swept",
+   "sound": "the river",
+   "smell": "river mud",
+   "use": [
+    "the quay: six mooring rings, each with a lamp-bracket",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-12",
+   "zone": "z8c",
+   "n": 12,
+   "name": "The oldest temple: the sanctuary on its mound",
+   "kind": "Atlas place",
+   "cell": [
+    760,
+    1000
+   ],
+   "light": "a sanctuary on a mound, under a bronze sun-disc",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the sanctuary",
+    "a smoked-glass sighting-house on its roof",
+    "see the sheet \"Sephar's temples and the Garden of Hours\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "temple law, for a northerner carrying cold light",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8c-13",
+   "zone": "z8c",
+   "n": 13,
+   "name": "A mud-brick street at noon under a red sun",
+   "kind": "Wayside",
+   "cell": [
+    760,
+    880
+   ],
+   "light": "a whitewashed mud-brick street at noon, under a red sun",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the street"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "its people, indoors",
+     "where": "the houses",
+     "when": "noon"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8c-14",
+   "zone": "z8c",
+   "n": 14,
+   "name": "A smoked-glass sighting-house on a roof",
+   "kind": "Wayside",
+   "cell": [
+    760,
+    660
+   ],
+   "light": "a sighting-house on another roof",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the sighting-house"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "a priest",
+     "where": "the sighting-house",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8c-15",
+   "zone": "z8c",
+   "n": 15,
+   "name": "A canal lock dry, mud cracked",
+   "kind": "Wayside",
+   "cell": [
+    700,
+    830
+   ],
+   "light": "a canal lock standing dry, its mud cracked",
+   "sound": "none",
+   "smell": "dry mud",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-16",
+   "zone": "z8c",
+   "n": 16,
+   "name": "A canal lock, dry",
+   "kind": "Wayside",
+   "cell": [
+    975,
+    1135
+   ],
+   "light": "a brick lock with its gates open and its floor cracked mud",
+   "sound": "none",
+   "smell": "dry mud",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-17",
+   "zone": "z8c",
+   "n": 17,
+   "name": "A sun-disc on a boundary post",
+   "kind": "Wayside",
+   "cell": [
+    1195,
+    1275
+   ],
+   "light": "a post with a small bronze disc nailed to it, facing noon",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the post"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-18",
+   "zone": "z8c",
+   "n": 18,
+   "name": "The Flood Stair",
+   "kind": "Place",
+   "cell": [
+    1410,
+    1410
+   ],
+   "light": "a square pit at the edge of the fields with a stair going down round its walls into shadow, and a little white house beside it",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the stair: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Ibbet, gauge-keeper of the Flood Stair, about fifty",
+     "where": "the Flood Stair",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8c-19",
+   "zone": "z8c",
+   "n": 19,
+   "name": "A ditch-monitor's slide",
+   "kind": "Wayside",
+   "cell": [
+    465,
+    1070
+   ],
+   "light": "a smooth groove in a canal bank",
+   "sound": "none",
+   "smell": "canal mud",
+   "use": [
+    "none: where a ditch-monitor goes in and out"
+   ],
+   "finds": [
+    {
+     "what": "the slide",
+     "dc": 12,
+     "how": "look along the bank"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a ditch-monitor",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z8c-20",
+   "zone": "z8c",
+   "n": 20,
+   "name": "The river seen from the desert's edge",
+   "kind": "Wayside",
+   "cell": [
+    285,
+    1240
+   ],
+   "light": "the brown river, a mile wide between its two green strips, and beyond them the sand",
+   "sound": "wind",
+   "smell": "dust",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-21",
+   "zone": "z8c",
+   "n": 21,
+   "name": "The Sand Temple",
+   "kind": "Place",
+   "cell": [
+    110,
+    1410
+   ],
+   "light": "the top of a stepped temple standing out of the dunes west of the river, with a square socket on its roof and no disc",
+   "sound": "wind",
+   "smell": "dust",
+   "use": [
+    "the temple: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-22",
+   "zone": "z8c",
+   "n": 22,
+   "name": "A water-wheel standing in a dry cut",
+   "kind": "Wayside",
+   "cell": [
+    370,
+    410
+   ],
+   "light": "a lifting wheel in a dry cut, its pots hanging over mud",
+   "sound": "none",
+   "smell": "dry mud",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-23",
+   "zone": "z8c",
+   "n": 23,
+   "name": "A dead glass-carrier",
+   "kind": "Wayside",
+   "cell": [
+    240,
+    260
+   ],
+   "light": "a carrier sitting under his frame in what shade there was",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "none: he is dead"
+   ],
+   "finds": [
+    {
+     "what": "the smoked glass in his frame, which is whole",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-24",
+   "zone": "z8c",
+   "n": 24,
+   "name": "The Disc Foundry",
+   "kind": "Place",
+   "cell": [
+    110,
+    110
+   ],
+   "light": "a walled yard on the north-west bank, with a pit in the middle and a great bronze disc lying face down beside it",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the yard: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-25",
+   "zone": "z8c",
+   "n": 25,
+   "name": "A mud-brick shrine with a low flood mark",
+   "kind": "Wayside",
+   "cell": [
+    1150,
+    410
+   ],
+   "light": "a mud-brick wayside shrine",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the shrine"
+   ],
+   "finds": [
+    {
+     "what": "flood lines scratched on its wall year by year, each lower than the last",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-26",
+   "zone": "z8c",
+   "n": 26,
+   "name": "A cairn of brick with a cache",
+   "kind": "Wayside",
+   "cell": [
+    1280,
+    260
+   ],
+   "light": "a stack of sun-dried brick",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the cache in the stack"
+   ],
+   "finds": [
+    {
+     "what": "a water-skin",
+     "dc": 12,
+     "how": "inside the stack"
+    },
+    {
+     "what": "dates, gone hard",
+     "dc": 12,
+     "how": "inside the stack"
+    },
+    {
+     "what": "a strip of smoked glass",
+     "dc": 12,
+     "how": "inside the stack"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-27",
+   "zone": "z8c",
+   "n": 27,
+   "name": "The Six Slips",
+   "kind": "Place",
+   "cell": [
+    1410,
+    110
+   ],
+   "light": "six empty slipways in a row on the bank below the city, with a bronze lamp on a post at the head of each",
+   "sound": "the river",
+   "smell": "lamp oil",
+   "use": [
+    "the slips: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Halu, lamp-tender of the Six Slips, about thirty",
+     "where": "the Six Slips",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8c-28",
+   "zone": "z8c",
+   "n": 28,
+   "name": "A temple roof seen from the fields",
+   "kind": "Wayside",
+   "cell": [
+    305,
+    725
+   ],
+   "light": "a stepped temple showing over the palms, its sighting-house on the roof",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-29",
+   "zone": "z8c",
+   "n": 29,
+   "name": "The Shadow Stones",
+   "kind": "Place",
+   "cell": [
+    110,
+    890
+   ],
+   "light": "a line of rough red pillars in the sand west of Qesh, each throwing its shadow onto a strip of paving scratched with lines",
+   "sound": "wind",
+   "smell": "dust",
+   "use": [
+    "the pillars: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "dune-threads, between the pillars",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z8c-30",
+   "zone": "z8c",
+   "n": 30,
+   "name": "A boat on dry ground",
+   "kind": "Wayside",
+   "cell": [
+    1215,
+    725
+   ],
+   "light": "a reed boat lying in a field, a long walk from any water",
+   "sound": "none",
+   "smell": "dry mud",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-31",
+   "zone": "z8c",
+   "n": 31,
+   "name": "The Stranded Barge",
+   "kind": "Place",
+   "cell": [
+    1410,
+    890
+   ],
+   "light": "a long barge sitting upright on cracked mud in a canal with no water in it, a day east of Marrah",
+   "sound": "none",
+   "smell": "dry mud",
+   "use": [
+    "the barge: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-32",
+   "zone": "z8c",
+   "n": 32,
+   "name": "A debt stele",
+   "kind": "Wayside",
+   "cell": [
+    665,
+    1205
+   ],
+   "light": "a standing brick slab, painted",
+   "sound": "none",
+   "smell": "dust",
+   "use": [
+    "the stele"
+   ],
+   "finds": [
+    {
+     "what": "the Debt of Light's first line: the sun was robbed",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8c-33",
+   "zone": "z8c",
+   "n": 33,
+   "name": "The Monitor Pit",
+   "kind": "Place",
+   "cell": [
+    570,
+    1410
+   ],
+   "light": "a great brick tank sunk in the ground south of the oldest temple, with broad shapes lying still along its ledges",
+   "sound": "none",
+   "smell": "green water",
+   "use": [
+    "the pit: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ditch-monitors, on the ledges",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8c-34",
+   "zone": "z8c",
+   "n": 34,
+   "name": "Pool-holders in the last deep pool",
+   "kind": "Hunting ground",
+   "cell": [
+    820,
+    320
+   ],
+   "light": "a pool with no boats on it, and paths as wide as a cart from the water to the fields",
+   "sound": "none",
+   "smell": "river mud",
+   "use": [
+    "none: go round"
+   ],
+   "finds": [
+    {
+     "what": "the paths from the water to the fields",
+     "dc": 12,
+     "how": "look before coming close"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "pool-holders, in the last deep pool",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8c-35",
+   "zone": "z8c",
+   "n": 35,
+   "name": "A canal-whisker under the water-steps",
+   "kind": "Hunting ground",
+   "cell": [
+    600,
+    860
+   ],
+   "light": "a lock with no ducks, and washing left on the steps",
+   "sound": "none",
+   "smell": "canal mud",
+   "use": [
+    "the water-steps: draw water from the top step, with a pole"
+   ],
+   "finds": [
+    {
+     "what": "that there are no ducks, and the washing was left",
+     "dc": 12,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a canal-whisker, under the water-steps",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8c-36",
+   "zone": "z8c",
+   "n": 36,
+   "name": "Dune-threads at the Shadow Stones",
+   "kind": "Hunting ground",
+   "cell": [
+    150,
+    930
+   ],
+   "light": "a hooked track in the sand between the pillars",
+   "sound": "wind",
+   "smell": "dust",
+   "use": [
+    "none: walk in the cool, and shake out your shoes"
+   ],
+   "finds": [
+    {
+     "what": "the hooked track",
+     "dc": 12,
+     "how": "look at the sand"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "dune-threads",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z8c-37",
+   "zone": "z8c",
+   "n": 37,
+   "name": "Low Water men at the Third Sluice",
+   "kind": "Hunting ground",
+   "cell": [
+    1450,
+    1440
+   ],
+   "light": "the Third Sluice; men sitting on the water-steps",
+   "sound": "none",
+   "smell": "canal mud",
+   "use": [
+    "none: they sell the water by the hour",
+    "everything is for sale, including each other"
+   ],
+   "finds": [
+    {
+     "what": "that a canal-whisker lies under the water-steps where they sit to count",
+     "dc": 15,
+     "how": "look at the water under the steps"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Low Water men, about ten to a gate, on four gates",
+     "where": "the Third Sluice",
+     "when": "not written"
+    },
+    {
+     "who": "Dehem, who leads them",
+     "where": "with the band",
+     "when": "not written"
+    },
+    {
+     "who": "Sorru, second in the Low Water men",
+     "where": "with the band",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Low Water men, who hold the gates of the low canals",
+     "when": "not written"
+    }
+   ]
+  }
+ ]
+}
