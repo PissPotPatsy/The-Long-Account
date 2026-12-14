@@ -182,13 +182,15 @@ const LANDS = [{ plan: 'moss-hythe', place: 'z3-6' }, { plan: 'bellwether-yard',
   // Z1, the highland edge (M3 part two): the small sites, each laid at its place from its own plan (new: placing as the generator lays it)
   { plan: 'site-z1-4', place: 'z1-4' }, { plan: 'site-z1-8', place: 'z1-8' }, { plan: 'site-z1-9', place: 'z1-9' }, { plan: 'site-z1-10', place: 'z1-10' }, { plan: 'site-z1-18', place: 'z1-18' },
   { plan: 'site-z1-25', place: 'z1-25' }, { plan: 'site-z1-27', place: 'z1-27' }, { plan: 'site-z1-28', place: 'z1-28' }, { plan: 'site-z1-39', place: 'z1-39' },
+  // Coldbarrow: its place is the north gate (room 7), so the town is laid south of it, wholly in Z1 (z2-1 is its south road 'from Z1')
+  { plan: 'coldbarrow', place: 'z1-30', anchor: 7, shift: [-72, -24], whole: true, through: true, inside: ['z1-31'] },
   { plan: 'halwen-house', place: 'z2-42', below: { sheet: 1, under: [86, 58], depth: 4.2 } }, { plan: 'rooks-stair', place: 'z2-22', shift: [30, 6], heights: 1, link: [48, 2] }];
 const CAP = { room: 6, hall: 24, tank: 10, fold: 20, heap: 4 };
 const lands = [];
 for (const D of LANDS.filter((x) => places.some((p) => p.id === x.place))) {
   const P = window.PLANS.find((x) => x.id === D.plan), L = D.turn ? turnSheet(P.levels[D.level || 0], D.turn) : P.levels[D.level || 0], place = places.find((x) => x.id === D.place);
   const sq = /1 square = ([\d.]+) m/.exec(L.note || ''); const u = L.unit || (sq ? +sq[1] / (L.gridStep || 1) : 1);
-  const keyOf = (z) => P.key.find((k) => k.z === z) || {}, into = place.into.to.replace(P.id + '-', '');
+  const keyOf = (z) => P.key.find((k) => k.z === z) || {}, into = D.anchor ? String(D.anchor) : place.into.to.replace(P.id + '-', '');      // a LANDS entry may name the room its place stands at (new)
   const midA = (a) => a.r ? [a.r[0] + a.r[2] / 2, a.r[1] + a.r[3] / 2] : a.c ? [a.c[0], a.c[1]] : [a.p.reduce((s, q) => s + q[0], 0) / a.p.length, a.p.reduce((s, q) => s + q[1], 0) / a.p.length];
   const ar = (L.areas || []).find((a) => String(a.z) === into), zl = (L.zones || []).find((q) => String(q.z) === into), anc = ar ? midA(ar) : zl.at;
   // the plan's own ground: everything but a band of reed or water the width of the sheet
@@ -198,9 +200,9 @@ for (const D of LANDS.filter((x) => places.some((p) => p.id === x.place))) {
   const bb = [Math.min(...pts.map((q) => q[0])), Math.min(...pts.map((q) => q[1])), Math.max(...pts.map((q) => q[0])), Math.max(...pts.map((q) => q[1]))];
   // nor may a way of the zone sheet that does not come to this place run across it
   const segHitsBox = (a, b, B) => { for (let k = 0; k <= 40; k++) { const x = a[0] + (b[0] - a[0]) * k / 40, y = a[1] + (b[1] - a[1]) * k / 40; if (x > B[0] && x < B[2] && y > B[1] && y < B[3]) return true; } return false; };
-  const others = routes.filter((r) => r.kind !== 'listen' && !r.pts.some((q) => Math.hypot(q[0] - place.at[0], q[1] - place.at[1]) < 1));
+  const others = routes.filter((r) => r.kind !== 'listen' && !r.pts.some((q) => Math.hypot(q[0] - place.at[0], q[1] - place.at[1]) < 1) && !(D.through && r.kind === 'road' && r.pts.some((q, i) => i && segHitsBox(r.pts[i - 1], q, [place.at[0] - 2, place.at[1] - 2, place.at[0] + 2, place.at[1] + 2]))));      // a town's own street may run through it (new)
   let s = 0; for (let t = u; t > 0.2; t = +(t - 0.05).toFixed(2)) { const m = 10 / t, B = [bb[0] - m, bb[1] - m, bb[2] + m, bb[3] + m], P2 = (q) => [(q[0] - place.at[0]) / t + anc[0], (q[1] - place.at[1]) / t + anc[1]];
-    const ok = places.every((q) => { if (q.id === place.id) return true; const [x, y] = P2(q.at); return !(x > B[0] && x < B[2] && y > B[1] && y < B[3]); }) && others.every((r) => r.pts.every((q, i) => !i || !segHitsBox(P2(r.pts[i - 1]), P2(q), B))); if (ok) { s = t; break; } }
+    const ok = places.every((q) => { if (q.id === place.id || (D.inside || []).includes(q.id)) return true; const [x, y] = P2(q.at); return !(x > B[0] && x < B[2] && y > B[1] && y < B[3]); }) && others.every((r) => r.pts.every((q, i) => !i || !segHitsBox(P2(r.pts[i - 1]), P2(q), B))); if (ok) { s = t; break; } }
   const sh = D.shift || [0, 0], M = (q) => [+((q[0] - anc[0]) * s + sh[0]).toFixed(2), +((q[1] - anc[1]) * s + sh[1]).toFixed(2)];
   // buildings at a house's size: each box is shrunk about its middle, and what is drawn in or close by it with it
   const cap = (a) => { const t = (keyOf(a.z).n || '') + ' ' + (keyOf(a.z).d || ''); if (a.k === 'hall') return CAP.hall; if (a.k === 'room') return CAP.room; if (a.k === 'water' && /tank/.test(t)) return CAP.tank; if (a.k === 'yard' && a.r && /fold/i.test(t)) return CAP.fold; return 0; };
