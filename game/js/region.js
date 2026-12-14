@@ -75,11 +75,144 @@ function height(x, z) { const sf = siteFloor(x, z); if (sf !== null) return sf; 
 // the ways laid on it at an easy grade, the ground beside a way falling or rising to meet it over a few metres. New
 // and by rule: how high it climbs (52 m over the zone from south to north: "climbing all the way"), the swells'
 // size and height, and the grade of the ways.
+// ---- the Roofed Mile (M2 part three): an avalanche gallery roofing the Bell Road where it runs under a shale slope,
+// built along the zone's own way between its two mouths. The atlas: open arches on the valley side, thick piers, a
+// recess between each pair of piers, a solid inner wall, a roof buried under old falls of grey shale; inside, almost
+// clean ground, walls streaked with something greasy, strips of hide hanging from cracks under the roof; the keystones
+// cut with marks. New and by rule: the bay (5 m), every height and depth, the hill's rise behind the inner wall and its
+// fall to the valley, where the hides hang, the cracks into the roof-space.
+const GALLERY = { zone: 'z2', north: 'z2-10', south: 'z2-15', bay: 5 };
+let gal = null;
+function galleryPrep() { gal = null; if (!R || R.zone !== GALLERY.zone) return; const a = R.places.find((p) => p.id === GALLERY.north), b = R.places.find((p) => p.id === GALLERY.south); if (!a || !b) return;
+  const near = (q, p) => Math.hypot(q[0] - p.at[0], q[1] - p.at[1]) < 1.5, rt = R.routes.find((r) => r.kind !== 'listen' && r.pts.length <= 4 && near(r.pts[0], a) && near(r.pts[r.pts.length - 1], b)); if (!rt) return;
+  const sg = []; let s = 0; for (let i = 1; i < rt.pts.length; i++) { const [ax, az] = rt.pts[i - 1], [bx, bz] = rt.pts[i], l = Math.hypot(bx - ax, bz - az); sg.push({ ax, az, bx, bz, l, s0: s, tx: (bx - ax) / l, tz: (bz - az) / l }); s += l; }
+  const xs = rt.pts.map((q) => q[0]), zs = rt.pts.map((q) => q[1]); gal = { route: rt.id, sg, L: s, box: [Math.min(...xs) - 150, Math.min(...zs) - 60, Math.max(...xs) + 150, Math.max(...zs) + 60] }; }
+// where a point lies against the gallery: s along it from the north mouth, d across it (east, the hill side, positive)
+function galAt(x, z) { if (!gal) return null; const B = gal.box; if (x < B[0] || x > B[2] || z < B[1] || z > B[3]) return null; let best = null;
+  for (const q of gal.sg) { const t = Math.max(-40, Math.min(q.l + 40, (x - q.ax) * q.tx + (z - q.az) * q.tz)), tc = Math.max(0, Math.min(q.l, t)), px = q.ax + q.tx * tc, pz = q.az + q.tz * tc, e = Math.hypot(x - px, z - pz); if (!best || e < best.e) best = { e, s: q.s0 + t, d: (x - px) * q.tz - (z - pz) * q.tx, qx: px, qz: pz, tx: q.tx, tz: q.tz }; }
+  best.in = best.s >= 0 && best.s <= gal.L; return best; }
+const smooth01 = (t) => { t = Math.max(0, Math.min(1, t)); return t * t * (3 - 2 * t); };
+// the hill the gallery runs under: rising behind the inner wall to the shale, falling away below the arches (new)
+function galOff(x, z) { const g = galAt(x, z); if (!g) return 0; const k = g.s < 0 ? smooth01(1 + g.s / 30) : g.s > gal.L ? smooth01(1 - (g.s - gal.L) / 30) : 1; if (!k || Math.abs(g.d) <= 4.7) return 0;
+  if (g.d > 0) return k * (6.6 + Math.min(g.d - 4.7, 46) * 0.42) * smooth01(1 - (g.d - 50) / 70);
+  return -k * Math.min(-g.d - 4.7, 40) * 0.22 * smooth01(1 - (-g.d - 40) / 60); }
+let galBuilt = null;
+function buildGallery() { if (!gal) return; const L = gal.L, BAY = GALLERY.bay, nb = Math.max(2, Math.round(L / BAY)), bay = L / nb, CH = 4;      // chunks of four bays: the roof lifts over the party's chunk and its neighbours
+  const at = (s, d) => { const sc = Math.max(0, Math.min(L, s)); let q = gal.sg[0]; for (const g2 of gal.sg) if (sc >= g2.s0 - 1e-6) q = g2; const t = sc - q.s0 + (s - sc); return [q.ax + q.tx * t + q.tz * d, q.az + q.tz * t - q.tx * d, Math.atan2(q.tx, q.tz)]; };
+  const base = (s) => { const [x, z] = at(s, 0); return upLow(x, z); };
+  const ash = ashlarCanvas(), greasy = document.createElement('canvas'); greasy.width = greasy.height = 64; { const c = greasy.getContext('2d'); c.drawImage(ash, 0, 0); let q = 31; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 14; i++) { const x = r() * 64, w = 1 + r() * 3, h = 20 + r() * 44; const gr = c.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, 'rgba(30,26,20,0.55)'); gr.addColorStop(1, 'rgba(30,26,20,0)'); c.fillStyle = gr; c.fillRect(x, 0, w, h); } }
+  const names = document.createElement('canvas'); names.width = names.height = 64; { const c = names.getContext('2d'); c.drawImage(greasy, 0, 0); let q = 37; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; c.strokeStyle = 'rgba(40,36,30,0.85)'; c.lineWidth = 0.7;      // centuries of names, dates and marks: a boat, a hand, a family's children, a cart
+    for (let i = 0; i < 40; i++) { const x = r() * 58, y = 4 + r() * 52; c.beginPath(); for (let k = 0; k < 4; k++) { c.moveTo(x + k * 2, y); c.lineTo(x + k * 2 + (r() - 0.5) * 2, y - 2 - r() * 2); } c.stroke(); }
+    c.beginPath(); c.moveTo(8, 20); c.lineTo(20, 20); c.lineTo(17, 24); c.lineTo(11, 24); c.closePath(); c.moveTo(14, 20); c.lineTo(14, 12); c.lineTo(19, 18); c.stroke();      // a boat
+    c.beginPath(); c.moveTo(40, 30); for (let f = 0; f < 5; f++) { c.lineTo(38 + f * 2.4, 22 - (f === 0 ? -3 : f % 2)); c.lineTo(39 + f * 2.4, 30); } c.stroke();      // a hand
+    c.beginPath(); c.rect(30, 46, 12, 5); c.arc(33, 53, 2, 0, 7); c.moveTo(41, 53); c.arc(39, 53, 2, 0, 7); c.stroke(); for (let i = 0; i < 6; i++) { c.beginPath(); c.moveTo(48, 36 + i * 3); c.lineTo(58, 36 + i * 3); c.stroke(); } }      // a cart; a list
+  const shaleCv = fleck(64, '#5d5e5c', ['#6c6d6a', '#4a4b49', '#7a7b77', '#525350', '#3f403e'], 1400, 41, 7, 2), hideM = new THREE.MeshLambertMaterial({ color: 0x5a4434, side: THREE.DoubleSide });
+  const M = { wall: new THREE.MeshLambertMaterial({ map: tex(greasy) }), names: new THREE.MeshLambertMaterial({ map: tex(names) }), ash: new THREE.MeshLambertMaterial({ map: tex(ash) }), shale: new THREE.MeshLambertMaterial({ map: tex(shaleCv), side: THREE.DoubleSide }), flags: new THREE.MeshLambertMaterial({ map: tex(tile('road', 256)), color: 0x9a968e }), mark: new THREE.MeshBasicMaterial({ color: 0x2a2622 }) };
+  const walls = R.places.find((p) => p.id === 'z2-11'), wallS = walls ? galAt(...walls.at).s : -1e9;
+  // boxes and quads gathered per chunk and per material into one mesh each, so the mile is a few hundred draws, not thousands
+  const chunks = [], E = new THREE.Euler(), Q = new THREE.Quaternion(), V = new THREE.Vector3(), Sc = new THREE.Vector3(), M4 = new THREE.Matrix4();
+  const chunk = (i) => chunks[Math.floor(i / CH)] || (chunks[Math.floor(i / CH)] = { s: (Math.floor(i / CH) + 0.5) * CH * bay, roof: {}, rest: {} });
+  const put = (bin, mk, geo) => { (bin[mk] || (bin[mk] = [])).push(geo); };
+  const boxG = (w, h, dd, x, y, z, ry, uvk = 1.6) => { const g = new THREE.BoxGeometry(w, h, dd), uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) { const f = Math.floor(i / 4), across = f < 2 ? dd : w, up = f === 2 || f === 3 ? dd : h; uv.setXY(i, uv.getX(i) * across / uvk, uv.getY(i) * up / uvk); } M4.compose(V.set(x, y, z), Q.setFromEuler(E.set(0, ry, 0)), Sc.set(1, 1, 1)); g.applyMatrix4(M4); return g.toNonIndexed(); };
+  const quadG = (p, uvs) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute([...p[0], ...p[1], ...p[2], ...p[0], ...p[2], ...p[3]], 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute([...uvs[0], ...uvs[1], ...uvs[2], ...uvs[0], ...uvs[2], ...uvs[3]], 2)); g.computeVertexNormals(); return g; };
+  const B = (bin, mk, w, h, dd, s, d, y) => { const [x, z, ry] = at(s, d); put(bin, mk, boxG(w, h, dd, x, y, z, ry)); };      // w along the gallery, dd across it
+  const solidAt = (s0, s1, d, r) => { const [ax, az] = at(s0, d), [bx, bz] = at(s1, d); solid.push({ ax, az, bx, bz, r }); };
+  const PIER = 1.2, SPRING = 3.2, VAULT = 5.4, D_OUT = -3.4, D_IN = 3.4, D_REC = 4.6;
+  for (let i = 0; i <= nb; i++) { const s = i * bay, c = chunk(Math.min(i, nb - 1)), y0 = base(s);      // a pier on the valley side, and the inner wall's buttress opposite
+    B(c.rest, 'ash', PIER, VAULT + 0.1, 1.4, s, D_OUT, y0 + (VAULT + 0.1) / 2); solidAt(s - PIER / 2, s + PIER / 2, D_OUT, 0.7);
+    B(c.rest, i > 0 && i < nb && Math.abs(s - wallS) < 16 ? 'names' : 'wall', PIER + 0.4, VAULT + 0.1, D_REC - D_IN + 1.0, s, (D_IN + D_REC) / 2 + 0.3, y0 + (VAULT + 0.1) / 2); }
+  for (let i = 0; i < nb; i++) { const s0 = i * bay, s1 = s0 + bay, sm = (s0 + s1) / 2, c = chunk(i), y0 = base(sm), open = bay - PIER, rr = open / 2;
+    for (let k = 0; k < 9; k++) { const a = Math.PI - (k + 0.5) / 9 * Math.PI, xs = Math.cos(a) * rr, yr = SPRING + Math.sin(a) * rr, h = VAULT + 0.3 - yr; B(c.rest, k === 4 ? 'ash' : 'ash', open / 9 + 0.01, h, k === 4 ? 1.55 : 1.4, sm + xs, D_OUT, y0 + yr + h / 2); }      // the arch ring and the spandrel over it
+    { const [x, z, ry] = at(sm, D_OUT - 0.78); put(c.rest, 'mark', boxG(0.22, 0.04, 0.02, x, y0 + SPRING + rr + 0.2, z, ry)); put(c.rest, 'mark', boxG(0.04, 0.26, 0.02, x, y0 + SPRING + rr + 0.2, z, ry)); }      // the keystone's Holding mark
+    // the recess in the inner wall between each pair of piers, and the inner wall behind it
+    const wm = Math.abs(sm - wallS) < 16 ? 'names' : 'wall'; B(c.rest, wm, open, VAULT + 0.1, 0.6, sm, D_REC + 0.3, y0 + (VAULT + 0.1) / 2); solidAt(s0, s1, D_REC + 0.1, 0.35); solidAt(s0 + PIER / 2, s0 + PIER / 2 + 0.01, (D_IN + D_REC) / 2, 0.9); solidAt(s1 - PIER / 2, s1 - PIER / 2 + 0.01, (D_IN + D_REC) / 2, 0.9);
+    // the floor, almost clean; the vault; above it the roof-space, and over that the shale
+    { const p = [at(s0, D_OUT + 0.7), at(s1, D_OUT + 0.7), at(s1, D_REC), at(s0, D_REC)].map(([x, z], j) => [x, (j < 2 || j === 3 ? (j === 0 || j === 3 ? base(s0) : base(s1)) : base(s1)) + 0.06, z]); put(c.rest, 'flags', quadG([p[0], p[1], p[2], p[3]], [[0, 0], [8.1 / 2.6, 0], [8.1 / 2.6, bay / 2.6], [0, bay / 2.6]])); }
+    const crack = (i * 7919) % 13 === 3;      // a few cracks in the vault up into the roof-space (new)
+    if (!crack) B(c.roof, 'ash', bay + 0.02, 0.5, D_REC - D_OUT + 1.6, sm, (D_OUT + D_REC) / 2 + 0.1, y0 + VAULT + 0.25);
+    else { B(c.roof, 'ash', bay * 0.35, 0.5, D_REC - D_OUT + 1.6, s0 + bay * 0.175, (D_OUT + D_REC) / 2 + 0.1, y0 + VAULT + 0.25); B(c.roof, 'ash', bay * 0.35, 0.5, D_REC - D_OUT + 1.6, s1 - bay * 0.175, (D_OUT + D_REC) / 2 + 0.1, y0 + VAULT + 0.25); }
+    { const e0 = -4.9, e1 = 14, ya = (s, d) => base(s) + (d <= 4.7 ? 6.3 + (d - e0) * 0.02 : 6.6 + Math.min(d - 4.7, 46) * 0.42) + 0.15; const p = [[...at(s0, e0)], [...at(s1, e0)], [...at(s1, e1)], [...at(s0, e1)]].map(([x, z], j) => [x, ya(j === 0 || j === 3 ? s0 : s1, j < 2 ? e0 : e1), z]);
+      put(c.roof, 'shale', quadG(p, [[0, 0], [bay / 3, 0], [bay / 3, 19 / 3], [0, 19 / 3]])); const q = [[...at(s0, e0)], [...at(s1, e0)]].map(([x, z]) => [x, z]); put(c.roof, 'shale', quadG([[q[0][0], y0 + VAULT, q[0][1]], [q[1][0], y0 + VAULT, q[1][1]], [q[1][0], ya(s1, e0), q[1][1]], [q[0][0], ya(s0, e0), q[0][1]]], [[0, 0], [bay / 3, 0], [bay / 3, 0.4], [0, 0.4]])); }      // the shale's eave over the arches
+    if ((i * 31) % 7 === 2) for (let k = 0; k < 3; k++) { const [x, z, ry] = at(s0 + 1 + k * 1.2, D_REC - 0.2), hh = 0.6 + ((i + k) % 3) * 0.3, o = new THREE.Mesh(new THREE.PlaneGeometry(0.16, hh), hideM); o.position.set(x, y0 + VAULT - hh / 2 - 0.05, z); o.rotation.y = ry + Math.PI / 2; (c.hides || (c.hides = [])).push(o); }      // strips of hide hanging from the cracks under the roof
+    if (crack) for (let k = 0; k < 10; k++) { const [x, z, ry] = at(s0 + 0.4 + (k % 5) * 0.4, D_REC - 0.6 - Math.floor(k / 5) * 0.5); (c.bones || (c.bones = [])).push([x, y0 + VAULT + 0.55, z, ry + k]); } }      // bones packed into the roof-space's corners
+  // the two mouths: an arch across the road at each end, the drag marks at the south mouth crossing from the downhill verge
+  for (const s of [0, L]) { const c = chunk(s === 0 ? 0 : nb - 1), y0 = base(s), span = D_REC - D_OUT, rr = span / 2 - 0.4, mid = (D_OUT + D_REC) / 2;
+    for (let k = 0; k < 11; k++) { const a = Math.PI - (k + 0.5) / 11 * Math.PI, dx = Math.cos(a) * rr, yr = 2.2 + Math.sin(a) * rr, h = VAULT + 0.9 - yr; B(c.rest, 'ash', 1.4, h, span / 11 + 0.02, s, mid + dx, y0 + yr + h / 2); } }
+  { const s = L - 1, y0 = base(L); for (let k = 0; k < 4; k++) { const [x, z, ry] = at(s - k * 0.9, -9 + k * 2), o = new THREE.Mesh(new THREE.PlaneGeometry(0.25, 9), new THREE.MeshLambertMaterial({ color: 0x2e2722, transparent: true, opacity: 0.7, depthWrite: false })); o.rotation.x = -Math.PI / 2; o.rotation.z = -ry - 0.25; o.position.set(x, height(x, z) + 0.07, z); root.add(o); } }
+  // what the atlas puts inside: the recesses' leavings; the sheep behind the third pier, its hindquarters gone; the man beyond the fifth
+  const thing = (s, d, list) => { const [x, z, ry] = at(s, d), y = base(s) + 0.06; const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.y = ry; for (const [w, h, dd, ox, oy, oz, col, rot] of list) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, dd), new THREE.MeshLambertMaterial({ color: col })); o.position.set(ox, oy, oz); if (rot) o.rotation.set(...rot); g.add(o); } root.add(g); return g; };
+  const sR = L - bay * 1.5; thing(sR, D_REC - 0.6, [[0.3, 0.12, 0.25, -0.6, 0.06, 0.2, 0x3e3226], [0.25, 0.1, 0.2, -0.3, 0.05, -0.1, 0x3a2e22], [0.28, 0.1, 0.22, -0.8, 0.05, -0.2, 0x463828], [0.36, 0.14, 0.18, 0.4, 0.07, 0.1, 0x6e5a44, [0, 0, 0.3]], [0.36, 0.14, 0.18, 0.62, 0.07, 0.16, 0x6e5a44, [0, 0.4, -0.2]], [0.7, 0.3, 0.5, 0.2, 0.32, -0.3, 0x5a4636, [0.2, 0.3, 0]], [0.04, 0.05, 0.55, 0.2, 0.5, -0.3, 0xb87333]]);      // old dung, a split bowl, a pack saddle with its strap mended in copper wire
+  const sS = L - bay * 2.5; thing(sS, D_OUT + 1.2, [[0.9, 0.45, 0.55, 0.25, 0.25, 0, 0xc8c2b0], [0.28, 0.3, 0.26, 0.82, 0.38, 0, 0xb8b2a0], [0.6, 0.04, 0.5, -0.4, 0.02, 0, 0x2a1414], ...[0, 1, 2, 3].map((k) => [0.04, 0.04, 0.42, -0.2 - k * 0.14, 0.12, 0, 0xd8d0bc, [0.4, 0, 0]])]);      // the sheep, its hindquarters gone
+  const sM = L - bay * 4.6; thing(sM, 1.2, [[1.7, 0.28, 0.5, 0, 0.16, 0, 0x3a3630], [0.26, 0.24, 0.26, 0.98, 0.16, 0, 0x7a6a5a], [0.5, 0.5, 0.4, -0.3, 0.25, 0.6, 0x4e4234]]);      // a man under his cloak, his pack beside him
+  galBuilt = { chunks: [], nb, bay, L };
+  for (const c of chunks) { if (!c) continue; const mk = (bin) => { const grp = new THREE.Group(); for (const [k, list] of Object.entries(bin)) { const tot = list.reduce((n, g) => n + g.attributes.position.count, 0), P = new Float32Array(tot * 3), N = new Float32Array(tot * 3), U = new Float32Array(tot * 2); let o = 0; for (const g of list) { P.set(g.attributes.position.array, o * 3); N.set(g.attributes.normal.array, o * 3); U.set(g.attributes.uv.array, o * 2); o += g.attributes.position.count; } const bg = new THREE.BufferGeometry(); bg.setAttribute('position', new THREE.BufferAttribute(P, 3)); bg.setAttribute('normal', new THREE.BufferAttribute(N, 3)); bg.setAttribute('uv', new THREE.BufferAttribute(U, 2)); grp.add(new THREE.Mesh(bg, M[k])); } root.add(grp); return grp; };
+    const roof = mk(c.roof), rest = mk(c.rest); for (const h of c.hides || []) rest.add(h); if (c.bones) for (const [x, y, z, r] of c.bones) { const o = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.05, 0.4), new THREE.MeshLambertMaterial({ color: 0xc9c1ad })); o.position.set(x, y, z); o.rotation.y = r; roof.add(o); }
+    galBuilt.chunks.push({ s: c.s, roof }); }
+  state.gallery = { bays: nb, bay: +bay.toFixed(2), length: Math.round(L), chunks: galBuilt.chunks.length, walls: Math.round(wallS), sheep: Math.round(sS), man: Math.round(sM) };
+}
+// the roof lifts over the party while they are under it: their stretch and the next on either hand
+function galView() { if (!galBuilt) return; const lead = party[0], g = galAt(lead.pos.x, lead.pos.z), under = g && g.in && Math.abs(g.d) < 5.2; for (const c of galBuilt.chunks) c.roof.visible = !(under && Math.abs(c.s - g.s) < 32); }
+// ---- Hollowmere Dam (M2 part three): a great grey wall across an upland valley, forty metres high, a road along its
+// top, the sluice-house at its centre; behind it still water over the drowned village of Hollow, its tower top a hand
+// above the water; at its foot the weep. The valley is cut into the upland under the dam, and the lake filled behind it.
+// New and by rule: the valley's shape and run, the lake's depth and shore, the batter of the dam's face, where the
+// stream from the weep runs, the parapets' mile-marks, the warden's garden wall.
+let dam = null;
+function damPrep() { dam = null; const L = lands.find((q) => q.plan === 'hollowmere-dam'); if (!L) return; const st = L.areas.find((a) => a.k === 'street' && a.rect), wt = L.areas.find((a) => a.k === 'water' && a.rect); if (!st || !wt) return;
+  const [[sx0, sz0], [sx1, sz1]] = st.rect, xc = (sx0 + sx1) / 2, zc = (sz0 + sz1) / 2, crest = upLow0(L.at[0] + xc, L.at[1] + zc);
+  dam = { L, ox: L.at[0], oz: L.at[1], xc, hw: (sx1 - sx0) / 2, x0: sx0, x1: sx1, z0: sz0, z1: sz1, crest, lake: wt.rect, lakeY: crest - 3, H: 40, pit: (L.areas.find((a) => a.k === 'pit' && a.poly) || {}).poly || null }; L.damLand = true; }
+const damV = (lx) => { const t = Math.abs(lx - dam.xc) / (dam.hw + 8); return t < 1 ? 1 - t * t : 0; };
+function damBlend(x, z, n) { if (!dam) return n; const lx = x - dam.ox, lz = z - dam.oz, B = dam.lake; if (lx < B[0][0] - 60 || lx > B[1][0] + 60 || lz < B[0][1] - 60 || lz > dam.z1 + 260) return n;
+  const ex = Math.max(0, Math.abs(lx - dam.xc) - dam.hw - 8), v = damV(lx);
+  if (dam.pit && inPoly(lx, lz, dam.pit)) { const zs = Math.min(...dam.pit.map((q) => q[1])), ze = Math.max(...dam.pit.map((q) => q[1])), f = (lz - zs) / (ze - zs); return dam.crest - 0.4 - f * dam.H * Math.max(v, 0.18) * 0.8; }      // the spillway: a stone channel running down beside the dam, dry
+  if (lz >= dam.z0 - 2.4 && lz <= dam.z1 + 0.4) { const w = smooth01(1 - ex / 25); return dam.crest * w + n * (1 - w); }      // the crest, and its wing ends going into the hill
+  if (lz > dam.z1) { const along = smooth01(1 - (lz - dam.z1 - 80) / 160), depth = dam.H * v * along, w = smooth01(1 - ex / 18) * (along > 0 ? 1 : 0); const t = dam.crest - depth + noise(x * 2, z * 2) * 0.6 * v; return t * w + n * (1 - w); }      // the valley below
+  const inLake = lx >= B[0][0] && lx <= B[1][0] && lz >= B[0][1];      // the lake bed, deep in the middle, and a shore round it above the water
+  if (inLake) return dam.lakeY - 2 - 12 * damV(lx) * smooth01((lz - B[0][1]) / 14);
+  const out = Math.max(B[0][0] - lx, lx - B[1][0], B[0][1] - lz, 0), w = smooth01(1 - out / 28); return Math.max(n, dam.lakeY + 0.9) * w + n * (1 - w); }
+// where there is water to wade or drown in, in the hills: the lake (the warm gorge is drawn, and walked dry, as its sheet's low-water way)
+const waterY = (x, z) => { if (COUNTRY !== 'upland') return WATER_Y; if (!dam) return -1e9; const lx = x - dam.ox, lz = z - dam.oz, B = dam.lake; return lx >= B[0][0] - 4 && lx <= B[1][0] + 4 && lz >= B[0][1] - 4 && lz < dam.z0 - 2.4 ? dam.lakeY : -1e9; };
+function buildDam(L, K) { if (!dam || dam.L !== L) return; const { box, house, drywall, blockAt, roofOver, ashM, woodM, slateM, dark, iron } = K, c = dam.crest, G = L.group, rnd = makeRng(4040), y0 = c + 0.06;
+  // the wall: slices across the valley, battered on the downstream face, down to the valley's floor
+  for (let x = dam.x0 - 10; x < dam.x1 + 10; x += 2) { const v = damV(x + 1), h = Math.max(1.5, dam.H * v + 1.5); for (let k = 0; k < 4; k++) { const top = c - k * h / 4, z1 = dam.z1 + 0.45 * (h - 1.5) * (k + 1) / 4 + 0.4, z0 = dam.z0 - 2.4; box(2.02, h / 4 + 0.02, z1 - z0, ashM, x + 1, top - h / 8, (z0 + z1) / 2); } }
+  // the road along the top, paved, between two low parapets with a mile-mark cut every twenty metres
+  { const rd = new THREE.Mesh(new THREE.PlaneGeometry(dam.x1 - dam.x0 + 20, dam.z1 - dam.z0), new THREE.MeshLambertMaterial({ map: tex(paleRoad(), (dam.x1 - dam.x0) / 5, 1), color: 0xb8b2a6 })); rd.rotation.x = -Math.PI / 2; rd.position.set((dam.x0 + dam.x1) / 2, y0 + 0.02, (dam.z0 + dam.z1) / 2); G.add(rd); }
+  const hall = L.areas.find((a) => a.k === 'hall' && a.rect), hx0 = hall ? hall.rect[0][0] - 0.5 : 1e9, hx1 = hall ? hall.rect[1][0] + 0.5 : -1e9;
+  for (const [z, side] of [[dam.z0 - 1.3, -1], [dam.z1 + 0.3, 1]]) for (let x = dam.x0 - 8; x < dam.x1 + 8; x += 2) { if (x + 2 > hx0 && x < hx1 && side < 0) continue; box(2.02, 0.95, 0.55, ashM, x + 1, y0 + 0.47, z); if (Math.round(x) % 20 === 0 && side > 0) box(0.5, 1.2, 0.6, ashM, x + 1, y0 + 0.6, z + 0.1); }
+  solid.push({ ax: dam.ox + dam.x0 - 8, az: dam.oz + dam.z1 + 0.3, bx: dam.ox + dam.x1 + 8, bz: dam.oz + dam.z1 + 0.3, r: 0.3 }, { ax: dam.ox + dam.x0 - 8, az: dam.oz + dam.z0 - 1.3, bx: dam.ox + hx0, bz: dam.oz + dam.z0 - 1.3, r: 0.3 }, { ax: dam.ox + hx1, az: dam.oz + dam.z0 - 1.3, bx: dam.ox + dam.x1 + 8, bz: dam.oz + dam.z0 - 1.3, r: 0.3 });
+  // the lake: still grey water over the drowned village
+  { const B = dam.lake, w = B[1][0] - B[0][0] + 50, d = (dam.z0 - 1.6) - (B[0][1] - 22), wm = new THREE.Mesh(new THREE.PlaneGeometry(w, d), new THREE.MeshLambertMaterial({ color: 0x46545a, transparent: true, opacity: 0.8, depthWrite: false })); wm.rotation.x = -Math.PI / 2; wm.position.set((B[0][0] + B[1][0]) / 2, dam.lakeY, (B[0][1] - 22 + dam.z0 - 1.6) / 2); G.add(wm); }
+  const vil = L.areas.find((a) => a.k === 'ruin' && a.rect); if (vil) { const [[x0, z0], [x1, z1]] = vil.rect, cols = 4, rows = 2; for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) { const cx = x0 + (i + 0.5) * (x1 - x0) / cols, cz = z0 + (j + 0.5) * (z1 - z0) / rows, yb = dam.lakeY - 2.6 - (i + j) % 3 * 0.4; box(4.2, 3.0, 3.4, ashM, cx, yb - 1.5, cz); const rf = new THREE.Mesh(new THREE.ConeGeometry(3.2, 1.6, 4), slateM); rf.rotation.y = Math.PI / 4; rf.scale.set(1, 1, 0.8); rf.position.set(cx, yb + 0.8, cz); G.add(rf); } }      // the roofs of the village under the water
+  const tw = L.marks.find((m) => m.t === 'tower'); if (tw) { const [tx, tz] = tw.at, bedY = dam.lakeY - 2 - 12 * damV(tx), top = dam.lakeY + 0.18, h = top - bedY; box(3.6, h, 3.6, ashM, tx, bedY + h / 2, tz); for (const [a, b] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) box(0.9, 1.4, 0.9, ashM, tx + a * 1.35, top + 0.0, tz + b * 1.35);      // the tower top, a hand above the water, its bell still in it
+    const bell = new THREE.Mesh(new THREE.LatheGeometry([[0, 0.8], [0.22, 0.78], [0.34, 0.62], [0.4, 0.36], [0.5, 0.1], [0.56, 0]].map(([a, b]) => new THREE.Vector2(a, b)), 14), new THREE.MeshLambertMaterial({ color: 0x5a4a2e })); bell.position.set(tx, top - 0.5, tz); G.add(bell); }
+  // the sluice-house: tall and narrow, astride the dam, like a chapel, with the wheel two storeys high where the altar would be
+  if (hall) { const [[x0, z0], [x1, z1]] = hall.rect, Hh = 7.5, walls = [[[x0, z0], [x1, z0]], [[x1, z0], [x1, z1]], [[x1, z1], [x0, z1]], [[x0, z1], [x0, z0]]], zr = (dam.z0 + dam.z1) / 2;
+    for (const [p, q] of walls) { const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz), ux = dx / l, uz = dz / l, door = Math.abs(dx) < 0.01 && p[1] <= zr + 1.8 && q[1] >= zr - 1.8 || Math.abs(dx) < 0.01 && q[1] <= zr + 1.8 && p[1] >= zr - 1.8;      // the one great door on the road's west, a narrow door east (new)
+      const gw = !door ? 0 : p[0] < (x0 + x1) / 2 ? 3.4 : 1.2, mid = l / 2, segs2 = gw ? [[0, mid - gw / 2], [mid + gw / 2, l]] : [[0, l]];
+      for (const [a, b] of segs2) { if (b - a < 0.1) continue; box(b - a, Hh, 0.7, ashM, p[0] + ux * (a + b) / 2, y0 + Hh / 2, p[1] + uz * (a + b) / 2, -Math.atan2(uz, ux)); solid.push({ ax: dam.ox + p[0] + ux * a, az: dam.oz + p[1] + uz * a, bx: dam.ox + p[0] + ux * b, bz: dam.oz + p[1] + uz * b, r: 0.35 }); }
+      if (gw) box(gw, Hh - (gw > 2 ? 4.2 : 2.3), 0.7, ashM, p[0] + ux * mid, y0 + Hh - (Hh - (gw > 2 ? 4.2 : 2.3)) / 2, p[1] + uz * mid, -Math.atan2(uz, ux)); }
+    roofOver(hall.rect, y0 + Hh, 'slate');
+    const wl = L.marks.find((m) => m.t === 'winding'), [wx, wz] = wl ? wl.at : [(x0 + x1) / 2, z0 + 1.5], wheelZ = z0 + 1.3, ir = new THREE.MeshLambertMaterial({ color: 0x5e3a22 });      // the wheel, rusted but whole
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(3.1, 0.14, 8, 32), ir); rim.position.set(wx, y0 + 3.4, wheelZ); G.add(rim); for (let i = 0; i < 8; i++) { const sp = box(0.1, 6.0, 0.1, ir, wx, y0 + 3.4, wheelZ); sp.rotation.z = i * Math.PI / 8; } box(0.4, 0.4, 1.2, iron, wx, y0 + 3.4, wheelZ); for (const s of [-1, 1]) box(0.3, 3.6, 0.3, woodM, wx + s * 0.5, y0 + 1.8, wheelZ + 0.4); blockAt(wx, wheelZ, 1.2);
+    for (let i = 0; i < 3; i++) box(1.2, 0.8, 0.12, woodM, (x0 + x1) / 2 - 2 + i * 2, dam.lakeY + 0.2, z0 - 0.2); }      // the oak sluice gates, shod with iron, under the house
+  // the warden's house at the east end, lived in; its walled garden (new)
+  const wh = L.areas.find((a) => a.k === 'room' && a.rect); if (wh) { house(wh, { h: 3.0, roof: 'slate', doorToward: [wh.rect[0][0] - 6, (dam.z0 + dam.z1) / 2], smoke: true }); const [[x0, z0], [x1, z1]] = wh.rect; for (const [p, q] of [[[x1, z1], [x1 + 8, z1]], [[x1 + 8, z1], [x1 + 8, z1 + 9]], [[x1 + 8, z1 + 9], [x0, z1 + 9]], [[x0, z1 + 9], [x0, z1 + 2]]]) drywall(p, q, 1.2, 0.6); }
+  // the weep: a dark wet streak down the dam's foot, and a stream where there should be dry grass, colder than the lake
+  const wp = L.labels.find((q) => q.z === 4); if (wp) { const wx = wp.at[0], v = damV(wx), h = dam.H * v, st = new THREE.Mesh(new THREE.PlaneGeometry(2.6, Math.hypot(h, 0.45 * h)), new THREE.MeshLambertMaterial({ color: 0x2e4a30, transparent: true, opacity: 0.75, depthWrite: false })); st.position.set(wx, c - h / 2, dam.z1 + 0.45 * h / 2 + 0.5); st.rotation.x = -Math.atan2(0.45, 1); G.add(st);
+    const P = []; for (let k = 0; k <= 30; k++) { const z = dam.z1 + 0.45 * h + 1 + k * 4, x = wx + Math.sin(k * 0.6) * 2.5; P.push([dam.ox + x, dam.oz + z]); } for (let k = 1; k < P.length; k++) { const [ax, az] = P[k - 1], [bx, bz] = P[k], l = Math.hypot(bx - ax, bz - az), m = new THREE.Mesh(new THREE.PlaneGeometry(0.9, l), new THREE.MeshLambertMaterial({ color: 0x5a7478 })); m.rotation.x = -Math.PI / 2; m.rotation.z = -Math.atan2(bx - ax, bz - az); m.position.set((ax + bx) / 2, height((ax + bx) / 2, (az + bz) / 2) + 0.05, (az + bz) / 2); root.add(m); } L.spots.weep = [wx + 2, dam.z1 + 0.45 * h + 4]; }
+  // the spillway: its stone sides, its floor dry thirty years; bones in it, and the Greymaw's den
+  if (dam.pit) { const P = dam.pit, a = [P[0], P[3]], b = [P[1], P[2]]; for (const [p, q] of [a, b]) { const n = Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 2); for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, x = p[0] + (q[0] - p[0]) * t, z = p[1] + (q[1] - p[1]) * t, y = height(dam.ox + x, dam.oz + z); box(2.1, 1.6, 0.8, ashM, x, y + 0.6, z, -Math.atan2(q[1] - p[1], q[0] - p[0])); } }
+    for (const m of L.marks.filter((q) => q.t === 'bones' || q.t === 'nest')) { const [mx, mz] = m.at, y = height(dam.ox + mx, dam.oz + mz); for (let i = 0; i < 18; i++) box(0.06, 0.06, 0.3 + rnd() * 0.4, new THREE.MeshLambertMaterial({ color: m.t === 'bones' ? 0xd2cab6 : [0x3f372c, 0x5a4b3a, 0xbfb7a6][i % 3] }), mx + (rnd() - 0.5) * 3, y + 0.05, mz + (rnd() - 0.5) * 3, rnd() * 3); } }
+  L.spots.road = [dam.x0 + 3, (dam.z0 + dam.z1) / 2]; L.spots.track = L.spots.road; if (wh) L.spots.fire = [wh.rect[0][0] - 1.5, (wh.rect[0][1] + wh.rect[1][1]) / 2]; state.dam = { crest: +c.toFixed(1), lake: +dam.lakeY.toFixed(1), height: dam.H, length: Math.round(dam.x1 - dam.x0) };
+}
 let COUNTRY = 'fen';
 const FEN = /^z(3|4|4b)$/;
-const upLow = (x, z) => 4 + (1 - z / (R.bounds.y[1] || 1)) * 52 + 9 * (noise(x * 0.35 + 211, z * 0.35 - 97) + 1) / 2 + 3.5 * noise(x * 1.3 + 50, z * 1.3);
+const upLow = (x, z) => damBlend(x, z, upLow0(x, z) + galOff(x, z));
+const upLow0 = (x, z) => 4 + (1 - z / (R.bounds.y[1] || 1)) * 52 + 9 * (noise(x * 0.35 + 211, z * 0.35 - 97) + 1) / 2 + 3.5 * noise(x * 1.3 + 50, z * 1.3);
 const upHigh = (x, z) => upLow(x, z) + 4.5 * noise(x * 2.6 - 300, z * 2.6 + 140) + 1.2 * noise(x * 7 + 13, z * 7 - 7) + 0.25 * noise(x * 23, z * 19);
-function upland(x, z) { const w = nearWay(x, z), half = w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2, on = upLow(w.qx, w.qz);
+function upland(x, z) { const gg = gal ? galAt(x, z) : null; if (gg && gg.in && Math.abs(gg.d) < 4.75) return upLow(gg.qx, gg.qz) + 0.04;
+  if (dam) { const lx = x - dam.ox, lz = z - dam.oz; if (lx > dam.x0 - 12 && lx < dam.x1 + 12 && (lz < dam.z0 - 2.4 || lz > dam.z1 + 0.4) && lz > dam.lake[0][1] - 30 && lz < dam.z1 + 240) return upLow(x, z) + 0.6 * noise(x * 5 + 13, z * 5 - 7); }      // the lake's bed and the valley below the dam keep their own fall, right up to the wall
+  const w = nearWay(x, z), half = w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2, on = upLow(w.qx, w.qz);
   if (w.d <= half + 0.3) return on + (w.kind === 'road' ? 0.22 : 0.06); const t = Math.min(1, (w.d - half - 0.3) / 16), k = t * t * (3 - 2 * t); return on * (1 - k) + upHigh(x, z) * k; }
 // what stands in the upland, by rule and from the Bell Road's own lines: drystone walls on both sides of the road,
 // broken at every way that joins it, at every place beside it and every so often for a gate long gone, with field walls
@@ -136,7 +269,7 @@ function paleRoad() { const c = document.createElement('canvas'); c.width = 128;
   for (let i = 0; i < 260; i++) { g.strokeStyle = ['#7c7e56', '#8c8a5e', '#6c6e4c'][i % 3]; const x = 54 + r() * 20, y = r() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y - 2 - r() * 4); g.stroke(); }
   for (let i = 0; i < 90; i++) { g.strokeStyle = ['#6e7050', '#7c7a54'][i % 2]; const x = r() < 0.5 ? r() * 8 : 120 + r() * 8, y = r() * 256; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y - 2 - r() * 4); g.stroke(); }
   return c; }
-const inLand = (x, z, m = 2) => lands.some((L) => inR(x - L.at[0], z - L.at[1], L.bounds, m));
+const inLand = (x, z, m = 2) => lands.some((L) => inR(x - L.at[0], z - L.at[1], L.bounds, m)) || (() => { const g = gal ? galAt(x, z) : null; return !!(g && g.s > -m && g.s < gal.L + m && Math.abs(g.d) < 5.5 + m); })();
 function buildUpland(sheets) {
   const r = makeRng(7177), stoneM = new THREE.MeshLambertMaterial({ map: tex(tile('grit', 128)), color: 0xe2dccf });
   const ds = document.createElement('canvas'); ds.width = 64; ds.height = 64; { const c = ds.getContext('2d'); c.fillStyle = '#2c2a26'; c.fillRect(0, 0, 64, 64); let q = 3; const rr = () => (q = (q * 16807) % 2147483647) / 2147483647;      // drystone: flat grey stones laid in courses, dark gaps, no mortar
@@ -195,7 +328,7 @@ function ground(x, z) {
   const wet = n > -0.05 ? Math.min(1, (n + 0.05) / 0.3) : 0;
   let g0 = 0.05 - firm * 0.12 + n * 0.1 - wet * firm * keep * 3.6; if (lk) g0 = lg * lk + g0 * (1 - lk); return mere ? Math.min(g0, mere.deep + (g0 - mere.deep) * mere.t) : g0;
 }
-const dry = (x, z) => height(x, z) > WATER_Y + 0.15;
+const dry = (x, z) => height(x, z) > waterY(x, z) + 0.15;
 
 const state = { ready: false, places: [], labels: [], near: null, walked: 0, zone: null };
 const party = [], keys = {}; let tNow = 0, book = null, route = null;
@@ -206,7 +339,7 @@ const moths = new THREE.Points(new THREE.BufferGeometry().setAttribute('position
 let talk = null, wx = null;
 const herons = [], trail = []; let camY = 0;
 const WADE = 0.75, WADE_PACE = 0.4;          // new: water to the thigh can be waded at 40 parts in 100; deeper, the mere takes a walker
-const canGo = (x, z) => { if (bank && bank.cur === 1) return bankFloor(x, z) !== null && !blocked(x, z); if (site && site.cur > 0) { const f = siteFloor(x, z), lx = x - site.at[0], lz = z - site.at[1]; if (f === null || (site.cur === 2 && !inR(lx, lz, site.steps))) { if (site.cur === 2 && tNow - (state.wadeSaid || -99) > 6) { state.wadeSaid = tNow; say('The steps down: do not wade. Eels.'); } return false; } return !blocked(x, z); } return height(x, z) > WATER_Y - WADE && !blocked(x, z); };
+const canGo = (x, z) => { if (bank && bank.cur === 1) return bankFloor(x, z) !== null && !blocked(x, z); if (site && site.cur > 0) { const f = siteFloor(x, z), lx = x - site.at[0], lz = z - site.at[1]; if (f === null || (site.cur === 2 && !inR(lx, lz, site.steps))) { if (site.cur === 2 && tNow - (state.wadeSaid || -99) > 6) { state.wadeSaid = tNow; say('The steps down: do not wade. Eels.'); } return false; } return !blocked(x, z); } return height(x, z) > waterY(x, z) - WADE && !blocked(x, z); };
 const solid = [];       // wall pieces and blocking props, as segments in metres with a half-thickness
 // how far a point stands clear of every solid (negative inside one)
 function clearance(x, z) { let c = 1e9; for (const q of solid) { if (q.b && (q.k || 0) !== q.b.cur) continue; const dx = q.bx - q.ax, dz = q.bz - q.az, L = Math.hypot(dx, dz); let d; if (L < 0.01) d = Math.hypot(x - q.ax, z - q.az); else { const ux = dx / L, uz = dz / L, al = (x - q.ax) * ux + (z - q.az) * uz, pe = Math.abs((x - q.ax) * uz - (z - q.az) * ux), out = al < 0 ? -al : al > L ? al - L : 0, side = pe - q.r; d = out > 0 && side > 0 ? Math.hypot(out, side) : Math.max(out, side); c = Math.min(c, d); continue; } c = Math.min(c, d - q.r); } return c; }      // square-ended, as blocked() is
@@ -250,18 +383,19 @@ function build(zoneData) {
   COUNTRY = FEN.test(R.zone) ? 'fen' : 'upland'; state.country = COUNTRY;
   houses = R.buildings || []; if (R.sites && R.sites[0]) site = { ...R.sites[0], cur: 0, built: false };
   lands = (R.lands || []).map((L) => ({ ...L, cur: 0, floors: 1, roof: true, rooms: {}, people: [] }));
-  COUNTRY = FEN.test(R.zone) ? 'fen' : 'upland'; if (COUNTRY === 'upland') for (const L of lands) upLandPlane(L);
+  COUNTRY = FEN.test(R.zone) ? 'fen' : 'upland'; galleryPrep(); damPrep(); if (COUNTRY === 'upland') for (const L of lands) upLandPlane(L);
   for (const L of lands) for (const r of L.routes.filter((q) => COUNTRY !== 'upland' || q.k === 'track' || q.k === 'road')) for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i]; segs.push({ ax: L.at[0] + a[0], az: L.at[1] + a[1], bx: L.at[0] + b[0], bz: L.at[1] + b[1], L2: (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, kind: 'track', land: L.plan }); }      // the plan's own ways are tracks in the country
   const [x0, x1] = R.bounds.x, [z0, z1] = R.bounds.y, M = 90, step = 4;
   const nx = Math.ceil((x1 - x0 + 2 * M) / step), nz = Math.ceil((z1 - z0 + 2 * M) / step);
   // the ground, a height at every six metres, tinted by wetness and by a slow patchwork so no two fields look alike
   const g = new THREE.PlaneGeometry(nx * step, nz * step, nx, nz); g.rotateX(-Math.PI / 2); g.translate(x0 - M + nx * step / 2, 0, z0 - M + nz * step / 2);
   const pos = g.attributes.position, col = new Float32Array(pos.count * 3);
-  const under = (x, z) => COUNTRY === 'upland' && lands.some((L) => inR(x - L.at[0], z - L.at[1], L.bounds, 30));
+  const patches = COUNTRY !== 'upland' ? [] : [...lands.map((L) => [L.at[0] + L.bounds[0][0] - 30, L.at[1] + L.bounds[0][1] - 30, L.at[0] + L.bounds[1][0] + 30, L.at[1] + L.bounds[1][1] + 30]), ...(gal ? [gal.box] : [])];
+  const under = (x, z) => patches.some((P) => x > P[0] + 6 && x < P[2] - 6 && z > P[1] + 6 && z < P[3] - 6);
   const paint = (x, z, h, col, i) => { const n = noise(x * 2.3 + 40, z * 2.3 - 17), wet = COUNTRY === 'fen' ? Math.max(0, Math.min(1, (0.05 - h) / 0.6)) : 0, v = 0.95 + n * 0.3 - wet * 0.35; col[i * 3] = v * (1 - wet * 0.1); col[i * 3 + 1] = v * (1 + n * 0.05); col[i * 3 + 2] = v * (0.96 + wet * 0.12);
     if (COUNTRY === 'upland') { const top = Math.max(0, Math.min(1, (h - upLow(x, z)) * 0.25 + 0.5)), ash = Math.max(0, noise(x * 0.9 - 30, z * 0.9 + 12)), sx = height(x + 3, z) - height(x - 3, z), sz = height(x, z + 3) - height(x, z - 3), lit = Math.max(0.55, Math.min(1.3, 1 + (-sx - sz) * 0.09)), vv = v * lit;      // hill-shade, the light from the north-west
       col[i * 3] = vv * (0.86 + top * 0.12 + ash * 0.18); col[i * 3 + 1] = vv * (0.92 + top * 0.08 + ash * 0.1); col[i * 3 + 2] = vv * (0.8 + ash * 0.2); } const tn = lands.length ? landTint(x, z) : null; if (tn) { col[i * 3] *= tn[0]; col[i * 3 + 1] *= tn[1]; col[i * 3 + 2] *= tn[2]; } };
-  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i), h = height(x, z); pos.setY(i, under(x, z) && lands.some((L) => inR(x - L.at[0], z - L.at[1], L.bounds, 24)) ? h - 2.5 : h); paint(x, z, h, col, i); }
+  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i), h = height(x, z); pos.setY(i, under(x, z) ? h - 2.5 : h); paint(x, z, h, col, i); }
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
   const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / 7, pos.getZ(i) / 7);
   // fen ground, drawn for this country: black peat, dead grass laid flat by the wind, standing wet in the hollows
@@ -276,12 +410,12 @@ function build(zoneData) {
   }
   { const gm = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(gc), vertexColors: true, polygonOffset: COUNTRY === 'upland', polygonOffsetFactor: 2, polygonOffsetUnits: 2 })); root.add(gm); (state.surfaceOnly = state.surfaceOnly || []).push(gm);
     // in the hills each land has its own finer ground laid over the country's, so a gorge, a kiln's yard or a fold's lanes are drawn true
-    if (COUNTRY === 'upland') for (const L of lands) { const [[bx0, bz0], [bx1, bz1]] = L.bounds, pad = 30, w = bx1 - bx0 + pad * 2, d = bz1 - bz0 + pad * 2, st = Math.max(w, d) > 200 ? 1.6 : 1.0, px = Math.ceil(w / st), pz = Math.ceil(d / st);
-      const pg = new THREE.PlaneGeometry(px * st, pz * st, px, pz); pg.rotateX(-Math.PI / 2); pg.translate(L.at[0] + bx0 - pad + px * st / 2, 0, L.at[1] + bz0 - pad + pz * st / 2);
+    for (const [ax0, az0, ax1, az1] of patches) { const w = ax1 - ax0, d = az1 - az0, st = Math.max(w, d) > 200 ? 1.6 : 1.0, px = Math.ceil(w / st), pz = Math.ceil(d / st);
+      const pg = new THREE.PlaneGeometry(px * st, pz * st, px, pz); pg.rotateX(-Math.PI / 2); pg.translate(ax0 + px * st / 2, 0, az0 + pz * st / 2);
       const pp = pg.attributes.position, pc = new Float32Array(pp.count * 3); for (let i = 0; i < pp.count; i++) { const x = pp.getX(i), z = pp.getZ(i), h = height(x, z); pp.setY(i, h); paint(x, z, h, pc, i); }
       pg.setAttribute('color', new THREE.BufferAttribute(pc, 3)); pg.computeVertexNormals(); const pu = pg.attributes.uv; for (let i = 0; i < pu.count; i++) pu.setXY(i, pp.getX(i) / 7, pp.getZ(i) / 7);
       const pm = new THREE.Mesh(pg, gm.material.clone()); pm.material.polygonOffset = false; root.add(pm); state.surfaceOnly.push(pm); } }
-  frame.water.scale.set(5, 5, 1); frame.water.position.set((x0 + x1) / 2, WATER_Y, (z0 + z1) / 2);
+  frame.water.scale.set(5, 5, 1); frame.water.position.set((x0 + x1) / 2, WATER_Y, (z0 + z1) / 2); if (COUNTRY === 'upland') { frame.water.visible = false; frame.noWater = true; }
   // the ways: a ribbon along each drawn line. A road is paved and stands a little proud on its bank; a track is worn earth.
   const roadM = new THREE.MeshLambertMaterial({ map: tex(tile('road', 256)) }), bankM = new THREE.MeshLambertMaterial({ map: tex(tile('rubble', 128)) }), trackM = new THREE.MeshLambertMaterial({ map: tex(tile('mud', 128)), color: 0xb9a184 });
   const ribbon = (pts, w, y, mat, vScale) => { const P = [], UV = [], I = []; let run = 0;
@@ -337,7 +471,7 @@ function build(zoneData) {
     const lit = has(/hearth|\bfire\b|kiln/) && !has(/\bcold\b|can be laid|dead fire|burned out|nobody burns/);
     if (has(/\bfire\b|hearth|kiln/) && !has(/fire-well|fluecowl/)) { const [px, pz] = spot(), h0 = height(px, pz); add(new THREE.CylinderGeometry(0.95, 1.05, 0.3, 10), stoneM, px, h0 + 0.15, pz); if (lit) { litFires.push([px, pz]); add(new THREE.SphereGeometry(0.34, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffa24a }), px, h0 + 0.36, pz).scale.y = 0.45; const l = new THREE.PointLight(0xff9a50, 22, 16, 1.6); l.position.set(px, h0 + 1.1, pz + 0.4); root.add(l); } props.push(lit ? 'fire, lit' : 'fire ring, cold'); }
     pushP(...moreProps(p, s, x, z, has, spot, add, PM, named));
-    const own = houses.find((b) => b.place === p.id) || (R.sites || []).find((q) => q.place === p.id) || lands.find((q) => q.place === p.id), ofBuilt = p.into && (houses.some((b) => b.plan === p.into.plan) || (R.sites || []).some((q) => q.plan === p.into.plan) || lands.some((q) => q.plan === p.into.plan));
+    const own = houses.find((b) => b.place === p.id) || (R.sites || []).find((q) => q.place === p.id) || lands.find((q) => q.place === p.id), ofBuilt = p.into && (houses.some((b) => b.plan === p.into.plan) || (R.sites || []).some((q) => q.plan === p.into.plan) || lands.some((q) => q.plan === p.into.plan) || (gal && p.into.plan === 'roofed-mile'));
     if (p.into && !ofBuilt) { for (const sx of [-0.8, 0.8]) add(new THREE.BoxGeometry(0.18, 2.3, 0.18), dark, x + sx, y() + 1.15, z - 4.2); add(new THREE.BoxGeometry(1.9, 0.18, 0.2), dark, x, y() + 2.3, z - 4.2); props.push('door'); }
     const people = []; if (!(houses.some((q) => q.place === p.id) || (R.sites || []).some((q) => q.place === p.id))) pending.push({ p, s, x, z, anchors, people, land: lands.find((q) => q.place === p.id) || null });      // stood once every building is up (standPeople)
     if ((s.hunts || []).some((h) => /heron/i.test(h.what || ''))) for (let i = 0; i < 2; i++) {      // the sheet names gallows herons here: they stand in the nearest water
@@ -348,6 +482,7 @@ function build(zoneData) {
   for (const b of houses) buildHouse(b, zoneData);
   if (site) buildSite(site, zoneData);
   for (const L of lands) (COUNTRY === 'upland' ? buildUpLand : buildLand)(L, zoneData);
+  buildGallery();
   standPeople();
   if (R.deeps && R.deeps[0]) buildBank(R.deeps[0], zoneData);
   // Lew Ashby (his sheet: "in the game, at the Outside Fire's edge"), three paces from the fire, the coughers' rule
@@ -645,7 +780,8 @@ function landTint(x, z) { const la = landAt(x, z, 22); if (!la) return null; con
 // ---- lands in the hills (M2 part two): a plan laid on the upland, its floor a plane fitted to the hill under it, each
 // building level on its own floor, a gorge cut where the plan draws one
 const polySpanZ = (poly, x) => { let lo = Infinity, hi = -Infinity; for (let i = 0; i < poly.length; i++) { const a = poly[i], b = poly[(i + 1) % poly.length]; if ((a[0] - x) * (b[0] - x) > 0 || a[0] === b[0]) continue; const t = (x - a[0]) / (b[0] - a[0]), z = a[1] + (b[1] - a[1]) * t; lo = Math.min(lo, z); hi = Math.max(hi, z); } return lo < hi ? [lo, hi] : null; };
-function upLandPlane(L) { let n = 0, sx = 0, sz = 0, sy = 0, sxx = 0, szz = 0, sxz = 0, sxy = 0, szy = 0; const [[x0, z0], [x1, z1]] = L.bounds;
+function upLandPlane(L) { if (L.damLand) { L.pl = null; L.flat = L.areas.filter((a) => /^(room|hall)$/.test(a.k) && a.rect).map((a) => ({ ...a, y: dam.crest + 0.12 })); return; }
+  let n = 0, sx = 0, sz = 0, sy = 0, sxx = 0, szz = 0, sxz = 0, sxy = 0, szy = 0; const [[x0, z0], [x1, z1]] = L.bounds;
   for (let i = 0; i <= 8; i++) for (let j = 0; j <= 8; j++) { const x = x0 + (x1 - x0) * i / 8, z = z0 + (z1 - z0) * j / 8, y = upLow(L.at[0] + x, L.at[1] + z); n++; sx += x; sz += z; sy += y; sxx += x * x; szz += z * z; sxz += x * z; sxy += x * y; szy += z * y; }
   const mx = sx / n, mz = sz / n, my = sy / n, cxx = sxx / n - mx * mx, czz = szz / n - mz * mz, cxz = sxz / n - mx * mz, cxy = sxy / n - mx * my, czy = szy / n - mz * my, det = cxx * czz - cxz * cxz || 1;
   const b = (cxy * czz - czy * cxz) / det, c = (czy * cxx - cxy * cxz) / det; L.pl = [my - b * mx - c * mz, b, c];
@@ -657,7 +793,7 @@ function upLandPlane(L) { let n = 0, sx = 0, sz = 0, sy = 0, sxx = 0, szz = 0, s
 function gorgeAt(L, lx, lz) { const b = polySpanZ(L.gorge.band, lx); if (!b || lz < b[0] || lz > b[1]) return null; const w = polySpanZ(L.gorge.water, lx), D = L.gorge.depth;
   if (!w) return null; if (lz >= w[0] && lz <= w[1]) return -D - 0.1 * noise(lx * 9, lz * 9);
   const t = lz < w[0] ? (lz - b[0]) / Math.max(1, w[0] - b[0]) : (b[1] - lz) / Math.max(1, b[1] - w[1]); return -(D - 0.5) * Math.min(1, Math.max(0, t)) ** 0.85 + noise(lx * 3, lz * 3) * 0.3 * t; }
-function upLand(x, z, u) { const la = landAt(x, z, 30); if (!la || !la.L.pl) return u; const { L, lx, lz } = la, P = L.pl, w = nearWay(x, z), hw = w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2;
+function upLand(x, z, u) { const la = landAt(x, z, 30); if (la && la.L.damLand) { for (const a of la.L.flat) if (inA(a, la.lx, la.lz, 0.5)) return a.y; return u; } if (!la || !la.L.pl) return u; const { L, lx, lz } = la, P = L.pl, w = nearWay(x, z), hw = w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2;
   if (w.kind === 'road' && w.d <= hw + 0.3) return u;      // the road keeps its own grade, over a gorge too: a bridge
   const [[x0, z0], [x1, z1]] = L.bounds, d = Math.hypot(Math.max(0, x0 - lx, lx - x1), Math.max(0, z0 - lz, lz - z1)), y = P[0] + P[1] * lx + P[2] * lz + 0.12;
   if (d === 0) { if (L.gorge) { const g = gorgeAt(L, lx, lz); if (g !== null) return y + g; } for (const a of L.flat) if (inA(a, lx, lz, 1)) return a.y; }
@@ -831,6 +967,7 @@ function buildUpLand(L, zoneData) {
       else if (m.t === 'deadtree') { const t = box(0.5, 0.5, 14, mat(tile('wood', 64), 1, 6, 0x4a3e34), mx - 4, y + 0.6, mz, 0.9); t.rotation.z = 0.15; for (let i = 0; i < 4; i++) { const br = box(0.12, 0.12, 3, woodM, mx - 6 + i * 2.5, y + 1.2, mz - 1 + i, i); br.rotation.x = 0.5; } box(1.0, 0.1, 1.0, woodM, mx - 1, y + 0.9, mz + 1.2, 0.3); const wh = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.06, 6, 12), woodM); wh.position.set(mx + 1.2, y + 1.0, mz - 0.6); wh.rotation.x = 1.2; G.add(wh); }      // the fallen tree against the pier, and what it caught: a cart wheel, a coffin lid
       else if (m.t === 'vent') { for (let k = 0; k < 4; k++) { const sm = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex(), transparent: true, depthWrite: false, color: 0xf2efe8 })); sm.position.set(ox + mx, y + 0.8 + k * 1.2, oz + mz); sm.scale.set(2 + k, 2 + k, 1); sm.userData = { y0: sm.position.y, k }; root.add(sm); smoke.push(sm); } } }
     S.track = [6, span[1] + 6]; S.bridge = [0, span[1] + 4]; S.fire = S.winch || S.track; }
+  if (P === 'hollowmere-dam') buildDam(L, { box, house, drywall, blockAt, roofOver, ashM, woodM, slateM, dark, iron });
   if (P === 'spiral-fold') {      // one wall wound inward fourteen times over a hillside, a ring to a generation; the inner rings mossed and sunken, the outer sharp
     const w = L.walls[0], room = L.areas.find((a) => a.z === 4), c = mid(room), far = Math.max(...w.pts.map((q) => Math.hypot(q[0] - c[0], q[1] - c[1])));
     const secret = L.doors.filter((d) => d.kind === 'secret').map((d) => ({ ...d, w: 1.4 }));
@@ -1759,10 +1896,10 @@ function step(dt) {
   if (route && !lead.to && mode === 'walk') { while (route.pts[route.i] && route.i < route.pts.length - 1 && clearance(route.pts[route.i][0], route.pts[route.i][1]) < 0.3) route.i++;      // a route point under a wall is passed over
     const p = route.pts[route.i++]; if (p) lead.to = new THREE.Vector3(p[0], 0, p[1]); else { state.routeDone = route.id; route = null; } }
   const w = nearWay(lead.pos.x, lead.pos.z), on = w.d <= (w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2) + 0.4;
-  const foot = weatherLook(dt), deep = siteFloor(lead.pos.x, lead.pos.z) === null && !(bank && bank.cur === 1) && height(lead.pos.x, lead.pos.z) < WATER_Y - 0.05; state.wading = deep;
+  const foot = weatherLook(dt), deep = siteFloor(lead.pos.x, lead.pos.z) === null && !(bank && bank.cur === 1) && height(lead.pos.x, lead.pos.z) < waterY(lead.pos.x, lead.pos.z) - 0.05; state.wading = deep;
   const sp = 2.3 * (deep ? WADE_PACE : on ? 1 : OFF_ROAD) * (keys.shift || state.run ? (deep ? 1 : RUN) : 1) * foot; state.onWay = on ? w.kind : null;
   const before = lead.dist; lead.update(dt, sp); state.walked += lead.dist - before;
-  if (lead.to && !(site && site.cur > 0) && !(bank && bank.cur === 1) && height(lead.pos.x + Math.sign(lead.to.x - lead.pos.x) * 0.4, lead.pos.z + Math.sign(lead.to.z - lead.pos.z) * 0.4) <= WATER_Y - WADE && !route) { lead.to = null; if (tNow - (state.deepSaid || -99) > 12) { state.deepSaid = tNow; say('Too deep. The mere takes a walker here: go round, or find where it shallows.'); } }
+  if (lead.to && !(site && site.cur > 0) && !(bank && bank.cur === 1) && height(lead.pos.x + Math.sign(lead.to.x - lead.pos.x) * 0.4, lead.pos.z + Math.sign(lead.to.z - lead.pos.z) * 0.4) <= waterY(lead.pos.x, lead.pos.z) - WADE && !route) { lead.to = null; if (tNow - (state.deepSaid || -99) > 12) { state.deepSaid = tNow; say('Too deep. The mere takes a walker here: go round, or find where it shallows.'); } }
   // the others walk where the lead walked, so they come through a door the way the lead did
   if (!trail.length || Math.hypot(trail[trail.length - 1][0] - lead.pos.x, trail[trail.length - 1][1] - lead.pos.z) > 0.25) { trail.push([lead.pos.x, lead.pos.z]); if (trail.length > 60) trail.shift(); }
   for (let i = 1; i < party.length; i++) { const b = party[i]; if (b.away) { if (b.tied) b.update(dt, 0); continue; } if (b.busy) { b.update(dt, 2.2); continue; } const k = trail.length - 1 - 5 * i; if (k >= 0) { const [tx, tz] = trail[k]; if (Math.hypot(tx - b.pos.x, tz - b.pos.z) > 0.3) b.to = new THREE.Vector3(tx, 0, tz); } else if (party[i - 1].pos.distanceTo(b.pos) > 1.35) b.to = party[i - 1].pos.clone().add(new THREE.Vector3(-party[i - 1].face * 1.1, 0, 0)); b.update(dt, sp * 1.08); }
@@ -1778,7 +1915,7 @@ function step(dt) {
       for (const q of b.people || []) q.fig.update(dt); }
     state.indoors = !!(rm && rm.inside && (rm.b.roof || rm.b.cur < rm.b.floors - 1)); state.floor = rm && rm.inside ? rm.b.cur : 0;
     if (rm && rm.b === site) state.indoors = site.cur === 1 || site.cur === 2 || (site.cur === 0 && inR(lead.pos.x - site.at[0], lead.pos.z - site.at[1], site.tap)); }
-  if (!(bank && bank.cur === 1)) siteView(dt); landView(); bankView(dt);
+  if (!(bank && bank.cur === 1)) siteView(dt); landView(); galView(); bankView(dt);
   // the nearest place: its name comes up on approach, and the book follows it
   let best = null, bd = 1e9; for (const p of state.places) { const d = Math.hypot(p.x - lead.pos.x, p.z - lead.pos.z); p.d = d; if (d < bd) { bd = d; best = p; } }
   if (best && bd < 45 && state.near !== best) { state.near = best; say(best.name); }
