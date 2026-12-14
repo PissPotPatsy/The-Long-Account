@@ -335,3 +335,22 @@ is the measure of how full and how finely made the world is; O22 stands, so noth
     - Fought once to that end: it took Rafe once, Rafe carries a wound that stays, and it is worth 450.
   **New, for the owner:** every line and colour of the drawing; all the distances and times above; the rage's numbers; the heap and the hoard. Checks: routes z1 11/11, z2 and z3 16/16 each, W0-W3, W10, W12 and W15 (and their lost tries), W22, lan, bank, index, play_fight 296/300, check_lore 0, check_hours agrees.
 - **O40 and O41 recorded** (2026-12-14, after the owner's message at 16:33): W10's dog is the yellow one; Claude's decisions on the Bent Span, the Kin at the lodge, the Halwen mark, the Roofed Mile, the gravenback and every map disagreement; the owner's direction for the game's look, written as **V, the look pass**, then the deep polish run. Put to the owner: what follows from W11's two sides, and how Jude Marle, Sere and Harne die.
+- **Eighty-seventh sitting (V, batch R, first part): the rulings O40 and O41 applied.** Recorded in `data/rules/the-rulings-applied.md` and `.json`.
+  - **W10's dog** is now written as the owner's ruling.
+  - **The Halwen mark** (`halwenMark` in `region.js`) is an open hand, palm out, holding three ears of grain upright. It is cut in each Halwen Stone's panel, and raised over Halwen's inner doorway as the household emblem, its fingers chipped away.
+  - **The Mile's due:** old heels of bread lie in the recess by the south mouth, and the carrier in "The detour" leaves a fresh one.
+  - **The third and fifth piers' places** (z2-14, z2-13) stand 12 and 22 m in from the south mouth (`MOVES` in `gen_region.js`).
+  - **The Kin at the lodge:** the lodge's "five of the six, after the move" line stands once the story has W14, without Sere; before that they are at the glasshouse range. Checked both ways.
+  - **Halwen's records tower** is narrow, 5.2 m across, with a newel stair.
+  - **Coldbarrow's south road (z1-31)** stands at the town's open south side (`LAND_MOVES`).
+  - **Built** (`buildZ1Ruled`):
+    - the Listeners' Cairn, beside the road, felt-bound;
+    - the Charter Stones, nine posts 200 m apart north and south, the fourth pushed over by the Heirs, the ninth with no crown, pick uphill and crown downhill;
+    - the Tower That Never Rang, at 1 m a square, with its yard, waiting bell, stump, nine steps, poles and ladder.
+  - **The still camera** can now be set to a fixed eye and target (`view.eye` and `view.at`), for stills only.
+
+  **New, for the owner:** every size, count, look and setting listed on the page. The Charter Stones' line is set so the fourth lies by the Heirs, which puts the sheet's first post 600 m south of its zone place.
+
+  **Not reached:** W23 at the Bent Span; Brackenreach and Low Harrow laid as lands (the rulings take effect there); the gravenback; road travel that keeps walking. These are R's second part.
+
+  **Checks:** routes z1 11/11, z2 and z3 16/16 each; W0–W3, W10, W12, W15 (and their lost tries), W22; lan, bank, index; play_fight 296/300; check_lore 0; check_hours agrees.

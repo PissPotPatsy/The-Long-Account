@@ -17,6 +17,10 @@ const lv = plan.levels[0];
 const routes = lv.routes.map((r, i) => ({ id: 'r' + i, kind: r.k, pts: r.pts.map(p => [Math.round(p[0] * U * 10) / 10, Math.round(p[1] * U * 10) / 10]) }));
 for (const r of routes) r.length = Math.round(r.pts.slice(1).reduce((n, p, i) => n + Math.hypot(p[0] - r.pts[i][0], p[1] - r.pts[i][1]), 0));
 const places = sheets.map(s => { const w = ways.places[s.id] || {}; return { id: s.id, n: s.n, name: s.name, kind: s.kind, at: s.cell, into: w.into || null }; });
+// places the owner's rulings move (O41), each set a distance from one place toward another (new: the line is by rule)
+const MOVES = { z2: [{ id: 'z2-14', from: 'z2-15', toward: 'z2-10', d: 12, why: 'O41: the atlas counts the third pier 12 m in from the south mouth' }, { id: 'z2-13', from: 'z2-15', toward: 'z2-10', d: 22, why: 'O41: the fifth pier 22 m in' }] };
+for (const mv of MOVES[zone] || []) { const p = places.find((q) => q.id === mv.id), a = places.find((q) => q.id === mv.from).at, b = places.find((q) => q.id === mv.toward).at, l = Math.hypot(b[0] - a[0], b[1] - a[1]);      // the Roofed Mile runs straight between its two mouths, and is no route of the sheet's
+  p.moved = { from: p.at, why: mv.why }; p.at = [Math.round((a[0] + (b[0] - a[0]) * mv.d / l) * 10) / 10, Math.round((a[1] + (b[1] - a[1]) * mv.d / l) * 10) / 10]; }
 // how far each place stands from the nearest drawn route: a check on the frame, and a fact the game uses
 const segDist = (p, a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); };
 for (const p of places) { let best = 1e9; for (const r of routes) for (let i = 1; i < r.pts.length; i++) best = Math.min(best, segDist(p.at, r.pts[i - 1], r.pts[i])); p.off_route = Math.round(best); }
@@ -241,6 +245,12 @@ for (const D of LANDS.filter((x) => places.some((p) => p.id === x.place))) {
     // a short track from the nearest way up to a point of the plan (new)
     if (D.link) { const q = M(D.link), ab = [place.at[0] + q[0], place.at[1] + q[1]], w = nearestWay(ab); Ld.routes.push({ k: 'track', pts: [[+(w.q[0] - place.at[0]).toFixed(2), +(w.q[1] - place.at[1]).toFixed(2)], q], link: true }); } }
 }
+// a place the rulings set on a laid land (O41: Coldbarrow's south road, z1-31, moves to the town's open south side): at the end of the
+// land's own road nearest the named room's label (new: the spot is by rule)
+const LAND_MOVES = { z1: [{ id: 'z1-31', plan: 'coldbarrow', room: 1, why: "O41: Coldbarrow's south road stands at the town's open south side" }] };
+for (const mv of LAND_MOVES[zone] || []) { const p = places.find((q) => q.id === mv.id), Ld = lands.find((l) => l.plan === mv.plan); if (!p || !Ld) continue; const lb = Ld.labels.find((q) => q.z === mv.room); if (!lb) continue;
+  let best = null; for (const r of Ld.routes) for (const q of [r.pts[0], r.pts[r.pts.length - 1]]) { const d = Math.hypot(q[0] - lb.at[0], q[1] - lb.at[1]); if (!best || d < best.d) best = { d, q }; }
+  p.moved = { from: p.at, why: mv.why }; p.at = [Ld.at[0] + best.q[0], Ld.at[1] + best.q[1]]; p.off_route = 0; p.on_land = mv.plan; }
 // ---- deeps (M1 part seven): a plan that lies under the ground, entered by a shaft from a place above (the Burning
 // Bank, under the fire-well at z3-49). Laid in metres from the shaft the plan draws, under the place's own fire-well.
 // New and by rule: the scale (1.5 m to the plan's unit, where it draws 10: at that scale the Warm Rows' rooms, cut 8
