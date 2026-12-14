@@ -6,6 +6,7 @@ import * as THREE from '../vendor/three.module.js';
 import { sheet, tile, reedTuft, heronPic, ANIM, SHEET_COLS, SHEET_ROWS } from './art.js';
 import { Talk, loadTalk, TALK_CSS, voiceFor } from './talk.js';
 import { Weather, loadWeather } from './weather.js';
+import { face as sunFace, part as dayPart, holds as whenHolds } from './sun.js';
 import { Frame } from './post.js';
 import { WATER_Y, buildAsh } from './world.js';
 import { loadZone, loadRegion, zoneFor } from './data.js';
@@ -17,18 +18,23 @@ import { loadLevels } from './levels.js';
 const PX = 0.015, $ = (id) => document.getElementById(id);
 const OFF_ROAD = 0.55, RUN = 2.6, ROAD_W = 5.0, TRACK_W = 1.8;      // new: a walker off the ways in the fen goes at 55 parts in 100; running is 2.6 times a walk
 const hash = location.hash.replace(/^#/, '') || 'z3';
+// the hour (new, sitting 69). ?hour=0..24 starts the clock at that hour and the day runs on, an hour of the country to a
+// minute of play; ?day= is the day's number, which fixes the sun's face (lore/the-calendar.md, CANON O8). Without
+// ?hour the light is the one every scene was made under and nothing is gated by the hour, so the beats play as before.
+const QS = new URLSearchParams(location.search), clock = { hour: QS.has('hour') ? (((+QS.get('hour') || 0) % 24) + 24) % 24 : null, day: QS.has('day') ? Math.max(0, +QS.get('day') | 0) : 1, rate: 1 / 60, part: null };
 const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.setPixelRatio(1);
 const scene = new THREE.Scene(), root = new THREE.Group(); scene.add(root);
 scene.fog = new THREE.FogExp2(0x24282b, 0.0125);
 const camera = new THREE.PerspectiveCamera(31, 16 / 9, 2, 700);
 const frame = new Frame(renderer, scene, root, camera), ash = buildAsh(root);
-const hemi = new THREE.HemisphereLight(0x9aa6b3, 0x5d564f, 1.7); root.add(hemi); { const sun = new THREE.DirectionalLight(0xff9a6a, 0.9); sun.position.set(-21, 25, -50); root.add(sun); }
+const hemi = new THREE.HemisphereLight(0x9aa6b3, 0x5d564f, 1.7); root.add(hemi); const sunL = new THREE.DirectionalLight(0xff9a6a, 0.9); sunL.position.set(-21, 25, -50); root.add(sunL);
 const say = (t) => { const e = $('tell'); e.textContent = t; e.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => e.classList.remove('on'), 5200); };
 const tex = (cv, rx = 1, rz = 1) => { const t = new THREE.CanvasTexture(cv); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, rz); return t; };
 
 // ---- figures: one drawing per kind, shared by everyone of that kind
 const base = {}; const texOfKind = (k) => { if (!base[k]) { const s = sheet(k), t = new THREE.CanvasTexture(s.canvas); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; base[k] = { s, t }; } const b = base[k], t = b.t.clone(); t.repeat.set(1 / SHEET_COLS, 1 / SHEET_ROWS); t.needsUpdate = true; return { s: b.s, t }; };
+const STRIDE = { greymaw: 1.25, boar: 1.0, rook: 0.24 };      // metres to one walk cycle
 class Fig {
   constructor(kind, x, z, face = 1) {
     const { s, t } = texOfKind(kind); this.kind = kind; this.pos = new THREE.Vector3(x, 0, z); this.to = null; this.face = face; this.t = Math.random() * 3; this.dist = 0; this.speed = 2.3; this.tex = t;
@@ -46,7 +52,7 @@ class Fig {
       this.pos.addScaledVector(d, st); this.dist += st; moving = true; if (Math.abs(d.x) > 0.2) this.face = d.x > 0 ? 1 : -1; } else this.to = null; }
     this.pos.y = height(this.pos.x, this.pos.z) + (this.lift || 0);
     const fr = (name, k) => ANIM[name][0] + Math.min(ANIM[name][1] - 1, Math.floor(k * ANIM[name][1]));
-    let col = moving ? fr('walk', (this.dist / (this.kind === 'greymaw' ? 1.25 : 1.55)) % 1) : fr(this.ready ? 'ready' : 'idle', (this.t * 0.45) % 1);
+    let col = moving ? fr('walk', (this.dist / (STRIDE[this.kind] || 1.55)) % 1) : fr(this.ready ? 'ready' : 'idle', (this.t * 0.45) % 1);
     if (this.anim) { const k = (this.t - this.anim.t0) / this.anim.dur; if (k >= 1 && !this.anim.hold) this.anim = null; else col = fr(this.anim.name, Math.min(0.999, k)); }
     this.tex.offset.set((col % SHEET_COLS) / SHEET_COLS, 1 - (Math.floor(col / SHEET_COLS) + 1) / SHEET_ROWS);
     this.mesh.position.copy(this.pos); this.mesh.scale.x = this.face * (this.small || 1) * (this.big || 1); this.mesh.scale.y = this.big || 1; this.shadow.position.set(this.pos.x, this.pos.y + 0.02, this.pos.z);
@@ -419,7 +425,40 @@ function weatherLook(dt) {
   ash.uniforms.px.value = (state.indoors ? 0.15 : 1) * 2 * (sh('ashfall') + 0.5 * sh('miasma') + 0.6 * sh('sleet') + 0.8 * sh('squall'));        // nothing falls in the Calm or the frost
   { const out = sh('ashfall') + sh('squall') < 0.5; for (const h of herons) h.visible = out; }      // the lore: herons go to ground in ashfall and in a squall
   moths.visible = sh('sleet') < 0.5; lamp.intensity = 13 * (1 + 0.25 * sh('squall') - 0.3 * sh('sleet'));
-  state.weather = n.id; state.sight = n.sight; return n.footing; }        // Edda's lamp, as on the Causeway
+  state.weather = n.id; state.sight = n.sight; hourLook(dt); return n.footing; }        // Edda's lamp, as on the Causeway
+// ---- the hour's light (new, sitting 69). The weather sets the light as it always has; the hour then moves it,
+// so a miasma stays green and a frost blue at every hour. The look every scene was made under is near the dusk's:
+// at dusk it is only warmed and dimmed a little. Night is the open rules' darkness with the ash for a sky: the fog closes, the ground goes blue-black,
+// and Edda's lamp is worth more. By day (O8) the far haze is dun: a coin day is grey and flat, a coal day a brown
+// gloom, and a clear noon, ten to half past two on the days the calendar gives it, burns through. Every sunrise and
+// sunset shows the coal sun, red and low. A Bright Hour is not made here.
+let lampK = 1;
+const smo = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+const TOD = {      // each against the scenes' own look: dusk, night, then a coin day, a clear noon and a coal day
+  fog: { dusk: [1.22, 0.95, 0.83], night: [0.26, 0.28, 0.36], coin: [1.42, 1.3, 1.16], clear: [1.95, 1.8, 1.6], coal: [1.12, 0.88, 0.76] },
+  hemi: { dusk: [1.14, 0.96, 0.86], night: [0.7, 0.82, 1.08], coin: [1.06, 1.0, 0.9], clear: [1.26, 1.18, 1.05], coal: [1.08, 0.9, 0.8] },
+  hemiI: { dusk: [0.94, 0.94, 0.94], night: [0.17, 0.17, 0.17], coin: [1.08, 1.08, 1.08], clear: [1.32, 1.32, 1.32], coal: [0.86, 0.86, 0.86] },
+  sun: { dusk: [1.0, 0.6, 0.42], night: [0, 0, 0], coin: [0.36, 0.35, 0.33], clear: [1.4, 1.3, 1.15], coal: [0.4, 0.26, 0.21] },
+  skyLo: { dusk: [0.05, 0.062, 0.072], night: [0.012, 0.014, 0.018], coin: [0.1, 0.1, 0.095], clear: [0.15, 0.16, 0.16], coal: [0.06, 0.05, 0.05] },
+  skyHi: { dusk: [0.3, 0.19, 0.13], night: [0.05, 0.04, 0.035], coin: [0.28, 0.26, 0.22], clear: [0.44, 0.43, 0.39], coal: [0.2, 0.12, 0.09] },
+  glit: { dusk: [0.5, 0.33, 0.2], night: [0.1, 0.08, 0.06], coin: [0.3, 0.28, 0.24], clear: [0.62, 0.56, 0.44], coal: [0.3, 0.18, 0.12] } };
+const PART_SAY = { dawn: 'Dawn. The coal sun comes up out of the ash, red.', day: { coin: 'Day: a pale coin behind the ash, and grey light.', clear: 'Day. A clear noon is due: the sun will burn through about ten.', coal: 'A coal day: the dark disc all day, its edge red.' }, dusk: 'Dusk. The coal sun goes down into the ash.', night: 'Night. The Quiet, until dawn.' };
+function hourLook(dt) {
+  if (clock.hour == null) return;
+  if (mode === 'walk') clock.hour = (clock.hour + dt * clock.rate) % 24;
+  const f = sunFace(clock.day, clock.hour / 24), part = dayPart(clock.hour), hi = smo(0.1, 0.35, f.el), nt = 1 - f.up, dk = f.up * (1 - hi), dy = f.up * hi;
+  const mixOf = (key) => { const T = TOD[key], d = f.kind === 'coal' ? T.coal : T.coin.map((v, i) => v + (T.clear[i] - v) * f.clear); return T.dusk.map((v, i) => v * dk + T.night[i] * nt + d[i] * dy); };
+  const fr = mixOf('fog'), hr = mixOf('hemi'), indoorsK = state.indoors ? 0.5 : 1, ease = (v) => 1 + (v - 1) * indoorsK;
+  scene.fog.color.setRGB(scene.fog.color.r * fr[0], scene.fog.color.g * fr[1], scene.fog.color.b * fr[2]); scene.fog.density *= 1 + 0.4 * nt * indoorsK;
+  hemi.color.setRGB(hemi.color.r * hr[0], hemi.color.g * hr[1], hemi.color.b * hr[2]); hemi.intensity *= ease(mixOf('hemiI')[0]);
+  const sc = mixOf('sun'), si = Math.max(sc[0], sc[1], sc[2]); sunL.intensity = 0.9 * si; if (si > 0) sunL.color.setRGB(sc[0] / si, sc[1] / si, sc[2] / si);
+  sunL.position.set(Math.cos(f.az) * 50 * Math.max(0.25, Math.cos(f.el)), 6 + Math.sin(Math.max(0, f.el)) * 60, -50 + Math.sin(f.az) * 18);      // east at dawn, high and to the south at noon, west at dusk
+  const wu = frame.water && frame.water.material.uniforms; if (wu && wu.skyLo) { wu.skyLo.value.fromArray(mixOf('skyLo')); wu.skyHi.value.fromArray(mixOf('skyHi')); wu.glitC.value.fromArray(mixOf('glit')); }
+  lampK = 1 + 0.45 * nt - 0.3 * dy;
+  state.hour = Math.round(clock.hour * 100) / 100; state.part = part; state.sun = f.kind; state.clear = Math.round(f.clear * 100) / 100;
+  if (part !== clock.part) { const first = clock.part === null; clock.part = part; onPart(part, first); const w = PART_SAY[part]; say(typeof w === 'string' ? w : f.kind === 'clear' && clock.hour >= 10 && clock.hour < 14.5 ? 'A clear noon: the sun burns through the ash, and things throw shadows.' : w[f.kind]); }
+}
+
 
 function build(zoneData) {
   for (const r of R.routes) if (r.kind !== 'listen') for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i]; segs.push({ ax: a[0], az: a[1], bx: b[0], bz: b[1], L2: (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, kind: r.kind, route: r.id }); }
@@ -512,7 +551,7 @@ function build(zoneData) {
     if (has(/\bcart\b|wagon/)) { const [px, pz] = spot(), h0 = height(px, pz); add(new THREE.BoxGeometry(2.2, 0.5, 1.1), woodM, px, h0 + 0.75, pz, 0.3); for (const sx of [-0.8, 0.8]) { const wh = add(new THREE.CylinderGeometry(0.5, 0.5, 0.1, 12), woodM, px + sx, h0 + 0.5, pz + 0.6, 0.3); wh.rotation.x = Math.PI / 2; } props.push('cart'); }
     if (has(/\bstack\b|peat/)) { const [px, pz] = spot(), h0 = height(px, pz); for (let i = 0; i < 3; i++) add(new THREE.BoxGeometry(1.6 - i * 0.3, 0.4, 1.0 - i * 0.15), new THREE.MeshLambertMaterial({ color: 0x2c2520 }), px, h0 + 0.2 + i * 0.4, pz); props.push('stack'); }
     const lit = has(/hearth|\bfire\b|kiln/) && !has(/\bcold\b|can be laid|dead fire|burned out|nobody burns/);
-    if (has(/\bfire\b|hearth|kiln/) && !has(/fire-well|fluecowl/)) { const [px, pz] = spot(), h0 = height(px, pz); add(new THREE.CylinderGeometry(0.95, 1.05, 0.3, 10), stoneM, px, h0 + 0.15, pz); if (lit) { litFires.push([px, pz]); add(new THREE.SphereGeometry(0.34, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffa24a }), px, h0 + 0.36, pz).scale.y = 0.45; const l = new THREE.PointLight(0xff9a50, 22, 16, 1.6); l.position.set(px, h0 + 1.1, pz + 0.4); root.add(l); } props.push(lit ? 'fire, lit' : 'fire ring, cold'); }
+    if (has(/\bfire\b|hearth|kiln/) && !has(/fire-well|fluecowl/)) { const [px, pz] = spot(), h0 = height(px, pz); add(new THREE.CylinderGeometry(0.95, 1.05, 0.3, 10), stoneM, px, h0 + 0.15, pz); if (!lit) coldFires.push([px, pz, h0, p.id, (s.use || []).find((u) => /fire/i.test(u)) || '']); if (lit) { litFires.push([px, pz]); add(new THREE.SphereGeometry(0.34, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffa24a }), px, h0 + 0.36, pz).scale.y = 0.45; const l = new THREE.PointLight(0xff9a50, 22, 16, 1.6); l.position.set(px, h0 + 1.1, pz + 0.4); root.add(l); } props.push(lit ? 'fire, lit' : 'fire ring, cold'); }
     pushP(...moreProps(p, s, x, z, has, spot, add, PM, named));
     const own = houses.find((b) => b.place === p.id) || (R.sites || []).find((q) => q.place === p.id) || lands.find((q) => q.place === p.id), ofBuilt = p.into && (houses.some((b) => b.plan === p.into.plan) || (R.sites || []).some((q) => q.plan === p.into.plan) || lands.some((q) => q.plan === p.into.plan) || (gal && p.into.plan === 'roofed-mile'));
     if (p.into && !ofBuilt) { for (const sx of [-0.8, 0.8]) add(new THREE.BoxGeometry(0.18, 2.3, 0.18), dark, x + sx, y() + 1.15, z - 4.2); add(new THREE.BoxGeometry(1.9, 0.18, 0.2), dark, x, y() + 2.3, z - 4.2); props.push('door'); }
@@ -522,6 +561,10 @@ function build(zoneData) {
     const tag = document.createElement('div'); tag.className = 'tag place'; tag.textContent = p.name; tag.hidden = true; marks.append(tag);
     state.places.push({ ...p, x, z, props, people, tag, anchors, hunts: (s.hunts || []).length });
   }
+  // a room whose sheet keeps a fire ("one fire") and names a fluecowl over it, in a plan that draws no hearth: the
+  // hearth is laid against the room's far end wall, where its chimney stands in the gable (new: set by rule, sitting 69)
+  for (const b of houses) { if (b.marks.some((m) => m.t === 'fire')) continue; const ar = b.areas.find((a) => a.room && a.rect && (zoneData.sheets.get(a.room) || {}).hunts && zoneData.sheets.get(a.room).hunts.some((h) => /fluecowl/i.test(h.what || '')) && /\bfire\b|hearth/i.test(zoneData.sheets.get(a.room).light || '')); if (!ar) continue;
+    const [[x0, z0], [x1, z1]] = ar.rect; b.marks.push({ t: 'fire', floor: ar.floor || 0, label: 'the hearth (new, by rule)', s: 1, at: x1 - x0 >= z1 - z0 ? [x1 - 1.6, (z0 + z1) / 2 + 1.5] : [(x0 + x1) / 2, z0 + 1.6] }); }
   for (const b of houses) buildHouse(b, zoneData);
   if (site) buildSite(site, zoneData);
   for (const L of lands) (COUNTRY === 'upland' ? buildUpLand : buildLand)(L, zoneData);
@@ -1296,7 +1339,7 @@ function standPeople() {
       const n = /one at a time/.test(w.who) ? 1 : crowd ? 3 : / and /.test(name) ? 2 : 1, names = / and /.test(name) && !crowd ? name.split(/ and /) : Array(n).fill(name);
       names.forEach((nm, i) => { let h = 0; for (const c of nm + i) h = (h * 31 + c.charCodeAt(0)) >>> 0; const band = /Doleman|band/i.test(w.who);
         for (let tr = 0; tr < 10; tr++) { const a = i * 2.2 + tr * 0.7 + p.n * 0.37, fx = at[0] + Math.cos(a) * r * (1 + tr * 0.12), fz = at[1] + Math.sin(a) * r * (r > 2.4 ? 1 : 0.75) * (1 + tr * 0.12); if (!dry(fx, fz) || blocked(fx, fz)) continue;
-          const f = new Fig(band ? 'folk-e' : 'folk-' + 'abcd'[h % 4], fx, fz, fx < at[0] ? 1 : -1); f.speed = 0; if (/child/i.test(nm)) f.small = 0.72; f.update(0); people.push({ fig: f, name: nm, who: w.who, where: w.where }); stood++; (state.peopleAt = state.peopleAt || []).push([nm, Math.round(fx), Math.round(fz)]); break; } });
+          const f = new Fig(band ? 'folk-e' : 'folk-' + 'abcd'[h % 4], fx, fz, fx < at[0] ? 1 : -1); f.speed = 0; if (/child/i.test(nm)) f.small = 0.72; f.update(0); people.push({ fig: f, name: nm, who: w.who, where: w.where, when: w.when }); stood++; (state.peopleAt = state.peopleAt || []).push([nm, Math.round(fx), Math.round(fz)]); break; } });
       if (!crowd) held.add(name); } }
   state.people = { stood, skipped };
 }
@@ -1614,7 +1657,7 @@ function buildHouse(b, zoneData) {
   for (const room of ids) { const sh = zoneData.sheets.get(room); if (!sh) continue; b.rooms[room] = sh;
     for (const who of sh.who || []) { const name = who.who.split(/,| who | with /)[0].trim(); if (/^Edda\b/.test(name) || seen.has(name)) continue; const spots = WHERE[room] || {}, key = Object.keys(spots).find((k) => (who.where || '').toLowerCase().startsWith(k)); if (!key) continue; seen.add(name);
       const list = Array.isArray(spots[key][0]) ? spots[key] : [spots[key]], many = /two\b/i.test(name) ? 2 : 1;
-      for (let i = 0; i < many; i++) { const [px, pz] = list[i % list.length]; let h = 0; for (const c of name + i) h = (h * 31 + c.charCodeAt(0)) >>> 0; const f = new Fig('folk-' + 'abcd'[h % 4], ox + px, oz + pz, px > 1 ? 1 : -1); f.speed = 0; if (/child/i.test(name)) f.small = 0.72; f.update(0); b.people.push({ fig: f, name, room }); } } }
+      for (let i = 0; i < many; i++) { const [px, pz] = list[i % list.length]; let h = 0; for (const c of name + i) h = (h * 31 + c.charCodeAt(0)) >>> 0; const f = new Fig('folk-' + 'abcd'[h % 4], ox + px, oz + pz, px > 1 ? 1 : -1); f.speed = 0; if (/child/i.test(name)) f.small = 0.72; f.update(0); b.people.push({ fig: f, name, room, when: who.when }); } } }
 }
 // which of a building's rooms a point is in: the plan's own areas on the floor the party stands on, else the
 // building's own room; near the water gate, the culvert; just outside, the yard
@@ -1637,17 +1680,17 @@ function climb(dir) { if (underClimb(dir)) return true; if (bankClimb(dir)) retu
 // the squall or the Calm, and there they are not drawn (new). How: testers, they circle and close on the slowest; a
 // fire or a wall at the party's back holds them off; they will not cross deep water; most packs break off if one is
 // badly hurt (all the lore's, bestiary.md).
-const DRAWN = { greymaw: /greymaw/i, goblin: /goblin/i }, OUT = { greymaw: ['ashfall', 'miasma', 'hoarfrost'], goblin: ['ashfall'] };      // the bestiary's weather table: Greymaw on the roads in ashfall, close in by smell in miasma, hunt by moon in hoarfrost; goblins hunt by ash-light and go to ground in sleet
-const SEEN = { greymaw: 'Greymaw. They pace you, out past the light.', goblin: 'Goblins. They keep out of reach and wait for a turned back.' };
-const packs = []; let rules = null, slice = null, levels = null, fight = null, mode = 'walk', litFires = [];
+const DRAWN = { greymaw: /greymaw/i, goblin: /goblin/i }, OUT = { greymaw: ['ashfall', 'miasma', 'hoarfrost'], goblin: ['ashfall'] };      // (the peat-boar is drawn only with the clock running: boarStep)      // the bestiary's weather table: Greymaw on the roads in ashfall, close in by smell in miasma, hunt by moon in hoarfrost; goblins hunt by ash-light and go to ground in sleet
+const SEEN = { greymaw: 'Greymaw. They pace you, out past the light.', goblin: 'Goblins. They keep out of reach and wait for a turned back.', boar: 'Peat-boar, rooting in the wet ground. Shy, until they are cornered.' };
+const packs = []; let rules = null, slice = null, levels = null, fight = null, mode = 'walk', litFires = [], coldFires = [];
 const areaMid = (a) => a.rect ? [(a.rect[0][0] + a.rect[1][0]) / 2, (a.rect[0][1] + a.rect[1][1]) / 2] : a.circle ? [a.circle[0], a.circle[1]] : a.poly ? [a.poly.reduce((v, q) => v + q[0], 0) / a.poly.length, a.poly.reduce((v, q) => v + q[1], 0) / a.poly.length] : [0, 0];
 function setHunters(zoneData) {
-  const kinds = { greymaw: rules && [...rules.kinds.values()].find((k) => k.name === 'Greymaw'), goblin: rules && [...rules.kinds.values()].find((k) => k.name === 'Goblin') };
+  const kinds = { greymaw: rules && [...rules.kinds.values()].find((k) => k.name === 'Greymaw'), goblin: rules && [...rules.kinds.values()].find((k) => k.name === 'Goblin'), boar: rules && [...rules.kinds.values()].find((k) => k.name === 'Peat-boar') };
   let id = 0;
   // every sheet that says what hunts there: a zone place at its own position; a room at the place its plan stands for
   const landRoom = (sh) => { for (const L of lands) { if (L.below && L.below.areas.some((q) => q.room === sh.id)) return { below: true }; const ar = L.areas.find((q) => q.room === sh.id); if (ar) { const c = areaMid(ar); return { at: [L.at[0] + c[0], L.at[1] + c[1]], n: 7, id: L.place, land: L }; } } return null; };
   const where = (sh) => { if (sh.cell) return { at: sh.cell, n: sh.n || 1, id: sh.id }; const lr = landRoom(sh); if (lr) return lr.below ? null : lr; const b = houses.find((h) => h.rooms && h.rooms[sh.id]); if (b) return { at: b.at, n: 7, id: b.place, b }; let p = R.places.find((q) => q.into && q.into.to === sh.id); if (!p && sh.plan) { const one = R.places.filter((q) => q.into && q.into.plan === sh.plan); if (one.length === 1) p = one[0]; } return p ? { at: p.at, n: p.n, id: p.id } : null; };      // or the one place its plan stands for      // a room: its own building, else the place whose way leads into it
-  for (const sh of zoneData.sheets.values()) for (const [kname, re] of Object.entries(DRAWN)) {
+  for (const sh of zoneData.sheets.values()) for (const [kname, re] of Object.entries(clock.hour != null ? { ...DRAWN, boar: /peat-boar/i } : DRAWN)) {
     const h = (sh.hunts || []).find((x) => re.test(x.what || '') && !/^nothing/i.test(x.what || '') && !/salt is broken/i.test(x.note || '')); if (!h || !kinds[kname]) continue;
     const w = where(sh); if (!w || packs.some((q) => q.place === w.id && q.kind === kname)) continue;
     const kind = kinds[kname], m = /\+(\d+), (\d+)d(\d+)(?:\s*([+-])\s*(\d+))?/.exec(kind.block.attacks), dmg = kname === 'goblin' ? [1, 4, 2] : [+m[2], +m[3], (m[4] === '-' ? -1 : 1) * (+m[5] || 0)];
@@ -1657,12 +1700,12 @@ function setHunters(zoneData) {
     if (w.land) home = w.at;      // in a country plan, at the room its sheet is for (the spillway, the gallery's north mouth)
     for (let a = 0; a < 60 && !home; a++) { const ang = rnd() * 6.283, r = 10 + rnd() * 10, x = w.at[0] + Math.cos(ang) * r, z = w.at[1] + Math.sin(ang) * r; if (height(x, z) > WATER_Y + 0.25 && !blocked(x, z) && nearWay(x, z).d > 3) home = [x, z]; }
     if (!home) continue;
-    for (let i = 0; i < n; i++) { const f = new Fig(kname, home[0] + Math.cos(i * 2.2) * 1.6, home[1] + Math.sin(i * 2.2) * 1.2, i % 2 ? 1 : -1); f.speed = kname === 'goblin' ? 3.4 : 3.0; f.update(0);
-      const data = kname === 'goblin' ? { ...goblinData('h' + id++) } : { id: 'g' + id++, name: 'Greymaw', kind: 'beast', kindName: 'Greymaw', size: kind.size, hp: kind.block.hit_points, ac: kind.block.armour_class, dex: kind.block.abilities.dex, atk: +m[1], dmg, chop: dmg, blow: 'Bite', breaks: true, challenge: kind.block.challenge };
+    for (let i = 0; i < n; i++) { const f = new Fig(kname, home[0] + Math.cos(i * 2.2) * 1.6, home[1] + Math.sin(i * 2.2) * 1.2, i % 2 ? 1 : -1); f.speed = kname === 'goblin' ? 3.4 : kname === 'boar' ? 3.2 : 3.0; f.update(0);
+      const data = kname === 'goblin' ? { ...goblinData('h' + id++) } : { id: 'g' + id++, name: kind.name, kind: 'beast', kindName: kind.name, size: kind.size, hp: kind.block.hit_points, ac: kind.block.armour_class, dex: kind.block.abilities.dex, atk: +m[1], dmg, chop: dmg, blow: kname === 'boar' ? 'Tusk' : 'Bite', breaks: true, challenge: kind.block.challenge };
       dogs.push({ fig: f, data, gone: false }); }
     packs.push({ place: w.id, kind: kname, kindName: kind.name, what: h.what, when: h.when || '', home, dogs, counter: kind.counter, state: 'rest', t: 0, spent: false }); }
   state.packs = packs.length; state.dogs = packs.reduce((n, q) => n + q.dogs.length, 0); state.packKinds = packs.map((q) => q.kind + '@' + q.place);
-  setTrolls(zoneData); setCrawler(); setOrks(zoneData);
+  setTrolls(zoneData); setCrawler(); setOrks(zoneData); setRooks(zoneData, where); setCowls();
 }
 // ---- the Blind Quarry-Troll (lore/bestiary.md). One to a country plan whose sheets name it, on the ground its sheets
 // give (at rest on its shelf). It hunts by sound alone: a walk carries 6 m, a run 14 m (the Godot build's reaches); the
@@ -1698,6 +1741,102 @@ function setCrawler() {
   const data = { id: 'cr', name: 'The gallery-crawler', kind: 'beast', kindName: kind.name, size: kind.size, hp: kind.block.hit_points, ac: kind.block.armour_class, dex: kind.block.abilities.dex, atk: m ? +m[1] : 5, dmg, chop: dmg, blow: 'Forelegs and bite', breaks: false, challenge: kind.block.challenge, fears: FEARS[kind.name] };
   crawler = { place: 'roofed-mile', kind: 'crawler', kindName: 'The gallery-crawler', sD, home: [x, z], dogs: [{ fig: f, data, gone: false }], counter: kind.counter + ' Or a light held at it.', state: 'wait', t: 0, spent: false, told: false };
   state.crawler = { s: Math.round(sD), state: 'wait' };
+}
+// ---- what the hour brings (new, sitting 69). The area sheets' "when" lines say who is about at which part of the
+// day; with the clock running (?hour) the game keeps to them. People whose line names a part of the day stand only
+// then. Hunters with such a line hunt only then, as well as in their weathers. Three new kinds, by their sheets:
+// lych-rooks by day at the Carriers' Pit (a sign: the flock on the ground, all facing one way), peat-boar at dawn
+// and dusk at the Low Barrow and Moss Hythe (a fight, if the party corners them at their wallow), and the fluecowl
+// at a hearth that is left after dark (a sign, with its counters). Fires are a state the game knows: lit or cold,
+// kept or left.
+const hourFor = (pk) => clock.hour == null || whenHolds(pk.when, clock.part || dayPart(clock.hour));
+const allPeople = () => [...state.places.flatMap((p) => p.people || []), ...houses.flatMap((b) => b.people || [])];
+function onPart(part) {
+  for (const q of allPeople()) if (q.when && /\b(dawn|day|dusk|night)\b/i.test(q.when)) { const on = whenHolds(q.when, part); q.fig.mesh.visible = q.fig.shadow.visible = on; q.off = !on; }
+  if (part !== 'night') for (const c of cowls) { c.chained = false; c.salted = false; }      // a new day: the chain comes down with the morning's fire, the salt is spent
+  state.peopleOff = allPeople().filter((q) => q.off).map((q) => q.name);
+}
+// the lych-rooks: a flock on the ground near the dead, walking more than flying, all facing one way. Close on them and
+// they get up, beat off a little way and settle again. Where rooks walk behind, Greymaw are behind the rooks (the lore).
+const flocks = [];
+function setRooks(zoneData, where) {
+  if (clock.hour == null) return;
+  for (const sh of zoneData.sheets.values()) { const h = (sh.hunts || []).find((x) => /lych-rook/i.test(x.what || '')); if (!h) continue; const w = where(sh); if (!w || flocks.some((q) => q.place === w.id)) continue;
+    const rnd = makeRng(w.n * 131 + 7), birds = [], face = rnd() < 0.5 ? 1 : -1;
+    for (let a = 0; a < 200 && birds.length < 24; a++) { const ang = rnd() * 6.283, r = 4 + rnd() * 11, x = w.at[0] + Math.cos(ang) * r, z = w.at[1] + Math.sin(ang) * r * 0.7; if (!dry(x, z) || blocked(x, z) || nearWay(x, z).d < ROAD_W / 2 + 0.8) continue;
+      const f = new Fig('rook', x, z, face); f.speed = 6; f.t = rnd() * 5; f.shadow.scale.set(0.26, 0.15, 1); f.update(0); birds.push({ f, home: [x, z], lift: 0 }); }
+    flocks.push({ place: w.id, when: h.when, birds, state: 'ground', t: 0, said: false }); }
+  state.flocks = flocks.map((q) => q.place + ':' + q.birds.length);
+}
+function rookStep(dt) {
+  const lead = party[0];
+  for (const fl of flocks) { const on = hourFor(fl); for (const b of fl.birds) b.f.mesh.visible = b.f.shadow.visible = on; if (!on) continue;
+    const near = Math.min(...fl.birds.map((b) => Math.hypot(b.f.pos.x - lead.pos.x, b.f.pos.z - lead.pos.z)));
+    if (near < 26 && !fl.said) { fl.said = true; say('Lych-rooks on the ground, all facing one way. Where rooks walk behind, Greymaw are behind the rooks.'); }
+    if (fl.state === 'ground' && near < 5.5 && mode === 'walk') { fl.state = 'up'; fl.t = 0; for (const b of fl.birds) { const ax = b.f.pos.x - lead.pos.x, az = b.f.pos.z - lead.pos.z, L = Math.hypot(ax, az) || 1; let tx = b.f.pos.x + ax / L * 14, tz = b.f.pos.z + az / L * 10; if (!dry(tx, tz)) { tx = b.home[0]; tz = b.home[1]; } b.to = [tx, tz]; b.from = [b.f.pos.x, b.f.pos.z]; } }
+    fl.t += dt;
+    for (const [i, b] of fl.birds.entries()) { const f = b.f;
+      if (fl.state === 'up') { const k = Math.min(1, Math.max(0, (fl.t - i * 0.04) / 2.6)); f.pos.x = b.from[0] + (b.to[0] - b.from[0]) * k; f.pos.z = b.from[1] + (b.to[1] - b.from[1]) * k; f.lift = Math.sin(k * Math.PI) * (2.2 + (i % 5) * 0.4); f.face = Math.sign(b.to[0] - b.from[0]) || f.face; if (!f.anim && k < 1) f.play('attack', 0.42); f.shadow.material.opacity = 0.4 - f.lift * 0.1; }
+      f.update(dt); }
+    if (fl.state === 'up' && fl.t > 3.8) { fl.state = 'ground'; const face = fl.birds[0].f.face; for (const b of fl.birds) { b.f.lift = 0; b.f.anim = null; b.f.face = face; b.home = [b.f.pos.x, b.f.pos.z]; b.f.shadow.material.opacity = 0.4; } }      // down again, and again all one way
+  }
+}
+// the fluecowl: where a room's sheet has one "when the fire is left", it comes down that house's flue after dark if
+// nobody sits up with the fire (the party, within a few paces of it). The fire burns low and blue under it and gives
+// no heat. Its counters, from the sheet: a pot-hook chain hung in the flue keeps it out for the night; salt on the
+// fire drives it off, fast. It does not know the room has people in it. Who sits up at a house that has no keeper
+// named is not written: the game takes it that nobody does (new, for ruling).
+const cowls = [];
+function setCowls() {
+  if (clock.hour == null) return; root.updateMatrixWorld(true);
+  for (const b of houses) { const hunted = Object.values(b.rooms || {}).some((sh) => (sh.hunts || []).some((h) => /fluecowl/i.test(h.what || '') && /fire is left/i.test(h.when || ''))); if (!hunted) continue;
+    const q = (b.lights || []).find((x) => x.fire); if (!q) continue; const at = new THREE.Vector3(); q.fire.getWorldPosition(at);
+    const f = new Fig('fluecowl', at.x, at.z - 0.2, 1); f.speed = 0; f.shadow.visible = false; f.mesh.material.color.set(0x8a8a8a);      // soot black, whatever light falls on it
+    f.mesh.visible = false; f.update(0); f.pos.y = at.y - 0.4; f.mesh.position.y = f.pos.y;
+    cowls.push({ b, q, f, at: [at.x, at.z], state: 'away', t: 0, chained: false, salted: false, said: false }); }
+}
+function hearth(c, blue) { c.q.fire.material.color.set(blue ? 0x4a6cff : 0xffa23c); c.q.l.color.set(blue ? 0x3a58ff : 0xff8a40); c.q.cold = blue ? 0.3 : 1; }
+function cowlStep(dt) {
+  if (!cowls.length) return; const lead = party[0];
+  for (const c of cowls) { const d = Math.hypot(lead.pos.x - c.at[0], lead.pos.z - c.at[1]), kept = d < 3.5, night = clock.part === 'night', hs = houseAt(lead.pos.x, lead.pos.z), inside = !!(hs && hs.b === c.b && hs.d === 0); c.t += dt;
+    if (!night && c.state !== 'away') { c.state = 'away'; hearth(c, false); }      // by day it is packed into a cold flue like a rag
+    if (night && c.state === 'away' && !kept && !c.chained && !c.salted) { c.state = inside ? 'coming' : 'down'; c.t = 0; if (inside) c.f.play('walk', 3.5, true); else hearth(c, true); }
+    if (c.state === 'coming' && c.t > 3.5) { c.state = 'down'; c.f.anim = null; hearth(c, true); }
+    if (c.state === 'going' && c.t > 1.3) { c.state = 'away'; c.f.anim = null; hearth(c, false); }
+    c.f.mesh.visible = inside && c.state !== 'away';
+    if (c.state === 'down' && inside && d < 5 && !c.said) { c.said = true; say(`The fire has gone blue and gives no heat. Something hangs in the flue over it, and none of the smoke goes up. ${(state.salt || 0) > 0 ? 'F: salt on the fire.' : 'No salt carried.'}`); }
+    if (c.f.mesh.visible) { c.f.update(dt); c.f.pos.y = c.f.mesh.position.y = height(c.at[0], c.at[1] + 0.2) + 0.05; } }
+  state.hearths = cowls.map((c) => ({ house: c.b.plan, cowl: c.state, fire: c.state === 'down' || c.state === 'coming' ? 'blue' : Math.hypot(lead.pos.x - c.at[0], lead.pos.z - c.at[1]) < 3.5 ? 'kept' : 'left', chained: c.chained, salted: c.salted }));
+}
+function cowlAct() { const lead = party[0], c = cowls.find((q) => Math.hypot(lead.pos.x - q.at[0], lead.pos.z - q.at[1]) < 3); if (!c) return false;
+  if (c.state === 'down' && (state.salt || 0) > 0) { state.salt--; c.state = 'going'; c.t = 0; c.salted = true; c.f.play('hurt', 1.3, true); say('Salt on the fire. It snaps shut and goes up the flue, fast.'); return true; }
+  if (c.state === 'down') { say('It is in the flue: a chain cannot go up past it now. Salt would drive it off, and there is none.'); return true; }
+  if (c.state === 'away' && !c.chained) { c.chained = true; say('The pot-hook chain hung in the flue. Nothing comes down it tonight.'); return true; }
+  return false; }
+// fires: every fire the country has lit, and the cold rings a sheet says can be laid. The party can light one (F):
+// a fire is seen at ten times its light and smelled downwind for a mile (data/rules/the-cold-and-the-dark.json), and it
+// holds a hunting pack off as the lit ones do. A fire is kept while someone is at it, and left when nobody is.
+const partyFires = [];
+function lightFire() { const lead = party[0]; let bi = -1, bd = 2.6; coldFires.forEach(([x, z], i) => { const d = Math.hypot(lead.pos.x - x, lead.pos.z - z); if (d < bd) { bd = d; bi = i; } }); if (bi < 0) return false;
+  const [x, z, h0, place, use] = coldFires.splice(bi, 1)[0], m = new THREE.Mesh(new THREE.SphereGeometry(0.34, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffa24a })); m.position.set(x, h0 + 0.36, z); m.scale.y = 0.45; root.add(m);
+  const l = new THREE.PointLight(0xff9a50, 22, 16, 1.6); l.position.set(x, h0 + 1.1, z + 0.4); root.add(l); litFires.push([x, z]); partyFires.push({ at: [x, z], place, m, l });
+  const sm = /seen at ([^;.]+)/i.exec(use), seen = sm ? ` It will be seen at ${sm[1]}.` : '';      // a beacon: the sheet says where it is seen; who answers is not written
+  say(`The fire is lit. It is seen at ten times its light, and smelled downwind for a mile.${seen}`); state.lit = (state.lit || []).concat(place); return true; }
+let fireT = 0;
+function fireStep(dt) { fireT += dt; if (fireT < 0.5) return; fireT = 0; const lead = party[0], folk = allPeople().filter((q) => !q.off && q.fig.mesh.visible);
+  state.fires = litFires.map(([x, z]) => { const by = partyFires.some((q) => q.at[0] === x && q.at[1] === z) ? 'party' : 'sheet', kept = Math.hypot(lead.pos.x - x, lead.pos.z - z) < 4 || folk.some((q) => Math.hypot(q.fig.pos.x - x, q.fig.pos.z - z) < 4); return { at: [Math.round(x), Math.round(z)], by, state: kept ? 'kept' : 'left' }; });
+  state.coldFires = coldFires.length; }
+// the peat-boar: shy, rooting about their wallow at dawn and dusk (and driven out of burning reed in a cinder-squall,
+// at any hour: the bestiary's weather table). Come close and they lift their heads; corner them at the wallow and a
+// boar charges, and keeps charging up the spear.
+function boarStep(pk, dt) {
+  const live = pk.dogs.filter((d) => !d.gone), out = !!(wx && wx.id === 'squall') || (clock.hour != null && hourFor(pk));
+  for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = (out || d.down) && !d.gone;
+  if (pk.spent || !out || mode !== 'walk') { for (const d of live) if (!d.down) d.fig.update(dt); return; }
+  const lead = party[0], dist = Math.hypot(pk.home[0] - lead.pos.x, pk.home[1] - lead.pos.z); pk.t += dt;
+  if (dist < 26 && !pk.said) { pk.said = true; say(SEEN.boar); }
+  live.forEach((d, i) => { const f = d.fig; f.ready = dist < 14; if (f.ready) { f.to = null; f.face = Math.sign(lead.pos.x - f.pos.x) || f.face; } else if (!f.to && Math.sin(pk.t * 0.7 + i * 2) > 0.96) { const a = pk.t * 0.3 + i * 2.6; f.to = new THREE.Vector3(pk.home[0] + Math.cos(a) * 2.4, 0, pk.home[1] + Math.sin(a) * 1.7); } f.update(dt, 1.1); });
+  if (dist < 7 && live.length) startFight(pk);      // cornered at the wallow: it charges
 }
 function takeLime() { const c = gal && gal.cart; if (!c || state.limeTaken) return false; const lead = party[0]; if (Math.hypot(lead.pos.x - c.x, lead.pos.z - c.z) > 3) return false;
   state.limeTaken = true; state.lime = (state.lime || 0) + 2; c.sacks.visible = false; say('Two sacks of lime in the overturned handcart. They whiten everything they touch. Taken.'); return true; }
@@ -1767,7 +1906,7 @@ function trollStep(dt) {
 function hunt(dt) {
   if ((bank && bank.cur === 1) || (under && under.cur === 1)) return;      // below the ground nothing of the country hunts the party
   const lead = party[0], outFor = (k) => !wx || OUT[k || 'greymaw'].includes(wx.id), held = state.indoors || litFires.some((f) => Math.hypot(f[0] - lead.pos.x, f[1] - lead.pos.z) < 5);
-  for (const pk of packs) { const live = pk.dogs.filter((d) => !d.gone), out = outFor(pk.kind);
+  for (const pk of packs) { if (pk.kind === 'boar') { boarStep(pk, dt); continue; } const live = pk.dogs.filter((d) => !d.gone), out = outFor(pk.kind) && hourFor(pk);
     if (story.run && pk !== story.run.pk && !pk.spent) { for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = false; continue; }      // while a beat runs, its pack is the pack
     for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = (out || d.down || pk.beat) && !d.gone;
     if (pk.spent || (!out && !pk.beat) || mode !== 'walk') { for (const d of live) if (!d.down) d.fig.update(dt); continue; }
@@ -1782,7 +1921,7 @@ function hunt(dt) {
     if (pk.beat) { const moving = party[0].to || keys.w || keys.a || keys.s || keys.d || keys.arrowup || keys.arrowdown || keys.arrowleft || keys.arrowright; pk.stand = moving ? 0 : pk.stand + dt; if (pk.state === 'circle' && pk.stand > 3 && !held) { pk.state = 'close'; say('You stood. They come in.'); } }
     else if (pk.state === 'circle' && pk.t > 7 && !held) pk.state = 'close';
     if (pk.state === 'close' && !held && live.some((d) => d.fig.pos.distanceTo(lead.pos) < 3.0)) startFight(pk); }
-  trollStep(dt); crawlerStep(dt); orkStep(dt); if (crawler) state.crawler.state = crawler.state;
+  trollStep(dt); crawlerStep(dt); orkStep(dt); if (crawler) state.crawler.state = crawler.state; rookStep(dt); cowlStep(dt); fireStep(dt);
 }
 
 // ---- the pack's wall at the East Choke Point (the causeway plan's room 1, z3-22): tower rubble heaped across the
@@ -2175,7 +2314,7 @@ function step(dt) {
       const view = inside ? 'in' : hidesParty ? 'cut' : 'out', key2 = view + ':' + b.cur;
       if (key2 !== b.shown) { b.shown = key2; if (b.roofMesh) b.roofMesh.visible = view === 'out'; b.layers.forEach((L, k) => { L.visible = view === 'out' || (view === 'in' ? k <= b.cur : k === 0);
         for (const c of b.cut[k]) { const low = (view === 'in' && k === b.cur && c.near) || (view === 'cut' && k === 0); if (c.high) { c.o.visible = !low; continue; } c.o.scale.y = low ? 0.5 / c.h : 1; c.o.position.y = low ? c.y1 + 0.25 : c.y1 + c.h / 2; } }); }
-      for (const q of b.lights) { q.l.intensity = inside || Math.hypot(lead.pos.x - b.at[0], lead.pos.z - b.at[1]) < 14 ? q.base + Math.sin(tNow * 7 + q.base) * 2.5 + Math.sin(tNow * 17) * 1.5 : 0; q.fire.scale.set(1, 0.85 + Math.sin(tNow * 11 + q.base) * 0.15, 1); }
+      for (const q of b.lights) { q.l.intensity = inside || Math.hypot(lead.pos.x - b.at[0], lead.pos.z - b.at[1]) < 14 ? (q.base + Math.sin(tNow * 7 + q.base) * 2.5 + Math.sin(tNow * 17) * 1.5) * (q.cold || 1) : 0; q.fire.scale.set(1, 0.85 + Math.sin(tNow * 11 + q.base) * 0.15, 1); }
       for (const q of b.people || []) q.fig.update(dt); }
     state.indoors = !!(rm && rm.inside && (rm.b.roof || rm.b.cur < rm.b.floors - 1)); state.floor = rm && rm.inside ? rm.b.cur : 0;
     if (rm && rm.b === site) state.indoors = site.cur === 1 || site.cur === 2 || (site.cur === 0 && inR(lead.pos.x - site.at[0], lead.pos.z - site.at[1], site.tap)); }
@@ -2193,7 +2332,7 @@ function step(dt) {
   camAt.lerp(new THREE.Vector3(lead.pos.x + 2.5 * lead.face, 0, lead.pos.z * 1), Math.min(1, dt * 2.2));
   camY += ((Math.abs(lead.pos.y) > 1 ? lead.pos.y : 0) - camY) * Math.min(1, dt * 4);
   { const vw = window.__region.view; camera.position.set(camAt.x, (vw ? vw.h : 10.2) + camY, camAt.z + (vw ? vw.d : 14.5)); } camera.lookAt(camAt.x, 1.0 + camY, camAt.z - 0.6);      // view: a higher look, for the stills only
-  { const e = party[2]; lamp.position.set(e.pos.x + 0.6, e.pos.y + 2.1, e.pos.z + 1.6); lamp.intensity = e.away ? 0 : 13 + Math.sin(tNow * 9) * 0.8 + Math.sin(tNow * 23) * 0.5; moths.visible = moths.visible && !e.away; }
+  { const e = party[2]; lamp.position.set(e.pos.x + 0.6, e.pos.y + 2.1, e.pos.z + 1.6); lamp.intensity = e.away ? 0 : (13 + Math.sin(tNow * 9) * 0.8 + Math.sin(tNow * 23) * 0.5) * lampK; moths.visible = moths.visible && !e.away; }
   { const a = moths.geometry.attributes.position, e = party[2]; for (let i = 0; i < 14; i++) { const ph = tNow * (1.3 + i * 0.17) + i * 2.4, rr = 0.35 + 0.3 * Math.sin(tNow * 0.7 + i); a.setXYZ(i, e.pos.x + 0.5 + Math.cos(ph) * rr, e.pos.y + 1.5 + Math.sin(ph * 1.7 + i) * 0.35, e.pos.z + 0.4 + Math.sin(ph) * rr); } a.needsUpdate = true; }
   if (talk) { talk.walk(dt, lead.dist !== talk.seen && !(wx && (wx.quiet || wx.deaf)), state.onWay ? (state.near && state.near.d < 45 ? 'near' : 'road') : 'off'); talk.seen = lead.dist; talk.frame(dt); }
   ash.uniforms.t.value = tNow; ash.uniforms.c.value.copy(camAt);
@@ -2204,12 +2343,12 @@ function step(dt) {
 }
 function resize() { const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(1, 1280 / w); const W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); frame.size(W, H); }
 addEventListener('resize', resize);
-addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (FKEYS[k] && mode === 'walk' && state.ready) { form = FKEYS[k]; say(`${FORMS[form].name}. ${FORMS[form].says}`); } if (!keys[k] && (k === 'e' || k === 'q') && state.ready && mode === 'walk') climb(k === 'e' ? 1 : -1); if (!keys[k] && k === 'f' && state.ready && mode === 'walk') takeLime(); keys[k] = true; });
+addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (FKEYS[k] && mode === 'walk' && state.ready) { form = FKEYS[k]; say(`${FORMS[form].name}. ${FORMS[form].says}`); } if (!keys[k] && (k === 'e' || k === 'q') && state.ready && mode === 'walk') climb(k === 'e' ? 1 : -1); if (!keys[k] && k === 'f' && state.ready && mode === 'walk') { if (!takeLime() && !cowlAct()) lightFire(); } keys[k] = true; });
 addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { clock, flocks, cowls, partyFires, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };

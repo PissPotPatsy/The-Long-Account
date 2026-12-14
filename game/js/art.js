@@ -463,15 +463,150 @@ function crawlerFall(t) { const r = crawlerStand(0, true), down = { ...r, crouch
   return between([r, { ...r, dx: -3, head: -0.6, jaw: 1, look: 0, rear: 0.3 }, { ...r, crouch: 8, aF: 2.4, bF: 3.2, aH: 0.7, bH: 1.0, head: 0.5, jaw: 0.4, look: 0 }, { ...down, crouch: 10 }, down, down], t); }
 
 
+// ---- the peat-boar (lore/bestiary.md, Peat-boar): pigs turned out of the farmsteads in the first winter, wild and
+// heavy in the reedbeds. 0.80-0.95 m at the shoulder; long-snouted and bristle-backed; tusks to 15 cm on an old boar;
+// the hide caked in peat that works like armour. Drawn as an old boar: the peat dried on the flanks in cracked
+// plates, wet and black on the legs and belly. Facing +x. Measures in 3 cm units: shoulder 28, body about 46 long.
+const BOAR = { hide: ramp('#3d3129', 0.04), hideD: ramp('#2c241f'), peat: ramp('#4a3f34', 0.02), peatWet: ramp('#1f1a17'), snout: ramp('#4f4039', 0.05), bristle: '#15110e', bristleL: '#6d6152', tusk: ramp('#d8ceb6', 0.04), hoof: ramp('#1b1816'), eye: ['#0b0a09', '#120f0d', '#1d1915', '#3b322a', '#8a7c68'], crack: '#18130f', ash: '#8f887c' };
+const BOB = { aF: 0, bF: 0, aFf: 0, bFf: 0, aH: 0, bH: 0, aHf: 0, bHf: 0, bob: 0, dx: 0, head: 0, root: 0, jaw: 0, ear: 0, tail: 0, crouch: 0, rear: 0, breath: 0, down: 0, lean: 0 };
+function boarFig(p) {
+  const W = 96, H = 88, g = new Fine(W, H), gy = H - 5, cx = 44 + (p.dx || 0), cr = p.crouch || 0, bob = p.bob || 0, dn = p.down || 0;
+  const S0 = [cx + 13, gy - 22 + cr + bob - (p.rear || 0) * 6 + dn * 9], Hp0 = [cx - 15, gy - 21 + cr * 0.6 + bob + dn * 10];
+  const leg = (top, a, b, len1, len2, r1, r2) => { const k = at(top, len1, a + b * 0.5), f = at(k, len2, a - b * 0.9), hoof = [f[0] + 0.8, f[1] + 0.6]; return { top, k, f, hoof, r1, r2 }; };
+  const legs = (S, Hp) => ({ FN: leg([S[0], S[1] + 6], p.aF, p.bF, 8, 9, 3.6, 2.0), FF: leg([S[0] - 2, S[1] + 6], p.aFf, p.bFf, 8, 9, 3.4, 1.9), HN: leg([Hp[0] + 1, Hp[1] + 5], p.aH - 0.2, p.bH, 9, 9, 4.6, 2.0), HF: leg([Hp[0] - 1, Hp[1] + 5], p.aHf - 0.2, p.bHf, 9, 9, 4.3, 1.9) });
+  let L = legs(S0, Hp0); const low = Math.max(L.FN.hoof[1], L.FF.hoof[1], L.HN.hoof[1], L.HF.hoof[1]), drop = dn > 0.5 ? 0 : (gy - 1) - low;
+  const S = [S0[0], S0[1] + drop], Hp = [Hp0[0], Hp0[1] + drop]; L = legs(S, Hp);
+  const legD = (q, r, far) => { g.cap(q.top[0], q.top[1], q.r1, q.k[0], q.k[1], q.r2 + 0.6, far ? BOAR.hideD : r); g.cap(q.k[0], q.k[1], q.r2 + 0.4, q.f[0], q.f[1], q.r2 * 0.7, far ? BOAR.peatWet : BOAR.peatWet);      // the lower leg black with wet peat
+    g.ell(q.hoof[0], q.hoof[1] - 0.5, 1.7, 1.1, BOAR.hoof); g.dot(q.hoof[0] + 0.3, q.hoof[1] - 0.4, BOAR.hoof[0]); g.dot(q.f[0] - 1.6, q.f[1] + 0.2, BOAR.hoof[2]); };      // a cloven hoof and the dew-claw behind it
+  legD(L.HF, BOAR.hideD, true); legD(L.FF, BOAR.hideD, true);
+  // the body: a deep chest and a high shoulder hump, the line falling to narrower hams; heavy, low, short in the leg
+  const br = (p.breath || 0) * 0.4;
+  g.cap(Hp[0], Hp[1] - 1, 8.5, S[0] - 1, S[1] - 2, 10.5 + br, BOAR.hide); g.ell(S[0] - 2, S[1] - 2.5 + br * 0.5, 10.5, 11 + br, BOAR.hide); g.ell(S[0] + 1, S[1] - 6, 7, 6, BOAR.hide); g.ell(Hp[0] + 1, Hp[1], 8.6, 8.4, BOAR.hide);
+  g.cap(Hp[0] - 4, Hp[1] + 5, 4, S[0] + 2, S[1] + 6, 5.5, BOAR.peatWet);      // the belly, wet from the wallow
+  // the peat crust: dried plates on the flanks with black cracks between them, the edges lifting
+  let q = 41; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 9; i++) { const t = 0.1 + i * 0.1, x = Hp[0] + (S[0] - Hp[0]) * t + (r() - 0.5) * 3, y = Hp[1] + (S[1] - Hp[1]) * t - 5 + r() * 6, rx = 2.6 + r() * 1.8, ry = 1.8 + r() * 1.4;
+    g.ell(x, y, rx, ry, BOAR.peat); g.hair(x - rx, y + ry * 0.6, x + rx * 0.8, y + ry * 0.9, BOAR.crack); g.hair(x + rx * 0.9, y - ry, x + rx * 0.7, y + ry, BOAR.crack); g.dot(x - rx * 0.5, y - ry * 0.7, BOAR.ash); }
+  // the bristles: a crest along the spine, longest over the shoulders, standing up when it is roused
+  const up = (p.ear || 0) * 0.6 + 0.4;
+  for (let i = 0; i < 20; i++) { const t = i / 19, x = Hp[0] - 2 + (S[0] + 3 - Hp[0] + 2) * t, y = (Hp[1] - 8.2) + (S[1] - 12 - Hp[1] + 8.2) * t - Math.sin(t * Math.PI * 0.9) * 2.4, len = 1.6 + t * 2.6 * up; g.hair(x, y + 0.6, x - 0.8 + t * 0.5, y - len, BOAR.bristle, true); if (i % 3 === 0) g.hair(x + 0.4, y + 0.4, x - 0.2, y - len * 0.7, BOAR.bristleL, true); }
+  for (let i = 0; i < 26; i++) { const x = Hp[0] - 6 + r() * (S[0] - Hp[0] + 10), y = Hp[1] - 4 + r() * 10; g.hair(x, y, x - 0.5, y + 1.6, BOAR.bristle); }      // coarse hair on the flanks
+  g.cap(Hp[0] - 7.5, Hp[1] - 4, 0.9, Hp[0] - 9.5, Hp[1] + 1 + (p.tail || 0) * 2.5, 0.6, BOAR.hideD); g.hair(Hp[0] - 9.5, Hp[1] + 1 + (p.tail || 0) * 2.5, Hp[0] - 10, Hp[1] + 3 + (p.tail || 0) * 2.5, BOAR.bristle, true);      // a short tail with a tassel
+  legD(L.HN, BOAR.hide, false); legD(L.FN, BOAR.hide, false);
+  // the head: long and wedge-shaped, carried low; the snout a flat disc, the tusks curving up out of the lip
+  const hd = (p.head || 0) + (p.root || 0) * 1.2, nk = [S[0] + 6, S[1] + 1], Hc = [S[0] + 15 + (p.lean || 0) * 3, S[1] + 4 + hd * 6], tip = [Hc[0] + 14 - (p.root || 0) * 2, Hc[1] + 5 + hd * 2.5];
+  g.cap(nk[0], nk[1], 9, Hc[0], Hc[1], 6.2, BOAR.hide);
+  g.cap(Hc[0], Hc[1], 6, tip[0] - 1, tip[1], 2.8, BOAR.hide); g.cap(Hc[0] + 2, Hc[1] + 2.5, 4.4, tip[0] - 2, tip[1] + 1, 2.4, BOAR.hideD);
+  const jw = p.jaw || 0; if (jw > 0.05) g.cap(Hc[0] + 2, Hc[1] + 4, 3, tip[0] - 3, tip[1] + 2 + jw * 3, 1.5, BOAR.hideD);
+  g.ell(tip[0], tip[1], 1.6, 2.6, BOAR.snout); g.dot(tip[0] + 0.6, tip[1] - 0.6, BOAR.snout[0]); g.dot(tip[0] + 0.6, tip[1] + 0.8, BOAR.snout[0]); g.dot(tip[0] + 0.3, tip[1] - 1.8, BOAR.snout[4]);      // the disc of the snout, two nostrils, a wet light on it
+  if (p.root) for (let i = 0; i < 6; i++) g.dot(tip[0] - 1 + r() * 3, tip[1] + 1.5 + r() * 2, BOAR.peatWet[1]);      // peat on the snout from rooting
+  const tk = [tip[0] - 5, tip[1] + 1]; g.cap(tk[0], tk[1], 0.9, tk[0] + 1.6, tk[1] - 3.2, 0.5, BOAR.tusk); g.cap(tk[0] + 1.6, tk[1] - 3.2, 0.5, tk[0] + 0.6, tk[1] - 4.4, 0.3, BOAR.tusk);      // the tusk out of the lower jaw, curling up and back
+  g.hair(tk[0] - 0.6, tk[1] + 0.4, tk[0] + 0.8, tk[1] - 0.2, BOAR.hideD[0]);
+  const eye = [Hc[0] + 3, Hc[1] - 1.8]; g.ell(eye[0], eye[1], 0.9, 0.7, BOAR.eye); g.dot(eye[0] + 0.3, eye[1] - 0.4, BOAR.eye[4]); g.hair(eye[0] - 1.6, eye[1] - 1.2, eye[0] + 1.4, eye[1] - 1.4, BOAR.hideD[0]);      // a small deep-set eye, a heavy brow over it
+  const ea = p.ear || 0, ear = [Hc[0] - 2.5, Hc[1] - 4.5]; g.poly([[ear[0], ear[1] + 1], [ear[0] - 2 + ea * 2, ear[1] - 5 + ea * 1.2], [ear[0] + 2.4, ear[1] + 0.5]], BOAR.hideD); g.hair(ear[0] - 1 + ea, ear[1] - 3 + ea, ear[0] - 1.6 + ea * 2, ear[1] - 5 + ea * 1.2, BOAR.bristle, true);      // the ear, pricked when it is roused
+  for (let i = 0; i < 8; i++) g.hair(Hc[0] - 3 + i * 1.1, Hc[1] - 5 + Math.abs(i - 3) * 0.3, Hc[0] - 3.6 + i * 1.1, Hc[1] - 7.4, BOAR.bristle, true);      // the mane begins behind the ears
+  return g;
+}
+function boarStand(t, ready) { const b = Math.sin(t * Math.PI * 2); return ready ? { ...BOB, breath: b, bob: b * 0.25, crouch: 1.2, head: -0.05, ear: 1, jaw: 0.1, tail: 0.6 + 0.4 * Math.sin(t * Math.PI * 6), aF: -0.05, aFf: 0.08, aH: 0.15, aHf: -0.05 }
+  : { ...BOB, breath: b, bob: b * 0.2, root: 0.5 + 0.5 * Math.max(0, Math.sin(t * Math.PI * 4)), head: 0.6, tail: 0.3 * Math.sin(t * Math.PI * 2), ear: 0, aF: 0.05, aFf: -0.06, aH: 0.1, aHf: -0.1 }; }      // idle: the snout down in the peat, rooting; roused: the head up, the ears and the crest up, the tail going
+function boarWalk(t) { const L = (ph) => { const a = (t + ph) * Math.PI * 2; return [0.38 * Math.sin(a), Math.max(0, Math.cos(a)) * 0.8]; }; const [aF, bF] = L(0), [aFf, bFf] = L(0.5), [aH, bH] = L(0.5), [aHf, bHf] = L(0);      // a trot: the diagonal pairs together
+  return { ...BOB, aF, bF, aFf, bFf, aH, bH, aHf, bHf, bob: -Math.abs(Math.sin(t * Math.PI * 2)) * 0.7, head: 0.15 + Math.sin(t * Math.PI * 4) * 0.05, ear: 0.4, tail: 0.5 }; }
+function boarAttack(t) { const r = boarStand(0, true);      // the charge: head down, it drives in low, and the tusks come up through the thing it hit
+  return between([r, { ...r, crouch: 3, head: 0.5, ear: 1, aF: -0.3, aFf: -0.25, aH: 0.45, aHf: 0.4, bH: 0.5 }, { ...r, dx: 7, head: 0.7, lean: 1, aF: 0.6, bF: 0.6, aFf: 0.5, aH: -0.4, aHf: -0.5, bob: -1 }, { ...r, dx: 10, head: -0.6, jaw: 0.8, lean: 1, rear: 1, aF: 0.3, aFf: 0.4 }, { ...r, dx: 7, head: -0.1, jaw: 0.4, aF: 0.1 }, r], t); }
+function boarHurt(t) { const r = boarStand(0, true); return between([r, { ...r, dx: -3, head: -0.4, jaw: 1, tail: 1, crouch: 2, aH: 0.3 }, { ...r, dx: -1.5, head: 0.2, jaw: 0.3 }, r], t); }      // it squeals, flinches, and comes back
+function boarFall(t) { const r = boarStand(0, true), down = { ...r, down: 1, aF: 1.25, bF: 0.6, aFf: 1.1, bFf: 0.4, aH: -1.2, bH: 0.4, aHf: -1.1, bHf: 0.3, head: 0.9, jaw: 0.4, ear: 0, tail: 0, breath: 0 };
+  return between([r, { ...r, dx: -2, head: -0.5, jaw: 1, rear: 0.6 }, { ...r, crouch: 4, aF: 0.6, bF: 0.8, aFf: 0.6, head: 0.6, jaw: 0.5 }, { ...down, down: 0.7 }, down, down], t); }      // the forelegs go, then it is down on its belly, the legs out
+
+// ---- the lych-rook (lore/bestiary-additions/2-birds-lizards.md): a heavy black bird, 0.45 m, with a bare
+// bone-white patch round the bill and a ragged look to the thighs; its black has a grey bloom from ash. It walks more
+// than it flies. Its own small frame (48 by 40 units of 3 cm). Facing +x.
+const ROOK = { body: ramp('#24252b', 0.02), bodyD: ramp('#18191d'), bloom: '#7d7b78', bloomL: '#a19e98', face: ramp('#cfc8bc', 0.04), bill: ramp('#2e2b2a'), leg: ramp('#232220'), eye: '#0b0b0c', shine: '#5d6a7e' };
+const RKB = { bob: 0, dx: 0, peck: 0, head: 0, wing: 0, wingUp: 0, step: 0, tail: 0, lift: 0, down: 0, open: 0, crouch: 0 };
+function rookFig(p) {
+  const W = 48, H = 40, g = new Fine(W, H), gy = H - 5, cx = 22 + (p.dx || 0), lf = p.lift || 0, dn = p.down || 0;
+  const hipY = gy - 6.5 + (p.crouch || 0) + (p.bob || 0) - lf + dn * 4, B = [cx, hipY - 2.5];
+  // legs: the near and far, stepping; the ragged thigh feathers over them
+  const st = p.step || 0, legAt = (ph) => { const a = Math.sin((st + ph) * Math.PI * 2) * 0.45, up = Math.max(0, Math.cos((st + ph) * Math.PI * 2)) * (st ? 1 : 0); const k = at([cx + 0.5, hipY], 3.4, a), f = at(k, 3.2 - up, a - 0.5); return { k, f }; };
+  const Lf = legAt(0.5), Ln = legAt(0);
+  if (!dn) for (const [L, c] of [[Lf, ROOK.leg[0]], [Ln, ROOK.leg[1]]]) { g.cap(cx + 0.5, hipY, 0.5, L.k[0], L.k[1], 0.35, ROOK.leg); g.cap(L.k[0], L.k[1], 0.35, L.f[0], L.f[1], 0.3, ROOK.leg); for (const dxo of [-1.2, 0.4, 1.4]) g.hair(L.f[0], L.f[1], L.f[0] + dxo, L.f[1] + 0.3, c, true); }      // scaled legs, three toes forward and one back
+  // the far wing, then the body: a heavy oval, the head on a thick neck, the tail a blunt wedge
+  const op = p.open || 0, wu = p.wingUp || 0;
+  if (op > 0.05) { const sh = [B[0] + 1, B[1] - 2]; for (let i = 0; i < 7; i++) { const a = -0.6 - op * 1.2 + wu * 1.4 + i * (0.22 + op * 0.1), len = 6 + op * 6 - Math.abs(i - 4) * 0.4; g.cap(sh[0] - i * 0.4, sh[1], 1.0, sh[0] - i * 0.4 + Math.cos(Math.PI - a) * len, sh[1] - Math.sin(a + Math.PI) * len * -1, 0.5, ROOK.bodyD); } }      // the far wing, opened: the long fingers of the primaries
+  g.cap(B[0] - 4.5, B[1] + 0.5, 2.6, B[0] + 2.5, B[1] - 1.2, 3.4, ROOK.body); g.ell(B[0] - 0.5, B[1] + 0.2, 4.6, 3.2, ROOK.body);
+  const tl = p.tail || 0; g.poly([[B[0] - 4, B[1] - 0.6], [B[0] - 9.5, B[1] + 0.8 - tl * 2], [B[0] - 9.2, B[1] + 2.4 - tl * 2], [B[0] - 4, B[1] + 2]], ROOK.bodyD);      // the tail
+  // the thighs: loose, ragged feathers like torn trousers
+  for (let i = 0; i < 6; i++) g.hair(cx - 0.6 + i * 0.5, hipY - 1.5, cx - 1 + i * 0.6 + (i % 2) * 0.5, hipY + 1.2 + (i % 3) * 0.5, i % 2 ? ROOK.bodyD[1] : ROOK.body[2], true);
+  // the near wing: folded, or opened and beating
+  if (op > 0.05) { const sh = [B[0] + 0.5, B[1] - 1.5]; for (let i = 0; i < 8; i++) { const a = 0.3 + op * 0.9 - wu * 1.6 - i * (0.15 + op * 0.12), len = 7 + op * 7 - Math.abs(i - 4) * 0.5, ex = sh[0] - i * 0.5 - Math.cos(a) * len * 0.6, ey = sh[1] - Math.sin(a) * len; g.cap(sh[0] - i * 0.5, sh[1], 1.3, ex, ey, 0.55, i < 5 ? ROOK.body : ROOK.bodyD); g.dot(ex, ey, ROOK.bodyD[0]); } }
+  else { g.cap(B[0] + 1.5, B[1] - 1.5, 2.2, B[0] - 6, B[1] + 0.8, 1.2, ROOK.bodyD); for (let i = 0; i < 4; i++) g.hair(B[0] - 1 - i * 1.4, B[1] - 1 + i * 0.4, B[0] - 2.8 - i * 1.4, B[1] + 1.2 + i * 0.3, ROOK.body[3]); }      // folded: the primaries laid along the back
+  // the ash bloom: a grey dusting over the black, as if floured
+  let q = 7; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 30; i++) g.ink(B[0] - 7 + r() * 11, B[1] - 3.5 + r() * 6, r() < 0.7 ? ROOK.bloom : ROOK.bloomL);
+  for (let i = 0; i < 5; i++) g.ink(B[0] - 3 + r() * 5, B[1] - 2.5 + r() * 1.5, ROOK.shine);      // a blue sheen where the ash is worn off
+  // the head: down to the ground when it pecks; the bare bone-white face round a long grey-black bill
+  const pk = p.peck || 0, hd = p.head || 0, N = [B[0] + 3, B[1] - 2.2], Hc = [B[0] + 5.2 + pk * 2.2, B[1] - 4.6 + pk * 8.2 - hd * 1.5];
+  g.cap(N[0], N[1], 2.4, Hc[0], Hc[1], 2.0, ROOK.body); g.ell(Hc[0], Hc[1], 2.3, 2.0, ROOK.body);
+  const ang = pk * 1.0 - hd * 0.3, bx = Math.cos(ang), by = Math.sin(ang), bs = [Hc[0] + 1.4 * bx, Hc[1] + 0.4 + 1.4 * by], be = [bs[0] + 3.8 * bx, bs[1] + 3.8 * by + 0.4];
+  g.cap(Hc[0] + 0.6, Hc[1] + 0.6, 1.4, bs[0] + 0.4 * bx, bs[1] + 0.4 * by, 1.1, ROOK.face);      // the bare face
+  g.cap(bs[0], bs[1], 0.9, be[0], be[1], 0.25, ROOK.bill); g.hair(bs[0] + 0.2, bs[1] + 0.3, be[0] - 0.3, be[1], ROOK.bill[0]);
+  g.dot(Hc[0] + 0.1, Hc[1] - 0.7, ROOK.eye); g.dot(Hc[0] + 0.4, Hc[1] - 0.9, '#6e6a62');
+  for (let i = 0; i < 6; i++) g.ink(Hc[0] - 1.8 + r() * 3, Hc[1] - 2 + r() * 2.5, ROOK.bloom);
+  return g;
+}
+function rookStand(t, ready) { if (ready) { const b = Math.sin(t * Math.PI * 2); return { ...RKB, head: 1, bob: b * 0.15, tail: 0.2 * Math.max(0, Math.sin(t * Math.PI * 6)) }; }      // roused: head up, still, watching one way
+  const k = t * 3 % 1, pk = k < 0.2 ? k / 0.2 : k < 0.45 ? 1 : k < 0.6 ? 1 - (k - 0.45) / 0.15 : 0; return { ...RKB, peck: pk, step: t * 2 % 1 < 0.5 ? (t * 4) % 1 : 0, bob: pk * 0.5 }; }      // the idle: walk two steps, stop, drive the bill into the ground, come up
+function rookWalk(t) { return { ...RKB, step: t, bob: -Math.abs(Math.sin(t * Math.PI * 2)) * 0.5, head: 0.2 + Math.sin(t * Math.PI * 4) * 0.2, tail: 0.15 }; }      // a heavy rolling walk, the head going with each step
+function rookAttack(t) { const a = Math.sin(t * Math.PI * 2 * 2); return { ...RKB, open: 1, wingUp: 0.5 + a * 0.5, lift: 2 + Math.sin(t * Math.PI) * 6, head: 0.6, tail: 0.5 }; }      // up: two hard wingbeats off the ground (it flies when it must)
+function rookHurt(t) { const r = rookStand(0, true); return between([r, { ...r, open: 0.7, wingUp: 1, head: -0.4, crouch: 1, tail: 0.8 }, { ...r, open: 0.3, wingUp: 0.2 }, r], t); }
+function rookFall(t) { const r = rookStand(0, true), down = { ...RKB, down: 1, open: 0.45, wingUp: 1.1, head: -0.8, peck: 0.9, tail: 0.3 }; return between([r, { ...r, open: 0.9, wingUp: 1, head: -0.5 }, { ...down, down: 0.6 }, down, down], t); }
+
+// ---- the fluecowl (lore/bestiary-additions/1-monsters-animals.md): what comes down the flue is a tube of soft,
+// wrinkled skin as wide as the chimney, black with its own soot, no head and no limbs; its lower end opens like the
+// mouth of a sack and spreads flat over the fire, ribbed on the inside with pale gills that flutter. The fire burns
+// low and blue under it. The Forge brief: a tube 0.9 m across, the lower end flaring to a 1.4 m disc. Seen in the
+// frame from the side, hanging from the top of the frame (the flue) to the hearth.
+const COWL = { skin: ramp('#262422', 0.0), skinD: ramp('#171615'), soot: '#0e0d0d', sootL: '#3a3734', gill: ramp('#9d9a94', 0.04), gillD: ramp('#6f6b66'), blue: ['#1d2b6a', '#2f48a8', '#5b7ee0', '#9fb6ff', '#e4ecff'] };
+const CWB = { len: 1, flare: 1, gill: 0, swell: 0, sway: 0, lift: 0, close: 0, slump: 0, ripple: 0 };
+function cowlFig(p) {
+  const W = 96, H = 88, g = new Fine(W, H), gy = H - 5, cx = 48 + (p.sway || 0) * 2, sl = p.slump || 0;
+  const top = -2, bottom = gy - 2 - (p.lift || 0) * 26 + sl * 2, mouthY = top + (bottom - top) * (p.len == null ? 1 : p.len), fl = (p.flare == null ? 1 : p.flare) * (1 - (p.close || 0) * 0.6), half = 15 * (1 - sl * 0.3) + 8 * fl * (1 - sl);      // 15 units is 0.45 m: the tube's radius
+  // the tube: soft skin in loose sagging folds, swelling as it drinks; shaded round, lit from the upper left
+  let q = 3; const r = () => (q = (q * 16807) % 2147483647) / 2147483647, my = mouthY - 3, gl = p.gill || 0, bell = my - 9;
+  const wAt = (t) => 13.2 + Math.sin(t * 9.3 + 1.1) * 0.9 + Math.sin(t * 23 - (p.ripple || 0) * Math.PI * 2) * 0.7 + (p.swell || 0) * 1.6 * Math.sin(t * Math.PI) + sl * 6 * t * t, xAt = (t) => cx + (p.sway || 0) * 2.2 * (1 - t) + Math.sin(t * 5.1) * 0.6;
+  const seg = 9; for (let i = 0; i < seg; i++) { const t0 = i / seg, t1 = (i + 1) / seg, y0 = top + (bell - top) * t0, y1 = top + (bell - top) * t1; g.cap(xAt(t0), y0, wAt(t0), xAt(t1), y1, wAt(t1), COWL.skin); }
+  // the bell: the lower end flaring out like a sack's mouth and laid over the hearth
+  for (let k = 0; k <= 6; k++) { const u = k / 6, y = bell + (my + 1 - bell) * u, w = wAt(1) + (half - wAt(1)) * u * u; g.cap(cx - w + 2, y, 2.2, cx + w - 2, y, 2.2, k > 4 ? COWL.skinD : COWL.skin); }
+  // the folds: each a sagging crease, dark in the crease and catching a little light on the roll above it
+  let y = top + 2 + r() * 3; while (y < bell - 2) { const t = (y - top) / (bell - top), w = wAt(t) - 1.2, x = xAt(t), sag = 0.8 + r() * 1.6, tilt = (r() - 0.5) * 1.6;
+    for (let k = 0; k <= 24; k++) { const u = k / 24 * 2 - 1, X = x + u * w, Y = y + tilt * u + sag * (1 - u * u); g.ink(X, Y + 0.5, COWL.soot); g.ink(X, Y - 0.2, u < 0.2 ? COWL.skin[3] : COWL.skin[2]); }
+    y += 2.2 + r() * 3.4 + Math.sin(t * 7 + (p.ripple || 0) * 6.3) * 0.8; }
+  for (let i = 0; i < 9; i++) { const yy = top + 4 + r() * (bell - top - 6), t = (yy - top) / (bell - top), xx = xAt(t) - wAt(t) + 1 + r() * 3; g.hair(xx, yy, xx + 0.5, yy + 3 + r() * 4, COWL.soot); }      // creases running down the shadowed side
+  // under the lip, the pale gills, fluttering; the lip itself thick and sooty
+  for (let i = 0; i < 18; i++) { const u = -1 + i * (2 / 17), x = cx + u * (half - 3), fl2 = Math.sin(gl * Math.PI * 2 + i * 0.9) * 0.9; g.cap(x, my + 1.8, 0.8, x + fl2, my + 3.6 + Math.abs(fl2) * 0.6, 0.55, i % 2 ? COWL.gill : COWL.gillD); }
+  g.hair(cx - half + 1, my + 1.4, cx + half - 1, my + 1.4, COWL.soot); g.hair(cx - half + 2, my - 0.2, cx - 2, my - 0.6, COWL.skin[3]);
+  for (let i = 0; i < 70; i++) { const yy = top + r() * (bell - top), t = (yy - top) / (bell - top); g.ink(xAt(t) - wAt(t) + r() * wAt(t) * 2, yy, r() < 0.5 ? COWL.soot : COWL.sootL); }      // the soot on it
+  // the fire under it, low and blue (only while it is capped and not yet down on the hearth)
+  if (!sl && mouthY > gy - 8) for (let i = 0; i < 9; i++) { const x = cx - 16 + i * 4, h = 1.5 + Math.abs(Math.sin(i * 2.1 + (p.gill || 0) * 6)) * 2.5; g.cap(x, gy - 0.5, 0.9, x + 0.3, gy - 0.5 - h, 0.3, COWL.blue); }
+  if (sl > 0.5) for (let i = 0; i < 14; i++) { const x = cx - half + r() * half * 2; g.cap(x, gy - 1, 1.2, x + (r() - 0.5) * 3, gy - 1.5, 0.8, COWL.skinD); }      // pulled down, it lies in heavy folds on the hearth
+  return g;
+}
+function cowlStand(t, ready) { const b = Math.sin(t * Math.PI * 2); return ready ? { ...CWB, gill: t * 3, swell: 0.6 + b * 0.4, flare: 1.08, sway: 0.15 * b, ripple: t } : { ...CWB, gill: t * 2, swell: 0.5 + b * 0.5, ripple: t * 0.5 }; }      // capped: it drinks, the gills going, the tube swelling and easing
+function cowlWalk(t) { return { ...CWB, len: 0.25 + 0.75 * Math.min(1, t * 1.15), flare: 0.35 + 0.65 * Math.max(0, (t - 0.7) / 0.3), ripple: t * 3, gill: t, sway: 0.4 * Math.sin(t * Math.PI * 2) }; }      // it comes down the flue: the tube lengthens, and at the hearth the mouth opens
+function cowlAttack(t) { const r = cowlStand(0, true); return between([r, { ...r, flare: 1.3, swell: 1 }, { ...r, close: 1, lift: 0.18, swell: 1.2 }, { ...r, close: 0.6, lift: 0.08 }, r], t); }      // the open rules' crush: the mouth lifts, closes on what is under it, and holds
+function cowlHurt(t) { const r = cowlStand(0, true); return between([r, { ...r, close: 1, lift: 0.4, flare: 0.5, ripple: 0.5 }, { ...r, close: 0.8, lift: 0.75, flare: 0.3, ripple: 1 }, { ...r, close: 0.9, lift: 1, flare: 0.25, len: 0.55 }], t); }      // salt on the fire: it snaps shut and goes up the flue, fast
+function cowlFall(t) { const r = cowlStand(0, true); return between([r, { ...r, close: 0.5, sway: 1 }, { ...r, slump: 0.5, flare: 0.8 }, { ...r, slump: 1, flare: 0.6, gill: 0 }, { ...r, slump: 1, flare: 0.6, gill: 0 }], t); }      // dragged down out of the flue, it lies in folds on the hearth
+
 // one strip per figure. ANIM gives [first frame, count] for each movement.
+// the three drawn in sitting 69: each has its own figure and its six movements, 116 frames
+const NEW_KINDS = { boar: { fig: boarFig, stand: boarStand, walk: boarWalk, attack: boarAttack, hurt: boarHurt, fall: boarFall, fw: 192, fh: 176 }, rook: { fig: rookFig, stand: rookStand, walk: rookWalk, attack: rookAttack, hurt: rookHurt, fall: rookFall, fw: 96, fh: 80 }, fluecowl: { fig: cowlFig, stand: cowlStand, walk: cowlWalk, attack: cowlAttack, hurt: cowlHurt, fall: cowlFall, fw: 192, fh: 176 } };
 export const ANIM = { idle: [0, 16], ready: [16, 16], walk: [32, 22], attack: [54, 20], hurt: [74, 18], fall: [92, 24] }, FRAMES = 116, SHEET_COLS = 16, SHEET_ROWS = 8;
 export function sheet(kind) {
-  const isDog = kind === 'greymaw', isTroll = kind === 'troll', isCrw = kind === 'crawler', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind === 'lew-bare' ? 'lew' : kind; BARE = kind === 'lew-bare'; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = isTroll ? 256 : isOrk ? 224 : 192, fh = isTroll ? 208 : isOrk ? 200 : 176;
+  const NEW3 = NEW_KINDS[kind] || null, isDog = kind === 'greymaw', isTroll = kind === 'troll', isCrw = kind === 'crawler', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind === 'lew-bare' ? 'lew' : kind; BARE = kind === 'lew-bare'; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = NEW3 ? NEW3.fw : isTroll ? 256 : isOrk ? 224 : 192, fh = NEW3 ? NEW3.fh : isTroll ? 208 : isOrk ? 200 : 176;
   const c = document.createElement('canvas'); c.width = fw * SHEET_COLS; c.height = fh * SHEET_ROWS; const ctx = c.getContext('2d');
-  const draw = (p) => isCrw ? crawlerFig(p) : isTroll ? trollFig(p) : isDog ? dogFig(p) : isGob ? goblinFig(p) : isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
+  const draw = (p) => NEW3 ? NEW3.fig(p) : isCrw ? crawlerFig(p) : isTroll ? trollFig(p) : isDog ? dogFig(p) : isGob ? goblinFig(p) : isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
   const put = (i, p) => { const g = draw(p); g.softOutline(); g.blit(ctx, (i % SHEET_COLS) * fw, Math.floor(i / SHEET_COLS) * fh); };
   for (const [name, [s, n]] of Object.entries(ANIM)) for (let i = 0; i < n; i++) { const t = name === 'idle' || name === 'ready' || name === 'walk' ? i / n : i / (n - 1);
-    put(s + i, isCrw ? (name === 'idle' ? crawlerStand(t, false) : name === 'ready' ? crawlerStand(t, true) : name === 'walk' ? crawlerWalk(t) : name === 'attack' ? crawlerAttack(t) : name === 'hurt' ? crawlerHurt(t) : crawlerFall(t)) : isTroll ? (name === 'idle' ? trollStand(t, false) : name === 'ready' ? trollStand(t, true) : name === 'walk' ? trollWalk(t) : name === 'attack' ? trollAttack(t) : name === 'hurt' ? trollHurt(t) : trollFall(t)) : isDog ? (name === 'idle' ? dogStand(t, false) : name === 'ready' ? dogStand(t, true) : name === 'walk' ? dogWalk(t) : name === 'attack' ? dogAttack(t) : name === 'hurt' ? dogHurt(t) : dogFall(t)) : name === 'idle' ? stand(who, t, false) : name === 'ready' ? stand(who, t, true) : name === 'walk' ? walkPose(who, t) : name === 'attack' ? attackPose(who, t) : name === 'hurt' ? hurtPose(who, t) : fallPose(who, t)); }
+    put(s + i, NEW3 ? (name === 'idle' ? NEW3.stand(t, false) : name === 'ready' ? NEW3.stand(t, true) : NEW3[name](t)) : isCrw ? (name === 'idle' ? crawlerStand(t, false) : name === 'ready' ? crawlerStand(t, true) : name === 'walk' ? crawlerWalk(t) : name === 'attack' ? crawlerAttack(t) : name === 'hurt' ? crawlerHurt(t) : crawlerFall(t)) : isTroll ? (name === 'idle' ? trollStand(t, false) : name === 'ready' ? trollStand(t, true) : name === 'walk' ? trollWalk(t) : name === 'attack' ? trollAttack(t) : name === 'hurt' ? trollHurt(t) : trollFall(t)) : isDog ? (name === 'idle' ? dogStand(t, false) : name === 'ready' ? dogStand(t, true) : name === 'walk' ? dogWalk(t) : name === 'attack' ? dogAttack(t) : name === 'hurt' ? dogHurt(t) : dogFall(t)) : name === 'idle' ? stand(who, t, false) : name === 'ready' ? stand(who, t, true) : name === 'walk' ? walkPose(who, t) : name === 'attack' ? attackPose(who, t) : name === 'hurt' ? hurtPose(who, t) : fallPose(who, t)); }
   FOLK = null; BARE = false; return { canvas: c, fw, fh, n: FRAMES };
 }
 
