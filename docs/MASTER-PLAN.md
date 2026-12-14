@@ -86,8 +86,9 @@ story where the game needs it; make a new public repo for the game, separate fro
   (`data/areas/z6.json`) and **44 of 44 rooms in Z6's 10 plans** (`data/areas/z6-rooms.json`). **43 of 43 places on the Z8a zone sheet**
   (`data/areas/z8a.json`) and **40 of 40 rooms in Z8a's 10 plans** (`data/areas/z8a-rooms.json`). **33 of 33 places on the Z8b zone sheet**
   (`data/areas/z8b.json`) and **34 of 34 rooms in Z8b's 10 plans** (`data/areas/z8b-rooms.json`). **37 of 37 places on the Z8c zone sheet**
-  (`data/areas/z8c.json`) and **31 of 31 rooms in Z8c's 10 plans** (`data/areas/z8c-rooms.json`). New, not ruled on.
-  In all: 642 zone places and 774 rooms of 11 zones; 17 zones to go.
+  (`data/areas/z8c.json`) and **31 of 31 rooms in Z8c's 10 plans** (`data/areas/z8c-rooms.json`). **32 of 32 places on the Z8d zone sheet**
+  (`data/areas/z8d.json`) and **34 of 34 rooms in Z8d's 10 plans** (`data/areas/z8d-rooms.json`). New, not ruled on.
+  In all: 674 zone places and 808 rooms of 12 zones; 16 zones to go.
 - Five pictures of the look.
 
 ## The work, in order
@@ -99,7 +100,7 @@ story where the game needs it; make a new public repo for the game, separate fro
   (doors, levers, bells, hearths, thresholds); what can be found and how hard it is to find; who stands where at
   each time of day; what hunts and when. One zone per batch, in the order of the road below. Each zone is two
   batches: the places on its zone sheet, then the numbered rooms of its own plans (`data/areas/<zone>-rooms`).
-  The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2, Z1, Z7, Z5, Z6, Z8a, Z8b and Z8c done (zone sheets and rooms). Z8d next.**
+  The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2, Z1, Z7, Z5, Z6 and Z8a to Z8d done (zone sheets and rooms). The ten small Round sheets (Z8e to Z8n) next.**
 
 **B. An area book for each of the 28 zones**: its lore in one page; its characters; its part of the main road; side
 quests (at least one for each named place); shops with stock and prices; every person's lines; cutscenes as numbered
@@ -171,3 +172,4 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-13, twentieth sitting: A2 for Z8a done, zone sheet (43) and rooms (40 in 10 plans). Next: Z8b.
 - 2026-12-13, twentieth sitting, continued: A2 for Z8b done, zone sheet (33) and rooms (34 in 10 plans). Next: Z8c.
 - 2026-12-13, twenty-first sitting: A2 for Z8c done, zone sheet (37) and rooms (31 in 10 plans). Next: Z8d.
+- 2026-12-13, twenty-first sitting, continued: A2 for Z8d done, zone sheet (32) and rooms (34 in 10 plans). Next: Z8e to Z8n.

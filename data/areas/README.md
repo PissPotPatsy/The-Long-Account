@@ -82,6 +82,11 @@ whitewashed mud-brick under a red sun; stepped temples with smoked-glass sightin
 sun-discs on posts; canals lying low, locks dry, mud cracked. Still at noon, with the people indoors. Canal mud,
 stinking where the flood has failed; dust.
 
+**Z8d, Halsing and the White Deeps.** A mountain valley under the grey Saltbacks, white quarry scars on the slopes;
+stone and salt-block houses, six hundred years of winding gear, and a column of steam from the Company's pumping
+house. The pumps, carts on the valley road; below ground, nothing, because salt mines never held rats, bats or
+beetles. Salt, steam and smoke.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
@@ -97,3 +102,4 @@ stinking where the flood has failed; dust.
 | Z8a | 43 of 43 | 40 of 40, in 10 plans: `z8a-rooms.json` (9 point to the zone sheet). The Bloom Quarter is not entered |
 | Z8b | 33 of 33 | 34 of 34, in 10 plans: `z8b-rooms.json` (4 point to the zone sheet). The treasury vaults are not seen |
 | Z8c | 37 of 37 | 31 of 31, in 10 plans: `z8c-rooms.json` (3 point to the zone sheet). The oldest temple's walled passage is not opened |
+| Z8d | 32 of 32 | 34 of 34, in 10 plans: `z8d-rooms.json` (4 point to the zone sheet). No creature is placed below ground; the Wall's sheet adds no event |
