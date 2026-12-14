@@ -60,7 +60,7 @@ const turnPt = (L, t, q) => t === 1 ? [+(L.h - q[1]).toFixed(3), +q[0].toFixed(3
 function turnSheet(L, t) { const T = (q) => turnPt(L, t, q), TR = (r) => t === 1 ? [+(L.h - r[1] - r[3]).toFixed(3), r[0], r[3], r[2]] : [r[1], +(L.w - r[0] - r[2]).toFixed(3), r[3], r[2]];
   return { ...L, w: L.h, h: L.w, areas: (L.areas || []).map((a) => ({ ...a, ...(a.r ? { r: TR(a.r) } : {}), ...(a.lab ? { lab: T(a.lab) } : {}), ...(a.p ? { p: a.p.map(T) } : {}), ...(a.c ? { c: [...T(a.c), a.c[2]] } : {}) })),
     walls: (L.walls || []).map((w) => ({ ...w, pts: w.pts.map(T) })), doors: (L.doors || []).map((d) => ({ ...d, at: T(d.at), o: d.o === 'v' ? undefined : 'v' })),
-    marks: (L.marks || []).map((m) => ({ ...m, ...(m.at ? { at: T(m.at) } : {}), ...(m.r ? { r: TR(m.r) } : {}) })), routes: (L.routes || []).map((r) => ({ ...r, pts: r.pts.map(T) })), text: (L.text || []).map((t) => ({ ...t, at: T(t.at) })) }; }
+    marks: (L.marks || []).map((m) => ({ ...m, ...(m.at ? { at: T(m.at) } : {}), ...(m.r ? { r: TR(m.r) } : {}) })), routes: (L.routes || []).map((r) => ({ ...r, pts: r.pts.map(T) })), text: (L.text || []).map((t) => ({ ...t, at: T(t.at) })), zones: (L.zones || []).map((q) => ({ ...q, at: T(q.at) })) }; }
 const WIDTH = { road: 5.0, track: 1.8 };
 const nearestWay = (p) => { let best = null; for (const r of routes) { if (r.kind === 'listen') continue; for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i], dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)), q = [a[0] + t * dx, a[1] + t * dy], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (!best || d < best.d) best = { d, q, kind: r.kind, route: r.id }; } } return best; };
 const buildings = [];
@@ -164,11 +164,18 @@ for (const S of SITES.filter((x) => places.some((p) => p.id === x.place))) {
 //  - a hut, a hall or a tank drawn as a box is a building at a house's size inside the box (a hut 6 m, a hall 24 m,
 //    a tank 10 m, a fold 20 m on the long side, a stack 4 m across), with what is drawn in or by it scaled with it;
 //  - a gate is 4 m at most; a street the key calls walled is a walled way 5 m wide along its length.
-const LANDS = [{ plan: 'moss-hythe', place: 'z3-6' }, { plan: 'bellwether-yard', place: 'z3-17' }];
+const LANDS = [{ plan: 'moss-hythe', place: 'z3-6' }, { plan: 'bellwether-yard', place: 'z3-17' },
+  // Z2, the Bell Road (M2 part two): the country-scale plans that can be laid at their places at a walkable scale
+  // (new: each turn and shift). Saint Vey's Fold, laid whole at its plan's own scale (its buildings are the hospice's own): "a long wall by the road with one gate", so the sheet is laid a
+  // quarter turn to put its long gate wall beside the Bell Road where it runs north and south, the fold on the road's
+  // west side, 3 m back. The Split Kiln stands east of the road and south of the track to Hollowmere, so neither runs through its cottages or its cut; the Last Gardens stand east of the road, clear of it, where the plan
+  // would otherwise put the road through the cottages and the beds. The Bent Span's timbered lane is set on the road.
+  { plan: 'saint-veys-fold', place: 'z2-7', turn: -1, shift: [-3, 0], whole: true }, { plan: 'split-kiln', place: 'z2-27', shift: [24, 20] }, { plan: 'charcoal-lodge', place: 'z2-40' },
+  { plan: 'last-gardens', place: 'z2-41', shift: [34, 0] }, { plan: 'bent-span', place: 'z2-2', shift: [-20, 0] }, { plan: 'spiral-fold', place: 'z2-36' }];
 const CAP = { room: 6, hall: 24, tank: 10, fold: 20, heap: 4 };
 const lands = [];
 for (const D of LANDS.filter((x) => places.some((p) => p.id === x.place))) {
-  const P = window.PLANS.find((x) => x.id === D.plan), L = P.levels[D.level || 0], place = places.find((x) => x.id === D.place);
+  const P = window.PLANS.find((x) => x.id === D.plan), L = D.turn ? turnSheet(P.levels[D.level || 0], D.turn) : P.levels[D.level || 0], place = places.find((x) => x.id === D.place);
   const sq = /1 square = ([\d.]+) m/.exec(L.note || ''); const u = L.unit || (sq ? +sq[1] / (L.gridStep || 1) : 1);
   const keyOf = (z) => P.key.find((k) => k.z === z) || {}, into = place.into.to.replace(P.id + '-', '');
   const midA = (a) => a.r ? [a.r[0] + a.r[2] / 2, a.r[1] + a.r[3] / 2] : a.c ? [a.c[0], a.c[1]] : [a.p.reduce((s, q) => s + q[0], 0) / a.p.length, a.p.reduce((s, q) => s + q[1], 0) / a.p.length];
@@ -183,15 +190,16 @@ for (const D of LANDS.filter((x) => places.some((p) => p.id === x.place))) {
   const others = routes.filter((r) => r.kind !== 'listen' && !r.pts.some((q) => Math.hypot(q[0] - place.at[0], q[1] - place.at[1]) < 1));
   let s = 0; for (let t = u; t > 0.2; t = +(t - 0.05).toFixed(2)) { const m = 10 / t, B = [bb[0] - m, bb[1] - m, bb[2] + m, bb[3] + m], P2 = (q) => [(q[0] - place.at[0]) / t + anc[0], (q[1] - place.at[1]) / t + anc[1]];
     const ok = places.every((q) => { if (q.id === place.id) return true; const [x, y] = P2(q.at); return !(x > B[0] && x < B[2] && y > B[1] && y < B[3]); }) && others.every((r) => r.pts.every((q, i) => !i || !segHitsBox(P2(r.pts[i - 1]), P2(q), B))); if (ok) { s = t; break; } }
-  const M = (q) => [+((q[0] - anc[0]) * s).toFixed(2), +((q[1] - anc[1]) * s).toFixed(2)];
+  const sh = D.shift || [0, 0], M = (q) => [+((q[0] - anc[0]) * s + sh[0]).toFixed(2), +((q[1] - anc[1]) * s + sh[1]).toFixed(2)];
   // buildings at a house's size: each box is shrunk about its middle, and what is drawn in or close by it with it
   const cap = (a) => { const t = (keyOf(a.z).n || '') + ' ' + (keyOf(a.z).d || ''); if (a.k === 'hall') return CAP.hall; if (a.k === 'room') return CAP.room; if (a.k === 'water' && /tank/.test(t)) return CAP.tank; if (a.k === 'yard' && a.r && /fold/i.test(t)) return CAP.fold; return 0; };
-  const shrink = []; for (const a of L.areas || []) { const c = cap(a); if (!c || !a.r) continue; const long = Math.max(a.r[2], a.r[3]) * s; if (long > c) shrink.push({ r: a.r, k: c / long, mid: midA(a) }); }
+  // (a plan laid at under a metre and a half to its unit is already near a house's size: nothing in it is shrunk)
+  const shrink = []; for (const a of L.areas || []) { const c = s < 1.5 || D.whole ? 0 : cap(a); if (!c || !a.r) continue; const long = Math.max(a.r[2], a.r[3]) * s; if (long > c) shrink.push({ r: a.r, k: c / long, mid: midA(a) }); }
   const near = (q, b) => q[0] > b.r[0] - b.r[2] / 2 && q[0] < b.r[0] + b.r[2] * 1.5 && q[1] > b.r[1] - b.r[3] / 2 && q[1] < b.r[1] + b.r[3] * 1.5;
   const S = (q) => { const b = shrink.find((x) => near(q, x)); return M(b ? [b.mid[0] + (q[0] - b.mid[0]) * b.k, b.mid[1] + (q[1] - b.mid[1]) * b.k] : q); };
   const rect = (r) => { const b = shrink.find((x) => x.r === r); return b ? [S([r[0], r[1]]), S([r[0] + r[2], r[1] + r[3]])] : [M([r[0], r[1]]), M([r[0] + r[2], r[1] + r[3]])]; };
   const fab = P.fabric || {}, walled = (z) => /walled/i.test((keyOf(z).d || '') + ' ' + (fab['Roads and ways'] || ''));
-  lands.push({ plan: P.id, name: P.name, place: place.id, at: place.at, anchor: into, unit_plan: u, unit: s, scaled: s < u,
+  lands.push({ plan: P.id, name: P.name, place: place.id, at: place.at, anchor: into, unit_plan: u, unit: s, scaled: s < u, turned: D.turn || 0, shifted: D.shift || null,
     bounds: [M([bb[0], bb[1]]), M([bb[2], bb[3]])],
     areas: (L.areas || []).map((a) => ({ z: a.z || null, room: a.z ? P.id + '-' + a.z : null, k: a.k, name: a.z ? keyOf(a.z).n : null, band: band(a), cells: a.cells || null, house: !!shrink.find((x) => x.r === a.r),
       walled: a.k === 'street' && !!a.z && walled(a.z),
