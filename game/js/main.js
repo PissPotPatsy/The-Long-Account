@@ -4,6 +4,7 @@ import { sheet, ANIM, SHEET_COLS, SHEET_ROWS } from './art.js';
 import { buildWorld, buildAsh, walkable, WALL_X, ROAD_HALF } from './world.js';
 import { Frame } from './post.js';
 import { Fight, makeRng, FORMS } from './fight.js';
+import { openBook } from './book.js';
 
 const PX = 0.015, $ = (id) => document.getElementById(id);
 const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
@@ -225,6 +226,10 @@ async function boot() {
   if (!data) say('The fight could not be loaded: data/slice/causeway-fight.json is missing.', 'down');
   resize(); drawForms(); for (let i = 0; i < 3; i++) step(0.016);
   if (location.hash !== '#still') requestAnimationFrame(loop);
+  // the book: the area sheets, the area book and the catalogue for where the party stands (F3)
+  const bookRng = makeRng(20261214);
+  window.__game.book = await openBook({ zone: 'z3', part: 'winter', rng: bookRng, mod: 2, say: (t) => say(t, 'joint'),
+    where: () => (party.rafe.pos.x > WALL_X - 16 ? 'causeway-1' : 'causeway-5'), canSearch: () => mode === 'walk' });
 }
 window.__game = { step, figs, party, get fight() { return fight; }, get mode() { return mode; }, choose, order, reset, setForm, get form() { return fight ? fight.form : form; }, set seed(v) { seed = v; } };
 boot();

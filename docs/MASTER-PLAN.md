@@ -389,4 +389,12 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   beats placed once each in the lore's acts (prologue 7, the walk south 23, Act I 8, Act II 45, side arcs and wilds
   38, Act III 8, the last scene 1) with 76 choices; 358 side quests counted. The five endings are the lore's,
   unchanged. Next: F, the game.
+- 2026-12-14, forty-seventh sitting: **F3, the data loaders, and the book in the game.** `game/js/data.js` loads a
+  zone's sheets and book, the catalogue, the named things and the rules by plain fetch, and holds the open rules'
+  d20 test. `game/js/book.js` is the book: B opens it on where the party stands (Here, People, Quests, Trade,
+  Found), F searches the place's finds, one try each, against the sheet's own difficulty. Checked headless on the
+  Causeway: 170 sheets, 16 people, 17 quests, 5 shops, 1,542 things, 16 walks, 91 kinds and 12 joint acts loaded; a
+  search rolled 10 + 2 against 10 and found "which marker you are at"; all five tabs looked at. The fight still
+  plays to its end. **Not done: the game area by area.** Only the Old Causeway is a walkable place. Next: a place
+  built from its sheet for each of the Watchhouse's rooms, then outward along the road.
 
