@@ -52,3 +52,4 @@ export function test(rng, mod, dc, edge = 0) {
 // F5. The ways between rooms (data/ways, built from the floor plans), and the zone of any place id.
 export const loadWays = (zone) => get(`ways/${zone}.json`);
 export async function zoneFor(id) { const ix = await get('ways/index.json'); return ix ? ix[id] || null : null; }
+export const loadSlice = () => get('slice/causeway-fight.json');   // the party's own numbers, until D1's walks are wired in

@@ -423,4 +423,17 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   the sheet's use lines name them. Looked at: the hall, the yard, the Naming Stone, the hard standing, the Drowned
   Lantern's taproom, the Causeway tower. Still plain: props are boxes; no enemies stand in places. Next: fights in
   places.
+- 2026-12-14, 03:46, the owner asked what else is needed before the game can really start. Answer given: nothing in
+  planning; what would hold the game back is his rulings on the six last books, C and D, the unchecked creature and
+  gear numbers, pictures, and sound.
+- 2026-12-14, fiftieth sitting: **F6, what hunts in a place stands there and can be fought.** `place.js` reads a
+  sheet's hunts, finds the kind's block in `data/rules/kinds.json`, and stands it at the far end with its name and
+  the bestiary's counter shown before it is met. Walking within reach starts a fight under `fight.js` with the
+  kind's own armour class, hit points, attack and damage against the party's numbers from the Causeway slice; orders
+  are buttons, the log is in words. Kinds that do not fight (the Unnamed at the Drowned Graves) are a line of text
+  only. One small change to `fight.js`: a beast's blow keeps its own name; the Causeway fight plays as before (59 of
+  60). Played headless to the end: the Blackfen Ogre at the Long Stable, three orks at the East Choke Point, two
+  walking blooms at Withy Bottom, all won. Plain and new: every kind but the ork is a dark shape of the right size,
+  not a drawing; nothing moves in the fight; counts (two for a plural, three for a pack) are guessed from the
+  sheet's words; a third-level party beating the ogre says the numbers need tuning. Next: the open-country places.
 

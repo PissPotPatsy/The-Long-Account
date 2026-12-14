@@ -5,9 +5,9 @@
 import * as THREE from '../vendor/three.module.js';
 import { sheet, tile, ANIM, SHEET_COLS, SHEET_ROWS } from './art.js';
 import { Frame } from './post.js';
-import { loadZone, at, loadWays, zoneFor } from './data.js';
+import { loadZone, at, loadWays, zoneFor, loadRules, loadSlice } from './data.js';
 import { openBook } from './book.js';
-import { makeRng } from './fight.js';
+import { makeRng, Fight } from './fight.js';
 
 const PX = 0.015, $ = (id) => document.getElementById(id);
 const hashParts = (location.hash.replace(/^#/, '') || 'watchhouse-5').split('/');
@@ -56,6 +56,55 @@ function groundOf(s, way) {
   return { indoor, kind, fire: /hearth|\bfire\b|stove|forge|kiln/.test(words), from: 'the sheet\'s words (guessed)' };
 }
 
+// ---- what hunts here (F6). The sheet names it; data/rules/kinds.json gives its block; the bestiary gives its counter.
+// Until each kind is drawn, a plain dark shape of the right size stands for it: four legs or two. New, and said so.
+function shape(two, size) {
+  const c = document.createElement('canvas'); c.width = 96; c.height = 96; const g = c.getContext('2d');
+  const px = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  if (two) { px(38, 14, 20, 20, '#4a4743'); px(32, 34, 32, 34, '#3e3b38'); px(24, 38, 8, 30, '#35322f'); px(64, 38, 8, 30, '#35322f'); px(34, 68, 11, 24, '#2e2c2a'); px(51, 68, 11, 24, '#2e2c2a'); px(40, 20, 4, 3, '#c9c2a4'); px(52, 20, 4, 3, '#c9c2a4'); }
+  else { px(18, 44, 56, 24, '#3e3b38'); px(8, 36, 22, 20, '#4a4743'); px(70, 40, 10, 6, '#35322f'); for (const x of [22, 34, 56, 66]) px(x, 68, 7, 22, '#2e2c2a'); px(12, 42, 4, 3, '#c9c2a4'); px(24, 40, 46, 4, '#55514c'); }
+  const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace;
+  const h = { Tiny: 0.5, Small: 1.1, Medium: two ? 1.8 : 1.3, Large: two ? 3.0 : 2.0, Huge: 3.6 }[size] || 1.5;
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(h, h), new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide })); m.rotation.x = -0.2; return { mesh: m, h };
+}
+const TWO = /goblin|ogre|troll|bloom|ashbound|unnamed/i;
+function hunters(s, rules) {
+  const out = { foes: [], signs: [] };
+  for (const h of s.hunts || []) {
+    const text = (h.what || String(h)).toLowerCase();
+    const kind = [...rules.kinds.values()].find((k) => text.includes(k.name.toLowerCase().replace(/^the /, '').replace(/s$/, '')));
+    if (!kind) { out.signs.push({ what: h.what, note: 'No block is written for this.' }); continue; }
+    if (!kind.fights || !kind.block) { out.signs.push({ what: h.what, note: kind.differs, counter: kind.counter }); continue; }
+    const m = /\+(\d+), (\d+)d(\d+)(?:\s*([+-])\s*(\d+))?/.exec(kind.block.attacks) || /\+(\d+), (\d+)()()()/.exec(kind.block.attacks);
+    if (!m) { out.signs.push({ what: h.what, note: kind.differs, counter: kind.counter }); continue; }
+    const dmg = m[3] ? [+m[2], +m[3], (m[4] === '-' ? -1 : 1) * (+m[5] || 0)] : [0, 1, +m[2]];
+    const n = /pack|\bthree\b/.test(text) ? 3 : /s\b/.test(text.split(/,| which | and /)[0]) ? 2 : 1;
+    for (let i = 0; i < n; i++) out.foes.push({ id: 'foe' + out.foes.length, name: kind.name, kind: 'beast', kindName: kind.name, size: kind.size, hp: kind.block.hit_points, ac: kind.block.armour_class, dex: kind.block.abilities.dex, atk: +m[1], dmg, chop: dmg, blow: kind.name === 'Ork' ? 'Cleaver' : kind.block.attacks.split(/[:;]/).pop().trim().split(' +')[0].replace(/^(two|three) attacks with a /i, '') || 'Strike', when: h.when, counter: kind.counter, footing: kind.footing });
+  }
+  return out;
+}
+let fight = null, mode = 'walk';
+function startFight() {
+  mode = 'fight'; const foes = state.foes.map((f) => f.data);
+  fight = new Fight({ ...state.slice, enemies: foes, tell: `${foes[0].kindName}. ${foes[0].counter}`, finds: '', form: 'file', passage: state.indoor }, makeRng(placeId.length * 104729 + 7));
+  state.log = []; say(`${foes[0].kindName}. ${foes[0].counter}`); drawOrders();
+}
+function drawOrders() {
+  const box = $('orders'); box.replaceChildren(); if (!fight || fight.over || !fight.waiting) return;
+  const u = fight.unit(fight.waiting); const h = document.createElement('p'); h.textContent = u.name + ': ' + u.hp + ' of ' + u.max; box.append(h);
+  for (const o of fight.options(fight.waiting)) { if (o.why || !o.targets.length) continue; const b = document.createElement('button'); b.type = 'button'; b.textContent = o.name; b.title = o.says || ''; b.onclick = () => order(o.id, o.targets[0]); box.append(b); }
+}
+function order(act, target) { if (!fight || !fight.waiting) return; fight.act(fight.waiting, act, target); take(); drawOrders(); }
+function take() {
+  for (const e of fight.events.splice(0)) {
+    let line = null;
+    if (e.t === 'attack') line = `${fight.unit(e.from).name}, ${e.name}, at ${fight.unit(e.to).name}: ${e.total} against ${e.ac}, ${e.hit ? 'a hit for ' + e.dmg : 'a miss'}.`;
+    else if (e.t === 'down') { const f = state.foes.find((x) => x.data.id === e.id); if (f) { f.mesh.rotation.z = Math.PI / 2; f.mesh.position.y = 0.25; } line = `${fight.unit(e.id).name} is down.`; }
+    else if (e.t === 'end') { line = e.result === 'won' ? 'It is over. ' + e.costs.join(' ') : 'The company is down.'; mode = 'after'; $('orders').replaceChildren(); }
+    else if (e.text && !e.quiet && e.t !== 'tell') line = e.text;
+    if (line) { state.log.push(line); say(line); }
+  }
+}
 function build(z, ways) {
   const a = at(z, placeId), s = a.sheet; state.sheet = s;
   const way = ways && ways.rooms[placeId]; const g = groundOf(s, way); Object.assign(state, { indoor: g.indoor, ground: g.kind, fire: g.fire, groundFrom: g.from, way });
@@ -120,6 +169,12 @@ function build(z, ways) {
     const tag = document.createElement('div'); tag.className = 'tag way'; tag.textContent = (side === 'west' ? '← ' : side === 'north' ? '↑ ' : side === 'south' ? '↓ ' : '') + o.name + (side === 'east' ? ' →' : ''); marks.append(tag);
     state.exits.push({ id: o.id, name: o.name, side, tag, pos: new THREE.Vector3(pos[0], 2.5, pos[1]) });
   });
+  // what hunts here stands at the far end, seen before it is met
+  const hs = state.rules ? hunters(s, state.rules) : { foes: [], signs: [] }; state.signs = hs.signs; state.foes = [];
+  hs.foes.forEach((d, k) => { const sh = d.kindName === 'Ork' ? null : shape(TWO.test(d.kindName), d.size); let mesh;
+    if (sh) { mesh = sh.mesh; mesh.position.set(W / 2 - 2.2 - k * 1.5, sh.h / 2, -0.6 + (k % 2) * 1.3); root.add(mesh); } else { const f = new Fig('ork-bare', W / 2 - 2.2 - k * 1.5, -0.6 + (k % 2) * 1.3, -1); f.speed = 0; state.people.push({ fig: f, name: '', who: '', tag: document.createElement('i') }); mesh = f.mesh; }
+    const tag = document.createElement('div'); tag.className = 'tag foe'; marks.append(tag); state.foes.push({ data: d, mesh, tag, pos: new THREE.Vector3(W / 2 - 2.2 - k * 1.5, 0, -0.6 + (k % 2) * 1.3), h: sh ? sh.h : 2.2 }); });
+  if (hs.signs.length || hs.foes.length) { const p = document.createElement('p'); p.id = 'hunts'; p.textContent = 'Hunts here: ' + [...new Set(hs.foes.map((f) => `${f.kindName} (${f.when || 'always'}). Counter: ${f.counter}`)), ...hs.signs.map((x) => `${x.what}${x.counter ? '. Counter: ' + x.counter : ''}`)].join(' · '); document.body.append(p); }
   party.push(new Fig('rafe', -0.4, 1.9), new Fig('merrick', -1.7, 2.1), new Fig('edda', -3.0, 1.9));
   $('title').textContent = s.name; $('sub').textContent = z.name.replace(/^Z\w+, /, '');
   state.ready = true;
@@ -134,8 +189,11 @@ function talk() {
 }
 function step(dt) {
   if (!state.ready) return; tNow += dt;
+  if (mode === 'walk' && state.foes.length && state.slice && tNow > 0.5 && state.foes.some((f) => f.pos.distanceTo(party[0].pos) < 2.6)) startFight();
+  if (mode === 'fight' && fight) { const was = fight.waiting; fight.tick(dt); take(); if (fight && fight.waiting !== was) drawOrders(); }
   const lead = party[0]; let dx = 0, dz = 0;
   if (keys.arrowleft || keys.a) dx -= 1; if (keys.arrowright || keys.d) dx += 1; if (keys.arrowup || keys.w) dz -= 1; if (keys.arrowdown || keys.s) dz += 1;
+  if (mode === 'fight') dx = dz = 0;
   if (dx || dz) { const L = Math.hypot(dx, dz), nx = lead.pos.x + dx / L * 0.6, nz = lead.pos.z + dz / L * 0.6; if (walkable(nx, nz)) lead.to = new THREE.Vector3(nx, 0, nz); else if (walkable(nx, lead.pos.z)) lead.to = new THREE.Vector3(nx, 0, lead.pos.z); }
   for (let i = 1; i < party.length; i++) { const a = party[i - 1], b = party[i]; if (a.pos.distanceTo(b.pos) > 1.35) b.to = a.pos.clone().add(new THREE.Vector3(-a.face * 1.1, 0, i % 2 ? 0.25 : -0.2)); }
   for (const f of party) f.update(dt); for (const p of state.people) p.fig.update(dt);
@@ -146,7 +204,8 @@ function step(dt) {
   if (window.__place.draw !== false) frame.render(tNow, camera.position.distanceTo(new THREE.Vector3(camAt.x, 1, lead.pos.z)), 0);
   const r = canvas.getBoundingClientRect(), v = new THREE.Vector3();
   const put = (el, pos, dy) => { v.copy(pos); v.y += dy; v.project(camera); el.style.left = Math.max(70, Math.min(r.width - 70, (v.x + 1) / 2 * r.width)) + 'px'; el.style.top = ((1 - v.y) / 2 * r.height) + 'px'; };
-  for (const p of state.people) put(p.tag, p.fig.pos, 2.35 * (p.fig.small || 1)); for (const e of state.exits) put(e.tag, e.pos, 0);
+  for (const p of state.people) put(p.tag, p.fig.pos, 2.35 * (p.fig.small || 1));
+  for (const f of state.foes) { put(f.tag, f.pos, f.h + 0.2); const u = fight && fight.unit(f.data.id); f.tag.textContent = u ? (u.down ? '' : `${f.data.kindName} ${u.hp}/${u.max}`) : f.data.kindName; } for (const e of state.exits) put(e.tag, e.pos, 0);
 }
 function resize() { const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(1, 1280 / w); const Wp = Math.max(2, Math.round(w * k)), Hp = Math.max(2, Math.round(h * k)); renderer.setSize(Wp, Hp, false); camera.aspect = Wp / Hp; camera.updateProjectionMatrix(); frame.size(Wp, Hp); }
 addEventListener('resize', resize);
@@ -155,10 +214,12 @@ addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && walkable(p.x, p.z)) party[0].to = p; });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__place = { step, party, state, talk, get book() { return book; } };
+window.__place = { step, party, state, talk, order, get book() { return book; }, get fight() { return fight; }, get mode() { return mode; },
+  auto() { let n = 0; while (fight && !fight.over && n++ < 4000) { const id = fight.tick(0.1); take(); if (id) { const o = fight.options(id).filter((x) => !x.why && x.targets.length); const pick = o.find((x) => ['thrust', 'over', 'swing'].includes(x.id)) || o[0]; fight.act(id, pick.id, pick.targets[0]); take(); } } return fight && fight.over ? fight.over.result : null; } };
 (async () => {
   if (!zoneId) zoneId = await zoneFor(placeId);
   const z = zoneId && await loadZone(zoneId), ways = zoneId && await loadWays(zoneId);
+  state.rules = await loadRules(); state.slice = await loadSlice();
   if (!z || !z.sheets.get(placeId)) { say(`No sheet for ${placeId}.`); $('title').textContent = 'No such place'; return; }
   build(z, ways); resize(); step.still = location.search.includes('still'); for (let i = 0; i < 3; i++) step(0.016);
   if (!step.still) requestAnimationFrame(loop);
