@@ -1,0 +1,1593 @@
+{
+ "zone": "z4b",
+ "plans": [
+  {
+   "id": "peg-houses",
+   "name": "The Peg Houses and the Crooked Pair",
+   "rooms": 4
+  },
+  {
+   "id": "dry-table",
+   "name": "The Dry Table, Milebank and the Red Stitch",
+   "rooms": 9
+  },
+  {
+   "id": "site-z4b-8",
+   "name": "The Eel Garths",
+   "rooms": 3
+  },
+  {
+   "id": "site-z4b-14",
+   "name": "The Rent Stones",
+   "rooms": 3
+  },
+  {
+   "id": "long-cut",
+   "name": "The Long Cut and the Four Steps",
+   "rooms": 5
+  },
+  {
+   "id": "far-bank-gate",
+   "name": "Far Bank Gate and the Return Shelf",
+   "rooms": 3
+  },
+  {
+   "id": "lower-measures",
+   "name": "The Lower Measures and the Drowned Orchard",
+   "rooms": 2
+  },
+  {
+   "id": "three-plots",
+   "name": "The three plots",
+   "rooms": 3
+  },
+  {
+   "id": "three-mouths",
+   "name": "The Three Mouths and the King's Sluice",
+   "rooms": 6
+  },
+  {
+   "id": "site-z4b-45",
+   "name": "The North Base",
+   "rooms": 3
+  },
+  {
+   "id": "site-z4b-47",
+   "name": "The Culvert Kilns",
+   "rooms": 3
+  },
+  {
+   "id": "site-z4b-49",
+   "name": "The South Base",
+   "rooms": 3
+  },
+  {
+   "id": "site-z4b-51",
+   "name": "The Pound",
+   "rooms": 3
+  },
+  {
+   "id": "site-z4b-53",
+   "name": "The Let Farm",
+   "rooms": 3
+  },
+  {
+   "id": "site-z4b-55",
+   "name": "The Surveyor's Grave",
+   "rooms": 3
+  },
+  {
+   "id": "site-z4b-4",
+   "name": "The Surveyors’ Mound",
+   "rooms": 3
+  }
+ ],
+ "sheets": [
+  {
+   "id": "peg-houses-1",
+   "plan": "peg-houses",
+   "planName": "The Peg Houses and the Crooked Pair",
+   "room": "1",
+   "name": "The walks between foundations",
+   "zone": "z4b",
+   "light": "stone rooms with timber additions, joined by planks over water",
+   "sound": "planks; voices",
+   "smell": "fish, wood smoke",
+   "use": [
+    "the plank walks between foundations: one at a time",
+    "the rooms open to trade by day"
+   ],
+   "finds": [
+    {
+     "what": "fish",
+     "dc": 10,
+     "how": "offered in trade"
+    }
+   ],
+   "who": [
+    {
+     "who": "the post households",
+     "where": "the walks",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "peg-houses-2",
+   "plan": "peg-houses",
+   "planName": "The Peg Houses and the Crooked Pair",
+   "room": "2",
+   "name": "The Crooked Pair",
+   "zone": "z4b",
+   "light": "two pale posts in open water, one upright and one leaning, carved from base to top",
+   "sound": "water on the posts",
+   "smell": "marsh",
+   "use": [
+    "the Crooked Pair: the upright one is the King's post, staked with the word, which has never moved"
+   ],
+   "finds": [
+    {
+     "what": "which is the King's post",
+     "dc": 10,
+     "how": "the upright one"
+    },
+    {
+     "what": "what the carving says",
+     "dc": 15,
+     "how": "read it from a boat"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "peg-houses-3",
+   "plan": "peg-houses",
+   "planName": "The Peg Houses and the Crooked Pair",
+   "room": "3",
+   "name": "The local book's cupboard",
+   "zone": "z4b",
+   "light": "dim; a cupboard",
+   "sound": "a page turning",
+   "smell": "old paper",
+   "use": [
+    "the local book: not for sale",
+    "copying it is a favour"
+   ],
+   "finds": [
+    {
+     "what": "a reading from the local book",
+     "dc": 12,
+     "how": "ask, and be owed nothing for it"
+    }
+   ],
+   "who": [
+    {
+     "who": "Orenna Sedge",
+     "where": "the cupboard",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "peg-houses-4",
+   "plan": "peg-houses",
+   "planName": "The Peg Houses and the Crooked Pair",
+   "room": "4",
+   "name": "The drying screens",
+   "zone": "z4b",
+   "light": "low ragged screens against the sky",
+   "sound": "laundry in the wind",
+   "smell": "drying fish",
+   "use": [
+    "the screens: laundry and fish, not to be touched"
+   ],
+   "finds": [
+    {
+     "what": "surveyors' brass rods, salvaged from the drowned survey hut",
+     "dc": 12,
+     "how": "ask what they would take for one"
+    }
+   ],
+   "who": [
+    {
+     "who": "the post households",
+     "where": "the screens",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "dry-table-1",
+   "plan": "dry-table",
+   "planName": "The Dry Table, Milebank and the Red Stitch",
+   "room": "1",
+   "name": "The raised foundation and its steps",
+   "zone": "z4b",
+   "light": "a raised plinth with wide steps",
+   "sound": "clients talking low",
+   "smell": "wet wool",
+   "use": [
+    "the steps: clients wait here"
+   ],
+   "finds": [
+    {
+     "what": "who is waiting, and for what reading",
+     "dc": 10,
+     "how": "listen"
+    }
+   ],
+   "who": [
+    {
+     "who": "clients",
+     "where": "the steps",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "dry-table-2",
+   "plan": "dry-table",
+   "planName": "The Dry Table, Milebank and the Red Stitch",
+   "room": "2",
+   "name": "The screened entry",
+   "zone": "z4b",
+   "light": "dim behind the screen",
+   "sound": "dripping",
+   "smell": "wet oilcloth",
+   "use": [
+    "the screened entry: wet gear is left here"
+   ],
+   "finds": [
+    {
+     "what": "whether Neris is in",
+     "dc": 10,
+     "how": "her gear"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "dry-table-3",
+   "plan": "dry-table",
+   "planName": "The Dry Table, Milebank and the Red Stitch",
+   "room": "3",
+   "name": "The long room and the stone table",
+   "zone": "z4b",
+   "light": "a long room with a stone table down the middle; window light",
+   "sound": "poles set down; a pen",
+   "smell": "ink, oilcloth",
+   "use": [
+    "the stone table",
+    "the banded poles",
+    "the oilcloth-covered record cupboard",
+    "copies of old sheets that show where the Measures' roads were in earlier years"
+   ],
+   "finds": [
+    {
+     "what": "where a road ran in an earlier year",
+     "dc": 12,
+     "how": "ask for the old sheet"
+    }
+   ],
+   "who": [
+    {
+     "who": "Dain Orrel",
+     "where": "the long room",
+     "when": "day"
+    },
+    {
+     "who": "Neris Kett",
+     "where": "the long room",
+     "when": "when she is in from the field"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "dry-table-4",
+   "plan": "dry-table",
+   "planName": "The Dry Table, Milebank and the Red Stitch",
+   "room": "4",
+   "name": "The hearth",
+   "zone": "z4b",
+   "light": "the hearth's light",
+   "sound": "the fire",
+   "smell": "wood smoke, glue",
+   "use": [
+    "the hearth: pole joints are kept here, away from the records"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "dry-table-5",
+   "plan": "dry-table",
+   "planName": "The Dry Table, Milebank and the Red Stitch",
+   "room": "5",
+   "name": "The upper shutter",
+   "zone": "z4b",
+   "light": "one upper shutter's light",
+   "sound": "a pen",
+   "smell": "ink",
+   "use": [
+    "the upper shutter: the sheets are kept in its light"
+   ],
+   "finds": [
+    {
+     "what": "the sheet you need",
+     "dc": 12,
+     "how": "ask its keeper"
+    }
+   ],
+   "who": [
+    {
+     "who": "Ulla Renn, who keeps the sheets",
+     "where": "the upper shutter",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "dry-table-6",
+   "plan": "dry-table",
+   "planName": "The Dry Table, Milebank and the Red Stitch",
+   "room": "6",
+   "name": "The outside boards",
+   "zone": "z4b",
+   "light": "open; two boards by the door, the second the larger; the correction board stands apart on the house's other side",
+   "sound": "wind on the boards",
+   "smell": "chalk",
+   "use": [
+    "the first board: immediate warnings, free",
+    "the second: services and debts",
+    "the correction board: every withdrawn recommendation, with its date and reason"
+   ],
+   "finds": [
+    {
+     "what": "today's warnings",
+     "dc": 10,
+     "how": "the first board"
+    },
+    {
+     "what": "a recommendation that was withdrawn",
+     "dc": 12,
+     "how": "the correction board"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "dry-table-7",
+   "zone": "z4b",
+   "name": "Milebank's south end",
+   "light": "open; the bank's south end",
+   "sound": "people waiting",
+   "smell": "wet wool",
+   "use": [
+    "the waiting ground: where a company waits for water, a boat or a reading"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "dry-table",
+   "planName": "The Dry Table, Milebank and the Red Stitch",
+   "room": "7",
+   "same_as": "z4b-13"
+  },
+  {
+   "id": "dry-table-8",
+   "zone": "z4b",
+   "name": "The row of homes and the Red Stitch",
+   "light": "a mile of crest crowded with low houses; halfway, a dark seam and red cloths",
+   "sound": "work on the seam; the cloths snapping",
+   "smell": "wet earth, smoke",
+   "use": [
+    "the Stitch: bank labour is paid in food and a dry bed",
+    "its inspection history is kept"
+   ],
+   "finds": [
+    {
+     "what": "the Stitch's inspection history",
+     "dc": 12,
+     "how": "ask its keeper"
+    }
+   ],
+   "who": [
+    {
+     "who": "Berra Tull, who keeps the Stitch's inspection history",
+     "where": "the Red Stitch",
+     "when": "day"
+    },
+    {
+     "who": "the bank households",
+     "where": "the crest",
+     "when": "always"
+    }
+   ],
+   "hunts": [],
+   "plan": "dry-table",
+   "planName": "The Dry Table, Milebank and the Red Stitch",
+   "room": "8",
+   "same_as": "z4b-9"
+  },
+  {
+   "id": "dry-table-9",
+   "zone": "z4b",
+   "name": "The north end",
+   "light": "open on the crest",
+   "sound": "water on both sides",
+   "smell": "marsh",
+   "use": [
+    "the bank's north end: the way on to the Peg Houses"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "dry-table",
+   "planName": "The Dry Table, Milebank and the Red Stitch",
+   "room": "9",
+   "same_as": "z4b-7"
+  },
+  {
+   "id": "site-z4b-8-1",
+   "plan": "site-z4b-8",
+   "planName": "The Eel Garths",
+   "room": "1",
+   "name": "Milebank’s lee side",
+   "zone": "z4b",
+   "light": "sheltered water under the bank",
+   "sound": "none",
+   "smell": "eel",
+   "use": [
+    "the lee side: still water"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-8-2",
+   "zone": "z4b",
+   "name": "The garths",
+   "light": "plank pens in the bank's lee; dark water inside",
+   "sound": "eels turning",
+   "smell": "eel",
+   "use": [
+    "the plank pens: the bank households keep eels alive here until they are wanted",
+    "they are counted"
+   ],
+   "finds": [
+    {
+     "what": "whose pen is whose",
+     "dc": 12,
+     "how": "a mark on each gate"
+    }
+   ],
+   "who": [
+    {
+     "who": "the bank households",
+     "where": "the pens",
+     "when": "dawn"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "weir-otters",
+     "when": "dawn"
+    }
+   ],
+   "plan": "site-z4b-8",
+   "planName": "The Eel Garths",
+   "room": "2",
+   "same_as": "z4b-8"
+  },
+  {
+   "id": "site-z4b-8-3",
+   "plan": "site-z4b-8",
+   "planName": "The Eel Garths",
+   "room": "3",
+   "name": "The lifting net",
+   "zone": "z4b",
+   "light": "open; a net on a pole, on its hook",
+   "sound": "none",
+   "smell": "wet net",
+   "use": [
+    "the lifting net: shared, and hung back on its hook"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-14-1",
+   "plan": "site-z4b-14",
+   "planName": "The Rent Stones",
+   "room": "1",
+   "name": "The wall-tops",
+   "zone": "z4b",
+   "light": "wall-tops a foot wide, just under or just over the water",
+   "sound": "water over stone",
+   "smell": "marsh",
+   "use": [
+    "the wall-tops: the way, single file (Dexterity 10)"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-14-2",
+   "zone": "z4b",
+   "name": "The corner stones",
+   "light": "wall-tops in the water; each corner stone is cut",
+   "sound": "water over stone",
+   "smell": "marsh",
+   "use": [
+    "the wall-tops: a way, at low water",
+    "the corner stones: each cut with a measure number and the crown over a rod"
+   ],
+   "finds": [
+    {
+     "what": "a measure's number",
+     "dc": 10,
+     "how": "read the corner stone"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z4b-14",
+   "planName": "The Rent Stones",
+   "room": "2",
+   "same_as": "z4b-14"
+  },
+  {
+   "id": "site-z4b-14-3",
+   "plan": "site-z4b-14",
+   "planName": "The Rent Stones",
+   "room": "3",
+   "name": "The crown over a rod",
+   "zone": "z4b",
+   "light": "open",
+   "sound": "none",
+   "smell": "wet stone",
+   "use": [
+    "the mark under each number: the crown over a rod"
+   ],
+   "finds": [
+    {
+     "what": "the mark",
+     "dc": 10,
+     "how": "look under the number"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "long-cut-1",
+   "plan": "long-cut",
+   "planName": "The Long Cut and the Four Steps",
+   "room": "1",
+   "name": "The head",
+   "zone": "z4b",
+   "light": "open; the channel leaves the Mouths",
+   "sound": "water running",
+   "smell": "wet stone",
+   "use": [
+    "the head: the start of the maintenance walk"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "long-cut-2",
+   "plan": "long-cut",
+   "planName": "The Long Cut and the Four Steps",
+   "room": "2",
+   "name": "The maintenance walk",
+   "zone": "z4b",
+   "light": "a stone walk beside the water, in sections",
+   "sound": "reed",
+   "smell": "marsh",
+   "use": [
+    "the walk: firm in its sections",
+    "there are gaps, hidden by reeds"
+   ],
+   "finds": [
+    {
+     "what": "a gap",
+     "dc": 15,
+     "how": "probe ahead with a pole"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "reed-jaws where the reeds stand close",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "long-cut-3",
+   "zone": "z4b",
+   "name": "The collapses",
+   "light": "open; retaining wall fallen into the channel",
+   "sound": "water through rubble",
+   "smell": "wet stone",
+   "use": [
+    "the fallen stone: good for a bank"
+   ],
+   "finds": [
+    {
+     "what": "what a reed-jaw has left at its slide: a carrying frame, a boot, a drowned pack with its load",
+     "dc": 12,
+     "how": "above the waterline"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "reed-jaws",
+     "when": "always",
+     "note": "slowest at dawn and after frost"
+    }
+   ],
+   "plan": "long-cut",
+   "planName": "The Long Cut and the Four Steps",
+   "room": "3",
+   "same_as": "z4b-17"
+  },
+  {
+   "id": "long-cut-4",
+   "zone": "z4b",
+   "name": "The Four Steps",
+   "light": "four broad stone steps going down into the water",
+   "sound": "water on the steps",
+   "smell": "wet stone",
+   "use": [
+    "the steps: a local reading station",
+    "the water's height is read by the step"
+   ],
+   "finds": [
+    {
+     "what": "which step the water stands at",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "long-cut",
+   "planName": "The Long Cut and the Four Steps",
+   "room": "4",
+   "same_as": "z4b-19"
+  },
+  {
+   "id": "long-cut-5",
+   "zone": "z4b",
+   "name": "The tail",
+   "light": "open; the Cut meets the river",
+   "sound": "the river",
+   "smell": "river mud",
+   "use": [
+    "the way out of the basin by water"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "long-cut",
+   "planName": "The Long Cut and the Four Steps",
+   "room": "5",
+   "same_as": "z4b-22"
+  },
+  {
+   "id": "far-bank-gate-1",
+   "plan": "far-bank-gate",
+   "planName": "Far Bank Gate and the Return Shelf",
+   "room": "1",
+   "name": "Far Bank Gate",
+   "zone": "z4b",
+   "light": "two piers and no doors",
+   "sound": "people waiting",
+   "smell": "wet stone",
+   "use": [
+    "the gate: travellers wait here for escorts"
+   ],
+   "finds": [
+    {
+     "what": "who is waiting",
+     "dc": 10,
+     "how": "ask"
+    }
+   ],
+   "who": [
+    {
+     "who": "travellers waiting for escorts",
+     "where": "the piers",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "far-bank-gate-2",
+   "plan": "far-bank-gate",
+   "planName": "Far Bank Gate and the Return Shelf",
+   "room": "2",
+   "name": "The Return Shelf",
+   "zone": "z4b",
+   "light": "dim under the long roof; found things hung in rows",
+   "sound": "things knocking together",
+   "smell": "wet leather",
+   "use": [
+    "the Return Shelf: its belongings are someone's, hung here to be claimed"
+   ],
+   "finds": [
+    {
+     "what": "something of yours, or of someone you know",
+     "dc": 12,
+     "how": "walk the shelf"
+    }
+   ],
+   "who": [
+    {
+     "who": "Esken Vale, waiting for news of his handcart",
+     "where": "the shelf",
+     "when": "some days"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "far-bank-gate-3",
+   "zone": "z4b",
+   "name": "The tapping",
+   "light": "open water over a drowned approach",
+   "sound": "tapping; drift against submerged stone explains some of it",
+   "smell": "marsh",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "where the tapping comes from",
+     "dc": 18,
+     "how": "some of it is drift on stone",
+     "note": "the rest is not written"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "far-bank-gate",
+   "planName": "Far Bank Gate and the Return Shelf",
+   "room": "3",
+   "same_as": "z4b-25"
+  },
+  {
+   "id": "lower-measures-1",
+   "plan": "lower-measures",
+   "planName": "The Lower Measures and the Drowned Orchard",
+   "room": "1",
+   "name": "The Lower Measures",
+   "zone": "z4b",
+   "light": "wall-tops in straight lines over flat water",
+   "sound": "water over stone",
+   "smell": "marsh",
+   "use": [
+    "the wall-tops: ways, at low water",
+    "nobody lives here"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "lower-measures-2",
+   "zone": "z4b",
+   "name": "The Drowned Orchard",
+   "light": "ordered stumps under the water; a few living tops above it",
+   "sound": "leaves, on the five",
+   "smell": "apples in autumn",
+   "use": [
+    "the five living trees: apples in autumn",
+    "applewood"
+   ],
+   "finds": [
+    {
+     "what": "a surveyors' brass datum plate in the socket's footing",
+     "dc": 15,
+     "how": "feel under the water"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "lower-measures",
+   "planName": "The Lower Measures and the Drowned Orchard",
+   "room": "2",
+   "same_as": "z4b-27"
+  },
+  {
+   "id": "three-plots-1",
+   "zone": "z4b",
+   "name": "The Reed Yard",
+   "light": "a fenced yard with bundled matting across it",
+   "sound": "reed being bundled",
+   "smell": "cut reed",
+   "use": [
+    "the yard",
+    "the lean-to",
+    "reed bundles and matting, for trade"
+   ],
+   "finds": [
+    {
+     "what": "reed bundles",
+     "dc": 10,
+     "how": "the yard"
+    }
+   ],
+   "who": [
+    {
+     "who": "Hesta and Corren Marr",
+     "where": "the Reed Yard",
+     "when": "always"
+    }
+   ],
+   "hunts": [],
+   "plan": "three-plots",
+   "planName": "The three plots",
+   "room": "1",
+   "same_as": "z4b-30"
+  },
+  {
+   "id": "three-plots-2",
+   "zone": "z4b",
+   "name": "The Three Steps",
+   "light": "three masonry steps up to a cramped dwelling; a detached shed",
+   "sound": "water at the lowest step",
+   "smell": "damp",
+   "use": [
+    "the steps",
+    "the shed"
+   ],
+   "finds": [
+    {
+     "what": "a heavy provision chest, set lower than the water will stay",
+     "dc": 12,
+     "how": "look at the tide line"
+    }
+   ],
+   "who": [
+    {
+     "who": "Widow Elsweth Pell and her son Jory",
+     "where": "the Three Steps",
+     "when": "always"
+    }
+   ],
+   "hunts": [],
+   "plan": "three-plots",
+   "planName": "The three plots",
+   "room": "2",
+   "same_as": "z4b-29"
+  },
+  {
+   "id": "three-plots-3",
+   "zone": "z4b",
+   "name": "The Bent Fence",
+   "light": "patch beds behind a patched fence",
+   "sound": "a hoe",
+   "smell": "turned earth",
+   "use": [
+    "the fence",
+    "the neighbourhood's borrowed carrying frame, which is lent and must come back"
+   ],
+   "finds": [
+    {
+     "what": "the carrying frame",
+     "dc": 10,
+     "how": "ask"
+    }
+   ],
+   "who": [
+    {
+     "who": "Devren and Alis Hobb, and Alis's father Noll",
+     "where": "the Bent Fence",
+     "when": "always"
+    }
+   ],
+   "hunts": [],
+   "plan": "three-plots",
+   "planName": "The three plots",
+   "room": "3",
+   "same_as": "z4b-28"
+  },
+  {
+   "id": "three-mouths-1",
+   "plan": "three-mouths",
+   "planName": "The Three Mouths and the King's Sluice",
+   "room": "1",
+   "name": "The first mouth",
+   "zone": "z4b",
+   "light": "an arch with water sliding into it",
+   "sound": "water drawn in",
+   "smell": "wet stone",
+   "use": [
+    "the first mouth: a way in, partly useful"
+   ],
+   "finds": [
+    {
+     "what": "how far it is useful",
+     "dc": 12,
+     "how": "watch a floating stick"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "three-mouths-2",
+   "plan": "three-mouths",
+   "planName": "The Three Mouths and the King's Sluice",
+   "room": "2",
+   "name": "The second mouth",
+   "zone": "z4b",
+   "light": "an arch choked with debris",
+   "sound": "debris knocking",
+   "smell": "rot",
+   "use": [
+    "none: debris"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "three-mouths-3",
+   "plan": "three-mouths",
+   "planName": "The Three Mouths and the King's Sluice",
+   "room": "3",
+   "name": "The third mouth",
+   "zone": "z4b",
+   "light": "an arch narrowed by repairs of different ages",
+   "sound": "water forced through",
+   "smell": "wet timber, mortar",
+   "use": [
+    "the third mouth: the repairs can be read, oldest to newest"
+   ],
+   "finds": [
+    {
+     "what": "whose repair is the newest",
+     "dc": 12,
+     "how": "pale timber"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "three-mouths-4",
+   "zone": "z4b",
+   "name": "The patch",
+   "light": "boards and stone at one of the Mouths",
+   "sound": "water turned aside",
+   "smell": "wet timber",
+   "use": [
+    "the patch: it protects one household's room and worsens a neighbour's route"
+   ],
+   "finds": [
+    {
+     "what": "whose patch",
+     "dc": 12,
+     "how": "ask next door"
+    }
+   ],
+   "who": [
+    {
+     "who": "one household",
+     "where": "the patch",
+     "when": "day"
+    }
+   ],
+   "hunts": [],
+   "plan": "three-mouths",
+   "planName": "The Three Mouths and the King's Sluice",
+   "room": "4",
+   "same_as": "z4b-37"
+  },
+  {
+   "id": "three-mouths-5",
+   "plan": "three-mouths",
+   "planName": "The Three Mouths and the King's Sluice",
+   "room": "5",
+   "name": "The King's Sluice",
+   "zone": "z4b",
+   "light": "tall brick vaults, half-full at low water; dark",
+   "sound": "water under vaulting",
+   "smell": "cold brick",
+   "use": [
+    "the vaults: by boat",
+    "the sluice gates are rusted open"
+   ],
+   "finds": [
+    {
+     "what": "the surveyors' marks every hundred paces",
+     "dc": 10,
+     "how": "a light on the wall"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    },
+    {
+     "what": "a sluice-pike in the pool",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "three-mouths-6",
+   "plan": "three-mouths",
+   "planName": "The Three Mouths and the King's Sluice",
+   "room": "6",
+   "name": "The pumping hall",
+   "zone": "z4b",
+   "light": "black water; a great treadwheel standing in it",
+   "sound": "water on the wheel",
+   "smell": "rust, lamp oil",
+   "use": [
+    "the pumping hall",
+    "the keeper's room, above the waterline"
+   ],
+   "finds": [
+    {
+     "what": "the sluice-keepers' last log",
+     "dc": 12,
+     "how": "the keeper's room"
+    },
+    {
+     "what": "a set of sluice keys",
+     "dc": 12,
+     "how": "the keeper's room"
+    },
+    {
+     "what": "lamp oil in sealed jars",
+     "dc": 10,
+     "how": "the keeper's room"
+    },
+    {
+     "what": "the King's drainage plan of the whole basin",
+     "dc": 12,
+     "how": "the keeper's room"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-45-1",
+   "plan": "site-z4b-45",
+   "planName": "The North Base",
+   "room": "1",
+   "name": "The rim path",
+   "zone": "z4b",
+   "light": "open on the dry rim; a path worn by one pair of feet at a time",
+   "sound": "wind",
+   "smell": "dry grass",
+   "use": [
+    "the rim path"
+   ],
+   "finds": [
+    {
+     "what": "a reader's sighting staff, left leaning",
+     "dc": 10,
+     "how": "the pillar's foot"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-45-2",
+   "plan": "site-z4b-45",
+   "planName": "The North Base",
+   "room": "2",
+   "name": "The pillar",
+   "zone": "z4b",
+   "light": "brick laid tight, the corners still sharp; iron rungs up the south face",
+   "sound": "wind",
+   "smell": "old brick",
+   "use": [
+    "the rungs: a climb to the cap"
+   ],
+   "finds": [
+    {
+     "what": "the stud on the cap, with a cross cut in it finer than a hair",
+     "dc": 12,
+     "how": "climb and look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-45-3",
+   "plan": "site-z4b-45",
+   "planName": "The North Base",
+   "room": "3",
+   "name": "The cut on the east face",
+   "zone": "z4b",
+   "light": "open; the east face at eye height",
+   "sound": "none",
+   "smell": "old brick",
+   "use": [
+    "the cut words"
+   ],
+   "finds": [
+    {
+     "what": "FROM THIS POINT, and nothing else",
+     "dc": 10,
+     "how": "read"
+    },
+    {
+     "what": "where the matching words are",
+     "dc": 12,
+     "how": "at the other end"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-47-1",
+   "plan": "site-z4b-47",
+   "planName": "The Culvert Kilns",
+   "room": "1",
+   "name": "The clay ponds",
+   "zone": "z4b",
+   "light": "four square ponds with a plank across one",
+   "sound": "none",
+   "smell": "clay",
+   "use": [
+    "the ponds: clay, blue and clean, a spade deep"
+   ],
+   "finds": [
+    {
+     "what": "clay",
+     "dc": 10,
+     "how": "dig"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z4b-47-2",
+   "plan": "site-z4b-47",
+   "planName": "The Culvert Kilns",
+   "room": "2",
+   "name": "The kilns",
+   "zone": "z4b",
+   "light": "three ovens; one still full",
+   "sound": "none",
+   "smell": "old soot",
+   "use": [
+    "the kilns: a last firing, stacked and never lit"
+   ],
+   "finds": [
+    {
+     "what": "green bricks by the thousand, unfired, sound under their own dust",
+     "dc": 10,
+     "how": "the full oven"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-47-3",
+   "plan": "site-z4b-47",
+   "planName": "The Culvert Kilns",
+   "room": "3",
+   "name": "The wasters",
+   "zone": "z4b",
+   "light": "a heap of fused brick; one brick set apart on top",
+   "sound": "none",
+   "smell": "old brick",
+   "use": [
+    "the wasters"
+   ],
+   "finds": [
+    {
+     "what": "the brick set apart: stamped with a crown and a surveyor's initials, and scratched under them THE LAST",
+     "dc": 12,
+     "how": "look at the top of the heap"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-49-1",
+   "plan": "site-z4b-49",
+   "planName": "The South Base",
+   "room": "1",
+   "name": "The wall-top way",
+   "zone": "z4b",
+   "light": "a drowned wall whose top is a path at low water",
+   "sound": "water over stone",
+   "smell": "marsh",
+   "use": [
+    "the wall-top way out to the cap, at low water"
+   ],
+   "finds": [
+    {
+     "what": "a boat-hook",
+     "dc": 10,
+     "how": "on the wall"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "reed-jaws in the deep pockets either side",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z4b-49-2",
+   "plan": "site-z4b-49",
+   "planName": "The South Base",
+   "room": "2",
+   "name": "The cap",
+   "zone": "z4b",
+   "light": "a stone slab a hand above the water",
+   "sound": "water round the stone",
+   "smell": "wet stone",
+   "use": [
+    "the cap"
+   ],
+   "finds": [
+    {
+     "what": "the bronze stud at its centre, the twin of the northern one",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-49-3",
+   "plan": "site-z4b-49",
+   "planName": "The South Base",
+   "room": "3",
+   "name": "The words under water",
+   "zone": "z4b",
+   "light": "below the surface on the west face",
+   "sound": "none",
+   "smell": "marsh",
+   "use": [
+    "the cut letters, felt by hand"
+   ],
+   "finds": [
+    {
+     "what": "TO THIS POINT",
+     "dc": 15,
+     "how": "feel under the water"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-51-1",
+   "plan": "site-z4b-51",
+   "planName": "The Pound",
+   "room": "1",
+   "name": "The gate",
+   "zone": "z4b",
+   "light": "an oak gate on a chain; a tariff board beside it",
+   "sound": "the chain",
+   "smell": "goat",
+   "use": [
+    "the gate",
+    "the tariff board"
+   ],
+   "finds": [
+    {
+     "what": "the fee to redeem a cow, a pig, a goose",
+     "dc": 10,
+     "how": "read the board"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-51-2",
+   "plan": "site-z4b-51",
+   "planName": "The Pound",
+   "room": "2",
+   "name": "The ring",
+   "zone": "z4b",
+   "light": "a round yard, dry, deep in old dung",
+   "sound": "goats",
+   "smell": "goat, dung",
+   "use": [
+    "the ring: shelter",
+    "a trough cut from one stone"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Seth and Ruth Tench, and their goats",
+     "where": "the ring",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-51-3",
+   "plan": "site-z4b-51",
+   "planName": "The Pound",
+   "room": "3",
+   "name": "The pinder's hut",
+   "zone": "z4b",
+   "light": "dim in the lean-to; a slate hung inside",
+   "sound": "none",
+   "smell": "slate dust, damp",
+   "use": [
+    "the pinder's hut",
+    "the slate"
+   ],
+   "finds": [
+    {
+     "what": "the beasts held and never redeemed",
+     "dc": 10,
+     "how": "read the slate"
+    },
+    {
+     "what": "the last entry, a plough-ox, S.0",
+     "dc": 10,
+     "how": "the bottom line"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-53-1",
+   "plan": "site-z4b-53",
+   "planName": "The Let Farm",
+   "room": "1",
+   "name": "The platform",
+   "zone": "z4b",
+   "light": "a brick platform a foot clear of the water, with a boat ring",
+   "sound": "water round brick",
+   "smell": "old mussel",
+   "use": [
+    "the platform",
+    "the boat ring"
+   ],
+   "finds": [
+    {
+     "what": "mussel shells in heaps: somebody ate here for a season",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-53-2",
+   "plan": "site-z4b-53",
+   "planName": "The Let Farm",
+   "room": "2",
+   "name": "The house",
+   "zone": "z4b",
+   "light": "two rooms and a dairy; no roof; the chimney breast is whole",
+   "sound": "wind in the rooms",
+   "smell": "old brick",
+   "use": [
+    "the house: walls against the wind",
+    "a fire can be lit in the whole chimney"
+   ],
+   "finds": [
+    {
+     "what": "a dresser and a cheese press",
+     "dc": 10,
+     "how": "the rooms"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-53-3",
+   "plan": "site-z4b-53",
+   "planName": "The Let Farm",
+   "room": "3",
+   "name": "The lintel",
+   "zone": "z4b",
+   "light": "over the door",
+   "sound": "none",
+   "smell": "wet stone",
+   "use": [
+    "the lintel: a crown, a measure number and four lines"
+   ],
+   "finds": [
+    {
+     "what": "the lease: so many bushels at harvest, and KEEP THE WALL",
+     "dc": 10,
+     "how": "read"
+    },
+    {
+     "what": "that the wall is the one that failed",
+     "dc": 12,
+     "how": "look east from the door"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-55-1",
+   "plan": "site-z4b-55",
+   "planName": "The Surveyor's Grave",
+   "room": "1",
+   "name": "The bank top",
+   "zone": "z4b",
+   "light": "a grassed bank with a mown path",
+   "sound": "wind",
+   "smell": "cut grass",
+   "use": [
+    "the mown path: somebody mows it"
+   ],
+   "finds": [
+    {
+     "what": "a scythe-stone",
+     "dc": 10,
+     "how": "by the path"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-55-2",
+   "plan": "site-z4b-55",
+   "planName": "The Surveyor's Grave",
+   "room": "2",
+   "name": "The grave",
+   "zone": "z4b",
+   "light": "a mound a stride high with a brick kerb",
+   "sound": "none",
+   "smell": "wet brick, rust",
+   "use": [
+    "the grave"
+   ],
+   "finds": [
+    {
+     "what": "a surveyor's chain laid round the kerb, link by link, rusted to the brick",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-55-3",
+   "plan": "site-z4b-55",
+   "planName": "The Surveyor's Grave",
+   "room": "3",
+   "name": "The headstone",
+   "zone": "z4b",
+   "light": "a tall headstone looking east",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the headstone: a crown and an office, HIS MAJESTY'S SURVEYOR OF THE MEASURES, and a blank where the name flaked away"
+   ],
+   "finds": [
+    {
+     "what": "under the blank, cut later by another hand: HE WAS OUT BY A FOOT",
+     "dc": 10,
+     "how": "read"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-4-1",
+   "plan": "site-z4b-4",
+   "planName": "The Surveyors’ Mound",
+   "room": "1",
+   "name": "The mound",
+   "zone": "z4b",
+   "light": "a round earth mound",
+   "sound": "wind",
+   "smell": "turf",
+   "use": [
+    "the mound: height, and a dry camp"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-4-2",
+   "plan": "site-z4b-4",
+   "planName": "The Surveyors’ Mound",
+   "room": "2",
+   "name": "The sighting table",
+   "zone": "z4b",
+   "light": "open on top; a stone table",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the sighting table: grooved toward each of the basin's marks"
+   ],
+   "finds": [
+    {
+     "what": "what each groove points at",
+     "dc": 12,
+     "how": "sight along it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z4b-4-3",
+   "zone": "z4b",
+   "name": "The view",
+   "light": "open on the mound; at low water the whole field system shows from the top",
+   "sound": "wind",
+   "smell": "turf",
+   "use": [
+    "the stone sighting table on top: the lines can be sighted from it"
+   ],
+   "finds": [
+    {
+     "what": "the field system, whole",
+     "dc": 12,
+     "how": "at low water only"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z4b-4",
+   "planName": "The Surveyors’ Mound",
+   "room": "3",
+   "same_as": "z4b-4"
+  }
+ ]
+}
