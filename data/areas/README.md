@@ -68,4 +68,4 @@ nothing. Slag dust, rust and cold stone on the rim; brimstone on the Scald; wet 
 | Z4b | 57 of 57 | 59 of 59, in 16 plans: `z4b-rooms.json` (15 point to the zone sheet) |
 | Z2 | 80 of 80 | 133 of 133, in 27 plans: `z2-rooms.json` (21 point to the zone sheet). Halwen House's room nobody claims is kept shut |
 | Z1 | 67 of 67 | 58 of 58, in 16 plans: `z1-rooms.json` (23 point to the zone sheet). Kell Tor's inside is kept shut |
-| Z7 | 81 of 81 | 69 so far, in 7 plans (the four Citadels and the Deep): `z7-rooms.json`. The wilds and small sites are next. `vault-edge` has no sheets, by rule, and the walled galleries are kept shut |
+| Z7 | 81 of 81 | 132 of 132, in 25 plans: `z7-rooms.json` (11 point to the zone sheet). `vault-edge` has no sheets, by rule; the walled galleries and Kell Tor's inside are kept shut |

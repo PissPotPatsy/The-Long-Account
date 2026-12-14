@@ -70,3 +70,66 @@ black-seam 5 ~ dark: a drift narrowing as it goes down ~ none ~ wet rock ~ the d
 black-seam 6 ~ dark: a chamber ankle-deep in burned wood and split stone ~ footfalls in ash ~ old smoke ~ none: where the crews heated the wall for eleven days and cracked it with water ~ ~ ~
 black-seam 7 ~ dark: a fallen section of wall, with fitted stone on either side ~ none ~ cold stone ~ none: the breach ~ blocks so close a knife will not go between them@10@try a blade ~ ~
 black-seam 8 ~ dark: steps going down, worn in the middle as steps wear; the lamps lean toward them ~ none ~ not written ~ none: the atlas stops here, and nothing beyond the breach is set down ~ ~ ~
+scald 1 = z7-31
+scald 2 = z7-33
+scald 3 = z7-36
+scald 4 = z7-35
+scald 5 ~ where the venting stops and the snow begins ~ wind off the ice ~ cold ~ the Edge: the Hoar lies beyond; the Cold Edge has its own sheet ~ ~ ~ hoar-bears@always
+bald-hills 1 ~ a bald hilltop, green with moss in midwinter ~ wind ~ wet moss ~ the hilltop: warm ground ~ ~ ~
+bald-hills 2 = z7-39
+bald-hills 3 ~ hide tents set round the bones of herds ~ a camp's noise; no word a southerner knows ~ hide, smoke ~ the camp: skins, traded for salt; the Hoarfolk share no words with anyone south of the Scald ~ skins@10@by trade, for salt ~ the Hoarfolk@the camp@not written ~
+ringing-field 1 ~ two grooves in the turf coming down from the gate ~ wind over the slope ~ wet turf ~ the track: the way the bells came down ~ rollers, rotted@10@look in the grooves; a sledge with one runner@10@look ~ ~
+ringing-field 2 ~ bells on their sides, mouths to the wind ~ wind in the bells' mouths ~ wet bronze ~ the failures: bell-metal ~ bell-metal: bronze, heavy, valuable in the south@10@look; it is heavy ~ ~
+ringing-field 3 ~ six bells standing in a row, sound, their tongues wrapped in cloth ~ none: the tongues are wrapped ~ wet bronze, wet cloth ~ the waiting bells: sound, and wrapped ~ a small carrying bell, light enough to carry@12@among the six; Wat Corley will not let you take it without a quarrel ~ ~
+ringing-field 4 ~ an oak gallows with a beam hung to swing against a bell ~ the beam creaking, in wind ~ old oak ~ the testing frame; the striking beam ~ that the beam's end is furred with bronze@10@look at the end ~ ~
+ringing-field 5 ~ four walls and no roof ~ wind ~ old sand ~ the shed: out of the wind ~ mould boxes@10@look; a pile of tin ingots@12@search the shed ~ ~
+iron-stair 1 ~ a stone gatehouse against the cliff foot, and a fan of spilled ore beside it ~ wind on the iron, above ~ rust, goblin ~ the gatehouse; the spill-heap ~ goblin sign@12@look round the spill-heap ~ ~ goblins@always
+iron-stair 2 ~ sound plate; lamps on the landings ~ the plate ringing underfoot ~ rust ~ the lower flights: sound; the lamps on the landings ~ a lamp@10@on a landing ~ ~ marrowkites, which drop bone on the landings@always
+iron-stair 3 ~ brackets with nothing on them, and a rope bridge sagging across the gap ~ wind in the ropes ~ rust, old rope ~ the rope bridge: strung in S.0, and rotten ~ how rotten the bridge is@12@test it before trusting it ~ ~ marrowkites, which drop stones on anything holding on@always
+iron-stair 4 ~ ledges under a roof of rock that should have fallen ~ wind ~ cold stone ~ the marked landings: the Holding marks, under a roof that should have fallen ~ the Holding marks@12@look at the rock above; slag-iron plates, treasure in the south if you can carry one@10@look ~ ~
+iron-stair 5 ~ ten metres of nothing, with the chute running past it ~ scratching in the chute ~ rust, goblin ~ the chute, running past the gap ~ ~ ~ goblins, in the chute@always
+iron-stair 6 ~ a ledge at the rim with a stone winch-house; from here, the whole uplands to the fen ~ wind on the iron ~ rust ~ the winch-house ~ the winch-house's tools@10@look; a coil of chain@10@look ~ ~ marrowkites@always
+cold-edge 1 ~ the last cairn of the prospectors' line, fallen on one side ~ wind off the ice ~ wet moss ~ the cairn: the end of the Cairn Line ~ a tin with a paper in it: a name and a date@12@search the fallen side ~ ~
+cold-edge 2 ~ deep green moss, steaming ~ none ~ wet moss ~ the moss: warmth ~ reindeer droppings, years old@10@look in the moss ~ ~
+cold-edge 3 ~ a face of ice running east and west out of sight ~ wind off the ice ~ cold ~ none: nothing can be taken from it but cold ~ ~ ~ hoar-bears, off the ice@always
+cold-edge 4 ~ a hundred reindeer in the ice ~ wind off the ice ~ cold ~ the herd's edge ~ reindeer horn and hide@12@from the herd's edge ~ ~ hoar-bears@always
+cold-edge 5 ~ cairns in a line, an antler on each, each carved differently ~ wind ~ cold stone ~ the cairns: where the ice-walkers trade skins and seal-oil lamps for salt ~ a Hoarfolk carved antler, which the ice-walkers will want back@10@on a cairn; skins and seal-oil lamps@10@by trade, for salt ~ ~
+site-z7-8 1 = z7-8
+site-z7-8 2 ~ a slot in each cap ~ a slow breath of air ~ warm air ~ the caps: warm air, in a slow breath ~ ~ ~
+site-z7-8 3 ~ one cap, worn smooth round its slot ~ the Hewers' Road below, with an ear to the slot ~ warm air, goblin ~ the listening hole ~ what is on the road below@12@put an ear to the slot ~ ~ goblins, which use the shafts@always
+site-z7-17 1 = z7-17
+site-z7-17 2 ~ five stones in the cairn's face ~ wind ~ wet stone ~ the five stones ~ the Lodges' signs: a pick, a lamp, a pair of hands@10@read the face ~ ~
+site-z7-17 3 ~ a flat place before the cairn ~ wind ~ wet stone ~ the standing place: where hewers stood over their own hall ~ ~ ~
+site-z7-32 1 = z7-32
+site-z7-32 2 ~ a cairn with a carved antler on top ~ wind ~ ash ~ the cairn ~ the carved antler@10@look ~ ~
+site-z7-32 3 ~ lines drawn in the ash ~ none ~ ash ~ the ash ~ the signs, for anyone who will read them@12@read the ash ~ ~
+site-z7-34 1 = z7-34
+site-z7-34 2 ~ a mark cut in the lintel ~ none ~ cold stone ~ the lintel ~ the cold-light mark@10@look ~ ~
+site-z7-34 3 ~ cairns, going on both ways ~ none ~ brimstone ~ the Cairn Line: the safe line ~ ~ ~
+site-z7-58 1 ~ a hand-wide band of hoar frost circling the hollow, where warm meets cold ~ none ~ wet moss ~ the frost ring ~ antler tines pushed upright into the frost, a few dozen, grey with age@10@look along the ring ~ ~
+site-z7-58 2 ~ moss thick enough to lie on, cropped short in the past and now grown long ~ none ~ wet moss ~ the moss: a bed ~ reindeer droppings thirty years old, dry as chaff@12@under the moss ~ ~
+site-z7-58 3 ~ a basin of fitted stones a stride across ~ water ~ iron ~ the seep: warm water, tasting of iron; a tin cup chained to a stone ~ that southern prospectors drank here too@10@the cup ~ ~
+site-z7-61 1 ~ two rows of stones a bowshot apart, each stone no bigger than a man can roll ~ wind ~ cold ~ the wide mouth ~ a herder's antler-handled switch@12@search the stones ~ ~
+site-z7-61 2 ~ a mile of knee-high wall, straight, the gaps stopped with turf ~ wind ~ cold ~ the walls ~ tufts of reindeer hair in the stones@10@look ~ ~
+site-z7-61 3 ~ a round pen of boulders chest high, with one gap ~ wind ~ old bone ~ the pen: its floor is bone, a hand deep ~ that the last herd driven in was never let out@12@the depth of the bone; whether by choice is not known ~ ~
+site-z7-63 1 ~ tent rings with their hearths swept and the weights set back in place ~ wind ~ frozen hide ~ the outer rings: a stack under a hide in each ~ sledges@10@under the hides; cooking stones@10@under the hides; sewn bags of dried fish, gone to dust@10@under the hides ~ ~
+site-z7-63 2 ~ larger rings, the stacks higher ~ wind ~ frozen hide ~ the middle rings ~ carved antler@10@under the hides; harness set with seal teeth@10@under the hides; a drum@10@under the hides ~ ~
+site-z7-63 3 ~ one ring, empty; fresh ash in its hearth ~ wind ~ fresh ash ~ the hearth ~ that somebody came back, took what was theirs, lit one fire, and left again by the same line@12@the ash, and the line of their going ~ ~
+site-z7-65 1 ~ a line of small cairns leading in, each within sight of the next ~ wind ~ cold stone ~ the approach ~ a walking pole stuck upright in a cairn, where one survives@10@look ~ ~
+site-z7-65 2 ~ a tower of fitted stones, too well built to be hurried work ~ wind ~ cold stone ~ the cache in its foot ~ lamp oil in a sealed can@12@in the foot of the cairn; hard bread@12@in the foot of the cairn; a coil of line@12@in the foot of the cairn ~ ~
+site-z7-65 3 ~ a slate under a lead flap, scratched with names in two columns ~ wind ~ cold stone ~ the slate: OUT and BACK ~ that the OUT column is three times the length of the other@10@read it; that the last name in it is not a Citadel name@12@read it, knowing Citadel names ~ ~
+site-z7-67 1 ~ a plate door on strap hinges, shut with a bar ~ wind ~ cold iron ~ the door; the bar, which is on the outside ~ that whoever left meant to keep something out, not in@12@look at which side the bar is on ~ ~
+site-z7-67 2 ~ a bench, a furnace, shelves of crucibles and sample trays numbered in chalk ~ none ~ cold soot ~ the bench; the furnace ~ scales in a glass case@10@look; ore samples by the hundred@10@look ~ ~
+site-z7-67 3 ~ a locked box bolted under the bench ~ none ~ cold iron ~ the stamp box: locked ~ Kell Tor's grading stamps, if they are still in it@15@open the box; with them any bar of iron on the Round could be stamped first grade ~ ~
+site-z7-70 1 ~ a levelled stand with a broken sledge and a stack of empty panniers ~ wind ~ brimstone ~ the sledge stand ~ panniers, sound@10@look ~ ~
+site-z7-70 2 ~ yellow heaps as high as a man, crusted hard ~ wind ~ brimstone ~ the spoil heaps ~ brimstone, pure enough to burn blue@10@break the crust ~ ~
+site-z7-70 3 ~ dark below the lip: one pit goes down four ladders and is hooped with iron all the way ~ none ~ brimstone ~ the ladders ~ a floor of black glass at the bottom, as in the Glass Field, which the diggers did not try to break@12@climb down ~ ~
+site-z7-73 1 ~ a stone bench with a rack behind it for blades awaiting trial ~ wind ~ old wood ~ the bench; the rack, which is empty ~ a whetstone, worn to a saddle@10@look ~ ~
+site-z7-73 2 ~ twelve posts, each scarred with hundreds of test cuts at shoulder height ~ wind ~ old wood ~ the posts ~ a small punch-mark beside each cut: passed@12@look beside the cuts ~ ~
+site-z7-73 3 ~ the seventh post, cut clean through in one stroke at the height of a neck ~ wind ~ old wood ~ the seventh post ~ that the cut face is as smooth as planed wood@10@look; that there is no punch-mark beside it@12@look for one ~ ~
+site-z7-75 1 ~ nine steps cut in the knoll, worn hollow ~ wind ~ cold stone ~ the steps ~ sprue and casting scrap pressed into the cracks, bronze gone green@12@look in the cracks ~ ~
+site-z7-75 2 ~ a stone chair that fits a sitting man, polished by use ~ sit in it, and the wind off the Scald hums in the hollow behind the head ~ cold stone ~ the seat ~ the hum@10@sit ~ ~
+site-z7-75 3 ~ a niche under the seat, closed with a slate ~ none ~ cold bronze ~ the niche ~ small bells, each no bigger than a thumb, one for every master founder@12@lift the slate; that the row is not full@10@look ~ ~
+site-z7-77 1 ~ two legs of a winding-frame standing, the other two lying beside them still in their slings ~ wind in the frame ~ rust ~ the frame ~ a winding drum with no rope@10@look ~ ~
+site-z7-77 2 ~ a heap no bigger than a cottage ~ wind ~ wet rock ~ the spoil: the shaft did not go far ~ ordinary rock, and no ore@10@turn the heap over ~ ~
+site-z7-77 3 ~ a slab a hand thick lying over the collar, with a mark cut across the join ~ wind ~ cold stone ~ the cap: a slab over the collar ~ the Lodge masters' own signs round the mark, and three words: NOT THIS ONE@10@read the slab; what they met is not said ~ ~

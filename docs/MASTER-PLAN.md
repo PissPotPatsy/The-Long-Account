@@ -80,9 +80,9 @@ story where the game needs it; make a new public repo for the game, separate fro
   Z4's 18 plans** (`data/areas/z4-rooms.json`). **57 of 57 places on the Z4b zone sheet** (`data/areas/z4b.json`) and **59 of 59 rooms
   in Z4b's 16 plans** (`data/areas/z4b-rooms.json`). **80 of 80 places on the Z2 zone sheet** (`data/areas/z2.json`) and **133 of 133 rooms
   in Z2's 27 plans** (`data/areas/z2-rooms.json`). **67 of 67 places on the Z1 zone sheet** (`data/areas/z1.json`) and **58 of 58 rooms
-  in Z1's 16 plans** (`data/areas/z1-rooms.json`). **81 of 81 places on the Z7 zone sheet** (`data/areas/z7.json`) and **69 rooms in 7 of Z7's
-  plans** (`data/areas/z7-rooms.json`: the four Citadels and the Deep; the Vault edge has no sheets, by rule). New,
-  not ruled on. In all: 431 zone places and 496 rooms; the rest of Z7's rooms and 22 zones to go.
+  in Z1's 16 plans** (`data/areas/z1-rooms.json`). **81 of 81 places on the Z7 zone sheet** (`data/areas/z7.json`) and **132 of 132 rooms in
+  Z7's 25 plans** (`data/areas/z7-rooms.json`; the Vault edge has no sheets, by rule). New, not ruled on. In all:
+  431 zone places and 559 rooms of 6 zones; 22 zones to go.
 - Five pictures of the look.
 
 ## The work, in order
@@ -94,7 +94,7 @@ story where the game needs it; make a new public repo for the game, separate fro
   (doors, levers, bells, hearths, thresholds); what can be found and how hard it is to find; who stands where at
   each time of day; what hunts and when. One zone per batch, in the order of the road below. Each zone is two
   batches: the places on its zone sheet, then the numbered rooms of its own plans (`data/areas/<zone>-rooms`).
-  The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2 and Z1 done (zone sheets and rooms). Z7: zone sheet done; rooms next.**
+  The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2, Z1 and Z7 done (zone sheets and rooms). Z5 next.**
 
 **B. An area book for each of the 28 zones**: its lore in one page; its characters; its part of the main road; side
 quests (at least one for each named place); shops with stock and prices; every person's lines; cutscenes as numbered
@@ -158,3 +158,4 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-13, thirteenth sitting: A2 for the 58 rooms of Z1's 16 plans done. Next: Z7's zone sheet (two batches if large).
 - 2026-12-13, fourteenth sitting: A2 for Z7's zone sheet done (81 sheets). Next: Z7's rooms in two batches (the Citadels and the Deep, then the wilds and small sites), then Z5.
 - 2026-12-13, fifteenth sitting: A2 for 69 rooms of the four Citadels and the Deep done. Next: Z7's wilds and small sites (same src file), then Z5.
+- 2026-12-13, sixteenth sitting: A2 for the other 63 rooms of Z7 done (Z7 complete: 132 rooms in 25 plans). Next: Z5's zone sheet.
