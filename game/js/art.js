@@ -350,15 +350,75 @@ function goblinFig(p) {
 }
 const GOBK = (r) => ({ ...r, crouch: 2.5 });
 
+// The Blind Quarry-Troll (lore/bestiary.md): 2.60 m hunched, 1.60 m across the shoulders, 900 to 1,200 kg. Huge forearms
+// and fists, short thick legs, a skull with no eyes worth the name (two shallow pits under a heavy brow), wide folded
+// ear-flaps along the side of the head built to catch sound. Grey hide crusted with stone dust and lime it never sheds,
+// so a resting one looks like an outcrop; soft pale skin under the crust where it cracks. Drawn in the game's own hand
+// on a frame of its own (3 cm a coarse unit, as the people): it goes on its knuckles, and it pounds with both fists.
+const TRL = { crust: ramp('#706e68', 0.0), hide: ramp('#5a5853'), deep: ramp('#45433f'), pale: ramp('#b9ada0', 0.05), lime: '#d8d6cc', dust: '#a9a69c', pit: '#1a1918' };
+function trollFig(p) {
+  const W = 128, H = 104, g = new Fine(W, H), gy = H - 5, cx = 60 + (p.dx || 0), cr = p.crouch || 0, bob = p.bob || 0;
+  const lean = p.lean, hipY0 = gy - 26 + cr + bob, Hp0 = [cx - 14, hipY0];
+  const legs = (Hp, a, b) => { const k = at(Hp, 13.5, a), an = at(k, 12.5, a - b), toe = [an[0] + 4.5, an[1] + 0.5]; return { Hp, k, an, toe }; };
+  const arm = (S, a, b) => { const e = at(S, 19, a), w = at(e, 19, a - b), f = at(w, 4, a - b); return { S, e, w, f }; };
+  const build = (Hp) => { const Sh = at(Hp, 36, Math.PI - lean), Nk = at(Sh, 9, Math.PI - lean - 1.25 + (p.head || 0) * 0.8); return { Hp, Sh, Nk }; };
+  let B = build(Hp0), LN = legs(B.Hp, p.hN, p.kN), LF = legs(B.Hp, p.hF, p.kF), AN = arm(B.Sh, p.sN, p.eN), AF = arm(B.Sh, p.sF, p.eF);
+  // the lowest foot or knuckle stands on the ground; when it rears for the pound, only the feet do
+  const low = Math.max(LN.toe[1], LF.toe[1], ...(p.rear ? [] : [AN.f[1] + 3.6, AF.f[1] + 3.6])), drop = (gy - 1) - low;
+  B = build([Hp0[0], Hp0[1] + drop]); LN = legs(B.Hp, p.hN, p.kN); LF = legs(B.Hp, p.hF, p.kF); AN = arm(B.Sh, p.sN, p.eN); AF = arm(B.Sh, p.sF, p.eF);
+  const C = TRL.crust, Cd = darker(TRL.hide), Cdd = darker(TRL.deep);
+  const legDraw = (L, r) => { g.cap(L.Hp[0], L.Hp[1], 7.5, L.k[0], L.k[1], 6.2, r); g.cap(L.k[0], L.k[1], 5.8, L.an[0], L.an[1], 4.6, r); g.ell(L.toe[0] - 1.2, L.toe[1] - 1.2, 6.2, 3.0, r); for (let i = 0; i < 3; i++) g.ink(L.toe[0] + 3.6, L.toe[1] - 2.4 + i * 1.2, TRL.pit); };
+  const armDraw = (A, r, far) => { g.cap(A.S[0], A.S[1], 9.5, A.e[0], A.e[1], 7.8, r); g.cap(A.e[0], A.e[1], 8.6, A.w[0], A.w[1], 7.2, r);      // the forearm thicker than a man's waist
+    g.ell(A.f[0], A.f[1], 6.6, 5.6, r);                                                                                                  // the fist, a boulder
+    if (!far) { const d = dirOf(A.e, A.w); for (let i = 0; i < 4; i++) g.hair(A.f[0] - 4 + i * 2.4 + d[0] * 2, A.f[1] - 3 + d[1] * 2, A.f[0] - 3 + i * 2.4 + d[0] * 4.6, A.f[1] - 1.4 + d[1] * 4.6, r[0]); } };      // the knuckles
+  armDraw(AF, Cdd, true); legDraw(LF, Cdd);
+  // the body: a great hunched back, the shoulders a ridge, the belly slung low
+  g.cap(B.Hp[0], B.Hp[1], 10.5, B.Sh[0], B.Sh[1], 15, C);
+  g.ell(B.Sh[0] - 3 + Math.cos(lean) * 2, B.Sh[1] + 2 + (p.breath || 0) * 0.4, 15.5, 13, C);
+  g.ell(B.Hp[0] + 4, B.Hp[1] + 4 + (p.breath || 0) * 0.3, 11, 8.5, TRL.hide);
+  // the head: low on the front of the chest, a heavy brow over two shallow pits, the ear-flaps folded down its side
+  const hd = p.head || 0, Hc = [B.Nk[0] + 3.5, B.Nk[1] + 3.5 - hd * 3], ear = p.ear || 0;
+  g.cap(B.Sh[0] + 3, B.Sh[1] + 1, 9, Hc[0] - 1, Hc[1], 6.5, C);
+  g.ell(Hc[0], Hc[1], 8.4, 7.2, C);
+  g.cap(Hc[0] + 1.5, Hc[1] + 2.8, 4.2, Hc[0] + 7.2, Hc[1] + 4.4 + (p.jaw || 0) * 2, 3.4, TRL.hide);                                     // a broad jaw
+  g.cap(Hc[0] - 2, Hc[1] - 4.2, 2.6, Hc[0] + 7.6, Hc[1] - 2.6, 2.3, TRL.crust);                                                        // the brow, a shelf of bone
+  for (const ex of [Hc[0] + 5.6, Hc[0] + 2.4]) { g.ell(ex, Hc[1] - 0.2, 1.6, 1.1, [TRL.pit, TRL.pit, '#2a2826', '#3a3834', '#4a4842']); }      // the two shallow pits where eyes would be
+  g.hair(Hc[0] + 3.2, Hc[1] + 5.2 + (p.jaw || 0) * 1.2, Hc[0] + 8.2, Hc[1] + 5.6 + (p.jaw || 0) * 2, TRL.pit);                         // the mouth's line
+  if ((p.jaw || 0) > 0.3) for (let i = 0; i < 4; i++) g.dot(Hc[0] + 4 + i * 1.1, Hc[1] + 5.4 + (p.jaw || 0) * 1.4, R.tooth[2]);
+  { const e0 = [Hc[0] - 3.8, Hc[1] - 2.5]; g.poly([[e0[0] + 1, e0[1] - 1.5 - ear * 2.5], [e0[0] - 5 - ear * 3, e0[1] - 1 - ear * 4], [e0[0] - 7 - ear * 2.5, e0[1] + 4 - ear * 2], [e0[0] - 2, e0[1] + 7.5], [e0[0] + 2.5, e0[1] + 5]], TRL.hide, true);      // the near ear-flap, wide and folded; it opens when it listens
+    for (let i = 0; i < 3; i++) g.hair(e0[0] - 0.5 - i * 0.4, e0[1] - 0.5 + i * 2, e0[0] - 5.5 - ear * 2.6 - i * 0.3, e0[1] + 1 - ear * 3 + i * 2.2, TRL.deep[i % 2 ? 0 : 1]); }
+  legDraw(LN, C); armDraw(AN, C, false);
+  // the crust: stone dust and lime it never sheds, plates of it on the back and the forearms; pale soft skin where it has cracked
+  let q = 23; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 70; i++) { const t = r(), x = B.Hp[0] - 6 + (B.Sh[0] + 6 - (B.Hp[0] - 6)) * t, y = B.Hp[1] - 9 + (B.Sh[1] - 12 - (B.Hp[1] - 9)) * t + r() * 7; const w = 1 + r() * 2.6; g.hair(x, y, x + w, y - 0.4 + r() * 0.8, r() < 0.35 ? TRL.lime : r() < 0.6 ? C[4] : TRL.dust); if (r() < 0.25) g.ink(x + 0.5, y + 0.8, C[0]); }
+  for (let i = 0; i < 9; i++) { const t = 0.1 + r() * 0.85, x = B.Hp[0] + (B.Sh[0] - B.Hp[0]) * t + (r() - 0.5) * 12, y = B.Hp[1] + (B.Sh[1] - B.Hp[1]) * t - 2 - r() * 11, w = 1.8 + r() * 4.2; g.ell(x, y, w, w * (0.35 + r() * 0.3), TRL.hide); g.hair(x - w + 0.5, y - w * 0.4, x + w - 0.5, y - w * 0.45, C[4]); g.hair(x - w + 1, y + w * 0.3, x + w - 1, y + w * 0.35, TRL.deep[1]); }      // plates of crust, so a resting one reads as an outcrop
+  for (const A of [AN]) for (let i = 0; i < 22; i++) { const t = r(), x = A.e[0] + (A.w[0] - A.e[0]) * t + (r() - 0.5) * 6, y = A.e[1] + (A.w[1] - A.e[1]) * t + (r() - 0.5) * 6; g.ink(x, y, r() < 0.5 ? TRL.lime : TRL.dust); }
+  for (let i = 0; i < 4; i++) { const t = 0.2 + i * 0.17, x = B.Hp[0] + (B.Sh[0] - B.Hp[0]) * t + 2, y = B.Hp[1] + (B.Sh[1] - B.Hp[1]) * t + 6 + (i % 2) * 2; g.hair(x, y, x + 2.4, y + 0.6, TRL.pale[3]); g.hair(x, y + 0.5, x + 2.2, y + 1.1, TRL.pale[2]); }      // cracks in the crust, the soft pale skin under
+  for (let i = 0; i < 18; i++) g.ink(Hc[0] - 6 + r() * 12, Hc[1] - 6 + r() * 9, r() < 0.5 ? TRL.dust : TRL.lime);
+  if (p.dust) for (let i = 0; i < 40; i++) { const a = r() * Math.PI, d = 3 + r() * 12 * p.dust; g.dot(AN.f[0] + Math.cos(a) * d, gy - 1 - Math.sin(a) * d * 0.45, r() < 0.5 ? TRL.dust : TRL.lime); }      // stone dust thrown up where the fists come down
+  return g;
+}
+const TRB = { lean: 1.05, crouch: 0, bob: 0, dx: 0, hN: 0.25, kN: 0.55, hF: -0.1, kF: 0.4, sN: 0.12, eN: -0.42, sF: -0.05, eF: -0.35, head: 0, ear: 0, jaw: 0, breath: 0, rear: 0, dust: 0 };
+function trollStand(t, ready) { const b = Math.sin(t * Math.PI * 2); return { ...TRB, breath: b, bob: b * 0.3, head: ready ? 0.45 + Math.sin(t * Math.PI * 2) * 0.12 : 0, ear: ready ? 1 : 0.15 * Math.max(0, b), lean: ready ? 0.92 : 1.05 }; }      // still, it is an outcrop; listening, the head comes up and the flaps open
+function trollWalk(t) { const a = t * Math.PI * 2, s = Math.sin(a), c = Math.cos(a);
+  return { ...TRB, hN: 0.25 + s * 0.42, kN: 0.45 + Math.max(0, c) * 0.55, hF: 0.0 - s * 0.42, kF: 0.45 + Math.max(0, -c) * 0.55, sN: 0.12 - s * 0.36, eN: -0.42 + Math.max(0, -c) * 0.3, sF: -0.02 + s * 0.36, eF: -0.35 + Math.max(0, c) * 0.3, bob: -Math.abs(Math.sin(a * 2)) * 1.2, lean: 1.0 + Math.sin(a * 2) * 0.04, head: 0.25, ear: 0.6 }; }      // a lumber on its knuckles, the far fist and near foot together
+function trollAttack(t) { const r = trollStand(0, true), up = { ...r, rear: 1, lean: 0.5, sN: 2.45, eN: 0.75, sF: 2.35, eF: 0.7, head: 0.35, hN: 0.05, kN: 0.15, hF: -0.2, kF: 0.15, ear: 1.4, jaw: 0.4 };
+  return between([r, { ...r, lean: 0.75, sN: 1.8, eN: 0.6, sF: 1.7, eF: 0.55, head: 0.5, ear: 1.3 }, up, { ...up, sN: 2.65, sF: 2.55, eN: 0.9, eF: 0.85, lean: 0.42 }, { ...r, dx: 3, lean: 1.2, sN: 0.95, eN: -0.05, sF: 0.85, eF: -0.05, crouch: 2.5, head: -0.1, dust: 1, jaw: 0.6 }, { ...r, dx: 3, lean: 1.15, sN: 0.8, sF: 0.7, crouch: 2, dust: 0.6 }, r], t); }      // it rears and brings both fists down on the spot
+function trollHurt(t) { const r = trollStand(0, true);
+  return between([r, { ...r, dx: -2.5, lean: 0.7, head: 0.8, jaw: 0.9, sN: 1.3, eN: 0.6, sF: 0.1, ear: 1.6 }, { ...r, dx: -1.5, lean: 1.15, head: -0.3, sN: 0.2, sF: 1.0, ear: 0.6 }, { ...r, dx: -0.5, sN: 0.9, sF: 0.2 }, r], t); }      // struck, it thrashes round itself
+function trollFall(t) { const r = trollStand(0, true), down = { ...r, lean: 1.52, crouch: 9, hN: 1.1, kN: 1.3, hF: 0.9, kF: 1.4, sN: 1.45, eN: -0.1, sF: 1.3, eF: -0.1, head: -0.4, ear: 0, breath: 0, jaw: 0.3 };
+  return between([r, { ...r, dx: -2, lean: 0.65, head: 0.9, jaw: 1, ear: 1.5, sN: 1.6, sF: 1.2 }, { ...r, lean: 1.2, crouch: 4, hN: 0.6, kN: 1.1, hF: 0.5, kF: 1.2, sN: 0.7, sF: 0.6, head: 0.1 }, { ...down, crouch: 6, lean: 1.4 }, down, down], t); }      // it goes down onto its fists, then onto its face, and does not move
+
+
 // one strip per figure. ANIM gives [first frame, count] for each movement.
 export const ANIM = { idle: [0, 16], ready: [16, 16], walk: [32, 22], attack: [54, 20], hurt: [74, 18], fall: [92, 24] }, FRAMES = 116, SHEET_COLS = 16, SHEET_ROWS = 8;
 export function sheet(kind) {
-  const isDog = kind === 'greymaw', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind === 'lew-bare' ? 'lew' : kind; BARE = kind === 'lew-bare'; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = isOrk ? 224 : 192, fh = isOrk ? 200 : 176;
+  const isDog = kind === 'greymaw', isTroll = kind === 'troll', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind === 'lew-bare' ? 'lew' : kind; BARE = kind === 'lew-bare'; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = isTroll ? 256 : isOrk ? 224 : 192, fh = isTroll ? 208 : isOrk ? 200 : 176;
   const c = document.createElement('canvas'); c.width = fw * SHEET_COLS; c.height = fh * SHEET_ROWS; const ctx = c.getContext('2d');
-  const draw = (p) => isDog ? dogFig(p) : isGob ? goblinFig(p) : isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
+  const draw = (p) => isTroll ? trollFig(p) : isDog ? dogFig(p) : isGob ? goblinFig(p) : isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
   const put = (i, p) => { const g = draw(p); g.softOutline(); g.blit(ctx, (i % SHEET_COLS) * fw, Math.floor(i / SHEET_COLS) * fh); };
   for (const [name, [s, n]] of Object.entries(ANIM)) for (let i = 0; i < n; i++) { const t = name === 'idle' || name === 'ready' || name === 'walk' ? i / n : i / (n - 1);
-    put(s + i, isDog ? (name === 'idle' ? dogStand(t, false) : name === 'ready' ? dogStand(t, true) : name === 'walk' ? dogWalk(t) : name === 'attack' ? dogAttack(t) : name === 'hurt' ? dogHurt(t) : dogFall(t)) : name === 'idle' ? stand(who, t, false) : name === 'ready' ? stand(who, t, true) : name === 'walk' ? walkPose(who, t) : name === 'attack' ? attackPose(who, t) : name === 'hurt' ? hurtPose(who, t) : fallPose(who, t)); }
+    put(s + i, isTroll ? (name === 'idle' ? trollStand(t, false) : name === 'ready' ? trollStand(t, true) : name === 'walk' ? trollWalk(t) : name === 'attack' ? trollAttack(t) : name === 'hurt' ? trollHurt(t) : trollFall(t)) : isDog ? (name === 'idle' ? dogStand(t, false) : name === 'ready' ? dogStand(t, true) : name === 'walk' ? dogWalk(t) : name === 'attack' ? dogAttack(t) : name === 'hurt' ? dogHurt(t) : dogFall(t)) : name === 'idle' ? stand(who, t, false) : name === 'ready' ? stand(who, t, true) : name === 'walk' ? walkPose(who, t) : name === 'attack' ? attackPose(who, t) : name === 'hurt' ? hurtPose(who, t) : fallPose(who, t)); }
   FOLK = null; BARE = false; return { canvas: c, fw, fh, n: FRAMES };
 }
 
