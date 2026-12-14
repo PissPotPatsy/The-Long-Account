@@ -341,3 +341,13 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   Polish audit, fixed: the hit flash no longer turns a figure flat pink; a wind-up survives a stagger; bodies no
   longer fall on each other; ork arms thickened; loose stones rounded; stumps black; ash drifts toned down. Still
   rough: no sound, the tower, faces at this size.
+- 2026-12-14, 02:46, the owner: "add formations to choose from that the party follows ... depending on what weapons,
+  armor, spells and overall playstyle they prefer. Add in the mechanics that support this". Four formations, in the
+  rules (`game/js/fight.js`, `FORMS`) and on the field: **the File** (one enemy at a time, the thrust's passage
+  bonus, the rear can be taken from behind), **the Wall** (nobody gets round; two engage at once, each striking the
+  one opposite), **the Wedge** (the point strikes with advantage, by the open rules' Help, and takes two at once; the
+  shoulders are not surprised) and **the Ring** (two back to back, one inside who cannot be reached and reaches out
+  only with a long weapon). Chosen on the road with Z X C V or the list, and the party walks in it; in a fight a
+  formation is called as an order and costs that turn. `node tools/play_fight.js 300 <formation>`: File 295 won, Wall
+  288, Wedge 289, Ring 201, none stuck (the script does not play the Ring well). Which numbers go with which shape is
+  new and unruled. Not done: choosing who takes which place; formations for more than three or for ranged weapons.
