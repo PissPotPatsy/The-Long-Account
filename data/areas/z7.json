@@ -1,0 +1,2173 @@
+{
+ "zone": "z7",
+ "name": "Z7 · The Citadels and the north",
+ "sheets": [
+  {
+   "id": "z7-1",
+   "zone": "z7",
+   "n": 1,
+   "name": "Hob's Height and the Bell-Spire",
+   "kind": "Great complex",
+   "cell": [
+    100,
+    1250
+   ],
+   "light": "a needle of grey rock with the town wound round it in a spiral; an open stone belfry at the summit",
+   "sound": "in wind the whole spire hums",
+   "smell": "cold bronze, wet sacking",
+   "use": [
+    "the gate: Hob's Height has its own sheets"
+   ],
+   "finds": [
+    {
+     "what": "the smaller bells in frames on every turn of the road, each wrapped in sacking",
+     "dc": 10,
+     "how": "look up the road"
+    }
+   ],
+   "who": [
+    {
+     "who": "Wat Corley",
+     "where": "the belfry, at the Mother Bell's chain",
+     "when": "every day"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "goblins, below the foundry",
+     "when": "always"
+    },
+    {
+     "what": "a clapperhang in the Spire",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-2",
+   "zone": "z7",
+   "n": 2,
+   "name": "Goblins out of Hob's Height's shafts",
+   "kind": "Hunting ground",
+   "cell": [
+    250,
+    1245
+   ],
+   "light": "shaft mouths below the foundry",
+   "sound": "scratching in the shafts",
+   "smell": "wet rock, goblin",
+   "use": [
+    "none: the shaft mouths are the goblins' way up",
+    "they came up beside the walled galleries, not through them"
+   ],
+   "finds": [
+    {
+     "what": "which mouths are in use",
+     "dc": 12,
+     "how": "look at the sills"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-3",
+   "zone": "z7",
+   "n": 3,
+   "name": "The founders' track, bells by the path",
+   "kind": "Wayside",
+   "cell": [
+    220,
+    1350
+   ],
+   "light": "wrapped bells in frames beside the path",
+   "sound": "none: every bell on the track is wrapped",
+   "smell": "wet sacking, turf",
+   "use": [
+    "the track: down to the Ringing Field"
+   ],
+   "finds": [
+    {
+     "what": "that every bell is wrapped, as the listeners swore to keep them",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-4",
+   "zone": "z7",
+   "n": 4,
+   "name": "The Ringing Field",
+   "kind": "Atlas place",
+   "cell": [
+    260,
+    1480
+   ],
+   "light": "a slope of turf studded with bronze: bells as big as a cart on their sides, blanks like upturned bowls, cracked bells green with age",
+   "sound": "wind over the slope",
+   "smell": "wet bronze, turf",
+   "use": [
+    "the field: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the few bells upright on stone stools, which were never failures",
+     "dc": 12,
+     "how": "walk the slope"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-5",
+   "zone": "z7",
+   "n": 5,
+   "name": "The Mother Bell seen from the rim road",
+   "kind": "Wayside",
+   "cell": [
+    400,
+    1232
+   ],
+   "light": "the open belfry at the summit of Hob's Height, seen across the rim",
+   "sound": "wind; the spire humming",
+   "smell": "cold stone",
+   "use": [
+    "the view: the belfry can be watched from here"
+   ],
+   "finds": [
+    {
+     "what": "Wat Corley climbing to check the Mother Bell's chain",
+     "dc": 12,
+     "how": "watch through a day"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-6",
+   "zone": "z7",
+   "n": 6,
+   "name": "A Hewers' Road air shaft breathing warm",
+   "kind": "Wayside",
+   "cell": [
+    560,
+    1245
+   ],
+   "light": "a stone-capped shaft on the rim; its breath shows in cold air",
+   "sound": "a slow breath of air",
+   "smell": "warm air",
+   "use": [
+    "the shaft: warm air to stand in",
+    "it is an air shaft of the Hewers' Road, which runs under the scarp"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-7",
+   "zone": "z7",
+   "n": 7,
+   "name": "Quarry-troll on the rim",
+   "kind": "Hunting ground",
+   "cell": [
+    700,
+    1255
+   ],
+   "light": "high open ground on the rim",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "none: keep still",
+    "it is blind and hunts by sound"
+   ],
+   "finds": [
+    {
+     "what": "the troll, before it hears you",
+     "dc": 12,
+     "how": "look, and make no noise"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a quarry-troll",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-8",
+   "zone": "z7",
+   "n": 8,
+   "name": "The Breathing Holes",
+   "kind": "Place",
+   "cell": [
+    800,
+    1260
+   ],
+   "light": "a line of low stone caps, steaming faintly in cold air",
+   "sound": "a slow breath out of each cap; the road below, with an ear to one",
+   "smell": "warm air, goblin",
+   "use": [
+    "the caps: warm air",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "what is moving on the road below",
+     "dc": 12,
+     "how": "put an ear to a cap"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins, which use the shafts",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-9",
+   "zone": "z7",
+   "n": 9,
+   "name": "A fallen winding-tower",
+   "kind": "Wayside",
+   "cell": [
+    950,
+    1250
+   ],
+   "light": "an iron winding-tower lying on its side across the track",
+   "sound": "wind in the iron",
+   "smell": "rust",
+   "use": [
+    "the tower: it lies across the track"
+   ],
+   "finds": [
+    {
+     "what": "that it stood on one of the pitheads west of the crown",
+     "dc": 10,
+     "how": "look where it fell from"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-10",
+   "zone": "z7",
+   "n": 10,
+   "name": "Goblins at a spoil heap",
+   "kind": "Hunting ground",
+   "cell": [
+    1100,
+    1245
+   ],
+   "light": "a grey spoil heap beside the track",
+   "sound": "small things picking",
+   "smell": "slag dust, goblin",
+   "use": [
+    "the heap: slag-iron, where the goblins have left any"
+   ],
+   "finds": [
+    {
+     "what": "slag-iron",
+     "dc": 12,
+     "how": "turn the lumps over"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins, picking",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-11",
+   "zone": "z7",
+   "n": 11,
+   "name": "The crown's spoil heaps close at hand",
+   "kind": "Wayside",
+   "cell": [
+    1250,
+    1242
+   ],
+   "light": "grey cones close at hand, each with its iron tower",
+   "sound": "wind",
+   "smell": "slag dust",
+   "use": [
+    "the view: the Slagcrown's nine spoil heaps"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-12",
+   "zone": "z7",
+   "n": 12,
+   "name": "An ork pack crossing toward the open courts",
+   "kind": "Hunting ground",
+   "cell": [
+    1400,
+    1245
+   ],
+   "light": "paved yards between the heaps and the wall; no cover on any side",
+   "sound": "none: the pack crosses without a sound",
+   "smell": "slag dust, ork",
+   "use": [
+    "none: there is no cover"
+   ],
+   "finds": [
+    {
+     "what": "the pack, before it sees you",
+     "dc": 15,
+     "how": "watch the yards before crossing"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "an ork pack",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-13",
+   "zone": "z7",
+   "n": 13,
+   "name": "The Slagcrown: the outer gate and barbican",
+   "kind": "Great complex",
+   "cell": [
+    1570,
+    1250
+   ],
+   "light": "a black city on the rim of the scarp; round it nine grey spoil heaps, each with an iron winding-tower, like the points of a crown; roofs of dark slate behind the wall",
+   "sound": "wind in the towers",
+   "smell": "slag dust, cold iron",
+   "use": [
+    "the outer gate: it stands open",
+    "the Slagcrown has its own sheets"
+   ],
+   "finds": [
+    {
+     "what": "that the gates were left open",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs",
+     "when": "always"
+    },
+    {
+     "what": "pleatbacks on the heaps",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "z7-14",
+   "zone": "z7",
+   "n": 14,
+   "name": "The main shaft: the Deep (own maps)",
+   "kind": "Threshold",
+   "cell": [
+    1570,
+    1320
+   ],
+   "light": "the main pithead of the Slagcrown",
+   "sound": "wind in the headframe",
+   "smell": "cold iron",
+   "use": [
+    "the cage: it goes down eleven levels to the Deep, which has its own sheets"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-15",
+   "zone": "z7",
+   "n": 15,
+   "name": "The last climb: down to Z1",
+   "kind": "Threshold",
+   "cell": [
+    1520,
+    1520
+   ],
+   "light": "where the last climb comes up over the rim",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the last climb: the way down to the highland edge"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-16",
+   "zone": "z7",
+   "n": 16,
+   "name": "The ninth spoil heap and its winding-tower",
+   "kind": "Wayside",
+   "cell": [
+    1750,
+    1242
+   ],
+   "light": "the ninth spoil heap and its winding-tower, the easternmost point of the crown",
+   "sound": "wind in the tower",
+   "smell": "slag dust",
+   "use": [
+    "the heap: the east end of the crown"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-17",
+   "zone": "z7",
+   "n": 17,
+   "name": "The Lodge Cairn",
+   "kind": "Place",
+   "cell": [
+    1900,
+    1240
+   ],
+   "light": "a cairn larger than a house, with a dressed face",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the cairn: where hewers on the surface could stand over their own hall",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "five stones in its face, cut with the Lodges' signs (a pick, a lamp, a pair of hands)",
+     "dc": 10,
+     "how": "read the face"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-18",
+   "zone": "z7",
+   "n": 18,
+   "name": "Quarry-troll drawn by the hammers",
+   "kind": "Hunting ground",
+   "cell": [
+    2050,
+    1240
+   ],
+   "light": "the rim west of Greystair",
+   "sound": "Greystair's hammers on the wind",
+   "smell": "cold stone",
+   "use": [
+    "none: keep still",
+    "the hammers draw it"
+   ],
+   "finds": [
+    {
+     "what": "the troll, before it hears you",
+     "dc": 12,
+     "how": "look, and make no noise"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a quarry-troll, drawn by the hammers",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-19",
+   "zone": "z7",
+   "n": 19,
+   "name": "Greystair's hammers heard on the wind",
+   "kind": "Wayside",
+   "cell": [
+    2200,
+    1245
+   ],
+   "light": "open rim",
+   "sound": "hammers, carrying for miles",
+   "smell": "cold stone",
+   "use": [
+    "the sound: it gives the way to Greystair"
+   ],
+   "finds": [
+    {
+     "what": "the way to Greystair",
+     "dc": 10,
+     "how": "listen"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "quarry-trolls, drawn to noise",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-20",
+   "zone": "z7",
+   "n": 20,
+   "name": "Greystair: the upper gate",
+   "kind": "Great complex",
+   "cell": [
+    2400,
+    1250
+   ],
+   "light": "a hillside of grey terraces like a giant's stair, roofless houses in rows on every step; smoke on the spoil heaps, and at night the bloomery's red glow pulsing as the bellows work",
+   "sound": "hammers; the bellows",
+   "smell": "smoke, hot iron",
+   "use": [
+    "the upper gate: Greystair has its own sheets",
+    "a mile down to its lower gate on the highland edge"
+   ],
+   "finds": [
+    {
+     "what": "the hollow under the top terrace that breathes warm air",
+     "dc": 10,
+     "how": "stand over it"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Bloomery Company, about forty",
+     "where": "the bloomery, on the spoil heaps",
+     "when": "always"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "quarry-trolls, drawn by the hammers",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-21",
+   "zone": "z7",
+   "n": 21,
+   "name": "The Iron Stair's Head: down to Z1",
+   "kind": "Atlas place",
+   "cell": [
+    2560,
+    1260
+   ],
+   "light": "a black zigzag of iron and rock on the face of the scarp; from the top, the whole uplands to the fen",
+   "sound": "wind on the iron",
+   "smell": "rust",
+   "use": [
+    "the stair: down to the highland edge",
+    "the chute beside it, a rusted trough as wide as a cart",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the whole uplands to the fen",
+     "dc": 10,
+     "how": "look from the head"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "marrowkites, which drop bone on the landings and stones on anything holding on",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-22",
+   "zone": "z7",
+   "n": 22,
+   "name": "Ork packs on the rim",
+   "kind": "Hunting ground",
+   "cell": [
+    2640,
+    1250
+   ],
+   "light": "the rim track east of Greystair",
+   "sound": "wind",
+   "smell": "cold stone, ork",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "that the packs are in force toward Dunmarrow",
+     "dc": 12,
+     "how": "watch the track"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-23",
+   "zone": "z7",
+   "n": 23,
+   "name": "Dunmarrow: the approach, under three towers",
+   "kind": "Great complex",
+   "cell": [
+    2730,
+    1160
+   ],
+   "light": "a squat black fortress on a spur of the scarp, its forge-chimneys standing out of the court like a row of black teeth; at night, no light at all",
+   "sound": "none",
+   "smell": "cold stone, ork",
+   "use": [
+    "the approach: under three towers",
+    "Dunmarrow has its own sheets"
+   ],
+   "finds": [
+    {
+     "what": "that no light shows at night and no smoke in the morning",
+     "dc": 10,
+     "how": "watch through a night"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs, in force",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-24",
+   "zone": "z7",
+   "n": 24,
+   "name": "Dunmarrow's one gate",
+   "kind": "Atlas place",
+   "cell": [
+    2760,
+    1080
+   ],
+   "light": "a gate packed with rubble but for its wicket",
+   "sound": "none",
+   "smell": "ork",
+   "use": [
+    "the wicket: the narrow way",
+    "see the sheet \"Dunmarrow and the Marking Hall\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs, which hold Dunmarrow",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-25",
+   "zone": "z7",
+   "n": 25,
+   "name": "Kell Tor's beacon tower, cold",
+   "kind": "Wayside",
+   "cell": [
+    2860,
+    1235
+   ],
+   "light": "the beacon tower on the highest point of the crag; cold since S.1",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "none: nobody that anyone has seen"
+   ],
+   "finds": [
+    {
+     "what": "that the beacon is cold",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-26",
+   "zone": "z7",
+   "n": 26,
+   "name": "Kell Tor: the blank gate of dressed stone",
+   "kind": "Atlas place",
+   "cell": [
+    3000,
+    1230
+   ],
+   "light": "a blank wall of dressed stone",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "none: its inside is not set down here",
+    "see the sheet \"Kell Tor and its black tarn\""
+   ],
+   "finds": [
+    {
+     "what": "what the old plans name behind the wall: the assay house, the granaries, the pump houses, the beacon tower, the Marne library",
+     "dc": 15,
+     "how": "from the old plans only"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-27",
+   "zone": "z7",
+   "n": 27,
+   "name": "The black tarn, pale lights on it",
+   "kind": "Atlas place",
+   "cell": [
+    3000,
+    1380
+   ],
+   "light": "still black water, steaming",
+   "sound": "none",
+   "smell": "steam",
+   "use": [
+    "none: see the sheet \"Kell Tor and its black tarn\""
+   ],
+   "finds": [
+    {
+     "what": "small pale lights that drift across it at night and go out",
+     "dc": 10,
+     "how": "watch at night"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-28",
+   "zone": "z7",
+   "n": 28,
+   "name": "An ork pack on the Marrow road",
+   "kind": "Hunting ground",
+   "cell": [
+    2900,
+    1040
+   ],
+   "light": "the old carting road toward the Marrow Passes",
+   "sound": "wind",
+   "smell": "ork",
+   "use": [
+    "none: the passes have been ork-held since about S.6"
+   ],
+   "finds": [
+    {
+     "what": "the pack, before it sees you",
+     "dc": 12,
+     "how": "watch the road"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "an ork pack",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-29",
+   "zone": "z7",
+   "n": 29,
+   "name": "The Marrow Passes: the Chart (C9)",
+   "kind": "Threshold",
+   "cell": [
+    3060,
+    1000
+   ],
+   "light": "where the Marrow road leaves the rim for the mountains",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the threshold: a Chart leg (C9) to the Marrow Passes"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs on the Marrow road",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-30",
+   "zone": "z7",
+   "n": 30,
+   "name": "The Scald's first fumarole",
+   "kind": "Wayside",
+   "cell": [
+    1590,
+    1150
+   ],
+   "light": "the first fumarole north of the scarp foot; it glows at night",
+   "sound": "a hiss",
+   "smell": "brimstone",
+   "use": [
+    "none: the Scald begins here"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-31",
+   "zone": "z7",
+   "n": 31,
+   "name": "The Scarp Foot",
+   "kind": "Atlas place",
+   "cell": [
+    1600,
+    1050
+   ],
+   "light": "the foot of the black scarp",
+   "sound": "wind",
+   "smell": "brimstone, cold stone",
+   "use": [
+    "the start of the Cairn Line",
+    "see the sheet \"The Scald crossing\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-32",
+   "zone": "z7",
+   "n": 32,
+   "name": "The Ice-walkers' Camp",
+   "kind": "Place",
+   "cell": [
+    1580,
+    950
+   ],
+   "light": "a stone ring and a cairn with a carved antler on it",
+   "sound": "wind",
+   "smell": "ash",
+   "use": [
+    "the ring: where ice-walkers coming south stop",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the signs they draw in the ash for anyone who will read them",
+     "dc": 12,
+     "how": "read the ash"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-33",
+   "zone": "z7",
+   "n": 33,
+   "name": "The Cairn Line",
+   "kind": "Atlas place",
+   "cell": [
+    1550,
+    800
+   ],
+   "light": "cairns in a line across the plain, many fallen",
+   "sound": "none",
+   "smell": "brimstone",
+   "use": [
+    "the line: the old prospectors' track, and the only way north across the Scald",
+    "safe only where the cairns still stand"
+   ],
+   "finds": [
+    {
+     "what": "the next standing cairn",
+     "dc": 12,
+     "how": "look for it before leaving the last"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-34",
+   "zone": "z7",
+   "n": 34,
+   "name": "The Prospectors' Shelter",
+   "kind": "Place",
+   "cell": [
+    1500,
+    700
+   ],
+   "light": "a low stone hut beside a line of cairns",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "the shelter: a roof on the Cairn Line",
+    "no flame, because a flame on the Scald kills",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "a cold-light mark cut in the lintel",
+     "dc": 10,
+     "how": "look at the lintel"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-35",
+   "zone": "z7",
+   "n": 35,
+   "name": "The Glass Field",
+   "kind": "Atlas place",
+   "cell": [
+    1750,
+    700
+   ],
+   "light": "ground that has run and cooled into sheets of black glass",
+   "sound": "none",
+   "smell": "brimstone",
+   "use": [
+    "none: edges that cut boots",
+    "see the sheet \"The Scald crossing\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-36",
+   "zone": "z7",
+   "n": 36,
+   "name": "The Sinks",
+   "kind": "Atlas place",
+   "cell": [
+    1450,
+    600
+   ],
+   "light": "hollows of still air",
+   "sound": "none",
+   "smell": "none",
+   "use": [
+    "none: dead ground",
+    "cold light only",
+    "see the sheet \"The Scald crossing\""
+   ],
+   "finds": [
+    {
+     "what": "birds, lying dead at the bottom",
+     "dc": 10,
+     "how": "look before going down"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "still air",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-37",
+   "zone": "z7",
+   "n": 37,
+   "name": "A Sink at dawn: birds dead at the bottom",
+   "kind": "Wayside",
+   "cell": [
+    1420,
+    480
+   ],
+   "light": "a hollow of still air, at dawn",
+   "sound": "none",
+   "smell": "none",
+   "use": [
+    "none: do not go down"
+   ],
+   "finds": [
+    {
+     "what": "birds dead at the bottom",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "still air",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-38",
+   "zone": "z7",
+   "n": 38,
+   "name": "Red vents glowing to the horizon",
+   "kind": "Wayside",
+   "cell": [
+    1600,
+    450
+   ],
+   "light": "the Scald at night: small red lights to the horizon",
+   "sound": "none",
+   "smell": "brimstone",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-39",
+   "zone": "z7",
+   "n": 39,
+   "name": "The rings of the Bald Hills",
+   "kind": "Atlas place",
+   "cell": [
+    1650,
+    300
+   ],
+   "light": "the largest ring, with a flat stone at its centre that is never frosted",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the flat stone",
+    "see the sheet \"The Hoar and the Bald Hills rings\""
+   ],
+   "finds": [
+    {
+     "what": "seal fat, left on the stone in the dark of the year",
+     "dc": 10,
+     "how": "look",
+     "note": "the Hoarfolk will not say why"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-40",
+   "zone": "z7",
+   "n": 40,
+   "name": "A fallen cairn",
+   "kind": "Wayside",
+   "cell": [
+    1400,
+    360
+   ],
+   "light": "a fallen cairn on the Cairn Line",
+   "sound": "none",
+   "smell": "brimstone",
+   "use": [
+    "none: the line is safe only where the cairns still stand"
+   ],
+   "finds": [
+    {
+     "what": "where the line goes on",
+     "dc": 12,
+     "how": "find the next standing cairn"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-41",
+   "zone": "z7",
+   "n": 41,
+   "name": "Hoar-bears at the ice edge",
+   "kind": "Hunting ground",
+   "cell": [
+    1400,
+    230
+   ],
+   "light": "the edge of the ice",
+   "sound": "wind off the ice",
+   "smell": "cold",
+   "use": [
+    "none: the counter is fire, and never going out alone"
+   ],
+   "finds": [
+    {
+     "what": "a bear, waiting as they wait at seal holes",
+     "dc": 15,
+     "how": "watch the ice before walking"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hoar-bears, off the ice",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-42",
+   "zone": "z7",
+   "n": 42,
+   "name": "The Cold Edge and the frozen herd",
+   "kind": "Atlas place",
+   "cell": [
+    1400,
+    100
+   ],
+   "light": "steam rising off the moss, and a stride away a wall of ice a man's height, blue inside",
+   "sound": "wind off the ice",
+   "smell": "wet moss",
+   "use": [
+    "the Edge: cairns every mile along the line",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the frozen herd under the ice, like a carving",
+     "dc": 10,
+     "how": "look into the ice"
+    }
+   ],
+   "who": [
+    {
+     "who": "Sabra Finch, prospector",
+     "where": "the Cold Edge",
+     "when": "not written"
+    },
+    {
+     "who": "Mun Addy, fowler",
+     "where": "his fire on the Cold Edge",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "hoar-bears",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-43",
+   "zone": "z7",
+   "n": 43,
+   "name": "The Hoar beyond: off this plan",
+   "kind": "Threshold",
+   "cell": [
+    1400,
+    20
+   ],
+   "light": "where the Cold Edge gives way to the Hoar",
+   "sound": "wind off the ice",
+   "smell": "cold",
+   "use": [
+    "the threshold: the Hoar lies beyond this sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-44",
+   "zone": "z7",
+   "n": 44,
+   "name": "A Hewers' Road air shaft, goblins in it",
+   "kind": "Wayside",
+   "cell": [
+    2500,
+    1255
+   ],
+   "light": "a stone-capped air shaft of the Hewers' Road, near Dunmarrow",
+   "sound": "scratching in the shaft",
+   "smell": "warm air, goblin",
+   "use": [
+    "none: the goblins use it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-45",
+   "zone": "z7",
+   "n": 45,
+   "name": "The rim track over a gully",
+   "kind": "Wayside",
+   "cell": [
+    1060,
+    1250
+   ],
+   "light": "where the rim's broken track crosses a gully",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the crossing"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-46",
+   "zone": "z7",
+   "n": 46,
+   "name": "A miners' path down the face",
+   "kind": "Wayside",
+   "cell": [
+    2980,
+    1240
+   ],
+   "light": "a miners' path cut down the scarp face: steep, narrow and in full view",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the path: down the face, in full view",
+    "where it comes out is not written"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-47",
+   "zone": "z7",
+   "n": 47,
+   "name": "Hob's Height's spiral of houses behind",
+   "kind": "Wayside",
+   "cell": [
+    480,
+    1238
+   ],
+   "light": "Hob's Height from behind: the town wound round its rock like the thread of a screw",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-48",
+   "zone": "z7",
+   "n": 48,
+   "name": "The open courts seen through the outer gate",
+   "kind": "Wayside",
+   "cell": [
+    1485,
+    1248
+   ],
+   "light": "the Slagcrown's outer gate, standing open; the open courts through it",
+   "sound": "wind",
+   "smell": "slag dust",
+   "use": [
+    "the gate: it stands open"
+   ],
+   "finds": [
+    {
+     "what": "that the gates were left open",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-49",
+   "zone": "z7",
+   "n": 49,
+   "name": "A winding-tower's cage hanging on slag-iron chain",
+   "kind": "Wayside",
+   "cell": [
+    1660,
+    1248
+   ],
+   "light": "a winding-tower with its cage still hanging",
+   "sound": "chain, in wind",
+   "smell": "rust",
+   "use": [
+    "the cage: it hangs on slag-iron chain that has held for thirty years",
+    "whether it runs is not written"
+   ],
+   "finds": [
+    {
+     "what": "that the chain is slag-iron",
+     "dc": 12,
+     "how": "look at the links"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-50",
+   "zone": "z7",
+   "n": 50,
+   "name": "Greystair's bloomery smoke over the rim",
+   "kind": "Wayside",
+   "cell": [
+    2300,
+    1248
+   ],
+   "light": "smoke over the rim",
+   "sound": "hammers",
+   "smell": "smoke",
+   "use": [
+    "the smoke: it marks Greystair's bloomery"
+   ],
+   "finds": [
+    {
+     "what": "the Bloomery Company, about forty, below it",
+     "dc": 10,
+     "how": "look over the rim"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-51",
+   "zone": "z7",
+   "n": 51,
+   "name": "Dunmarrow's cold forge-chimneys like black teeth",
+   "kind": "Wayside",
+   "cell": [
+    2750,
+    1242
+   ],
+   "light": "forge-chimneys standing out of the court like a row of black teeth; cold since S.2",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "the view"
+   ],
+   "finds": [
+    {
+     "what": "that no chimney smokes",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs, which hold Dunmarrow",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-52",
+   "zone": "z7",
+   "n": 52,
+   "name": "The venting slopes steaming far below",
+   "kind": "Wayside",
+   "cell": [
+    1538,
+    1419
+   ],
+   "light": "steam rising far below the rim",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the view: the venting slopes"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-53",
+   "zone": "z7",
+   "n": 53,
+   "name": "A fallen cart in the ditch, Weald pitch in its barrels",
+   "kind": "Wayside",
+   "cell": [
+    2980,
+    1022
+   ],
+   "light": "a cart on its side in the ditch of the Marrow road",
+   "sound": "wind",
+   "smell": "pitch",
+   "use": [
+    "the barrels: sealed"
+   ],
+   "finds": [
+    {
+     "what": "sealed barrels of Weald pitch",
+     "dc": 10,
+     "how": "look in the cart"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-54",
+   "zone": "z7",
+   "n": 54,
+   "name": "A prospectors' cairn still standing",
+   "kind": "Wayside",
+   "cell": [
+    1525,
+    525
+   ],
+   "light": "a prospectors' cairn, still standing",
+   "sound": "none",
+   "smell": "brimstone",
+   "use": [
+    "the cairn: where the cairns stand, the ground is safe"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-55",
+   "zone": "z7",
+   "n": 55,
+   "name": "Moss on warm ground, the only green",
+   "kind": "Wayside",
+   "cell": [
+    1625,
+    375
+   ],
+   "light": "green moss on warm ground",
+   "sound": "none",
+   "smell": "wet moss",
+   "use": [
+    "the moss: warm ground",
+    "the only green north of the Scald"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-56",
+   "zone": "z7",
+   "n": 56,
+   "name": "Sheets of black glass that cut boots",
+   "kind": "Wayside",
+   "cell": [
+    1650,
+    750
+   ],
+   "light": "ground run and cooled into sheets of black glass",
+   "sound": "none",
+   "smell": "brimstone",
+   "use": [
+    "none: the edges cut boots"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-57",
+   "zone": "z7",
+   "n": 57,
+   "name": "A fallen cairn on the Edge",
+   "kind": "Wayside",
+   "cell": [
+    1165,
+    105
+   ],
+   "light": "a cairn pushed over by frost, its stones spread in a fan; on one side the ground steams, on the other it is ice",
+   "sound": "wind off the ice",
+   "smell": "wet moss",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "that frost pushed it over",
+     "dc": 10,
+     "how": "the fan of stones"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-58",
+   "zone": "z7",
+   "n": 58,
+   "name": "The Green Hollow",
+   "kind": "Place",
+   "cell": [
+    930,
+    110
+   ],
+   "light": "a round hollow filled with green moss, steaming faintly; frost in a clean ring all the way round its lip",
+   "sound": "none",
+   "smell": "wet moss",
+   "use": [
+    "the hollow: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the ring of frost round the lip",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-59",
+   "zone": "z7",
+   "n": 59,
+   "name": "Herd bones in a line",
+   "kind": "Wayside",
+   "cell": [
+    665,
+    110
+   ],
+   "light": "reindeer bones along the Edge, nose to tail",
+   "sound": "wind",
+   "smell": "old bone",
+   "use": [
+    "none: the Hoarfolk do not bury their herds"
+   ],
+   "finds": [
+    {
+     "what": "that the bones lie as the animals walked",
+     "dc": 10,
+     "how": "look along the line"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-60",
+   "zone": "z7",
+   "n": 60,
+   "name": "Moss on warm ground",
+   "kind": "Wayside",
+   "cell": [
+    395,
+    110
+   ],
+   "light": "a strip of green moss a stride wide, running along the Edge",
+   "sound": "wind",
+   "smell": "wet moss",
+   "use": [
+    "the moss: the only green for a day's walk"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-61",
+   "zone": "z7",
+   "n": 61,
+   "name": "The Drift Wall",
+   "kind": "Place",
+   "cell": [
+    130,
+    110
+   ],
+   "light": "two lines of low stones across the tundra edge, drawing together like the sides of a funnel",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the wall: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "a round pen at the narrow end",
+     "dc": 10,
+     "how": "follow the lines"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-62",
+   "zone": "z7",
+   "n": 62,
+   "name": "A prospectors' cairn with a cache under it",
+   "kind": "Wayside",
+   "cell": [
+    1880,
+    205
+   ],
+   "light": "a prospectors' cairn, still standing",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the cache under the cairn"
+   ],
+   "finds": [
+    {
+     "what": "a tin of lamp-wick",
+     "dc": 12,
+     "how": "under the cairn"
+    },
+    {
+     "what": "a slate with a bearing scratched on it",
+     "dc": 12,
+     "how": "under the cairn"
+    },
+    {
+     "what": "a pair of slit-bone eye-shields against the glare",
+     "dc": 12,
+     "how": "under the cairn"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-63",
+   "zone": "z7",
+   "n": 63,
+   "name": "The Leaving Ground",
+   "kind": "Place",
+   "cell": [
+    2110,
+    110
+   ],
+   "light": "a gravel flat at the Edge set with rings of stones where tents stood; in every ring a neat stack under a frozen hide",
+   "sound": "wind",
+   "smell": "frozen hide",
+   "use": [
+    "the rings: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "a stack under a frozen hide in every ring",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-64",
+   "zone": "z7",
+   "n": 64,
+   "name": "A sledge runner in the ice",
+   "kind": "Wayside",
+   "cell": [
+    2360,
+    110
+   ],
+   "light": "one runner of a Hoarfolk sledge, frozen upright where the sledge was left",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "that the runner is bone-shod",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-65",
+   "zone": "z7",
+   "n": 65,
+   "name": "The Last Cairn",
+   "kind": "Place",
+   "cell": [
+    2610,
+    110
+   ],
+   "light": "the biggest cairn in the north, alone at the Scald's north-east corner, where the Edge meets the first slopes of the Marrow",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the cairn: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-66",
+   "zone": "z7",
+   "n": 66,
+   "name": "Kell Tor's beacon tower seen from the north",
+   "kind": "Wayside",
+   "cell": [
+    2780,
+    300
+   ],
+   "light": "Kell Tor's crag far to the south, its beacon tower on it, cold",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the view: Kell Tor, to the south"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-67",
+   "zone": "z7",
+   "n": 67,
+   "name": "The Assayers' Hut",
+   "kind": "Place",
+   "cell": [
+    2950,
+    490
+   ],
+   "light": "a small stone hut with an iron door on the lower slope under the Marrow",
+   "sound": "wind",
+   "smell": "cold iron",
+   "use": [
+    "the hut: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "a furnace chimney too large for the hut",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-68",
+   "zone": "z7",
+   "n": 68,
+   "name": "A fallen cairn",
+   "kind": "Wayside",
+   "cell": [
+    1170,
+    415
+   ],
+   "light": "a cairn of the old line, fallen",
+   "sound": "none",
+   "smell": "brimstone",
+   "use": [
+    "none: the next cairn west is not in sight"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-69",
+   "zone": "z7",
+   "n": 69,
+   "name": "A Sink with birds at the bottom",
+   "kind": "Wayside",
+   "cell": [
+    940,
+    475
+   ],
+   "light": "a hollow with frost on its rim, and dead birds lying in it",
+   "sound": "none",
+   "smell": "none",
+   "use": [
+    "none: the air in the bottom kills what sits down"
+   ],
+   "finds": [
+    {
+     "what": "the birds",
+     "dc": 10,
+     "how": "look before going down"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "still air",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-70",
+   "zone": "z7",
+   "n": 70,
+   "name": "The Brimstone Diggings",
+   "kind": "Place",
+   "cell": [
+    710,
+    530
+   ],
+   "light": "pits dug over a patch of the western Scald; heaps of yellow spoil beside them, brighter than anything else in the country",
+   "sound": "wind",
+   "smell": "brimstone",
+   "use": [
+    "the diggings: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-71",
+   "zone": "z7",
+   "n": 71,
+   "name": "A charcoal cart off the track",
+   "kind": "Wayside",
+   "cell": [
+    2625,
+    935
+   ],
+   "light": "a forge-charcoal cart tipped on its side, the load spilled and sunk into the crust",
+   "sound": "wind",
+   "smell": "old charcoal",
+   "use": [
+    "none: the load has sunk into the crust"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-72",
+   "zone": "z7",
+   "n": 72,
+   "name": "Dunmarrow's cold chimneys seen from behind",
+   "kind": "Wayside",
+   "cell": [
+    2485,
+    795
+   ],
+   "light": "Dunmarrow's forge chimneys from the north, in a row against the sky, no smoke on any of them",
+   "sound": "none",
+   "smell": "cold",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-73",
+   "zone": "z7",
+   "n": 73,
+   "name": "The Proving Posts",
+   "kind": "Place",
+   "cell": [
+    2350,
+    650
+   ],
+   "light": "a row of great hacked posts on bare ground north of Dunmarrow, some cut half through",
+   "sound": "wind",
+   "smell": "old wood",
+   "use": [
+    "the stone bench facing the posts",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "which posts are cut half through",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-74",
+   "zone": "z7",
+   "n": 74,
+   "name": "A founder's dead, with a mould box",
+   "kind": "Wayside",
+   "cell": [
+    125,
+    970
+   ],
+   "light": "a man sitting against a stone with a casting box on his knees",
+   "sound": "wind",
+   "smell": "none",
+   "use": [
+    "none: he is dead"
+   ],
+   "finds": [
+    {
+     "what": "the pattern still in the sand of the box: a small bell",
+     "dc": 10,
+     "how": "look in the box"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-75",
+   "zone": "z7",
+   "n": 75,
+   "name": "Hob's Seat",
+   "kind": "Place",
+   "cell": [
+    150,
+    690
+   ],
+   "light": "a rock like a great chair on a knoll north of Hob's Height, facing out over the Scald",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the seat: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that the seat is worn to a polish",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-76",
+   "zone": "z7",
+   "n": 76,
+   "name": "A prospectors' cairn still standing",
+   "kind": "Wayside",
+   "cell": [
+    1075,
+    1030
+   ],
+   "light": "a cairn head high, with a pole in it and a rag on the pole",
+   "sound": "the rag, in wind",
+   "smell": "cold stone",
+   "use": [
+    "the cairn"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-77",
+   "zone": "z7",
+   "n": 77,
+   "name": "The Refused Shaft",
+   "kind": "Place",
+   "cell": [
+    1050,
+    810
+   ],
+   "light": "a capped shaft on bare ground north of the rim, with half a winding-frame over it",
+   "sound": "wind in the frame",
+   "smell": "rust",
+   "use": [
+    "the shaft: capped",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that there is no spoil heap to speak of",
+     "dc": 10,
+     "how": "look round it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z7-78",
+   "zone": "z7",
+   "n": 78,
+   "name": "Pleatbacks on the crown's spoil heaps",
+   "kind": "Hunting ground",
+   "cell": [
+    1640,
+    1290
+   ],
+   "light": "a row of banked fires walking the heaps at night",
+   "sound": "none",
+   "smell": "slag dust",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "that the fires are walking",
+     "dc": 12,
+     "how": "watch them move"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "pleatbacks",
+     "when": "night"
+    },
+    {
+     "what": "goblins, following them for the warmth",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "z7-79",
+   "zone": "z7",
+   "n": 79,
+   "name": "A clapperhang in the Bell-Spire",
+   "kind": "Hunting ground",
+   "cell": [
+    140,
+    1220
+   ],
+   "light": "inside the Bell-Spire",
+   "sound": "the spire humming, in wind",
+   "smell": "cold bronze",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "which bell it hangs in",
+     "dc": 15,
+     "how": "it prefers a bell that still carries, and the Spire has several"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a clapperhang",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-80",
+   "zone": "z7",
+   "n": 80,
+   "name": "Marrowkites over the Iron Stair's Head",
+   "kind": "Hunting ground",
+   "cell": [
+    2600,
+    1300
+   ],
+   "light": "the head of the Iron Stair",
+   "sound": "wind on the iron",
+   "smell": "rust",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "bone on the landings",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "marrowkites, which drop bone on the landings and stones on anything holding on",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z7-81",
+   "zone": "z7",
+   "n": 81,
+   "name": "Sledge-men loading at the Edge",
+   "kind": "Hunting ground",
+   "cell": [
+    2150,
+    140
+   ],
+   "light": "the Edge; sledges, loading",
+   "sound": "men loading",
+   "smell": "hide",
+   "use": [
+    "none: they will leave a company alone that leaves them alone"
+   ],
+   "finds": [
+    {
+     "what": "that the hoar-bear follows a loaded sledge",
+     "dc": 12,
+     "how": "watch the ice behind them"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Sledge-men, about eight men and two sledges",
+     "where": "the Edge",
+     "when": "not written"
+    },
+    {
+     "who": "Jed Ketteridge, who leads them",
+     "where": "with the sledges",
+     "when": "not written"
+    },
+    {
+     "who": "Ansel Froude, his sledge-master",
+     "where": "with the sledges",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Sledge-men, if crossed",
+     "when": "always"
+    },
+    {
+     "what": "a hoar-bear, following a loaded sledge",
+     "when": "always"
+    }
+   ]
+  }
+ ]
+}
