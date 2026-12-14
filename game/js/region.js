@@ -964,6 +964,7 @@ function upLandTint(L, lx, lz, k) { let t = null;
     else if (a.k === 'garden' && L.gorge && a.poly) t = [0.55, 0.95, 0.5]; else if (a.k === 'garden' && a.rect && !(a.rect[1][0] - a.rect[0][0] > 60)) t = [0.62, 0.52, 0.42]; else if (a.k === 'yard' && L.plan === 'split-kiln') t = [1.5, 1.48, 1.4]; else if (a.k === 'yard') t = [0.92, 0.9, 0.88]; }
   if (L.plan === 'split-kiln') { const kl = L.areas.find((a) => a.k === 'room' && a.circle); if (kl && !t) { const d = Math.hypot(lx - kl.circle[0], lz - kl.circle[1]); if (d < 45) { const f = 1 + 0.5 * (1 - d / 45); t = [f, f, f * 0.98]; } } }      // pale with dust for a hundred paces round the working kiln
   if (L.gorge) { const w = polySpanZ(L.gorge.water, lx); if (w && lz >= w[0] - 1 && lz <= w[1] + 1) t = [0.5, 0.62, 0.55]; }
+  if (L.plan === 'coldbarrow') for (const a of L.areas) { if (!inA(a, lx, lz, 0.5)) continue; if (a.k === 'street') t = [1.12, 1.1, 1.06]; else t = [0.84, 0.82, 0.8]; }      // Coldbarrow: the street trodden pale, the yards between its buildings grey (new)
   if (/^site-z1-/.test(L.plan)) for (const a of L.areas) { if (!inA(a, lx, lz, 0.5)) continue;      // Z1's small sites: the peat cut black, the slag fan grey, the ash pale, the warm strip green (new: every colour)
     if (a.k === 'cinder') t = [0.3, 0.26, 0.23]; else if (a.k === 'heap' && a.poly) t = [1.3, 1.29, 1.26]; else if (a.k === 'heap' && L.plan === 'site-z1-27') t = [1.2, 1.18, 1.14]; else if (a.k === 'heap') t = [0.55, 0.45, 0.38];
     else if (a.k === 'garden') t = [0.8, 1.28, 0.72]; else if (a.k === 'rock') t = [0.62, 0.62, 0.64]; else if (a.k === 'pit' && a.poly) t = [1.05, 1.02, 0.96]; else if (a.k === 'deck') t = [0.86, 0.86, 0.88]; else if (a.k === 'ruin') t = [0.88, 0.86, 0.82]; }
@@ -1028,7 +1029,7 @@ function buildZ1Site(L, K) {
     while ((a < n || d < 60) && tries++ < 6000) { const x = Math.min(...xs) + rnd() * (Math.max(...xs) - Math.min(...xs)), z = Math.min(...zs) + rnd() * (Math.max(...zs) - Math.min(...zs)); if (!inA(fan, x, z)) continue;
       const near = Math.max(0, 1 - Math.abs(z - z0) / 30), sz = 0.12 + rnd() * 0.35 + near * rnd() * 0.5, dark2 = rnd() < 0.15; e.set(rnd() * 3, rnd() * 3, rnd() * 3); q.setFromEuler(e); s3.set(sz, sz * (0.5 + rnd() * 0.4), sz * (0.7 + rnd() * 0.5)); p3.set(x, H(x, z) + sz * 0.25, z); m4.compose(p3, q, s3);
       if (dark2 && d < 60) dk.setMatrixAt(d++, m4); else if (a < n) im.setMatrixAt(a++, m4); }
-    im.count = a; dk.count = d; G.add(im); G.add(dk);
+    im.count = a; dk.count = d; im.frustumCulled = dk.frustumCulled = false; G.add(im); G.add(dk);
     for (const m of M('loot')) for (let k = 0; k < 6; k++) lump(m.at[0] + (rnd() - 0.5) * 2.4, m.at[1] + (rnd() - 0.5) * 2.4, 0.18 + rnd() * 0.2, mat(fleck(16, '#1a1816', ['#2a1e16', '#0e0d0c', '#3a2618'], 60, 53, 2, 1)));      // the slag-iron that still takes a fire
     L.spots.fan = [(x0 + x1) / 2, z1 + 10]; }
 
@@ -1073,6 +1074,82 @@ function buildZ1Site(L, K) {
     for (const m of M('bones')) bones(m.at[0], m.at[1], 1.8, 12);
     const hn = M('loot')[0]; if (hn) { const hx = hn.at[0], y = H(hx, z0 + 0.5); box(0.03, 0.03, 0.1, iron, hx, y + 1.6, back + 0.05); const horn = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.55, 8), lam(0xb8a888)); horn.position.set(hx + 0.06, y + 1.3, back + 0.1); horn.rotation.z = 2.6; G.add(horn); box(0.01, 0.3, 0.01, lam(0x3a2e22), hx, y + 1.47, back + 0.09); }
     L.spots.shelf = [(x0 + x1) / 2, (z0 + z1) / 2]; }
+
+  if (P === 'coldbarrow') {      // Coldbarrow: a grey town on a shelf of the hills, walled on its north side only; warehouses with hoist beams, a row of smithies, the slaughter yards' long low roofs, the squat fortified store like a keep (the atlas: about half a mile across)
+    const { house, roofOver, stoneWall, ashM, slateM } = K, ar = (z) => L.areas.find((a) => a.z === z), lodge = L.areas.find((a) => !a.z && a.k === 'room'), ironM = lam(0x1e1d1c);
+    // windows down a wall's length, iron shutters on half of them (the sheet's own words), the rest dark (new: their size and spacing)
+    const windows = (rect, y0, rows, sides = 'nesw') => { const [[x0, z0], [x1, z1]] = rect; for (const sd of sides) { const along = sd === 'n' || sd === 's', len = along ? x1 - x0 : z1 - z0, n = Math.floor((len - 4) / 6);
+      for (let i = 0; i < n; i++) for (let r = 0; r < rows; r++) { const t = (i + 0.5) / n, x = along ? x0 + 2 + t * (len - 4) : (sd === 'e' ? x1 + 0.05 : x0 - 0.05), z = along ? (sd === 's' ? z1 + 0.05 : z0 - 0.05) : z0 + 2 + t * (len - 4), shut = rnd() < 0.5;
+        box(along ? 1.1 : 0.12, 1.5, along ? 0.12 : 1.1, shut ? ironM : dark, x, y0 + 2.6 + r * 3.4, z); if (shut) box(along ? 1.2 : 0.14, 0.08, along ? 0.14 : 1.2, rust, x, y0 + 2.6 + r * 3.4, z); } } };
+    // the north wall, in short lengths so it keeps to the ground, with its one gate on the road (new: its height and thickness)
+    const nw = L.walls[0], gate = L.doors.find((d) => d.kind === 'gate' && Math.abs(d.at[1]) < 1), wallM = mat(ashlarCanvas(), 1, 1.6, 0x9a968e), segs = [];
+    for (let i = 1; i < nw.pts.length; i++) { const a = nw.pts[i - 1], b = nw.pts[i], Lw = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.ceil(Lw / 4);      // one instanced wall, in 4 m lengths that keep to the ground
+      for (let k = 0; k < n; k++) { const p = [a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n], q = [a[0] + (b[0] - a[0]) * (k + 1) / n, a[1] + (b[1] - a[1]) * (k + 1) / n], mx = (p[0] + q[0]) / 2, mz = (p[1] + q[1]) / 2;
+        if (gate && i === 2 && Math.abs(mx - gate.at[0]) < 6) continue; const y0 = Math.min(H(...p), H(...q)) - 0.4; segs.push([mx, y0, mz, Lw / n + 0.04, -Math.atan2(q[1] - p[1], q[0] - p[0])]); wallSolid(p, q, 0.8); } }
+    { const m4 = new THREE.Matrix4(), qq = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3(), wi = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), wallM, segs.length), ci = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), lam(0x8a867e), segs.length);
+      segs.forEach(([x, y, z, l, ry], i) => { e.set(0, ry, 0); qq.setFromEuler(e); v.set(x, y + 3.2, z); sc.set(l, 6.4, 1.6); m4.compose(v, qq, sc); wi.setMatrixAt(i, m4); v.set(x, y + 6.55, z); sc.set(l, 0.3, 1.9); m4.compose(v, qq, sc); ci.setMatrixAt(i, m4); });
+      wi.frustumCulled = ci.frustumCulled = false; G.add(wi); G.add(ci); }      // (new: its height, thickness and coping)
+    if (gate) { const [gx, gz] = gate.at, y = H(gx, gz) - 0.3;      // the gate: two piers, the lintel, and inside it the two painted lines
+      for (const s of [-1, 1]) { box(4, 8.4, 2.4, ashM, gx + s * 4, y + 4.2, gz); blockAt(gx + s * 4, gz, 2.2); wallSolid([gx + s * 2, gz], [gx + s * 6, gz], 1.2); }
+      box(4.2, 3.6, 2.2, ashM, gx, y + 6.6, gz);
+      const cv = document.createElement('canvas'); cv.width = 1024; cv.height = 320; const g = cv.getContext('2d'); g.fillStyle = '#d6d0c0'; g.textAlign = 'center'; g.font = 'bold 150px Georgia, serif'; g.fillText('SOUTH', 512, 160); g.font = 'bold 42px Georgia, serif'; g.fillText('TAKE NOTHING YOU CANNOT CARRY WHEN THE CART BREAKS', 512, 262);
+      let q = 71; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; g.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 900; i++) { g.fillStyle = `rgba(0,0,0,${0.3 + r() * 0.6})`; g.fillRect(r() * 1024, r() * 320, 2 + r() * 7, 1 + r() * 4); }      // the paint worn (new: its colour and its wear)
+      const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; const pl = new THREE.Mesh(new THREE.PlaneGeometry(11, 3.44), new THREE.MeshLambertMaterial({ map: tx, transparent: true, depthWrite: false })); pl.position.set(gx, y + 6.4, gz + 1.25); G.add(pl);
+      const pw = new THREE.Mesh(new THREE.PlaneGeometry(12, 3.7), lam(0x6c6962)); pw.position.set(gx, y + 6.4, gz + 1.22); G.add(pw); L.spots.gate = [gx + 2, gz + 6]; }
+    // the warehouses: four tall stone stores, a hoist beam out from each gable; one hoist still works, with its chain (new: their size and placing in the block)
+    const wh = ar(2); if (wh) { const [[x0, z0], [x1, z1]] = wh.rect, lf = M('lift')[0];
+      for (let i = 0; i < 4; i++) { const cx = x0 + (x1 - x0) * (i % 2 ? 0.72 : 0.28), cz = z0 + (z1 - z0) * (i < 2 ? 0.27 : 0.73), r = { rect: [[cx - 20, cz - 11], [cx + 20, cz + 11]] }, hh = house(r, { h: 10, t: 0.9, roof: 'slate', doorToward: [0, cz] }); windows(r.rect, hh.y0, 2, 'ns');
+        const ex = cx + 20.4 * (cx > (x0 + x1) / 2 ? 1 : -1), sx = Math.sign(ex - cx), beamY = hh.y0 + 11.6; box(4.2, 0.4, 0.4, woodM, ex + sx * 1.6, beamY, cz); const wheel = new THREE.Mesh(new THREE.TorusGeometry(0.35, 0.08, 5, 12), iron); wheel.position.set(ex + sx * 3.4, beamY - 0.5, cz); G.add(wheel);
+        box(1.8, 3.2, 0.12, woodM, ex + sx * 0.08, hh.y0 + 7.2, cz, Math.PI / 2);      // the loading door high in the gable
+        if (lf && Math.hypot(lf.at[0] - cx, lf.at[1] - cz) < 40) { const gy = H(ex + sx * 3.4, cz); for (let k = 0; k * 0.16 < beamY - gy - 0.8; k++) { const ln = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.02, 3, 8), iron); ln.position.set(ex + sx * 3.4, beamY - 0.9 - k * 0.16, cz); ln.rotation.y = (k % 2) * Math.PI / 2; G.add(ln); }
+          box(1.2, 0.9, 1.0, woodM, ex + sx * 3.4, gy + 0.45, cz); L.spots.hoist = [ex + sx * 5, cz + 2]; } } }
+    // the town's lodging (the plan's unnamed block; the lore names lodging among the town's buildings): four two-storey houses (new: which block is which)
+    if (lodge) { const [[x0, z0], [x1, z1]] = lodge.rect; for (let i = 0; i < 4; i++) { const cx = x0 + (x1 - x0) * (0.14 + i * 0.24), cz = (z0 + z1) / 2 + (i % 2 ? 14 : -10), r = { rect: [[cx - 9, cz - 6], [cx + 9, cz + 6]] }, hh = house(r, { h: 6, t: 0.7, roof: 'slate', doorToward: [cx, cz + 20] }); windows(r.rect, hh.y0, 1, 'ns'); } }
+    // the smithies' row: a dozen forges standing cold, their chimneys, tools still in the racks; the fixed anvil too heavy for any cart
+    const sm = ar(3); if (sm) { const [[x0, z0], [x1, z1]] = sm.rect;
+      for (let i = 0; i < 12; i++) { const row = i < 6 ? 0 : 1, cx = x0 + 26 + (i % 6) * ((x1 - x0 - 52) / 5), cz = row ? z1 - 14 : z0 + 14, r = { rect: [[cx - 8, cz - 6], [cx + 8, cz + 6]] }, hh = house(r, { h: 4, t: 0.7, roof: 'slate', doorToward: [cx, (z0 + z1) / 2] });
+        box(2, 9, 2, ashM, cx - 6, hh.y0 + 4.5, cz, 0); box(2.3, 0.4, 2.3, ashM, cx - 6, hh.y0 + 9.1, cz);      // the chimney stack (new: its height)
+        const fz = row ? cz - 7.2 : cz + 7.2, ry = H(cx + 3, fz); box(3.2, 0.1, 0.5, woodM, cx + 3, ry + 1.6, fz); for (const s of [-1.5, 1.5]) box(0.1, 1.6, 0.4, woodM, cx + 3 + s, ry + 0.8, fz);
+        for (let k = 0; k < 5; k++) box(0.06, 0.7 + rnd() * 0.4, 0.06, iron, cx + 1.8 + k * 0.6, ry + 1.15, fz); }      // the rack, with its marked tools
+      const an = M('anvil')[0]; if (an) { const [ax, az] = an.at, y = H(ax, az); box(1.6, 0.9, 1.4, ashM, ax, y + 0.45, az); box(1.5, 0.55, 0.7, iron, ax, y + 1.17, az); const hn = new THREE.Mesh(new THREE.ConeGeometry(0.35, 1.1, 8), iron); hn.rotation.z = Math.PI / 2; hn.position.set(ax + 1.3, y + 1.3, az); G.add(hn); box(1.0, 0.35, 0.5, iron, ax, y + 0.75, az); blockAt(ax, az, 1.1); L.spots.anvil = [ax, az + 2.5]; } }
+    // the slaughter quarter: long low roofs over killing floors, open-sided on posts, hanging racks under them, blood channels running into the drains; the goblins' nests
+    const sq = ar(4); if (sq) { const [[x0, z0], [x1, z1]] = sq.rect;
+      for (let i = 0; i < 4; i++) { const cx = (i % 2 ? 0.73 : 0.27) * (x1 - x0) + x0, cz = (i < 2 ? 0.27 : 0.73) * (z1 - z0) + z0, rect = [[cx - 55, cz - 10], [cx + 55, cz + 10]], y = H(cx, cz);
+        for (let x = rect[0][0]; x <= rect[1][0] + 0.1; x += 10) for (const z of [rect[0][1], rect[1][1]]) { box(0.35, 3.2, 0.35, woodM, x, H(x, z) + 1.6, z); blockAt(x, z, 0.25); }
+        for (const sd of [-1, 1]) { const sl = box(112, 0.22, 10.8, slateM, cx, y + 3.2 + 1.2, cz + sd * 5.1); sl.rotation.x = sd * 0.24; L.roofs.push({ mesh: sl, rect }); }      // low, shallow-pitched (new: their size, the posts, the pitch)
+        for (let x = rect[0][0] + 6; x < rect[1][0] - 4; x += 14) { const ry = H(x, cz); box(0.15, 0.15, 14, woodM, x, ry + 2.7, cz); for (let k = 0; k < 6; k++) { const hz = cz - 6 + k * 2.4; box(0.04, 0.4, 0.04, iron, x, ry + 2.45, hz); box(0.14, 0.04, 0.04, iron, x + 0.05, ry + 2.25, hz); } }      // the hanging racks, their hooks
+        }
+      const grates = M('grate'); for (const g2 of grates) { const [gx, gz] = g2.at, y = H(gx, gz); box(1.4, 0.06, 1.4, iron, gx, y + 0.03, gz); for (let k = 0; k < 5; k++) box(0.08, 0.08, 1.4, dark, gx - 0.56 + k * 0.28, y + 0.06, gz); }
+      const gIn = grates.find((g2) => inA(sq, g2.at[0], g2.at[1])); if (gIn) for (let i = 0; i < 4; i++) { const cx = (i % 2 ? 0.73 : 0.27) * (x1 - x0) + x0, cz = (i < 2 ? 0.27 : 0.73) * (z1 - z0) + z0, dx = gIn.at[0] - cx, dz = gIn.at[1] - cz, l = Math.hypot(dx, dz), n = Math.ceil(l / 4);
+        for (let k = 0; k < n; k++) { const x = cx + dx * (k + 0.5) / n, z = cz + dz * (k + 0.5) / n; box(l / n + 0.05, 0.03, 0.35, lam(0x3a1e1a), x, H(x, z) + 0.02, z, -Math.atan2(dz, dx)); } }      // the blood channels, old, to the grate
+      for (const ns of M('nest')) { const [nx, nz] = ns.at, y = H(nx, nz); for (let k = 0; k < 22; k++) box(0.2 + rnd() * 0.5, 0.08 + rnd() * 0.1, 0.2 + rnd() * 0.4, lam([0x3f372c, 0x5a4b3a, 0x2c2621, 0xbfb7a6, 0x4a3a30][k % 5]), nx + (rnd() - 0.5) * 3, y + 0.05, nz + (rnd() - 0.5) * 2.4, rnd() * 3); bones(nx + 1.4, nz - 0.6, 0.8, 5); } }      // goblin litter: rags, hide, bones (new)
+    // the fortified store: walled, iron-shuttered, the remnant inside; the trough room with its door, the stores, the beds (new: which part is which, its height, its flat roof)
+    const st = ar(6); if (st) { const [[x0, z0], [x1, z1]] = st.rect, hh = house(st, { h: 7, t: 1.6 }), y0 = hh.y0;
+      for (const w of L.walls.slice(2)) for (let i = 1; i < w.pts.length; i++) stoneWall(w.pts[i - 1], w.pts[i], y0, 4.2, 0.8, L.doors.filter((d) => d.kind === 'door'), {});
+      windows([[x0, z0], [x1, z1]], y0, 1, 'nsw'); for (const sd of [z0 - 0.05]) for (let x = x0 + 6; x < x1 - 4; x += 9) box(1.2, 1.6, 0.14, ironM, x, y0 + 4.6, sd);      // iron shutters, every window here shut
+      const rf = box(x1 - x0 + 1, 0.6, z1 - z0 + 1, slateM, (x0 + x1) / 2, y0 + 7.3, (z0 + z1) / 2); L.roofs.push({ mesh: rf, rect: st.rect });
+      const iw = L.walls[2] ? L.walls[2].pts[0][1] : (z0 + z1) / 2, mx = L.walls[3] ? L.walls[3].pts[0][0] : (x0 + x1) / 2;
+      for (let k = 0; k < 4; k++) { const tx = x1 - 10 - k * 7, tz = z0 + 8; box(4.5, 0.8, 1.2, ashM, tx, y0 + 0.4, tz); box(4.1, 0.05, 0.8, lam(0x2a3236), tx, y0 + 0.78, tz); }      // the troughs, with water
+      for (let k = 0; k < 18; k++) { const sx = x0 + 6 + (k % 6) * 6.5, sz = iw + 6 + Math.floor(k / 6) * 7; if (sx > mx - 3) continue; box(1.4, 1.0, 1.0, lam(0x6a5a44), sx, y0 + 0.5, sz, rnd() * 0.4); }      // the stores: what is left
+      for (let k = 0; k < 5; k++) { const bx = mx + 6 + k * 6, bz = z1 - 6; if (bx > x1 - 3) continue; box(2.0, 0.35, 0.9, woodM, bx, y0 + 0.2, bz); box(1.4, 0.12, 0.8, clothM, bx - 0.2, y0 + 0.42, bz); }      // the beds, the only safe ones in the town (five, for the remnant)
+      L.spots.store = [x1 - 12, z0 + 14]; L.spots['trough room'] = L.spots.store; L.spots.beds = [mx + 12, z1 - 10]; }
+    // the street's frontage: houses both sides of the one street from the gate to the open south side, grey stone under slate, iron shutters on half
+    // the windows (the sheet's own words); left out where the store stands against the road (new: every one of them, their size and spacing)
+    { const bodies = [], roofs = [], shutters = [], holes = [], doorsF = [], stA = ar(6), sr = stA ? stA.rect : null;
+      for (const side of [-1, 1]) for (let z = 26; z < 600; z += 15 + Math.floor(rnd() * 4)) { const w = 11 + rnd() * 3, d = 9, h = 5 + rnd() * 2.4, cx = side * (25 + 1.5 + d / 2), cz = z + w / 2;
+        if (sr && side < 0 && cz > sr[0][1] - 12 && cz < sr[1][1] + 12) continue; if (rnd() < 0.12) { z += 6; continue; }      // a gap here and there for a yard
+        const y0 = Math.min(H(cx - d / 2, cz - w / 2), H(cx + d / 2, cz + w / 2)) - 0.3; bodies.push([cx, y0 + h / 2, cz, d, h, w]); roofs.push([cx, y0 + h, cz, d, w]);
+        for (const [p, q] of [[[cx - d / 2, cz - w / 2], [cx + d / 2, cz - w / 2]], [[cx + d / 2, cz - w / 2], [cx + d / 2, cz + w / 2]], [[cx + d / 2, cz + w / 2], [cx - d / 2, cz + w / 2]], [[cx - d / 2, cz + w / 2], [cx - d / 2, cz - w / 2]]]) wallSolid(p, q, 0.3);
+        const fx = cx - side * (d / 2 + 0.06); doorsF.push([fx, y0 + 1.1, cz]); for (const wz of [cz - w / 3, cz + w / 3]) for (let r = 0; r < (h > 6.2 ? 2 : 1); r++) (rnd() < 0.5 ? shutters : holes).push([fx, y0 + 2.4 + r * 2.6, wz]); }
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+      const inst = (geo, m, list, f) => { if (!list.length) return; const im = new THREE.InstancedMesh(geo, m, list.length); list.forEach((it, i) => { f(it); m4.compose(v, q, sc); im.setMatrixAt(i, m4); }); im.frustumCulled = false; G.add(im); };
+      inst(new THREE.BoxGeometry(1, 1, 1), mat(ashlarCanvas(), 3, 2, 0x8e8b86), bodies, ([x, y, z, d, h, w]) => { v.set(x, y, z); q.identity(); sc.set(d, h, w); });
+      for (const sd of [-1, 1]) inst(new THREE.BoxGeometry(1, 1, 1), slateM, roofs, ([x, y, z, d, w]) => { v.set(x + sd * d / 4, y + d * 0.14, z); e.set(0, 0, -sd * 0.55); q.setFromEuler(e); sc.set(d / 2 / Math.cos(0.55) + 0.5, 0.25, w + 0.6); });
+      inst(new THREE.BoxGeometry(0.14, 1.5, 1.1), ironM, shutters, ([x, y, z]) => { v.set(x, y, z); q.identity(); sc.set(1, 1, 1); });
+      inst(new THREE.BoxGeometry(0.12, 1.4, 1.0), dark, holes, ([x, y, z]) => { v.set(x, y, z); q.identity(); sc.set(1, 1, 1); });
+      inst(new THREE.BoxGeometry(0.14, 2.2, 1.2), woodM, doorsF, ([x, y, z]) => { v.set(x, y, z); q.identity(); sc.set(1, 1, 1); });
+      L.frontage = bodies.length; }
+    L.spots.street = [0, 40]; L.spots.road = [0, 600]; L.spots.track = L.spots.gate || [0, 8]; }
 
   if (P === 'site-z1-39') {      // Wilmot's Fold: a dry-stone ring with one gate, on the high ground; the gatepost cut with notches (a count of days in S.17)
     const w = L.walls[0], gp = M('pillar')[0], gate = gp ? [{ at: gp.at, w: 2.2 }] : [];      // (new: the gate's width)
@@ -1340,7 +1417,7 @@ function buildUpLand(L, zoneData) {
       const rc = document.createElement('canvas'); rc.width = rc.height = 128; { const c = rc.getContext('2d'); c.fillStyle = '#b8b4ac'; c.fillRect(0, 0, 128, 128); let q = 7; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 900; i++) { const v = 150 + (r() * 70 | 0); c.fillStyle = `rgb(${v},${v - 2},${v - 6})`; c.fillRect(r() * 128, r() * 128, 1 + r() * 3, 1 + r() * 2); } c.strokeStyle = 'rgba(60,58,54,0.5)'; for (let i = 0; i < 7; i++) { c.beginPath(); let x = r() * 128, y = r() * 128; c.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (r() - 0.5) * 30; y += r() * 20; c.lineTo(x, y); } c.stroke(); } }
       const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(rc), vertexColors: true })); m.position.set(ox, 0, oz); root.add(m); }
     S.floor = [30, 47]; S.track = S.gate; }
-  if (/^site-z1-/.test(P)) buildZ1Site(L, { box, drywall, blockAt, wallSolid, gapsOn, smokeAt, H, mat, rnd, G, dryM, woodM, dark, iron, turfM, boneM });
+  if (/^site-z1-|^coldbarrow$/.test(P)) buildZ1Site(L, { box, drywall, blockAt, wallSolid, gapsOn, smokeAt, H, mat, rnd, G, dryM, woodM, dark, iron, turfM, boneM, house, roofOver, stoneWall, ashM, slateM });
   if (P === 'hollowmere-dam') buildDam(L, { box, house, drywall, blockAt, roofOver, ashM, woodM, slateM, dark, iron });
   if (P === 'spiral-fold') {      // one wall wound inward fourteen times over a hillside, a ring to a generation; the inner rings mossed and sunken, the outer sharp
     const w = L.walls[0], room = L.areas.find((a) => a.z === 4), c = mid(room), far = Math.max(...w.pts.map((q) => Math.hypot(q[0] - c[0], q[1] - c[1])));

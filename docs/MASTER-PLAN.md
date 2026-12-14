@@ -261,3 +261,21 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   - **The Listeners' Cairn (z1-22).** A way crosses its plan's ground, so the generator scales it to nothing. It is left as the place it was.
   - **The Charter Stones (z1-59) and the Tower That Never Rang (z1-61).** Both came after the ways were drawn and have no way into them. The Charter Stones' nine posts stand "over a mile of moor", from a place on the zone's west edge. The Tower's sheet says 1 square = 10 m, which makes its stump 70 m across.
   **New, for the owner:** every size, count and colour above that the sheets do not give (the slab, the scarp's height, the hut's 5.2 × 4.2 m inside the drawn box, the gate's width, how many notches and bees are drawn, what lies with the walker, the lamp's brass tag). **Still left in Z1:** the frost line at z1-49; Kell Tor, Coldbarrow, the upper road, the venting slopes and the Bloom drifts; Z1's hunters and road beats. Checks: routes z1 11/11, z2 and z3 16/16 each, W0-W3, W10, W12 and W15 (and their lost tries), W22, lan, bank, index, play_fight 296/300, check_lore 0, check_hours agrees.
+- **Eighty-third sitting (M3, third part): Coldbarrow laid as a town at the atlas's size.** `tools/gen_region.js` LANDS lays the Coldbarrow plan at z1-30, the north gate, at the plan's own 5 m to a unit. That makes the town about half a mile across, as the atlas says: 784 m wide, running 656 m south of the gate. Three new LANDS options make this possible: `anchor` names the room a place stands at (here room 7, the gate); `through` lets a town's own street run through it; `inside` lets a place of its own stand within it. Z1's ground now runs south to hold the town. `region.js` draws it in `buildZ1Site`.
+  - **The north wall:** walled on the north side only, as the sheet says, with an open south side. It is one instanced stone wall with its coping.
+  - **The gate:** on the zone's road, two piers and a lintel. Inside, **SOUTH** is painted over it, and beneath that **TAKE NOTHING YOU CANNOT CARRY WHEN THE CART BREAKS**, worn.
+  - **The warehouses:** four tall stone stores, each with a hoist beam and loading door high in its gable. The one at the plan's mark still has its chain hanging to the ground, with a crate.
+  - **The lodging:** the plan's unnamed block is drawn as the town's lodging, which the lore lists among its buildings: four two-storey houses.
+  - **The smithies' row:** a dozen forges standing cold, each with its chimney and a rack of marked tools. The fixed anvil stands in the open.
+  - **The slaughter quarter:** four long low roofs on posts over the killing floors, the hanging racks with their hooks, the old blood channels to the grate, and the goblins' two nests.
+  - **The fortified store:** walled and iron-shuttered, with a flat roof that lifts when you are inside. It holds the trough room with the door and the troughs, the stores, and the beds. **The storehouse remnant stands in it.**
+  - **The street:** 56 frontage houses line both sides of the one street, with iron shutters on half their windows.
+  The drains (the plan's sheet 2) are not built yet; they come with the deeps.
+  **For the owner:** at the atlas's size the town runs 656 m south of its gate, but the zone sheet puts z1-31, "Coldbarrow's south road: on into Z2", 50 m south of the gate. It now stands on the town's street. Should it move to the open south side?
+  **New, for the owner:**
+  - every size, height, count and placing above that the sheets do not give;
+  - which block of the store is which;
+  - the lodging as the unnamed block;
+  - the 56 frontage houses;
+  - the paint's colour and wear.
+  **Not reached:** the frost line at z1-49. Checks: routes z1 11/11 (the road through the town walks), z2 and z3 16/16 each, W0-W3, W10, W12 and W15 (and their lost tries), W22, lan, bank, index, play_fight 296/300, check_lore 0, check_hours agrees.
