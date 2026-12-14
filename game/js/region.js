@@ -3,7 +3,7 @@
 // is laid by rule and is new: the lie of the ground, standing water away from the ways, reed, and the slowing of
 // a walker off the road. Address: region.html#<zone> or region.html#<place id> to start at a place.
 import * as THREE from '../vendor/three.module.js';
-import { sheet, tile, reedTuft, heronPic, ANIM, SHEET_COLS, SHEET_ROWS } from './art.js';
+import { sheet, tile, reedTuft, heronPic, ANIM, SHEET_COLS, SHEET_ROWS, loadBaked } from './art.js';
 import { Talk, loadTalk, TALK_CSS, voiceFor } from './talk.js';
 import { Weather, loadWeather } from './weather.js';
 import { face as sunFace, part as dayPart, holds as whenHolds } from './sun.js';
@@ -34,7 +34,7 @@ const tex = (cv, rx = 1, rz = 1) => { const t = new THREE.CanvasTexture(cv); t.m
 
 // ---- figures: one drawing per kind, shared by everyone of that kind
 const base = {}; const texOfKind = (k) => { if (!base[k]) { const s = sheet(k), t = new THREE.CanvasTexture(s.canvas); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; base[k] = { s, t }; } const b = base[k], t = b.t.clone(); t.repeat.set(1 / SHEET_COLS, 1 / SHEET_ROWS); t.needsUpdate = true; return { s: b.s, t }; };
-const STRIDE = { greymaw: 1.25, 'greymaw-yellow': 1.25, boar: 1.0, rook: 0.24 };      // metres to one walk cycle
+const STRIDE = { gravenback: 1.8, greymaw: 1.25, 'greymaw-yellow': 1.25, boar: 1.0, rook: 0.24 };      // metres to one walk cycle
 class Fig {
   constructor(kind, x, z, face = 1) {
     const { s, t } = texOfKind(kind); this.kind = kind; this.pos = new THREE.Vector3(x, 0, z); this.to = null; this.face = face; this.t = Math.random() * 3; this.dist = 0; this.speed = 2.3; this.tex = t;
@@ -2111,7 +2111,7 @@ function setHunters(zoneData) {
       dogs.push({ fig: f, data, gone: false }); }
     packs.push({ place: w.id, kind: kname, kindName: kind.name, what: h.what, when: h.when || '', home, dogs, counter: kind.counter, state: 'rest', t: 0, spent: false }); }
   state.packs = packs.length; state.dogs = packs.reduce((n, q) => n + q.dogs.length, 0); state.packKinds = packs.map((q) => q.kind + '@' + q.place);
-  setTrolls(zoneData); setOgre(zoneData); setCrawler(); setOrks(zoneData); setRooks(zoneData, where); setCowls(); setSinks(); setClaps(zoneData); setSlabs(zoneData, where); setPike(zoneData);
+  setTrolls(zoneData); setOgre(zoneData); setGraven(zoneData); setCrawler(); setOrks(zoneData); setRooks(zoneData, where); setCowls(); setSinks(); setClaps(zoneData); setSlabs(zoneData, where); setPike(zoneData);
 }
 // ---- the Blind Quarry-Troll (lore/bestiary.md). One to a country plan whose sheets name it, on the ground its sheets
 // give (at rest on its shelf). It hunts by sound alone: a walk carries 6 m, a run 14 m (the Godot build's reaches); the
@@ -2130,6 +2130,20 @@ const trolls = [];
 // kill it" (new: the distances it smells, sees and hears at, the four seconds between charges, the heap's size, and that a fight with it
 // ends with it breaking off at its last strength)
 const ogres = [];
+// The gravenback (O41; the first figure baked in the Godot workshop, tools/bake): it ranges out of the quarry at z2-51, a kill-thief that
+// takes what the troll leaves. For now it ranges and keeps its distance: it walks a slow round of six points 10 to 16 m about its place,
+// stops at each, and when the company comes within 15 m it stands ready and faces them, and backs off to keep 9 m between (new: the round,
+// the distances). Its fight, on the lore's numbers and its rules for giving ground (lore/rooks-stair-quarry-supplement.md), comes next.
+let graven = null;
+function setGraven(zoneData) { graven = null; const sh = [...zoneData.sheets.values()].find((q) => q.cell && (q.hunts || []).some((h) => /gravenback/i.test(h.what || ''))); if (!sh) return;
+  const f0 = sheet('gravenback'); if (!f0 || !f0.baked) return;
+  const rnd = makeRng((sh.n || 1) * 733 + 9), pts = []; for (let i = 0; i < 6; i++) { for (let a = 0; a < 20; a++) { const ang = (i + rnd() * 0.6) / 6 * 6.283, r = 10 + rnd() * 6, x = sh.cell[0] + Math.cos(ang) * r, z = sh.cell[1] + Math.sin(ang) * r; if (!blocked(x, z) && height(x, z) > WATER_Y + 0.25) { pts.push([x, z]); break; } } } if (pts.length < 3) return;
+  const f = new Fig('gravenback', pts[0][0], pts[0][1], 1); f.speed = 1.3; f.update(0); f.shadow.scale.set(3.0, 1.2, 1);
+  graven = { f, pts, k: 1, wait: 0, home: sh.cell, place: sh.id }; state.graven = { place: sh.id, round: pts.length }; }
+function gravenStep(dt) { const G = graven; if (!G) return; const f = G.f, lead = party[0], d = Math.hypot(lead.pos.x - f.pos.x, lead.pos.z - f.pos.z);
+  if (mode === 'walk' && d < 15) { f.ready = true; f.face = lead.pos.x > f.pos.x ? 1 : -1; if (d < 9) { const ux = (f.pos.x - lead.pos.x) / (d || 1), uz = (f.pos.z - lead.pos.z) / (d || 1), x = f.pos.x + ux * 2, z = f.pos.z + uz * 2; f.to = blocked(x, z) ? null : new THREE.Vector3(x, 0, z); } else f.to = null; f.update(dt, 1.0); if (f.to) f.face = lead.pos.x > f.pos.x ? 1 : -1; state.graven.state = 'wary'; return; }
+  f.ready = false; if (G.wait > 0) { G.wait -= dt; f.update(dt); return; } const q = G.pts[G.k]; if (Math.hypot(q[0] - f.pos.x, q[1] - f.pos.z) < 0.6) { G.k = (G.k + 1) % G.pts.length; G.wait = 2 + (G.k % 3); f.to = null; f.update(dt); return; }
+  f.to = new THREE.Vector3(q[0], 0, q[1]); f.update(dt); state.graven.state = 'ranging'; }
 function setOgre(zoneData) { ogres.length = 0;
   const kind = rules && [...rules.kinds.values()].find((k) => k.name === 'Blackfen Ogre'); if (!kind) return;
   const sh = [...zoneData.sheets.values()].find((q) => q.cell && (q.hunts || []).some((h) => /\ban ogre, alone\b/i.test(h.what || ''))); if (!sh) return;
@@ -2585,7 +2599,7 @@ function hunt(dt) {
     if (pk.beat) { const moving = party[0].to || keys.w || keys.a || keys.s || keys.d || keys.arrowup || keys.arrowdown || keys.arrowleft || keys.arrowright; pk.stand = moving ? 0 : pk.stand + dt; if (pk.state === 'circle' && pk.stand > 3 && !held) { pk.state = 'close'; say('You stood. They come in.'); } }
     else if (pk.state === 'circle' && pk.t > 7 && !held) pk.state = 'close';
     if (pk.state === 'close' && !held && live.some((d) => d.fig.pos.distanceTo(lead.pos) < 3.0)) startFight(pk); }
-  trollStep(dt); ogreStep(dt); crawlerStep(dt); orkStep(dt); if (crawler) state.crawler.state = crawler.state; rookStep(dt); cowlStep(dt); fireStep(dt); sinkStep(dt); clapStep(dt); slabStep(dt); pikeStep(dt);
+  trollStep(dt); ogreStep(dt); gravenStep(dt); crawlerStep(dt); orkStep(dt); if (crawler) state.crawler.state = crawler.state; rookStep(dt); cowlStep(dt); fireStep(dt); sinkStep(dt); clapStep(dt); slabStep(dt); pikeStep(dt);
 }
 
 // ---- the pack's wall at the East Choke Point (the causeway plan's room 1, z3-22): tower rubble heaped across the
@@ -2635,7 +2649,7 @@ const NAMES = { rafe: 'Rafe', merrick: 'Merrick', edda: 'Edda' }, IX = { rafe: 0
 // them. A beat is staged only when everything it needs is drawn. Story state (which beats are done, who walks) is
 // kept in the browser where it can be. region.html?story starts or carries on the winter; without it the country is
 // open to walk with all three (the test country).
-const STORY_KEY = 'long-account-story-1', STAGED = { W0: stageW0, W1: stageW1, W2: stageW2, W3: stageW3, W10: stageW10, W12: stageW12, W15: stageW15, W22: stageW22 };
+const STORY_KEY = 'long-account-story-1', STAGED = { W0: stageW0, W1: stageW1, W2: stageW2, W3: stageW3, W10: stageW10, W12: stageW12, W15: stageW15, W22: stageW22, W23: stageW23 };
 const story = { on: false, done: [], wounds: [], beat: null, run: null };
 function present(id) { if (!story.on) return true; return storyParty().includes(id); }
 function storyParty() { const next = story.beat || (zoneBook && zoneBook.road || []).find((r) => r.part === 'winter' && !story.done.includes(r.id)); const p = next && next.party ? next.party.toLowerCase() : 'rafe, merrick, edda'; return ['rafe', 'merrick', 'edda'].filter((id) => p.includes(id)); }
@@ -2846,6 +2860,52 @@ function w15Finish(run) {
     story.wounds.push({ who: 'merrick', where: 'back, four furrows', beat: 'W15' });      // the book's cost stands, however the blows fell
     story.spent = (story.spent || []).concat(['the lamp']); story.finds = (story.finds || []).concat(['the road north open']); story.cough = { who: 'merrick', stage: 'crust', beat: 'W15' };      // N15: the cough's crust begins here
     story.done.push('W15'); story.run = null; saveStory(); state.beatDone = 'W15'; story.nextAt = tNow + 8; }); }
+
+// W23, Take nothing you cannot carry (the Z2 book, road W23; novel chapter 23; O41): the falling bank at the Bent Span, on the way
+// north. The Askes take the toll in work: free the fallen tree before the pier goes (the atlas's hook; that this is the toll is new).
+// The company ties its rope to the tree's crown and hauls from the south bank above it. The tell (O41): the turf splits in a line
+// along the gorge and water seeps through the cracks before it moves. Edda calls the ground (the book's counter). Then the debris lets
+// go against the pier and the bank slumps into the gorge, and the tree goes with it, the rope still tied to it: the rope is lost here
+// (O41). The handcart, Lew's axe and the remnant's oil are not lost here: they fall at Coldbarrow (Z1's winter beat). New: where the
+// haul is made, the 4 s of hauling before the tell, the 7 s to get off the bank, the bank's reach (9 m back from the rim), Edda's words.
+const W23 = { haulAt: [16, 5], haul: 4, grace: 7, reach: 9, x0: 6, x1: 42 };
+function w23Bank(L) { if (L.w23) return L.w23; const G = L.group, g = L.gorge, rim = (x) => (polySpanZ(g.band, x) || [-60, -26])[1], H = (lx, lz) => height(L.at[0] + lx, L.at[1] + lz);
+  const turf = new THREE.MeshLambertMaterial({ color: 0x56603e }), dark = new THREE.MeshLambertMaterial({ color: 0x1a1612 }), seep = new THREE.MeshLambertMaterial({ color: 0x2e4a52, transparent: true, opacity: 0.7, depthWrite: false });
+  const strip = new THREE.Group(); G.add(strip); const cracks = new THREE.Group(); G.add(cracks); cracks.visible = false;
+  for (let x = W23.x0 + 2; x < W23.x1 - 2; x += 2) { const z = rim(x), y = H(x, z + 1.6); const c = new THREE.Mesh(new THREE.BoxGeometry(2.05, 0.7, 3.2), turf); c.position.set(x + 1, y - 0.3, z + 1.6); strip.add(c);      // the lip of the bank that will go: its own turf, so it can fall
+    const k = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.06, 0.12), dark); k.position.set(x + 1, y + 0.07, z + 3.3); k.rotation.y = Math.sin(x) * 0.12; cracks.add(k);      // the split along the gorge
+    const w = new THREE.Mesh(new THREE.PlaneGeometry(2.0, 0.5), seep); w.rotation.x = -Math.PI / 2; w.position.set(x + 1, y + 0.08, z + 3.55); cracks.add(w); }      // water seeping up through it
+  const [hx, hzO] = W23.haulAt, hz = rim(hx) + hzO, hy = H(hx, hz), stake = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 1.2, 6), new THREE.MeshLambertMaterial({ color: 0x6a5640 })); stake.position.set(hx, hy + 0.5, hz); stake.rotation.x = -0.25; G.add(stake);      // the stake the rope is taken round
+  const T = L.spanTree, top = [T.at[0] + 1.5, T.y + 1.2, T.at[1] + 4.4], rope = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 5), new THREE.MeshLambertMaterial({ color: 0x9a8a62 })); G.add(rope); rope.visible = false;
+  const setRope = (a, b) => { const v = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), l = v.length(); rope.scale.set(1, l, 1); rope.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); rope.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize()); };
+  const home = T.parts.map((m) => ({ m, p: m.position.clone(), r: m.rotation.clone() })), sHome = strip.children.map((c) => c.position.clone());
+  L.w23 = { strip, cracks, rope, stake, setRope, top, hold: [hx, hy + 0.9, hz], rim, home, sHome, reset() { this.home.forEach((h) => { h.m.position.copy(h.p); h.m.rotation.copy(h.r); h.m.visible = true; }); this.strip.visible = true; this.strip.children.forEach((c, i) => { c.position.copy(this.sHome[i]); c.rotation.set(0, 0, 0); }); this.strip.rotation.set(0, 0, 0); this.cracks.visible = false; this.rope.visible = false; this.stake.visible = true; } };
+  return L.w23; }
+function w23OnBank(L, f) { const lx = f.pos.x - L.at[0], lz = f.pos.z - L.at[1]; if (lx < W23.x0 || lx > W23.x1) return false; const r = L.w23.rim(lx); return lz > r - 1 && lz < r + W23.reach; }
+function stageW23(beat) {
+  const L = lands.find((l) => l.plan === 'bent-span'); if (!L || !L.gorge || !L.spanTree) { say('The Bent Span is not drawn here.'); return; }
+  const B = w23Bank(L); B.reset(); const [ax, az] = [L.at[0] - 2, L.at[1] + 14];      // the south approach, on the road
+  storyParty().forEach((id, i) => { const f = party[IX[id]]; f.pos.set(ax - i * 1.1, 0, az + i * 1.2); f.to = null; f.anim = null; f.update(0); }); trail.length = 0; route = null; camAt.set(ax, 0, az);
+  story.run = { id: 'W23', L, B, step: 'walk', t: 0 };
+  say(`${beat.title}. The Bent Span, on the way north to Coldbarrow. The Askes take the toll in work: free the fallen tree before the pier goes. Haul from the stake on the bank.`); }
+function w23Step(dt) { const run = story.run; if (!run || run.id !== 'W23') return; run.t += dt; const { L, B } = run, lead = party[0], ids = storyParty(), who = ids.map((id) => party[IX[id]]);
+  const wp = (q) => [L.at[0] + q[0], q[1], L.at[1] + q[2]];
+  if (run.step === 'walk') { const hx = L.at[0] + B.hold[0], hz = L.at[1] + B.hold[2]; if (Math.hypot(lead.pos.x - hx, lead.pos.z - hz) < 3) { run.step = 'haul'; run.ht = 0; B.rope.visible = true; B.setRope(B.top, B.hold); say('They tie the company\'s rope to the tree\'s crown and haul from the bank. The tree shifts against the pier.'); } return; }
+  if (run.step === 'haul') { run.ht += dt; if (Math.floor(run.ht / 1.2) !== Math.floor((run.ht - dt) / 1.2)) who.forEach((f) => f.play && f.play('ready', 0.6));
+    if (run.ht > W23.haul) { run.step = 'tell'; run.tt = 0; B.cracks.visible = true; say('The turf splits in a line along the gorge. Water seeps up through the cracks.'); run.said = false; } return; }
+  if (run.step === 'tell') { run.tt += dt; if (!run.said && run.tt > 0.8) { run.said = true; say('Edda: "The ground! Off the bank, now. Leave the rope."'); }
+    if (run.tt > W23.grace) { run.step = 'slump'; run.st = 0; run.caught = who.filter((f) => w23OnBank(L, f)).map((f) => NAMES[['rafe', 'merrick', 'edda'][party.indexOf(f)]]); say('The debris lets go against the pier. The bank goes.'); } return; }
+  if (run.step === 'slump') { run.st += dt; const k = Math.min(1, run.st / 2.6), e = k * k;
+    B.strip.children.forEach((c, i) => { c.position.y = B.sHome[i].y - e * 7.5; c.position.z = B.sHome[i].z - e * 3.5; c.rotation.x = -e * 0.9; });      // the lip of the bank slumps into the gorge
+    B.home.forEach((h) => { h.m.position.x = h.p.x - e * 14; h.m.position.y = h.p.y - e * 0.8; h.m.rotation.y = h.r.y + e * 0.7; });      // the tree goes off downstream with the bank, the rope with it
+    B.setRope([B.top[0] - e * 14, B.top[1] - e * 0.8, B.top[2]], [B.hold[0], B.hold[1] - e * 7.5, B.hold[2] - e * 3.5]); B.stake.visible = e < 0.3;
+    for (const f of who) if (run.caught.includes(NAMES[['rafe', 'merrick', 'edda'][party.indexOf(f)]])) { f.lift = -e * 6; f.update(0); }
+    if (k >= 1) { B.strip.visible = false; B.rope.visible = false; B.home.forEach((h) => { h.m.visible = false; }); run.step = 'end'; if (run.caught.length) w23Lost(run); else w23Finish(run); } } }
+function w23Lost(run) { card(`<h1>The bank keeps them</h1><p>${run.caught.length > 1 ? run.caught.slice(0, -1).join(', ') + ' and ' + run.caught[run.caught.length - 1] : run.caught[0]} went into the gorge with the bank.</p><p>Edda called the ground. Get off it when she does.</p>`, 'Begin again', () => { party.forEach((q) => { q.anim = null; q.lift = 0; }); story.run = null; stageW23(story.beat); }); }
+function w23Finish(run) {
+  card(`<h1>Take nothing you cannot carry</h1><p>The bank goes into the gorge, and the fallen tree with it, the company's rope still tied to its crown. The pier stands.</p><p><b>Cost.</b> The rope.</p><p><b>Found.</b> The way north.</p><p>The handcart, Lew's axe and the oil go at Coldbarrow.</p>`, 'Go on', () => {
+    story.spent = (story.spent || []).concat(['the rope']); story.finds = (story.finds || []).concat(['the way north']);
+    story.done.push('W23'); story.run = null; saveStory(); state.beatDone = 'W23'; story.nextAt = tNow + 8; }); }
 
 // W22, The north road goes quiet (the book; novel chapter 22 and the novel plan): a scene with no party. Ork packs come
 // south down the Bell Road in silence (the zone sheet's road-pack, sitting 68), and Old Edrin's runner, a girl
@@ -3235,7 +3295,7 @@ function sceneStep(dt) {
 function storyStep(dt) {
   if (story.nextAt && tNow >= story.nextAt) { story.nextAt = 0; nextBeat(); }      // the next beat, in the game's own time
   if (story.cues && story.cues.length) { const due = story.cues.filter((c) => tNow >= c.at); story.cues = story.cues.filter((c) => tNow < c.at); for (const c of due) c.fn(); }
-  w0Step(dt); w2Step(dt); w3Step(dt); w10Step(dt); w12Step(dt); w15Step(dt); w22Step(dt);
+  w0Step(dt); w2Step(dt); w3Step(dt); w10Step(dt); w12Step(dt); w15Step(dt); w22Step(dt); w23Step(dt);
   const run = story.run; if (!run || run.id !== 'W1' || mode !== 'walk') return; const lead = party[0], pk = run.pk; run.t += dt;
   const d = Math.hypot(lead.pos.x - run.fire[0], lead.pos.z - run.fire[1]);
   if (run.t > 5 && !run.seen) { run.seen = true; say('Greymaw. One comes in low with its tail down. It is not tame.'); setTimeout(() => say('Do not whistle. Keep moving to the fire.'), 3800); }
@@ -3359,10 +3419,10 @@ let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000
 window.__region = { w10Stone, w10Boots, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
-  get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get ogres() { return ogres; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, SCENES, get halwenStones() { return halwenStones; }, halwenMark, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
+  get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get ogres() { return ogres; }, get graven() { return graven; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, SCENES, get halwenStones() { return halwenStones; }, halwenMark, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
 (async () => {
   const zone = /^z\d+[a-z]?$/.test(hash) ? hash : await zoneFor(hash) || 'z3';
-  R = await loadRegion(zone); const z = await loadZone(zone);
+  state.baked = await loadBaked(); R = await loadRegion(zone); const z = await loadZone(zone);
   if (!R || !z) { say(`No region is built for ${zone}.`); $('title').textContent = 'No such country'; return; }
   state.zone = zone; const t0 = performance.now(); build(z); state.buildMs = Math.round(performance.now() - t0); resize();
   const still = location.search.includes('still'); for (let i = 0; i < 3; i++) step(0.016);

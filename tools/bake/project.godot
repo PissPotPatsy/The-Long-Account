@@ -1,0 +1,10 @@
+; The Long Account's art workshop: a Godot 4.6 project used only to make pictures (sprite sheets, tiles) that the
+; browser game loads as plain PNG files. The game never runs Godot. See README.md.
+config_version=5
+
+[application]
+config/name="The Long Account: bake"
+
+[rendering]
+renderer/rendering_method="forward_plus"
+anti_aliasing/quality/msaa_3d=0

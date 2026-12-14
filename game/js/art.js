@@ -816,7 +816,21 @@ function ogreFall(t) { const r = ogreStand(0, true), down = { ...r, dx: -22, lea
   return between([r, { ...r, dx: -2, lean: 0.4, head: 0.9, jaw: 1 }, { ...r, lean: 1.0, crouch: 5, hN: 0.8, kN: 1.4, hF: 0.6, kF: 1.5, sN: 1.0, sF: 0.9, ca: 1.2 }, { ...down, dx: -14, crouch: 8, lean: 1.3 }, down, down], t); }      // down onto its knees, then its hands, then its face
 const NEW_KINDS = { ogre: { fig: ogreFig, stand: ogreStand, walk: ogreWalk, attack: ogreAttack, hurt: ogreHurt, fall: ogreFall, fw: 256, fh: 224 }, boar: { fig: boarFig, stand: boarStand, walk: boarWalk, attack: boarAttack, hurt: boarHurt, fall: boarFall, fw: 192, fh: 176 }, rook: { fig: rookFig, stand: rookStand, walk: rookWalk, attack: rookAttack, hurt: rookHurt, fall: rookFall, fw: 96, fh: 80 }, fluecowl: { fig: cowlFig, stand: cowlStand, walk: cowlWalk, attack: cowlAttack, hurt: cowlHurt, fall: cowlFall, fw: 192, fh: 176 }, sinkbreath: { fig: sinkFig, stand: sinkStand, walk: sinkWalk, attack: sinkAttack, hurt: sinkHurt, fall: sinkFall, fw: 192, fh: 176 }, clapperhang: { fig: clapFig, stand: clapStand, walk: clapWalk, attack: clapAttack, hurt: clapHurt, fall: clapFall, fw: 192, fh: 176 }, slabfleece: { fig: slabFig, stand: slabStand, walk: slabWalk, attack: slabAttack, hurt: slabHurt, fall: slabFall, fw: 192, fh: 176 } };
 export const ANIM = { idle: [0, 16], ready: [16, 16], walk: [32, 22], attack: [54, 20], hurt: [74, 18], fall: [92, 24] }, FRAMES = 116, SHEET_COLS = 16, SHEET_ROWS = 8;
+// Baked sheets: figures made in the bake workshop (tools/bake, Godot) and committed as plain PNGs in the game's sheet
+// layout, with a small JSON of their frame size. loadBaked() reads them once; sheet() then hands them out like any
+// drawn sheet. A kind with no baked file is drawn here as before.
+export const BAKED = ['gravenback'];
+const BAKED_SHEETS = {};
+export async function loadBaked() {
+  await Promise.all(BAKED.map(async (k) => { try {
+    const meta = await (await fetch(`art/baked/${k}.json`)).json(), img = new Image(); img.src = `art/baked/${k}.png`; await img.decode();
+    const c = document.createElement('canvas'); c.width = img.width; c.height = img.height; c.getContext('2d').drawImage(img, 0, 0);
+    BAKED_SHEETS[k] = { canvas: c, fw: meta.fw, fh: meta.fh, n: meta.frames, baked: true };
+  } catch (e) { /* not there: the kind is not drawn */ } }));
+  return Object.keys(BAKED_SHEETS); }
+export const isBaked = (kind) => !!BAKED_SHEETS[kind];
 export function sheet(kind) {
+  if (BAKED_SHEETS[kind]) return BAKED_SHEETS[kind];
   const NEW3 = NEW_KINDS[kind] || null, isDog = kind === 'greymaw' || kind === 'greymaw-yellow', DOG0 = DOGR, yel = kind === 'greymaw-yellow', isTroll = kind === 'troll', isCrw = kind === 'crawler', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind === 'lew-bare' ? 'lew' : kind; BARE = kind === 'lew-bare'; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = NEW3 ? NEW3.fw : isTroll ? 256 : isOrk ? 224 : 192, fh = NEW3 ? NEW3.fh : isTroll ? 208 : isOrk ? 200 : 176;
   if (yel) { DOGR = DOGR_YELLOW; DOGW = true; } const c = document.createElement('canvas'); c.width = fw * SHEET_COLS; c.height = fh * SHEET_ROWS; const ctx = c.getContext('2d');
   const draw = (p) => NEW3 ? NEW3.fig(p) : isCrw ? crawlerFig(p) : isTroll ? trollFig(p) : isDog ? dogFig(p) : isGob ? goblinFig(p) : isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
