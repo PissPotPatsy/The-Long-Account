@@ -14,7 +14,11 @@
 #hint b{font-weight:normal;color:var(--paper)}#title{display:block;font-size:26px;color:var(--paper)}#sub{display:block;font-style:italic;margin-bottom:4px}
 #marks{position:fixed;inset:0;pointer-events:none}
 .tag{position:absolute;transform:translate(-50%,-100%);font-size:13px;white-space:nowrap;color:var(--paper);text-shadow:0 1px 0 #000,0 0 8px #000}
-.tag.way{color:var(--ember);font-style:italic}
+.tag.way{color:var(--ember);font-style:italic}.tag.foe{color:#d6a58f}
+#hunts{position:fixed;left:50%;top:52px;transform:translateX(-50%);margin:0;max-width:min(90vw,720px);text-align:center;font-size:13px;color:#d6a58f;text-shadow:0 1px 0 #000,0 0 10px #000}
+#orders{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:center}
+#orders:empty{display:none}#orders p{margin:0 8px 0 0;color:var(--paper);text-shadow:0 1px 0 #000}
+#orders button{font:inherit;background:var(--paper);color:var(--ink);border:0;border-left:3px solid var(--blood);padding:6px 12px;cursor:pointer}#orders button:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
 #acct{position:fixed;right:16px;top:16px;bottom:16px;width:min(44vw,460px);overflow:auto;background:linear-gradient(#d9d2bff2,#cfc7b2f2);color:var(--ink);border-left:3px solid var(--blood);box-shadow:0 6px 28px #000c;padding:14px 18px 18px;font-size:15px;line-height:1.4}
 #acct h2{margin:0;font-size:24px;font-weight:normal}#acct .sub{margin:0 0 8px;font-style:italic;color:#4a4638}
 #acct nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-bottom:10px}
@@ -31,6 +35,7 @@
 <canvas id="view" aria-label="A place of the world"></canvas>
 <div id="marks"></div>
 <p id="tell" role="status"></p>
+<div id="orders" aria-label="Orders"></div>
 <p id="hint"><span id="title">Loading the sheet</span><span id="sub"></span><b>Arrow keys</b> or <b>W A S D</b> to walk, or press on the floor. <b>E</b> speaks to whoever is near. <b>B</b> opens the book, <b>F</b> searches. Walk to a post to leave. <a href="index.html" style="color:var(--ember)">Back to the Causeway</a></p>
 <script type="module" src="js/place.js"></script>
 </body>
