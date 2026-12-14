@@ -1,0 +1,877 @@
+{
+ "zone": "z1",
+ "name": "Z1, the highland edge and the ledge",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's, the atlas's or the novel's. Written 2026-12-14 at the thirtieth sitting. The novel's road crosses this zone in chapters 23 (Coldbarrow) and 25 (the venting slopes). Part Two begins here: The Long Account opens on the ledge, a week into the thaw.",
+ "lore": [
+  "The highland edge is the high moor under the Citadels' scarp. Coldbarrow sits at its foot, the last town before the Citadels, built to feed and equip them: grain and meat up, iron down. Above it the upper road climbs about two days to Greystair in long switchbacks, through troll country and past the warm ground of the venting slopes. Nothing on wheels gets up it.",
+  "The venting slopes are warm ground over the Citadels' old fires: turf in flower when everything else is grey, bees out a month early, and in the still hollows the Bloom drifts, grey dust lying like snow and white threads in the soil, where the walking blooms stand among the flowers. They were people. Warm ground is safe to stand on and deadly to sleep on.",
+  "Kell Tor, House Marne's Citadel, mortared its gates from the inside in the autumn of S.1. Nobody has been inside since. Below its crag the black tarn never freezes, always steams, and at night small pale lights drift across it and go out; they are most likely marsh gas catching at warm vents.",
+  "Coldbarrow opened its gates to the fleeing Citadel folk in S.1, then set conditions, then emptied southward behind them. Inside its northern gate is painted SOUTH, and under the gate: TAKE NOTHING YOU CANNOT CARRY WHEN THE CART BREAKS. No group holds the whole town: a small remnant holds the fortified storehouse, goblins hold parts of the slaughter quarter and the drains.",
+  "On the ledge under the scarp stands Marget Sayle's bothy. She is one of the four who came back from Ebba Cray's survey through the breach in S.0, and she has never described what she saw. The Long Account begins here."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Coldbarrow's storehouse remnant is five. The hoist and chain went north; the remnant's oil was spent in the drains.",
+   "from": "novel, chapter 23"
+  },
+  {
+   "what": "Six of the Bloomery Company's dead stood as walking blooms in the fourth hollow of the venting slopes. Fire was put to those on the path.",
+   "from": "novel, chapter 25"
+  },
+  {
+   "what": "The Bloomery Company has left Greystair and is walking south: the breathing hollow stopped when the gate fell.",
+   "from": "novel, chapters 28 to 30"
+  },
+  {
+   "what": "Ork packs come down the upper road this thaw without a sound, going south, away from the Citadels.",
+   "from": "the zone's own sheet; novel"
+  },
+  {
+   "what": "The Downhill Den is empty this thaw, its plunder pile salt-licked.",
+   "from": "the zone's own sheet"
+  },
+  {
+   "what": "If the full report went south, and it did, Lady Maudren's surveyor is on the upper road by spring.",
+   "from": "people file; novel, chapter 19"
+  }
+ ],
+ "people": [
+  {
+   "name": "Marget Sayle",
+   "who": "One of the four who came back from Ebba Cray's survey in S.0. She has never described what she saw. She lives in a field-stone bothy under the ledge, in sight of the Slagcrown: one door with a bar, a banked peat fire. She is sick, cannot walk far, and coughs in the cold.",
+   "at": [
+    "z1-2"
+   ],
+   "looks": "A hewer's shoulders gone thin, a face weathered dark, hands that do not stop moving.",
+   "wants": "to say one word to the right people",
+   "knows": "What she saw past the breach. She has never described it, and this book does not."
+  },
+  {
+   "name": "Oram, the widow",
+   "who": "She speaks for Coldbarrow's storehouse remnant, the last five.",
+   "at": [
+    "coldbarrow-6"
+   ]
+  },
+  {
+   "name": "Josiah Clegg",
+   "who": "Called the Charterman, leader of the Charter's Heirs, hewers' grandchildren who say the Deep Charter gave the Lodge a share of everything carried up past the Charter Stones. Speaks in clauses.",
+   "at": [
+    "z1-67"
+   ],
+   "looks": "narrow, grey, with a clerk's stoop he got from his mother's ledger and a hewer's hands he got from nobody, since he has never been below",
+   "wants": "To be paid, and to be believed."
+  },
+  {
+   "name": "Hester Gowt",
+   "who": "His weigher. She has been below. She is the one the others follow when it comes to blows.",
+   "at": [
+    "z1-67"
+   ],
+   "looks": "broad, patient, missing two fingers of the left hand to a winding chain"
+  },
+  {
+   "name": "The Ring-Drawer",
+   "who": "An ice-walker on the upper Bell Road, intent, patient, untroubled at not being understood. He can be followed. Where to is the owner's to rule.",
+   "at": [
+    "upper-road-1"
+   ],
+   "looks": "a hide coat with the hair worn off at the elbows, a face tattooed in rows of small dots from brow to jaw, a staff of antler with which he draws rings in the snow wherever he stops",
+   "wants": "somebody to look at the rings"
+  },
+  {
+   "name": "Tobin Crane",
+   "who": "Leader of the Bloomery Company at Greystair (Z7). His carriers worked the road between Greystair and Coldbarrow in the winter, carrying heat-stones down by hand.",
+   "at": [
+    "z1-5"
+   ],
+   "thaw": "The Company is walking south."
+  }
+ ],
+ "road": [
+  {
+   "id": "W23",
+   "part": "winter",
+   "title": "Take nothing you cannot carry",
+   "at": [
+    "coldbarrow-4",
+    "coldbarrow-5",
+    "coldbarrow-2"
+   ],
+   "who": [
+    "Oram, the widow"
+   ],
+   "what": "Coldbarrow, after the Bent Span (Z2). Goblins among the slaughter hooks. The hoist and chain are chosen over the shutters and food. (Novel, chapter 23.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "Hooks chime before anything moves.",
+   "counter": "Edda calls the ground; burn the drain with lamp oil.",
+   "cost": "The chapter's costs, across the Span and Coldbarrow: Lew's axe; the rope; the handcart; the remnant's oil.",
+   "finds": "The Coldbarrow hoist (four quarters) and chain (eleven stone)."
+  },
+  {
+   "id": "W25",
+   "part": "winter",
+   "title": "The venting slopes",
+   "at": [
+    "z1-6",
+    "venting-slopes-1",
+    "z1-17"
+   ],
+   "what": "The slopes in bloom; the brass tags; blooms that were Tobin's people, six in the fourth hollow; the ogre; Kell Tor's tarn lights; Merrick picks a primrose for Rafe, and says his last spoken words, 'Look at that.' Edda cuts his jack open at the lacing. (Novel, chapter 25.)",
+   "party": "Rafe, Merrick, Edda",
+   "tell": "Blooms turn slowly to sound. The ogre charges a sound and cannot steer.",
+   "counter": "Fire on a spear's length, only for the ones on the path. Bait the ogre into a heap that is really stone. Do not kill it.",
+   "cost": "Most of the torch fuel. Rafe's old wound opened for good. Merrick's fever.",
+   "finds": "Sixty brass tags. Merrick's last spoken words."
+  },
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The view",
+   "at": [
+    "z1-1"
+   ],
+   "what": "The lore's own prologue (The Long Account, step 1). The first week of the thaw, S.30. The players stand on frosted rock at the highland edge and the first thing the game asks of them is to look: the coal sun, the Slagcrown beneath it, the venting fires, a teal hollow below. No prompt appears until every player has looked at the Citadel; anyone who has not is nudged by the line Look west."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The errand",
+   "at": [
+    "z1-1"
+   ],
+   "what": "The lore's prologue, step 2. Gytha Marrin has sent them north for one of the four who came back. Marget Sayle's bothy is under the ledge. With no choices made, the two on the ledge are an old Watch deserter with a glim-marked blade (not Rafe Sedley) and a young causeway carter with a spear and the company's shield."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The way down",
+   "at": [
+    "z1-3",
+    "z1-1"
+   ],
+   "what": "The lore's prologue, step 3. Hoarfrost footing. Cold light beside a lantern, if anyone has the working. One walking bloom in the teal hollow, which the path skirts. It teaches distance and wind, not fighting."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "The asking",
+   "at": [
+    "z1-2"
+   ],
+   "who": [
+    "Marget Sayle"
+   ],
+   "what": "The lore's prologue, step 4. Marget does not want to come. What the players promise her is the first entry in the Account, with a name on it."
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "The carry",
+   "at": [
+    "z1-3",
+    "z1-1"
+   ],
+   "who": [
+    "Marget Sayle"
+   ],
+   "what": "The lore's prologue, step 5. She cannot manage the ledge path. Getting her up it is the first two-person load."
+  },
+  {
+   "id": "T6",
+   "part": "thaw",
+   "title": "The look back",
+   "at": [
+    "z1-1"
+   ],
+   "who": [
+    "Marget Sayle"
+   ],
+   "what": "The lore's prologue, step 6. At the top she turns and looks at the Slagcrown once, and says nothing. The title comes up: THE LONG ACCOUNT. The walk south down the Bell Road, across the fen and down the Salt Trace is the first leg on the Chart."
+  },
+  {
+   "id": "T7",
+   "part": "thaw",
+   "title": "SOUTH",
+   "at": [
+    "coldbarrow-7",
+    "coldbarrow-6"
+   ],
+   "who": [
+    "Oram, the widow"
+   ],
+   "what": "New placement. Carrying Marget south, the company comes down through Coldbarrow, where the last five hold the store, and reads the painted words inside the north gate."
+  }
+ ],
+ "choices": [
+  {
+   "title": "What goes north",
+   "part": "winter",
+   "at": [
+    "coldbarrow-2"
+   ],
+   "sides": [
+    {
+     "choose": "The hoist and chain",
+     "lose": "The iron shutters and the food: the house's windows stay open to the next winter.",
+     "book": true
+    },
+    {
+     "choose": "The shutters, or the food",
+     "lose": "The only tools in the north that could finish the Slagcrown's gate (atlas)."
+    }
+   ]
+  },
+  {
+   "title": "Which three of the six to burn",
+   "part": "winter",
+   "at": [
+    "z1-6"
+   ],
+   "sides": [
+    {
+     "choose": "Burn the three on the path",
+     "lose": "Three of the Company's dead, burned, and most of the torch fuel."
+    },
+    {
+     "choose": "Burn none, and go round",
+     "lose": "Time and the path; blooms turn slowly to sound."
+    }
+   ]
+  },
+  {
+   "title": "What to promise Marget",
+   "part": "thaw",
+   "at": [
+    "z1-2"
+   ],
+   "sides": [
+    {
+     "choose": "Promise what you can keep",
+     "lose": "She may not come."
+    },
+    {
+     "choose": "Promise more",
+     "lose": "It is the first entry in the Account, with a name on it, and the Account is the ending (lore)."
+    }
+   ]
+  },
+  {
+   "title": "The Charter Stones",
+   "part": "both",
+   "at": [
+    "z1-67"
+   ],
+   "sides": [
+    {
+     "choose": "Pay the ninth",
+     "lose": "A ninth of what you carry, taken politely the first time."
+    },
+    {
+     "choose": "Argue the Charter, or go round through the heaps",
+     "lose": "A fight with fourteen, or the pleatbacks' ground."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "The witness",
+   "giver": "Gytha Marrin, at Wexhaven (Z6)",
+   "need": "The lore's own errand: one of the four who came back. Marget wants to say one word to the right people.",
+   "steps": [
+    {
+     "do": "Go down the ramp to the bothy and knock. The door has a bar.",
+     "at": [
+      "z1-3",
+      "z1-2"
+     ],
+     "who": [
+      "Marget Sayle"
+     ]
+    },
+    {
+     "do": "Carry peat up from her bank for the banked fire.",
+     "at": [
+      "site-z1-4-2"
+     ]
+    },
+    {
+     "do": "Get her up the ledge path.",
+     "at": [
+      "z1-1"
+     ]
+    }
+   ],
+   "outcome": "The escort that runs under the whole game: keeping an old woman alive across a hungry world (lore). What she saw is not written, and is not told here.",
+   "reward": "the witness"
+  },
+  {
+   "id": "Q2",
+   "part": "both",
+   "title": "The fallen fourth post",
+   "giver": "Josiah Clegg",
+   "need": "The Charter's Heirs weigh what a company carries on a steelyard at the fallen fourth post and take a ninth. A written copy of the Charter would end the band or crown it.",
+   "steps": [
+    {
+     "do": "Read the first post: a lead seal let into the top, stamped with the Crown's mark.",
+     "at": [
+      "site-z1-59-1"
+     ]
+    },
+    {
+     "do": "Pay, argue on points of law, or show a truer claim.",
+     "at": [
+      "z1-67"
+     ],
+     "who": [
+      "Josiah Clegg",
+      "Hester Gowt"
+     ]
+    },
+    {
+     "do": "See the last post: its face dressed and never cut.",
+     "at": [
+      "site-z1-59-3"
+     ]
+    }
+   ],
+   "outcome": "None of them can read the old chancery hand. What the Charter says about the line is not known (lore).",
+   "reward": "passage, or a ninth kept"
+  },
+  {
+   "id": "Q3",
+   "part": "both",
+   "title": "Sixty brass tags",
+   "giver": "nobody",
+   "need": "Hewers wore numbered brass so that the dead could be written down. A tag lies on a dead hewer in the drifts, and another in a goblin's hoard.",
+   "steps": [
+    {
+     "do": "Take the tag from the dead in the drifts, minding the blooms.",
+     "at": [
+      "z1-17"
+     ]
+    },
+    {
+     "do": "Lift the goblin's flat stone: buttons, a spoon bowl, glass, a brass tag.",
+     "at": [
+      "z1-51"
+     ]
+    }
+   ],
+   "outcome": "The tags are matched to names in the Seam Roll at the Slagcrown (Z7). A tag is a name to carry.",
+   "reward": "none: names"
+  },
+  {
+   "id": "Q4",
+   "part": "both",
+   "title": "Heat-stones on the road",
+   "giver": "nobody",
+   "need": "A Bloomery Company carrier dead at the roadside, his pack of heat-stones still strapped on and long cold.",
+   "steps": [
+    {
+     "do": "Find him on the Greystair road.",
+     "at": [
+      "z1-33"
+     ]
+    },
+    {
+     "do": "Carry the stones on to whoever was waiting for them, or keep them.",
+     "at": [
+      "z1-5"
+     ]
+    }
+   ],
+   "outcome": "The Company sends warmth down the road by hand. Who was waiting is not written; the Watchhouse has no heat-stones left.",
+   "reward": "C3: heat-stones"
+  },
+  {
+   "id": "Q5",
+   "part": "both",
+   "title": "The hewer's lamp",
+   "giver": "nobody",
+   "need": "A bend of the switchbacks heaped with what the Citadel folk let fall walking out in S.1: a cradle, a loom frame, stove plates, a hewer's lamp numbered to the Slagcrown's lamp-room. Goblins pick it over.",
+   "steps": [
+    {
+     "do": "Drive off the goblins with a shout. They come back.",
+     "at": [
+      "z1-42"
+     ]
+    },
+    {
+     "do": "Find the lamp and read its number.",
+     "at": [
+      "site-z1-27-4"
+     ]
+    }
+   ],
+   "outcome": "The lamp's number belongs to someone on the Slagcrown's lamp-room board (Z7).",
+   "reward": "C2: a hewer's lamp; Greystair stove plates"
+  },
+  {
+   "id": "Q6",
+   "part": "both",
+   "title": "The warm skeps",
+   "giver": "nobody",
+   "need": "Straw skeps on stone stools along the warmest turf, set out by Slagcrown households before the Breaking; the bees live in them still.",
+   "steps": [
+    {
+     "do": "Read the house mark cut in each stool.",
+     "at": [
+      "site-z1-8-2"
+     ]
+    },
+    {
+     "do": "Take honey, with smoke, and slowly.",
+     "at": [
+      "z1-8"
+     ]
+    }
+   ],
+   "outcome": "Whose houses the marks were is for the Slagcrown's book.",
+   "reward": "C3: honey and wax"
+  },
+  {
+   "id": "Q7",
+   "part": "both",
+   "title": "The chained pot",
+   "giver": "nobody",
+   "need": "A flat stone over a vent where water boils without a fire, a pot chained to it for whoever comes next, and a hollow below where someone sat down to rest and did not get up.",
+   "steps": [
+    {
+     "do": "Boil water at the stone.",
+     "at": [
+      "site-z1-9-2"
+     ]
+    },
+    {
+     "do": "Hold a taper at knee height before going down to the walker.",
+     "at": [
+      "site-z1-9-3"
+     ]
+    }
+   ],
+   "outcome": "Who the walker was is not written. Still air gathers in hollows on warm ground.",
+   "reward": "none"
+  },
+  {
+   "id": "Q8",
+   "part": "both",
+   "title": "Slag that holds a fire",
+   "giver": "nobody",
+   "need": "A fan of slag at the scarp foot with lumps of slag-iron that still take a fire and hold it. Pleatbacks graze it, and goblins pick it over.",
+   "steps": [
+    {
+     "do": "Douse your fire before the pleatbacks feel it.",
+     "at": [
+      "z1-62"
+     ]
+    },
+    {
+     "do": "Pick slag-iron from the fall, away from where the newest comes down.",
+     "at": [
+      "site-z1-10-3"
+     ]
+    }
+   ],
+   "outcome": "Slag-iron holds heat as nothing else in the north does.",
+   "reward": "C3: slag-iron"
+  },
+  {
+   "id": "Q9",
+   "part": "both",
+   "title": "The Warm Shieling",
+   "giver": "nobody",
+   "need": "A roofless summer hut built over a vent crack, so its hearth never wanted peat. Nobody sleeps there twice: the air goes bad at night.",
+   "steps": [
+    {
+     "do": "Warm yourself by the crack by day.",
+     "at": [
+      "site-z1-18-2"
+     ]
+    },
+    {
+     "do": "Do not sleep on the bench.",
+     "at": [
+      "site-z1-18-3"
+     ]
+    }
+   ],
+   "outcome": "A warm noon, or a bad night.",
+   "reward": "none"
+  },
+  {
+   "id": "Q10",
+   "part": "both",
+   "title": "The felt",
+   "giver": "nobody",
+   "need": "A cairn with a stone wrapped in felt on top: the listeners' sign that the quiet way runs here. Felt under it, left for whoever needs it.",
+   "steps": [
+    {
+     "do": "Take felt to wrap a buckle or a boot.",
+     "at": [
+      "site-z1-22-3"
+     ]
+    }
+   ],
+   "outcome": "The quiet way runs on toward the scarp. Keeping the Quiet on the road is a promise Rafe made to Aud (novel).",
+   "reward": "C3: felt"
+  },
+  {
+   "id": "Q11",
+   "part": "thaw",
+   "title": "Facing downhill",
+   "giver": "nobody",
+   "need": "An ork den in a spoil gully, its one opening facing downhill and away from the Citadels like every den from the Fold to the Slagcrown. Empty this thaw.",
+   "steps": [
+    {
+     "do": "Read the plunder pile: what the pack carried and could not use.",
+     "at": [
+      "site-z1-25-3"
+     ]
+    },
+    {
+     "do": "See the salt-licked stones on the spoil.",
+     "at": [
+      "z1-54"
+     ]
+    }
+   ],
+   "outcome": "What the orks are running from is never answered (the novel's second thread). The den says only which way they were going.",
+   "reward": "none"
+  },
+  {
+   "id": "Q12",
+   "part": "both",
+   "title": "The carrier's horn",
+   "giver": "nobody",
+   "need": "A resting shelf with iron tethering rings, pony bones under two of them, and a carrier's horn on a nail that still sounds.",
+   "steps": [
+    {
+     "do": "Rest on the shelf, out of the wind.",
+     "at": [
+      "site-z1-28-1"
+     ]
+    },
+    {
+     "do": "Blow the horn, or leave it.",
+     "at": [
+      "site-z1-28-3"
+     ]
+    }
+   ],
+   "outcome": "A horn is a sound, and sound is what kills on the high ground.",
+   "reward": "C2: the carrier's horn"
+  },
+  {
+   "id": "Q13",
+   "part": "both",
+   "title": "Wilmot's count",
+   "giver": "nobody",
+   "need": "The shepherd Wilmot's fold, the one place on the edge from which Kell Tor's crag shows; on its gatepost, notches for every day he watched smoke on the crag in S.17.",
+   "steps": [
+    {
+     "do": "Pass the troll on the high ground in silence.",
+     "at": [
+      "z1-37"
+     ]
+    },
+    {
+     "do": "Count the notches.",
+     "at": [
+      "site-z1-39-2"
+     ]
+    },
+    {
+     "do": "Look along the sight line.",
+     "at": [
+      "site-z1-39-3"
+     ]
+    }
+   ],
+   "outcome": "Nobody else saw the smoke (atlas). Kell Tor is never entered: going inside is a ruling for the owner to make first.",
+   "reward": "none"
+  },
+  {
+   "id": "Q14",
+   "part": "both",
+   "title": "The bell on the turf",
+   "giver": "nobody",
+   "need": "The stump of a chapel tower never finished, and beside it a bell on its side under rotten canvas, its tongue wrapped in sacking by someone careful.",
+   "steps": [
+    {
+     "do": "Find the mason's line-pins and plumb bob on the track.",
+     "at": [
+      "site-z1-61-1"
+     ]
+    },
+    {
+     "do": "See the wrapped tongue, and leave it wrapped.",
+     "at": [
+      "site-z1-61-2"
+     ]
+    }
+   ],
+   "outcome": "Who wrapped it is not written. The Dumb Company would want the metal (Z2).",
+   "reward": "none"
+  },
+  {
+   "id": "Q15",
+   "part": "both",
+   "title": "The Hewers' Cross",
+   "giver": "nobody",
+   "need": "A stone cross where the road meets the hewers' old track, with a cold-light mark worn into its face: three short strokes and a ring.",
+   "steps": [
+    {
+     "do": "Look at the cross in poor light.",
+     "at": [
+      "upper-road-2"
+     ]
+    }
+   ],
+   "outcome": "The same mark is on Rafe's sword and the lintels (novel). What it does is the crafts' (C4).",
+   "reward": "none"
+  },
+  {
+   "id": "Q16",
+   "part": "both",
+   "title": "The black tarn",
+   "giver": "nobody",
+   "need": "Still black water that never freezes, and at night small pale lights that drift across it and go out.",
+   "steps": [
+    {
+     "do": "Watch from the road at night.",
+     "at": [
+      "z1-38"
+     ]
+    },
+    {
+     "do": "Stand before the gate: a blank wall of dressed stone.",
+     "at": [
+      "kell-tor-2"
+     ]
+    }
+   ],
+   "outcome": "The lights are most likely marsh gas catching at warm vents (atlas). Kell Tor is not entered.",
+   "reward": "none"
+  },
+  {
+   "id": "Q17",
+   "part": "winter",
+   "title": "The fixed anvil",
+   "giver": "Oram, the widow",
+   "need": "Coldbarrow's smithies keep the fixed anvil, which can be used but not taken, and marked tools in the racks.",
+   "steps": [
+    {
+     "do": "Work at the anvil.",
+     "at": [
+      "coldbarrow-3"
+     ]
+    },
+    {
+     "do": "Read the marks on the tools: the best carry glim-wrights' marks.",
+     "at": [
+      "coldbarrow-3"
+     ]
+    }
+   ],
+   "outcome": "Nobody left alive knows the marks' words (atlas).",
+   "reward": "C2: a marked tool"
+  },
+  {
+   "id": "Q18",
+   "part": "both",
+   "title": "A cache in a cairn",
+   "giver": "nobody",
+   "need": "Road cairns with dry caches under their bottom stones. The custom is to take one thing and leave one.",
+   "steps": [
+    {
+     "do": "Take one thing.",
+     "at": [
+      "z1-29",
+      "z1-57"
+     ]
+    },
+    {
+     "do": "Leave one.",
+     "at": [
+      "z1-29"
+     ]
+    }
+   ],
+   "outcome": "The next walker finds what you left.",
+   "reward": "C3: tinder, a candle, salt"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "Oram, the widow",
+   "part": "both",
+   "at": [
+    "coldbarrow-6"
+   ],
+   "how": "From the fortified store, behind iron shutters. A light here means fuel, not safety.",
+   "stock": [
+    {
+     "what": "Food and oil, for the climb",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "Josiah Clegg",
+   "part": "both",
+   "at": [
+    "z1-67"
+   ],
+   "how": "Not a shop: a toll at the fallen fourth post, weighed on a steelyard.",
+   "stock": [
+    {
+     "what": "Passage over the Charter line",
+     "price": "a ninth of what is carried (lore)"
+    }
+   ]
+  },
+  {
+   "keeper": "Marget Sayle",
+   "part": "thaw",
+   "at": [
+    "z1-2"
+   ],
+   "how": "Nothing is sold. The bothy has lamp oil, her lantern and peat.",
+   "stock": [
+    {
+     "what": "A night by the banked fire",
+     "price": "by her leave"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Marget Sayle"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "Don't.",
+   "when": "the one word she wants to say to the right people"
+  },
+  {
+   "who": [
+    "Marget Sayle"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "You've come a long way to ask an old woman to walk.",
+   "when": "T4"
+  },
+  {
+   "who": [
+    "Marget Sayle"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Bar the door behind you. Then talk.",
+   "when": "at the bothy"
+  },
+  {
+   "who": [
+    "Josiah Clegg"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Clause the first: everything carried up past these stones owes the Lodge a ninth. We are the Lodge's heirs. Clause the second: we are not robbers.",
+   "when": "at the fallen post"
+  },
+  {
+   "who": [
+    "Hester Gowt"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Set it on the hook. I'll weigh it fair. I always weigh it fair.",
+   "when": "at the steelyard"
+  },
+  {
+   "who": [
+    "Oram, the widow"
+   ],
+   "part": "winter",
+   "source": "new",
+   "say": "Five of us. Take what you can carry and close the gate after.",
+   "when": "W23"
+  },
+  {
+   "who": [
+    "Merrick Thwaite"
+   ],
+   "part": "winter",
+   "source": "novel",
+   "say": "Look at that.",
+   "when": "W25, his last spoken words"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "Look west",
+   "part": "thaw",
+   "at": [
+    "z1-1"
+   ],
+   "beats": [
+    "Frosted rock. Two people on a ledge.",
+    "Due west, a day and a half off, the Slagcrown under a coal sun with a red rim.",
+    "Below, the venting fires, and a teal hollow.",
+    "Nothing is asked until both have looked."
+   ]
+  },
+  {
+   "title": "The bothy door",
+   "part": "thaw",
+   "at": [
+    "z1-2"
+   ],
+   "who": [
+    "Marget Sayle"
+   ],
+   "beats": [
+    "Field stone under turf and heather. No chimney: smoke from a hole in the ridge.",
+    "A bar drawn back inside.",
+    "An old woman with a hewer's shoulders gone thin looks at them, then past them at the Slagcrown.",
+    "She lets them in."
+   ]
+  },
+  {
+   "title": "SOUTH",
+   "part": "both",
+   "at": [
+    "coldbarrow-7"
+   ],
+   "beats": [
+    "The north gate, from inside.",
+    "One word painted large on the stone: SOUTH.",
+    "Under the gate, smaller: TAKE NOTHING YOU CANNOT CARRY WHEN THE CART BREAKS.",
+    "The road goes on under it, both ways."
+   ]
+  },
+  {
+   "title": "The primrose",
+   "part": "winter",
+   "at": [
+    "venting-slopes-3"
+   ],
+   "who": [
+    "Merrick Thwaite"
+   ],
+   "beats": [
+    "Green turf in flower on warm ground, and grey everywhere else.",
+    "A big man with a scarf over his mouth bends and picks something small.",
+    "He gives it to the man beside him.",
+    "He says, 'Look at that.' He does not speak again in the book."
+   ]
+  }
+ ]
+}
