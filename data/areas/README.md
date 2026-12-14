@@ -68,6 +68,11 @@ open, a long stair down through black streets, black warehouse ribs on a black s
 masts standing out of grey water at every angle; the dead light-tower's glass catching the dusk. Wind in broken
 chimneys, water in drowned hulls, stone still coming down in the lower city. Old soot above, char and salt below.
 
+**Z8a, Port Sable and the Sable Shore.** A walled port in terraces with white counting-houses on its crown and the
+Limewalks smoking below; black rocks in a grey sea, white with birds and lime, ringed with sealed hulks; a coast
+road past lime-sheds, salt-cod racks and boundary stones. The sea, the chain at dusk, the Exchange's opening bell,
+dead-carts at dawn. Lime everywhere; pitch and sawn oak at Pennick; bread at Wendlemouth in harvest.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
@@ -80,3 +85,4 @@ chimneys, water in drowned hulls, stone still coming down in the lower city. Old
 | Z7 | 81 of 81 | 132 of 132, in 25 plans: `z7-rooms.json` (11 point to the zone sheet). `vault-edge` has no sheets, by rule; the walled galleries and Kell Tor's inside are kept shut |
 | Z5 | 48 of 48 | 66 of 66, in 14 plans: `z5-rooms.json` (4 point to the zone sheet). The Salt Trace's fen stretch is here, because Z5's sheet points to it |
 | Z6 | 50 of 50 | 44 of 44, in 10 plans: `z6-rooms.json` (12 point to the zone sheet). The typical grange-hold plan is here, because Z6's sheet points to it |
+| Z8a | 43 of 43 | 40 of 40, in 10 plans: `z8a-rooms.json` (9 point to the zone sheet). The Bloom Quarter is not entered |

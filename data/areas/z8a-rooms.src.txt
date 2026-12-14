@@ -1,0 +1,43 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# plan room = z8a-N   means: the same place as that one on the zone sheet
+# An empty sound or smell means "as the zone".
+port-sable 1 = z8a-3
+port-sable 2 = z8a-4
+port-sable 3 = z8a-5
+port-sable 4 ~ a great colonnaded hall ~ a thousand voices at the opening bell ~ ~ the floor, where everything on the Round is priced; the north rooms, where a contract is bound ~ the price of ash-paper: about a hundredth of face@10@ask on the floor; Deeps Company shares@12@ask on the floor ~ Lucan Daw, factor of Daw and Sturry@the Exchange@not written ~
+port-sable 5 ~ fortified houses on the crown of the city ~ ~ ~ the public floor: a rail; the private floor, above it; the strongroom: each house has its own ~ ~ notaries, who keep the bound word@the counting-houses@not written; Tamsyn Goss, a notary, about thirty@Port Sable (which house is not written)@not written ~
+port-sable 6 = z8a-8
+port-sable 7 = z8a-9
+port-sable 8 = z8a-2
+lazaret 1 ~ the largest rock, with a stone house, a kiln and a signal mast ~ ~ lime, kiln smoke ~ the keeper's house, with a calendar of scratched days on its door; the lime kiln, which never goes out; the signal mast; the anchorage ~ a clean bill@10@at a price; the keepers' lime@10@ask ~ Bryde Hallam, keeper of the Lazaret Rocks@Keeper's Rock@not written ~
+lazaret 2 ~ hulks moored bow to stern, numbered in lime ~ ~ ~ the gangplanks: the hulks are walked deck to deck; some are open, some sealed ~ what the sealed hulks hold (which is not written)@15@open one ~ ~ hulk-congers, each holding its one dark space, in the sealed hulks@always; walking bloom@not written; hull-seals@always
+lazaret 3 = z8a-30
+lazaret 4 ~ a bare rock with a hulk wedged on its reef ~ ~ ~ none: bare, unvisited ~ a sealed hulk that broke its moorings@10@look at the reef ~ ~
+pennick 1 ~ five slips, each with a hull on it: a keel and ribs on one, planked to the wale on the next, a finished hull on the last with her cradle greased ~ a shipyard's noise ~ pitch, sawn oak ~ the saw-pits, between the slips: one sawyer above the log and one below; the steam chests: long boxes over a boiler, where planks are made to bend; the caulkers' shed: oakum, irons and mallets ~ ship's timber, caulking and canvas@10@by trade; repairs@10@for silver; the Pennick mark, cut in every keel@10@look ~ ~
+pennick 2 ~ square ponds of black water with oak logs floating in chained rafts ~ ~ wet oak ~ the ponds: oak, seasoning in water ~ ~ ~
+pennick 3 ~ a roof on posts a third of a mile long, with rope being walked down it ~ ~ hot tar ~ the wheel house, at the east end: the great wheel that twists the yarn; the tar kettle, half way down, where yarn is drawn through hot tar; the laying end, at the west end, where strands are closed into cable ~ rope, in every weight from line to cable@10@by trade ~ ~
+pennick 4 ~ three stone houses with iron doors, set apart from everything that burns ~ ~ pitch ~ the pitch-houses ~ pitch, in kettles and in casks@10@by trade; sand@10@look ~ ~
+pennick 5 ~ a stone hall with a ship's stern window in its gable ~ ~ ~ the hall: a long table and the master's chair; the mould loft: a bare floor chalked with the full-size lines of the next hull; the mark room: the register, every keel and its mark; Joran Tey's room: a drawing board by the window; Joran Tey would like to meet Wat Hebble, and has heard of the Small Mercy ~ whose keel a mark is@12@read the register of marks ~ Master Shipwright Joran Tey@the guildhall@not written ~
+wendlemouth 1 ~ a stone-walled basin off the west bank, packed with barges gunwale to gunwale ~ ~ ~ the basin: grain barges from the terraces; passage up the river to Saint-Aumere ~ passage up the river@10@ask a bargee ~ bargees from Vauclere@the basin@not written ~
+wendlemouth 2 ~ tall gabled houses on stone legs, each with a hoist beam over the water ~ ~ ~ the hoist loft, under the gable: the beam, the wheel and the trap; the bin floors: bins to the rafters, each under seal; the sack floor, at quay level: scales, sacks and a tally desk ~ grain, the only coin that matters@10@by trade ~ ~ what comes out of the drains@not written
+wendlemouth 3 ~ seven pale arches, the middle one the highest ~ ~ ~ the toll-house, at the west end; the mooring rings in the piers ~ ~ ~
+wendlemouth 4 ~ a paved road on the west bank, the river on one hand ~ ~ ~ the road: inland along the Wendle to Saint-Aumere; the tow-path beside it ~ ~ wains@the road@harvest ~
+wendlemouth 5 ~ a hall of pale stone with a great slate board on its front, where the price is written up ~ ~ ~ the floor: a ring of benches round a brass bushel measure; the sample room: grain in numbered bowls, one from each barge; the reeve's room: a desk, and a window on the river ~ the price of bread for half the Round@10@read the slate board ~ Granary-Reeve Bastien Holm, who sets it@the grain exchange@not written ~
+site-z8a-16 1 ~ a strip of shingle above the tide line ~ ~ ~ the ground ~ ~ ~
+site-z8a-16 2 = z8a-16
+site-z8a-16 3 ~ a stone newer than the rest ~ ~ ~ the latest grave: there is always a new one ~ ~ ~
+site-z8a-17 1 = z8a-17
+site-z8a-17 2 ~ a chalked figure ~ ~ ~ the figure: chalked fresh each morning ~ the day's price of Orlen's ash-paper: a hundredth of face in a good week@10@read it ~ ~
+site-z8a-17 3 ~ the road going on ~ ~ ~ the road: on to the Exchange ~ ~ ~
+site-z8a-35 1 ~ an iron gate with a balance cut over it, both pans level ~ ~ ~ the gate; a box for the warden's fee ~ ~ Enoder Kitto, warden of the Closed Accounts@the Closed Accounts@not written ~
+site-z8a-35 2 ~ hundreds of slabs, each with a name, two columns and a double line under them ~ ~ ~ the slabs ~ that every one balances, and the sums are real: families pay to have them cut true@12@add a slab's columns ~ ~
+site-z8a-35 3 ~ a terrace below the wall where the slabs lie face down ~ ~ ~ the slabs: debtors; the warden will turn a stone over for a company that settles the dead man's debt ~ the columns on a turned slab, with no line drawn under them@12@turn one ~ ~
+site-z8a-37 1 ~ a rutted white road with a tally-hut at its head ~ carts ~ ~ the tally-hut ~ a tally of loads, kept in chalk@10@look in the hut ~ Clemmow Rosevear, quay overseer@the White Pit@not written ~
+site-z8a-37 2 ~ three benches of fresh stone, the face drilled and wedged ~ ~ ~ the benches ~ wedges, feathers and sledge-hammers: northern tools, some with Citadel stamps@12@look at the tools ~ Greys, by the dozen@the pit@not written ~
+site-z8a-37 3 ~ an abandoned face at the pit's far end, out of the overseer's line of sight ~ ~ ~ the old face ~ the hewers' signs for the five Citadels, cut in a row, a full hand high@12@go to the far end; fresh flowers under them@10@look ~ ~
+site-z8a-39 1 ~ a grassed ditch with a path in it, straight over the hills ~ ~ ~ the ditch road ~ hoofprints@10@look ~ Serjeant Petrok Nance and the Compact patrol@riding the ditch@not written ~ the Compact patrol, for anyone crossing the ditch without paper@not written
+site-z8a-39 2 ~ pillars, each with Port Sable's mark on one face and a neighbour quay's on the other ~ ~ ~ the pillars ~ under each mark, the Compact's year the stone was set: the first year of the count@10@read a pillar ~ ~
+site-z8a-39 3 ~ one pillar, with a third mark added on its north face, much newer ~ ~ ~ the pillar ~ that it is the mark of the youngest seat, cut where it has no boundary to mark@15@know the quays' marks; that the older marks beside it have been struck with a hammer@10@look ~ ~
+site-z8a-41 1 ~ a ditch along the camp's seaward side, dug by the city's order ~ ~ ~ the ditch ~ lime, a hand deep, the length of the ditch@10@look ~ ~
+site-z8a-41 2 ~ level platforms the size of a hut, row above row ~ ~ ~ the steps ~ hearth stones@10@look; northern things: a stove-leg, a bell-clapper, a boot-last@12@search the platforms ~ ~
+site-z8a-41 3 ~ squares where the grass is dead in clean-edged shapes ~ ~ ~ the patches: limed graves ~ hand-signs scratched on pebbles, which the Greys turn face down when a quay patrol passes@12@turn the pebbles ~ ~
