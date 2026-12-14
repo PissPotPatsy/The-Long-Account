@@ -1,6 +1,6 @@
 {
  "made": "tools/gen_kinds.js",
- "status": "New to this game, approved by the owner (O39). Numbers are the open rules' (SRD 5.1), written from memory and not yet checked line by line. What the orks fled has no block, by design.",
+ "status": "New to this game, approved by the owner (O39). Numbers are the open rules' (SRD 5.1), checked line by line against two web copies of it (sitting 60); three speeds corrected. What the orks fled has no block, by design.",
  "count": 91,
  "fighting": 46,
  "kinds": [
@@ -506,7 +506,7 @@
     "armour_class": 12,
     "hit_points": 19,
     "hit_dice": "3d10+3",
-    "speed": "20 ft, swim 30 ft",
+    "speed": "20 ft, swim 20 ft",
     "abilities": {
      "str": 15,
      "dex": 10,
@@ -976,7 +976,7 @@
     "armour_class": 11,
     "hit_points": 19,
     "hit_dice": "3d8+6",
-    "speed": "40 ft",
+    "speed": "40 ft, climb 30 ft",
     "abilities": {
      "str": 15,
      "dex": 10,

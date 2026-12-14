@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 // D2. A rules block for every kind in the bestiary and every band, on the open rules' own creatures (SRD 5.1).
 // The world's creatures keep their own looks and ways (lore/bestiary*). The SRD creature named is only the
-// footing for the numbers. The numbers below were written from memory of the SRD 5.1 and are not yet checked
-// line by line against it.
+// footing for the numbers. The numbers below were written from memory of the SRD 5.1 and then checked line by line
+// (sitting 60, 2026-12-14) against two web copies of it (the 5e-bits database and Open5e's wotc-srd): Armour Class,
+// hit points, hit dice, speed, the six abilities, challenge, and every attack's bonus and damage. Three speeds were
+// wrong and are corrected: the Priest 25 ft, the Black bear 40 ft and climb 30 ft, the Crocodile swim 20 ft.
 'use strict';
 const fs = require('fs'), path = require('path');
 const R = path.join(__dirname, '..');
@@ -17,7 +19,7 @@ const B = {
   'Spy': [12, 27, '6d8', '30 ft', 10, 15, 10, 12, 14, 16, '1', 'Two attacks with a shortsword +4, 1d6+2 piercing', 'Cunning action; sneak attack 2d6'],
   'Veteran': [17, 58, '9d8+18', '30 ft', 16, 13, 14, 10, 11, 10, '3', 'Two attacks with a longsword +5, 1d8+3 slashing, and one with a shortsword +5, 1d6+3 piercing', ''],
   'Acolyte': [10, 9, '2d8', '30 ft', 10, 10, 10, 10, 14, 11, '1/4', 'Club +2, 1d4 bludgeoning', 'The open rules\' spells are taken out'],
-  'Priest': [13, 27, '5d8+5', '30 ft', 10, 10, 12, 13, 16, 13, '2', 'Mace +2, 1d6 bludgeoning', 'The open rules\' spells are taken out'],
+  'Priest': [13, 27, '5d8+5', '25 ft', 10, 10, 12, 13, 16, 13, '2', 'Mace +2, 1d6 bludgeoning', 'The open rules\' spells are taken out'],
   'Noble': [15, 9, '2d8', '30 ft', 11, 12, 11, 12, 14, 16, '1/8', 'Rapier +3, 1d8+1 piercing', 'Parry'],
   'Goblin': [15, 7, '2d6', '30 ft', 8, 14, 10, 10, 8, 8, '1/4', 'Scimitar +4, 1d6+2 slashing', 'Nimble escape: Disengage or Hide as a bonus action'],
   'Orc': [13, 15, '2d8+6', '30 ft', 16, 12, 16, 7, 11, 10, '1/2', 'Greataxe +5, 1d12+3 slashing', 'Aggressive: as a bonus action it moves up to its speed toward a foe it can see'],
@@ -33,7 +35,7 @@ const B = {
   'Swarm of poisonous snakes': [14, 36, '8d8', '30 ft, swim 30 ft', 8, 18, 11, 1, 10, 3, '2', 'Bites +6, 2d6 piercing and 4d6 poison (Constitution save DC 10 for half)', 'Swarm'],
   'Wolf': [13, 11, '2d8+2', '40 ft', 12, 15, 12, 3, 12, 6, '1/4', 'Bite +4, 2d4+2 piercing; Strength save DC 11 or knocked prone', 'Keen hearing and smell; pack tactics'],
   'Boar': [11, 11, '2d8+2', '40 ft', 13, 11, 12, 2, 9, 5, '1/4', 'Tusk +3, 1d6+1 slashing', 'Charge: +1d6 and Strength save DC 11 or prone; relentless once a rest'],
-  'Black bear': [11, 19, '3d8+6', '40 ft', 15, 10, 14, 2, 12, 7, '1/2', 'Two attacks: bite +3, 1d6+2 piercing; claws +3, 2d4+2 slashing', 'Keen smell'],
+  'Black bear': [11, 19, '3d8+6', '40 ft, climb 30 ft', 15, 10, 14, 2, 12, 7, '1/2', 'Two attacks: bite +3, 1d6+2 piercing; claws +3, 2d4+2 slashing', 'Keen smell'],
   'Brown bear': [11, 34, '4d10+12', '40 ft, climb 30 ft', 19, 10, 16, 2, 13, 7, '1', 'Two attacks: bite +5, 1d8+4 piercing; claws +5, 2d6+4 slashing', 'Keen smell'],
   'Polar bear': [12, 42, '5d10+15', '40 ft, swim 30 ft', 20, 10, 16, 2, 13, 7, '2', 'Two attacks: bite +7, 1d8+5 piercing; claws +7, 2d6+5 slashing', 'Keen smell'],
   'Goat': [10, 4, '1d8', '40 ft', 12, 10, 11, 2, 10, 5, '0', 'Ram +3, 1d4+1 bludgeoning', 'Charge; sure-footed'],
@@ -53,7 +55,7 @@ const B = {
   'Vulture': [10, 5, '1d8+1', '10 ft, fly 50 ft', 7, 10, 13, 2, 12, 4, '0', 'Beak +2, 1d4 piercing', 'Keen sight and smell; pack tactics'],
   'Lizard': [10, 2, '1d4', '20 ft, climb 20 ft', 2, 11, 10, 1, 8, 3, '0', 'Bite +0, 1 piercing', ''],
   'Giant lizard': [12, 19, '3d10+3', '30 ft, climb 30 ft', 15, 12, 13, 2, 10, 5, '1/4', 'Bite +4, 1d8+2 piercing', ''],
-  'Crocodile': [12, 19, '3d10+3', '20 ft, swim 30 ft', 15, 10, 13, 2, 10, 5, '1/2', 'Bite +4, 1d10+2 piercing, and the bitten is grappled (escape DC 12)', 'Holds its breath 15 minutes'],
+  'Crocodile': [12, 19, '3d10+3', '20 ft, swim 20 ft', 15, 10, 13, 2, 10, 5, '1/2', 'Bite +4, 1d10+2 piercing, and the bitten is grappled (escape DC 12)', 'Holds its breath 15 minutes'],
   'Frog': [11, 1, '1d4-1', '20 ft, swim 20 ft', 1, 13, 8, 1, 8, 3, '0', 'None', ''],
   'Giant toad': [11, 39, '6d10+6', '20 ft, swim 40 ft', 15, 13, 13, 2, 10, 3, '1', 'Bite +4, 1d10+2 piercing and 1d10 poison, and the bitten is grappled (escape DC 13); swallow', ''],
   'Poisonous snake': [13, 2, '1d4', '30 ft, swim 30 ft', 2, 16, 11, 1, 10, 3, '1/8', 'Bite +5, 1 piercing and 2d4 poison (Constitution save DC 10 for half)', ''],
@@ -95,8 +97,8 @@ for (const bd of list) {
 }
 if (bad.length) { console.error(bad.join('\n')); process.exit(1); }
 fs.mkdirSync(path.join(R, 'data/rules'), { recursive: true });
-fs.writeFileSync(path.join(R, 'data/rules/kinds.json'), JSON.stringify({ made: 'tools/gen_kinds.js', status: 'New to this game, approved by the owner (O39). Numbers are the open rules\' (SRD 5.1), written from memory and not yet checked line by line. What the orks fled has no block, by design.', count: kinds.length, fighting: kinds.filter(k => k.fights).length, kinds, bands: bblocks }, null, 1));
-let md = `# Rules blocks for every kind and band\n\nBuilt by \`tools/gen_kinds.js\` from \`kinds.src.txt\` and \`data/bands.json\`. ${kinds.length} kinds (${kinds.filter(k => k.fights).length} that fight, the rest signs and hazards) and ${bblocks.length} bands. The kinds, tiers and counters are the lore's. Each footing is a creature of the open rules (SRD 5.1) used for its numbers only; the creature keeps the bestiary's own look and ways. Numbers were written from memory of the SRD 5.1 and are not yet checked line by line. New to this game, approved by the owner (O39).\n\n**What the orks fled** has no block. That door stays shut.\n\n| Kind | Tier | Size | Footing | AC | HP | Speed | Attacks | What differs | Counter |\n|---|---|---|---|---|---|---|---|---|---|\n`;
+fs.writeFileSync(path.join(R, 'data/rules/kinds.json'), JSON.stringify({ made: 'tools/gen_kinds.js', status: 'New to this game, approved by the owner (O39). Numbers are the open rules\' (SRD 5.1), checked line by line against two web copies of it (sitting 60); three speeds corrected. What the orks fled has no block, by design.', count: kinds.length, fighting: kinds.filter(k => k.fights).length, kinds, bands: bblocks }, null, 1));
+let md = `# Rules blocks for every kind and band\n\nBuilt by \`tools/gen_kinds.js\` from \`kinds.src.txt\` and \`data/bands.json\`. ${kinds.length} kinds (${kinds.filter(k => k.fights).length} that fight, the rest signs and hazards) and ${bblocks.length} bands. The kinds, tiers and counters are the lore's. Each footing is a creature of the open rules (SRD 5.1) used for its numbers only; the creature keeps the bestiary's own look and ways. Numbers are the SRD 5.1\'s, checked line by line against two web copies of it in sitting 60 (Armour Class, hit points, hit dice, speed, abilities, challenge, every attack); three speeds were corrected (the Priest, the Black bear, the Crocodile). New to this game, approved by the owner (O39).\n\n**What the orks fled** has no block. That door stays shut.\n\n| Kind | Tier | Size | Footing | AC | HP | Speed | Attacks | What differs | Counter |\n|---|---|---|---|---|---|---|---|---|---|\n`;
 for (const k of kinds) md += `| ${k.name} | ${k.tier} | ${k.size} | ${k.footing} | ${k.block ? k.block.armour_class : ''} | ${k.block ? k.block.hit_points : ''} | ${k.block ? k.block.speed : ''} | ${k.block && k.fights ? k.block.attacks : 'none'} | ${k.differs} | ${k.counter} |\n`;
 md += `\n## The bands\n\n| Band | Strength | Leader | The data says | Blocks |\n|---|---|---|---|---|\n`;
 for (const b of bblocks) md += `| ${b.name} | ${b.strength} | ${b.leader} | ${b.the_data_says} | ${b.blocks.map(x => `${x.footing.replace('SRD 5.1: ', '')}: AC ${x.armour_class}, HP ${x.hit_points}, ${x.attacks}`).join('<br>')} |\n`;
