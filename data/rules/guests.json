@@ -1,0 +1,22 @@
+{
+  "status": "New, not ruled on. Guests are the people the party sheet says fight beside the party once (claude/held-the-gate-rpg-sheet.md: Lew Ashby in chapter 3, Gil Rudd in 17, Pim Haddow in 21, Perrin Holt in 19, Col Wray in 30, six listeners in 28 and 29). A guest is not ordered: he strikes what is in front of him (game/js/fight.js, guestTurn).",
+  "footing": "SRD 5.1 (CC BY 4.0, see NOTICE.md): the Commoner (Armour Class 10, 4 hit points from 1d8, +2 to hit) for anyone the lore does not make a fighter; the weapon from the SRD weapon table as the catalogue has it.",
+  "guests": {
+    "lew": {
+      "name": "Lew Ashby",
+      "chapter": 3,
+      "beat": "W3",
+      "lore": "Thatcher with the grey cough, first stage, thirty-five; thin and long-armed; keeps three paces from the fire; the refuge's woodaxe on loan (lore/people/the-watchhouse.md). Dies in chapter 3 (N17); the game does not bring him back (docs/STORY-CONSTRAINTS.md).",
+      "hp": 4,
+      "ac": 10,
+      "dex": 10,
+      "atk": 2,
+      "dmg": [1, 6, 0],
+      "weapon": "woodaxe",
+      "blow": "The woodaxe",
+      "cough": 0.05,
+      "challenge": "0",
+      "new": "All of it: the Commoner as his footing, the woodaxe as the SRD handaxe (1d6 slashing), and his cough as a lost turn now and then, as Merrick's is."
+    }
+  }
+}

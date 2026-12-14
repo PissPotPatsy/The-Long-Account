@@ -72,6 +72,7 @@ const BODY = {
   rafe: { s: 1, thigh: 15, shin: 15, torso: 17, neck: 2.2, upper: 10, fore: 9, rT: [5.0, 4.0], rThigh: [3.3, 2.6], rShin: [2.4, 1.8], rArm: [2.3, 1.8], rFore: [1.8, 1.5], head: [3.9, 4.6] },
   merrick: { s: 1.07, thigh: 15.5, shin: 15.5, torso: 18.5, neck: 2, upper: 11, fore: 9.5, rT: [6.6, 5.6], rThigh: [4.0, 3.1], rShin: [2.9, 2.2], rArm: [3.0, 2.3], rFore: [2.3, 1.9], head: [4.3, 4.9] },
   edda: { s: 0.95, thigh: 14, shin: 14, torso: 16.5, neck: 2, upper: 9.5, fore: 8.5, rT: [5.4, 5.0], rThigh: [3.6, 2.8], rShin: [2.6, 2.0], rArm: [2.6, 2.1], rFore: [2.1, 1.7], head: [3.9, 4.5] },
+  lew: { s: 1.03, thigh: 15.5, shin: 15.5, torso: 17, neck: 2.4, upper: 11.6, fore: 10.6, rT: [4.3, 3.5], rThigh: [2.9, 2.2], rShin: [2.1, 1.6], rArm: [2.0, 1.6], rFore: [1.6, 1.3], head: [3.8, 4.6] },      // Lew Ashby: thin and long-armed (the Watchhouse people file)
   goblin: { s: 0.8, thigh: 10.5, shin: 11, torso: 12.5, neck: 1.6, upper: 9.5, fore: 10.5, rT: [3.4, 2.6], rThigh: [2.2, 1.5], rShin: [1.5, 1.1], rArm: [1.45, 1.05], rFore: [1.15, 0.85], head: [3.9, 3.9] },
   ork: { s: 1, thigh: 15, shin: 15, torso: 21, neck: 0.5, upper: 14, fore: 13, rT: [8.2, 6.6], rThigh: [4.8, 3.6], rShin: [3.3, 2.5], rArm: [4.7, 3.6], rFore: [3.7, 3.1], head: [5.2, 5.4] }
 };
@@ -117,6 +118,8 @@ function drawHead(g, B, J, o) {
   for (let y = -ry; y <= (o.long ? 2.2 : 0.2); y++) for (let x = -rx - 0.4; x <= rx; x++) { const inSkull = (x * x) / ((rx + 0.5) * (rx + 0.5)) + (y * y) / ((ry + 0.5) * (ry + 0.5)) <= 1.05; if (inSkull && (y < -ry * 0.42 || x < -rx * 0.25 + y * 0.15)) g.s2(hx + x, hy + y, tone(o.hair, -x / rx * 0.5 - y / ry * 0.7 - 0.2)); }
   for (let i = 0; i < 7; i++) { const a = -rx + 0.6 + i * (rx * 1.5 / 7); g.hair(hx + a, hy - ry + 0.4 + Math.abs(a) * 0.12, hx + a - 1.2, hy - ry + 2.4 + (o.long ? 2 : 0.4), o.hair[i % 2 ? 3 : 0]); }
   if (o.scarf) { g.cap(hx - rx + 0.5, hy + 2.4, 2.3, hx + rx - 0.2, hy + 2.8, 2.2, o.scarf); g.cap(hx - rx, hy + 3, 1.6, hx - rx - 3 - (o.sway || 0), hy + 8, 1.1, darker(o.scarf)); for (let i = 0; i < 5; i++) g.hair(hx - rx + 1 + i * 1.5, hy + 1.4 + (i % 2) * 0.5, hx - rx + 1.6 + i * 1.5, hy + 4.2, o.scarf[i % 2 ? 1 : 3]); }
+  if (o.mouth) { const fx = hx + rx; g.poly([[fx - 3.2, hy + 1.3], [fx + 0.6, hy + 1.1], [fx + 0.4, hy + 3.6], [fx - 1.2, hy + 4.8], [hx - 0.8, hy + 4.4], [hx - 1.2, hy + 1.6]], o.mouth, true); g.hair(fx - 3.2, hy + 1.3, fx + 0.6, hy + 1.1, o.mouth[4]); g.hair(hx - 1.2, hy + 1.6, hx - 2.6, hy + 2.6, o.mouth[1]); g.hair(hx - 2.6, hy + 2.6, hx - 3.4, hy + 4.6, o.mouth[0], true); g.hair(fx - 2.5, hy + 2.6, fx - 0.5, hy + 2.4, o.mouth[1]); }      // a cloth over his mouth, washed daily
+  if (o.thin) { g.hair(hx + rx - 3.5, hy + 0.6, hx + rx - 2.5, hy + 1.6, sk[0]); g.ink(hx + rx - 3, hy - 0.2, sk[0]); }      // the cough has hollowed him under the eye
   if (o.kerchief) { for (let y = -ry - 0.6; y <= 1; y++) for (let x = -rx - 0.8; x <= rx - 1; x++) if ((x * x) / ((rx + 0.9) * (rx + 0.9)) + (y * y) / ((ry + 0.9) * (ry + 0.9)) <= 1.05 && (y < -ry * 0.25 || x < -rx * 0.1)) g.s2(hx + x, hy + y, tone(o.kerchief, -x / rx * 0.5 - y / ry * 0.7)); g.cap(hx - rx - 0.5, hy + 1, 1.3, hx - rx - 2.2, hy + 4.5, 0.8, darker(o.kerchief)); }
 }
 const dirOf = (a, b) => { const dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; return [dx / l, dy / l]; };
@@ -124,11 +127,11 @@ function blade(g, hand, ang, len, w, rmp, guard) { const tip = at(hand, len, ang
 function pole(g, h1, ang, below, above, head) { const b = at(h1, below, ang + Math.PI), t = at(h1, above, ang); g.l2(b[0], b[1], t[0], t[1], R.wood[2], true); g.l2(b[0], b[1], t[0], t[1], R.wood[3]); head(t, ang); }
 
 // The people of a place (new): the same body in four plain dresses, with nothing in the hand.
-let FOLK = null;
+let FOLK = null, BARE = false;
 const FOLKS = () => ({ a: { cloth: R.jack, pants: R.hide, head: { hair: R.hairGrey } }, b: { cloth: R.cloak, pants: R.wool, head: { hair: R.hairDark, kerchief: R.rust, skin: R.skinPale } }, c: { cloth: R.watch, pants: R.cloak, head: { hair: R.hairGrey, stubble: true } }, d: { cloth: R.hide, pants: R.wool, head: { hair: R.hairDark, skin: R.skinPale } } });
 function person(who, p) {
   const W = 96, H = 88, g = new Fine(W, H), B = BODY[who], J = joints(B, p, W, H), sway = (p.hipN || 0) * 3;
-  const cloth = FOLK ? FOLK.cloth : who === 'rafe' ? R.watch : who === 'merrick' ? R.jack : R.wool, pants0 = who === 'rafe' ? R.cloak : who === 'merrick' ? R.hide : R.wool, pants = FOLK ? FOLK.pants : pants0;
+  const cloth = FOLK ? FOLK.cloth : who === 'rafe' ? R.watch : who === 'merrick' ? R.jack : who === 'lew' ? R.hide : R.wool, pants0 = who === 'rafe' ? R.cloak : who === 'merrick' ? R.hide : who === 'lew' ? R.wool : R.wool, pants = FOLK ? FOLK.pants : pants0;
   const up = dirOf(J.pel, J.chest), back = [-up[1] * -1, up[0] * -1];                                             // unit vector toward the figure's back
   // far arm, then anything on the back
   if (who === 'rafe') { const c = [J.chest[0] + back[0] * 3.5, J.chest[1] + back[1] * 3.5 + 6]; g.ell(c[0], c[1], 5.2, 6.4, darker(R.wood)); g.ell(c[0], c[1], 1.6, 1.8, R.iron); }
@@ -149,12 +152,17 @@ function person(who, p) {
     if (who === 'rafe') { g.hair(c[0] - 3, c[1] + 1, a[0] + 4, a[1] - 3, R.leather[2]); g.hair(c[0] - 3, c[1] + 1.5, a[0] + 4, a[1] - 2.5, R.leather[0]); g.hair(c[0] + 1, c[1] - 0.5, c[0] + 3.5, c[1] + 1, R.cloak[4]); g.hair(c[0] - 4, c[1] + 0.5, c[0] - 1, c[1] - 0.5, R.cloak[3]); }
     if (who === 'merrick') for (let i = 0; i < 7; i++) g.hair(a[0] + up[0] * (i * 3) - n[0] * (w - 1), a[1] + up[1] * (i * 3) + 1.5, a[0] + up[0] * (i * 3) + n[0] * (w - 1), a[1] + up[1] * (i * 3) + 1.5, R.jack[i % 2 ? 1 : 3]);
     if ((who === 'edda' && !FOLK)) { g.hair(c[0] + 1.5, c[1] + 5, a[0] + 1.5, a[1] + 12, R.apron[0]); g.hair(c[0] + 4, c[1] + 5.5, a[0] + 4.6, a[1] + 11.5, R.apron[4]); for (let i = 0; i < 6; i++) g.ink(a[0] - 4 + i * 1.8, Math.max(J.N.k[1], J.F.k[1]) + 2, R.wool[i % 2 ? 0 : 4]); } }
-  drawHead(g, B, J, FOLK ? FOLK.head : who === 'rafe' ? { hair: R.hairDark, stubble: true } : who === 'merrick' ? { hair: R.hairGrey, scarf: R.rust, sway } : { hair: R.hairDark, kerchief: R.ochre, skin: R.skinPale });
+  if (who === 'lew') { const c = J.chest, a = J.pel, n = [up[1], -up[0]];      // a reed-cutter's hook on his belt, and the thatching twine coiled at his hip
+    const hk = [belt[0] - B.rT[1] + 0.5, belt[1] + 1]; g.l2(hk[0], hk[1], hk[0] - 0.5, hk[1] + 5, R.wood[1]); g.l2(hk[0] - 0.5, hk[1] + 5, hk[0] + 1.6, hk[1] + 6.4, R.iron[2]); g.ink(hk[0] + 1.6, hk[1] + 6.4, R.steel[3]);
+    g.ell(a[0] + n[0] * 2 + 1.5, a[1] + 2, 1.7, 1.3, R.leather); g.hair(a[0] + 0.5, a[1] + 1.5, a[0] + 3, a[1] + 2.5, R.leather[0]); for (let i = 0; i < 4; i++) g.ink(c[0] - 1 + i * 0.8, c[1] + 6 + i * 2.4, R.hide[i % 2 ? 0 : 4]); }
+  drawHead(g, B, J, FOLK ? FOLK.head : who === 'lew' ? { hair: R.hairDark, skin: R.skinPale, mouth: ramp('#8e897c'), thin: true } : who === 'rafe' ? { hair: R.hairDark, stubble: true } : who === 'merrick' ? { hair: R.hairGrey, scarf: R.rust, sway } : { hair: R.hairDark, kerchief: R.ochre, skin: R.skinPale });
   // the near arm and what it holds
   const hnd = J.aN.hnd, wa = (p.wAng === undefined ? Math.PI * 0.9 : p.wAng) + (J.rot || 0) * -1;
   if (FOLK) drawArm(g, B, J.aN, cloth, false);   // the people of a place carry nothing in the hand
   if (who === 'rafe') { blade(g, hnd, wa, 19, 1.25, R.steel, true); drawArm(g, B, J.aN, cloth, false); }
   if (who === 'merrick') { pole(g, hnd, wa, 15, 31, (t, a) => { const n = [Math.cos(a), -Math.sin(a)], b = at(t, -7, a); g.poly([[b[0], b[1]], [b[0] + n[0] * 4.6, b[1] + n[1] * 4.6], [at(t, -1, a)[0] + n[0] * 3.2, at(t, -1, a)[1] + n[1] * 3.2], [t[0], t[1]]], R.steel, true); const hk = at(t, -4.5, a); g.l2(hk[0] - n[0] * 1, hk[1] - n[1] * 1, hk[0] - n[0] * 3.4, hk[1] - n[1] * 3.4 + 1.4, R.steel[3]); g.l2(t[0], t[1], at(t, 4, a)[0], at(t, 4, a)[1], R.steel[4]); }); drawArm(g, B, J.aN, cloth, false); }
+  if (who === 'lew' && BARE) drawArm(g, B, J.aN, cloth, false);
+  if (who === 'lew' && !BARE) { pole(g, hnd, wa, 4, 21, (t, a) => { const n = [Math.cos(a), -Math.sin(a)], b0 = at(t, -4.5, a), b1 = at(t, 0.5, a); g.poly([[b0[0] - n[0] * 0.8, b0[1] - n[1] * 0.8], [b1[0] - n[0] * 0.8, b1[1] - n[1] * 0.8], [b1[0] + n[0] * 5.2, b1[1] + n[1] * 5.2], [b0[0] + n[0] * 4.4, b0[1] + n[1] * 4.4]], R.iron, true); g.l2(b0[0] + n[0] * 4.6, b0[1] + n[1] * 4.6, b1[0] + n[0] * 5.4, b1[1] + n[1] * 5.4, R.steel[4]); }); drawArm(g, B, J.aN, cloth, false); }      // the refuge's woodaxe, on loan
   if ((who === 'edda' && !FOLK)) { pole(g, hnd, wa, 7, 20, (t, a) => { const n = [Math.cos(a), -Math.sin(a)]; g.cap(t[0] - n[0] * 3.6, t[1] - n[1] * 3.6, 2.5, t[0] + n[0] * 3.6, t[1] + n[1] * 3.6, 2.5, R.iron); }); drawArm(g, B, J.aN, cloth, false); }
   return g;
 }
@@ -198,7 +206,7 @@ const lerp = (a, b, k) => a + (b - a) * k, ease = (k) => k * k * (3 - 2 * k);
 function between(keys, t) { const n = keys.length - 1, f = Math.min(n - 1e-6, Math.max(0, t * n)), i = Math.floor(f), u = f - i, K = (j) => keys[Math.max(0, Math.min(n, j))], a = K(i - 1), b = K(i), c = K(i + 1), d = K(i + 2), o = {}, v = (q, key) => q[key] === undefined ? b[key] : q[key];
   for (const key in b) { const p0 = v(a, key), p1 = b[key], p2 = v(c, key), p3 = v(d, key); o[key] = 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u * u * u); } if (o.fall !== undefined) o.fall = Math.max(0, Math.min(1, o.fall)); return o; }
 const HOLD = {   // how each one carries the weapon at rest: near shoulder, elbow, weapon angle (from straight down, pi is straight up)
-  goblin: { shN: 0.55, elN: 1.05, wAng: 1.75 },
+  goblin: { shN: 0.55, elN: 1.05, wAng: 1.75 }, lew: { shN: 0.3, elN: 1.25, wAng: 3.0 },
   rafe: { shN: 0.15, elN: 0.55, wAng: 2.35 }, merrick: { shN: 0.45, elN: 1.35, wAng: 3.05 }, edda: { shN: 0.5, elN: 2.05, wAng: 3.75 }, ork: { shN: 0.2, elN: 0.5, wAng: 2.6 }
 };
 function stand(who, t, ready) { if (who === 'goblin') { const q = stand('ork', t, ready), h = HOLD.goblin, b = Math.sin(t * Math.PI * 2); return { ...q, hipN: ready ? 0.7 : 0.55, kneeN: ready ? 1.25 : 1.0, hipF: ready ? -0.05 : 0.1, kneeF: ready ? 1.0 : 0.85, lean: (ready ? 0.72 : 0.6) + b * 0.02, head: 0.45, shN: h.shN + (ready ? 0.3 : 0) + b * 0.03, elN: h.elN + (ready ? 0.2 : 0), shF: ready ? 0.6 : 0.35, elF: ready ? 1.3 : 1.0, wAng: h.wAng + (ready ? 0.1 : 0) + b * 0.02 }; }
@@ -214,6 +222,7 @@ function attackPose(who, t) { const r = stand(who, 0, true);
   const K = { rafe: [r, { ...r, hipN: 0.2, kneeN: 0.35, hipF: -0.3, lean: -0.06, shN: -0.75, elN: 1.75, wAng: 1.75 }, { ...r, hipN: 0.95, kneeN: 0.95, hipF: -0.62, kneeF: 0.1, lean: 0.34, shN: 1.42, elN: 0.12, wAng: 1.62, shF: -0.5, elF: 0.4 }, { ...r, hipN: 0.92, kneeN: 0.9, hipF: -0.6, kneeF: 0.1, lean: 0.36, shN: 1.5, elN: 0.05, wAng: 1.6, shF: -0.55, elF: 0.4 }, { ...r, hipN: 0.6, kneeN: 0.65, lean: 0.2, shN: 0.9, elN: 0.6, wAng: 1.9 }, r],
     merrick: [r, { ...r, lean: -0.1, shN: 2.55, elN: 0.5, wAng: 3.6, shF: 2.2, elF: 0.6 }, { ...r, lean: -0.12, shN: 2.75, elN: 0.35, wAng: 3.75, shF: 2.4, elF: 0.5 }, { ...r, hipN: 0.7, kneeN: 0.8, hipF: -0.5, lean: 0.36, shN: 1.25, elN: 0.25, wAng: 1.72, shF: 1.0, elF: 0.6 }, { ...r, hipN: 0.7, kneeN: 0.85, hipF: -0.5, lean: 0.4, shN: 1.05, elN: 0.3, wAng: 1.5, shF: 0.9, elF: 0.6 }, r],
     edda: [r, { ...r, hipN: 0.25, kneeN: 0.4, lean: -0.16, shN: 2.9, elN: 0.7, wAng: 4.35, shF: 2.6, elF: 0.9 }, { ...r, hipN: 0.2, kneeN: 0.35, lean: -0.2, shN: 3.05, elN: 0.6, wAng: 4.55, shF: 2.7, elF: 0.9 }, { ...r, hipN: 0.8, kneeN: 0.95, hipF: -0.5, lean: 0.45, shN: 1.0, elN: 0.2, wAng: 1.35, shF: 0.8, elF: 0.5 }, { ...r, hipN: 0.82, kneeN: 1.05, hipF: -0.5, lean: 0.52, shN: 0.7, elN: 0.2, wAng: 1.05, shF: 0.6, elF: 0.5, crouch: 1 }, r],
+    lew: [r, { ...r, hipN: 0.2, kneeN: 0.35, lean: -0.12, shN: 2.75, elN: 0.55, wAng: 3.9, shF: 2.4, elF: 0.8 }, { ...r, hipN: 0.15, kneeN: 0.3, lean: -0.16, shN: 2.95, elN: 0.45, wAng: 4.2, shF: 2.6, elF: 0.7 }, { ...r, hipN: 0.75, kneeN: 0.9, hipF: -0.5, lean: 0.4, shN: 1.15, elN: 0.2, wAng: 1.45, shF: 0.9, elF: 0.5 }, { ...r, hipN: 0.78, kneeN: 0.95, hipF: -0.5, lean: 0.46, shN: 0.8, elN: 0.25, wAng: 1.1, shF: 0.7, elF: 0.5, crouch: 1 }, r],
     goblin: [r, { ...r, hipN: 0.15, kneeN: 0.9, hipF: -0.2, kneeF: 0.9, lean: 0.55, crouch: 4, shN: 0.0, elN: 1.6, wAng: 2.6, ear: 2 }, { ...r, hipN: 1.05, kneeN: 0.6, hipF: -0.85, kneeF: 0.2, lean: 0.85, crouch: 3, shN: 1.55, elN: 0.05, wAng: 1.55 }, { ...r, hipN: 0.95, kneeN: 0.7, hipF: -0.7, kneeF: 0.3, lean: 0.8, crouch: 3, shN: 1.45, elN: 0.15, wAng: 1.6 }, { ...r, hipN: -0.2, kneeN: 0.6, hipF: -0.6, kneeF: 0.7, lean: 0.4, crouch: 3, shN: 0.4, elN: 1.2, wAng: 2.0 }, r],
     ork: [r, { ...r, lean: 0.2, shN: 2.6, elN: 0.8, wAng: 4.0 }, { ...r, lean: 0.16, shN: 2.8, elN: 0.7, wAng: 4.2 }, { ...r, hipN: 0.8, kneeN: 0.9, hipF: -0.5, lean: 0.62, shN: 1.2, elN: 0.2, wAng: 1.6 }, { ...r, hipN: 0.8, kneeN: 0.95, hipF: -0.5, lean: 0.68, shN: 0.85, elN: 0.2, wAng: 1.15 }, r] };
   return between(K[who], t); }
@@ -344,13 +353,13 @@ const GOBK = (r) => ({ ...r, crouch: 2.5 });
 // one strip per figure. ANIM gives [first frame, count] for each movement.
 export const ANIM = { idle: [0, 16], ready: [16, 16], walk: [32, 22], attack: [54, 20], hurt: [74, 18], fall: [92, 24] }, FRAMES = 116, SHEET_COLS = 16, SHEET_ROWS = 8;
 export function sheet(kind) {
-  const isDog = kind === 'greymaw', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = isOrk ? 224 : 192, fh = isOrk ? 200 : 176;
+  const isDog = kind === 'greymaw', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind === 'lew-bare' ? 'lew' : kind; BARE = kind === 'lew-bare'; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = isOrk ? 224 : 192, fh = isOrk ? 200 : 176;
   const c = document.createElement('canvas'); c.width = fw * SHEET_COLS; c.height = fh * SHEET_ROWS; const ctx = c.getContext('2d');
   const draw = (p) => isDog ? dogFig(p) : isGob ? goblinFig(p) : isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
   const put = (i, p) => { const g = draw(p); g.softOutline(); g.blit(ctx, (i % SHEET_COLS) * fw, Math.floor(i / SHEET_COLS) * fh); };
   for (const [name, [s, n]] of Object.entries(ANIM)) for (let i = 0; i < n; i++) { const t = name === 'idle' || name === 'ready' || name === 'walk' ? i / n : i / (n - 1);
     put(s + i, isDog ? (name === 'idle' ? dogStand(t, false) : name === 'ready' ? dogStand(t, true) : name === 'walk' ? dogWalk(t) : name === 'attack' ? dogAttack(t) : name === 'hurt' ? dogHurt(t) : dogFall(t)) : name === 'idle' ? stand(who, t, false) : name === 'ready' ? stand(who, t, true) : name === 'walk' ? walkPose(who, t) : name === 'attack' ? attackPose(who, t) : name === 'hurt' ? hurtPose(who, t) : fallPose(who, t)); }
-  FOLK = null; return { canvas: c, fw, fh, n: FRAMES };
+  FOLK = null; BARE = false; return { canvas: c, fw, fh, n: FRAMES };
 }
 
 export function reedTuft(seed) {
