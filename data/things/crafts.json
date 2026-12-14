@@ -1,0 +1,205 @@
+{
+ "made": "tools/gen_crafts.js",
+ "status": "The workings, the marks and what each does in play are the lore's (the-round-and-the-long-account.md, O4). Their turns, distances and costs in the open rules' terms are new, not ruled on. The lore's figures were written for a game played in real time; here they are turned into rounds and feet.",
+ "rules_of_all": [
+  {
+   "rule": "Spoken, so heard.",
+   "lore": "Every working is spoken aloud, so it can be heard.",
+   "in_play": "A working cannot be done by someone who cannot speak: gagged, silenced, mouth blistered by a clamp-newt, or at the silent stage of ash-lung. Each has a distance it is heard at. In a Dead Calm that distance is ten times as far."
+  },
+  {
+   "rule": "It chills.",
+   "lore": "Every working takes warmth from the one who speaks it, which the fen calls the chill.",
+   "in_play": "The cost is paid in hit dice. A speaker with none left takes one level of exhaustion instead. Hit dice spent on a working come back as any others do."
+  },
+  {
+   "rule": "It takes the off hand.",
+   "lore": "A working is a third thing the left hand can hold, after the lantern and the shield.",
+   "in_play": "While a working is held, that hand holds no shield and no light."
+  },
+  {
+   "rule": "Two at most.",
+   "lore": "A person knows two at most. They are learned from people met on the road, never from levels.",
+   "in_play": "Learning one takes a long rest with a person who has it and is willing."
+  },
+  {
+   "rule": "No one is chosen.",
+   "lore": "A working is learned the way a knot is.",
+   "in_play": "No class, background or birth is needed, and none gives one beyond the starting ones the lore names."
+  },
+  {
+   "rule": "Beasts never.",
+   "lore": "Only people work them (O1).",
+   "in_play": "No beast speaks a working, resists one by craft, or carries a mark."
+  }
+ ],
+ "what_no_working_does": [
+  "Deal damage at range.",
+  "Heal a wound.",
+  "Feed anyone, or make fuel.",
+  "Clear a lung of ash.",
+  "Raise the dead, or speak with them.",
+  "Show the future. There is still no prophecy.",
+  "Say who made the Vaults, what the orks fled, or why the Unnamed rise."
+ ],
+ "workings": [
+  {
+   "name": "Cold light",
+   "kept_by": "Hewers",
+   "lore": "A pale blue light in the hand, with no flame. It was made for bad air, where a lamp kills the crew.",
+   "time": "one action to raise; held as long as the speaker wills",
+   "does": "Dim light for 20 feet. No warmth. It does not burn spores as a torch does, and it does not light bad air.",
+   "heard_at_feet": 10,
+   "cost": "One hit die to raise. While it is held, a short rest gives the speaker no hit dice back.",
+   "starts_with": "the hewer's grandchild",
+   "faiths": "Sephar forbids it, as light that nobody repaid: seen there, it lowers the company's standing.",
+   "not_known": "Since S.0, cold light in the north burns bluer and lasts longer than the old hewers remember. At the wall in the White Deeps it gutters. Nobody can say why."
+  },
+  {
+   "name": "Staunch",
+   "kept_by": "Fen healers",
+   "lore": "Stops a wound bleeding. It does not close the wound.",
+   "time": "one action, at arm's length (5 feet)",
+   "does": "A person at 0 hit points becomes stable. A bleeding wound stops. No hit points are regained.",
+   "heard_at_feet": 20,
+   "cost": "One hit die, and the speaker cannot Dash until the next long rest.",
+   "starts_with": "the fen healer"
+  },
+  {
+   "name": "The stilling",
+   "kept_by": "Bell-tenders",
+   "lore": "Shuts sound inside a small space for a few breaths.",
+   "time": "one action; lasts two rounds",
+   "does": "Noise made within 10 feet of the speaker carries half as far. Stealth tests that turn on sound are made with advantage by those inside.",
+   "heard_at_feet": 5,
+   "cost": "Two hit dice."
+  },
+  {
+   "name": "Kindle",
+   "kept_by": "Sephar's register-priests",
+   "lore": "Lights tinder, wet or dry, with a crack like a snapped board.",
+   "time": "one action, touch",
+   "does": "Lights a torch, a pyre, a hearth or a kiln in any weather. It harms nothing: it lights only what was laid to burn.",
+   "heard_at_feet": 40,
+   "cost": "Nothing the first time after a rest. One hit die each time after that.",
+   "starts_with": "the register novice of Qesh",
+   "faiths": "Used openly, it raises the company's standing with Sephar."
+  },
+  {
+   "name": "The ward",
+   "kept_by": "Hedge-priests",
+   "lore": "A line spoken over salt across a doorway. Beasts will not cross it for a while. People can.",
+   "time": "one minute, at a doorway no wider than 10 feet",
+   "does": "For two minutes no beast crosses the line. A beast already inside is not held. People cross freely.",
+   "heard_at_feet": 25,
+   "cost": "One measure of salt, and one hit die.",
+   "starts_with": "the hedge-priest"
+  },
+  {
+   "name": "The naming",
+   "kept_by": "The Keeping",
+   "lore": "Lays an Unnamed to rest. Why a name works stays unsettled.",
+   "time": "two rounds on the knees, within 15 feet",
+   "does": "Said with its true name, an Unnamed lies down and is only a body. Said with the wrong name, nothing. While kneeling the speaker is as one prone.",
+   "heard_at_feet": 15,
+   "cost": "One hit die, and the time on your knees.",
+   "starts_with": "the hedge-priest",
+   "not_known": "Why a name works. The lore draws no link between naming and why the Unnamed rise, and neither does this."
+  },
+  {
+   "name": "Wind-knot",
+   "kept_by": "Skerry boat-wives",
+   "lore": "A knotted cord that holds one breath of wind until it is untied.",
+   "time": "tied at a hearth over a long rest; untied as a bonus action",
+   "does": "Untied, it clears a spore cloud within 20 feet, or saves a day on one sea leg. Used once.",
+   "heard_at_feet": 0,
+   "cost": "A day's work: the one who ties it gains no hit dice back from that long rest.",
+   "starts_with": "the runaway oil-bond"
+  },
+  {
+   "name": "The bound word",
+   "kept_by": "The Tally's notaries",
+   "lore": "Seals a promise so that both parties feel it break.",
+   "time": "one minute, both parties present and willing",
+   "does": "The promise is entered in the Account as bound. If it is broken, the other party knows at once, wherever they are.",
+   "heard_at_feet": 15,
+   "cost": "One hit die, and the promise can never quietly lapse.",
+   "starts_with": "the tallier's clerk",
+   "faiths": "The Tally licenses the bound word and taxes it. An unlicensed one lowers standing with the Tally."
+  }
+ ],
+ "marks": {
+  "rules": [
+   "Only slag-iron blades take a mark, and one blade takes one mark (lore).",
+   "A mark holds for one landing. It is renewed at the hearth fire by someone who knows its word (lore).",
+   "A mark cut by a Dunmarrow smith. No slag-iron has been forged since the Citadels fell, so every marked blade is an heirloom, and nobody alive cuts a new mark (lore)."
+  ],
+  "list": [
+   {
+    "name": "Glim",
+    "lore": "Gives cold light along its length.",
+    "does": "Drawn, the blade sheds dim light for 10 feet.",
+    "the_catch": "You are lit whenever it is drawn: no hiding with it in hand."
+   },
+   {
+    "name": "Keen",
+    "lore": "Bites through mail and hide.",
+    "does": "Attacks with it treat the target's Armour Class as one lower, two lower against a beast's natural hide.",
+    "the_catch": "The blade wears twice as fast."
+   },
+   {
+    "name": "Rime",
+    "lore": "Chills what it wounds, and slows it.",
+    "does": "A beast it wounds has its speed cut by 10 feet until the end of its next turn.",
+    "the_catch": "The wielder gets one hit die fewer back from the next rest."
+   },
+   {
+    "name": "Ember",
+    "lore": "Stays forge-hot: it sears a wound shut and burns spores at a touch.",
+    "does": "As an action it sears a bleeding person stable. It burns a spore cloud it is swung through. It sheds orange dim light for 5 feet.",
+    "the_catch": "It cannot be sheathed for a minute after it is drawn."
+   },
+   {
+    "name": "Dull-voice",
+    "lore": "Rings softly, so a clang carries half as far.",
+    "does": "Fighting with it is heard at half the distance.",
+    "the_catch": "On a roll of 1 to hit, the blade lodges and takes an action to free."
+   }
+  ]
+ },
+ "the_old_crafts": {
+  "says": "The Old Crafts are the dead trades' work: made by trades that died with the Citadels in S.1 and S.2, still acting in places, always failing somewhere, never to be made again (the atlas, confirmed by the owner 2026-11-14). A living hewer can make cold light; nobody alive can hold a roof. So these are rules of places, not things a party member learns.",
+  "list": [
+   {
+    "name": "Holding",
+    "trade": "the Hewers' Lodge",
+    "in_play": "A held roof does not fall. Where the Holding is failing, the place says so on its sheet, and a collapse is a matter of time and weight."
+   },
+   {
+    "name": "Carrying",
+    "trade": "the bell-founders of Hob's Height",
+    "in_play": "A carrying bell's sound goes further than a bell's should, tower to tower. A wether bell from Hob's Height brings a flock home through fog (what drovers say)."
+   },
+   {
+    "name": "Marking",
+    "trade": "the Citadels' smiths",
+    "in_play": "The five marks above. Kept up, never cut new."
+   },
+   {
+    "name": "Keeping a threshold",
+    "trade": "namers, warders, fen healers",
+    "in_play": "No beast crosses a kept threshold. A long rest needs one. A threshold can be renewed by someone who has its words, and cannot be made where there was none."
+   },
+   {
+    "name": "Staking",
+    "trade": "the stake-hands of Stakeby",
+    "in_play": "A staked way holds firm through the mere. Where stakes are missing the way is not."
+   },
+   {
+    "name": "The Older Work",
+    "trade": "not a craft",
+    "in_play": "The fitted stone. It is never explained and has no rule."
+   }
+  ]
+ }
+}

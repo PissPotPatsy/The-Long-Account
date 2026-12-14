@@ -1,0 +1,2487 @@
+{
+ "made": "tools/gen_named.js",
+ "status": "Gathered from the accepted area sheets and named. The sheet's words are the sheet's; each name and rule is new, not ruled on.",
+ "count": 155,
+ "things": [
+  {
+   "id": "n-001",
+   "name": "The Tower's Log of Kell Tor",
+   "kind": "text",
+   "place": "kell-tor-8",
+   "place_name": "The beacon tower",
+   "zone": "z1",
+   "the_sheet_says": "the tower's log and its last three entries",
+   "found": {
+    "dc": 5,
+    "how": "on its shelf"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-002",
+   "name": "Wymark Ley's Last Record",
+   "kind": "text",
+   "place": "kell-tor-13",
+   "place_name": "The clerk’s desk",
+   "zone": "z1",
+   "the_sheet_says": "Wymark Ley's last record",
+   "found": {
+    "dc": 5,
+    "how": "on the desk"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-003",
+   "name": "The Staff at the Mark",
+   "kind": "relic",
+   "place": "kell-tor-16",
+   "place_name": "The Ninth Stair",
+   "zone": "z1",
+   "the_sheet_says": "the Staff, cut in spans and fingers, the water at the Mark",
+   "found": {
+    "dc": 5,
+    "how": "plain to see"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-004",
+   "name": "The Numbered Lamp",
+   "kind": "light",
+   "place": "site-z1-27-1",
+   "place_name": "The bend",
+   "zone": "z1",
+   "the_sheet_says": "a hewer's lamp with its number",
+   "found": {
+    "dc": 12,
+    "how": "in the heap"
+   },
+   "rule": "A light. Same rule as Crown-issue oil lamp (k-watch-lamp).",
+   "row": "k-watch-lamp",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-005",
+   "name": "The Lamp-Room's Lamp",
+   "kind": "light",
+   "place": "site-z1-27-4",
+   "place_name": "The hewer’s lamp",
+   "zone": "z1",
+   "the_sheet_says": "a hewer's lamp, numbered to the Slagcrown's lamp-room",
+   "found": {
+    "dc": 12,
+    "how": "in the heap"
+   },
+   "rule": "A light. Same rule as Crown-issue oil lamp (k-watch-lamp).",
+   "row": "k-watch-lamp",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-006",
+   "name": "The Carrier's Horn on the Nail",
+   "kind": "tool",
+   "place": "site-z1-28-1",
+   "place_name": "The shelf",
+   "zone": "z1",
+   "the_sheet_says": "a carrier's horn on a nail",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A tool. Same rule as Fen whistle (k-fen-whistle).",
+   "row": "k-fen-whistle",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-007",
+   "name": "The Crown's Lead Seal",
+   "kind": "relic",
+   "place": "site-z1-59-1",
+   "place_name": "The first post",
+   "zone": "z1",
+   "the_sheet_says": "a lead seal let into the top, stamped with the Crown's mark",
+   "found": {
+    "dc": 12,
+    "how": "look at the top"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-008",
+   "name": "The Mason's Line-Pins and Plumb",
+   "kind": "tool",
+   "place": "site-z1-61-1",
+   "place_name": "The masons' track",
+   "zone": "z1",
+   "the_sheet_says": "a mason's line-pins and a plumb bob in a rotted bag",
+   "found": {
+    "dc": 12,
+    "how": "by the blocks"
+   },
+   "rule": "A tool. Same rule as Bell Road mason's tools (k-bell-mason).",
+   "row": "k-bell-mason",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-009",
+   "name": "The Hewer's Spare Boots",
+   "kind": "garment",
+   "place": "z1-41",
+   "place_name": "A hewer's spare boots set side by side on a wall",
+   "zone": "z1",
+   "the_sheet_says": "a hewer's spare boots",
+   "found": {
+    "dc": 10,
+    "how": "the wall"
+   },
+   "rule": "A garment. Same rule as Citadel boots (g-citadel-boots).",
+   "row": "g-citadel-boots",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-010",
+   "name": "The Prospectors' Names",
+   "kind": "text",
+   "place": "hanging-tarns-1",
+   "place_name": "The valley mouth",
+   "zone": "z10",
+   "the_sheet_says": "the prospectors' names, cut on the wall's inner face",
+   "found": {
+    "dc": 10,
+    "how": "read the inner face"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-011",
+   "name": "The Map of the Long Marrow's Trails",
+   "kind": "text",
+   "place": "the-kettle-3",
+   "place_name": "The prospectors’ huts",
+   "zone": "z11",
+   "the_sheet_says": "a map of the Long Marrow's trails",
+   "found": {
+    "dc": 12,
+    "how": "in the largest hut"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-012",
+   "name": "The Kettle Assay Scales",
+   "kind": "tool",
+   "place": "the-kettle-3",
+   "place_name": "The prospectors’ huts",
+   "zone": "z11",
+   "the_sheet_says": "a set of assay scales",
+   "found": {
+    "dc": 12,
+    "how": "in the largest hut"
+   },
+   "rule": "A tool. Same rule as Halsing salt scale (k-halsing-scale).",
+   "row": "k-halsing-scale",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-013",
+   "name": "The Toll-House's Last Ledger",
+   "kind": "text",
+   "place": "marrow-passes-1",
+   "place_name": "The Lower Gate",
+   "zone": "z12",
+   "the_sheet_says": "the toll-house's last ledger",
+   "found": {
+    "dc": 15,
+    "how": "it is in the pack's den"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-014",
+   "name": "The Carter's Strongbox of S.5",
+   "kind": "treasure",
+   "place": "marrow-passes-2",
+   "place_name": "The Climb",
+   "zone": "z12",
+   "the_sheet_says": "a carter's strongbox from S.5",
+   "found": {
+    "dc": 12,
+    "how": "search the ditches"
+   },
+   "rule": "Weight and worth. Its price is not set.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-015",
+   "name": "The Stake Cut WIDER",
+   "kind": "text",
+   "place": "site-z12-25-3",
+   "place_name": "The depth",
+   "zone": "z12",
+   "the_sheet_says": "the stake, cut with a date and one word: WIDER",
+   "found": {
+    "dc": 12,
+    "how": "read the stake"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-016",
+   "name": "The Crate of Dunmarrow Blades in Grease",
+   "kind": "treasure",
+   "place": "site-z12-32-2",
+   "place_name": "The cave",
+   "zone": "z12",
+   "the_sheet_says": "bales: Weald pitch, charcoal, a crate of Dunmarrow blades in grease",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "Weight and worth. Its price is not set.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-017",
+   "name": "The Storm House Rule",
+   "kind": "text",
+   "place": "site-z12-22-1",
+   "place_name": "The low door",
+   "zone": "z12",
+   "the_sheet_says": "the rule, cut over the door: BURN WHAT YOU NEED. LEAVE WHAT YOU CAN.",
+   "found": {
+    "dc": 10,
+    "how": "read it"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-018",
+   "name": "The Dropped Shoe-Nail Box",
+   "kind": "tool",
+   "place": "site-z12-30-1",
+   "place_name": "The spur path",
+   "zone": "z12",
+   "the_sheet_says": "a dropped shoe-nail box",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-019",
+   "name": "The West Watch Horn",
+   "kind": "tool",
+   "place": "site-z12-28-1",
+   "place_name": "The ridge path",
+   "zone": "z12",
+   "the_sheet_says": "a scouts' cache: dried meat, a horn",
+   "found": {
+    "dc": 12,
+    "how": "search by the stakes"
+   },
+   "rule": "A tool. Same rule as Weald whistle (k-weald-whistle).",
+   "row": "k-weald-whistle",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-020",
+   "name": "The Slate with a Bearing",
+   "kind": "text",
+   "place": "z12-20",
+   "place_name": "A prospectors' cairn with a cache under it",
+   "zone": "z12",
+   "the_sheet_says": "a slate with a bearing",
+   "found": {
+    "dc": 12,
+    "how": "under the cairn"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-021",
+   "name": "The Moot's Copies of the Posts",
+   "kind": "text",
+   "place": "weald-4",
+   "place_name": "The Moot-ground",
+   "zone": "z13",
+   "the_sheet_says": "a copy of every steading's post",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-022",
+   "name": "The Child's Last Name",
+   "kind": "text",
+   "place": "site-z13-21-3",
+   "place_name": "The post",
+   "zone": "z13",
+   "the_sheet_says": "the last name, cut in a child's letters",
+   "found": {
+    "dc": 10,
+    "how": "read it"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-023",
+   "name": "The Best Carver's Tools in the Weald",
+   "kind": "tool",
+   "place": "site-z13-31-2",
+   "place_name": "The hut",
+   "zone": "z13",
+   "the_sheet_says": "a carver's tools, the best in the Weald",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A tool. Same rule as Weald carver's tools (k-weald-carver).",
+   "row": "k-weald-carver",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-024",
+   "name": "The Hand-High Name-Post",
+   "kind": "relic",
+   "place": "site-z13-31-3",
+   "place_name": "The block",
+   "zone": "z13",
+   "the_sheet_says": "that it is a name-post, a hand high, with one name on it",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-025",
+   "name": "The Fire-Break Drag-Chain",
+   "kind": "tool",
+   "place": "site-z13-29-1",
+   "place_name": "The south end",
+   "zone": "z13",
+   "the_sheet_says": "axes, wedges and a drag-chain",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A tool. Same rule as Grange-hold chain, ten feet (k-downs-chain).",
+   "row": "k-downs-chain",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-026",
+   "name": "The Greased Axe-Head",
+   "kind": "weapon",
+   "place": "z13-25",
+   "place_name": "A cairn of cut logs with a cache",
+   "zone": "z13",
+   "the_sheet_says": "an axe-head in grease",
+   "found": {
+    "dc": 12,
+    "how": "inside the stack"
+   },
+   "rule": "A weapon. Same rule as Weald felling axe (w-weald-battleaxe).",
+   "row": "w-weald-battleaxe",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-027",
+   "name": "The Bear Skull That Faces Inland",
+   "kind": "relic",
+   "place": "site-z14-15-3",
+   "place_name": "The seaward frame",
+   "zone": "z14",
+   "the_sheet_says": "that one skull is not a seal's: it is a hoar-bear's, and it faces inland",
+   "found": {
+    "dc": 12,
+    "how": "look along the skulls"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-028",
+   "name": "The Bone Harness Bells",
+   "kind": "relic",
+   "place": "site-z14-18-2",
+   "place_name": "The bones",
+   "zone": "z14",
+   "the_sheet_says": "harness bells of bone on some of the skulls",
+   "found": {
+    "dc": 12,
+    "how": "look among the skulls"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-029",
+   "name": "The Winter Hut's Door-Post Calendar",
+   "kind": "text",
+   "place": "site-z14-27-2",
+   "place_name": "The hut",
+   "zone": "z14",
+   "the_sheet_says": "a calendar cut on the door post",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-030",
+   "name": "The Net-Mother's Lines and Bone Hooks",
+   "kind": "tool",
+   "place": "site-z14-29-1",
+   "place_name": "The windbreaks",
+   "zone": "z14",
+   "the_sheet_says": "lines of sinew and bone hooks",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A tool. Same rule as Hoarfolk lines and hooks (k-hoar-fishing).",
+   "row": "k-hoar-fishing",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-031",
+   "name": "The Carved Antler of the Cairns",
+   "kind": "relic",
+   "place": "z14-2",
+   "place_name": "The Hoarfolk cairns, a carved antler on each",
+   "zone": "z14",
+   "the_sheet_says": "a Hoarfolk carved antler, which the ice-walkers will want back",
+   "found": {
+    "dc": 10,
+    "how": "on a cairn"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-032",
+   "name": "The Cached Seal-Oil Lamp",
+   "kind": "light",
+   "place": "z14-26",
+   "place_name": "A cache under a boulder",
+   "zone": "z14",
+   "the_sheet_says": "a seal-oil lamp",
+   "found": {
+    "dc": 12,
+    "how": "under the boulder's lee"
+   },
+   "rule": "A light. Same rule as Hoarfolk oil lamp (k-hoar-lamp).",
+   "row": "k-hoar-lamp",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-033",
+   "name": "The Bone Needle-Case",
+   "kind": "neckwear",
+   "place": "z14-26",
+   "place_name": "A cache under a boulder",
+   "zone": "z14",
+   "the_sheet_says": "a bone needle-case",
+   "found": {
+    "dc": 12,
+    "how": "under the boulder's lee"
+   },
+   "rule": "Neckwear. Same rule as Hoarfolk needle-case on a cord (t-hoar-cord).",
+   "row": "t-hoar-cord",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-034",
+   "name": "The Lime-Burner's Long Rake",
+   "kind": "tool",
+   "place": "split-kiln-2",
+   "place_name": "The working kiln",
+   "zone": "z2",
+   "the_sheet_says": "a lime-burner's long rake",
+   "found": {
+    "dc": 10,
+    "how": "by the firemouth"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-035",
+   "name": "The Dead Man's Draw-Hook and Gauntlets",
+   "kind": "tool",
+   "place": "split-kiln-3",
+   "place_name": "The split kiln",
+   "zone": "z2",
+   "the_sheet_says": "the dead man's tools, a draw-hook and a pair of leather gauntlets, which nobody here will touch",
+   "found": {
+    "dc": 10,
+    "how": "inside the crack"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-036",
+   "name": "The Dam-Warden's Book",
+   "kind": "text",
+   "place": "hollowmere-dam-3",
+   "place_name": "The warden’s house",
+   "zone": "z2",
+   "the_sheet_says": "the warden's book, which says when to open",
+   "found": {
+    "dc": 12,
+    "how": "ask the warden"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-037",
+   "name": "The Drowned Church's Plate",
+   "kind": "treasure",
+   "place": "hollowmere-dam-5",
+   "place_name": "The drowned village of Hollow",
+   "zone": "z2",
+   "the_sheet_says": "the drowned church's plate",
+   "found": {
+    "dc": 18,
+    "how": "only by diving"
+   },
+   "rule": "Weight and worth. Its price is not set.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-038",
+   "name": "The Drover's Pack of S.1",
+   "kind": "tool",
+   "place": "spiral-fold-3",
+   "place_name": "The lambing pens",
+   "zone": "z2",
+   "the_sheet_says": "a drover's pack left in S.1: shears and a tally-stick",
+   "found": {
+    "dc": 12,
+    "how": "the third pen"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-039",
+   "name": "The Wether Bell of Hob's Height",
+   "kind": "tool",
+   "place": "spiral-fold-4",
+   "place_name": "The centre",
+   "zone": "z2",
+   "the_sheet_says": "a wether bell cast at Hob's Height, which Aveline will trade for a ring-stone mark recut",
+   "found": {
+    "dc": 12,
+    "how": "ask her"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-040",
+   "name": "The Collar with No Bell",
+   "kind": "relic",
+   "place": "site-z2-5-3",
+   "place_name": "The collar",
+   "zone": "z2",
+   "the_sheet_says": "a bell-wether's collar with no bell on it",
+   "found": {
+    "dc": 12,
+    "how": "among the bones"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-041",
+   "name": "The Gardener's Barrow",
+   "kind": "tool",
+   "place": "site-z2-69-1",
+   "place_name": "The dead beeches",
+   "zone": "z2",
+   "the_sheet_says": "a gardener's barrow",
+   "found": {
+    "dc": 10,
+    "how": "among the trees"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-042",
+   "name": "The Child's Shoe in the Silt",
+   "kind": "relic",
+   "place": "site-z2-71-1",
+   "place_name": "The dry leat",
+   "zone": "z2",
+   "the_sheet_says": "silt, and a child's shoe",
+   "found": {
+    "dc": 12,
+    "how": "the channel's bed"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-043",
+   "name": "The Burner's Rake and Turf Spade",
+   "kind": "tool",
+   "place": "charcoal-lodge-2",
+   "place_name": "The burning floors",
+   "zone": "z2",
+   "the_sheet_says": "a burner's long-handled rake and turf spade",
+   "found": {
+    "dc": 10,
+    "how": "by a floor"
+   },
+   "rule": "A tool. Same rule as Weald shovel (k-weald-shovel).",
+   "row": "k-weald-shovel",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-044",
+   "name": "The Chapel's Cup and Paten",
+   "kind": "treasure",
+   "place": "bell-tender-1",
+   "place_name": "The collapsed chapel",
+   "zone": "z2",
+   "the_sheet_says": "the chapel's altar plate, a silver cup and paten",
+   "found": {
+    "dc": 18,
+    "how": "under the fall, if anyone digs"
+   },
+   "rule": "Weight and worth. Its price is not set.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-045",
+   "name": "Old Edrin's Bell-Tongue Felt",
+   "kind": "material",
+   "place": "bell-tender-2",
+   "place_name": "The bell frame",
+   "zone": "z2",
+   "the_sheet_says": "Bell-Tongue Felt",
+   "found": {
+    "dc": 10,
+    "how": "on the tongue"
+   },
+   "rule": "Material for making. Same rule as Bell-Tongue Felt (lore-23).",
+   "row": "lore-23",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-046",
+   "name": "His Father's Stroke-Book",
+   "kind": "text",
+   "place": "bell-tender-3",
+   "place_name": "The warm room",
+   "zone": "z2",
+   "the_sheet_says": "his father's stroke-book",
+   "found": {
+    "dc": 12,
+    "how": "ask him"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-047",
+   "name": "The Watch Targe with a Name Burned In",
+   "kind": "shield",
+   "place": "bent-span-6",
+   "place_name": "The fallen tree and the moving bank",
+   "zone": "z2",
+   "the_sheet_says": "driftwood: a cart wheel, a coffin lid, a Watch targe with a name burned in it",
+   "found": {
+    "dc": 12,
+    "how": "search the catch"
+   },
+   "rule": "A shield. Same rule as Crown-issue targe (a-watch-shield).",
+   "row": "a-watch-shield",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-048",
+   "name": "The Coffin Lid in the Driftwood",
+   "kind": "relic",
+   "place": "bent-span-6",
+   "place_name": "The fallen tree and the moving bank",
+   "zone": "z2",
+   "the_sheet_says": "driftwood: a cart wheel, a coffin lid, a Watch targe with a name burned in it",
+   "found": {
+    "dc": 12,
+    "how": "search the catch"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-049",
+   "name": "The Message for Coldbarrow",
+   "kind": "text",
+   "place": "z2-46",
+   "place_name": "A runner's message stone by the road",
+   "zone": "z2",
+   "the_sheet_says": "a message, years old, for someone at Coldbarrow",
+   "found": {
+    "dc": 12,
+    "how": "the slot"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-050",
+   "name": "The Warning Book of the Watchhouse",
+   "kind": "text",
+   "place": "watchhouse-5",
+   "place_name": "The hall",
+   "zone": "z3",
+   "the_sheet_says": "the warning book's last entry",
+   "found": {
+    "dc": 10,
+    "how": "ask its keeper"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-051",
+   "name": "Gale's Kettle Hat",
+   "kind": "garment",
+   "place": "watchhouse-10",
+   "place_name": "The Long Stable",
+   "zone": "z3",
+   "the_sheet_says": "the Gnawed Bone Heap and Gale's kettle hat",
+   "found": {
+    "dc": 10,
+    "how": "follow the smell"
+   },
+   "rule": "A garment. Same rule as Crown-issue kettle hat (g-watch-kettle).",
+   "row": "g-watch-kettle",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-052",
+   "name": "Winna's Pot",
+   "kind": "tool",
+   "place": "watchhouse-10",
+   "place_name": "The Long Stable",
+   "zone": "z3",
+   "the_sheet_says": "Winna's pot, in the bone heap until chapter 4",
+   "found": {
+    "dc": 10,
+    "how": "follow the smell"
+   },
+   "rule": "A tool. Same rule as Cast-Iron Cooking Pot (lore-17).",
+   "row": "lore-17",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-053",
+   "name": "Callow's Broadaxe",
+   "kind": "weapon",
+   "place": "watchhouse-13",
+   "place_name": "The East Choke Point",
+   "zone": "z3",
+   "the_sheet_says": "the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron",
+   "found": {
+    "dc": 10,
+    "how": "it is in plain sight, and it is bait"
+   },
+   "rule": "A weapon. Same rule as Fen broadaxe (w-fen-battleaxe).",
+   "row": "w-fen-battleaxe",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-054",
+   "name": "Callow's Waybill",
+   "kind": "text",
+   "place": "watchhouse-13",
+   "place_name": "The East Choke Point",
+   "zone": "z3",
+   "the_sheet_says": "the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron",
+   "found": {
+    "dc": 10,
+    "how": "it is in plain sight, and it is bait"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-055",
+   "name": "The Crown Mail from the Plunder Pile",
+   "kind": "armour",
+   "place": "watchhouse-13",
+   "place_name": "The East Choke Point",
+   "zone": "z3",
+   "the_sheet_says": "the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron",
+   "found": {
+    "dc": 10,
+    "how": "it is in plain sight, and it is bait"
+   },
+   "rule": "Armour. Same rule as Crown-issue mail hauberk (a-watch-chainmail).",
+   "row": "a-watch-chainmail",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-056",
+   "name": "The Curate's Book of Names in Order",
+   "kind": "text",
+   "place": "corpseway-8",
+   "place_name": "Saint Leof's chapel",
+   "zone": "z3",
+   "the_sheet_says": "a curate's book of the names in order",
+   "found": {
+    "dc": 12,
+    "how": "on the pile"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-057",
+   "name": "The Watch-Board in Pim's Hand",
+   "kind": "text",
+   "place": "causeway-3",
+   "place_name": "The tower",
+   "zone": "z3",
+   "the_sheet_says": "the watch-board in Pim's hand",
+   "found": {
+    "dc": 12,
+    "how": "read it"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-058",
+   "name": "The Causeway Bell's Tongue",
+   "kind": "relic",
+   "place": "causeway-3",
+   "place_name": "The tower",
+   "zone": "z3",
+   "the_sheet_says": "the bell's tongue, hidden in the bell-loft, wrapped",
+   "found": {
+    "dc": 15,
+    "how": "search the loft"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-059",
+   "name": "The Heads with Edda's Notch",
+   "kind": "weapon",
+   "place": "low-harrow-d5",
+   "place_name": "The way round the ork wall",
+   "zone": "z3",
+   "the_sheet_says": "Edda's notch on the heads",
+   "found": {
+    "dc": 12,
+    "how": "feel the top"
+   },
+   "rule": "A weapon. Same rule as Fen boar-lugged spear (w-fen-spear).",
+   "row": "w-fen-spear",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-060",
+   "name": "The Watchhouse's Rope and Needles",
+   "kind": "tool",
+   "place": "drowned-lantern-6",
+   "place_name": "The dry cellars",
+   "zone": "z3",
+   "the_sheet_says": "the Watchhouse's rope and needles",
+   "found": {
+    "dc": 12,
+    "how": "the bays"
+   },
+   "rule": "A tool. Same rule as Steel Needle and Thread (lore-19).",
+   "row": "lore-19",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-061",
+   "name": "The Ropewalk's Cable",
+   "kind": "tool",
+   "place": "brackenreach-8",
+   "place_name": "The Far Bank",
+   "zone": "z3",
+   "the_sheet_says": "the ropewalk's cable",
+   "found": {
+    "dc": 10,
+    "how": "the long shed"
+   },
+   "rule": "A tool. Same rule as Fen coil of rope (k-fen-rope).",
+   "row": "k-fen-rope",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-062",
+   "name": "The Crane's Hook Under Water",
+   "kind": "tool",
+   "place": "site-z3-58-2",
+   "place_name": "The water",
+   "zone": "z3",
+   "the_sheet_says": "a crane's iron hook on the second step under water",
+   "found": {
+    "dc": 15,
+    "how": "feel for it"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-063",
+   "name": "The Loom Weight Seen Through Water",
+   "kind": "relic",
+   "place": "reedwake-3",
+   "place_name": "The sunk barges",
+   "zone": "z4",
+   "the_sheet_says": "cooking pots, a child's stool and a loom weight, seen through the water",
+   "found": {
+    "dc": 12,
+    "how": "a still day"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-064",
+   "name": "The Miller's Measures of Merewick",
+   "kind": "tool",
+   "place": "merewick-3",
+   "place_name": "The mill",
+   "zone": "z4",
+   "the_sheet_says": "the miller's measures",
+   "found": {
+    "dc": 10,
+    "how": "the open table"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-065",
+   "name": "The Crocks of Merewick Flour",
+   "kind": "provision",
+   "place": "nine-stakes-2",
+   "place_name": "The cutters’ row",
+   "zone": "z4",
+   "the_sheet_says": "flour from Merewick, in crocks",
+   "found": {
+    "dc": 10,
+    "how": "every house"
+   },
+   "rule": "Food.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-066",
+   "name": "Mera Vey's Brass Hen-Bell",
+   "kind": "tool",
+   "place": "tavins-3",
+   "place_name": "Alder Fold",
+   "zone": "z4",
+   "the_sheet_says": "Mera Vey's hen-house and its brass hen-bell",
+   "found": {
+    "dc": 10,
+    "how": "the yard"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-067",
+   "name": "The Pedlar's Box of Needles",
+   "kind": "treasure",
+   "place": "site-z4-66-1",
+   "place_name": "The booth posts",
+   "zone": "z4",
+   "the_sheet_says": "a pedlar's box sunk by one post: needles, thimbles, a mirror",
+   "found": {
+    "dc": 15,
+    "how": "feel round each post"
+   },
+   "rule": "Weight and worth. Its price is not set.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-068",
+   "name": "The Fair's Book of Stallage",
+   "kind": "text",
+   "place": "site-z4-66-3",
+   "place_name": "The steward's chest",
+   "zone": "z4",
+   "the_sheet_says": "the fair's book of stallage",
+   "found": {
+    "dc": 10,
+    "how": "the chest"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-069",
+   "name": "The Bier's Carrying Pole",
+   "kind": "relic",
+   "place": "site-z4-70-2",
+   "place_name": "The line",
+   "zone": "z4",
+   "the_sheet_says": "a bier's carrying pole, rotten, on one bench",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-070",
+   "name": "The Conditions of Dunmere",
+   "kind": "text",
+   "place": "dunmere-2",
+   "place_name": "The Mere Causeway and the gate",
+   "zone": "z4",
+   "the_sheet_says": "the Conditions",
+   "found": {
+    "dc": 10,
+    "how": "listen, or read the arch"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-071",
+   "name": "Ware's Tally Boards",
+   "kind": "text",
+   "place": "nailhouse-4",
+   "place_name": "The nail-loft",
+   "zone": "z4",
+   "the_sheet_says": "Ware's tally boards",
+   "found": {
+    "dc": 12,
+    "how": "read them"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-072",
+   "name": "The Nailhouse Ledger of Who Was Fed",
+   "kind": "text",
+   "place": "nailhouse-7",
+   "place_name": "The houses",
+   "zone": "z4",
+   "the_sheet_says": "the family's ledger of who was fed",
+   "found": {
+    "dc": 12,
+    "how": "ask at Hulda's table"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-073",
+   "name": "The Stitch's Inspection History",
+   "kind": "text",
+   "place": "dry-table-8",
+   "place_name": "The row of homes and the Red Stitch",
+   "zone": "z4b",
+   "the_sheet_says": "the Stitch's inspection history",
+   "found": {
+    "dc": 12,
+    "how": "ask its keeper"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-074",
+   "name": "The Surveyors' Brass Datum Plate",
+   "kind": "relic",
+   "place": "lower-measures-2",
+   "place_name": "The Drowned Orchard",
+   "zone": "z4b",
+   "the_sheet_says": "a surveyors' brass datum plate in the socket's footing",
+   "found": {
+    "dc": 15,
+    "how": "feel under the water"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-075",
+   "name": "The King's Drainage Plan of the Basin",
+   "kind": "text",
+   "place": "three-mouths-6",
+   "place_name": "The pumping hall",
+   "zone": "z4b",
+   "the_sheet_says": "the King's drainage plan of the whole basin",
+   "found": {
+    "dc": 12,
+    "how": "the keeper's room"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-076",
+   "name": "The Reader's Sighting Staff",
+   "kind": "tool",
+   "place": "site-z4b-45-1",
+   "place_name": "The rim path",
+   "zone": "z4b",
+   "the_sheet_says": "a reader's sighting staff, left leaning",
+   "found": {
+    "dc": 10,
+    "how": "the pillar's foot"
+   },
+   "rule": "A tool. Same rule as Fen surveyor's tools (k-fen-chart).",
+   "row": "k-fen-chart",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-077",
+   "name": "The Brick Scratched THE LAST",
+   "kind": "relic",
+   "place": "site-z4b-47-3",
+   "place_name": "The wasters",
+   "zone": "z4b",
+   "the_sheet_says": "the brick set apart: stamped with a crown and a surveyor's initials, and scratched under them THE LAST",
+   "found": {
+    "dc": 12,
+    "how": "look at the top of the heap"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-078",
+   "name": "The Surveyor's Chain on the Kerb",
+   "kind": "tool",
+   "place": "site-z4b-55-2",
+   "place_name": "The grave",
+   "zone": "z4b",
+   "the_sheet_says": "a surveyor's chain laid round the kerb, link by link, rusted to the brick",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-079",
+   "name": "The Surveyors' Brass Rods",
+   "kind": "material",
+   "place": "z4b-6",
+   "place_name": "The drowned survey hut",
+   "zone": "z4b",
+   "the_sheet_says": "surveyors' brass rods, some already salvaged by the Peg Houses",
+   "found": {
+    "dc": 15,
+    "how": "dive at low water"
+   },
+   "rule": "Material for making.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-080",
+   "name": "The Pound's Book",
+   "kind": "text",
+   "place": "z4b-51",
+   "place_name": "The Pound",
+   "zone": "z4b",
+   "the_sheet_says": "the Pound's book",
+   "found": {
+    "dc": 12,
+    "how": "ask"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-081",
+   "name": "Garrick Hollin's Lantern",
+   "kind": "light",
+   "place": "kings-barrows-4",
+   "place_name": "The warden’s cottage",
+   "zone": "z5",
+   "the_sheet_says": "Garrick Hollin's lantern",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A light. Same rule as Grange-hold horn lantern (k-downs-hooded).",
+   "row": "k-downs-hooded",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-082",
+   "name": "The Grange's Receipt for the Stones",
+   "kind": "text",
+   "place": "kings-barrows-5",
+   "place_name": "The robbers’ camp",
+   "zone": "z5",
+   "the_sheet_says": "a grange's dated receipt that names who bought the stones",
+   "found": {
+    "dc": 12,
+    "how": "search the camp"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-083",
+   "name": "Fell's Levy Rolls",
+   "kind": "text",
+   "place": "whitlow-grange-3",
+   "place_name": "The steward’s hall",
+   "zone": "z5",
+   "the_sheet_says": "Fell's levy rolls",
+   "found": {
+    "dc": 12,
+    "how": "read them in the counting room"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-084",
+   "name": "The March-Lord's Seal",
+   "kind": "relic",
+   "place": "whitlow-grange-3",
+   "place_name": "The steward’s hall",
+   "zone": "z5",
+   "the_sheet_says": "the march-lord's seal",
+   "found": {
+    "dc": 15,
+    "how": "Fell keeps it"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice. Same rule as Grange-hold signet ring (t-downs-signet).",
+   "row": "t-downs-signet",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-085",
+   "name": "The Wintermen's Watch Swords",
+   "kind": "weapon",
+   "place": "whitlow-grange-4",
+   "place_name": "The wintermen’s barracks",
+   "zone": "z5",
+   "the_sheet_says": "winterman arms: bills, bows, a few Watch swords",
+   "found": {
+    "dc": 10,
+    "how": "in the arms room"
+   },
+   "rule": "A weapon. Same rule as Crown-issue arming sword (w-watch-longsword).",
+   "row": "w-watch-longsword",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-086",
+   "name": "The March-Lord's Chair",
+   "kind": "relic",
+   "place": "site-z5-8-3",
+   "place_name": "The hall",
+   "zone": "z5",
+   "the_sheet_says": "the march-lord's chair, still at the head of the table",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-087",
+   "name": "The Wintermen's Watch Cloaks",
+   "kind": "garment",
+   "place": "site-z5-10-7",
+   "place_name": "The wintermen’s barracks",
+   "zone": "z5",
+   "the_sheet_says": "two of the wintermen, in Watch cloaks",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A garment. Same rule as Crown-issue cloak (g-watch-cloak).",
+   "row": "g-watch-cloak",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-088",
+   "name": "The Drover's Tally of the Stones",
+   "kind": "text",
+   "place": "site-z5-44-1",
+   "place_name": "The drove gate",
+   "zone": "z5",
+   "the_sheet_says": "a drover's tally of the stones, cut on the post",
+   "found": {
+    "dc": 10,
+    "how": "read it"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-089",
+   "name": "The Plates Stamped with a Ship's Name",
+   "kind": "treasure",
+   "place": "site-z6-44-3",
+   "place_name": "The tip",
+   "zone": "z6",
+   "the_sheet_says": "a ship's name, stamped on each plate",
+   "found": {
+    "dc": 10,
+    "how": "turn one over"
+   },
+   "rule": "Weight and worth. Its price is not set.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-090",
+   "name": "The Cast Plates of Greystair",
+   "kind": "treasure",
+   "place": "greystair-2",
+   "place_name": "The upper courts",
+   "zone": "z7",
+   "the_sheet_says": "cast plates hanging over the drop: wheat, ships, the Keeper's hand, a stag",
+   "found": {
+    "dc": 10,
+    "how": "look along the wall"
+   },
+   "rule": "Weight and worth. Its price is not set.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-091",
+   "name": "Haddon's Keeping Books",
+   "kind": "text",
+   "place": "hobs-height-5",
+   "place_name": "The Haddons' hall",
+   "zone": "z7",
+   "the_sheet_says": "Haddon's Keeping books",
+   "found": {
+    "dc": 12,
+    "how": "read them"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-092",
+   "name": "The Last Shift's Tools",
+   "kind": "tool",
+   "place": "black-seam-4",
+   "place_name": "The Eleventh Gallery",
+   "zone": "z7",
+   "the_sheet_says": "the last shift's tools",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A tool. Same rule as Citadel hewing pick (k-citadel-pick).",
+   "row": "k-citadel-pick",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-093",
+   "name": "The Winch-House Tools",
+   "kind": "tool",
+   "place": "iron-stair-6",
+   "place_name": "The Head",
+   "zone": "z7",
+   "the_sheet_says": "the winch-house's tools",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A tool. Same rule as Citadel block and tackle (k-citadel-tackle).",
+   "row": "k-citadel-tackle",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-094",
+   "name": "The Herder's Antler-Handled Switch",
+   "kind": "tool",
+   "place": "site-z7-61-1",
+   "place_name": "The wide mouth",
+   "zone": "z7",
+   "the_sheet_says": "a herder's antler-handled switch",
+   "found": {
+    "dc": 12,
+    "how": "search the stones"
+   },
+   "rule": "A tool. Same rule as Hoarfolk antler club (w-hoar-club).",
+   "row": "w-hoar-club",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-095",
+   "name": "Kell Tor's Grading Stamps",
+   "kind": "tool",
+   "place": "site-z7-67-3",
+   "place_name": "The stamp box",
+   "zone": "z7",
+   "the_sheet_says": "Kell Tor's grading stamps, if they are still in it",
+   "found": {
+    "dc": 15,
+    "how": "open the box"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-096",
+   "name": "The Mark Cut NOT THIS ONE",
+   "kind": "text",
+   "place": "site-z7-77-3",
+   "place_name": "The cap",
+   "zone": "z7",
+   "the_sheet_says": "the Lodge masters' own signs round the mark, and three words: NOT THIS ONE",
+   "found": {
+    "dc": 10,
+    "how": "read the slab"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-097",
+   "name": "The Sealed Barrels of Weald Pitch",
+   "kind": "material",
+   "place": "z7-53",
+   "place_name": "A fallen cart in the ditch, Weald pitch in its barrels",
+   "zone": "z7",
+   "the_sheet_says": "sealed barrels of Weald pitch",
+   "found": {
+    "dc": 10,
+    "how": "look in the cart"
+   },
+   "rule": "Material for making.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-098",
+   "name": "Deeps Company Shares",
+   "kind": "text",
+   "place": "port-sable-4",
+   "place_name": "The Exchange",
+   "zone": "z8a",
+   "the_sheet_says": "Deeps Company shares",
+   "found": {
+    "dc": 12,
+    "how": "ask on the floor"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-099",
+   "name": "The Pennick Mark",
+   "kind": "relic",
+   "place": "pennick-1",
+   "place_name": "The slipways",
+   "zone": "z8a",
+   "the_sheet_says": "the Pennick mark, cut in every keel",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-100",
+   "name": "The Northern Wedges with Citadel Stamps",
+   "kind": "tool",
+   "place": "site-z8a-37-2",
+   "place_name": "The working benches",
+   "zone": "z8a",
+   "the_sheet_says": "wedges, feathers and sledge-hammers: northern tools, some with Citadel stamps",
+   "found": {
+    "dc": 12,
+    "how": "look at the tools"
+   },
+   "rule": "A tool. Same rule as Citadel mason's tools (k-citadel-mason).",
+   "row": "k-citadel-mason",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-101",
+   "name": "The Greys' Sign Pebbles",
+   "kind": "relic",
+   "place": "site-z8a-41-3",
+   "place_name": "The bare patches",
+   "zone": "z8a",
+   "the_sheet_says": "hand-signs scratched on pebbles, which the Greys turn face down when a quay patrol passes",
+   "found": {
+    "dc": 12,
+    "how": "turn the pebbles"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-102",
+   "name": "A Name in Orlen's Registers",
+   "kind": "text",
+   "place": "saint-aumere-5",
+   "place_name": "The Priory of the Keeping in Exile",
+   "zone": "z8b",
+   "the_sheet_says": "a name in Orlen's registers",
+   "found": {
+    "dc": 12,
+    "how": "ask in the register hall"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-103",
+   "name": "Orlen's Registers in Exile",
+   "kind": "text",
+   "place": "z8b-9",
+   "place_name": "The Priory of the Keeping in Exile",
+   "zone": "z8b",
+   "the_sheet_says": "Orlen's registers: every name the fen ever wrote down",
+   "found": {
+    "dc": 12,
+    "how": "ask at the Priory"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-104",
+   "name": "The Vine-Dresser's Knife in the Stump",
+   "kind": "weapon",
+   "place": "site-z8b-18-1",
+   "place_name": "The dead rows",
+   "zone": "z8b",
+   "the_sheet_says": "a vine-dresser's knife in a stump",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A weapon. Same rule as Vauclere reaping hook (w-vauclere-sickle).",
+   "row": "w-vauclere-sickle",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-105",
+   "name": "The Miller's Eel-Trap",
+   "kind": "tool",
+   "place": "site-z8b-24-1",
+   "place_name": "The leat",
+   "zone": "z8b",
+   "the_sheet_says": "a miller's eel-trap",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-106",
+   "name": "The Child's Slate",
+   "kind": "relic",
+   "place": "site-z8b-28-3",
+   "place_name": "The cap",
+   "zone": "z8b",
+   "the_sheet_says": "a bed, a jug and a child's slate",
+   "found": {
+    "dc": 12,
+    "how": "climb to the cap"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-107",
+   "name": "The Four Lines for a Year's Wine",
+   "kind": "text",
+   "place": "z8b-31",
+   "place_name": "A bench with a vintner's verse",
+   "zone": "z8b",
+   "the_sheet_says": "four lines cut in it, in praise of a year's wine",
+   "found": {
+    "dc": 10,
+    "how": "read them"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-108",
+   "name": "The First Line of the Debt of Light",
+   "kind": "text",
+   "place": "z8c-32",
+   "place_name": "A debt stele",
+   "zone": "z8c",
+   "the_sheet_says": "the Debt of Light's first line: the sun was robbed",
+   "found": {
+    "dc": 10,
+    "how": "read it"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-109",
+   "name": "The Landlord's Share, Uncut",
+   "kind": "relic",
+   "place": "halsing-3",
+   "place_name": "The White Galleries",
+   "zone": "z8d",
+   "the_sheet_says": "the landlord's share, left uncut",
+   "found": {
+    "dc": 10,
+    "how": "look at the last gallery of a level"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-110",
+   "name": "The Rope of Knotted Sheets",
+   "kind": "tool",
+   "place": "site-z8d-25-2",
+   "place_name": "The pit",
+   "zone": "z8d",
+   "the_sheet_says": "a rope of knotted sheets hanging from the house's remaining bedroom",
+   "found": {
+    "dc": 10,
+    "how": "look across the pit"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-111",
+   "name": "The Dry Skerry-Oil Lamp",
+   "kind": "light",
+   "place": "z8d-26",
+   "place_name": "A cairn with a lamp in it",
+   "zone": "z8d",
+   "the_sheet_says": "a Skerry-oil lamp, dry",
+   "found": {
+    "dc": 10,
+    "how": "look in the niche"
+   },
+   "rule": "A light. Same rule as Skerry oil lamp (k-skerry-lamp).",
+   "row": "k-skerry-lamp",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-112",
+   "name": "Gannet Quay's Ledgers of Eggs and Down",
+   "kind": "text",
+   "place": "gannet-quay-4",
+   "place_name": "The counting-house",
+   "zone": "z8e",
+   "the_sheet_says": "the port's ledgers, mostly of eggs and down",
+   "found": {
+    "dc": 12,
+    "how": "ask at the rail"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-113",
+   "name": "Harbourmaster Pellow's Fee-Book",
+   "kind": "text",
+   "place": "z8e-5",
+   "place_name": "The counting-house, the smallest on the Shore",
+   "zone": "z8e",
+   "the_sheet_says": "Harbourmaster Ruan Pellow's fee-book",
+   "found": {
+    "dc": 15,
+    "how": "ask inside"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-114",
+   "name": "The Compact's Charts of the Western Approach",
+   "kind": "text",
+   "place": "kestle-head-3",
+   "place_name": "The Compact’s armoury",
+   "zone": "z8f",
+   "the_sheet_says": "the Compact's charts of the western approach",
+   "found": {
+    "dc": 15,
+    "how": "in the chart room's locked press"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-115",
+   "name": "Factor Stroud's Ledgers of Skerry Oil",
+   "kind": "text",
+   "place": "z8g-5",
+   "place_name": "The oil exchange",
+   "zone": "z8g",
+   "the_sheet_says": "Factor Helis Stroud's ledgers of Skerry oil bought, and sold on at three times",
+   "found": {
+    "dc": 15,
+    "how": "they are kept inside"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-116",
+   "name": "Annis's List in the Lime Barrel",
+   "kind": "text",
+   "place": "lisk-3",
+   "place_name": "The Lisk Limewalks",
+   "zone": "z8h",
+   "the_sheet_says": "Annis's list, kept dry in a lime barrel, which may hold a name someone in the fen is waiting for",
+   "found": {
+    "dc": 15,
+    "how": "ask Mother Annis Quill"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-117",
+   "name": "The Marlstow Watch's Lime",
+   "kind": "material",
+   "place": "marlstow-4",
+   "place_name": "The lime-house",
+   "zone": "z8i",
+   "the_sheet_says": "the watch's lime, in barrels",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "Material for making. Same rule as Sack of Lime (lore-18).",
+   "row": "lore-18",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-118",
+   "name": "The Reavers' Charts of Orlen's Coast",
+   "kind": "text",
+   "place": "brineholt-1",
+   "place_name": "The reavers’ quay",
+   "zone": "z8k",
+   "the_sheet_says": "charts of Orlen's coast, drawn by reavers",
+   "found": {
+    "dc": 12,
+    "how": "by trade"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-119",
+   "name": "The Record of Seaverne's Quarrel",
+   "kind": "text",
+   "place": "seaverne-5",
+   "place_name": "The Compact house",
+   "zone": "z8l",
+   "the_sheet_says": "the record of Seaverne's quarrel over its vote",
+   "found": {
+    "dc": 12,
+    "how": "ask in the clerks' room"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-120",
+   "name": "The Varrows' Tide Book",
+   "kind": "text",
+   "place": "gulls-throat-2",
+   "place_name": "The Varrow huts",
+   "zone": "z9",
+   "the_sheet_says": "the family's tide book",
+   "found": {
+    "dc": 15,
+    "how": "ask Ide Varrow"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-121",
+   "name": "The Varrows' Ship's Bell",
+   "kind": "tool",
+   "place": "gulls-throat-2",
+   "place_name": "The Varrow huts",
+   "zone": "z9",
+   "the_sheet_says": "wreck salvage of every kind: rope, canvas, chain, lamp oil, a ship's bell, a box of Sable Shore silver marks",
+   "found": {
+    "dc": 10,
+    "how": "in the sale hut"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-122",
+   "name": "The Box of Sable Shore Marks",
+   "kind": "treasure",
+   "place": "gulls-throat-2",
+   "place_name": "The Varrow huts",
+   "zone": "z9",
+   "the_sheet_says": "wreck salvage of every kind: rope, canvas, chain, lamp oil, a ship's bell, a box of Sable Shore silver marks",
+   "found": {
+    "dc": 10,
+    "how": "in the sale hut"
+   },
+   "rule": "Weight and worth. Its price is not set.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-123",
+   "name": "The Royal Tern's Galley Stove",
+   "kind": "treasure",
+   "place": "gulls-throat-5",
+   "place_name": "The Royal Tern",
+   "zone": "z9",
+   "the_sheet_says": "her slag-iron galley stove, the most valuable thing on the Wrack Shore, as everybody knows",
+   "found": {
+    "dc": 15,
+    "how": "reach it, and lift it"
+   },
+   "rule": "Weight and worth. Its price is not set.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-124",
+   "name": "The Wardens' Fire Roster",
+   "kind": "text",
+   "place": "site-z9-24-2",
+   "place_name": "The watch room",
+   "zone": "z9",
+   "the_sheet_says": "the fire roster: every headland by name, and beside each a mark for LIT or DARK",
+   "found": {
+    "dc": 10,
+    "how": "read the wall"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-125",
+   "name": "The Signal Lantern's Frame",
+   "kind": "relic",
+   "place": "site-z9-24-1",
+   "place_name": "The mast-step",
+   "zone": "z9",
+   "the_sheet_says": "a signal lantern's frame, its glass gone",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-126",
+   "name": "The Bell with No Clapper",
+   "kind": "relic",
+   "place": "site-z9-31-1",
+   "place_name": "The midden",
+   "zone": "z9",
+   "the_sheet_says": "a ship's bell with no clapper",
+   "found": {
+    "dc": 12,
+    "how": "search the heap"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-127",
+   "name": "The Lamp on the Half Table",
+   "kind": "light",
+   "place": "site-z9-31-3",
+   "place_name": "The halved huts",
+   "zone": "z9",
+   "the_sheet_says": "a table standing half over the edge, with a lamp on it, which nobody has gone to fetch",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A light. Same rule as Wrack Shore oil lamp (k-wrack-lamp).",
+   "row": "k-wrack-lamp",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-128",
+   "name": "The Knot Still Tied at the Fallen Cove",
+   "kind": "craft",
+   "place": "site-z9-31-2",
+   "place_name": "The whole huts",
+   "zone": "z9",
+   "the_sheet_says": "that the wind-knots are untied in two huts, and in the third one knot is still tied",
+   "found": {
+    "dc": 12,
+    "how": "open the doors"
+   },
+   "rule": "A tied wind-knot: one breath of wind, used once (lore).",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-129",
+   "name": "The Forty Jars of the Oil Cache",
+   "kind": "treasure",
+   "place": "site-z9-33-2",
+   "place_name": "The mound",
+   "zone": "z9",
+   "the_sheet_says": "forty sealed jars of lamp oil, packed in straw",
+   "found": {
+    "dc": 12,
+    "how": "lift the slab"
+   },
+   "rule": "Weight and worth. Its price is not set.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-130",
+   "name": "The Unspent Knot at the Oil Cache",
+   "kind": "craft",
+   "place": "site-z9-33-3",
+   "place_name": "The post",
+   "zone": "z9",
+   "the_sheet_says": "The post",
+   "found": {
+    "dc": null,
+    "how": "in plain sight"
+   },
+   "rule": "A tied wind-knot: one breath of wind, used once (lore).",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-131",
+   "name": "The Tenth Name's Plank",
+   "kind": "text",
+   "place": "site-z9-27-3",
+   "place_name": "The newest plank",
+   "zone": "z9",
+   "the_sheet_says": "a tenth name, one never used before",
+   "found": {
+    "dc": 12,
+    "how": "read it against the nine"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-132",
+   "name": "The Cairn's Fire-Steel",
+   "kind": "light",
+   "place": "z9-22",
+   "place_name": "A cairn of wreck timber with a cache",
+   "zone": "z9",
+   "the_sheet_says": "a fire-steel",
+   "found": {
+    "dc": 12,
+    "how": "inside the stack"
+   },
+   "rule": "A light. Same rule as Wrack Shore tinderbox (k-wrack-tinder).",
+   "row": "k-wrack-tinder",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-133",
+   "name": "The Clean Shirt Kept for the Signing",
+   "kind": "garment",
+   "place": "z9-25",
+   "place_name": "A walker dead on the track west",
+   "zone": "z9",
+   "the_sheet_says": "a clean shirt in the pack, kept for the signing",
+   "found": {
+    "dc": 10,
+    "how": "look in the pack"
+   },
+   "rule": "A garment. Same rule as Fen shirt (g-fen-shirt).",
+   "row": "g-fen-shirt",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-134",
+   "name": "The Figurehead Post",
+   "kind": "relic",
+   "place": "z9-28",
+   "place_name": "A ship's figurehead set up as a post",
+   "zone": "z9",
+   "the_sheet_says": "A ship's figurehead set up as a post",
+   "found": {
+    "dc": null,
+    "how": "in plain sight"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-135",
+   "name": "The Drowned Camp's Ledger",
+   "kind": "text",
+   "place": "z10-4",
+   "place_name": "The drowned camp, under the lowest ice",
+   "zone": "z10",
+   "the_sheet_says": "a strongbox of ore samples and a ledger",
+   "found": {
+    "dc": 15,
+    "how": "under the ice"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-136",
+   "name": "The Drowned Camp's Slag-Iron Picks",
+   "kind": "weapon",
+   "place": "z10-4",
+   "place_name": "The drowned camp, under the lowest ice",
+   "zone": "z10",
+   "the_sheet_says": "slag-iron picks",
+   "found": {
+    "dc": 15,
+    "how": "under the ice"
+   },
+   "rule": "A weapon. Same rule as Citadel hewer's pick (w-citadel-warpick).",
+   "row": "w-citadel-warpick",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-137",
+   "name": "The Prospectors' Assay Kit",
+   "kind": "tool",
+   "place": "z10-4",
+   "place_name": "The drowned camp, under the lowest ice",
+   "zone": "z10",
+   "the_sheet_says": "an assay kit",
+   "found": {
+    "dc": 15,
+    "how": "under the ice, by a hole cut and a cold dive"
+   },
+   "rule": "A tool. Same rule as Citadel assay tools (k-citadel-jewel).",
+   "row": "k-citadel-jewel",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-138",
+   "name": "The Bent Gate-Screw",
+   "kind": "relic",
+   "place": "z10-3",
+   "place_name": "The broken dam",
+   "zone": "z10",
+   "the_sheet_says": "an iron gate-screw, bent",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-139",
+   "name": "Ulric Tibb's Ice Chisels",
+   "kind": "tool",
+   "place": "z10-6",
+   "place_name": "The hermit's hut, above the third tarn",
+   "zone": "z10",
+   "the_sheet_says": "ice chisels",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-140",
+   "name": "The Hundred Stones of the Offering Ledge",
+   "kind": "relic",
+   "place": "z11-5",
+   "place_name": "The offering ledge",
+   "zone": "z11",
+   "the_sheet_says": "a stone each from home: river pebbles, a brick end, a piece of slate",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-141",
+   "name": "The Warm Stone",
+   "kind": "relic",
+   "place": "site-z14-25-2",
+   "place_name": "The stone",
+   "zone": "z14",
+   "the_sheet_says": "The stone",
+   "found": {
+    "dc": null,
+    "how": "in plain sight"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-142",
+   "name": "The Broken Dram Cup",
+   "kind": "relic",
+   "place": "site-z12-36-1",
+   "place_name": "The shelf",
+   "zone": "z12",
+   "the_sheet_says": "a broken dram cup",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-143",
+   "name": "The Prospector's Gaming Die",
+   "kind": "relic",
+   "place": "site-z12-36-1",
+   "place_name": "The shelf",
+   "zone": "z12",
+   "the_sheet_says": "a gaming die",
+   "found": {
+    "dc": 12,
+    "how": "search the ring"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-144",
+   "name": "The Carters' Game Board",
+   "kind": "relic",
+   "place": "site-z12-22-2",
+   "place_name": "The vault",
+   "zone": "z12",
+   "the_sheet_says": "a carters' game board scratched on a bench",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-145",
+   "name": "The Names of the Newborn",
+   "kind": "text",
+   "place": "site-z13-27-3",
+   "place_name": "The hollow",
+   "zone": "z13",
+   "the_sheet_says": "names cut inside, small, hundreds: not the dead, but the newborn",
+   "found": {
+    "dc": 10,
+    "how": "read the walls"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-146",
+   "name": "The Trade Stone's Lots",
+   "kind": "material",
+   "place": "site-z13-24-2",
+   "place_name": "The stone",
+   "zone": "z13",
+   "the_sheet_says": "pitch, charcoal and axe-handles, laid out in lots",
+   "found": {
+    "dc": 10,
+    "how": "by trade"
+   },
+   "rule": "Material for making.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-147",
+   "name": "The Lead Sledge's Tent",
+   "kind": "tool",
+   "place": "site-z14-23-1",
+   "place_name": "The lead sledge",
+   "zone": "z14",
+   "the_sheet_says": "tent poles and a rolled cover",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "A tool. Same rule as Hoarfolk two-man shelter (k-hoar-tent).",
+   "row": "k-hoar-tent",
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-148",
+   "name": "The Old Hearth of the Stone Tents",
+   "kind": "relic",
+   "place": "site-z14-21-1",
+   "place_name": "The rise",
+   "zone": "z14",
+   "the_sheet_says": "a hearth of blackened stones, old",
+   "found": {
+    "dc": 10,
+    "how": "look"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-149",
+   "name": "The Ork-Gnawed Ox Yoke",
+   "kind": "relic",
+   "place": "z12-31",
+   "place_name": "An ork-gnawed ox yoke",
+   "zone": "z12",
+   "the_sheet_says": "An ork-gnawed ox yoke",
+   "found": {
+    "dc": null,
+    "how": "in plain sight"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-150",
+   "name": "The Carter's Shrine",
+   "kind": "relic",
+   "place": "z12-35",
+   "place_name": "A carter's shrine in a rock niche",
+   "zone": "z12",
+   "the_sheet_says": "A carter's shrine in a rock niche",
+   "found": {
+    "dc": null,
+    "how": "in plain sight"
+   },
+   "rule": "No rule of its own. It is evidence: showing it to the right person opens a choice.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-151",
+   "name": "The Pitch-Boiler's Sledge",
+   "kind": "tool",
+   "place": "z13-22",
+   "place_name": "A pitch-boiler's sledge",
+   "zone": "z13",
+   "the_sheet_says": "A pitch-boiler's sledge",
+   "found": {
+    "dc": null,
+    "how": "in plain sight"
+   },
+   "rule": "A tool.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-152",
+   "name": "The Wreckers' Boundary Mark",
+   "kind": "text",
+   "place": "z9-26",
+   "place_name": "A wreckers' mark on a boundary rock",
+   "zone": "z9",
+   "the_sheet_says": "A wreckers' mark on a boundary rock",
+   "found": {
+    "dc": null,
+    "how": "in plain sight"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-153",
+   "name": "The Milestone to the Lower Gate",
+   "kind": "text",
+   "place": "z12-29",
+   "place_name": "A milestone on a paved loop",
+   "zone": "z12",
+   "the_sheet_says": "A milestone on a paved loop",
+   "found": {
+    "dc": null,
+    "how": "in plain sight"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-154",
+   "name": "The Chapel's Name",
+   "kind": "text",
+   "place": "z2-24",
+   "place_name": "A cut block abandoned in the ruts",
+   "zone": "z2",
+   "the_sheet_says": "the chapel's name",
+   "found": {
+    "dc": 15,
+    "how": "read the chalk before rain does"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  },
+  {
+   "id": "n-155",
+   "name": "The Mason's Mark and a Chapel's Name",
+   "kind": "text",
+   "place": "site-z2-21-2",
+   "place_name": "The dressed block",
+   "zone": "z2",
+   "the_sheet_says": "a mason's mark and a chapel's name",
+   "found": {
+    "dc": 12,
+    "how": "the block's upper face"
+   },
+   "rule": "Read at a fire or a kept threshold. What it tells is entered in the Account.",
+   "row": null,
+   "source": "the accepted sheet; the name and the rule are new"
+  }
+ ]
+}
