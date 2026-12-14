@@ -1,0 +1,727 @@
+{
+ "zone": "z13",
+ "plans": [
+  {
+   "id": "weald",
+   "name": "The Weald and the Moot-ground",
+   "rooms": 6
+  },
+  {
+   "id": "site-z13-18",
+   "name": "The Old Moot",
+   "rooms": 3
+  },
+  {
+   "id": "site-z13-21",
+   "name": "The Unclaimed Post",
+   "rooms": 3
+  },
+  {
+   "id": "site-z13-24",
+   "name": "The Trade Stone",
+   "rooms": 3
+  },
+  {
+   "id": "site-z13-27",
+   "name": "The Hollow Oak",
+   "rooms": 3
+  },
+  {
+   "id": "site-z13-29",
+   "name": "The Fire-Break",
+   "rooms": 3
+  },
+  {
+   "id": "site-z13-31",
+   "name": "The Cut Name",
+   "rooms": 3
+  },
+  {
+   "id": "site-z13-33",
+   "name": "The Green Tongue",
+   "rooms": 3
+  }
+ ],
+ "sheets": [
+  {
+   "id": "weald-1",
+   "zone": "z13",
+   "name": "The Standing Dead",
+   "light": "grey barkless trunks with nothing growing under them",
+   "sound": "none: footsteps carry a mile",
+   "smell": "dry wood",
+   "use": [
+    "the Standing Dead: dry fuel, the largest pile on the Round",
+    "see the sheet \"The Weald and the Moot-ground\""
+   ],
+   "finds": [
+    {
+     "what": "dry fuel",
+     "dc": 10,
+     "how": "pick it up"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the dead-edge wolf",
+     "when": "always"
+    }
+   ],
+   "plan": "weald",
+   "planName": "The Weald and the Moot-ground",
+   "room": "1",
+   "same_as": "z13-2"
+  },
+  {
+   "id": "weald-2",
+   "zone": "z13",
+   "name": "The Swathe",
+   "light": "a firebreak cut along the dead edge",
+   "sound": "axes, in the season",
+   "smell": "cut wood",
+   "use": [
+    "the Swathe: a year's work, every year",
+    "see the sheet \"The Weald and the Moot-ground\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "weald",
+   "planName": "The Weald and the Moot-ground",
+   "room": "2",
+   "same_as": "z13-6"
+  },
+  {
+   "id": "weald-3",
+   "plan": "weald",
+   "planName": "The Weald and the Moot-ground",
+   "room": "3",
+   "name": "A steading",
+   "zone": "z13",
+   "light": "a palisade round a longhouse, kilns and clamps",
+   "sound": "a steading's noise",
+   "smell": "pitch, charcoal smoke",
+   "use": [
+    "the longhouse, inside the palisade",
+    "the pitch kilns, beside it",
+    "the charcoal clamps, at the clearing's edge",
+    "the name-post in the yard"
+   ],
+   "finds": [
+    {
+     "what": "timber, pitch and charcoal",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "the names on the post, oldest at the bottom",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [
+    {
+     "who": "steaders",
+     "where": "the steading",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "weald-4",
+   "plan": "weald",
+   "planName": "The Weald and the Moot-ground",
+   "room": "4",
+   "name": "The Moot-ground",
+   "zone": "z13",
+   "light": "a clearing crowded with carved posts; it is running out of room",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the Moot-ground: every steading has set up a copy of its post, and the Moot meets surrounded by every name in the Weald"
+   ],
+   "finds": [
+    {
+     "what": "a copy of every steading's post",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "news of the Grass",
+     "dc": 12,
+     "how": "ask at the Moot"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "weald-5",
+   "zone": "z13",
+   "name": "The Deer Yards",
+   "light": "hollows where whole herds died together",
+   "sound": "none",
+   "smell": "still air",
+   "use": [
+    "none: they still bloom",
+    "see the sheet \"The Weald and the Moot-ground\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "bloom",
+     "when": "always"
+    },
+    {
+     "what": "a teal-gut file",
+     "when": "night"
+    }
+   ],
+   "plan": "weald",
+   "planName": "The Weald and the Moot-ground",
+   "room": "5",
+   "same_as": "z13-4"
+  },
+  {
+   "id": "weald-6",
+   "zone": "z13",
+   "name": "The edge posts",
+   "light": "posts on the far eastern side",
+   "sound": "wind in grass",
+   "smell": "grass",
+   "use": [
+    "the edge posts: trade with the Grass",
+    "see the sheet \"The Weald and the Moot-ground\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "weald",
+   "planName": "The Weald and the Moot-ground",
+   "room": "6",
+   "same_as": "z13-14"
+  },
+  {
+   "id": "site-z13-18-1",
+   "plan": "site-z13-18",
+   "planName": "The Old Moot",
+   "room": "1",
+   "name": "The birch",
+   "zone": "z13",
+   "light": "thirty-year birch grown up in what was a clearing",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the birch wood"
+   ],
+   "finds": [
+    {
+     "what": "the old track's ruts, under the leaves",
+     "dc": 12,
+     "how": "clear the leaves"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-18-2",
+   "plan": "site-z13-18",
+   "planName": "The Old Moot",
+   "room": "2",
+   "name": "The ring",
+   "zone": "z13",
+   "light": "nineteen posts, every face cut with names",
+   "sound": "as the zone",
+   "smell": "moss",
+   "use": [
+    "the ring"
+   ],
+   "finds": [
+    {
+     "what": "steadings nobody now living can place",
+     "dc": 12,
+     "how": "read the posts"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-18-3",
+   "plan": "site-z13-18",
+   "planName": "The Old Moot",
+   "room": "3",
+   "name": "The fallen three",
+   "zone": "z13",
+   "light": "three posts lying flat",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the fallen three"
+   ],
+   "finds": [
+    {
+     "what": "that they did not rot through: they were cut",
+     "dc": 12,
+     "how": "look at the ends"
+    },
+    {
+     "what": "that their names have been adzed off, face by face",
+     "dc": 10,
+     "how": "look",
+     "note": "the Moot moved the year after"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-21-1",
+   "plan": "site-z13-21",
+   "planName": "The Unclaimed Post",
+   "room": "1",
+   "name": "The dead track",
+   "zone": "z13",
+   "light": "a track between grey trunks, nothing growing on it",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "the track"
+   ],
+   "finds": [
+    {
+     "what": "cart ruts, as sharp as the day they were made",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-21-2",
+   "plan": "site-z13-21",
+   "planName": "The Unclaimed Post",
+   "room": "2",
+   "name": "The hall",
+   "zone": "z13",
+   "light": "log walls to the eaves, the roof down inside",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "the hall"
+   ],
+   "finds": [
+    {
+     "what": "tools on their pegs",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a loom with the cloth still on it",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-21-3",
+   "plan": "site-z13-21",
+   "planName": "The Unclaimed Post",
+   "room": "3",
+   "name": "The post",
+   "zone": "z13",
+   "light": "a name-post cut with names to head height",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "the post"
+   ],
+   "finds": [
+    {
+     "what": "the last name, cut in a child's letters",
+     "dc": 10,
+     "how": "read it"
+    },
+    {
+     "what": "a line under it, cut by the same hand, as a post-carver does when a steading ends",
+     "dc": 12,
+     "how": "look below the name"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-24-1",
+   "plan": "site-z13-24",
+   "planName": "The Trade Stone",
+   "room": "1",
+   "name": "The posts",
+   "zone": "z13",
+   "light": "twelve plain posts, uncarved: not name-posts",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the posts"
+   ],
+   "finds": [
+    {
+     "what": "a steading's mark burned on each",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-24-2",
+   "plan": "site-z13-24",
+   "planName": "The Trade Stone",
+   "room": "2",
+   "name": "The stone",
+   "zone": "z13",
+   "light": "a flat stone with a dish worn in it",
+   "sound": "as the zone",
+   "smell": "pitch",
+   "use": [
+    "the stone: lots are laid out on it"
+   ],
+   "finds": [
+    {
+     "what": "pitch, charcoal and axe-handles, laid out in lots",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [
+    {
+     "who": "Edwin Hearne, a pitch-boiler, about fifty",
+     "where": "the Trade Stone",
+     "when": "trade days"
+    },
+    {
+     "who": "steaders",
+     "where": "the Trade Stone",
+     "when": "trade days"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-24-3",
+   "plan": "site-z13-24",
+   "planName": "The Trade Stone",
+   "room": "3",
+   "name": "The far side",
+   "zone": "z13",
+   "light": "on the grass side of the stone, a second dish",
+   "sound": "as the zone",
+   "smell": "grass",
+   "use": [
+    "none: what is left there is not drawn",
+    "the steaders take it and do not discuss it west of the Moot"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-27-1",
+   "plan": "site-z13-27",
+   "planName": "The Hollow Oak",
+   "room": "1",
+   "name": "The ring of oaks",
+   "zone": "z13",
+   "light": "a circle of ordinary great oaks, as if planted",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the ring of oaks"
+   ],
+   "finds": [
+    {
+     "what": "acorns, which the steadings gather for planting",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-27-2",
+   "plan": "site-z13-27",
+   "planName": "The Hollow Oak",
+   "room": "2",
+   "name": "The tree",
+   "zone": "z13",
+   "light": "a trunk fifteen paces round, with one limb sawn off long ago, the scar healed over",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the tree"
+   ],
+   "finds": [
+    {
+     "what": "that the scar is the width of a name-post",
+     "dc": 12,
+     "how": "measure it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-27-3",
+   "plan": "site-z13-27",
+   "planName": "The Hollow Oak",
+   "room": "3",
+   "name": "The hollow",
+   "zone": "z13",
+   "light": "a room inside the tree: a floor of leaf-mould, walls of living wood",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "the hollow"
+   ],
+   "finds": [
+    {
+     "what": "names cut inside, small, hundreds: not the dead, but the newborn",
+     "dc": 10,
+     "how": "read the walls"
+    }
+   ],
+   "who": [
+    {
+     "who": "Wynflaed Hurst, who cuts the names, about seventy",
+     "where": "the Hollow Oak",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-29-1",
+   "plan": "site-z13-29",
+   "planName": "The Fire-Break",
+   "room": "1",
+   "name": "The south end",
+   "zone": "z13",
+   "light": "fresh stumps, white, with felled trunks still lying",
+   "sound": "as the zone",
+   "smell": "cut wood",
+   "use": [
+    "the south end"
+   ],
+   "finds": [
+    {
+     "what": "axes, wedges and a drag-chain",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-29-2",
+   "plan": "site-z13-29",
+   "planName": "The Fire-Break",
+   "room": "2",
+   "name": "The avenue",
+   "zone": "z13",
+   "light": "a mile of grey stumps in rows",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "the avenue"
+   ],
+   "finds": [
+    {
+     "what": "a steading's mark on every tenth stump: their share of the work",
+     "dc": 12,
+     "how": "read the stumps"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-29-3",
+   "plan": "site-z13-29",
+   "planName": "The Fire-Break",
+   "room": "3",
+   "name": "The gap in the line",
+   "zone": "z13",
+   "light": "a stretch of a hundred paces where no trunk has been felled",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "none: nobody has taken on its length"
+   ],
+   "finds": [
+    {
+     "what": "that the steading whose share it was is the one whose hall stands in the dead wood",
+     "dc": 15,
+     "how": "match the marks on either side"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-31-1",
+   "plan": "site-z13-31",
+   "planName": "The Cut Name",
+   "room": "1",
+   "name": "The hollow",
+   "zone": "z13",
+   "light": "a dip screened by holly",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the hollow"
+   ],
+   "finds": [
+    {
+     "what": "snares, well set",
+     "dc": 12,
+     "how": "look before stepping"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-31-2",
+   "plan": "site-z13-31",
+   "planName": "The Cut Name",
+   "room": "2",
+   "name": "The hut",
+   "zone": "z13",
+   "light": "one room, swept, with a bed and a bench",
+   "sound": "as the zone",
+   "smell": "smoke",
+   "use": [
+    "the bed",
+    "the bench"
+   ],
+   "finds": [
+    {
+     "what": "a carver's tools, the best in the Weald",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "one person, who stays unnamed",
+     "where": "the hut",
+     "when": "some days"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-31-3",
+   "plan": "site-z13-31",
+   "planName": "The Cut Name",
+   "room": "3",
+   "name": "The block",
+   "zone": "z13",
+   "light": "a length of oak on the bench, half carved",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the block"
+   ],
+   "finds": [
+    {
+     "what": "that it is a name-post, a hand high, with one name on it",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-33-1",
+   "plan": "site-z13-33",
+   "planName": "The Green Tongue",
+   "room": "1",
+   "name": "The grey edge",
+   "zone": "z13",
+   "light": "dead trunks right up to the first green branch",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the grey edge"
+   ],
+   "finds": [
+    {
+     "what": "deer tracks, from every side",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-33-2",
+   "plan": "site-z13-33",
+   "planName": "The Green Tongue",
+   "room": "2",
+   "name": "The spring",
+   "zone": "z13",
+   "light": "clear water rising in gravel under alders",
+   "sound": "water",
+   "smell": "as the zone",
+   "use": [
+    "the spring"
+   ],
+   "finds": [
+    {
+     "what": "cress",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z13-33-3",
+   "plan": "site-z13-33",
+   "planName": "The Green Tongue",
+   "room": "3",
+   "name": "The saplings",
+   "zone": "z13",
+   "light": "oak saplings knee high, growing among the dead trunks along the stream's first hundred paces",
+   "sound": "water",
+   "smell": "as the zone",
+   "use": [
+    "the saplings"
+   ],
+   "finds": [
+    {
+     "what": "that they are a few years old",
+     "dc": 12,
+     "how": "look at their growth",
+     "note": "whether that means anything is argued at the Moot"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}

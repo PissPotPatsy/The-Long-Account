@@ -1,0 +1,29 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# An empty sound or smell means "as the zone".
+weald 1 = z13-2
+weald 2 = z13-6
+weald 3 ~ a palisade round a longhouse, kilns and clamps ~ a steading's noise ~ pitch, charcoal smoke ~ the longhouse, inside the palisade; the pitch kilns, beside it; the charcoal clamps, at the clearing's edge; the name-post in the yard ~ timber, pitch and charcoal@10@by trade; the names on the post, oldest at the bottom@10@read it ~ steaders@the steading@always ~
+weald 4 ~ a clearing crowded with carved posts; it is running out of room ~ ~ ~ the Moot-ground: every steading has set up a copy of its post, and the Moot meets surrounded by every name in the Weald ~ a copy of every steading's post@10@look; news of the Grass@12@ask at the Moot ~ ~
+weald 5 = z13-4
+weald 6 = z13-14
+site-z13-18 1 ~ thirty-year birch grown up in what was a clearing ~ ~ ~ the birch wood ~ the old track's ruts, under the leaves@12@clear the leaves ~ ~
+site-z13-18 2 ~ nineteen posts, every face cut with names ~ ~ moss ~ the ring ~ steadings nobody now living can place@12@read the posts ~ ~
+site-z13-18 3 ~ three posts lying flat ~ ~ ~ the fallen three ~ that they did not rot through: they were cut@12@look at the ends; that their names have been adzed off, face by face@10@look; the Moot moved the year after ~ ~
+site-z13-21 1 ~ a track between grey trunks, nothing growing on it ~ none ~ ~ the track ~ cart ruts, as sharp as the day they were made@10@look ~ ~
+site-z13-21 2 ~ log walls to the eaves, the roof down inside ~ none ~ ~ the hall ~ tools on their pegs@10@look; a loom with the cloth still on it@10@look ~ ~
+site-z13-21 3 ~ a name-post cut with names to head height ~ none ~ ~ the post ~ the last name, cut in a child's letters@10@read it; a line under it, cut by the same hand, as a post-carver does when a steading ends@12@look below the name ~ ~
+site-z13-24 1 ~ twelve plain posts, uncarved: not name-posts ~ ~ ~ the posts ~ a steading's mark burned on each@10@look ~ ~
+site-z13-24 2 ~ a flat stone with a dish worn in it ~ ~ pitch ~ the stone: lots are laid out on it ~ pitch, charcoal and axe-handles, laid out in lots@10@by trade ~ Edwin Hearne, a pitch-boiler, about fifty@the Trade Stone@trade days; steaders@the Trade Stone@trade days ~
+site-z13-24 3 ~ on the grass side of the stone, a second dish ~ ~ grass ~ none: what is left there is not drawn; the steaders take it and do not discuss it west of the Moot ~ ~ ~
+site-z13-27 1 ~ a circle of ordinary great oaks, as if planted ~ ~ ~ the ring of oaks ~ acorns, which the steadings gather for planting@10@look ~ ~
+site-z13-27 2 ~ a trunk fifteen paces round, with one limb sawn off long ago, the scar healed over ~ ~ ~ the tree ~ that the scar is the width of a name-post@12@measure it ~ ~
+site-z13-27 3 ~ a room inside the tree: a floor of leaf-mould, walls of living wood ~ none ~ ~ the hollow ~ names cut inside, small, hundreds: not the dead, but the newborn@10@read the walls ~ Wynflaed Hurst, who cuts the names, about seventy@the Hollow Oak@not written ~
+site-z13-29 1 ~ fresh stumps, white, with felled trunks still lying ~ ~ cut wood ~ the south end ~ axes, wedges and a drag-chain@10@look ~ ~
+site-z13-29 2 ~ a mile of grey stumps in rows ~ none ~ ~ the avenue ~ a steading's mark on every tenth stump: their share of the work@12@read the stumps ~ ~
+site-z13-29 3 ~ a stretch of a hundred paces where no trunk has been felled ~ none ~ ~ none: nobody has taken on its length ~ that the steading whose share it was is the one whose hall stands in the dead wood@15@match the marks on either side ~ ~
+site-z13-31 1 ~ a dip screened by holly ~ ~ ~ the hollow ~ snares, well set@12@look before stepping ~ ~
+site-z13-31 2 ~ one room, swept, with a bed and a bench ~ ~ smoke ~ the bed; the bench ~ a carver's tools, the best in the Weald@10@look ~ one person, who stays unnamed@the hut@some days ~
+site-z13-31 3 ~ a length of oak on the bench, half carved ~ ~ ~ the block ~ that it is a name-post, a hand high, with one name on it@10@look ~ ~
+site-z13-33 1 ~ dead trunks right up to the first green branch ~ ~ ~ the grey edge ~ deer tracks, from every side@10@look ~ ~
+site-z13-33 2 ~ clear water rising in gravel under alders ~ water ~ ~ the spring ~ cress@10@look ~ ~
+site-z13-33 3 ~ oak saplings knee high, growing among the dead trunks along the stream's first hundred paces ~ water ~ ~ the saplings ~ that they are a few years old@12@look at their growth; whether that means anything is argued at the Moot ~ ~
