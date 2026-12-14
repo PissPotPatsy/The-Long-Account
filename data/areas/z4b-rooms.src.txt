@@ -1,0 +1,61 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# plan room = z4b-N   means: the same place as that one on the zone sheet
+peg-houses 1 ~ stone rooms with timber additions, joined by planks over water ~ planks; voices ~ fish, wood smoke ~ the plank walks between foundations: one at a time; the rooms open to trade by day ~ fish@10@offered in trade ~ the post households@the walks@always ~
+peg-houses 2 ~ two pale posts in open water, one upright and one leaning, carved from base to top ~ water on the posts ~ marsh ~ the Crooked Pair: the upright one is the King's post, staked with the word, which has never moved ~ which is the King's post@10@the upright one; what the carving says@15@read it from a boat ~ ~
+peg-houses 3 ~ dim; a cupboard ~ a page turning ~ old paper ~ the local book: not for sale; copying it is a favour ~ a reading from the local book@12@ask, and be owed nothing for it ~ Orenna Sedge@the cupboard@day ~
+peg-houses 4 ~ low ragged screens against the sky ~ laundry in the wind ~ drying fish ~ the screens: laundry and fish, not to be touched ~ surveyors' brass rods, salvaged from the drowned survey hut@12@ask what they would take for one ~ the post households@the screens@day ~
+dry-table 1 ~ a raised plinth with wide steps ~ clients talking low ~ wet wool ~ the steps: clients wait here ~ who is waiting, and for what reading@10@listen ~ clients@the steps@day ~
+dry-table 2 ~ dim behind the screen ~ dripping ~ wet oilcloth ~ the screened entry: wet gear is left here ~ whether Neris is in@10@her gear ~ ~
+dry-table 3 ~ a long room with a stone table down the middle; window light ~ poles set down; a pen ~ ink, oilcloth ~ the stone table; the banded poles; the oilcloth-covered record cupboard; copies of old sheets that show where the Measures' roads were in earlier years ~ where a road ran in an earlier year@12@ask for the old sheet ~ Dain Orrel@the long room@day; Neris Kett@the long room@when she is in from the field ~
+dry-table 4 ~ the hearth's light ~ the fire ~ wood smoke, glue ~ the hearth: pole joints are kept here, away from the records ~ ~ ~
+dry-table 5 ~ one upper shutter's light ~ a pen ~ ink ~ the upper shutter: the sheets are kept in its light ~ the sheet you need@12@ask its keeper ~ Ulla Renn, who keeps the sheets@the upper shutter@day ~
+dry-table 6 ~ open; two boards by the door, the second the larger; the correction board stands apart on the house's other side ~ wind on the boards ~ chalk ~ the first board: immediate warnings, free; the second: services and debts; the correction board: every withdrawn recommendation, with its date and reason ~ today's warnings@10@the first board; a recommendation that was withdrawn@12@the correction board ~ ~
+dry-table 7 = z4b-13
+dry-table 8 = z4b-9
+dry-table 9 = z4b-7
+site-z4b-8 1 ~ sheltered water under the bank ~ none ~ eel ~ the lee side: still water ~ ~ ~
+site-z4b-8 2 = z4b-8
+site-z4b-8 3 ~ open; a net on a pole, on its hook ~ none ~ wet net ~ the lifting net: shared, and hung back on its hook ~ ~ ~
+site-z4b-14 1 ~ wall-tops a foot wide, just under or just over the water ~ water over stone ~ marsh ~ the wall-tops: the way, single file (Dexterity 10) ~ ~ ~
+site-z4b-14 2 = z4b-14
+site-z4b-14 3 ~ open ~ none ~ wet stone ~ the mark under each number: the crown over a rod ~ the mark@10@look under the number ~ ~
+long-cut 1 ~ open; the channel leaves the Mouths ~ water running ~ wet stone ~ the head: the start of the maintenance walk ~ ~ ~
+long-cut 2 ~ a stone walk beside the water, in sections ~ reed ~ marsh ~ the walk: firm in its sections; there are gaps, hidden by reeds ~ a gap@15@probe ahead with a pole ~ ~ reed-jaws where the reeds stand close@always
+long-cut 3 = z4b-17
+long-cut 4 = z4b-19
+long-cut 5 = z4b-22
+far-bank-gate 1 ~ two piers and no doors ~ people waiting ~ wet stone ~ the gate: travellers wait here for escorts ~ who is waiting@10@ask ~ travellers waiting for escorts@the piers@day ~
+far-bank-gate 2 ~ dim under the long roof; found things hung in rows ~ things knocking together ~ wet leather ~ the Return Shelf: its belongings are someone's, hung here to be claimed ~ something of yours, or of someone you know@12@walk the shelf ~ Esken Vale, waiting for news of his handcart@the shelf@some days ~
+far-bank-gate 3 = z4b-25
+lower-measures 1 ~ wall-tops in straight lines over flat water ~ water over stone ~ marsh ~ the wall-tops: ways, at low water; nobody lives here ~ ~ ~ harrow eels@always
+lower-measures 2 = z4b-27
+three-plots 1 = z4b-30
+three-plots 2 = z4b-29
+three-plots 3 = z4b-28
+three-mouths 1 ~ an arch with water sliding into it ~ water drawn in ~ wet stone ~ the first mouth: a way in, partly useful ~ how far it is useful@12@watch a floating stick ~ ~
+three-mouths 2 ~ an arch choked with debris ~ debris knocking ~ rot ~ none: debris ~ ~ ~
+three-mouths 3 ~ an arch narrowed by repairs of different ages ~ water forced through ~ wet timber, mortar ~ the third mouth: the repairs can be read, oldest to newest ~ whose repair is the newest@12@pale timber ~ ~
+three-mouths 4 = z4b-37
+three-mouths 5 ~ tall brick vaults, half-full at low water; dark ~ water under vaulting ~ cold brick ~ the vaults: by boat; the sluice gates are rusted open ~ the surveyors' marks every hundred paces@10@a light on the wall ~ ~ harrow eels@always; a sluice-pike in the pool@always
+three-mouths 6 ~ black water; a great treadwheel standing in it ~ water on the wheel ~ rust, lamp oil ~ the pumping hall; the keeper's room, above the waterline ~ the sluice-keepers' last log@12@the keeper's room; a set of sluice keys@12@the keeper's room; lamp oil in sealed jars@10@the keeper's room; the King's drainage plan of the whole basin@12@the keeper's room ~ ~
+site-z4b-45 1 ~ open on the dry rim; a path worn by one pair of feet at a time ~ wind ~ dry grass ~ the rim path ~ a reader's sighting staff, left leaning@10@the pillar's foot ~ ~
+site-z4b-45 2 ~ brick laid tight, the corners still sharp; iron rungs up the south face ~ wind ~ old brick ~ the rungs: a climb to the cap ~ the stud on the cap, with a cross cut in it finer than a hair@12@climb and look ~ ~
+site-z4b-45 3 ~ open; the east face at eye height ~ none ~ old brick ~ the cut words ~ FROM THIS POINT, and nothing else@10@read; where the matching words are@12@at the other end ~ ~
+site-z4b-47 1 ~ four square ponds with a plank across one ~ none ~ clay ~ the ponds: clay, blue and clean, a spade deep ~ clay@10@dig ~ ~ harrow eels@always
+site-z4b-47 2 ~ three ovens; one still full ~ none ~ old soot ~ the kilns: a last firing, stacked and never lit ~ green bricks by the thousand, unfired, sound under their own dust@10@the full oven ~ ~
+site-z4b-47 3 ~ a heap of fused brick; one brick set apart on top ~ none ~ old brick ~ the wasters ~ the brick set apart: stamped with a crown and a surveyor's initials, and scratched under them THE LAST@12@look at the top of the heap ~ ~
+site-z4b-49 1 ~ a drowned wall whose top is a path at low water ~ water over stone ~ marsh ~ the wall-top way out to the cap, at low water ~ a boat-hook@10@on the wall ~ ~ reed-jaws in the deep pockets either side@always
+site-z4b-49 2 ~ a stone slab a hand above the water ~ water round the stone ~ wet stone ~ the cap ~ the bronze stud at its centre, the twin of the northern one@10@look ~ ~
+site-z4b-49 3 ~ below the surface on the west face ~ none ~ marsh ~ the cut letters, felt by hand ~ TO THIS POINT@15@feel under the water ~ ~
+site-z4b-51 1 ~ an oak gate on a chain; a tariff board beside it ~ the chain ~ goat ~ the gate; the tariff board ~ the fee to redeem a cow, a pig, a goose@10@read the board ~ ~
+site-z4b-51 2 ~ a round yard, dry, deep in old dung ~ goats ~ goat, dung ~ the ring: shelter; a trough cut from one stone ~ ~ Seth and Ruth Tench, and their goats@the ring@always ~
+site-z4b-51 3 ~ dim in the lean-to; a slate hung inside ~ none ~ slate dust, damp ~ the pinder's hut; the slate ~ the beasts held and never redeemed@10@read the slate; the last entry, a plough-ox, S.0@10@the bottom line ~ ~
+site-z4b-53 1 ~ a brick platform a foot clear of the water, with a boat ring ~ water round brick ~ old mussel ~ the platform; the boat ring ~ mussel shells in heaps: somebody ate here for a season@10@look ~ ~
+site-z4b-53 2 ~ two rooms and a dairy; no roof; the chimney breast is whole ~ wind in the rooms ~ old brick ~ the house: walls against the wind; a fire can be lit in the whole chimney ~ a dresser and a cheese press@10@the rooms ~ ~
+site-z4b-53 3 ~ over the door ~ none ~ wet stone ~ the lintel: a crown, a measure number and four lines ~ the lease: so many bushels at harvest, and KEEP THE WALL@10@read; that the wall is the one that failed@12@look east from the door ~ ~
+site-z4b-55 1 ~ a grassed bank with a mown path ~ wind ~ cut grass ~ the mown path: somebody mows it ~ a scythe-stone@10@by the path ~ ~
+site-z4b-55 2 ~ a mound a stride high with a brick kerb ~ none ~ wet brick, rust ~ the grave ~ a surveyor's chain laid round the kerb, link by link, rusted to the brick@10@look ~ ~
+site-z4b-55 3 ~ a tall headstone looking east ~ wind ~ wet stone ~ the headstone: a crown and an office, HIS MAJESTY'S SURVEYOR OF THE MEASURES, and a blank where the name flaked away ~ under the blank, cut later by another hand: HE WAS OUT BY A FOOT@10@read ~ ~
+site-z4b-4 1 ~ a round earth mound ~ wind ~ turf ~ the mound: height, and a dry camp ~ ~ ~
+site-z4b-4 2 ~ open on top; a stone table ~ wind ~ wet stone ~ the sighting table: grooved toward each of the basin's marks ~ what each groove points at@12@sight along it ~ ~
+site-z4b-4 3 = z4b-4
