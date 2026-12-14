@@ -5,7 +5,7 @@ import { buildWorld, buildAsh, walkable, WALL_X, ROAD_HALF } from './world.js';
 import { Frame } from './post.js';
 import { Fight, makeRng, FORMS } from './fight.js';
 import { openBook } from './book.js';
-import { Talk, loadTalk, TALK_CSS } from './talk.js';
+import { Talk, loadTalk, TALK_CSS, voiceFor } from './talk.js';
 import { loadLevels } from './levels.js';
 
 const PX = 0.015, $ = (id) => document.getElementById(id);
@@ -140,23 +140,7 @@ function tally() { if (!levels || !fight) return ''; const got = levels.award(le
   let h = `<p class="k">What it was worth</p><p>${got.total} in all, ${got.each} each. ${Object.keys(NAMES).map((id) => `${NAMES[id]}: level ${levels.who[id].level}, ${levels.toNext(id)} to the next`).join('. ')}.</p>`;
   for (const u of got.ups) h += `<p class="k">${NAMES[u.id]} is level ${u.level}</p><p>${u.hp} more hit points. ${u.own ? `<b>${u.own.name}.</b> ${u.own.does} ` : ''}${u.learns.filter((x) => !(u.own && /Ability Score|Extra Attack/.test(x))).join('. ')}</p>`; return h; }
 // what the party shouts in a fight: each call-out is hung on something that has just happened in the rules
-function voice(e) {
-  if (!talk || !fight) return; const u = (id) => fight.unit(id), hero = (id) => u(id) && u(id).side === 'party';
-  if (e.t === 'callout') talk.call(e.seen ? 'flank_seen' : 'flank_unseen', e.seen ? { who: e.id, every: 0 } : { every: 0 });
-  else if (e.t === 'flank' && e.step === 2) talk.call('flank_arrives', { every: 0 });
-  else if (e.t === 'wind') talk.call('wind', { who: e.id });
-  else if (e.t === 'joint') talk.call('joint', { every: 0 });
-  else if (e.t === 'form') talk.call('form', { every: 0 });
-  else if (e.t === 'cough') talk.call('cough', { every: 12 });
-  else if (e.t === 'stake') talk.call('stake', { who: 'edda', every: 0 });
-  else if (e.t === 'say' && /shield|board/i.test(e.text || '') && hero(e.id)) talk.call('guard', { who: 'rafe' });
-  else if (e.t === 'say' && /reads|counts|will do next/i.test(e.text || '')) talk.call('count', { who: 'rafe' });
-  else if (e.t === 'down') { if (hero(e.id)) talk.call('ally_down', { not: e.id, every: 0 }); else talk.call('enemy_down', { every: 3 }); }
-  else if (e.t === 'attack') { const a = u(e.from), b = u(e.to);
-    if (a && a.side === 'party') { if (e.act === 'count' || /count/i.test(e.name || '')) talk.call('count', { who: 'rafe' }); else if (/hook/i.test(e.name || '') && e.hit) talk.call('hook', { who: 'merrick' }); else if (/swing/i.test(e.name || '') && e.hit) talk.call('swing_hit', { every: 4 }); else if (!e.hit) talk.call('miss', { who: e.from, every: 9 }); }
-    else if (b && b.side === 'party' && e.hit && !b.down) talk.call(b.hp < b.max / 2 ? 'badly_hurt' : 'hit_taken', { who: e.to, every: 6 }); }
-  else if (e.t === 'end' && e.result === 'won') talk.call('won', { every: 0 });
-}
+function voice(e) { voiceFor(talk, fight, e); }
 function playEvent(e) {
   voice(e);
   busy = 0.25;
