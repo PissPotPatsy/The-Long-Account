@@ -183,7 +183,7 @@ const LANDS = [{ plan: 'moss-hythe', place: 'z3-6' }, { plan: 'bellwether-yard',
   { plan: 'site-z1-4', place: 'z1-4' }, { plan: 'site-z1-8', place: 'z1-8' }, { plan: 'site-z1-9', place: 'z1-9' }, { plan: 'site-z1-10', place: 'z1-10' }, { plan: 'site-z1-18', place: 'z1-18' },
   { plan: 'site-z1-25', place: 'z1-25' }, { plan: 'site-z1-27', place: 'z1-27' }, { plan: 'site-z1-28', place: 'z1-28' }, { plan: 'site-z1-39', place: 'z1-39' },
   // Coldbarrow: its place is the north gate (room 7), so the town is laid south of it, wholly in Z1 (z2-1 is its south road 'from Z1')
-  { plan: 'coldbarrow', place: 'z1-30', anchor: 7, shift: [-72, -24], whole: true, through: true, inside: ['z1-31'] },
+  { plan: 'coldbarrow', place: 'z1-30', anchor: 7, shift: [-72, -24], whole: true, through: true, inside: ['z1-31'], below: { sheet: 1, same: true, depth: 3, room: 5 } },
   { plan: 'halwen-house', place: 'z2-42', below: { sheet: 1, under: [86, 58], depth: 4.2 } }, { plan: 'rooks-stair', place: 'z2-22', shift: [30, 6], heights: 1, link: [48, 2] }];
 const CAP = { room: 6, hall: 24, tank: 10, fold: 20, heap: 4 };
 const lands = [];
@@ -226,7 +226,11 @@ for (const D of LANDS.filter((x) => places.some((p) => p.id === x.place))) {
     new_here: 'Set by rule (tools/gen_region.js, LANDS) and new: where the plan stands (the room its way leads into at its place\'s cell, north up), its scale' + (s < u ? ' (' + s + ' m to a unit where the plan draws ' + u + ', to keep the zone\'s other places and ways off it)' : '') + ', buildings, tanks, folds and stacks at a house\'s size inside their drawn boxes, gates 4 m at most, and the walled way.' });
   { const Ld = lands[lands.length - 1];
     // a sheet below (Halwen House's service works): in metres from its stair, the stair set under a point of the first sheet
-    if (D.below) { const L2 = P.levels[D.below.sheet], sq2 = /1 square = ([\d.]+) m/.exec(L2.note || ''), u2 = L2.unit || (sq2 ? +sq2[1] / (L2.gridStep || 1) : 1), st = (L2.stairs || [])[0], c2 = st ? [st.r[0] + st.r[2] / 2, st.r[1] + st.r[3] / 2] : [0, 0];
+    if (D.below && D.below.same) { const L2 = P.levels[D.below.sheet];      // a second sheet drawn on the same grid as the first (Coldbarrow's drains under the town): laid with the land's own mapping
+      Ld.below = { at: [0, 0], same: true, depth: D.below.depth, unit: s, name: L2.name, room: P.id + '-' + D.below.room,
+        areas: (L2.areas || []).filter((a) => a.r).map((a) => ({ k: a.k, room: P.id + '-' + D.below.room, rect: [M([a.r[0], a.r[1]]), M([a.r[0] + a.r[2], a.r[1] + a.r[3]])] })),
+        marks: (L2.marks || []).map((m) => ({ t: m.t, label: m.label || null, at: M(m.at) })), routes: (L2.routes || []).map((r) => ({ k: r.k, pts: r.pts.map(M) })), cap: L2.cap || '' }; }
+    else if (D.below) { const L2 = P.levels[D.below.sheet], sq2 = /1 square = ([\d.]+) m/.exec(L2.note || ''), u2 = L2.unit || (sq2 ? +sq2[1] / (L2.gridStep || 1) : 1), st = (L2.stairs || [])[0], c2 = st ? [st.r[0] + st.r[2] / 2, st.r[1] + st.r[3] / 2] : [0, 0];
       const M2 = (q) => [+((q[0] - c2[0]) * u2).toFixed(2), +((q[1] - c2[1]) * u2).toFixed(2)], keyOf2 = (z) => P.key.find((k) => String(k.z) === String(z)) || {};
       Ld.below = { at: M(D.below.under), depth: D.below.depth, unit: u2, name: L2.name,
         areas: (L2.areas || []).map((a) => ({ z: a.z || null, room: a.z ? P.id + '-' + a.z : null, k: a.k, name: a.z ? keyOf2(a.z).n : null, ...(a.r ? { rect: [M2([a.r[0], a.r[1]]), M2([a.r[0] + a.r[2], a.r[1] + a.r[3]])] } : {}) })),
