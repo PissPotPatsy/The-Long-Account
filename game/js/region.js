@@ -2154,14 +2154,14 @@ const NAMES = { rafe: 'Rafe', merrick: 'Merrick', edda: 'Edda' }, IX = { rafe: 0
 // them. A beat is staged only when everything it needs is drawn. Story state (which beats are done, who walks) is
 // kept in the browser where it can be. region.html?story starts or carries on the winter; without it the country is
 // open to walk with all three (the test country).
-const STORY_KEY = 'long-account-story-1', STAGED = { W0: stageW0, W1: stageW1, W2: stageW2, W3: stageW3, W10: stageW10, W12: stageW12 };
+const STORY_KEY = 'long-account-story-1', STAGED = { W0: stageW0, W1: stageW1, W2: stageW2, W3: stageW3, W10: stageW10, W12: stageW12, W15: stageW15 };
 const story = { on: false, done: [], wounds: [], beat: null, run: null };
 function present(id) { if (!story.on) return true; return storyParty().includes(id); }
 function storyParty() { const next = story.beat || (zoneBook && zoneBook.road || []).find((r) => r.part === 'winter' && !story.done.includes(r.id)); const p = next && next.party ? next.party.toLowerCase() : 'rafe, merrick, edda'; return ['rafe', 'merrick', 'edda'].filter((id) => p.includes(id)); }
-function saveStory() { try { localStorage.setItem(STORY_KEY, JSON.stringify({ done: story.done, wounds: story.wounds, spent: story.spent || [], finds: story.finds || [], chill: story.chill || null, learned: story.learned || [] })); } catch (e) { /* no store: this visit only */ } }
+function saveStory() { try { localStorage.setItem(STORY_KEY, JSON.stringify({ done: story.done, wounds: story.wounds, spent: story.spent || [], finds: story.finds || [], chill: story.chill || null, learned: story.learned || [], cough: story.cough || null })); } catch (e) { /* no store: this visit only */ } }
 let zoneBook = null;
 function startStory() {
-  try { const s = JSON.parse(localStorage.getItem(STORY_KEY) || 'null'); if (s) { story.done = s.done || []; story.wounds = s.wounds || []; story.spent = s.spent || []; story.finds = s.finds || []; story.chill = s.chill || null; story.learned = s.learned || []; } } catch (e) { /* none */ }
+  try { const s = JSON.parse(localStorage.getItem(STORY_KEY) || 'null'); if (s) { story.done = s.done || []; story.wounds = s.wounds || []; story.spent = s.spent || []; story.finds = s.finds || []; story.chill = s.chill || null; story.learned = s.learned || []; story.cough = s.cough || null; } } catch (e) { /* none */ }
   if (story.done.includes('W3')) { const b = houses.find((h) => h.plan === 'watchhouse'); if (b && lew) w3After(b, false); }      // Lew is dead, and stays dead
   story.on = true; const beats = (zoneBook.road || []).filter((r) => r.part === 'winter');
   // a beat that cannot be staged yet is passed over, and said so: the winter starts at the first one that can
@@ -2324,9 +2324,51 @@ function w12End(run, e) {
     party[IX.merrick].tied = false; for (const q of run.gobs) q.fig.mesh.visible = q.fig.shadow.visible = false; story.done.push('W12'); story.run = null; saveStory(); state.beatDone = 'W12'; story.nextAt = tNow + 8; }) }]);
 }
 
+// W15, The third arch (the book; novel chapter 15; lore/roofed-mile-third-arch.md): the thing in the roof of the
+// Roofed Mile, the gallery-crawler of sitting 67, met at the third arch. The book's tell ("Grit sifts down; a
+// dragging sound overhead. It comes to a cough.") and counter ("Quicklime in the face, then lamp oil and fire. It is
+// driven off, not killed, and never named."), cost (Merrick's back raked in four furrows; the lamp) and finds (the
+// road north open; the first of the crust) are played and written into the save. Nobody names it: the beat calls it
+// only "it". By rule (new): the third arch is the atlas's, counted from the south mouth (the zone sheet puts it
+// further in; the owner has that question); the company comes in at the south mouth; one sack of the Split Kiln's
+// half cart is carried as fight lime if the save has it, beside the handcart's two; it drops at Merrick's cough under
+// the arch; in this beat lime blinds it for two turns without ending the fight, the lamp's oil and fire (after the lime)
+// drive it up into the roof, and nothing brings it below 1 hit point; the furrows are said at its first hit on
+// Merrick and written at the end however the fight fell; the lamp is gone from the story until a lamp is found
+// again (W16's hewer's lamp). Not played: the Old Charcoal Lodge's five bowls for six and the bell code in Edrin's
+// gutter lead, which the chapter has but the beat does not.
+const lampGone = () => story.on && (story.spent || []).includes('the lamp') && !(story.finds || []).some((f) => /hewer's lamp/i.test(f));
+function stageW15(beat) {
+  const C = crawler; if (!gal || !gal.atFn || !C) { say('The Roofed Mile or the thing in its roof is not drawn here.'); return; }
+  const sA = gal.L - GALLERY.bay * 2.5, sIn = gal.L - 1.5, [x0, z0] = gal.atFn(sIn, 0);      // the third arch, counted from the south mouth (the atlas)
+  storyParty().forEach((id, i) => { const f = party[IX[id]]; const [x, z] = gal.atFn(sIn + i * 1.1, 0); f.pos.set(x, 0, z); f.to = null; f.anim = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x0, 0, z0);
+  const f = C.dogs[0].fig, [hx, hz] = gal.atFn(sA, 3.6); C.home = [hx, hz]; C.sD = sA; C.state = 'beat'; C.spent = false; C.told = true; C.dogs[0].down = false; C.dogs[0].fled = false; f.pos.set(hx, 0, hz); f.lift = 5.8; f.anim = null; f.mesh.visible = f.shadow.visible = false; f.update(0);
+  const d = C.dogs[0].data; d.noKill = true; d.limeHolds = true; C.extra = { oil: true, noLamp: false };
+  const half = (story.finds || []).some((q) => /half a cart of lime/.test(q)); if (half && (state.lime || 0) < 1) { state.lime = 1; state.limeFromKiln = true; }
+  story.run = { id: 'W15', C, sA, step: 'walk', t: 0, hurt: false, lampGone: false };
+  say(`${beat.title}. The Roofed Mile, from the south mouth.${half ? ' A sack of the Split Kiln\'s lime rides with them.' : ''}`);
+}
+function w15Hit() { const run = story.run; if (!run || run.id !== 'W15' || run.hurt) return; run.hurt = true; say('It rakes Merrick across the back: four furrows.'); }
+function w15Step(dt) { const run = story.run; if (!run || run.id !== 'W15') return; run.t += dt; const C = run.C, f = C.dogs[0].fig, lead = party[0];
+  if (run.step === 'walk' && mode === 'walk') { const g = galAt(lead.pos.x, lead.pos.z); if (!g || !g.in) return;
+    if (!run.grit && Math.abs(g.s - run.sA) < 14) { run.grit = true; say('Grit sifts down. A dragging sound overhead.'); }
+    if (Math.abs(g.s - run.sA) < 2.4) { run.step = 'cough'; run.ct = 0; const m = party[IX.merrick]; m.play('hurt', 0.5); say('Merrick coughs.'); } return; }
+  if (run.step === 'cough') { run.ct += dt; if (run.ct > 0.9) { run.step = 'drop'; run.dt = 0; const m = party[IX.merrick], g = galAt(m.pos.x, m.pos.z), [x, z] = gal.atFn(Math.max(0, Math.min(gal.L, (g ? g.s : run.sA) - 1.6)), 0.8); f.pos.set(x, 0, z); f.lift = 5.8; f.face = Math.sign(m.pos.x - x) || 1; f.mesh.visible = f.shadow.visible = true; say('It comes to the cough. It drops out of the roof.'); } return; }
+  if (run.step === 'drop') { run.dt += dt; f.lift = Math.max(0, 5.8 * (1 - (run.dt / 0.45) ** 2)); f.update(dt); if (run.dt >= 0.45) { f.lift = 0; run.step = 'fight'; C.state = 'fight'; startFight(C); } return; }
+  if (run.step === 'fight' && mode === 'walk' && (!fight || fight.over)) { const d = C.dogs[0];
+    if (state.lastResult !== 'won') { run.step = 'lost'; card('<h1>The Mile keeps them</h1><p>The company is down under the third arch.</p>', 'Begin again', () => { party.forEach((q) => { q.anim = null; }); f.mesh.visible = f.shadow.visible = false; C.state = 'wait'; story.run = null; stageW15(story.beat); }); return; }
+    run.step = 'up'; run.ut = 0; C.state = 'beat'; d.fled = true; f.to = null; }
+  if (run.step === 'up') { run.ut += dt; f.lift = Math.min(5.8, run.ut * 5); f.update(dt); if (f.lift >= 5.8) { f.mesh.visible = f.shadow.visible = false; C.state = 'gone'; run.step = 'end'; w15Finish(run); } }
+}
+function w15Finish(run) {
+  card(`<h1>The third arch</h1><p>It is driven off into the roof, burning. Nobody names it.</p><p><b>Cost.</b> Merrick's back raked in four furrows; the lamp.</p><p><b>Found.</b> The road north open. The first of the crust.</p>${state.lastTally ? `<p>Worth ${state.lastTally.total}, ${state.lastTally.each} each.</p>` : ''}`, 'Go on', () => {
+    story.wounds.push({ who: 'merrick', where: 'back, four furrows', beat: 'W15' });      // the book's cost stands, however the blows fell
+    story.spent = (story.spent || []).concat(['the lamp']); story.finds = (story.finds || []).concat(['the road north open']); story.cough = { who: 'merrick', stage: 'crust', beat: 'W15' };      // N15: the cough's crust begins here
+    story.done.push('W15'); story.run = null; saveStory(); state.beatDone = 'W15'; story.nextAt = tNow + 8; }); }
+
 // the next beat, when one is done
 function nextBeat() { if (story.run && !story.done.includes(story.run.id)) return; story.beat = null; story.run = null; const beats = (zoneBook.road || []).filter((r) => r.part === 'winter');
-  const passed = []; for (const b of beats) { if (story.done.includes(b.id)) continue; if (STAGED[b.id]) { if (story.run && story.run.id === b.id) return; story.beat = b; arrangeParty(); if (passed.length) say(`Passed over, not staged yet: ${passed.join(', ')}.`); STAGED[b.id](b); return; } passed.push(b.title); }
+  const passed = []; for (const b of beats) { if (story.done.includes(b.id)) continue; if (STAGED[b.id]) { if (story.run && story.run.id === b.id) return; story.beat = b; story.cues = []; $('orders').replaceChildren(); arrangeParty(); if (passed.length) say(`Passed over, not staged yet: ${passed.join(', ')}.`); STAGED[b.id](b); return; } passed.push(b.title); }
   arrangeParty(); if (passed.length) say(`The winter goes on. ${passed[0]} is not staged yet.`); }
 // W2, In the passage, thrust (the book; novel chapter 2; the warning book's second entry): goblins hold the house.
 // "Two goblins left in the house, we think. One in the yard by the door, one at the hall end of the passage. They
@@ -2554,7 +2596,7 @@ function w0Finish(run) {
 function storyStep(dt) {
   if (story.nextAt && tNow >= story.nextAt) { story.nextAt = 0; nextBeat(); }      // the next beat, in the game's own time
   if (story.cues && story.cues.length) { const due = story.cues.filter((c) => tNow >= c.at); story.cues = story.cues.filter((c) => tNow < c.at); for (const c of due) c.fn(); }
-  w0Step(dt); w2Step(dt); w3Step(dt); w10Step(dt); w12Step(dt);
+  w0Step(dt); w2Step(dt); w3Step(dt); w10Step(dt); w12Step(dt); w15Step(dt);
   const run = story.run; if (!run || run.id !== 'W1' || mode !== 'walk') return; const lead = party[0], pk = run.pk; run.t += dt;
   const d = Math.hypot(lead.pos.x - run.fire[0], lead.pos.z - run.fire[1]);
   if (run.t > 5 && !run.seen) { run.seen = true; say('Greymaw. One comes in low with its tail down. It is not tame.'); setTimeout(() => say('Do not whistle. Keep moving to the fire.'), 3800); }
@@ -2569,7 +2611,7 @@ function startFight(pk) {
   for (const f of party) { f.to = null; f.ready = true; }
   pk.dogs.forEach((d, i) => { const f = d.fig, side = f.pos.x >= lead.pos.x ? 1 : -1; f.to = new THREE.Vector3(lead.pos.x + side * ((pk.kind === 'troll' ? 3.2 : 2.2) + (i % 2) * 0.9), 0, lead.pos.z + (i - 1.5) * 0.7); f.ready = true; });
   const P = slice.party.filter((u) => present(u.id)).map((u) => { const g = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + g.hp, atk: u.atk + g.atk, gains: levels ? levels.gains(u.id) : [] }; });
-  fight = new Fight({ ...slice, party: P, joint: P.length === 3 ? slice.joint : null, enemies: pk.dogs.map((d) => d.data), lime: state.lime || 0, sides: pk.sides || null, tell: `${pk.kindName || 'Greymaw'}. ${pk.counter}`, finds: '', form: 'file', passage: false, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind) }, makeRng(pk.dogs.length * 104729 + Math.floor(tNow * 1000)));
+  fight = new Fight({ ...slice, party: P, joint: P.length === 3 ? slice.joint : null, enemies: pk.dogs.map((d) => d.data), lime: state.lime || 0, sides: pk.sides || null, tell: `${pk.kindName || 'Greymaw'}. ${pk.counter}`, finds: '', form: 'file', passage: false, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind), ...(pk.extra || {}) }, makeRng(pk.dogs.length * 104729 + Math.floor(tNow * 1000)));
   fight.pack = pk; state.log = []; say(`${pk.kindName || 'Greymaw'}. ${pk.counter}`); if (talk) talk.call('start', { who: 'rafe', every: 0 }); drawOrders();
 }
 function drawOrders() {
@@ -2584,6 +2626,8 @@ function take() {
     if (e.t === 'attack' && e.act === 'charge') { const a = figOf(e.from), b = figOf(e.to); if (a && b && b !== party[0]) { const away = Math.sign(b.pos.x - party[0].pos.x) || -1; a.pos.x = b.pos.x + away * 1.5; a.pos.z = b.pos.z + 0.2; a.to = null; a.update(0); } }      // a charge from behind comes round to the rear rank
     if (e.t === 'attack' && e.hit && fight.swarm && fight.swarm.why === 'w12') w12Hit(e.to);
     if (e.t === 'joint' && fight.swarm && fight.swarm.why === 'w12' && story.run) story.run.floorUsed = true;
+    if (e.t === 'attack' && e.hit && e.to === 'merrick' && story.run && story.run.id === 'W15') w15Hit();
+    if (e.t === 'lamp_gone' && story.run && story.run.id === 'W15') story.run.lampGone = true;
     if (e.t === 'attack') { const a = figOf(e.from), b = figOf(e.to); if (a && b) { a.face = Math.sign(b.pos.x - a.pos.x) || a.face; a.play('attack', 0.55); if (e.hit) setTimeout(() => { if (!(b.anim && b.anim.name === 'fall')) b.play('hurt', 0.5); }, 220); }
       line = `${fight.unit(e.from).name}, ${e.name}, at ${fight.unit(e.to).name}: ${e.total} against ${e.ac}, ${e.hit ? 'a hit for ' + e.dmg : 'a miss'}.`;
       if (talk && !fight.den && !fight.beatFight && !fight.swarm && fight.unit(e.to).side === 'party' && e.hit) talk.call(fight.unit(e.to).hp < fight.unit(e.to).max / 2 ? 'badly_hurt' : 'hit_taken', { who: e.to, every: 6 }); }
@@ -2656,7 +2700,7 @@ function step(dt) {
   for (const c of cutaways) { const occ = c.z > lead.pos.z - 1 && c.z - lead.pos.z < 13 && Math.abs(camAt.x - c.x) < c.r + 3.5, t = occ ? 0.2 : 1; c.g.scale.y += (t - c.g.scale.y) * Math.min(1, dt * 6); }
   camY += ((Math.abs(lead.pos.y) > 1 ? lead.pos.y : 0) - camY) * Math.min(1, dt * 4);
   { const vw = window.__region.view; camera.position.set(camAt.x, (vw ? vw.h : 10.2) + camY, camAt.z + (vw ? vw.d : 14.5)); } camera.lookAt(camAt.x, 1.0 + camY, camAt.z - 0.6);      // view: a higher look, for the stills only
-  { const e = party[2]; lamp.position.set(e.pos.x + 0.6, e.pos.y + 2.1, e.pos.z + 1.6); lamp.intensity = e.away ? 0 : (13 + Math.sin(tNow * 9) * 0.8 + Math.sin(tNow * 23) * 0.5) * lampK; moths.visible = moths.visible && !e.away; }
+  { const e = party[2]; lamp.position.set(e.pos.x + 0.6, e.pos.y + 2.1, e.pos.z + 1.6); lamp.intensity = e.away || lampGone() ? 0 : (13 + Math.sin(tNow * 9) * 0.8 + Math.sin(tNow * 23) * 0.5) * lampK; moths.visible = moths.visible && !e.away; }
   { const a = moths.geometry.attributes.position, e = party[2]; for (let i = 0; i < 14; i++) { const ph = tNow * (1.3 + i * 0.17) + i * 2.4, rr = 0.35 + 0.3 * Math.sin(tNow * 0.7 + i); a.setXYZ(i, e.pos.x + 0.5 + Math.cos(ph) * rr, e.pos.y + 1.5 + Math.sin(ph * 1.7 + i) * 0.35, e.pos.z + 0.4 + Math.sin(ph) * rr); } a.needsUpdate = true; }
   if (talk) { talk.walk(dt, lead.dist !== talk.seen && !(wx && (wx.quiet || wx.deaf)), state.onWay ? (state.near && state.near.d < 45 ? 'near' : 'road') : 'off'); talk.seen = lead.dist; talk.frame(dt); }
   ash.uniforms.t.value = tNow; ash.uniforms.c.value.copy(camAt);

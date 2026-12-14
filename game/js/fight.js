@@ -46,7 +46,7 @@ export class Fight {
     let r = this.d(20); if (adv && !dis2) r = Math.max(r, this.d(20)); if (dis2 && !adv) r = Math.min(r, this.d(20));
     const crit = r === 20, total = r + from.atk + (o.plus || 0), ac = this.acOf(to, o.ignoreShield);
     const hit = r !== 1 && (crit || total >= ac); let dmg = 0;
-    if (hit) { dmg = this.roll(o.dmg || from.dmg, crit) + (o.extra ? this.roll(o.extra, crit) : 0); to.hp = Math.max(0, to.hp - dmg); }
+    if (hit) { dmg = this.roll(o.dmg || from.dmg, crit) + (o.extra ? this.roll(o.extra, crit) : 0); to.hp = Math.max(to.noKill ? 1 : 0, to.hp - dmg); }      // a foe the book has driven off, not killed, is never brought below 1 (new)
     if (hit && to.side === 'enemy') to.struck = true;
     if (to.counted) to.counted = false; if (to.prone && hit) to.prone = false;
     this.emit({ t: 'attack', from: from.id, to: to.id, act: o.act, name: o.name, roll: r, total, ac, hit, crit, dmg, adv });
@@ -82,7 +82,9 @@ export class Fight {
     // what the bestiary says drives a kind off (its counter): lime thrown, if the company carries it; a light held at it, by the one who carries the lamp
     const limed = foes.filter((e) => (e.fears || []).includes('lime')), lit = foes.filter((e) => (e.fears || []).includes('light') && !e.heldOff);
     if (limed.length) out.push({ id: 'lime', name: 'Throw lime', says: 'Split a sack across it. It burns the thrower too.', targets: (this.data.lime || 0) > 0 ? limed.map((e) => e.id) : [], why: (this.data.lime || 0) > 0 ? '' : 'No lime carried.' });
-    if (lit.length && id === 'edda') out.push({ id: 'light', name: 'The lamp at it', says: 'Hold the light toward it. It will not come at a flame.', targets: lit.map((e) => e.id), why: '' });
+    const oiled = foes.filter((e) => this.data.oil && (e.fears || []).includes('light'));
+    if (oiled.length && id === 'edda' && !this.data.lampGone) out.push({ id: 'oil', name: 'Lamp oil and fire', says: 'Break the lamp over it and strike fire. The lamp is gone after.', targets: oiled.filter((e) => e.limed).map((e) => e.id), why: oiled.some((e) => e.limed) ? '' : 'Lime first: it will not hold still for the fire.' });      // W15: the book's counter, quicklime in the face, then lamp oil and fire
+    if (lit.length && id === 'edda' && !this.data.noLamp) out.push({ id: 'light', name: 'The lamp at it', says: 'Hold the light toward it. It will not come at a flame.', targets: lit.map((e) => e.id), why: '' });
     for (const k in FORMS) if (k !== this.form) out.push({ id: 'form:' + k, name: 'Call ' + FORMS[k].name, says: FORMS[k].says, form: true, targets: [null], why: '' });
     out.push({ id: 'hold', name: 'Hold', says: 'Wait, ready, for the others.', targets: [null], why: '' });
     return out;
@@ -95,7 +97,10 @@ export class Fight {
     const point = this.form === 'wedge' && u === this.front() && this.standing().length > 1;                              // the shoulders Help the point
     if (actId === 'lime') { if (!t || (this.data.lime || 0) <= 0) return false; this.data.lime--; this.emit({ t: 'lime', id, to: t.id, left: this.data.lime, text: u.name + ' splits a sack of lime across it.' });
       u.limeEyes = true; spend(); this.emit({ t: 'say', id, text: 'The lime takes ' + u.name + ' in the eyes too.' });      // "It burns eyes and throats, the thrower's too" (items-and-texts): the thrower's next blow is at a disadvantage (new)
+      if (t.limeHolds) { t.limed = true; t.heldOff = 2; this.emit({ t: 'say', id: t.id, text: 'Lime in its face. It reels back, coughing and blind, and gathers itself to come again.' }); this.check(); return true; }      // W15: lime alone does not end it (the book: then lamp oil and fire)
       t.down = true; t.fled = true; t.gauge = 0; this.emit({ t: 'flee', id: t.id, limed: true, text: 'Blinded, it backs off coughing, rubbing its muzzle on the paving, and goes home.' }); this.check(); return true; }
+    if (actId === 'oil') { if (!t || !t.limed) return false; this.data.lampGone = true; spend(); this.emit({ t: 'lamp_gone', id, text: u.name + ' breaks the lamp over it and strikes fire.' });
+      t.down = true; t.fled = true; t.gauge = 0; this.emit({ t: 'flee', id: t.id, oiled: true, text: 'It cries out, burning, and goes up into the roof.' }); this.check(); return true; }
     if (actId === 'light') { if (!t) return false; t.heldOff = 2; this.emit({ t: 'say', id, text: u.name + ' holds the lamp toward it. It cries out and gives ground.' }); spend(); return true; }
     if (actId === 'hold') { u.held = true; this.emit({ t: 'say', id, text: u.name + ' holds, ready.' }); return true; }
     if (actId === 'thrust') { const o = { act: 'thrust', name: 'Thrust', adv: point, plus: this.data.passage && this.form === 'file' ? 2 : 0, extra: this.data.passage && this.form === 'file' ? [1, 4, 0] : null }; this.attack(u, t, o);
