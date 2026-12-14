@@ -2,7 +2,7 @@
 
 Written by `node tools/check_lore.js --write`. Each line below, from an area sheet, uses a word that the atlas text and plan of its own place do not use. This is a list of lines to read, not a list of faults. **word not in the lore** means the word is in no lore file at all: the line is new detail. **worded differently** means the lore has the word somewhere else (a person's entry, a band, the bestiary, another place), or the sheet says the same thing in other words; some of these lines are new detail too. **rules** is an SRD check. Light, sound and smell are new on every sheet and are not listed. Everything on an area sheet is new work until it is ruled on.
 
-643 of 5413 lines: 11 with a word not in the lore, 619 worded differently, 13 rules.
+643 of 5414 lines: 11 with a word not in the lore, 619 worded differently, 13 rules.
 
 ## z1
 
@@ -484,12 +484,12 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `z4b-31` The basin's ruled rectangles showing through the w · use · **worded differently**: a look-out: the basin's whole plan
 - `z4b-33` A drowned hedge top in a straight line · use · **worded differently**: a mark to steer by: everything the King's surveyors laid out is straight
 - `z4b-34` Fish and laundry on drying screens · use · **worded differently**: the screens: the post households' fish and laundry
-- `z4b-38` A reed-jaw shape that could be floating timber · find · **worded differently**: whether it is timber: timber turns with the current
+- `z4b-38` A reed-jaw shape that could be floating timber · find · **worded differently**: whether it is timber: watch whether it drifts: a reed-jaw may lie a week in one place
 - `z4b-39` A gap in the walk hidden by reeds · find · **word not in the lore** (probe): the gap: probe ahead with a pole
 - `z4b-41` A carrying frame left at a slide · find · **worded differently**: whose mark is on it: look at the yoke
 - `z4b-44` A dead bank-mender · use · **worded differently**: the dead man should be named or limed
 - `z4b-44` A dead bank-mender · find · **worded differently**: who he was: ask on Milebank
-- `z4b-46` The ruled fields seen through the water · find · **worded differently**: a wall you could walk: a line of carp tails
+- `z4b-46` The ruled fields seen through the water · find · **worded differently**: a wall you could walk: where the pale line shows nearest the surface at low water
 - `z4b-47` The Culvert Kilns · use · **worded differently**: the wasters: bricks fused into lumps, good for nothing but ballast
 - `z4b-47` The Culvert Kilns · find · **worded differently**: a sound brick among the wasters: sort the heap
 - `z4b-49` The South Base · find · **worded differently**: that it answers the North Base: sight across the basin
