@@ -179,6 +179,9 @@ const LANDS = [{ plan: 'moss-hythe', place: 'z3-6' }, { plan: 'bellwether-yard',
   // Halwen House's sheet 2 lies under its service yard, its stair under the water inspection point (the grate); Rook's
   // Stair's sheet 2 gives the benches' heights, and the pit is set clear of the quarry branch road on its south side,
   // a short track (new) going up from the road to its upper gate.
+  // Z1, the highland edge (M3 part two): the small sites, each laid at its place from its own plan (new: placing as the generator lays it)
+  { plan: 'site-z1-4', place: 'z1-4' }, { plan: 'site-z1-8', place: 'z1-8' }, { plan: 'site-z1-9', place: 'z1-9' }, { plan: 'site-z1-10', place: 'z1-10' }, { plan: 'site-z1-18', place: 'z1-18' },
+  { plan: 'site-z1-25', place: 'z1-25' }, { plan: 'site-z1-27', place: 'z1-27' }, { plan: 'site-z1-28', place: 'z1-28' }, { plan: 'site-z1-39', place: 'z1-39' },
   { plan: 'halwen-house', place: 'z2-42', below: { sheet: 1, under: [86, 58], depth: 4.2 } }, { plan: 'rooks-stair', place: 'z2-22', shift: [30, 6], heights: 1, link: [48, 2] }];
 const CAP = { room: 6, hall: 24, tank: 10, fold: 20, heap: 4 };
 const lands = [];
