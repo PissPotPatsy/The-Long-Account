@@ -262,7 +262,7 @@ const upHigh = (x, z) => upLow(x, z) + 4.5 * noise(x * 2.6 - 300, z * 2.6 + 140)
 function upland(x, z) { const gg = gal ? galAt(x, z) : null; if (gg && gg.in && Math.abs(gg.d) < 4.75) return upLow(gg.qx, gg.qz) + 0.04;
   if (dam) { const lx = x - dam.ox, lz = z - dam.oz; if (lx > dam.x0 - 12 && lx < dam.x1 + 12 && (lz < dam.z0 - 2.4 || lz > dam.z1 + 0.4) && lz > dam.lake[0][1] - 30 && lz < dam.z1 + 240) return upLow(x, z) + 0.6 * noise(x * 5 + 13, z * 5 - 7); }      // the lake's bed and the valley below the dam keep their own fall, right up to the wall
   const w = nearWay(x, z), half = w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2, on = upLow(w.qx, w.qz);
-  if (w.d <= half + 0.3) return on + (w.kind === 'road' ? 0.22 : 0.06); const t = Math.min(1, (w.d - half - 0.3) / 16), k = t * t * (3 - 2 * t); return on * (1 - k) + upHigh(x, z) * k; }
+  if (w.d <= half + 0.3) return on + (w.kind === 'road' ? 0.22 : 0.06); const t = Math.min(1, (w.d - half - 0.3) / 16), k = t * t * (3 - 2 * t); return on * (1 - k) + (upHigh(x, z) - hollowDip(x, z)) * k; }
 // what stands in the upland, by rule and from the Bell Road's own lines: drystone walls on both sides of the road,
 // broken at every way that joins it, at every place beside it and every so often for a gate long gone, with field walls
 // running off up the slopes; sheep-turf tussocks and grey boulders; birch only where a place's own sheet names birch
@@ -1705,7 +1705,7 @@ function setHunters(zoneData) {
       dogs.push({ fig: f, data, gone: false }); }
     packs.push({ place: w.id, kind: kname, kindName: kind.name, what: h.what, when: h.when || '', home, dogs, counter: kind.counter, state: 'rest', t: 0, spent: false }); }
   state.packs = packs.length; state.dogs = packs.reduce((n, q) => n + q.dogs.length, 0); state.packKinds = packs.map((q) => q.kind + '@' + q.place);
-  setTrolls(zoneData); setCrawler(); setOrks(zoneData); setRooks(zoneData, where); setCowls();
+  setTrolls(zoneData); setCrawler(); setOrks(zoneData); setRooks(zoneData, where); setCowls(); setSinks();
 }
 // ---- the Blind Quarry-Troll (lore/bestiary.md). One to a country plan whose sheets name it, on the ground its sheets
 // give (at rest on its shelf). It hunts by sound alone: a walk carries 6 m, a run 14 m (the Godot build's reaches); the
@@ -1791,14 +1791,16 @@ function setCowls() {
   if (clock.hour == null) return; root.updateMatrixWorld(true);
   for (const b of houses) { const hunted = Object.values(b.rooms || {}).some((sh) => (sh.hunts || []).some((h) => /fluecowl/i.test(h.what || '') && /fire is left/i.test(h.when || ''))); if (!hunted) continue;
     const q = (b.lights || []).find((x) => x.fire); if (!q) continue; const at = new THREE.Vector3(); q.fire.getWorldPosition(at);
-    const f = new Fig('fluecowl', at.x, at.z - 0.2, 1); f.speed = 0; f.shadow.visible = false; f.mesh.material.color.set(0x8a8a8a);      // soot black, whatever light falls on it
+    const f = new Fig('fluecowl', at.x, at.z - 0.2, 1); f.speed = 0; f.shadow.visible = false; f.mesh.material.color.set(0xb4b4b4);      // soot black, whatever light falls on it
     f.mesh.visible = false; f.update(0); f.pos.y = at.y - 0.4; f.mesh.position.y = f.pos.y;
     cowls.push({ b, q, f, at: [at.x, at.z], state: 'away', t: 0, chained: false, salted: false, said: false }); }
 }
 function hearth(c, blue) { c.q.fire.material.color.set(blue ? 0x4a6cff : 0xffa23c); c.q.l.color.set(blue ? 0x3a58ff : 0xff8a40); c.q.cold = blue ? 0.3 : 1; }
 function cowlStep(dt) {
   if (!cowls.length) return; const lead = party[0];
-  for (const c of cowls) { const d = Math.hypot(lead.pos.x - c.at[0], lead.pos.z - c.at[1]), kept = d < 3.5, night = clock.part === 'night', hs = houseAt(lead.pos.x, lead.pos.z), inside = !!(hs && hs.b === c.b && hs.d === 0); c.t += dt;
+  for (const c of cowls) { if (c.pk && c.pk.spent && c.state !== 'dead' && c.state !== 'going') { const d0 = c.pk.dogs[0]; if (d0.fled) { c.state = 'going'; c.t = 0; c.salted = true; c.f.anim = null; c.f.play('hurt', 1.3, true); } else if (d0.down) { c.state = 'dead'; hearth(c, false); } else c.state = 'down'; c.pk = c.pk.spent ? null : c.pk; }      // after the fight: gone up the flue, or pulled down and lying on the hearth
+    if (c.pk || c.state === 'dead') { const hs0 = houseAt(lead.pos.x, lead.pos.z); c.f.mesh.visible = !!(hs0 && hs0.b === c.b && hs0.d === 0); if (c.f.mesh.visible) c.f.update(dt); continue; }
+    const d = Math.hypot(lead.pos.x - c.at[0], lead.pos.z - c.at[1]), kept = d < 3.5 && !rest.asleep, night = clock.part === 'night', hs = houseAt(lead.pos.x, lead.pos.z), inside = !!(hs && hs.b === c.b && hs.d === 0); c.t += dt;
     if (!night && c.state !== 'away') { c.state = 'away'; hearth(c, false); }      // by day it is packed into a cold flue like a rag
     if (night && c.state === 'away' && !kept && !c.chained && !c.salted) { c.state = inside ? 'coming' : 'down'; c.t = 0; if (inside) c.f.play('walk', 3.5, true); else hearth(c, true); }
     if (c.state === 'coming' && c.t > 3.5) { c.state = 'down'; c.f.anim = null; hearth(c, true); }
@@ -1808,7 +1810,7 @@ function cowlStep(dt) {
     if (c.f.mesh.visible) { c.f.update(dt); c.f.pos.y = c.f.mesh.position.y = height(c.at[0], c.at[1] + 0.2) + 0.05; } }
   state.hearths = cowls.map((c) => ({ house: c.b.plan, cowl: c.state, fire: c.state === 'down' || c.state === 'coming' ? 'blue' : Math.hypot(lead.pos.x - c.at[0], lead.pos.z - c.at[1]) < 3.5 ? 'kept' : 'left', chained: c.chained, salted: c.salted }));
 }
-function cowlAct() { const lead = party[0], c = cowls.find((q) => Math.hypot(lead.pos.x - q.at[0], lead.pos.z - q.at[1]) < 3); if (!c) return false;
+function cowlAct() { const lead = party[0], c = cowls.find((q) => Math.hypot(lead.pos.x - q.at[0], lead.pos.z - q.at[1]) < 4); if (!c) return false;
   if (c.state === 'down' && (state.salt || 0) > 0) { state.salt--; c.state = 'going'; c.t = 0; c.salted = true; c.f.play('hurt', 1.3, true); say('Salt on the fire. It snaps shut and goes up the flue, fast.'); return true; }
   if (c.state === 'down') { say('It is in the flue: a chain cannot go up past it now. Salt would drive it off, and there is none.'); return true; }
   if (c.state === 'away' && !c.chained) { c.chained = true; say('The pot-hook chain hung in the flue. Nothing comes down it tonight.'); return true; }
@@ -1838,6 +1840,98 @@ function boarStep(pk, dt) {
   live.forEach((d, i) => { const f = d.fig; f.ready = dist < 14; if (f.ready) { f.to = null; f.face = Math.sign(lead.pos.x - f.pos.x) || f.face; } else if (!f.to && Math.sin(pk.t * 0.7 + i * 2) > 0.96) { const a = pk.t * 0.3 + i * 2.6; f.to = new THREE.Vector3(pk.home[0] + Math.cos(a) * 2.4, 0, pk.home[1] + Math.sin(a) * 1.7); } f.update(dt, 1.1); });
   if (dist < 7 && live.length) startFight(pk);      // cornered at the wallow: it charges
 }
+// ---- rest, and the hearth event (new, sitting 70). R by a lit fire, with the clock running (?hour). The rules are
+// data/rules/the-cold-and-the-dark.json's: a short rest needs a fire; a long rest needs a threshold that is kept, a
+// place whose sheet says so (no sheet in Z2 or Z3 says so yet); "a night anywhere else is a short rest if there is a
+// fire". So by a fire the party can rest an hour, or, after dusk, sleep till dawn with one of them sitting up with the
+// fire or with all of them asleep. The country does not yet carry hit points from one fight to the next, so what a rest
+// gives is the time it takes and what comes in it.
+// At a hearth with a fluecowl's line, sleeping with nobody up is the bestiary's hearth event: it comes down the flue in
+// the small hours (2:00, new), the fire burns blue, the warmth stops, and the air goes bad on a timer. Each sleeper may
+// wake as it worsens (the timer and the waking test are new: ten turns; d20 + Perception against 20 less the turn, so
+// worse air wakes more surely; Rafe and Merrick have Perception, Edda does not). Woken, the counters are the sheet's
+// and the bestiary's: salt on the fire (it goes up the flue, fast), pull it down (the fight under kinds.json; one pulled
+// down at Darnel Cross took four people to drag), or get out of the room. Nobody wakes in time: the lore's sleepers do
+// not wake, and whole households die so; here the party wakes at the last, choking, each a level of exhaustion the
+// worse (the open rules' exhaustion; new, for ruling).
+// salt the party may carry: only what the sheets give as the Watch's own, or the Watch's salt in the orks' plunder
+// pile; a kist that is another house's is found but not taken. How much each find holds is not written: three measures
+// (new). A throw on a fire is one measure (new).
+const SALT_FIND = /watch's salt|plunder pile|years of salt/i, SALT_MEASURES = 3;
+const PERC = { rafe: 2, merrick: 2, edda: 0 };      // levels.json: Perception is Rafe's and Merrick's skill; proficiency +2 at level 3; Wisdom unwritten, taken as +0 (new)
+const rest = { asleep: false, ev: null };
+function hearthNear() { const lead = party[0];
+  for (const c of cowls) if (Math.hypot(lead.pos.x - c.at[0], lead.pos.z - c.at[1]) < 4) return { at: c.at, cowl: c };
+  for (const [x, z] of litFires) if (Math.hypot(lead.pos.x - x, lead.pos.z - z) < 4) return { at: [x, z], cowl: null };
+  const v = new THREE.Vector3(); for (const b of houses) for (const q of b.lights || []) if (q.fire) { q.fire.getWorldPosition(v); if (Math.hypot(lead.pos.x - v.x, lead.pos.z - v.z) < 4) return { at: [v.x, v.z], cowl: null }; }
+  return null; }
+function restButtons(list) { const box = $('orders'); box.replaceChildren(); for (const [name, fn] of list) { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.onclick = () => { box.replaceChildren(); fn(); }; box.append(b); } }
+function restMenu() {
+  if (clock.hour == null) { say('The hour is not kept here (no ?hour): a rest would pass no time.'); return false; }
+  if (inHollow(party[0].pos.x, party[0].pos.z)) { say('Never sit down in a dip you did not test. Not in this hollow.'); return false; }
+  const h = hearthNear(); if (!h) { say('A rest needs a fire: a short rest by one, a long rest behind a kept threshold.'); return false; }
+  const dark = clock.part === 'night' || clock.part === 'dusk', who = party.filter((f, i) => !f.away && present(['rafe', 'merrick', 'edda'][i]));
+  const list = [['Rest an hour by the fire', () => { clock.hour = (clock.hour + 1) % 24; say('An hour by the fire, awake: a short rest.'); state.rests = (state.rests || 0) + 1; }]];
+  if (dark) { list.push(['Sleep till dawn, one sitting up', () => sleep(h, true)]); list.push(['Sleep till dawn, all of you', () => sleep(h, false)]); }
+  list.push(['Not now', () => {}]); restButtons(list); state.restOffered = list.map((q) => q[0]); return who.length > 0; }
+function sleep(h, watch) { const c = h.cowl, dawn = 6;
+  if (c && !watch && !c.chained && !c.salted && c.state !== 'dead') { rest.asleep = true; mode = 'rest'; clock.hour = 2; c.state = 'coming'; c.t = 0; c.f.play('walk', 3.5, true); rest.ev = { c, t: 0, turn: 0, woke: null, rng: makeRng(Math.floor(tNow * 977) + 70) }; for (const f of party) if (!f.away) f.play('fall', 0.01, true); say('All three asleep by the fire. The house is quiet.'); return; }      // lying down by the hearth
+  clock.hour = dawn; state.rests = (state.rests || 0) + 1;
+  say(`The night passes${watch ? ', one of them up with the fire, so it is kept' : ''}. A night by a fire: a short rest.${c && watch ? ' Nothing comes down the flue.' : ''}`); }
+function restStep(dt) { const ev = rest.ev; if (!ev || ev.woke !== null && ev.woke !== false) return; ev.t += dt;
+  if (ev.t < 4) return;      // it comes down, the fire goes blue (cowlStep does both)
+  if (ev.t - 4 < ev.turn * 1.1) return; ev.turn++;
+  const dc = 20 - ev.turn, ids = ['rafe', 'merrick', 'edda'].filter((id, i) => !party[i].away && present(id));
+  for (const id of ids) { const r = 1 + Math.floor(ev.rng() * 20), tot = r + PERC[id]; if (tot >= dc) { ev.woke = id; break; } }
+  state.restLog = (state.restLog || []).concat(`turn ${ev.turn}: DC ${dc}${ev.woke ? ', ' + NAMES[ev.woke] + ' wakes' : ''}`);
+  if (ev.woke) { say(`${NAMES[ev.woke]} wakes with the air thick in the throat. The fire is blue and gives no heat, and something hangs over it in the flue.`); mode = 'walk'; rest.asleep = false; for (const f of party) { f.anim = null; f.ready = true; } woken(ev.c); return; }
+  if (ev.turn === 3) say('The fire burns low and blue. None of its smoke goes up.');
+  if (ev.turn === 7) say('The room is close. Somebody turns over in their sleep and does not wake.');
+  if (ev.turn >= 10) { ev.woke = false; mode = 'walk'; rest.asleep = false; for (const f of party) f.anim = null; state.exhaustion = (state.exhaustion || 0) + 1; say('They wake at the last, choking, and get to the door. Each is a level of exhaustion the worse, and the night is gone.'); clock.hour = dawn6(); rest.ev = null; } }
+const dawn6 = () => 6;
+function woken(c) { const list = [];
+  if ((state.salt || 0) > 0) list.push([`Salt on the fire (${state.salt} carried)`, () => { cowlAct(); afterHearth('The air clears slowly. The rest of the night one of them sits up with the fire.'); }]);
+  list.push(['Pull it down', () => cowlFight(c)]);
+  list.push(['Get everyone out of the room', () => { const x = party[0].pos.x, z = party[0].pos.z + 9; party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); afterHearth('Out into the cold. It stays on the hearth, drinking. The night is lost.'); }]);
+  restButtons(list); state.restOffered = list.map((q) => q[0]); }
+function afterHearth(line) { say(line); rest.ev = null; clock.hour = dawn6(); state.rests = (state.rests || 0) + 1; }
+function cowlFight(c) { const kind = rules && [...rules.kinds.values()].find((k) => k.name === 'Fluecowl'); if (!kind) return;
+  const m = /\+(\d+), (\d+)d(\d+)(?:\s*([+-])\s*(\d+))?/.exec(kind.block.attacks), dmg = [+m[2], +m[3], (m[4] === '-' ? -1 : 1) * (+m[5] || 0)];
+  const data = { id: 'cowl', name: 'Fluecowl', kind: 'beast', kindName: 'Fluecowl', size: kind.size, hp: kind.block.hit_points, ac: kind.block.armour_class, dex: kind.block.abilities.dex, atk: +m[1], dmg, chop: dmg, blow: 'Crush', breaks: true, challenge: kind.block.challenge };
+  c.pk = { place: c.b.place, kind: 'fluecowl', kindName: 'Fluecowl', what: 'a fluecowl in the flue', when: 'when the fire is left', home: c.at, dogs: [{ fig: c.f, data, gone: false }], counter: 'Pull it down. It took four to drag the last one.', state: 'rest', t: 0, spent: false };
+  rest.ev = null; startFight(c.pk); }
+// the sinkbreath (new, sitting 70): where a sheet names one, the hollow it lies in is cut into the hill (12 m to the rim
+// and 2 m deep, new), and it lies at the bottom: a hummock of dead turf with gill-slits along its
+// downhill side. It has no temperament; it breathes more when it feels weight on the ground nearby, and the grass
+// below its slits lies flat. Its signs (the bestiary): a hollow with no birdsong, bones lying whole, a taper held at
+// knee height that gutters while one at head height burns clean. F in the hollow is that test, with Edda's lamp. Its
+// air is too heavy for anyone sitting or lying (kinds.json), so nobody rests in its hollow. Not fought here: the
+// bestiary's way with it is to find it and burn it off from the rim, and there is no fire to light on its rim yet.
+let HOLLOWS = null;
+const hollows = () => HOLLOWS || (HOLLOWS = (R && R.places ? R.places.filter((p) => /sinkbreath/i.test(p.name)) : []).map((p) => ({ x: p.at[0], z: p.at[1], r: 12, d: 2.0, id: p.id, name: p.name })));
+function hollowDip(x, z) { let d = 0; for (const h of hollows()) { const dd = Math.hypot(x - h.x, z - h.z); if (dd < h.r) d = Math.max(d, h.d * (Math.cos(Math.PI * dd / h.r) + 1) / 2); } return d; }
+const inHollow = (x, z) => hollows().find((h) => Math.hypot(x - h.x, z - h.z) < h.r * 0.8) || null;
+const sinks = [];
+function setSinks() { const boneM = new THREE.MeshLambertMaterial({ color: 0xd8d2c2 });
+  for (const h of hollows()) {      // seen from above it is a low mound in the turf, so it is built as one (its 116 frames are in art.js for when it is fought): a flattened dome of dead turf, six slits on its downhill side
+    const y0 = height(h.x, h.z), dome = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ map: tex(tile('grit', 128), 1.5, 1.5), color: 0xffffff, emissive: 0x2c2e22 })); dome.scale.set(1.05, 0.5, 0.85); dome.position.set(h.x, y0 - 0.04, h.z); root.add(dome);
+    const slitM = new THREE.MeshBasicMaterial({ color: 0x1a1312 }), lungM = new THREE.MeshLambertMaterial({ color: 0x9a7f7a }), slits = [];
+    for (let i = 0; i < 6; i++) { const a = -0.75 + i * 0.3, sl = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.04, 0.05), slitM); sl.position.set(h.x + Math.sin(a) * 0.98, y0 + 0.12, h.z + Math.cos(a) * 0.8); sl.rotation.y = a; root.add(sl); const lu = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.02, 0.03), lungM); lu.position.copy(sl.position); lu.position.z += 0.02; lu.rotation.y = a; root.add(lu); slits.push([sl, lu]); }
+    const f = { dome, slits }; sinks.push({ h, f, said: false, tested: false, t: 0 });
+    for (const [bx, bz, a] of [[-3.2, 2.1, 0.4], [2.6, -2.4, 2.2]]) { const g = new THREE.Group(); g.position.set(h.x + bx, height(h.x + bx, h.z + bz) + 0.06, h.z + bz); g.rotation.y = a; root.add(g);      // a sheep that lay down here, its bones whole, not scattered (new: two)
+      const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.9, 5), boneM); spine.rotation.z = Math.PI / 2; g.add(spine);
+      for (let i = 0; i < 6; i++) { const rib = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.018, 4, 8, Math.PI), boneM); rib.position.set(-0.3 + i * 0.11, 0.02, 0); rib.rotation.y = Math.PI / 2; rib.rotation.z = Math.PI; g.add(rib); }
+      const skull = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.12, 0.12), boneM); skull.position.set(0.56, 0, 0); g.add(skull);
+      for (const [lx, lz] of [[-0.35, 0.18], [-0.35, -0.18], [0.3, 0.2], [0.3, -0.2]]) { const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.5, 4), boneM); leg.rotation.z = Math.PI / 2; leg.position.set(lx, -0.02, lz * 2); g.add(leg); } } }
+  state.sinks = sinks.map((s) => s.h.id);
+}
+function sinkStep(dt) { const lead = party[0];
+  for (const s of sinks) { const d = Math.hypot(lead.pos.x - s.h.x, lead.pos.z - s.h.z); s.t += dt; if (d > 70) continue;
+    if (d < 24 && !s.said) { s.said = true; say('A hollow with no birdsong. Bones lie in it whole, not scattered.'); }
+    const hard = d < s.h.r + 4, ph = Math.sin(tNow * (hard ? 1.4 : 0.7)), open = Math.max(0, ph) * (hard ? 1 : 0.45);      // weight on the ground near it: it breathes harder
+    s.f.dome.scale.y = 0.5 + ph * (hard ? 0.05 : 0.025); for (const [sl, lu] of s.f.slits) { sl.scale.y = 1 + open * 3; sl.scale.z = 1 + open * 1.5; lu.visible = open > 0.35; } } }
+function taper() { const lead = party[0], h = inHollow(lead.pos.x, lead.pos.z); if (!h) return false; const s = sinks.find((q) => q.h === h); if (s) s.tested = true; state.taper = h.id;
+  say('Edda holds the lamp at knee height: it gutters and shrinks. At head height it burns clean. The air in the hollow is bad: keep to the high side.'); return true; }
 function takeLime() { const c = gal && gal.cart; if (!c || state.limeTaken) return false; const lead = party[0]; if (Math.hypot(lead.pos.x - c.x, lead.pos.z - c.z) > 3) return false;
   state.limeTaken = true; state.lime = (state.lime || 0) + 2; c.sacks.visible = false; say('Two sacks of lime in the overturned handcart. They whiten everything they touch. Taken.'); return true; }
 function crawlerStep(dt) {
@@ -1921,7 +2015,7 @@ function hunt(dt) {
     if (pk.beat) { const moving = party[0].to || keys.w || keys.a || keys.s || keys.d || keys.arrowup || keys.arrowdown || keys.arrowleft || keys.arrowright; pk.stand = moving ? 0 : pk.stand + dt; if (pk.state === 'circle' && pk.stand > 3 && !held) { pk.state = 'close'; say('You stood. They come in.'); } }
     else if (pk.state === 'circle' && pk.t > 7 && !held) pk.state = 'close';
     if (pk.state === 'close' && !held && live.some((d) => d.fig.pos.distanceTo(lead.pos) < 3.0)) startFight(pk); }
-  trollStep(dt); crawlerStep(dt); orkStep(dt); if (crawler) state.crawler.state = crawler.state; rookStep(dt); cowlStep(dt); fireStep(dt);
+  trollStep(dt); crawlerStep(dt); orkStep(dt); if (crawler) state.crawler.state = crawler.state; rookStep(dt); cowlStep(dt); fireStep(dt); sinkStep(dt);
 }
 
 // ---- the pack's wall at the East Choke Point (the causeway plan's room 1, z3-22): tower rubble heaped across the
@@ -2268,6 +2362,7 @@ function take() {
       if (talk && !fight.den && !fight.beatFight && !fight.swarm && fight.unit(e.to).side === 'party' && e.hit) talk.call(fight.unit(e.to).hp < fight.unit(e.to).max / 2 ? 'badly_hurt' : 'hit_taken', { who: e.to, every: 6 }); }
     else if (e.t === 'down') { const f = figOf(e.id); if (f) f.play('fall', 0.9, true); line = `${fight.unit(e.id).name} is down.`; if (talk && !fight.den && !fight.beatFight && !fight.swarm) talk.call(fight.unit(e.id).side === 'party' ? 'ally_down' : 'enemy_down', { every: 2, ...(fight.unit(e.id).side === 'party' ? { not: e.id } : {}) }); }
     else if (e.t === 'lime') { state.lime = e.left; line = e.text; if (fight.pack.kind === 'crawler' && gal.cart && !state.lime) gal.cart.sacks.visible = false; }
+    else if (e.t === 'flee' && fight.pack.kind === 'fluecowl') { line = 'It lets go and goes up the flue, fast.'; fight.pack.dogs[0].fled = true; }
     else if (e.t === 'flee' && fight.pack.kind === 'crawler') { line = e.text; const d = fight.pack.dogs[0]; d.fled = true; fight.pack.state = 'home'; fight.pack.t = 0; d.fig.ready = false; d.fig.anim = null; }
     else if (e.t === 'flee') { line = e.text; for (const d of fight.pack.dogs) if (d.data.id === e.id) { d.fled = true; const f = d.fig, ax = f.pos.x - party[0].pos.x || 1, az = f.pos.z - party[0].pos.z; const L = Math.hypot(ax, az) || 1; f.to = new THREE.Vector3(f.pos.x + ax / L * 40, 0, f.pos.z + az / L * 40); f.ready = false; } }
     else if (e.t === 'end' && fight.swarm) { mode = 'walk'; $('orders').replaceChildren(); line = e.result === 'won' ? 'It is over.' : 'The company is down.'; swarmEnd(e); state.fights = (state.fights || 0) + 1; state.lastResult = e.result; setTimeout(() => { fight = null; }, 0); }
@@ -2325,7 +2420,7 @@ function step(dt) {
   for (const p of state.places) if (p.d < 70) for (const q of p.people) q.fig.update(dt);
   if (lew && !(story.run && story.run.id === 'W3') && lew.pos.distanceTo(lead.pos) < 70) lew.update(dt);
   for (const m of smoke) { const u = m.userData, t = (tNow * 0.25 + u.k * 0.25) % 1; m.position.y = u.y0 - u.k * 0.9 + t * 3.6; m.material.rotation += dt * 0.1; }
-  hunt(dt); fightStep(dt); storyStep(dt);
+  hunt(dt); restStep(dt); fightStep(dt); storyStep(dt);
   if (den.at) { if (mode === 'walk') for (const f of Object.values(den.orks)) f.update(dt);
     if (mode === 'walk' && !den.spent && slice && Math.abs(lead.pos.z - den.at[1]) < 9 && lead.pos.x > den.at[0] - 13.5 && lead.pos.x < den.at[0] + 8) startDen(); }
   for (const pk of packs) if (pk.spent) for (const d of pk.dogs) { if (d.fled && !d.gone) { d.fig.update(dt, 5); if (d.fig.pos.distanceTo(party[0].pos) > 35) d.gone = true; } else if (d.down) d.fig.update(dt); }
@@ -2343,12 +2438,12 @@ function step(dt) {
 }
 function resize() { const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(1, 1280 / w); const W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); frame.size(W, H); }
 addEventListener('resize', resize);
-addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (FKEYS[k] && mode === 'walk' && state.ready) { form = FKEYS[k]; say(`${FORMS[form].name}. ${FORMS[form].says}`); } if (!keys[k] && (k === 'e' || k === 'q') && state.ready && mode === 'walk') climb(k === 'e' ? 1 : -1); if (!keys[k] && k === 'f' && state.ready && mode === 'walk') { if (!takeLime() && !cowlAct()) lightFire(); } keys[k] = true; });
+addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (FKEYS[k] && mode === 'walk' && state.ready) { form = FKEYS[k]; say(`${FORMS[form].name}. ${FORMS[form].says}`); } if (!keys[k] && (k === 'e' || k === 'q') && state.ready && mode === 'walk') climb(k === 'e' ? 1 : -1); if (!keys[k] && k === 'r' && state.ready && mode === 'walk') restMenu(); if (!keys[k] && k === 'f' && state.ready && mode === 'walk') { if (!takeLime() && !cowlAct() && !taper()) lightFire(); } keys[k] = true; });
 addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { clock, flocks, cowls, partyFires, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { clock, flocks, cowls, sinks, taper, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
@@ -2367,5 +2462,5 @@ window.__region = { clock, flocks, cowls, partyFires, get coldFires() { return c
   if (lines) { const st = document.createElement('style'); st.textContent = TALK_CSS; document.head.append(st); const v3 = new THREE.Vector3(), ix = { rafe: 0, merrick: 1, edda: 2 };
     talk = new Talk({ lines, layer: document.body, rng: makeRng(91), present, names: { rafe: 'Rafe', merrick: 'Merrick', edda: ['Edda', 'lamp'] }, project: (id) => { const f = party[ix[id]]; if (!f) return null; const r = canvas.getBoundingClientRect(); v3.copy(f.pos); v3.y += 2.45; v3.project(camera); return { x: r.left + (v3.x + 1) / 2 * r.width, y: r.top + (1 - v3.y) / 2 * r.height }; } }); window.__region.talk = talk; }
   if (location.search.includes('story')) startStory();
-  book = await openBook({ zone, part: 'winter', rng: makeRng(4242), mod: 2, say, where: () => state.room || (state.near ? state.near.id : R.places[0].id), canSearch: () => !!state.room || (!!state.near && state.near.d < 12) });
+  book = await openBook({ zone, part: 'winter', rng: makeRng(4242), mod: 2, say, where: () => state.room || (state.near ? state.near.id : R.places[0].id), canSearch: () => !!state.room || (!!state.near && state.near.d < 12), found: (f) => { if (SALT_FIND.test(f.what)) { state.salt = (state.salt || 0) + SALT_MEASURES; say(`${SALT_MEASURES} measures of salt taken up and carried.`); } } });
 })();

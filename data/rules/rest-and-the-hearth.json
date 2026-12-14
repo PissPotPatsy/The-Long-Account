@@ -1,0 +1,40 @@
+{
+ "made": "by hand, sitting 70",
+ "status": "New, for the owner's ruling, except lines marked as the lore's or the rules'. Stands on data/rules/the-cold-and-the-dark.json (approved, O39) and the open rules (SRD 5.1): short and long rests, exhaustion, suffocating.",
+ "rest": {
+  "key": "R, by a lit fire, with the clock running (?hour)",
+  "choices": [
+   { "choice": "Rest an hour by the fire", "says": "Awake: a short rest (the rules: one hour by a lit fire)." },
+   { "choice": "Sleep till dawn, one sitting up", "when": "dusk or night", "says": "A night by a fire is a short rest (the rules). The fire is kept." },
+   { "choice": "Sleep till dawn, all of you", "when": "dusk or night", "says": "The same, but nobody keeps the fire." }
+  ],
+  "long_rest": "Needs a threshold that is kept: a place whose sheet says so (the rules). No sheet in Z2 or Z3 says so yet, so no long rest is offered there.",
+  "not_carried": "The country does not yet carry hit points from one fight to the next, so what a rest gives here is the time it takes and what comes in it."
+ },
+ "hearth_event": {
+  "from": "the bestiary's fluecowl, 'For the game': a hearth event: the fire turns blue, warmth stops, air goes bad on a timer. Counter with salt, a chain, or waking in time.",
+  "where": "A hearth whose room's sheet names a fluecowl 'when the fire is left': Darnel Cross's common room, the toll house.",
+  "comes": "Only if all of the party sleep and the flue is not chained. In the small hours (2:00, new).",
+  "timer": "Ten turns (new). Each turn every sleeper tests d20 + Perception against 20 less the turn, so worse air wakes more surely (new). Rafe and Merrick have Perception (+2 at level 3, levels.json); Edda does not; Wisdom is unwritten and taken as +0 (new).",
+  "woken": [
+   "Salt on the fire: it goes up the flue, fast (the bestiary). One measure of salt (new).",
+   "Pull it down: the fight under kinds.json (SRD 5.1 Darkmantle footing: AC 11, 22 hit points, Crush +5 for 1d6+3). One pulled down at Darnel Cross took four people to drag (the bestiary). Badly hurt, it lets go and goes up the flue (new).",
+   "Get everyone out of the room: the night is lost, and it stays on the hearth, drinking."
+  ],
+  "nobody_wakes": "The lore's sleepers do not wake, and whole households die so. Here the party wakes at the last, choking, each a level of the open rules' exhaustion the worse, and the night is lost (new, for ruling).",
+  "not_played": "The bad air in the fight itself, and its crush wrapping a head (blinded, unable to breathe, escape DC 13)."
+ },
+ "salt": {
+  "says": "Salt is carried only where a sheet gives it as the Watch's own: 'the Watch's salt' (the Cold Passing, under the cart's bed; the Drowned Lantern's dry cellars), the Watch's salt in the orks' plunder pile, the tower's 'twenty-six years of salt'. A kist that is another house's (Bellwether Yard) is found but not taken.",
+  "measures_per_find": 3,
+  "per_throw": 1,
+  "new": "How much each find holds, and what a throw costs, are not written: three measures and one (new). A measure of salt is the money here (the book)."
+ },
+ "sinkbreath": {
+  "where": "z2-78, the Lambing Chapel's hollow",
+  "as": "a sign and a hazard",
+  "says": "The hollow is cut into the hill (12 m to the rim, 2 m deep, new). The sinkbreath lies at its bottom: a low mound of dead turf with six slits on its downhill side that open as it breathes, harder when weight is on the ground near it. Two sheep's skeletons lie whole in the hollow (new: two). Coming near: 'a hollow with no birdsong; bones lie in it whole'. F in the hollow is the taper test, with Edda's lamp: it gutters at knee height and burns clean at head height (the bestiary). Nobody rests in the hollow: its air is too heavy for anyone sitting or lying (kinds.json).",
+  "not_done": "Burning it off from the rim, the bestiary's way with it, needs a fire to light there; the fight under kinds.json (SRD Shrieker footing) waits for that.",
+  "drawn": "116 frames in art.js for when it is fought; in the country it is built as a mound, because from above that is what it is."
+ }
+}

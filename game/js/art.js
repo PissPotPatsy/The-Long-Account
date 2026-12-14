@@ -596,9 +596,38 @@ function cowlAttack(t) { const r = cowlStand(0, true); return between([r, { ...r
 function cowlHurt(t) { const r = cowlStand(0, true); return between([r, { ...r, close: 1, lift: 0.4, flare: 0.5, ripple: 0.5 }, { ...r, close: 0.8, lift: 0.75, flare: 0.3, ripple: 1 }, { ...r, close: 0.9, lift: 1, flare: 0.25, len: 0.55 }], t); }      // salt on the fire: it snaps shut and goes up the flue, fast
 function cowlFall(t) { const r = cowlStand(0, true); return between([r, { ...r, close: 0.5, sway: 1 }, { ...r, slump: 0.5, flare: 0.8 }, { ...r, slump: 1, flare: 0.6, gill: 0 }, { ...r, slump: 1, flare: 0.6, gill: 0 }], t); }      // dragged down out of the flue, it lies in folds on the hearth
 
+// ---- the sinkbreath (lore/bestiary-additions/1-monsters-animals.md): a low hummock two strides across, the grey-green
+// of dead turf, its skin so like the ground that sheep graze up to it; along its downhill side six or eight slits like
+// the gills of a mushroom. When it breathes the slits open and the grass below them lies flat as if under a hand. No
+// head to find. 1.5 to 2.5 m across, 0.5 m high. Drawn at 2 m across (66 units of 3 cm), from the side, the downhill
+// side and its slits toward the viewer.
+const SINK = { turf: ramp('#6e6a55', 0.03), turfD: ramp('#55513f'), dead: ramp('#8c8366', 0.04), slit: ['#120f0e', '#1c1716', '#2a2220', '#3e3230', '#5a4644'], lung: ramp('#9a7f7a', 0.05), grass: '#6e7258', grassL: '#8f8f70', grassD: '#3f4235' };
+const SKB = { breath: 0, open: 0, flat: 0, dx: 0, sag: 0, clamp: 0, creep: 0 };
+function sinkFig(p) {
+  const W = 96, H = 88, g = new Fine(W, H), gy = H - 5, cx = 47 + (p.dx || 0), sag = p.sag || 0, br = p.breath || 0, hw = 33 + br * 0.8 + sag * 3, hh = 15 + br * 1.4 - sag * 9 + (p.creep || 0) * 1.2;      // 33 units is 1 m: the half-width; 15 units is the 0.5 m of its height
+  // the grass in front of it, standing, or laid flat under the breath
+  let q = 17; const r = () => (q = (q * 16807) % 2147483647) / 2147483647, fl = p.flat || 0;
+  for (let i = 0; i < 70; i++) { const x = cx - hw - 6 + r() * (hw * 2 + 12), h0 = 2 + r() * 3.2, lean = fl * (x > cx - hw * 0.8 && x < cx + hw * 0.8 ? 1 : 0.2); g.hair(x, gy, x + 1.2 + lean * 4.5, gy - h0 * (1 - lean * 0.8), r() < 0.5 ? SINK.grass : SINK.grassD, true); }
+  // the body: a low dome of dead turf, mottled, its skin like the ground round it
+  g.poly([[cx - hw, gy], [cx - hw * 0.8, gy - hh * 0.55], [cx - hw * 0.45, gy - hh * 0.92], [cx, gy - hh], [cx + hw * 0.45, gy - hh * 0.9], [cx + hw * 0.82, gy - hh * 0.5], [cx + hw, gy]], SINK.turf);
+  g.ell(cx, gy - hh * 0.5, hw * 0.82, hh * 0.52, SINK.turf);
+  for (let i = 0; i < 26; i++) { const x = cx - hw * 0.8 + r() * hw * 1.6, y = gy - hh * (0.2 + r() * 0.7); if (Math.abs(x - cx) / hw + (gy - y) / hh > 1.15) continue; g.ell(x, y, 1.8 + r() * 2.6, 0.9 + r() * 1.1, r() < 0.5 ? SINK.dead : SINK.turfD); }      // dead turf and darker patches: a hummock in a field
+  for (let i = 0; i < 90; i++) { const x = cx - hw * 0.9 + r() * hw * 1.8, y = gy - hh * r() * 0.95; if (Math.abs(x - cx) / hw + (gy - y) / hh > 1.05) continue; g.hair(x, y, x + 0.6, y - 1 - r() * 1.4, r() < 0.4 ? SINK.grassL : SINK.grass); }      // grass growing on it, as on the ground
+  // the slits: six along the downhill side, low; open when it breathes, the pink-grey of lung showing in them
+  const op = Math.max(0, (p.open || 0) - (p.clamp || 0));
+  for (let i = 0; i < 6; i++) { const x = cx - hw * 0.62 + i * hw * 0.25, y = gy - hh * 0.26 - Math.sin((i + 0.5) / 6 * Math.PI) * hh * 0.12, w = 3.4, o = 0.25 + op * 1.6;
+    g.ell(x, y, w, o, SINK.slit); if (op > 0.35) g.ell(x, y + o * 0.2, w * 0.7, o * 0.45, SINK.lung); g.hair(x - w, y - o - 0.3, x + w, y - o - 0.3, SINK.turf[3]); g.hair(x - w * 0.8, y + o + 0.4, x + w * 0.8, y + o + 0.4, SINK.turfD[0]); }
+  return g;
+}
+function sinkStand(t, ready) { const b = Math.sin(t * Math.PI * 2), k = Math.max(0, b); return ready ? { ...SKB, breath: b * 1.4, open: 0.4 + k * 0.6, flat: k * 0.9 } : { ...SKB, breath: b * 0.6, open: k * 0.5, flat: k * 0.5 }; }      // it breathes; more when it feels weight on the ground nearby
+function sinkWalk(t) { const c = Math.sin(t * Math.PI * 2); return { ...SKB, creep: c, dx: t * 2 - 1, breath: c * 0.3, open: 0.1 }; }      // a few paces a night, always downhill: the whole mound heaving forward
+function sinkAttack(t) { return between([{ ...SKB }, { ...SKB, breath: 1.6, open: 0.3 }, { ...SKB, breath: -0.8, open: 1.2, flat: 1 }, { ...SKB, breath: -0.4, open: 1, flat: 1 }, { ...SKB, breath: 0, open: 0.3, flat: 0.4 }], t); }      // a long hard breath out: the grass flattened before it
+function sinkHurt(t) { return between([{ ...SKB }, { ...SKB, clamp: 1, sag: 0.25, breath: -0.6 }, { ...SKB, clamp: 0.5, sag: 0.1 }, { ...SKB }], t); }      // cut, it clamps its slits and sinks a little
+function sinkFall(t) { return between([{ ...SKB }, { ...SKB, open: 1.2, breath: 1 }, { ...SKB, open: 0.8, sag: 0.5 }, { ...SKB, open: 0.4, sag: 1 }, { ...SKB, open: 0.4, sag: 1 }], t); }      // the last breath goes out of it and it lies flat as a spoiled loaf
+
 // one strip per figure. ANIM gives [first frame, count] for each movement.
-// the three drawn in sitting 69: each has its own figure and its six movements, 116 frames
-const NEW_KINDS = { boar: { fig: boarFig, stand: boarStand, walk: boarWalk, attack: boarAttack, hurt: boarHurt, fall: boarFall, fw: 192, fh: 176 }, rook: { fig: rookFig, stand: rookStand, walk: rookWalk, attack: rookAttack, hurt: rookHurt, fall: rookFall, fw: 96, fh: 80 }, fluecowl: { fig: cowlFig, stand: cowlStand, walk: cowlWalk, attack: cowlAttack, hurt: cowlHurt, fall: cowlFall, fw: 192, fh: 176 } };
+// the kinds drawn in sittings 69 and 70: each has its own figure and its six movements, 116 frames
+const NEW_KINDS = { boar: { fig: boarFig, stand: boarStand, walk: boarWalk, attack: boarAttack, hurt: boarHurt, fall: boarFall, fw: 192, fh: 176 }, rook: { fig: rookFig, stand: rookStand, walk: rookWalk, attack: rookAttack, hurt: rookHurt, fall: rookFall, fw: 96, fh: 80 }, fluecowl: { fig: cowlFig, stand: cowlStand, walk: cowlWalk, attack: cowlAttack, hurt: cowlHurt, fall: cowlFall, fw: 192, fh: 176 }, sinkbreath: { fig: sinkFig, stand: sinkStand, walk: sinkWalk, attack: sinkAttack, hurt: sinkHurt, fall: sinkFall, fw: 192, fh: 176 } };
 export const ANIM = { idle: [0, 16], ready: [16, 16], walk: [32, 22], attack: [54, 20], hurt: [74, 18], fall: [92, 24] }, FRAMES = 116, SHEET_COLS = 16, SHEET_ROWS = 8;
 export function sheet(kind) {
   const NEW3 = NEW_KINDS[kind] || null, isDog = kind === 'greymaw', isTroll = kind === 'troll', isCrw = kind === 'crawler', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind === 'lew-bare' ? 'lew' : kind; BARE = kind === 'lew-bare'; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = NEW3 ? NEW3.fw : isTroll ? 256 : isOrk ? 224 : 192, fh = NEW3 ? NEW3.fh : isTroll ? 208 : isOrk ? 200 : 176;
