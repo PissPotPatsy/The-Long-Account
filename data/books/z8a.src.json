@@ -1,0 +1,770 @@
+{
+ "zone": "z8a",
+ "name": "Z8a, Port Sable and the Sable Shore",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's, the atlas's or the novel's. Written 2026-12-14 at the thirty-fourth sitting. The novel does not come here, so the book is all thaw: the lore's Act I steps 4 and 5 (the crossing and the Forty), and Port Sable's part of Act II.",
+ "proposed_people": [
+  {
+   "name": "Joran Tey",
+   "from": "atlas, 8-the-wider-round.md (Pennick): Master Shipwright, new"
+  },
+  {
+   "name": "Bastien Holm",
+   "from": "atlas, 8-the-wider-round.md (Wendlemouth): Granary-Reeve, new"
+  }
+ ],
+ "lore": [
+  "Eleven walled ports that bought Orlen's slag-iron for two centuries, each ruled by its counting-houses: together the Compact of Quays, sworn S.-381, which is how the quays count their years. The chief of them is Port Sable. Their faith is the Tally: you owe only what you contracted, a soul's account closes at death, and dying in debt is the one sin. No promise was made to Orlen, so none was broken.",
+  "In the Chain Years (S.3 to S.6) the ports raised their harbour chains, and ships starved at anchor in sight of the bread ovens. Since S.6 the chains come down for southern hulls only, and any northern hull lies forty days at the Lazaret Rocks.",
+  "At the Exchange, Orlen's royal receipts, charters and deeds trade as ash-paper for about a hundredth of face. Deeps Company shares are the best-performing paper on the floor. Outside the landward wall live the Greys: Orlen's refugees and their children, with no guild rights, doing the work the quays will not. Their faith is still the Keeping. Their language among themselves is hewers' hand.",
+  "The bound word, kept by the Tally's notaries, seals a promise so that both parties feel it break. The Tally licenses it and taxes it."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing of the novel's winter reaches the Sable Shore.",
+   "from": "new"
+  },
+  {
+   "what": "A reaver the company spared at Wexhaven is in Port Sable in the summer.",
+   "from": "lore"
+  }
+ ],
+ "people": [
+  {
+   "name": "Bryde Hallam",
+   "who": "Keeper of the Lazaret Rocks. She was posted for one year, eleven years ago, and wants relief. She keeps the Forty with a handful of keepers. Relieve her, and she will tell you which hulks are sealed and why.",
+   "at": [
+    "lazaret-1"
+   ],
+   "looks": "Salt-cracked hands, a keeper's lantern, a calendar of scratched days on her door.",
+   "wants": "relief"
+  },
+  {
+   "name": "Lucan Daw",
+   "who": "Factor of Daw and Sturry. If the company sells and sails, grain ships go north, the fen eats for a winter, and Daw and Sturry hold its land claims.",
+   "at": [
+    "port-sable-4"
+   ],
+   "wants": "the receipts at a hundredth"
+  },
+  {
+   "name": "Tamsyn Goss",
+   "who": "A notary of Port Sable; ambitious, honest within the letter. She will tell a company what any paper is worth and who would buy it.",
+   "at": [
+    "port-sable-5"
+   ],
+   "looks": "quick, plain, ink-stained to the second knuckle, a seal-ring too big for her that was her master's",
+   "wants": "a case that makes her name"
+  },
+  {
+   "name": "Joran Tey",
+   "who": "Master Shipwright at Pennick, who would like to meet Wat Hebble and has heard of the Small Mercy.",
+   "at": [
+    "pennick-5"
+   ]
+  },
+  {
+   "name": "Bastien Holm",
+   "who": "Granary-Reeve at Wendlemouth, who sets the price of bread for half the Round.",
+   "at": [
+    "wendlemouth-5"
+   ]
+  },
+  {
+   "name": "Enoder Kitto",
+   "who": "Warden of the Closed Accounts; serene, literal, kind to the bereaved in the manner of a clerk closing a file. He will turn a stone over for a company that settles the dead man's debt.",
+   "at": [
+    "site-z8a-35-1"
+   ],
+   "looks": "neat, grey, ink on the cuff, a sexton's spade with the Tally's balance stamped in the blade",
+   "wants": "every stone to balance"
+  },
+  {
+   "name": "Clemmow Rosevear",
+   "who": "Quay overseer at the White Pit; brisk, fair by the clock, incurious about the Greys' names. He hires hands by the day, and pays the Greys' rate to anyone in grey.",
+   "at": [
+    "site-z8a-37-1"
+   ],
+   "looks": "thick-set, a lime-proof coat of waxed canvas, a brass whistle, eyes red-rimmed from the dust he does not work in",
+   "wants": "his tonnage"
+  },
+  {
+   "name": "Petrok Nance",
+   "who": "Serjeant of the Compact patrol that rides the ditch at the Compact Stones; punctual, bored, bribable only in small things. He reads a company's papers at the line, and turns back anyone in grey.",
+   "at": [
+    "site-z8a-39-1"
+   ],
+   "looks": "a tabard quartered in the quays' colours, faded to four greys; a lance with a surveyor's chain wound round the shaft; a horse he grooms better than himself",
+   "wants": "nobody across the ditch without paper, and his pension"
+  },
+  {
+   "name": "Marta Lowick",
+   "who": "Signed as Two Taps; leads the Quiet Hands, Greys of the Limewalks who rob the lime road and the pan road and carry what they take out under the dead in the dead-carts. She has never been heard to raise her voice, because she does not use it.",
+   "at": [
+    "z8a-43"
+   ],
+   "looks": "a kiln-woman, thick-armed, with lime burns up both forearms like pale lace"
+  },
+  {
+   "name": "Jem Carraway",
+   "who": "Called Deaf Jem: an old Greystair hewer who came south in the Chain Years and teaches the hand to the children.",
+   "at": [
+    "z8a-43",
+    "z8a-9"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The crossing",
+   "at": [
+    "slate-sea-1",
+    "z8a-1"
+   ],
+   "what": "The lore's Act I, 4: the first Dead Calm at sea. The Follower, if anyone aboard is dying. The first choice about a body."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The Forty",
+   "at": [
+    "lazaret-1",
+    "lazaret-2"
+   ],
+   "who": [
+    "Bryde Hallam"
+   ],
+   "what": "The lore's Act I, 5: every northern hull must lie forty days at the Lazaret Rocks. The company can wait and lose a third of the summer. It can buy a clean bill with a stove plate or with receipts. Or it can run the chain at night, and be outlaws on the Sable Shore from then on."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The chain comes down",
+   "at": [
+    "z8a-4",
+    "z8a-28",
+    "z8a-5"
+   ],
+   "what": "New placement. The chain rising out of the water at dusk, streaming weed, and the Quays: anything, for silver. Passage anywhere. The law is hard on a northerner without a clean bill."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "The Exchange",
+   "at": [
+    "port-sable-4"
+   ],
+   "who": [
+    "Lucan Daw",
+    "Tamsyn Goss"
+   ],
+   "what": "The lore's Act II: at the Exchange, silver at a hundredth; enough grain to feed the fen parishes for one winter, delivered. The receipts become claims the buyers will press for land. The fen is fed, and sold. Whether to sell is the company's, and it need not be decided here."
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "Up the Wendle",
+   "at": [
+    "wendlemouth-1",
+    "z8a-21"
+   ],
+   "who": [
+    "Bastien Holm"
+   ],
+   "what": "New placement. Wendlemouth, and passage up the river to Saint-Aumere: the next book."
+  }
+ ],
+ "choices": [
+  {
+   "title": "The Forty",
+   "part": "thaw",
+   "at": [
+    "lazaret-1"
+   ],
+   "sides": [
+    {
+     "choose": "Wait forty days",
+     "lose": "A third of the summer."
+    },
+    {
+     "choose": "Buy a clean bill with a stove plate",
+     "lose": "A plate, which in the south is not counted: inherited, hidden, killed for."
+    },
+    {
+     "choose": "Buy a clean bill with receipts",
+     "lose": "Receipts out of Gytha's barrels."
+    },
+    {
+     "choose": "Run the chain at night",
+     "lose": "The law: outlaws on the Sable Shore from then on."
+    }
+   ]
+  },
+  {
+   "title": "Sell at a hundredth",
+   "part": "thaw",
+   "at": [
+    "port-sable-4"
+   ],
+   "sides": [
+    {
+     "choose": "Sell and sail",
+     "lose": "The fen's land claims, to Daw and Sturry; but grain ships go north and the fen eats for a winter."
+    },
+    {
+     "choose": "Keep the receipts",
+     "lose": "The winter's grain, for now."
+    }
+   ]
+  },
+  {
+   "title": "Relieve Bryde Hallam",
+   "part": "thaw",
+   "at": [
+    "lazaret-1"
+   ],
+   "sides": [
+    {
+     "choose": "Find her relief",
+     "lose": "New: the cost is not set."
+    },
+    {
+     "choose": "Leave her to the Rocks",
+     "lose": "What she would tell you of the sealed hulks."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "Hulk Number Nine",
+   "giver": "Bryde Hallam",
+   "need": "The Ring: hulks walked deck to deck along gangplanks, each numbered in lime. Hulk Number Nine has been sealed since S.3, and its papers are missing from the keeper's book.",
+   "steps": [
+    {
+     "do": "Relieve the keeper, or win her word.",
+     "at": [
+      "lazaret-1"
+     ],
+     "who": [
+      "Bryde Hallam"
+     ]
+    },
+    {
+     "do": "Walk the Ring to Number Nine.",
+     "at": [
+      "lazaret-2"
+     ]
+    }
+   ],
+   "outcome": "The question of the King's ship, which nobody on the Rocks will discuss. What the sealed hulks hold is not written, and the book does not open it.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "The Outer Rock",
+   "giver": "nobody",
+   "need": "Bare and unvisited, where a sealed hulk broke its moorings years ago and lies wedged on the reef.",
+   "steps": [
+    {
+     "do": "Cross to the Outer Rock at low water.",
+     "at": [
+      "lazaret-4"
+     ]
+    }
+   ],
+   "outcome": "Sealed. Hulk-congers hold the sealed hulks, each its one dark space.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "Bone Rock",
+   "giver": "nobody",
+   "need": "Where the dead of the Forty are limed and buried in the shingle, row on row. Walking bloom, heavier in southern warmth.",
+   "steps": [
+    {
+     "do": "Bury a body of the crossing, if there is one.",
+     "at": [
+      "lazaret-3"
+     ]
+    }
+   ],
+   "outcome": "The first choice about a body, carried on.",
+   "reward": "none"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "What paper is worth",
+   "giver": "Tamsyn Goss",
+   "need": "She will tell a company what any paper is worth and who would buy it.",
+   "steps": [
+    {
+     "do": "Find her in the Counting-houses on the crown.",
+     "at": [
+      "port-sable-5"
+     ],
+     "who": [
+      "Tamsyn Goss"
+     ]
+    },
+    {
+     "do": "Read the day's price at the Debt Board.",
+     "at": [
+      "site-z8a-17-2"
+     ]
+    }
+   ],
+   "outcome": "A hundredth of face in a good week.",
+   "reward": "knowledge"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "Mending the Small Mercy",
+   "giver": "Joran Tey",
+   "need": "Pennick, where every hull on the Shore has a Pennick mark on its keel.",
+   "steps": [
+    {
+     "do": "Bring the Small Mercy to the slipways.",
+     "at": [
+      "pennick-1"
+     ]
+    },
+    {
+     "do": "Meet the Master Shipwright at the guildhall.",
+     "at": [
+      "pennick-5"
+     ],
+     "who": [
+      "Joran Tey"
+     ]
+    }
+   ],
+   "outcome": "The atlas's hook: mend the Small Mercy properly, at a price Wat will hate.",
+   "reward": "repairs"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "Grain for the fen",
+   "giver": "Bastien Holm",
+   "need": "Wendlemouth: grain, the only coin that matters.",
+   "steps": [
+    {
+     "do": "Go to the grain exchange.",
+     "at": [
+      "wendlemouth-5"
+     ],
+     "who": [
+      "Bastien Holm"
+     ]
+    },
+    {
+     "do": "See the granaries.",
+     "at": [
+      "wendlemouth-2"
+     ]
+    }
+   ],
+   "outcome": "The atlas's hook: grain for the fen, if the receipts can be made to mean anything here.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q7",
+   "part": "thaw",
+   "title": "Two Taps",
+   "giver": "Marta Lowick",
+   "need": "The Quiet Hands take ash-paper. What they want with Orlen's dead receipts they do not sign to outsiders.",
+   "steps": [
+    {
+     "do": "Speak to them in hewers' hand, or bring a hewer.",
+     "at": [
+      "z8a-43"
+     ],
+     "who": [
+      "Marta Lowick",
+      "Jem Carraway"
+     ]
+    },
+    {
+     "do": "Learn the hand from Deaf Jem in the Limewalks.",
+     "at": [
+      "z8a-9"
+     ]
+    }
+   ],
+   "outcome": "A company with a hewer in it is treated as kin until it proves otherwise. Where the ash-paper goes is not known.",
+   "reward": "the hand, if taught"
+  },
+  {
+   "id": "Q8",
+   "part": "thaw",
+   "title": "The Closed Accounts",
+   "giver": "Enoder Kitto",
+   "need": "A walled hillside of gravestones ruled and figured like ledgers. Every one balances; debtors' stones lie face down.",
+   "steps": [
+    {
+     "do": "Read the ledgers.",
+     "at": [
+      "site-z8a-35-2"
+     ]
+    },
+    {
+     "do": "Find the turned slab on the lower terrace, its columns with no line drawn under them.",
+     "at": [
+      "site-z8a-35-3"
+     ]
+    },
+    {
+     "do": "Settle a dead man's debt.",
+     "at": [
+      "site-z8a-35-1"
+     ],
+     "who": [
+      "Enoder Kitto"
+     ]
+    }
+   ],
+   "outcome": "He will turn the stone over.",
+   "reward": "none"
+  },
+  {
+   "id": "Q9",
+   "part": "thaw",
+   "title": "The White Pit",
+   "giver": "Clemmow Rosevear",
+   "need": "A white pit bright enough to hurt the eye, worked by Greys by the dozen with northern tools, some with Citadel stamps.",
+   "steps": [
+    {
+     "do": "Hire on by the day on the kiln road.",
+     "at": [
+      "site-z8a-37-1"
+     ],
+     "who": [
+      "Clemmow Rosevear"
+     ]
+    },
+    {
+     "do": "Find the old face: the hewers' signs for the five Citadels, cut in a row, and fresh flowers under them.",
+     "at": [
+      "site-z8a-37-3"
+     ]
+    }
+   ],
+   "outcome": "Who leaves the flowers is not written.",
+   "reward": "the Greys' rate"
+  },
+  {
+   "id": "Q10",
+   "part": "thaw",
+   "title": "The eleventh mark",
+   "giver": "nobody",
+   "need": "A line of tall pale pillars along a ditch, each with a quay's mark. The eleventh is the youngest seat's, cut where it has no boundary to mark, and the older marks beside it have been struck with a hammer.",
+   "steps": [
+    {
+     "do": "Show your papers to the patrol on the ditch road.",
+     "at": [
+      "site-z8a-39-1"
+     ],
+     "who": [
+      "Petrok Nance"
+     ]
+    },
+    {
+     "do": "Read the pillars and the eleventh mark.",
+     "at": [
+      "site-z8a-39-2",
+      "site-z8a-39-3"
+     ]
+    }
+   ],
+   "outcome": "Who struck them is not written.",
+   "reward": "none"
+  },
+  {
+   "id": "Q11",
+   "part": "thaw",
+   "title": "The Refused Camp",
+   "giver": "nobody",
+   "need": "A slope cut into hundreds of small level steps, with lime a hand deep in the ditch, hearth stones and northern things on the steps, and hand-signs on pebbles that the Greys turn face down when a quay patrol passes.",
+   "steps": [
+    {
+     "do": "Walk the steps.",
+     "at": [
+      "site-z8a-41-2"
+     ]
+    },
+    {
+     "do": "Read the pebbles, and turn them down when the patrol comes.",
+     "at": [
+      "site-z8a-41-3"
+     ]
+    }
+   ],
+   "outcome": "New: what the signs say is for the Greys to tell.",
+   "reward": "none"
+  },
+  {
+   "id": "Q12",
+   "part": "thaw",
+   "title": "The Hand-Sign Stones",
+   "giver": "nobody",
+   "need": "A strip of shingle where the Greys bury their own, each stone cut with a hand in hewers' hand instead of a name.",
+   "steps": [
+    {
+     "do": "Read the newest stone.",
+     "at": [
+      "site-z8a-16-3"
+     ]
+    }
+   ],
+   "outcome": "Only someone who reads the hand can read it.",
+   "reward": "none"
+  },
+  {
+   "id": "Q13",
+   "part": "thaw",
+   "title": "The dead-carts",
+   "giver": "nobody",
+   "need": "Carts leaving the Limewalks at first light. The quays read the lime price as a pulse.",
+   "steps": [
+    {
+     "do": "Watch the carts go out at dawn.",
+     "at": [
+      "z8a-10"
+     ]
+    },
+    {
+     "do": "See the limed load waiting.",
+     "at": [
+      "z8a-25"
+     ]
+    }
+   ],
+   "outcome": "The Quiet Hands will not rob a dead-cart that is truly carrying the dead.",
+   "reward": "none"
+  },
+  {
+   "id": "Q14",
+   "part": "thaw",
+   "title": "Light the drain",
+   "giver": "nobody",
+   "need": "Hold-goblins: they swarm on oil, tallow and food, and run from anything that fights back.",
+   "steps": [
+    {
+     "do": "Light the drain mouth on the coast road.",
+     "at": [
+      "z8a-13"
+     ]
+    }
+   ],
+   "outcome": "The road clear, for a night.",
+   "reward": "none"
+  },
+  {
+   "id": "Q15",
+   "part": "thaw",
+   "title": "A debtor's cairn",
+   "giver": "nobody",
+   "need": "A heap of stones by the road where passers add one: someone died here owing. The Tally calls that the one sin.",
+   "steps": [
+    {
+     "do": "Add a stone, or don't.",
+     "at": [
+      "z8a-34"
+     ]
+    }
+   ],
+   "outcome": "Whose debt it was is not written.",
+   "reward": "none"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The Quays",
+   "part": "thaw",
+   "at": [
+    "z8a-5"
+   ],
+   "how": "Anything, for silver. Passage anywhere.",
+   "stock": [
+    {
+     "what": "Anything",
+     "price": "silver, by the mark; not set"
+    },
+    {
+     "what": "Passage anywhere",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "Pennick's yards",
+   "part": "thaw",
+   "at": [
+    "pennick-1",
+    "pennick-3",
+    "pennick-4"
+   ],
+   "how": "Repairs, for silver.",
+   "stock": [
+    {
+     "what": "Ship's timber, caulking and canvas",
+     "price": "not set"
+    },
+    {
+     "what": "Rope, in every weight from line to cable",
+     "price": "not set"
+    },
+    {
+     "what": "Pitch, in kettles and in casks",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "Bryde Hallam",
+   "part": "thaw",
+   "at": [
+    "lazaret-1"
+   ],
+   "how": "A clean bill, at a price.",
+   "stock": [
+    {
+     "what": "A clean bill",
+     "price": "a stove plate, or receipts"
+    }
+   ]
+  },
+  {
+   "keeper": "Wendlemouth's granaries",
+   "part": "thaw",
+   "at": [
+    "wendlemouth-2"
+   ],
+   "how": "Grain, for a price.",
+   "stock": [
+    {
+     "what": "Grain",
+     "price": "not set; the grain exchange sets the price of bread for half the Round"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Bryde Hallam"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Forty days. I've counted eleven years of them on that door. Yours will go faster.",
+   "when": "at Keeper's Rock"
+  },
+  {
+   "who": [
+    "Lucan Daw"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "A hundredth, delivered in grain, and the fen eats this winter. Nobody else on this floor will offer you that.",
+   "when": "at the Exchange"
+  },
+  {
+   "who": [
+    "Tamsyn Goss"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Show me the paper. I'll tell you what it's worth, and who would pay it. That costs less than finding out.",
+   "when": "in the Counting-houses"
+  },
+  {
+   "who": [
+    "Enoder Kitto"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "It does not balance. Settle it, and I'll turn him over.",
+   "when": "at a face-down stone"
+  },
+  {
+   "who": [
+    "Petrok Nance"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Papers. Not you, the one in grey. Back.",
+   "when": "at the ditch"
+  },
+  {
+   "who": [
+    "Clemmow Rosevear"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "By the day, at the Greys' rate. I don't need your name.",
+   "when": "on the kiln road"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The Rocks",
+   "part": "thaw",
+   "at": [
+    "z8a-2"
+   ],
+   "beats": [
+    "Three humps of black rock in a grey sea, white with birds and lime.",
+    "A ring of hulks moored bow to stern, masts cut down.",
+    "At night, lanterns on the waiting ships.",
+    "None at all on the sealed hulks."
+   ]
+  },
+  {
+   "title": "The chain at dusk",
+   "part": "thaw",
+   "at": [
+    "z8a-28"
+   ],
+   "beats": [
+    "Two towers at the harbour mouth.",
+    "The winding-house turns.",
+    "The chain rises out of the water, streaming weed.",
+    "It is not coming down for a northern hull."
+   ]
+  },
+  {
+   "title": "The opening bell",
+   "part": "thaw",
+   "at": [
+    "port-sable-4"
+   ],
+   "beats": [
+    "The great colonnaded hall.",
+    "The bell.",
+    "A thousand voices pricing the end of a kingdom.",
+    "On the board: a hundredth of face."
+   ]
+  },
+  {
+   "title": "The old face",
+   "part": "thaw",
+   "at": [
+    "site-z8a-37-3"
+   ],
+   "beats": [
+    "A white pit, bright enough to hurt the eye.",
+    "Five signs cut in a row in the old face, a hand high.",
+    "Fresh flowers under them.",
+    "Nobody says who brings them."
+   ]
+  }
+ ]
+}
