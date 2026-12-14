@@ -120,7 +120,7 @@ to it; where both can be true at different times, both are kept and the time is 
   6 road beats (all thaw: the lore's Act I, the Burned Quay, and the last scene at Gytha's chair), 4 choices, 16 side
   quests. Z8a Port Sable: 10 people, 5 road beats (all thaw: the crossing, the Forty, the Exchange), 3 choices,
   15 side quests. Full counts in `data/books/README.md`. Approved: Z3, Z4, Z4b (O32);
-  Z2, Z1, Z7, Z5, Z6 (O33). Z8a is new, not ruled on. Z8b Saint-Aumere and the Wendle: 9 people, 6 road beats (all
+  Z2, Z1, Z7, Z5, Z6 (O33); Z8a, Z8b, Z8c (O37). Z8a: approved. Z8b Saint-Aumere and the Wendle: 9 people, 6 road beats (all
   thaw: the Orlen Court's seal and writ, the register hall, the guest-house as a wintering roof), 4 choices, 18 side
   quests. New, not ruled on. Z8c Sephar: 7 people, 6 road beats (all thaw: cold light at the landing, noon on a temple
   roof, the Garden of Hours, the two glasses), 4 choices, 18 side quests. New, not ruled on. Z8d Halsing and the White
@@ -333,3 +333,11 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   the three endings that happen here as choices). Nothing past the Wall is seen, named or described. One correction:
   the Wall's room sheet and floor-plan key said fire-setting was planned for the thaw of S.32; the atlas says S.31,
   and both now say S.31. Next: Z8e.
+- 2026-12-14, 02:41, the owner: "consult the 5th edition rules, I approve of everything else. work on the blood a bit
+  more. add 10 more frames to everything so its smoother. run a full polish run audit and overhaul" (O37). The open
+  rules give damage no stagger, so it stays shown only. Every movement has ten more frames (116 a figure) on a smooth
+  curve through its key poses. Blood: a haze at the blow, drops that streak the way they flew, a second pulse from a
+  deep wound, blood that darkens as it dries, the badly hurt dripping where they stand, pools that spread unevenly.
+  Polish audit, fixed: the hit flash no longer turns a figure flat pink; a wind-up survives a stagger; bodies no
+  longer fall on each other; ork arms thickened; loose stones rounded; stumps black; ash drifts toned down. Still
+  rough: no sound, the tower, faces at this size.
