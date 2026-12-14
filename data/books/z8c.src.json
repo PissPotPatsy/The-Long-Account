@@ -1,0 +1,932 @@
+{
+ "zone": "z8c",
+ "name": "Z8c, Sephar",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the thirty-ninth sitting. The novel does not come here, so the book is all thaw: Sephar's part of the lore's Act II, with the scene the act is built around. The game never says whether the Guest is Aldric IV, and neither does this book.",
+ "proposed_people": [],
+ "lore": [
+  "At the far south-east the sea narrows and a great river comes down to it. Sephar is canals, mud-brick cities and the faith of the Unconquered Day: light is lent, and every harvest repays it. To Sephar the Dim was not weather. Its sun was lessened in the sight of everyone, and the river has flooded low every year since S.1.",
+  "The doctrine now taught is the Debt of Light: the sun was robbed, the robber is the north, and the debt will be collected. In S.9 the Embassy of Lamps, six ships, sailed north to demand restitution. None came back, and nobody on any coast knows what became of them. Sephar counts its years from the wound: S.30 is L.30, the thirtieth Year of the Lessened Day.",
+  "The temple at Qesh and the temple at Marrah have each measured noon light through smoked glass on every clear day since S.1. Qesh shows slow brightening since S.24. Marrah shows none. Each accuses the other of heresy, and nobody has ever carried one temple's glass to the other.",
+  "An old northerner lives in the Garden of Hours as surety for the Debt. He says he is Aldric IV. A Port Sable factor will swear the King drowned off the Lazaret Rocks in S.3 and that this is his chaplain. He knows what a king would know. So would a chaplain.",
+  "Sephar forbids cold light as light that nobody repaid. Its register-priests keep kindle: it lights tinder, wet or dry, with a crack like a snapped board."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing of the novel's winter reaches Sephar. Whether Qesh's brightening has anything to do with the north is not said, here or anywhere.",
+   "from": "new"
+  },
+  {
+   "what": "Temple law is hard on a northerner who carries cold light.",
+   "from": "atlas"
+  }
+ ],
+ "people": [
+  {
+   "name": "The Guest",
+   "who": "An old northerner who says he is Aldric IV, living as surety for the Debt of Light. He knows what a king would know; so would a chaplain. He offers to write 'I owe this' and sign it, which is worth nothing at the Exchange and is the only thing Gytha asked for.",
+   "at": [
+    "z8c-10",
+    "sephar-1"
+   ],
+   "wants": "to be believed"
+  },
+  {
+   "name": "Yaresh",
+   "who": "A register-priest of Qesh, about forty. Exact, proud, combative. He will show a company the register, and wants a witness.",
+   "at": [
+    "z8c-5"
+   ],
+   "looks": "A sighting-squint, one eye paler than the other from the glass, fingers stained with the register's red ink.",
+   "wants": "Marrah to admit the register"
+  },
+  {
+   "name": "Oshet",
+   "who": "A register-priest of Marrah, about sixty. Courteous, immovable, sad. The same request as Yaresh's, from the other side.",
+   "at": [
+    "z8c-7"
+   ],
+   "looks": "Heavy, calm, a veil of smoked gauze she lifts to read.",
+   "wants": "Qesh to stop giving people hope she cannot measure"
+  },
+  {
+   "name": "Ibbet",
+   "who": "Gauge-keeper of the Flood Stair, about fifty. Patient, mournful, incapable of a comforting lie. He will tell a company the true figure, which the temples do not publish.",
+   "at": [
+    "z8c-18",
+    "site-z8c-18-1"
+   ],
+   "looks": "Lean, shaven, river mud dried in a line across his shins at the height of this year's water, a cord of knots for every year of his keeping.",
+   "wants": "one step more than last year"
+  },
+  {
+   "name": "Halu",
+   "who": "Lamp-tender of the Six Slips, about thirty. Dutiful, superstitious, lonely. She can be asked why one lamp is never lit. She does not know.",
+   "at": [
+    "z8c-27",
+    "site-z8c-27-3"
+   ],
+   "looks": "Soot to the elbow, a wick-knife, a robe hitched up over mud-stained legs, eyes that go to the sixth lamp and away.",
+   "wants": "to be told why one lamp is never lit, or to stop wondering"
+  },
+  {
+   "name": "Dehem",
+   "who": "Leader of the Low Water men, about forty, holder of the Third Sluice. Heavy, slow-blinking. He has had himself carried in a chair since his gate first turned a profit.",
+   "at": [
+    "z8c-37"
+   ],
+   "wants": "Grain, oil and deference"
+  },
+  {
+   "name": "Sorru",
+   "who": "Dehem's key-bearer, about twenty: quick, hungry. He opens the gate at night for the poorest fields and marks nothing on the clay.",
+   "at": [
+    "z8c-37"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The river's mouth",
+   "at": [
+    "z8c-1",
+    "z8c-2",
+    "z8c-3"
+   ],
+   "what": "New placement. The sea leg ends at a landing with a sun-disc on its post, the first sign of whose country this is. A brown river a mile wide between green strips, and beyond them desert. The canals are low and stinking, because the flood has failed."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "Cold light at the gate",
+   "at": [
+    "z8c-2",
+    "z8c-13"
+   ],
+   "what": "New placement, on the atlas's danger: temple law, for a northerner who carries cold light. The company learns it at the landing, from the temple servants, before it learns anything else. What it carries, it hides, declares or leaves aboard."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The canals at dawn",
+   "at": [
+    "z8c-4",
+    "z8c-9",
+    "z8c-19"
+   ],
+   "what": "The atlas's fifth place. The ditch-monitors are slow until the sun warms them: move at dawn. One lies in a house's doorway."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "Noon on a temple roof",
+   "at": [
+    "z8c-5",
+    "z8c-8"
+   ],
+   "who": [
+    "Yaresh"
+   ],
+   "what": "The atlas's wonder: priests round the smoked glass, measuring a red sun. Yaresh shows the company Qesh's register, and the slow brightening since S.24. He wants a witness."
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "The Garden of Hours",
+   "at": [
+    "z8c-10",
+    "sephar-1"
+   ],
+   "who": [
+    "The Guest"
+   ],
+   "what": "The scene the lore's Act II is built around. The company hands the Guest one receipt. It is the one from Merewick, with 'Still waiting. S.19.' written under it in charcoal. He asks whose hand that is. He has nothing; he offers to write 'I owe this' and sign it. The game never tells the players whether he is Aldric IV."
+  },
+  {
+   "id": "T6",
+   "part": "thaw",
+   "title": "The two glasses",
+   "at": [
+    "z8c-5",
+    "z8c-6",
+    "z8c-7"
+   ],
+   "who": [
+    "Yaresh",
+    "Oshet"
+   ],
+   "what": "The lore's side arc: carrying Qesh's smoked glass to Marrah, so the registers are compared for the first time. Half the disagreement turns out to be the instruments. The other half remains."
+  }
+ ],
+ "choices": [
+  {
+   "title": "The Guest's paper",
+   "part": "thaw",
+   "at": [
+    "sephar-1"
+   ],
+   "sides": [
+    {
+     "choose": "Let him write 'I owe this' and sign it",
+     "lose": "Nothing at the Exchange, where it is worth nothing. It is the only thing Gytha asked for, if he is the King."
+    },
+    {
+     "choose": "Refuse it",
+     "lose": "The one answer that is an answer, and the old man's hope of being believed."
+    },
+    {
+     "choose": "Ask him to prove who he is first",
+     "lose": "Not set. He knows what a king would know; so would a chaplain."
+    }
+   ]
+  },
+  {
+   "title": "Cold light",
+   "part": "thaw",
+   "at": [
+    "z8c-2"
+   ],
+   "sides": [
+    {
+     "choose": "Leave it aboard",
+     "lose": "Its use, the whole time ashore."
+    },
+    {
+     "choose": "Hide it and carry it",
+     "lose": "Nothing, unless it is seen: then the company is a thief of the sun, under temple law."
+    },
+    {
+     "choose": "Declare it to the temple servants",
+     "lose": "The light itself, most likely. Not set."
+    }
+   ]
+  },
+  {
+   "title": "The darker glass",
+   "part": "thaw",
+   "at": [
+    "site-z8c-31-3"
+   ],
+   "sides": [
+    {
+     "choose": "Tell Yaresh",
+     "lose": "His trust in his own house's instrument, or in the company."
+    },
+    {
+     "choose": "Tell Oshet",
+     "lose": "Qesh's hope, on a crate nobody has explained."
+    },
+    {
+     "choose": "Tell nobody",
+     "lose": "Nothing that can be shown."
+    }
+   ]
+  },
+  {
+   "title": "Water by the hour",
+   "part": "thaw",
+   "at": [
+    "z8c-37"
+   ],
+   "sides": [
+    {
+     "choose": "Pay Dehem",
+     "lose": "Grain or oil, and a little deference."
+    },
+    {
+     "choose": "Deal with Sorru at night",
+     "lose": "Nothing on the clay; Sorru's neck, if Dehem learns of it."
+    },
+    {
+     "choose": "Buy one of them from the others",
+     "lose": "Not set. Everything is for sale, including each other."
+    },
+    {
+     "choose": "Go without",
+     "lose": "A boat that does not pay sits on the mud where the ditch-monitors come."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "A witness for Qesh",
+   "giver": "Yaresh",
+   "need": "Qesh's register of noon light, measured through smoked glass on every clear day since S.1, shows slow brightening since S.24.",
+   "steps": [
+    {
+     "do": "Climb to the sighting-house at noon.",
+     "at": [
+      "z8c-5"
+     ],
+     "who": [
+      "Yaresh"
+     ]
+    },
+    {
+     "do": "Read the register with him.",
+     "at": [
+      "z8c-5"
+     ]
+    }
+   ],
+   "outcome": "The company has seen the register and can say so. What the brightening means is not said.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "A witness for Marrah",
+   "giver": "Oshet",
+   "need": "Marrah's register of noon light shows no brightening. She wants Qesh to stop giving people hope she cannot measure.",
+   "steps": [
+    {
+     "do": "Climb to Marrah's sighting-house.",
+     "at": [
+      "z8c-7"
+     ],
+     "who": [
+      "Oshet"
+     ]
+    },
+    {
+     "do": "Read the register with her.",
+     "at": [
+      "z8c-7"
+     ]
+    }
+   ],
+   "outcome": "The company has seen both. Each temple accuses the other of heresy.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The Glass-Carriers' Path",
+   "giver": "Yaresh",
+   "need": "Nobody has ever carried one temple's glass to the other. The path is the canal bank between Qesh and Marrah.",
+   "steps": [
+    {
+     "do": "Take Qesh's glass in its frame.",
+     "at": [
+      "z8c-5"
+     ],
+     "who": [
+      "Yaresh"
+     ]
+    },
+    {
+     "do": "Walk the bank path, at dawn, past the canal.",
+     "at": [
+      "site-z8c-6-1",
+      "site-z8c-6-2"
+     ]
+    },
+    {
+     "do": "Set the glass beside Marrah's.",
+     "at": [
+      "site-z8c-6-3",
+      "z8c-7"
+     ],
+     "who": [
+      "Oshet"
+     ]
+    }
+   ],
+   "outcome": "The lore's hook: half the disagreement turns out to be the instruments, and the other half remains.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "The dead glass-carrier",
+   "giver": "nobody: the road",
+   "need": "A dead glass-carrier. The smoked glass in his frame is whole.",
+   "steps": [
+    {
+     "do": "Find him.",
+     "at": [
+      "z8c-23"
+     ]
+    },
+    {
+     "do": "Carry his glass on to whichever temple it was for, or keep it.",
+     "at": [
+      "z8c-7"
+     ]
+    }
+   ],
+   "outcome": "Which temple sent him is not set. Somebody tried this before the company did.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "The last crate",
+   "giver": "nobody: the barge",
+   "need": "A barge on a dry canal with crates of smoked glass in sheets, packed in chaff. In the last crate the glass is smoked far darker than the rest: a reading taken through it would come out as the old registers say it should.",
+   "steps": [
+    {
+     "do": "Follow the footprints, baked hard, along the canal bed.",
+     "at": [
+      "site-z8c-31-1"
+     ]
+    },
+    {
+     "do": "Open the crates.",
+     "at": [
+      "site-z8c-31-2"
+     ]
+    },
+    {
+     "do": "Hold the last sheet to the sun.",
+     "at": [
+      "site-z8c-31-3"
+     ]
+    }
+   ],
+   "outcome": "Who ordered the darker glass, and for which temple, is not written. The choice of whom to tell is the company's.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "The true figure",
+   "giver": "Ibbet",
+   "need": "The Flood Stair measures a flood that has failed. Ibbet will tell a company the true figure, which the temples do not publish.",
+   "steps": [
+    {
+     "do": "Read the flood book in the gauge-house.",
+     "at": [
+      "site-z8c-18-1"
+     ],
+     "who": [
+      "Ibbet"
+     ]
+    },
+    {
+     "do": "Walk down the stair's lines.",
+     "at": [
+      "site-z8c-18-2"
+     ]
+    },
+    {
+     "do": "Find the line on the bottom step.",
+     "at": [
+      "site-z8c-18-3"
+     ]
+    }
+   ],
+   "outcome": "The figure. And a line cut for a year that has not come yet, lower than any. Who cut it is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q7",
+   "part": "thaw",
+   "title": "The sixth lamp",
+   "giver": "Halu",
+   "need": "Sephar keeps lamps for the Embassy's six ships. One is never lit, and the sixth ship's board has been turned to face the wall. The tender will not say why; she does not know.",
+   "steps": [
+    {
+     "do": "Walk the bank road past the oil jars.",
+     "at": [
+      "site-z8c-27-1"
+     ]
+    },
+    {
+     "do": "Read the five names.",
+     "at": [
+      "site-z8c-27-2"
+     ]
+    },
+    {
+     "do": "Ask at the sixth lamp.",
+     "at": [
+      "site-z8c-27-3"
+     ],
+     "who": [
+      "Halu"
+     ]
+    }
+   ],
+   "outcome": "She can be asked. She does not know. Whether to turn the board and read it is the company's; what is on it is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q8",
+   "part": "thaw",
+   "title": "The Embassy Quay",
+   "giver": "nobody: the quay",
+   "need": "Six mooring rings, each with a lamp-bracket: one for each ship of the Embassy of Lamps, which sailed north in S.9. Lamps are still lit on them on that day each year.",
+   "steps": [
+    {
+     "do": "Stand on the quay.",
+     "at": [
+      "site-z8c-11-1"
+     ]
+    },
+    {
+     "do": "Count the rings.",
+     "at": [
+      "site-z8c-11-2"
+     ]
+    },
+    {
+     "do": "See the brackets.",
+     "at": [
+      "site-z8c-11-3"
+     ]
+    }
+   ],
+   "outcome": "What became of the six ships nobody on any coast knows, and the book does not say.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q9",
+   "part": "thaw",
+   "title": "The last column",
+   "giver": "nobody: the temple",
+   "need": "The Sand Temple: a chamber with its walls painted in columns of noon readings, year after year. They stop generations before the Dim, and in the final years written the figures were already falling.",
+   "steps": [
+    {
+     "do": "Cross the dune over the potsherds.",
+     "at": [
+      "site-z8c-21-1"
+     ]
+    },
+    {
+     "do": "Go in by the upper steps.",
+     "at": [
+      "site-z8c-21-2"
+     ]
+    },
+    {
+     "do": "Read the last column.",
+     "at": [
+      "site-z8c-21-3"
+     ]
+    }
+   ],
+   "outcome": "That the light was falling before anyone could have robbed it, by this wall. Telling a priest so is a matter for temple law.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q10",
+   "part": "thaw",
+   "title": "The sealed yard",
+   "giver": "nobody: the gate",
+   "need": "The Disc Foundry: the foundrymen sealed the yard the day they cast a disc larger than any on a roof. The seal is whole. The disc lies fallen, and its face cannot be seen without turning it.",
+   "steps": [
+    {
+     "do": "See that the seal is whole.",
+     "at": [
+      "site-z8c-24-1"
+     ]
+    },
+    {
+     "do": "Measure the mould in the pit.",
+     "at": [
+      "site-z8c-24-2"
+     ]
+    },
+    {
+     "do": "Stand at the fallen disc.",
+     "at": [
+      "site-z8c-24-3"
+     ]
+    }
+   ],
+   "outcome": "Breaking the seal and turning the disc are both possible. What is on its face is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q11",
+   "part": "thaw",
+   "title": "The Shadow Stones",
+   "giver": "nobody: the pillars",
+   "need": "Pillars whose noon shadows should touch the same scratched line on the same day, and did. The shadows fall short of the old lines now, and somebody has been marking by how much, each year since S.1.",
+   "steps": [
+    {
+     "do": "Read the first pillar's lines.",
+     "at": [
+      "site-z8c-29-1"
+     ]
+    },
+    {
+     "do": "Stand on the line at noon.",
+     "at": [
+      "site-z8c-29-2"
+     ]
+    },
+    {
+     "do": "Find the newest scratches. Shake out your shoes.",
+     "at": [
+      "site-z8c-29-3"
+     ]
+    }
+   ],
+   "outcome": "A third register, kept by nobody's temple. Who keeps it is not set. Dune-threads are in the stones.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q12",
+   "part": "thaw",
+   "title": "The Monitor Pit",
+   "giver": "nobody: the pit",
+   "need": "A pit with a gate, a rack of long hooked poles, and a ring over the feeding platform worn bright on one side, as by a rope let down often: the temple fed them.",
+   "steps": [
+    {
+     "do": "Pass the gate and the poles.",
+     "at": [
+      "site-z8c-33-1"
+     ]
+    },
+    {
+     "do": "Read the ring on the feeding platform.",
+     "at": [
+      "site-z8c-33-3"
+     ]
+    }
+   ],
+   "outcome": "That the temple fed the ditch-monitors. With what, and why it stopped or did not, is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q13",
+   "part": "thaw",
+   "title": "Brick and grey stone",
+   "giver": "nobody: the crypt",
+   "need": "The oldest temple's foundations are set on older courses nobody can date. Under the sanctuary, a crypt where the temple's own brick meets grey fitted stone of a different hand; and a passage in that stone, walled up by Sepharine masons with a sun-disc pressed into the mortar.",
+   "steps": [
+    {
+     "do": "Climb the mound to the sanctuary.",
+     "at": [
+      "z8c-12",
+      "sephar-2"
+     ]
+    },
+    {
+     "do": "Find the join in the crypt.",
+     "at": [
+      "sephar-3"
+     ]
+    },
+    {
+     "do": "Stand at the walled passage.",
+     "at": [
+      "sephar-4"
+     ]
+    }
+   ],
+   "outcome": "The plain reading: masons reuse what is there. The passage is not opened, in this book or by it.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q14",
+   "part": "thaw",
+   "title": "Water for the poorest fields",
+   "giver": "Sorru",
+   "need": "Sorru opens the gate at night for the poorest fields and marks nothing on the clay.",
+   "steps": [
+    {
+     "do": "Find the Third Sluice.",
+     "at": [
+      "z8c-37"
+     ],
+     "who": [
+      "Sorru",
+      "Dehem"
+     ]
+    },
+    {
+     "do": "Keep watch for him one night, or carry word to a field.",
+     "at": [
+      "z8c-37"
+     ]
+    }
+   ],
+   "outcome": "A field watered. Dehem counts the clay in the morning.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q15",
+   "part": "thaw",
+   "title": "The water-steps",
+   "giver": "the washers who left",
+   "need": "A canal-whisker lies under the water-steps: there are no ducks, and the washing was left.",
+   "steps": [
+    {
+     "do": "See the steps, and what is missing.",
+     "at": [
+      "z8c-35"
+     ]
+    },
+    {
+     "do": "Draw water from the top step, with a pole.",
+     "at": [
+      "z8c-35"
+     ]
+    }
+   ],
+   "outcome": "Water drawn safely. The Low Water men sit to count on steps like these.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q16",
+   "part": "thaw",
+   "title": "The last deep pool",
+   "giver": "the field people",
+   "need": "Pool-holders in the last deep pool. Go round.",
+   "steps": [
+    {
+     "do": "Find the paths from the water to the fields.",
+     "at": [
+      "z8c-34"
+     ]
+    },
+    {
+     "do": "Take a field's people round by the dry lock.",
+     "at": [
+      "z8c-15"
+     ]
+    }
+   ],
+   "outcome": "A way round, marked for the next who come.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q17",
+   "part": "thaw",
+   "title": "The debt stele",
+   "giver": "nobody: the stele",
+   "need": "A debt stele, with the Debt of Light's first line: the sun was robbed.",
+   "steps": [
+    {
+     "do": "Read the stele.",
+     "at": [
+      "z8c-32"
+     ]
+    },
+    {
+     "do": "Read the flood lines on the shrine wall, each lower than the last.",
+     "at": [
+      "z8c-25"
+     ]
+    }
+   ],
+   "outcome": "What Sephar says it is owed, in its own words, and what it has lost, in its own hand.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q18",
+   "part": "thaw",
+   "title": "The brick cairn",
+   "giver": "nobody: the stack",
+   "need": "A cairn of brick with a cache: a water-skin, dates gone hard, a strip of smoked glass.",
+   "steps": [
+    {
+     "do": "Search the stack.",
+     "at": [
+      "z8c-26"
+     ]
+    }
+   ],
+   "outcome": "The three things, or the cache left for whoever laid it.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The Low Water men",
+   "part": "thaw",
+   "at": [
+    "z8c-37"
+   ],
+   "how": "They sell the water by the hour, and mark the hours sold in wet clay on the gate. They want grain, oil and deference.",
+   "stock": [
+    {
+     "what": "An hour of water through the Third Sluice",
+     "price": "grain or oil; not set"
+    },
+    {
+     "what": "Passage for a boat",
+     "price": "not set"
+    },
+    {
+     "what": "One of them",
+     "price": "not set; everything is for sale, including each other"
+    }
+   ]
+  },
+  {
+   "keeper": "The landing at the river's mouth",
+   "part": "thaw",
+   "at": [
+    "z8c-2"
+   ],
+   "how": "New. The temple servants at the landing deal with ships.",
+   "stock": [
+    {
+     "what": "River water, by the skin",
+     "price": "not set"
+    },
+    {
+     "what": "Dates",
+     "price": "not set"
+    },
+    {
+     "what": "Lamp oil, in sealed jars",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The temple at Qesh",
+   "part": "thaw",
+   "at": [
+    "z8c-5"
+   ],
+   "how": "New. Nothing is sold. A witness is asked for.",
+   "stock": [
+    {
+     "what": "A strip of smoked glass, to look at the sun through",
+     "price": "a gift to a witness; not set"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "The Guest"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Whose hand is that?",
+   "when": "handed the Merewick receipt (the lore gives the question, not its words)"
+  },
+  {
+   "who": [
+    "The Guest"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "I have nothing. I can write three words and put a name under them, and you may believe the name or not.",
+   "when": "offering the paper"
+  },
+  {
+   "who": [
+    "Yaresh"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Since the twenty-fourth year. Here, and here. I do not ask you to believe me. I ask you to read it and say that you read it.",
+   "when": "at the register"
+  },
+  {
+   "who": [
+    "Oshet"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "He gives people hope. I would give it too, if I could measure any.",
+   "when": "at Marrah's register"
+  },
+  {
+   "who": [
+    "Ibbet"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "You want the figure. It is lower. It is always lower. I am sorry; I have no other kind.",
+   "when": "at the gauge-house"
+  },
+  {
+   "who": [
+    "Halu"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Five I light. That one I was told not to, by the one before me, who was told by the one before her.",
+   "when": "at the sixth lamp"
+  },
+  {
+   "who": [
+    "Dehem"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "An hour is an hour. Grain, oil. You may also say something pleasant; that is counted.",
+   "when": "from his chair"
+  },
+  {
+   "who": [
+    "Sorru"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Not on the clay. If it isn't on the clay it didn't run.",
+   "when": "at the gate, by night"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The Lessened Day",
+   "part": "thaw",
+   "at": [
+    "z8c-1",
+    "z8c-2",
+    "z8c-13"
+   ],
+   "beats": [
+    "A brown river a mile wide between green strips, and beyond them desert.",
+    "Mud-brick, whitewashed; stepped temples with bronze sun-discs on their roofs.",
+    "A street at noon under a red sun, its people indoors.",
+    "A canal, low and stinking."
+   ]
+  },
+  {
+   "title": "Noon on a temple roof",
+   "part": "thaw",
+   "at": [
+    "z8c-5",
+    "z8c-8"
+   ],
+   "beats": [
+    "Priests round a frame of smoked glass.",
+    "A red sun, measured.",
+    "Red ink in a register.",
+    "One priest looks up for a witness."
+   ]
+  },
+  {
+   "title": "Whose hand is that",
+   "part": "thaw",
+   "at": [
+    "sephar-1"
+   ],
+   "beats": [
+    "A walled garden of sundials and shadow-courts, every hour of the lessened day marked in stone.",
+    "An old northerner in a chair.",
+    "A receipt put into his hands: Merewick's, with 'Still waiting. S.19.' under it in charcoal.",
+    "He reads it twice.",
+    "He asks whose hand that is."
+   ]
+  },
+  {
+   "title": "Every dial together",
+   "part": "thaw",
+   "at": [
+    "z8c-10"
+   ],
+   "beats": [
+    "The Garden of Hours at dusk.",
+    "Every dial's shadow lengthening together.",
+    "The old man is still in his chair when they reach the wall."
+   ]
+  }
+ ]
+}

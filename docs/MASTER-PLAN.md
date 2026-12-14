@@ -110,7 +110,7 @@ to it; where both can be true at different times, both are kept and the time is 
   1,917 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. Approved (O32, 2026-12-14).
 - **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
   (`data/books/README.md`).
-- **Area books (B): 10 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
+- **Area books (B): 11 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
   20 road beats, 17 side quests. Z4: 18 people, 6 road beats, 31 side quests. Z4b: 18 people, 4 road beats (all
   thaw), 21 side quests. Z2 the Bell Road: 37 people, 14 road beats (9 winter: chapters 10 to 16, 22 and 23; 5
   thaw), 5 choices, 33 side quests, 10 shops, 18 lines, 4 cutscenes. Z1 the highland edge: 6 people, 9 road beats (2
@@ -122,7 +122,8 @@ to it; where both can be true at different times, both are kept and the time is 
   15 side quests. Full counts in `data/books/README.md`. Approved: Z3, Z4, Z4b (O32);
   Z2, Z1, Z7, Z5, Z6 (O33). Z8a is new, not ruled on. Z8b Saint-Aumere and the Wendle: 9 people, 6 road beats (all
   thaw: the Orlen Court's seal and writ, the register hall, the guest-house as a wintering roof), 4 choices, 18 side
-  quests. New, not ruled on.
+  quests. New, not ruled on. Z8c Sephar: 7 people, 6 road beats (all thaw: cold light at the landing, noon on a temple
+  roof, the Garden of Hours, the two glasses), 4 choices, 18 side quests. New, not ruled on.
 - **Kell Tor's inside (K1), the design, 2026-12-14:** `data/places/kell-tor.json` and `.md`, built by
   `tools/gen_place.js`. A seal of water held at a mark, kept by walkers on the treadwheels, fed by the seven years of
   grain; the library (wall books, the Hanging Walls, the plan chest, the sealed rolls); ten levels, the lowest two
@@ -321,3 +322,7 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   roofs; the Gleaners as a choice; a quest for every small site. Kept shut: what remains in the treasury vaults, what
   the Prior's uncle blessed in S.-1, who collects the tenth, whose the Hidden Clos is, who tends the nine barrels.
   Looks and wants the lore does not give were left out, not invented. Next: Z8c, Sephar.
+- 2026-12-14, thirty-ninth sitting: **the Z8c book, Sephar.** All thaw: the scene the lore's Act II is built around
+  (the Merewick receipt in the Guest's hands; the game never says whether he is Aldric IV) and the two-glasses side
+  arc, with a quest for every small site. Kept shut: the walled passage under the oldest temple, what became of the
+  Embassy's six ships, the sixth lamp, the fallen disc's face, who ordered the darker glass. Next: Z8d, Halsing.
