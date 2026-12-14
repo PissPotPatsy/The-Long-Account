@@ -49,7 +49,7 @@ The same place as `z3-10` on the zone sheet.
 - **Light:** lit from the east wall and the hearth; dim at the west end; at night the hearth only
 - **Sound:** forty people breathing; the fire; a child; rain on plank
 - **Smell:** peat smoke, wet wool, tallow
-- **Can be used:** the hearth on its plinth: a kept fire, a long rest inside the wall; the warning book: read it or add to it, through its keeper; the muster book; the hall post
+- **Can be used:** the hearth on its plinth: a kept fire, a long rest inside the wall; the warning book: read it or add to it, through its keeper; the muster book; the hall post; Winna's pot, from chapter 4 on, when it is brought back from the Long Stable
 - **Can be found:** the warning book's last entry (DC 10: ask its keeper); the drain cover in front of the hearth (DC 12: look down)
 - **Who:** Margery Reeve, who keeps the warning book, the hall (always); Joan Tallis, who keeps the stores, the tally room (day); Ottor Blewitt, the hearth (always); Edda Wray, the hall post (until she is cut free); Winna's two children, near the hearth, where Ottor lets them sit (always); Winna's own fate is unsettled
 
@@ -82,7 +82,7 @@ The same place as `z3-15` on the zone sheet.
 - **Smell:** standing water, marsh rot
 - **Can be used:** the stones: most have no names; the naming is done here, aloud
 - **Can be found:** which stones bear a name (DC 12: wade and feel the faces)
-- **What hunts:** the Unnamed, three (always); the rule for them is the Watchhouse's to teach
+- **What hunts:** the Unnamed, three, one per stone (the winter until chapter 5, when they are named); the rule for them is the Watchhouse's to teach; once named they are only bodies, so none stand here in the thaw
 
 ### 9. Withy Bottom (the Spore Hollow)
 
@@ -103,7 +103,7 @@ The same place as `z3-8` on the zone sheet.
 - **Sound:** dripping; something heavy shifting far down the row
 - **Smell:** wet horse-stone, old bone
 - **Can be used:** the piers: cover, each a pace wide; the names: readable by touch
-- **Can be found:** the Gnawed Bone Heap and Gale's kettle hat (DC 10: follow the smell); a horse's name on each pier (DC 10: read)
+- **Can be found:** the Gnawed Bone Heap and Gale's kettle hat (DC 10: follow the smell); Winna's pot, in the bone heap until chapter 4 (DC 10: follow the smell); a horse's name on each pier (DC 10: read)
 - **What hunts:** the Blackfen Ogre (always)
 
 ### 11. The Causeway Delph
@@ -577,7 +577,7 @@ The same place as `z3-23` on the zone sheet.
 - **Smell:** wood smoke, wet wool, stew
 - **Can be used:** the bar; the tally wall: every share the band has given is a notch, and a company's share would be one more
 - **Can be found:** the tally wall's count (DC 15: thousands; ask instead)
-- **Who:** Corwen Dole, who measures by tally, the bar (when the band is home); Osgar, Wynn Carrow, Cuddy and Col Wray, the room (when the band is home)
+- **Who:** Corwen Dole, who measures by tally, the bar (when the band is home); Wynn Carrow and Cuddy, the room (when the band is home); Osgar, the room (when the band is home, in the winter until chapter 18); Col Wray, the room (when the band is home, until he turns on the band at the door in chapter 30)
 
 ### 4. The upper floors
 

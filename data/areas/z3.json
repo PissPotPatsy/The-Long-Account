@@ -249,6 +249,11 @@
      "how": "follow the smell"
     },
     {
+     "what": "Winna's pot, in the bone heap until chapter 4",
+     "dc": 10,
+     "how": "follow the smell"
+    },
+    {
      "what": "a horse's name on each pier",
      "dc": 10,
      "how": "read"
@@ -522,9 +527,9 @@
    "who": [],
    "hunts": [
     {
-     "what": "the Unnamed, three",
-     "when": "always",
-     "note": "the rule for them is the Watchhouse's to teach"
+     "what": "the Unnamed, three, one per stone",
+     "when": "the winter until chapter 5, when they are named",
+     "note": "the rule for them is the Watchhouse's to teach; once named they are only bodies, so none stand here in the thaw"
     }
    ]
   },

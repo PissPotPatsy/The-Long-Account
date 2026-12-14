@@ -127,10 +127,10 @@ on its rolls of the returned. Nobody has checked.
 **Who.** She taught the Fen Healer background, who walked her round for fifteen years after she died. She kept a
 book of her own, and in it wrote the name of one of the two people the warning book says came back from silence:
 Sib Arden.
-**Carries (what is left).** Her book, in her hut on the meres; her bone needles; a jar of honey gone to sugar.
+**Carries (what is left).** Her book: where it is now is not written (the atlas). In her hut on the meres, her bone needles and a jar of honey gone to sugar.
 **Hooks.** Her book is the only other record of the two who came back.
 
-*Sources: `godot-people.md` §2. New: what is left in her hut.*
+*Sources: `godot-people.md` §2; the atlas (the book's place is not written). New: what is left in her hut. The book was once put in the hut here; that was set aside on 2026-12-14 to keep the atlas line.*
 
 ### Mab
 *The Fen Healer's daughter · born small in S.15, lived four days*

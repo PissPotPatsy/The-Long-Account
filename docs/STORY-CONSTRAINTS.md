@@ -16,7 +16,7 @@ Asked which story the game's area books should be written for, the owner answere
   starts on the ledge. Rafe is not the deserter on the ledge; at the thaw he is at the Watchhouse with the muster
   book (O11).
 
-One consequence to confirm with the owner: an older design note says The Long Account "assumes no ending". With
+Decided 2026-12-14 (plan, L9): the Seal is fact under O12, so Part Two follows it; the older ruling that The Long Account "assumes none of [the winter's] choices or endings" holds for the player's choices, which carry into the thaw as made. Before that: an older design note says The Long Account "assumes no ending". With
 both parts played in order, Part Two takes place in the world the Seal left. The area books are written that way
 unless the owner says otherwise.
 

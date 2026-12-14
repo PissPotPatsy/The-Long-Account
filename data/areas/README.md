@@ -17,6 +17,13 @@ Where a sheet would have had to invent a fact the lore does not give, it says th
 | `<zone>-rooms.src.txt`, `.json`, `.md` | The numbered rooms of the zone's own plans, built by `node tools/gen_areas.js <zone> rooms`. A line `plan n = z3-7` means the room is the same place as that one on the zone sheet |
 | `<zone>.md` | Built with it, to read |
 
+## When a sheet is set
+
+A sheet shows its place as the atlas gives it: the winter of S.30, once the Watchhouse is retaken (chapter 3 on).
+Where a person or a thing is there only for part of that winter, the sheet says when ("until chapter 5", "in the
+winter until the longest night"). What is different by the thaw is in each zone's area book, under "after the
+Seal". See the plan's decisions L1 to L9.
+
 ## A sheet
 
 | Field | Meaning |

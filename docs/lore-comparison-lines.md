@@ -2,7 +2,7 @@
 
 Written by `node tools/check_lore.js --write`. Each line below, from an area sheet, uses a word that the atlas text and plan of its own place do not use. This is a list of lines to read, not a list of faults. **word not in the lore** means the word is in no lore file at all: the line is new detail. **worded differently** means the lore has the word somewhere else (a person's entry, a band, the bestiary, another place), or the sheet says the same thing in other words; some of these lines are new detail too. **rules** is an SRD check. Light, sound and smell are new on every sheet and are not listed. Everything on an area sheet is new work until it is ruled on.
 
-639 of 5408 lines: 11 with a word not in the lore, 615 worded differently, 13 rules.
+643 of 5413 lines: 11 with a word not in the lore, 619 worded differently, 13 rules.
 
 ## z1
 
@@ -179,6 +179,7 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `watchhouse-3` The yard · who · **worded differently**: whoever is trading, the board, day
 - `watchhouse-3` The yard · who · **worded differently**: Cress, the copper in the yard, day
 - `watchhouse-4` The doorway and the Counting Passage · who · **worded differently**: Gil Rudd, the doorway, always, in the winter until the longest night, dead by the thaw
+- `watchhouse-5` The hall · use · **worded differently**: Winna's pot, from chapter 4 on, when it is brought back from the Long Stable
 - `watchhouse-5` The hall · find · **worded differently**: the warning book's last entry: ask its keeper
 - `watchhouse-5` The hall · who · **worded differently**: Margery Reeve, who keeps the warning book, the hall, always
 - `watchhouse-5` The hall · who · **worded differently**: Joan Tallis, who keeps the stores, the tally room, day
@@ -188,11 +189,12 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `watchhouse-7` The Naming Stone · who · **worded differently**: travellers, one at a time, the stone, day
 - `watchhouse-8` The Drowned Graves · use · **worded differently**: the naming is done here, aloud
 - `watchhouse-8` The Drowned Graves · find · **worded differently**: which stones bear a name: wade and feel the faces
-- `watchhouse-8` The Drowned Graves · hunts · **worded differently**: the Unnamed, three, always, the rule for them is the Watchhouse's to teach
+- `watchhouse-8` The Drowned Graves · hunts · **worded differently**: the Unnamed, three, one per stone, the winter until chapter 5, when they are named, the rule for them is the Watchhouse's to teach; once named they are only bodies, so none stand here in the thaw
 - `watchhouse-9` Withy Bottom (the Spore Hollow) · find · **worded differently**: that the pool is clean: taste
 - `watchhouse-9` Withy Bottom (the Spore Hollow) · hunts · **worded differently**: walking blooms, which come and stand, always, worst in still air
 - `watchhouse-10` The Long Stable · use · **worded differently**: the piers: cover, each a pace wide
 - `watchhouse-10` The Long Stable · use · **worded differently**: the names: readable by touch
+- `watchhouse-10` The Long Stable · find · **worded differently**: Winna's pot, in the bone heap until chapter 4: follow the smell
 - `watchhouse-11` The Causeway Delph · use · **rules** (dexterity): the stepped sides: a way down, slick (Dexterity 12)
 - `watchhouse-11` The Causeway Delph · hunts · **worded differently**: the blind quarry-troll, always, it hunts by sound: keep still
 - `watchhouse-12` The Roofed Gallery · use · **worded differently**: the posts: the only dry standing in the yard in sleet
@@ -212,7 +214,6 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `bellwether-yard-5` The drovers’ hall · use · **worded differently**: the open end: fallen rafters, firewood
 - `corpseway-6` Saint Ebbe's nave · use · **worded differently**: chapel pitch and tallow torches may be taken, and are meant to be replaced
 - `corpseway-8` Saint Leof's chapel · use · **worded differently**: the doors, nailed shut from the outside: opening them is a choice (tools, noise)
-- `corpseway-8` Saint Leof's chapel · find · **worded differently**: the dead's belongings piled in the nave: once inside
 - `corpseway-9` Crake Ford · find · **worded differently**: the wear of hands on the ford-stone: look
 - `causeway-1` The East Choke Point · use · **rules** (athletics): the rubble: can be climbed (Athletics 15), loudly
 - `causeway-1` The East Choke Point · find · **worded differently**: the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron: it is in plain sight, and it is bait
@@ -241,7 +242,9 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `drowned-lantern-3` The taproom · use · **worded differently**: the tally wall: every share the band has given is a notch, and a company's share would be one more
 - `drowned-lantern-3` The taproom · find · **worded differently**: the tally wall's count: thousands: ask instead
 - `drowned-lantern-3` The taproom · who · **worded differently**: Corwen Dole, who measures by tally, the bar, when the band is home
-- `drowned-lantern-3` The taproom · who · **worded differently**: Osgar, Wynn Carrow, Cuddy and Col Wray, the room, when the band is home
+- `drowned-lantern-3` The taproom · who · **worded differently**: Wynn Carrow and Cuddy, the room, when the band is home
+- `drowned-lantern-3` The taproom · who · **worded differently**: Osgar, the room, when the band is home, in the winter until chapter 18
+- `drowned-lantern-3` The taproom · who · **worded differently**: Col Wray, the room, when the band is home, until he turns on the band at the door in chapter 30
 - `drowned-lantern-4` The upper floors · who · **worded differently**: the band's lookouts, the upper floors, when the band is home
 - `drowned-lantern-5` The lantern tower · use · **worded differently**: the lamp-room and its glass: the lamp can be lit, and will be seen from the toll house to Brackenreach
 - `drowned-lantern-7` The brew-cellar · use · **worded differently**: the steps down: do not wade
@@ -281,6 +284,7 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `z3-7` The gallows stump and the hard standing · who · **worded differently**: Gil Rudd watches it from the door, the door, always, in the winter until the longest night, dead by the thaw
 - `z3-8` The Long Stable: the ogre · use · **worded differently**: the piers: cover, each a pace wide
 - `z3-8` The Long Stable: the ogre · use · **worded differently**: the names: readable by touch
+- `z3-8` The Long Stable: the ogre · find · **worded differently**: Winna's pot, in the bone heap until chapter 4: follow the smell
 - `z3-9` The Causeway Delph: keep still · use · **rules** (dexterity): the stepped sides: a way down, slick (Dexterity 12)
 - `z3-9` The Causeway Delph: keep still · hunts · **worded differently**: the blind quarry-troll, always, it hunts by sound: keep still
 - `z3-10` The Outside Fire · who · **worded differently**: Cress, with the coughers, who are kind to her, the ring, dusk
@@ -294,7 +298,7 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `z3-14` The Naming Stone · who · **worded differently**: travellers, one at a time, the stone, day
 - `z3-15` The Drowned Graves · use · **worded differently**: the naming is done here, aloud
 - `z3-15` The Drowned Graves · find · **worded differently**: which stones bear a name: wade and feel the faces
-- `z3-15` The Drowned Graves · hunts · **worded differently**: the Unnamed, three, always, the rule for them is the Watchhouse's to teach
+- `z3-15` The Drowned Graves · hunts · **worded differently**: the Unnamed, three, one per stone, the winter until chapter 5, when they are named, the rule for them is the Watchhouse's to teach; once named they are only bodies, so none stand here in the thaw
 - `z3-16` The drove's walled track and a hurdle gate · use · **worded differently**: the hurdle gate: tied with withy, open it and tie it again
 - `z3-16` The drove's walled track and a hurdle gate · use · **worded differently**: the walled track: firm, and hidden from the road
 - `z3-16` The drove's walled track and a hurdle gate · find · **worded differently**: whether a drove came through this year: dung and wool on the withy
@@ -526,7 +530,6 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `z6-5` The upper town, every chimney broken open · hunts · **worded differently**: Corvin Hale's reavers, who will fight, trade or let a company go, not written
 - `z6-8` The reavers' working camp · who · **worded differently**: Corvin Hale, reaver captain, with his crew, or at Port Sable (which is not written), not written
 - `z6-10` A lane of houses gutted for their stoves · hunts · **worded differently**: Corvin Hale's reavers, if they are working the lane, not written
-- `z6-12` The hoist-shaft shortcut · use · **worded differently**: the shortcut: down to the quay, once it is opened
 - `z6-15` The customs vaults · who · **worded differently**: Mother Grice, midwife of the vaults, the customs vaults, not written
 - `z6-15` The customs vaults · who · **worded differently**: Enoch Crowder, once a prover of the fleet's stoves, the customs vaults, where he lives, not written
 - `z6-23` The inlet of drowned hulls · hunts · **worded differently**: hull-seals on the drowned decks, always
@@ -600,6 +603,7 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `z8a-9` The Limewalks · hunts · **worded differently**: the Quiet Hands, for whom half the Limewalks will lie, not written
 - `z8a-35` The Closed Accounts · use · **worded differently**: the graveyard: it has its own sheet
 - `z8a-39` The Compact Stones · who · **worded differently**: Serjeant Petrok Nance, about forty-five, of the Compact patrol, riding the ditch, not written
+- `z8a-42` Hull-seals on the Lazaret hulks · use · **worded differently**: none: a bull will not give up a deck, and a man crossing hull to hull is crossing bulls
 - `z8a-43` The Quiet Hands on the lime road · who · **worded differently**: the Quiet Hands, about twelve on a job, the lime road and the pan road, not written
 - `z8a-43` The Quiet Hands on the lime road · who · **worded differently**: Marta Lowick, about forty, signed as Two Taps, who leads them, with the band, not written
 - `z8a-43` The Quiet Hands on the lime road · who · **worded differently**: Jem Carraway, about sixty, called Deaf Jem, her second, with the band, not written

@@ -414,7 +414,7 @@ Built from `z8a.src.txt` by `tools/gen_areas.js`. 43 places. New work, not yet r
 - **Light:** sealed hulks, with seals lying along them as if the ships were rocks
 - **Sound:** the sea
 - **Smell:** salt
-- **Can be used:** none: where the seals have gone, look for the bear
+- **Can be used:** none: a bull will not give up a deck, and a man crossing hull to hull is crossing bulls
 - **What hunts:** hull-seals (always)
 
 ## 43. The Quiet Hands on the lime road

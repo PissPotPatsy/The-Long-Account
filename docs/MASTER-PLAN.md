@@ -53,6 +53,37 @@ story where the game needs it; make a new public repo for the game, separate fro
   owner makes it public in the repo's settings when ready. Commits there carry the account's no-reply address, not
   the owner's own, because the repo is meant to be public.
 
+## The lore's disagreements, decided (2026-12-14)
+
+The owner, asked about six places where the lore disagrees with itself: "ill let you decide what to do with the
+disagreements" (2026-12-13, 23:53 Detroit time). These are Claude's decisions under that word. The owner can
+overrule any of them. The rule used: an atlas fact as written wins; a detail marked "new" in a people file gives way
+to it; where both can be true at different times, both are kept and the time is said.
+
+- **L1. The Drowned Graves.** Three Unnamed stand there, one per stone (atlas). In chapter 5 four walk (party
+  sheet): the atlas's three, whom Rafe names, as the chapter's title says, and one with no stone here and so no name
+  to say, whom the west wind lays down (the sheet's tell: they stand until a name is said or a wind comes). Once
+  named they are only bodies, so in the thaw nothing stands at the Graves.
+- **L2. Piers Ferrant.** In the livestock square by day (atlas); at the top of the Upper Row's ladders at dusk,
+  when he pulls them up (his entry). Both.
+- **L3. Hawise Scarth's book.** Where it is now is not written (atlas). The people file's "in her hut", marked new
+  there, is set aside, and the file now says so.
+- **L4. Winna's pot.** In the ogre's bone heap at the Long Stable until chapter 4; in the hall after (the plan's
+  line). Both sheets now carry it with its time. The quest is winter only.
+- **L5. Osgar.** Dies in chapter 18, drowned by Edda in the Drowned Lantern's brew-cellar (the novel docs). Ruling
+  N17's list of deaths is not complete (it does not name Jude Marle or Osgar), so it does not count against him.
+  The index now reads "Dies in the novel", and the taproom sheet has him there in the winter until chapter 18.
+- **L6. The house in chapters 1 and 2.** The area sheets show the Watchhouse retaken, as it stands from chapter 3
+  to the thaw. The goblin-held house is a road beat (the Z3 book, W2), not a sheet.
+- **L7. The Kings' Barrows and Whitlow's wall.** No disagreement on reading the atlas: eight barrows keep their
+  name-stone at the door, and the fifth's name-stones (plural in the atlas) were carried off. The four in Whitlow's
+  east wall (the plan) are all the fifth barrow's.
+- **L8. "Look for the bear" at Port Sable.** The bestiary's line about hull-seals is general; no hoar-bear is set
+  on the Sable Shore. The sheet now gives the hull-seal's own danger instead.
+- **L9. Part Two and the Seal.** The Seal is fact (O12 puts entry 30 in the warning book), so Part Two follows it.
+  The older ruling that The Long Account "assumes none of [the winter's] choices or endings" is kept for the
+  choices: the thaw carries each choice of Part One as the player made it, and assumes none.
+
 ## Where everything lives
 
 | Thing | Where |
@@ -144,8 +175,6 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - Picture-making: the Canva credits are spent. The Hugging Face connector from Claude's directory runs with its
   Spaces tools off ("gradio=none"); the owner has been told how to add it as a custom connector
   (`https://huggingface.co/mcp?login`) and add an image Space at huggingface.co/settings/mcp.
-- Confirm, or overrule: with both stories played in order, Part Two (the thaw) takes place after the Seal. An
-  older design note says The Long Account "assumes no ending".
 - The old repo's published page and `playtest` tag (see the status note).
 
 ## Sittings
@@ -155,7 +184,7 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - Third to twenty-fourth sittings: A2, the area sheets, zone by zone (pull requests 2 to 28). The owner on the old
   kinds' looks: "yes the look is good" (the goblin, ork, ogre and troll stand as they are). Noticed and left as
   written for the owner: the Kings' Barrows show eight name-stones standing while Whitlow's east wall holds four
-  barrow-stones.
+  barrow-stones (decided 2026-12-14, L7).
 - 2026-12-13, twenty-fifth sitting: the five story docs read. **The owner ruled that the game plays both stories in
   order: the winter of S.30 (the novel's road, with Rafe, Merrick and Edda), then the thaw.** Constraints note and
   area book format written. Next: the Z3 book.
@@ -170,3 +199,6 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-14, the owner asked: "compare everything with the lore". Done before the next book: `tools/check_lore.js`,
   `docs/LORE-COMPARISON.md` and the list of 639 lines to read. Each later book runs the checker before it ships.
   Next: the Z4b book, the Measures.
+- 2026-12-14, the owner left the lore's disagreements to Claude ("ill let you decide what to do with the
+  disagreements"). Nine decided (L1 to L9, above), applied to the sheets, both books, the people index and one people
+  file. Next: the Z4b book, the Measures.
