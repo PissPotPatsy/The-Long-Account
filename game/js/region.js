@@ -49,7 +49,7 @@ class Fig {
     let col = moving ? fr('walk', (this.dist / (this.kind === 'greymaw' ? 1.25 : 1.55)) % 1) : fr(this.ready ? 'ready' : 'idle', (this.t * 0.45) % 1);
     if (this.anim) { const k = (this.t - this.anim.t0) / this.anim.dur; if (k >= 1 && !this.anim.hold) this.anim = null; else col = fr(this.anim.name, Math.min(0.999, k)); }
     this.tex.offset.set((col % SHEET_COLS) / SHEET_COLS, 1 - (Math.floor(col / SHEET_COLS) + 1) / SHEET_ROWS);
-    this.mesh.position.copy(this.pos); this.mesh.scale.x = this.face * (this.small || 1); this.shadow.position.set(this.pos.x, this.pos.y + 0.02, this.pos.z);
+    this.mesh.position.copy(this.pos); this.mesh.scale.x = this.face * (this.small || 1) * (this.big || 1); this.mesh.scale.y = this.big || 1; this.shadow.position.set(this.pos.x, this.pos.y + 0.02, this.pos.z);
   }
 }
 
@@ -1629,11 +1629,13 @@ function climb(dir) { if (underClimb(dir)) return true; if (bankClimb(dir)) retu
 const DRAWN = { greymaw: /greymaw/i, goblin: /goblin/i }, OUT = { greymaw: ['ashfall', 'miasma', 'hoarfrost'], goblin: ['ashfall'] };      // the bestiary's weather table: Greymaw on the roads in ashfall, close in by smell in miasma, hunt by moon in hoarfrost; goblins hunt by ash-light and go to ground in sleet
 const SEEN = { greymaw: 'Greymaw. They pace you, out past the light.', goblin: 'Goblins. They keep out of reach and wait for a turned back.' };
 const packs = []; let rules = null, slice = null, levels = null, fight = null, mode = 'walk', litFires = [];
+const areaMid = (a) => a.rect ? [(a.rect[0][0] + a.rect[1][0]) / 2, (a.rect[0][1] + a.rect[1][1]) / 2] : a.circle ? [a.circle[0], a.circle[1]] : a.poly ? [a.poly.reduce((v, q) => v + q[0], 0) / a.poly.length, a.poly.reduce((v, q) => v + q[1], 0) / a.poly.length] : [0, 0];
 function setHunters(zoneData) {
   const kinds = { greymaw: rules && [...rules.kinds.values()].find((k) => k.name === 'Greymaw'), goblin: rules && [...rules.kinds.values()].find((k) => k.name === 'Goblin') };
   let id = 0;
   // every sheet that says what hunts there: a zone place at its own position; a room at the place its plan stands for
-  const where = (sh) => { if (sh.cell) return { at: sh.cell, n: sh.n || 1, id: sh.id }; const b = houses.find((h) => h.rooms && h.rooms[sh.id]); if (b) return { at: b.at, n: 7, id: b.place, b }; let p = R.places.find((q) => q.into && q.into.to === sh.id); if (!p && sh.plan) { const one = R.places.filter((q) => q.into && q.into.plan === sh.plan); if (one.length === 1) p = one[0]; } return p ? { at: p.at, n: p.n, id: p.id } : null; };      // or the one place its plan stands for      // a room: its own building, else the place whose way leads into it
+  const landRoom = (sh) => { for (const L of lands) { if (L.below && L.below.areas.some((q) => q.room === sh.id)) return { below: true }; const ar = L.areas.find((q) => q.room === sh.id); if (ar) { const c = areaMid(ar); return { at: [L.at[0] + c[0], L.at[1] + c[1]], n: 7, id: L.place, land: L }; } } return null; };
+  const where = (sh) => { if (sh.cell) return { at: sh.cell, n: sh.n || 1, id: sh.id }; const lr = landRoom(sh); if (lr) return lr.below ? null : lr; const b = houses.find((h) => h.rooms && h.rooms[sh.id]); if (b) return { at: b.at, n: 7, id: b.place, b }; let p = R.places.find((q) => q.into && q.into.to === sh.id); if (!p && sh.plan) { const one = R.places.filter((q) => q.into && q.into.plan === sh.plan); if (one.length === 1) p = one[0]; } return p ? { at: p.at, n: p.n, id: p.id } : null; };      // or the one place its plan stands for      // a room: its own building, else the place whose way leads into it
   for (const sh of zoneData.sheets.values()) for (const [kname, re] of Object.entries(DRAWN)) {
     const h = (sh.hunts || []).find((x) => re.test(x.what || '') && !/^nothing/i.test(x.what || '') && !/salt is broken/i.test(x.note || '')); if (!h || !kinds[kname]) continue;
     const w = where(sh); if (!w || packs.some((q) => q.place === w.id && q.kind === kname)) continue;
@@ -1641,6 +1643,7 @@ function setHunters(zoneData) {
     const n = /\bswarm\b/i.test(h.what) ? 5 : /\bpack\b/i.test(h.what) ? 4 : 2, rnd = makeRng(w.n * 7919 + 3 + (kname === 'goblin' ? 17 : 0)), dogs = [];
     let home = null;
     if (w.b) home = [w.b.at[0], w.b.at[1] + w.b.half[1] + 2.5];      // a nest inside a building: they come out by its wall
+    if (w.land) home = w.at;      // in a country plan, at the room its sheet is for (the spillway, the gallery's north mouth)
     for (let a = 0; a < 60 && !home; a++) { const ang = rnd() * 6.283, r = 10 + rnd() * 10, x = w.at[0] + Math.cos(ang) * r, z = w.at[1] + Math.sin(ang) * r; if (height(x, z) > WATER_Y + 0.25 && !blocked(x, z) && nearWay(x, z).d > 3) home = [x, z]; }
     if (!home) continue;
     for (let i = 0; i < n; i++) { const f = new Fig(kname, home[0] + Math.cos(i * 2.2) * 1.6, home[1] + Math.sin(i * 2.2) * 1.2, i % 2 ? 1 : -1); f.speed = kname === 'goblin' ? 3.4 : 3.0; f.update(0);
@@ -1648,6 +1651,41 @@ function setHunters(zoneData) {
       dogs.push({ fig: f, data, gone: false }); }
     packs.push({ place: w.id, kind: kname, kindName: kind.name, what: h.what, when: h.when || '', home, dogs, counter: kind.counter, state: 'rest', t: 0, spent: false }); }
   state.packs = packs.length; state.dogs = packs.reduce((n, q) => n + q.dogs.length, 0); state.packKinds = packs.map((q) => q.kind + '@' + q.place);
+  setTrolls(zoneData);
+}
+// ---- the Blind Quarry-Troll (lore/bestiary.md). One to a country plan whose sheets name it, on the ground its sheets
+// give (at rest on its shelf). It hunts by sound alone: a walk carries 6 m, a run 14 m (the Godot build's reaches); the
+// Dead Calm carries sound 1.6 times, hoarfrost 1.25; in a cinder-squall it hears nothing and rests. Heard, it lumbers
+// to where the noise was (2.2 to 3.2 m/s) and brings both fists down on that spot. Stand still and it cannot find you,
+// even at arm's length. It remembers a sound about six seconds, then forgets and goes home. All the lore's; how far
+// it hears through the stone, and that only the lead's steps are counted, are new and by rule.
+// It places a sound worse the farther it is: about a third of the way off, in some direction (new).
+const trolls = [];
+function setTrolls(zoneData) {
+  const kind = rules && [...rules.kinds.values()].find((k) => k.name === 'Blind Quarry-Troll'); if (!kind) return;
+  for (const L of lands) { const shs = [...zoneData.sheets.values()].filter((q) => q.plan === L.plan && (q.hunts || []).some((h) => /quarry-troll/i.test(h.what || '')));
+    if (!shs.length) continue; const tw = (q) => q.hunts.find((h) => /quarry-troll/i.test(h.what)).what, sh = shs.find((q) => /at rest|on its shelf/i.test(tw(q))) || shs[0], ar = L.areas.find((q) => q.room === sh.id); if (!ar) continue;
+    const c = areaMid(ar), home = [L.at[0] + c[0], L.at[1] + c[1]], f = new Fig('troll', home[0], home[1], -1); f.speed = 2.7; f.big = 1.3; f.shadow.scale.set(2.2, 1.2, 1); f.update(0);      // drawn at 2 m hunched on its sheet, shown at the lore's 2.6
+    const m = /two claws \+(\d+), (\d+)d(\d+)\s*\+\s*(\d+)/.exec(kind.block.attacks), dmg = m ? [+m[2], +m[3], +m[4]] : [2, 6, 4];
+    const data = { id: 't' + trolls.length, name: 'Blind Quarry-Troll', kind: 'beast', kindName: 'Blind Quarry-Troll', size: kind.size, hp: kind.block.hit_points, ac: kind.block.armour_class, dex: kind.block.abilities.dex, atk: m ? +m[1] : 7, dmg, chop: dmg, blow: 'Both fists', breaks: false, challenge: kind.block.challenge };
+    trolls.push({ place: L.place, plan: L.plan, kind: 'troll', kindName: kind.name, home, dogs: [{ fig: f, data, gone: false }], counter: kind.counter, state: 'rest', spot: null, heard: -99, t: 0, spent: false, told: false }); }
+  state.trolls = trolls.map((q) => q.plan);
+}
+const HEAR = { calm: 1.6, hoarfrost: 1.25, squall: 0 };
+function trollStep(dt) {
+  const lead = party[0], moving = !!(party[0].to || keys.w || keys.a || keys.s || keys.d || keys.arrowup || keys.arrowdown || keys.arrowleft || keys.arrowright), running = moving && (keys.shift || state.run), k = wx ? (HEAR[wx.id] === undefined ? 1 : HEAR[wx.id]) : 1;
+  for (const T of trolls) { const d = T.dogs[0], f = d.fig; f.mesh.visible = f.shadow.visible = !d.gone && !(story.run && !T.beat);
+    if (T.spent || mode !== 'walk') { if (!d.down) f.update(dt); continue; }
+    T.t += dt; const reach = (running ? 14 : moving ? 6 : 0) * k, near = Math.hypot(f.pos.x - lead.pos.x, f.pos.z - lead.pos.z);
+    if (reach > 0 && near < reach) { const er = near * 0.35, ea = Math.sin(tNow * 12.9898 + T.home[0]) * 43758.5453 % 6.283; T.spot = [lead.pos.x + Math.cos(ea) * er, lead.pos.z + Math.sin(ea) * er]; T.heard = tNow; if (T.state === 'rest' || T.state === 'back') { T.state = 'go'; if (!T.told) { T.told = true; say('The stone on the shelf turns its head. Stand still and be stone.'); } } }
+    if (T.state === 'go') { f.ready = true; const dd = Math.hypot(f.pos.x - T.spot[0], f.pos.z - T.spot[1]); if (dd > 1.3) f.to = new THREE.Vector3(T.spot[0], 0, T.spot[1]); else { f.to = null; T.state = 'pound'; T.pt = 0; f.play('attack', 1.1); } }
+    else if (T.state === 'pound') { T.pt += dt; if (T.pt > 0.62 && !T.struck) { T.struck = true; if (party.some((q) => !q.away && Math.hypot(q.pos.x - T.spot[0], q.pos.z - T.spot[1]) < 2.1)) { T.state = 'fight'; startFight(T); continue; } }
+      if (T.pt > 1.2) { T.struck = false; T.state = tNow - T.heard < 6 ? 'listen' : 'back'; } }
+    else if (T.state === 'listen') { f.ready = true; f.to = null; if (tNow - T.heard >= 6) T.state = 'back'; else if (Math.hypot(f.pos.x - T.spot[0], f.pos.z - T.spot[1]) > 1.3) T.state = 'go'; }
+    if (T.state === 'go' && tNow - T.heard > 6) T.state = 'back';
+    if (T.state === 'back') { f.ready = false; if (Math.hypot(f.pos.x - T.home[0], f.pos.z - T.home[1]) > 0.8) f.to = new THREE.Vector3(T.home[0], 0, T.home[1]); else { f.to = null; T.state = 'rest'; } }
+    f.update(dt, T.state === 'back' ? 2.2 : 2.9); }
+  state.trollState = trolls.map((q) => q.state);
 }
 function hunt(dt) {
   if ((bank && bank.cur === 1) || (under && under.cur === 1)) return;      // below the ground nothing of the country hunts the party
@@ -1667,6 +1705,7 @@ function hunt(dt) {
     if (pk.beat) { const moving = party[0].to || keys.w || keys.a || keys.s || keys.d || keys.arrowup || keys.arrowdown || keys.arrowleft || keys.arrowright; pk.stand = moving ? 0 : pk.stand + dt; if (pk.state === 'circle' && pk.stand > 3 && !held) { pk.state = 'close'; say('You stood. They come in.'); } }
     else if (pk.state === 'circle' && pk.t > 7 && !held) pk.state = 'close';
     if (pk.state === 'close' && !held && live.some((d) => d.fig.pos.distanceTo(lead.pos) < 3.0)) startFight(pk); }
+  trollStep(dt);
 }
 
 // ---- the pack's wall at the East Choke Point (the causeway plan's room 1, z3-22): tower rubble heaped across the
@@ -1994,7 +2033,7 @@ function figOf(id) { if (IX[id] !== undefined) return party[IX[id]]; if (fight &
 function startFight(pk) {
   mode = 'fight'; state.fightAt = pk.place; const lead = party[0];
   for (const f of party) { f.to = null; f.ready = true; }
-  pk.dogs.forEach((d, i) => { const f = d.fig, side = f.pos.x >= lead.pos.x ? 1 : -1; f.to = new THREE.Vector3(lead.pos.x + side * (2.2 + (i % 2) * 0.9), 0, lead.pos.z + (i - 1.5) * 0.7); f.ready = true; });
+  pk.dogs.forEach((d, i) => { const f = d.fig, side = f.pos.x >= lead.pos.x ? 1 : -1; f.to = new THREE.Vector3(lead.pos.x + side * ((pk.kind === 'troll' ? 3.2 : 2.2) + (i % 2) * 0.9), 0, lead.pos.z + (i - 1.5) * 0.7); f.ready = true; });
   const P = slice.party.filter((u) => present(u.id)).map((u) => { const g = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + g.hp, atk: u.atk + g.atk, gains: levels ? levels.gains(u.id) : [] }; });
   fight = new Fight({ ...slice, party: P, joint: P.length === 3 ? slice.joint : null, enemies: pk.dogs.map((d) => d.data), tell: `${pk.kindName || 'Greymaw'}. ${pk.counter}`, finds: '', form: 'file', passage: false, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind) }, makeRng(pk.dogs.length * 104729 + Math.floor(tNow * 1000)));
   fight.pack = pk; state.log = []; say(`${pk.kindName || 'Greymaw'}. ${pk.counter}`); if (talk) talk.call('start', { who: 'rafe', every: 0 }); drawOrders();
@@ -2030,7 +2069,7 @@ function fightStep(dt) {
   if (fight && fight.beatFight) beatLayout(dt);
   else if (fight && fight.swarm) swarmLayout(dt);
   else if (fight && fight.den) { denLayout(); for (const f of Object.values(den.orks)) f.update(dt, 2.6); }
-  else for (const d of fight ? fight.pack.dogs : []) d.fig.update(dt, 3.4);
+  else for (const d of fight ? fight.pack.dogs : []) { d.fig.update(dt, 3.4); if (!d.fig.to && !d.down && !d.fled) d.fig.face = Math.sign(party[0].pos.x - d.fig.pos.x) || d.fig.face; }      // standing, it faces the company
 }
 
 function step(dt) {
