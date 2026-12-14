@@ -1,0 +1,268 @@
+{
+ "zone": "z8f",
+ "name": "Z8f · Kestle Head",
+ "sheets": [
+  {
+   "id": "z8f-1",
+   "zone": "z8f",
+   "n": 1,
+   "name": "The sea: the Shore by coaster (S5)",
+   "kind": "Threshold",
+   "cell": [
+    190,
+    10
+   ],
+   "light": "a coaster coming in under the harbour chain",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the Shore by coaster (S5)",
+    "every port keeps a chain, raised for northern hulls since S.6"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the chain's crew",
+     "where": "the chain",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8f-2",
+   "zone": "z8f",
+   "n": 2,
+   "name": "The fishers' quay below the wall",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    90
+   ],
+   "light": "a short stone quay under the wall, with nets on poles",
+   "sound": "the sea",
+   "smell": "salt, fish",
+   "use": [
+    "the quay: two or three boats",
+    "fish, sold at the gate and not inside it",
+    "see the sheet \"Kestle Head\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8f-3",
+   "zone": "z8f",
+   "n": 3,
+   "name": "Hold-goblins out of a drain",
+   "kind": "Hunting ground",
+   "cell": [
+    110,
+    100
+   ],
+   "light": "a drain mouth on the quay",
+   "sound": "scratching in the drain",
+   "smell": "drain",
+   "use": [
+    "none: light the drain mouth",
+    "they swarm on oil, tallow and food and run from anything that fights back"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hold-goblins",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8f-4",
+   "zone": "z8f",
+   "n": 4,
+   "name": "The garrison yard",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    170
+   ],
+   "light": "a paved square with a barrack range along its north side",
+   "sound": "drill",
+   "smell": "smoke",
+   "use": [
+    "the yard",
+    "a lock-up, for a northerner who cannot show a clean bill",
+    "see the sheet \"Kestle Head\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "soldiers of the Compact, at drill",
+     "where": "the yard",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the garrison, for a northerner",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8f-5",
+   "zone": "z8f",
+   "n": 5,
+   "name": "The Compact's armoury",
+   "kind": "Atlas place",
+   "cell": [
+    110,
+    200
+   ],
+   "light": "a low vaulted house with a door of iron plate and no windows",
+   "sound": "none",
+   "smell": "oil",
+   "use": [
+    "the Compact's armoury",
+    "see the sheet \"Kestle Head\""
+   ],
+   "finds": [
+    {
+     "what": "the Compact's charts of the western approach",
+     "dc": 15,
+     "how": "they are kept inside"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8f-6",
+   "zone": "z8f",
+   "n": 6,
+   "name": "The chain-forge, longest building on the Shore",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    250
+   ],
+   "light": "a hall whose far end is lost in smoke, with five hearths down its length and a chain laid out along the floor between them",
+   "sound": "hammers",
+   "smell": "smoke, hot iron",
+   "use": [
+    "the chain-forge, the longest building on the Shore",
+    "see the sheet \"Kestle Head\""
+   ],
+   "finds": [
+    {
+     "what": "the half-forged harbour chain",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "which chain on the Shore he would not moor to",
+     "dc": 12,
+     "how": "ask Jago Trevose"
+    }
+   ],
+   "who": [
+    {
+     "who": "Chainmaster Odile Brask, who has never seen a slag-iron link",
+     "where": "the chain-forge",
+     "when": "not written"
+    },
+    {
+     "who": "Jago Trevose, chain-smith, about fifty",
+     "where": "Kestle Head (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8f-7",
+   "zone": "z8f",
+   "n": 7,
+   "name": "The light-tower",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    330
+   ],
+   "light": "a round grey tower at the point, with an open iron basket on its head",
+   "sound": "wind",
+   "smell": "smoke",
+   "use": [
+    "the light-tower",
+    "see the sheet \"Kestle Head\""
+   ],
+   "finds": [
+    {
+     "what": "the lightkeepers' log of every sail seen",
+     "dc": 12,
+     "how": "ask the keepers"
+    }
+   ],
+   "who": [
+    {
+     "who": "lightkeepers, feeding the fire",
+     "where": "the tower",
+     "when": "night"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8f-8",
+   "zone": "z8f",
+   "n": 8,
+   "name": "The garrison at the gate",
+   "kind": "Hunting ground",
+   "cell": [
+    260,
+    130
+   ],
+   "light": "the one gate in the wall",
+   "sound": "voices",
+   "smell": "salt",
+   "use": [
+    "none: the garrison is hard on a northerner"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "soldiers of the Compact",
+     "where": "the gate",
+     "when": "always"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the garrison",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8f-9",
+   "zone": "z8f",
+   "n": 9,
+   "name": "The coast road: to Corvane",
+   "kind": "Threshold",
+   "cell": [
+    374,
+    250
+   ],
+   "light": "where the coast road leaves the port",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the coast road to Corvane"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}

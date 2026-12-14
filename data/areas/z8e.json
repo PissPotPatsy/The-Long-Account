@@ -1,0 +1,289 @@
+{
+ "zone": "z8e",
+ "name": "Z8e · Gannet Quay",
+ "sheets": [
+  {
+   "id": "z8e-1",
+   "zone": "z8e",
+   "n": 1,
+   "name": "The sea: the Shore by coaster (S5)",
+   "kind": "Threshold",
+   "cell": [
+    190,
+    10
+   ],
+   "light": "a coaster coming in under the harbour chain",
+   "sound": "the sea; birds",
+   "smell": "salt",
+   "use": [
+    "the threshold: the Shore by coaster (S5)",
+    "every port keeps a chain, raised for northern hulls since S.6"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the chain's crew",
+     "where": "the chain",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8e-2",
+   "zone": "z8e",
+   "n": 2,
+   "name": "The harbour and its short chain",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    80
+   ],
+   "light": "a small square of calm water inside the hook; the short chain hangs from a ring on the wall's end to a ring in the cliff",
+   "sound": "the sea; birds",
+   "smell": "salt, fish",
+   "use": [
+    "the harbour",
+    "the chain's winch",
+    "see the sheet \"Gannet Quay\""
+   ],
+   "finds": [
+    {
+     "what": "a cresset kept lit at the drain mouth, against hold-goblins",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hold-goblins, in the drain",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8e-3",
+   "zone": "z8e",
+   "n": 3,
+   "name": "The harbourmaster's men on the quay",
+   "kind": "Hunting ground",
+   "cell": [
+    110,
+    90
+   ],
+   "light": "the quay under the hooked wall",
+   "sound": "the sea; birds",
+   "smell": "salt, fish",
+   "use": [
+    "none: they watch who lands and take the fee"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Harbourmaster Ruan Pellow's men",
+     "where": "the quay",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the harbourmaster's men",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z8e-4",
+   "zone": "z8e",
+   "n": 4,
+   "name": "The fish-flakes, racks of salt cod",
+   "kind": "Atlas place",
+   "cell": [
+    150,
+    160
+   ],
+   "light": "five racks of split cod under nets, white with salt and stiff as boards",
+   "sound": "birds",
+   "smell": "salt cod",
+   "use": [
+    "the fish-flakes",
+    "see the sheet \"Gannet Quay\""
+   ],
+   "finds": [
+    {
+     "what": "salt fish",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "salt, in barrels",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8e-5",
+   "zone": "z8e",
+   "n": 5,
+   "name": "The counting-house, the smallest on the Shore",
+   "kind": "Atlas place",
+   "cell": [
+    240,
+    160
+   ],
+   "light": "a stone house of two rooms and a loft, no bigger than a net store, with an iron-shuttered window",
+   "sound": "birds",
+   "smell": "salt",
+   "use": [
+    "the counting-house, the smallest on the Shore",
+    "see the sheet \"Gannet Quay\""
+   ],
+   "finds": [
+    {
+     "what": "the port's ledgers, mostly of eggs and down",
+     "dc": 12,
+     "how": "ask inside"
+    },
+    {
+     "what": "Harbourmaster Ruan Pellow's fee-book",
+     "dc": 15,
+     "how": "ask inside"
+    }
+   ],
+   "who": [
+    {
+     "who": "Harbourmaster Ruan Pellow",
+     "where": "Gannet Quay (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8e-6",
+   "zone": "z8e",
+   "n": 6,
+   "name": "The egging ladders up the cliff",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    250
+   ],
+   "light": "rope ladders going up out of sight into the birds, each pegged at the top by the family that climbs it",
+   "sound": "birds",
+   "smell": "salt",
+   "use": [
+    "the ladders",
+    "see the sheet \"Gannet Quay\""
+   ],
+   "finds": [
+    {
+     "what": "eggs and down",
+     "dc": 12,
+     "how": "climb, in season"
+    },
+    {
+     "what": "which pegs are sound",
+     "dc": 15,
+     "how": "ask the family that climbs the ladder"
+    }
+   ],
+   "who": [
+    {
+     "who": "eggers, on ropes with baskets on their backs",
+     "where": "the ladders",
+     "when": "in season"
+    },
+    {
+     "who": "Elowen Kerris, an egger, about nineteen",
+     "where": "Gannet Quay (which ladder is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the cliffs: a long fall",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8e-7",
+   "zone": "z8e",
+   "n": 7,
+   "name": "The night quay, a ledge round the headland",
+   "kind": "Atlas place",
+   "cell": [
+    330,
+    70
+   ],
+   "light": "a ledge round the headland, out of sight of the town, wide enough to lay a plank to a ship's side",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the ledge",
+    "fresh water, for northern hulls that cannot lie forty days: a spring out of the cliff, led along a wooden trough",
+    "see the sheet \"Gannet Quay\""
+   ],
+   "finds": [
+    {
+     "what": "a mooring ring newer than the rock it is set in",
+     "dc": 12,
+     "how": "look along the ledge"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8e-8",
+   "zone": "z8e",
+   "n": 8,
+   "name": "Nets drying on every wall",
+   "kind": "Wayside",
+   "cell": [
+    60,
+    150
+   ],
+   "light": "nets hung on walls and between ladders",
+   "sound": "birds",
+   "smell": "salt, fish",
+   "use": [
+    "the nets"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the town's fishers and eggers",
+     "where": "the town",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8e-9",
+   "zone": "z8e",
+   "n": 9,
+   "name": "The coast road: to Kestle Head",
+   "kind": "Threshold",
+   "cell": [
+    374,
+    200
+   ],
+   "light": "where the coast road leaves the port",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the coast road to Kestle Head"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}

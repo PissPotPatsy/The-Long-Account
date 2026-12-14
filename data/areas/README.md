@@ -87,6 +87,14 @@ stone and salt-block houses, six hundred years of winding gear, and a column of 
 house. The pumps, carts on the valley road; below ground, nothing, because salt mines never held rats, bats or
 beetles. Salt, steam and smoke.
 
+**Z8e to Z8i, five ports of the Sable Shore.** Each is one close map behind its harbour chain. Gannet Quay: a hook
+of wall under a cliff white with birds, nets on every wall; birds and the sea; salt cod. Kestle Head: a walled
+garrison port, a light-tower at the point and a forge hall lost in its own smoke; hammers and drill; smoke and hot
+iron. Corvane: black try-sheds with fire under the pots and every window lit at night; boiling oil. Lisk: ranked
+grey salt-pans and smoking kilns, everything white but the counting-house; silence among the Greys; lime and brine.
+Marlstow: tall houses with their backs to a lower town given up behind a wall with no gate, teal in its windows at
+night; still air below, lime on the wall.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
@@ -103,3 +111,8 @@ beetles. Salt, steam and smoke.
 | Z8b | 33 of 33 | 34 of 34, in 10 plans: `z8b-rooms.json` (4 point to the zone sheet). The treasury vaults are not seen |
 | Z8c | 37 of 37 | 31 of 31, in 10 plans: `z8c-rooms.json` (3 point to the zone sheet). The oldest temple's walled passage is not opened |
 | Z8d | 32 of 32 | 34 of 34, in 10 plans: `z8d-rooms.json` (4 point to the zone sheet). No creature is placed below ground; the Wall's sheet adds no event |
+| Z8e Gannet Quay | 9 of 9 | 5 of 5, in 1 plan (2 point to the zone sheet) |
+| Z8f Kestle Head | 9 of 9 | 5 of 5, in 1 plan (1 points to the zone sheet) |
+| Z8g Corvane | 9 of 9 | 5 of 5, in 1 plan (2 point to the zone sheet) |
+| Z8h Lisk | 9 of 9 | 5 of 5, in 1 plan (1 points to the zone sheet) |
+| Z8i Marlstow | 9 of 9 | 5 of 5, in 1 plan (2 point to the zone sheet). The lower town is given up; its sheet says so |

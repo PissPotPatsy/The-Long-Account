@@ -1,0 +1,262 @@
+{
+ "zone": "z8i",
+ "name": "Z8i · Marlstow",
+ "sheets": [
+  {
+   "id": "z8i-1",
+   "zone": "z8i",
+   "n": 1,
+   "name": "The sea: the Shore by coaster (S5)",
+   "kind": "Threshold",
+   "cell": [
+    190,
+    10
+   ],
+   "light": "a coaster coming in under the harbour chain",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the Shore by coaster (S5)",
+    "every port keeps a chain, raised for northern hulls since S.6"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the chain's crew",
+     "where": "the chain",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8i-2",
+   "zone": "z8i",
+   "n": 2,
+   "name": "The fishermen's steps down to the lower harbour",
+   "kind": "Atlas place",
+   "cell": [
+    110,
+    70
+   ],
+   "light": "a stair cut down the cliff at the west end, outside the wall, to the lower harbour",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the steps: wet, with an old hand-rope",
+    "a way in",
+    "see the sheet \"Marlstow\""
+   ],
+   "finds": [
+    {
+     "what": "the lower quay at the foot, and the first of the caps",
+     "dc": 10,
+     "how": "look down"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking blooms, below",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z8i-3",
+   "zone": "z8i",
+   "n": 3,
+   "name": "The lower town, given up",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    110
+   ],
+   "light": "streets of houses falling to a harbour of sunk boats; pale caps in the doorways; teal in every window at night",
+   "sound": "none",
+   "smell": "still air",
+   "use": [
+    "none: given up to the corpse-caps",
+    "see the sheet \"Marlstow\""
+   ],
+   "finds": [
+    {
+     "what": "everything its people left when the wall went up: a whole quarter's goods",
+     "dc": 12,
+     "how": "search the houses"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking blooms",
+     "when": "always"
+    },
+    {
+     "what": "still air, which keeps a spore cloud hanging",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8i-4",
+   "zone": "z8i",
+   "n": 4,
+   "name": "Walking blooms in the lower streets",
+   "kind": "Hunting ground",
+   "cell": [
+    270,
+    110
+   ],
+   "light": "the lower town's streets",
+   "sound": "none",
+   "smell": "still air",
+   "use": [
+    "none: fire burns spores",
+    "never finish one at arm's length"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking blooms, in still air",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8i-5",
+   "zone": "z8i",
+   "n": 5,
+   "name": "The wall, with no gate",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    190
+   ],
+   "light": "a wall twice a man's height, white on one side and bare on the other, with a walk along the top; it has no gate",
+   "sound": "wind",
+   "smell": "lime",
+   "use": [
+    "the walk along the top",
+    "see the sheet \"Marlstow\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the wall's watch, with torches",
+     "where": "the wall",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8i-6",
+   "zone": "z8i",
+   "n": 6,
+   "name": "The lime-house of the wall's watch",
+   "kind": "Atlas place",
+   "cell": [
+    250,
+    200
+   ],
+   "light": "a low stone house built against the wall, white to the eaves",
+   "sound": "wind",
+   "smell": "lime",
+   "use": [
+    "the lime-house",
+    "see the sheet \"Marlstow\""
+   ],
+   "finds": [
+    {
+     "what": "the watch's lime, in barrels",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "Wallwarden Pieter Lusk",
+     "where": "the lime-house's watch room",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8i-7",
+   "zone": "z8i",
+   "n": 7,
+   "name": "The upper town and its quay",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    280
+   ],
+   "light": "two rows of tall houses along the ridge with their backs to the lower town, and a quay at the west end",
+   "sound": "voices",
+   "smell": "salt",
+   "use": [
+    "the upper town and its quay: trade, as on any quay",
+    "nobody here will speak of the lower town",
+    "see the sheet \"Marlstow\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "a Tally notary",
+     "where": "the upper town",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8i-8",
+   "zone": "z8i",
+   "n": 8,
+   "name": "The lower town at night, teal in every window",
+   "kind": "Wayside",
+   "cell": [
+    100,
+    200
+   ],
+   "light": "the view down from the wall at night: teal in every window of the lower town, a glow seen from the sea",
+   "sound": "none",
+   "smell": "lime",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the wall's watch",
+     "where": "the wall",
+     "when": "night"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8i-9",
+   "zone": "z8i",
+   "n": 9,
+   "name": "The coast road: to Wendlemouth",
+   "kind": "Threshold",
+   "cell": [
+    10,
+    300
+   ],
+   "light": "where the coast road leaves the port",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the coast road to Wendlemouth"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}

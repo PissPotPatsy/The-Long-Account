@@ -1,0 +1,174 @@
+{
+ "zone": "z8h",
+ "plans": [
+  {
+   "id": "lisk",
+   "name": "Lisk",
+   "rooms": 5
+  }
+ ],
+ "sheets": [
+  {
+   "id": "lisk-1",
+   "zone": "z8h",
+   "name": "The pans",
+   "light": "square ponds in ranks, each a different grey as it dries, with white heaps at the corners",
+   "sound": "the sea",
+   "smell": "brine",
+   "use": [
+    "the pans",
+    "see the sheet \"Lisk\""
+   ],
+   "finds": [
+    {
+     "what": "salt",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "wooden rakes and sluice boards",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "Greys, working barefoot in the brine",
+     "where": "the pans",
+     "when": "not written"
+    }
+   ],
+   "hunts": [],
+   "plan": "lisk",
+   "planName": "Lisk",
+   "room": "1",
+   "same_as": "z8h-2"
+  },
+  {
+   "id": "lisk-2",
+   "plan": "lisk",
+   "planName": "Lisk",
+   "room": "2",
+   "name": "The kilns",
+   "zone": "z8h",
+   "light": "five stone kilns in a bank, smoking at the top, with a draw-arch at the foot of each",
+   "sound": "kilns",
+   "smell": "lime, kiln smoke",
+   "use": [
+    "the charging bank, above: stone and fuel are tipped in from here",
+    "the draw-arches, below: quicklime is raked out hot and barrowed to the sheds",
+    "the lime-sheds: roofed and kept dry, with the lime for the dead stored apart, nearest the cart yard",
+    "a water butt for burns"
+   ],
+   "finds": [
+    {
+     "what": "lime",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "barrows and long iron rakes",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the kilns: burns",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "lisk-3",
+   "plan": "lisk",
+   "planName": "Lisk",
+   "room": "3",
+   "name": "The Lisk Limewalks",
+   "zone": "z8h",
+   "light": "rows of low huts of lime-washed wattle, their thatch grey with dust: smaller and worse than Port Sable's",
+   "sound": "none: the Greys speak hewers' hand among themselves",
+   "smell": "as the zone",
+   "use": [
+    "a hut: one room, a hearth, a shelf, a peg for each person",
+    "the Keeping room: a hut like the rest, kept for the Keeping",
+    "Mother Annis Quill's hut, at the end of the last row"
+   ],
+   "finds": [
+    {
+     "what": "Annis's list, kept dry in a lime barrel, which may hold a name someone in the fen is waiting for",
+     "dc": 15,
+     "how": "ask Mother Annis Quill"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Greys",
+     "where": "the huts",
+     "when": "always"
+    },
+    {
+     "who": "Mother Annis Quill",
+     "where": "her hut, at the end of the last row",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "lisk-4",
+   "plan": "lisk",
+   "planName": "Lisk",
+   "room": "4",
+   "name": "The dead-cart yard",
+   "zone": "z8h",
+   "light": "a walled yard with hand-carts tipped on their shafts and a row of lime barrels",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "the cart shed, open-fronted, against the south wall",
+    "the lime store: the barrels for the day",
+    "the dead-carts, which go out at dawn"
+   ],
+   "finds": [
+    {
+     "what": "lime, shovels and sacking",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "lisk-5",
+   "plan": "lisk",
+   "planName": "Lisk",
+   "room": "5",
+   "name": "The counting-house",
+   "zone": "z8h",
+   "light": "a square stone house on the only hill, washed down every morning",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the public room: a rail, and a board with two prices on it, salt and lime",
+    "the strongroom: ledgers of both"
+   ],
+   "finds": [
+    {
+     "what": "the lime price, which the quays read as a pulse",
+     "dc": 10,
+     "how": "read the board"
+    },
+    {
+     "what": "the salt tally",
+     "dc": 12,
+     "how": "ask at the rail"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}

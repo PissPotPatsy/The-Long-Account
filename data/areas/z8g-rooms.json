@@ -1,0 +1,186 @@
+{
+ "zone": "z8g",
+ "plans": [
+  {
+   "id": "corvane",
+   "name": "Corvane",
+   "rooms": 5
+  }
+ ],
+ "sheets": [
+  {
+   "id": "corvane-1",
+   "plan": "corvane",
+   "planName": "Corvane",
+   "room": "1",
+   "name": "The try-yards",
+   "zone": "z8g",
+   "light": "four black sheds side by side, open to the water, with fire showing under the pots",
+   "sound": "fire under the pots",
+   "smell": "boiling oil",
+   "use": [
+    "the flensing floor, at the water end of each shed: a slope of planks where the carcass is cut",
+    "the pots: iron try-pots in a brick bench, skimmed from the walkway above",
+    "the cooling tanks, at the town end: oil stands here until it clears, then is run into barrels",
+    "sand buckets at every post, and a fire bell"
+   ],
+   "finds": [
+    {
+     "what": "tallow",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "seal-skin and whalebone, stacked outside",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "flensers",
+     "where": "the flensing floor",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "fire in the try-yards",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "corvane-2",
+   "zone": "z8g",
+   "name": "The barrel quay",
+   "light": "a long timber quay stacked three high with barrels, each branded with its yard and its grade",
+   "sound": "the sea",
+   "smell": "oil",
+   "use": [
+    "the barrel quay",
+    "a cooper's shed at the west end",
+    "see the sheet \"Corvane\""
+   ],
+   "finds": [
+    {
+     "what": "lamp oil, by the barrel",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "lit cressets at the drain mouths",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hold-goblins, which swarm on oil and tallow",
+     "when": "always"
+    }
+   ],
+   "plan": "corvane",
+   "planName": "Corvane",
+   "room": "2",
+   "same_as": "z8g-2"
+  },
+  {
+   "id": "corvane-3",
+   "plan": "corvane",
+   "planName": "Corvane",
+   "room": "3",
+   "name": "The oil exchange",
+   "zone": "z8g",
+   "light": "a square hall of pale stone with tall windows and a row of glass flasks standing in each",
+   "sound": "voices",
+   "smell": "as the zone",
+   "use": [
+    "the floor: benches round a railed table where lots are called",
+    "the sample room: flasks on shelves, each tagged with its barge and boat-master",
+    "the factor's room: a desk, a strongbox, the Skerry accounts"
+   ],
+   "finds": [
+    {
+     "what": "the day's price",
+     "dc": 10,
+     "how": "ask on the floor"
+    },
+    {
+     "what": "the Skerry accounts: oil bought, and sold on at three times",
+     "dc": 15,
+     "how": "in the factor's room"
+    }
+   ],
+   "who": [
+    {
+     "who": "Factor Helis Stroud",
+     "where": "the factor's room",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "corvane-4",
+   "zone": "z8g",
+   "name": "The rendering pits",
+   "light": "three round pits behind the town, crusted over, with a plank road to each",
+   "sound": "none",
+   "smell": "rot",
+   "use": [
+    "the rendering pits: scrap and bone, left to rot down for the last of the oil",
+    "see the sheet \"Corvane\""
+   ],
+   "finds": [
+    {
+     "what": "the cheapest grade of oil, skimmed off",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "corvane",
+   "planName": "Corvane",
+   "room": "4",
+   "same_as": "z8g-7"
+  },
+  {
+   "id": "corvane-5",
+   "plan": "corvane",
+   "planName": "Corvane",
+   "room": "5",
+   "name": "The chandlers’ street",
+   "zone": "z8g",
+   "light": "a narrow street of shop fronts, each with a brass measure over the door and a lamp burning in the window by day",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "a chandler's shop: a counter and a row of tapped casks, with measures for one night, seven nights and a winter",
+    "the back room, where lamps are mended and wicks plaited"
+   ],
+   "finds": [
+    {
+     "what": "lamp oil, counted in nights",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "wicks, lamps and tallow dips",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [
+    {
+     "who": "chandlers",
+     "where": "the shops",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  }
+ ]
+}

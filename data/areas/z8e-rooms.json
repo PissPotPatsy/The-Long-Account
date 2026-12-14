@@ -1,0 +1,184 @@
+{
+ "zone": "z8e",
+ "plans": [
+  {
+   "id": "gannet-quay",
+   "name": "Gannet Quay",
+   "rooms": 5
+  }
+ ],
+ "sheets": [
+  {
+   "id": "gannet-quay-1",
+   "plan": "gannet-quay",
+   "planName": "Gannet Quay",
+   "room": "1",
+   "name": "The harbour",
+   "zone": "z8e",
+   "light": "a small square of calm water inside the hook, the short chain across its mouth",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the chain lodge: a hut on the wall's end where the harbourmaster's men keep the winch and watch the mouth",
+    "egg-boats and cod smacks, moored bow-on"
+   ],
+   "finds": [
+    {
+     "what": "a cresset kept lit at the drain mouth, against hold-goblins",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "the harbourmaster's men",
+     "where": "the chain lodge",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "hold-goblins, in the drain",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "gannet-quay-2",
+   "zone": "z8e",
+   "name": "The egging ladders",
+   "light": "rope ladders going up out of sight into the birds, each pegged at the top by the family that climbs it",
+   "sound": "birds",
+   "smell": "salt",
+   "use": [
+    "the ladders",
+    "see the sheet \"Gannet Quay\""
+   ],
+   "finds": [
+    {
+     "what": "eggs and down",
+     "dc": 12,
+     "how": "climb, in season"
+    },
+    {
+     "what": "which pegs are sound",
+     "dc": 15,
+     "how": "ask the family that climbs the ladder"
+    }
+   ],
+   "who": [
+    {
+     "who": "eggers, on ropes with baskets on their backs",
+     "where": "the ladders",
+     "when": "in season"
+    },
+    {
+     "who": "Elowen Kerris, an egger, about nineteen",
+     "where": "Gannet Quay (which ladder is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the cliffs: a long fall",
+     "when": "always"
+    }
+   ],
+   "plan": "gannet-quay",
+   "planName": "Gannet Quay",
+   "room": "2",
+   "same_as": "z8e-6"
+  },
+  {
+   "id": "gannet-quay-3",
+   "plan": "gannet-quay",
+   "planName": "Gannet Quay",
+   "room": "3",
+   "name": "The fish-flakes",
+   "zone": "z8e",
+   "light": "five racks of split cod under nets, white with salt and stiff as boards",
+   "sound": "as the zone",
+   "smell": "salt cod",
+   "use": [
+    "the splitting tables, at the quay end, where the catch is headed, split and salted",
+    "the salt store: a stone hut with a tarred door, the only locked door on the quay besides the counting-house"
+   ],
+   "finds": [
+    {
+     "what": "salt fish",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "salt, in barrels",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "gannet-quay-4",
+   "plan": "gannet-quay",
+   "planName": "Gannet Quay",
+   "room": "4",
+   "name": "The counting-house",
+   "zone": "z8e",
+   "light": "a stone house of two rooms and a loft, with an iron-shuttered window",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the public room: a rail, a scale for down, and a slate with the day's price of eggs",
+    "the strongroom: a chest bolted to the rock, and the port's seat in the Compact on paper",
+    "the notary's loft, where the Tally's notary keeps the port's contracts"
+   ],
+   "finds": [
+    {
+     "what": "the day's price of eggs",
+     "dc": 10,
+     "how": "read the slate"
+    },
+    {
+     "what": "the port's ledgers, mostly of eggs and down",
+     "dc": 12,
+     "how": "ask at the rail"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Tally's notary",
+     "where": "the notary's loft",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "gannet-quay-5",
+   "zone": "z8e",
+   "name": "The night quay",
+   "light": "a ledge round the headland, out of sight of the town, wide enough to lay a plank to a ship's side",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the ledge",
+    "fresh water, for northern hulls that cannot lie forty days: a spring out of the cliff, led along a wooden trough",
+    "see the sheet \"Gannet Quay\""
+   ],
+   "finds": [
+    {
+     "what": "a mooring ring newer than the rock it is set in",
+     "dc": 12,
+     "how": "look along the ledge"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "gannet-quay",
+   "planName": "Gannet Quay",
+   "room": "5",
+   "same_as": "z8e-7"
+  }
+ ]
+}

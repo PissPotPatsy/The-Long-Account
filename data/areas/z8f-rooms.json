@@ -1,0 +1,157 @@
+{
+ "zone": "z8f",
+ "plans": [
+  {
+   "id": "kestle-head",
+   "name": "Kestle Head",
+   "rooms": 5
+  }
+ ],
+ "sheets": [
+  {
+   "id": "kestle-head-1",
+   "plan": "kestle-head",
+   "planName": "Kestle Head",
+   "room": "1",
+   "name": "The light-tower",
+   "zone": "z8f",
+   "light": "a round grey tower at the point, with an open iron basket on its head; its fire is seen thirty miles out",
+   "sound": "wind",
+   "smell": "smoke",
+   "use": [
+    "the fuel floor, at the foot: billets and oil, hoisted up through a trap",
+    "the keepers' room, half way up: bunks, a table, the log",
+    "the fire platform: open to the wind and railed, with the basket in the middle"
+   ],
+   "finds": [
+    {
+     "what": "the lightkeepers' log of every sail seen",
+     "dc": 12,
+     "how": "ask in the keepers' room"
+    }
+   ],
+   "who": [
+    {
+     "who": "lightkeepers, feeding the fire",
+     "where": "the tower",
+     "when": "night"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "kestle-head-2",
+   "plan": "kestle-head",
+   "planName": "Kestle Head",
+   "room": "2",
+   "name": "The chain-forge",
+   "zone": "z8f",
+   "light": "a hall whose far end is lost in smoke, with five hearths down its length and a chain laid out along the floor between them",
+   "sound": "hammers",
+   "smell": "smoke, hot iron",
+   "use": [
+    "the hearth line: five hearths, each with its own gang and its own great hammer",
+    "the proving bay, at the west end: an iron ring set in the rock floor and a windlass, where a finished link is loaded until it holds or does not"
+   ],
+   "finds": [
+    {
+     "what": "chain and iron fittings",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "the half-forged harbour chain",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "broken links hanging on the wall, each tagged with the port it was made for",
+     "dc": 12,
+     "how": "read the tags in the proving bay"
+    }
+   ],
+   "who": [
+    {
+     "who": "Chainmaster Odile Brask, who has never seen a slag-iron link",
+     "where": "the chain-forge",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "kestle-head-3",
+   "plan": "kestle-head",
+   "planName": "Kestle Head",
+   "room": "3",
+   "name": "The Compact’s armoury",
+   "zone": "z8f",
+   "light": "a low vaulted house with a door of iron plate and no windows",
+   "sound": "none",
+   "smell": "oil",
+   "use": [
+    "the arms hall: pikes, bills and bows in racks, greased",
+    "the chart room: a table and a locked press",
+    "the chain store: spare links and shackles for every port, tallied by seat"
+   ],
+   "finds": [
+    {
+     "what": "the Compact's charts of the western approach",
+     "dc": 15,
+     "how": "in the chart room's locked press"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "kestle-head-4",
+   "plan": "kestle-head",
+   "planName": "Kestle Head",
+   "room": "4",
+   "name": "The garrison yard",
+   "zone": "z8f",
+   "light": "a paved square with a barrack range along its north side",
+   "sound": "drill",
+   "smell": "as the zone",
+   "use": [
+    "the barrack range: four rooms of cots along the north wall",
+    "a lock-up, for a northerner who cannot show a clean bill"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "soldiers of the Compact, at drill",
+     "where": "the yard",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the garrison, for a northerner",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "kestle-head-5",
+   "zone": "z8f",
+   "name": "The fishers’ quay",
+   "light": "a short stone quay under the wall, with nets on poles",
+   "sound": "the sea",
+   "smell": "salt, fish",
+   "use": [
+    "the quay: two or three boats",
+    "fish, sold at the gate and not inside it",
+    "see the sheet \"Kestle Head\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "kestle-head",
+   "planName": "Kestle Head",
+   "room": "5",
+   "same_as": "z8f-2"
+  }
+ ]
+}
