@@ -1,0 +1,2280 @@
+{
+ "made": "tools/gen_kinds.js",
+ "status": "New, not ruled on. Numbers are the open rules' (SRD 5.1), written from memory and not yet checked line by line. What the orks fled has no block, by design.",
+ "count": 91,
+ "fighting": 46,
+ "kinds": [
+  {
+   "name": "Goblin",
+   "tier": "I alone, II in a group",
+   "size": "Small",
+   "fights": true,
+   "footing": "SRD 5.1: Goblin",
+   "block": {
+    "armour_class": 15,
+    "hit_points": 7,
+    "hit_dice": "2d6",
+    "speed": "30 ft",
+    "abilities": {
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8
+    },
+    "challenge": "1/4",
+    "attacks": "Scimitar +4, 1d6+2 slashing",
+    "traits": "Nimble escape: Disengage or Hide as a bonus action"
+   },
+   "differs": "It has no weapon of its own: it bites and jabs with stolen scrap for 1d4+2. It throws stones from 15 to 35 feet when it is retreating. It never speaks.",
+   "counter": "Light, and anything that fights back.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Hold-goblin",
+   "tier": "I alone, II in a group",
+   "size": "Small",
+   "fights": true,
+   "footing": "SRD 5.1: Goblin",
+   "block": {
+    "armour_class": 15,
+    "hit_points": 7,
+    "hit_dice": "2d6",
+    "speed": "30 ft",
+    "abilities": {
+     "str": 8,
+     "dex": 14,
+     "con": 10,
+     "int": 10,
+     "wis": 8,
+     "cha": 8
+    },
+    "challenge": "1/4",
+    "attacks": "Scimitar +4, 1d6+2 slashing",
+    "traits": "Nimble escape: Disengage or Hide as a bonus action"
+   },
+   "differs": "As the goblin, paler. It swarms on oil, tallow and food.",
+   "counter": "Light the drain mouth. Starve the nest of oil.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Ork",
+   "tier": "III",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Orc",
+   "block": {
+    "armour_class": 13,
+    "hit_points": 15,
+    "hit_dice": "2d8+6",
+    "speed": "30 ft",
+    "abilities": {
+     "str": 16,
+     "dex": 12,
+     "con": 16,
+     "int": 7,
+     "wis": 11,
+     "cha": 10
+    },
+    "challenge": "1/2",
+    "attacks": "Greataxe +5, 1d12+3 slashing",
+    "traits": "Aggressive: as a bonus action it moves up to its speed toward a foe it can see"
+   },
+   "differs": "Its cleaver and shield are stolen human gear. It holds walls and choke points in silence, and it craves salt.",
+   "counter": "Salt can lure a pack off a road for a while, never pay it.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Blackfen Ogre",
+   "tier": "IV",
+   "size": "Large",
+   "fights": true,
+   "footing": "SRD 5.1: Ogre",
+   "block": {
+    "armour_class": 11,
+    "hit_points": 59,
+    "hit_dice": "7d10+21",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 19,
+     "dex": 8,
+     "con": 16,
+     "int": 5,
+     "wis": 7,
+     "cha": 7
+    },
+    "challenge": "2",
+    "attacks": "Greatclub +6, 2d8+4 bludgeoning",
+    "traits": "none"
+   },
+   "differs": "Sight poor, smell acute: advantage on tests to find by smell, disadvantage by sight beyond 30 feet.",
+   "counter": "Do not be big meat near its feeding ground.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Blind Quarry-Troll",
+   "tier": "IV",
+   "size": "Large",
+   "fights": true,
+   "footing": "SRD 5.1: Troll",
+   "block": {
+    "armour_class": 15,
+    "hit_points": 84,
+    "hit_dice": "8d10+40",
+    "speed": "30 ft",
+    "abilities": {
+     "str": 18,
+     "dex": 13,
+     "con": 20,
+     "int": 7,
+     "wis": 9,
+     "cha": 7
+    },
+    "challenge": "5",
+    "attacks": "Three attacks: bite +7, 1d6+4 piercing; two claws +7, 2d6+4 slashing",
+    "traits": "Keen smell; regeneration (taken out here)"
+   },
+   "differs": "Blind. It finds by sound within 60 feet and cannot find what has neither moved nor made a noise. It does not knit its wounds: the open rules' regeneration is taken out. Its crust gives resistance to slashing.",
+   "counter": "Keep still.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "The Roofed Mile animal",
+   "tier": "III",
+   "size": "Large",
+   "fights": true,
+   "footing": "SRD 5.1: Brown bear",
+   "block": {
+    "armour_class": 11,
+    "hit_points": 34,
+    "hit_dice": "4d10+12",
+    "speed": "40 ft, climb 30 ft",
+    "abilities": {
+     "str": 19,
+     "dex": 10,
+     "con": 16,
+     "int": 2,
+     "wis": 13,
+     "cha": 7
+    },
+    "challenge": "1",
+    "attacks": "Two attacks: bite +5, 1d8+4 piercing; claws +5, 2d6+4 slashing",
+    "traits": "Keen smell"
+   },
+   "differs": "It climbs at its walking speed. Thrown lime blinds it for a minute.",
+   "counter": "Lime.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Greymaw",
+   "tier": "II, III as a pack",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Wolf",
+   "block": {
+    "armour_class": 13,
+    "hit_points": 11,
+    "hit_dice": "2d8+2",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 12,
+     "dex": 15,
+     "con": 12,
+     "int": 3,
+     "wis": 12,
+     "cha": 6
+    },
+    "challenge": "1/4",
+    "attacks": "Bite +4, 2d4+2 piercing; Strength save DC 11 or knocked prone",
+    "traits": "Keen hearing and smell; pack tactics"
+   },
+   "differs": "A wild dog. Smell acute.",
+   "counter": "A fire, a wall at your back, and no running.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Dead-edge wolf",
+   "tier": "II",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Wolf",
+   "block": {
+    "armour_class": 13,
+    "hit_points": 11,
+    "hit_dice": "2d8+2",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 12,
+     "dex": 15,
+     "con": 12,
+     "int": 3,
+     "wis": 12,
+     "cha": 6
+    },
+    "challenge": "1/4",
+    "attacks": "Bite +4, 2d4+2 piercing; Strength save DC 11 or knocked prone",
+    "traits": "Keen hearing and smell; pack tactics"
+   },
+   "differs": "Alone and starved: 8 hit points. It follows a coughing traveller for days and waits.",
+   "counter": "Keep the sick in the middle and the pace steady.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Peat-boar",
+   "tier": "II",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Boar",
+   "block": {
+    "armour_class": 11,
+    "hit_points": 11,
+    "hit_dice": "2d8+2",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 13,
+     "dex": 11,
+     "con": 12,
+     "int": 2,
+     "wis": 9,
+     "cha": 5
+    },
+    "challenge": "1/4",
+    "attacks": "Tusk +3, 1d6+1 slashing",
+    "traits": "Charge: +1d6 and Strength save DC 11 or prone; relentless once a rest"
+   },
+   "differs": "As the open rules' boar, with the charge.",
+   "counter": "A lugged spear stops a charge.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Gallows Heron",
+   "tier": "I",
+   "size": "Small",
+   "fights": false,
+   "footing": "SRD 5.1: Hawk",
+   "block": {
+    "armour_class": 13,
+    "hit_points": 1,
+    "hit_dice": "1d4-1",
+    "speed": "10 ft, fly 60 ft",
+    "abilities": {
+     "str": 5,
+     "dex": 16,
+     "con": 8,
+     "int": 2,
+     "wis": 14,
+     "cha": 6
+    },
+    "challenge": "0",
+    "attacks": "Talons +5, 1 slashing",
+    "traits": "Keen sight"
+   },
+   "differs": "It does not fight. Its call is heard a mile off and brings what hunts by sound.",
+   "counter": "Do not be seen by it.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Harrow eel",
+   "tier": "II in water",
+   "size": "Small",
+   "fights": true,
+   "footing": "SRD 5.1: Giant rat",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 7,
+    "hit_dice": "2d6",
+    "speed": "30 ft",
+    "abilities": {
+     "str": 7,
+     "dex": 15,
+     "con": 11,
+     "int": 2,
+     "wis": 10,
+     "cha": 4
+    },
+    "challenge": "1/8",
+    "attacks": "Bite +4, 1d4+2 piercing",
+    "traits": "Keen smell; pack tactics"
+   },
+   "differs": "It swims at 40 feet and cannot leave water. Its bite holds: the bitten is grappled (escape DC 11).",
+   "counter": "Keep hands and feet out of the mere. Bait lines.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Hulk-conger",
+   "tier": "III",
+   "size": "Huge",
+   "fights": true,
+   "footing": "SRD 5.1: Giant constrictor snake",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 60,
+    "hit_dice": "8d12+8",
+    "speed": "30 ft, swim 30 ft",
+    "abilities": {
+     "str": 19,
+     "dex": 14,
+     "con": 12,
+     "int": 1,
+     "wis": 10,
+     "cha": 3
+    },
+    "challenge": "2",
+    "attacks": "Bite +6, 2d6+4 piercing; or constrict +6, 2d8+4 bludgeoning and grappled (escape DC 16)",
+    "traits": "none"
+   },
+   "differs": "It swims at 30 feet and holds one dark space. It strikes whatever enters and does not follow it out.",
+   "counter": "Bait it out with meat on a line, or wait for low tide.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Bloodwick",
+   "tier": "I, II in numbers",
+   "size": "Tiny",
+   "fights": true,
+   "footing": "SRD 5.1: Stirge",
+   "block": {
+    "armour_class": 14,
+    "hit_points": 2,
+    "hit_dice": "1d4",
+    "speed": "10 ft, fly 40 ft",
+    "abilities": {
+     "str": 4,
+     "dex": 16,
+     "con": 11,
+     "int": 2,
+     "wis": 8,
+     "cha": 6
+    },
+    "challenge": "1/8",
+    "attacks": "Blood drain +5, 1d4+3 piercing, and it stays on",
+    "traits": "none"
+   },
+   "differs": "It swims and does not fly. In numbers, use the swarm of insects.",
+   "counter": "A tar-toad in the punt. Salt.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Ash-rat",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": true,
+   "footing": "SRD 5.1: Rat",
+   "block": {
+    "armour_class": 10,
+    "hit_points": 1,
+    "hit_dice": "1d4-1",
+    "speed": "20 ft",
+    "abilities": {
+     "str": 2,
+     "dex": 11,
+     "con": 9,
+     "int": 2,
+     "wis": 10,
+     "cha": 4
+    },
+    "challenge": "0",
+    "attacks": "Bite +0, 1 piercing",
+    "traits": "Keen smell"
+   },
+   "differs": "In a store, use the swarm of rats. It eats stores, not people.",
+   "counter": "Cats, iron bins and hung stores.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Rustling",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "It does not fight. Iron left a night in a pile with rustlings takes one step of wear.",
+   "counter": "Cinder-ants. Dry storage, tallow and wood ash.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Ash-moth",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "It does not fight. A cloud of them at a flame halves the light's reach.",
+   "counter": "A mothowl. A shuttered lantern.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "The Ashbound",
+   "tier": "II",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Bandit",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 11,
+    "hit_dice": "2d8+2",
+    "speed": "30 ft",
+    "abilities": {
+     "str": 11,
+     "dex": 12,
+     "con": 12,
+     "int": 10,
+     "wis": 10,
+     "cha": 10
+    },
+    "challenge": "1/8",
+    "attacks": "Scimitar +3, 1d6+1 slashing; light crossbow +3, 1d8+1 piercing",
+    "traits": "none"
+   },
+   "differs": "People, spore-sick. They have morale, names and dependants like any people.",
+   "counter": "They can be talked to. Sometimes.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Corpse-cap",
+   "tier": "I, II if breathed",
+   "size": "Small",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A growth, not a creature. Disturbed, it throws a spore cloud 10 feet across: a Constitution save (DC 12) or choking (see the cold and breath rules).",
+   "counter": "Lime the dead. Fire. Wind.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Walking bloom",
+   "tier": "II, worse in still air",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Zombie",
+   "block": {
+    "armour_class": 8,
+    "hit_points": 22,
+    "hit_dice": "3d8+9",
+    "speed": "20 ft",
+    "abilities": {
+     "str": 13,
+     "dex": 6,
+     "con": 16,
+     "int": 3,
+     "wis": 6,
+     "cha": 5
+    },
+    "challenge": "1/4",
+    "attacks": "Slam +3, 1d6+1 bludgeoning",
+    "traits": "Fortitude: reduced to 0 hit points, a Constitution save (DC 5 + the damage) leaves it at 1"
+   },
+   "differs": "A body, walking, not a creature of any craft. It does not know it is hurt (the zombie's fortitude). When it falls it bursts as a corpse-cap cloud.",
+   "counter": "Fire, wind, distance.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "The Unnamed",
+   "tier": "not ranked",
+   "size": "Medium",
+   "fights": false,
+   "footing": "SRD 5.1: Shadow",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 16,
+    "hit_dice": "3d8+3",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 6,
+     "dex": 14,
+     "con": 13,
+     "int": 6,
+     "wis": 10,
+     "cha": 8
+    },
+    "challenge": "1/2",
+    "attacks": "Touch +4, 2d6+2",
+    "traits": "Hides in dim light as a bonus action"
+   },
+   "differs": "It is not fought. Its touch is cold, not dark: the damage is cold and the one touched loses a hit die, not Strength. It stands until its name is said or a wind comes.",
+   "counter": "The naming, or a wind.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Reed-jaw",
+   "tier": "II, III at a landing",
+   "size": "Large",
+   "fights": true,
+   "footing": "SRD 5.1: Crocodile",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 19,
+    "hit_dice": "3d10+3",
+    "speed": "20 ft, swim 30 ft",
+    "abilities": {
+     "str": 15,
+     "dex": 10,
+     "con": 13,
+     "int": 2,
+     "wis": 10,
+     "cha": 5
+    },
+    "challenge": "1/2",
+    "attacks": "Bite +4, 1d10+2 piercing, and the bitten is grappled (escape DC 12)",
+    "traits": "Holds its breath 15 minutes"
+   },
+   "differs": "A lizard that lies in the reeds with its mouth open and is taken for reeds. It does not chase. It is slowest at dawn and after a frost: its speed is then 5 feet.",
+   "counter": "Slap the water with the flat of a pole before stepping down.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "The Follower",
+   "tier": "not ranked",
+   "size": "Huge",
+   "fights": false,
+   "footing": "SRD 5.1: Giant shark",
+   "block": {
+    "armour_class": 13,
+    "hit_points": 126,
+    "hit_dice": "11d12+55",
+    "speed": "swim 50 ft",
+    "abilities": {
+     "str": 23,
+     "dex": 11,
+     "con": 21,
+     "int": 1,
+     "wis": 10,
+     "cha": 5
+    },
+    "challenge": "5",
+    "attacks": "Bite +9, 3d10+6 piercing",
+    "traits": "Blood frenzy"
+   },
+   "differs": "It is never fought and never seen whole. Its block is used only for a hand at the rail in a calm.",
+   "counter": "Do not give the sea your dead. Keep hands inboard.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Hoar-bear",
+   "tier": "III",
+   "size": "Large",
+   "fights": true,
+   "footing": "SRD 5.1: Polar bear",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 42,
+    "hit_dice": "5d10+15",
+    "speed": "40 ft, swim 30 ft",
+    "abilities": {
+     "str": 20,
+     "dex": 10,
+     "con": 16,
+     "int": 2,
+     "wis": 13,
+     "cha": 7
+    },
+    "challenge": "2",
+    "attacks": "Two attacks: bite +7, 1d8+5 piercing; claws +7, 2d6+5 slashing",
+    "traits": "Keen smell"
+   },
+   "differs": "It waits at a door as it waits at a seal hole. It follows a loaded sledge.",
+   "counter": "Fire, and never going out alone.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Ditch-monitor",
+   "tier": "II",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Giant lizard",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 19,
+    "hit_dice": "3d10+3",
+    "speed": "30 ft, climb 30 ft",
+    "abilities": {
+     "str": 15,
+     "dex": 12,
+     "con": 13,
+     "int": 2,
+     "wis": 10,
+     "cha": 5
+    },
+    "challenge": "1/4",
+    "attacks": "Bite +4, 1d8+2 piercing",
+    "traits": "none"
+   },
+   "differs": "Its speed is halved until the sun has warmed it.",
+   "counter": "Move at dawn.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Pleatback",
+   "tier": "II (IV if it falls on you)",
+   "size": "Large",
+   "fights": true,
+   "footing": "SRD 5.1: Giant goat",
+   "block": {
+    "armour_class": 11,
+    "hit_points": 19,
+    "hit_dice": "3d10+3",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 17,
+     "dex": 11,
+     "con": 12,
+     "int": 3,
+     "wis": 12,
+     "cha": 6
+    },
+    "challenge": "1/2",
+    "attacks": "Ram +5, 2d4+3 bludgeoning",
+    "traits": "Charge; sure-footed"
+   },
+   "differs": "It carries live cinders: whoever touches it or hits it with a hand weapon from 5 feet takes 1d4 fire damage. If it falls on someone from above, 4d10 bludgeoning.",
+   "counter": "Give it the slope. Never stand below one.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Fluecowl",
+   "tier": "III indoors",
+   "size": "Small",
+   "fights": true,
+   "footing": "SRD 5.1: Darkmantle",
+   "block": {
+    "armour_class": 11,
+    "hit_points": 22,
+    "hit_dice": "5d6+5",
+    "speed": "10 ft, fly 30 ft",
+    "abilities": {
+     "str": 16,
+     "dex": 12,
+     "con": 13,
+     "int": 2,
+     "wis": 10,
+     "cha": 5
+    },
+    "challenge": "1/2",
+    "attacks": "Crush +5, 1d6+3 bludgeoning, and it wraps the head: blinded and unable to breathe (escape DC 13)",
+    "traits": "Looks like what it hangs among"
+   },
+   "differs": "It comes down a chimney and caps the hearth: the fire goes out and the room fills with smoke (the suffocation rules after a minute).",
+   "counter": "A pot-hook chain in the flue. A shuttered stove. Salt on the fire.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Sinkbreath",
+   "tier": "III in a hollow",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Shrieker",
+   "block": {
+    "armour_class": 5,
+    "hit_points": 13,
+    "hit_dice": "3d8",
+    "speed": "0 ft",
+    "abilities": {
+     "str": 1,
+     "dex": 1,
+     "con": 10,
+     "int": 1,
+     "wis": 3,
+     "cha": 1
+    },
+    "challenge": "0",
+    "attacks": "None",
+    "traits": "Looks like what grows around it"
+   },
+   "differs": "It does not move or shriek. The air in its hollow is too heavy to breathe: anyone sitting or lying there begins to suffocate. It cannot climb.",
+   "counter": "Keep to the high side. Wind, or a fire lit on the rim.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Clapperhang",
+   "tier": "II (III on a stair)",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Mimic",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 58,
+    "hit_dice": "9d8+18",
+    "speed": "15 ft",
+    "abilities": {
+     "str": 17,
+     "dex": 12,
+     "con": 15,
+     "int": 5,
+     "wis": 13,
+     "cha": 8
+    },
+    "challenge": "2",
+    "attacks": "Pseudopod +5, 1d8+3 bludgeoning, and it sticks; bite +5, 1d8+3 piercing and 1d8 acid",
+    "traits": "Looks like an object; sticks to what touches it (escape DC 13)"
+   },
+   "differs": "Half the mimic's hit points. It looks like a bell's clapper and drops on whoever rings from close by.",
+   "counter": "Ring from the bottom of the tower with a long rope.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Teal-gut",
+   "tier": "I",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Goat",
+   "block": {
+    "armour_class": 10,
+    "hit_points": 4,
+    "hit_dice": "1d8",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 12,
+     "dex": 10,
+     "con": 11,
+     "int": 2,
+     "wis": 10,
+     "cha": 5
+    },
+    "challenge": "0",
+    "attacks": "Ram +3, 1d4+1 bludgeoning",
+    "traits": "Charge; sure-footed"
+   },
+   "differs": "Blind and harmless. Its meat is poison and its dung seeds the caps.",
+   "counter": "Leave it. Do not eat it.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Bedfellow",
+   "tier": "I (II to the weak)",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "SRD 5.1: Lizard",
+   "block": {
+    "armour_class": 10,
+    "hit_points": 2,
+    "hit_dice": "1d4",
+    "speed": "20 ft, climb 20 ft",
+    "abilities": {
+     "str": 2,
+     "dex": 11,
+     "con": 10,
+     "int": 1,
+     "wis": 8,
+     "cha": 3
+    },
+    "challenge": "0",
+    "attacks": "Bite +0, 1 piercing",
+    "traits": "none"
+   },
+   "differs": "It does not fight. A sleeper it lies with gets no hit dice back from that rest; one already exhausted takes another level.",
+   "counter": "Shake the bedroll. Sleep by the fire.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Slabfleece",
+   "tier": "II",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Giant goat",
+   "block": {
+    "armour_class": 11,
+    "hit_points": 19,
+    "hit_dice": "3d10+3",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 17,
+     "dex": 11,
+     "con": 12,
+     "int": 3,
+     "wis": 12,
+     "cha": 6
+    },
+    "challenge": "1/2",
+    "attacks": "Ram +5, 2d4+3 bludgeoning",
+    "traits": "Charge; sure-footed"
+   },
+   "differs": "The felted fleece gives Armour Class 14 and will not burn. One eye is grown over: attacks from that side have advantage.",
+   "counter": "Stand with a wall or a drop at your side, not your back.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Stove-cat",
+   "tier": "I, friend",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "SRD 5.1: Cat",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 2,
+    "hit_dice": "1d4",
+    "speed": "40 ft, climb 30 ft",
+    "abilities": {
+     "str": 3,
+     "dex": 15,
+     "con": 10,
+     "int": 3,
+     "wis": 12,
+     "cha": 7
+    },
+    "challenge": "0",
+    "attacks": "Claws +0, 1 slashing",
+    "traits": "Keen smell"
+   },
+   "differs": "It does not fight for anyone. It leaves a house before a fluecowl comes.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Wade-ox",
+   "tier": "II (III in rut)",
+   "size": "Large",
+   "fights": true,
+   "footing": "SRD 5.1: Draft horse",
+   "block": {
+    "armour_class": 10,
+    "hit_points": 19,
+    "hit_dice": "3d10+3",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 18,
+     "dex": 10,
+     "con": 12,
+     "int": 2,
+     "wis": 11,
+     "cha": 7
+    },
+    "challenge": "1/4",
+    "attacks": "Hooves +6, 2d4+4 bludgeoning",
+    "traits": "none"
+   },
+   "differs": "It gores as the horse kicks. In rut it charges as the open rules' boar does.",
+   "counter": "Give them the bank.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Roundwalker",
+   "tier": "I, friend",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Pony",
+   "block": {
+    "armour_class": 10,
+    "hit_points": 11,
+    "hit_dice": "2d8+2",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 15,
+     "dex": 10,
+     "con": 13,
+     "int": 2,
+     "wis": 11,
+     "cha": 7
+    },
+    "challenge": "1/8",
+    "attacks": "Hooves +4, 2d4+2 bludgeoning",
+    "traits": "none"
+   },
+   "differs": "Blind. It stops for bad air.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Weir-otter",
+   "tier": "I",
+   "size": "Small",
+   "fights": true,
+   "footing": "SRD 5.1: Giant weasel",
+   "block": {
+    "armour_class": 13,
+    "hit_points": 9,
+    "hit_dice": "2d8",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 11,
+     "dex": 16,
+     "con": 10,
+     "int": 4,
+     "wis": 12,
+     "cha": 5
+    },
+    "challenge": "1/8",
+    "attacks": "Bite +5, 1d4+3 piercing",
+    "traits": "Keen hearing and smell"
+   },
+   "differs": "It swims at 40 feet. It kills harrow eels and robs traps.",
+   "counter": "Guard the traps.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Barrow-hare",
+   "tier": "I",
+   "size": "Small",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "It does not fight. Speed 50 feet.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Ledge-goat",
+   "tier": "I (II below one)",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Goat",
+   "block": {
+    "armour_class": 10,
+    "hit_points": 4,
+    "hit_dice": "1d8",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 12,
+     "dex": 10,
+     "con": 11,
+     "int": 2,
+     "wis": 10,
+     "cha": 5
+    },
+    "challenge": "0",
+    "attacks": "Ram +3, 1d4+1 bludgeoning",
+    "traits": "Charge; sure-footed"
+   },
+   "differs": "It kicks stones down: 1d6 bludgeoning to a climber below, Dexterity save DC 10 for none.",
+   "counter": "Do not climb under one.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Eave-bat",
+   "tier": "I, friend",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "SRD 5.1: Bat",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 1,
+    "hit_dice": "1d4-1",
+    "speed": "5 ft, fly 30 ft",
+    "abilities": {
+     "str": 2,
+     "dex": 15,
+     "con": 8,
+     "int": 2,
+     "wis": 12,
+     "cha": 4
+    },
+    "challenge": "0",
+    "attacks": "Bite +0, 1 piercing",
+    "traits": "Finds by sound"
+   },
+   "differs": "It does not fight.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Hull-seal",
+   "tier": "II on the hulls",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Black bear",
+   "block": {
+    "armour_class": 11,
+    "hit_points": 19,
+    "hit_dice": "3d8+6",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 15,
+     "dex": 10,
+     "con": 14,
+     "int": 2,
+     "wis": 12,
+     "cha": 7
+    },
+    "challenge": "1/2",
+    "attacks": "Two attacks: bite +3, 1d6+2 piercing; claws +3, 2d4+2 slashing",
+    "traits": "Keen smell"
+   },
+   "differs": "It swims at 40 feet and does not climb. It bites and slams.",
+   "counter": "Leave it its deck.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Lath-deer",
+   "tier": "I",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Deer",
+   "block": {
+    "armour_class": 13,
+    "hit_points": 4,
+    "hit_dice": "1d8",
+    "speed": "50 ft",
+    "abilities": {
+     "str": 11,
+     "dex": 16,
+     "con": 11,
+     "int": 2,
+     "wis": 14,
+     "cha": 5
+    },
+    "challenge": "0",
+    "attacks": "Bite +2, 1d4 piercing",
+    "traits": "none"
+   },
+   "differs": "Starved. It licks salt from sleepers' hands.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Pool-holder",
+   "tier": "III",
+   "size": "Large",
+   "fights": true,
+   "footing": "SRD 5.1: Rhinoceros",
+   "block": {
+    "armour_class": 11,
+    "hit_points": 45,
+    "hit_dice": "6d10+12",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 21,
+     "dex": 8,
+     "con": 15,
+     "int": 2,
+     "wis": 12,
+     "cha": 6
+    },
+    "challenge": "2",
+    "attacks": "Gore +7, 2d8+5 bludgeoning",
+    "traits": "Charge: +2d8 and Strength save DC 15 or prone"
+   },
+   "differs": "River cattle holding the last deep pools.",
+   "counter": "Find other water.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Bone-fox",
+   "tier": "I, friend",
+   "size": "Small",
+   "fights": false,
+   "footing": "SRD 5.1: Jackal",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 3,
+    "hit_dice": "1d6",
+    "speed": "40 ft",
+    "abilities": {
+     "str": 8,
+     "dex": 15,
+     "con": 11,
+     "int": 3,
+     "wis": 12,
+     "cha": 6
+    },
+    "challenge": "0",
+    "attacks": "Bite +1, 1d4-1 piercing",
+    "traits": "Keen hearing and smell"
+   },
+   "differs": "It does not fight. One that looks behind it is warning you.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "The Grey Run",
+   "tier": "I",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Swarm of rats",
+   "block": {
+    "armour_class": 10,
+    "hit_points": 24,
+    "hit_dice": "7d8-7",
+    "speed": "30 ft",
+    "abilities": {
+     "str": 9,
+     "dex": 11,
+     "con": 9,
+     "int": 2,
+     "wis": 10,
+     "cha": 3
+    },
+    "challenge": "1/4",
+    "attacks": "Bites +2, 2d6 piercing (1d6 at half hit points)",
+    "traits": "Swarm"
+   },
+   "differs": "Voles. It eats stores and standing crops, not people.",
+   "counter": "Nothing stops it. Move the stores.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Stack-crane",
+   "tier": "I",
+   "size": "Small",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: a crane on a chimney means a roof a year cold.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Lych-rook",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": true,
+   "footing": "SRD 5.1: Raven",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 1,
+    "hit_dice": "1d4-1",
+    "speed": "10 ft, fly 50 ft",
+    "abilities": {
+     "str": 2,
+     "dex": 14,
+     "con": 8,
+     "int": 2,
+     "wis": 12,
+     "cha": 6
+    },
+    "challenge": "0",
+    "attacks": "Beak +4, 1 piercing",
+    "traits": "none"
+   },
+   "differs": "A sign: it walks behind the carried dead, and Greymaw walk behind the rooks.",
+   "counter": "Carry the dead covered.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Floe-tern",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: terns in the sky mean ice inside a day.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Mothowl",
+   "tier": "I, friend",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "SRD 5.1: Owl",
+   "block": {
+    "armour_class": 11,
+    "hit_points": 1,
+    "hit_dice": "1d4-1",
+    "speed": "5 ft, fly 60 ft",
+    "abilities": {
+     "str": 3,
+     "dex": 13,
+     "con": 8,
+     "int": 2,
+     "wis": 12,
+     "cha": 7
+    },
+    "challenge": "0",
+    "attacks": "Talons +3, 1 slashing",
+    "traits": "Flies off without drawing a blow; keen hearing and sight"
+   },
+   "differs": "It does not fight. A torch by a perched mothowl does not gutter in ashfall.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "False-bell",
+   "tier": "I (II in fog)",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign that lies: its call is taken for a fog-bell. It calls in twos.",
+   "counter": "Count the strokes.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Ventlark",
+   "tier": "I, friend",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: it falls silent when the air is wrong.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Marrowkite",
+   "tier": "II on a climb",
+   "size": "Small",
+   "fights": true,
+   "footing": "SRD 5.1: Blood hawk",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 7,
+    "hit_dice": "2d6",
+    "speed": "10 ft, fly 60 ft",
+    "abilities": {
+     "str": 6,
+     "dex": 14,
+     "con": 10,
+     "int": 3,
+     "wis": 14,
+     "cha": 5
+    },
+    "challenge": "1/8",
+    "attacks": "Beak +4, 1d4+2 piercing",
+    "traits": "Keen sight; pack tactics"
+   },
+   "differs": "It drops a stone on a climber: 2d6 bludgeoning, Dexterity save DC 12 for half. Then it waits.",
+   "counter": "Climb under an overhang or in pairs.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Discbird",
+   "tier": "I",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Vulture",
+   "block": {
+    "armour_class": 10,
+    "hit_points": 5,
+    "hit_dice": "1d8+1",
+    "speed": "10 ft, fly 50 ft",
+    "abilities": {
+     "str": 7,
+     "dex": 10,
+     "con": 13,
+     "int": 2,
+     "wis": 12,
+     "cha": 4
+    },
+    "challenge": "0",
+    "attacks": "Beak +2, 1d4 piercing",
+    "traits": "Keen sight and smell; pack tactics"
+   },
+   "differs": "Sephar's carrion bird. It does not attack the living.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "The Tithe",
+   "tier": "I",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Swarm of ravens",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 24,
+    "hit_dice": "7d8-7",
+    "speed": "10 ft, fly 50 ft",
+    "abilities": {
+     "str": 6,
+     "dex": 14,
+     "con": 8,
+     "int": 3,
+     "wis": 12,
+     "cha": 6
+    },
+    "challenge": "1/4",
+    "attacks": "Beaks +4, 2d6 piercing (1d6 at half hit points)",
+    "traits": "Swarm"
+   },
+   "differs": "It eats rye, not people.",
+   "counter": "Nets save a terrace.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Deadwood drummer",
+   "tier": "I, friend",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign. The Moot forbids killing one.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Edge-goose",
+   "tier": "I",
+   "size": "Small",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "It does not fight. It will not graze near a Sink.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Candle-petrel",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "It does not fight.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Slagskink",
+   "tier": "I, friend",
+   "size": "Tiny",
+   "fights": true,
+   "footing": "SRD 5.1: Lizard",
+   "block": {
+    "armour_class": 10,
+    "hit_points": 2,
+    "hit_dice": "1d4",
+    "speed": "20 ft, climb 20 ft",
+    "abilities": {
+     "str": 2,
+     "dex": 11,
+     "con": 10,
+     "int": 1,
+     "wis": 8,
+     "cha": 3
+    },
+    "challenge": "0",
+    "attacks": "Bite +0, 1 piercing",
+    "traits": "none"
+   },
+   "differs": "A sign: a row on a wall means a live flue behind it.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Vent-adder",
+   "tier": "II",
+   "size": "Tiny",
+   "fights": true,
+   "footing": "SRD 5.1: Poisonous snake",
+   "block": {
+    "armour_class": 13,
+    "hit_points": 2,
+    "hit_dice": "1d4",
+    "speed": "30 ft, swim 30 ft",
+    "abilities": {
+     "str": 2,
+     "dex": 16,
+     "con": 11,
+     "int": 1,
+     "wis": 10,
+     "cha": 3
+    },
+    "challenge": "1/8",
+    "attacks": "Bite +5, 1 piercing and 2d4 poison (Constitution save DC 10 for half)",
+    "traits": "none"
+   },
+   "differs": "A wintering knot of a hundred is the swarm of poisonous snakes.",
+   "counter": "Do not put a hand in a warm crack.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Tar-toad",
+   "tier": "I, friend",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "SRD 5.1: Frog",
+   "block": {
+    "armour_class": 11,
+    "hit_points": 1,
+    "hit_dice": "1d4-1",
+    "speed": "20 ft, swim 20 ft",
+    "abilities": {
+     "str": 1,
+     "dex": 13,
+     "con": 8,
+     "int": 1,
+     "wis": 8,
+     "cha": 3
+    },
+    "challenge": "0",
+    "attacks": "None",
+    "traits": "none"
+   },
+   "differs": "It does not fight. It eats bloodwicks.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Flood-back",
+   "tier": "I",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Giant crab",
+   "block": {
+    "armour_class": 15,
+    "hit_points": 13,
+    "hit_dice": "3d8",
+    "speed": "30 ft, swim 30 ft",
+    "abilities": {
+     "str": 13,
+     "dex": 15,
+     "con": 11,
+     "int": 1,
+     "wis": 9,
+     "cha": 3
+    },
+    "challenge": "1/8",
+    "attacks": "Claw +3, 1d6+1 bludgeoning",
+    "traits": "none"
+   },
+   "differs": "It has no claws and no attack: only the shell's Armour Class.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Dune-thread",
+   "tier": "II",
+   "size": "Tiny",
+   "fights": true,
+   "footing": "SRD 5.1: Poisonous snake",
+   "block": {
+    "armour_class": 13,
+    "hit_points": 2,
+    "hit_dice": "1d4",
+    "speed": "30 ft, swim 30 ft",
+    "abilities": {
+     "str": 2,
+     "dex": 16,
+     "con": 11,
+     "int": 1,
+     "wis": 10,
+     "cha": 3
+    },
+    "challenge": "1/8",
+    "attacks": "Bite +5, 1 piercing and 2d4 poison (Constitution save DC 10 for half)",
+    "traits": "none"
+   },
+   "differs": "A finger-thin viper.",
+   "counter": "Boots, and a stick ahead of you in the fields.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Pan-terrapin",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "It does not fight.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Barrow-snake",
+   "tier": "I, friend",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: where it lies the Unnamed are not.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Thawfrog",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "SRD 5.1: Frog",
+   "block": {
+    "armour_class": 11,
+    "hit_points": 1,
+    "hit_dice": "1d4-1",
+    "speed": "20 ft, swim 20 ft",
+    "abilities": {
+     "str": 1,
+     "dex": 13,
+     "con": 8,
+     "int": 1,
+     "wis": 8,
+     "cha": 3
+    },
+    "challenge": "0",
+    "attacks": "None",
+    "traits": "none"
+   },
+   "differs": "It does not fight.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Clamp-newt",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": true,
+   "footing": "SRD 5.1: Lizard",
+   "block": {
+    "armour_class": 10,
+    "hit_points": 2,
+    "hit_dice": "1d4",
+    "speed": "20 ft, climb 20 ft",
+    "abilities": {
+     "str": 2,
+     "dex": 11,
+     "con": 10,
+     "int": 1,
+     "wis": 8,
+     "cha": 3
+    },
+    "challenge": "0",
+    "attacks": "Bite +0, 1 piercing",
+    "traits": "none"
+   },
+   "differs": "Its skin blisters the mouth of anything that eats one.",
+   "counter": "Do not eat it.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Sluice-pike",
+   "tier": "II at the water's edge",
+   "size": "Small",
+   "fights": true,
+   "footing": "SRD 5.1: Reef shark",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 22,
+    "hit_dice": "4d8+4",
+    "speed": "swim 40 ft",
+    "abilities": {
+     "str": 14,
+     "dex": 13,
+     "con": 13,
+     "int": 1,
+     "wis": 10,
+     "cha": 4
+    },
+    "challenge": "1/2",
+    "attacks": "Bite +4, 1d8+2 piercing",
+    "traits": "Pack tactics"
+   },
+   "differs": "Half the shark's hit points. It strikes only what breaks the surface in front of it.",
+   "counter": "Do not wash or draw water at a sluice.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Glass-pike",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": true,
+   "footing": "SRD 5.1: Quipper",
+   "block": {
+    "armour_class": 13,
+    "hit_points": 1,
+    "hit_dice": "1d4-1",
+    "speed": "swim 40 ft",
+    "abilities": {
+     "str": 2,
+     "dex": 16,
+     "con": 9,
+     "int": 1,
+     "wis": 7,
+     "cha": 2
+    },
+    "challenge": "0",
+    "attacks": "Bite +5, 1 piercing",
+    "traits": "Blood frenzy"
+   },
+   "differs": "It does not attack people.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Ribfish",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: where they will not go, the hulk-conger is.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Warmshoal",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: it packs under a slag-iron stove.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Chainsucker",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: it leaves a chain the night before it parts.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Mudsleeper",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "It does not fight.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Canal-whisker",
+   "tier": "II at the steps",
+   "size": "Large",
+   "fights": true,
+   "footing": "SRD 5.1: Giant toad",
+   "block": {
+    "armour_class": 11,
+    "hit_points": 39,
+    "hit_dice": "6d10+6",
+    "speed": "20 ft, swim 40 ft",
+    "abilities": {
+     "str": 15,
+     "dex": 13,
+     "con": 13,
+     "int": 2,
+     "wis": 10,
+     "cha": 3
+    },
+    "challenge": "1",
+    "attacks": "Bite +4, 1d10+2 piercing and 1d10 poison, and the bitten is grappled (escape DC 13); swallow",
+    "traits": "none"
+   },
+   "differs": "It swims at 40 feet and does not leave the water. It lies open-mouthed under the water-steps and swallows as the toad does.",
+   "counter": "Probe the steps with a pole.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "The Wendle run",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "It stopped coming in the Sour Years.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Furrow-carp",
+   "tier": "I",
+   "size": "Small",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: a line of tails is a wall you can walk.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Blindling",
+   "tier": "I, friend",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: it scatters at a footfall. The listeners' alarm.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Glimfly",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: it comes only to cold light, and hangs where you stood.",
+   "counter": "Do not raise cold light where you mean to hide.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Lychfly",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: the fly of the unburied.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Fogmidge",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A camp among them gets no hit dice back from a short rest.",
+   "counter": "Peat smoke, tar-toad milk and wind.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Stove-cricket",
+   "tier": "I, friend",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: it sings only on warm iron.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Bell-wasp",
+   "tier": "I (II on a ladder)",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Swarm of insects",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 22,
+    "hit_dice": "5d8",
+    "speed": "20 ft, climb 20 ft",
+    "abilities": {
+     "str": 3,
+     "dex": 13,
+     "con": 10,
+     "int": 1,
+     "wis": 7,
+     "cha": 1
+    },
+    "challenge": "1/2",
+    "attacks": "Bites +3, 4d4 piercing (2d4 at half hit points)",
+    "traits": "Swarm"
+   },
+   "differs": "Wasps. Stung on a ladder, a Dexterity save (DC 10) or fall.",
+   "counter": "Smoke the bell first.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Teal-weevil",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A jar of them gives dim light for 5 feet, and is a jar of what eats corpse-caps.",
+   "counter": "Keep the jar shut.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Felt-louse",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A week of it: no hit dice back from short rests until the bedding is smoked and the coat boiled.",
+   "counter": "Smoke the bedding. Boil the coat.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Mere-strider",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign the stake-hands read for the set of the water.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Stinkwing",
+   "tier": "I (II to the weak)",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "The canal sweats: a Constitution save (DC 11) after a night among them, or poisoned for a day.",
+   "counter": "Sleep on the roof, in a wind.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Tinderbore",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "It does not fight. Wood it has worked takes fire from a spark.",
+   "counter": "The deadwood drummer.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Black-honey bee",
+   "tier": "I, friend",
+   "size": "Medium",
+   "fights": true,
+   "footing": "SRD 5.1: Swarm of insects",
+   "block": {
+    "armour_class": 12,
+    "hit_points": 22,
+    "hit_dice": "5d8",
+    "speed": "20 ft, climb 20 ft",
+    "abilities": {
+     "str": 3,
+     "dex": 13,
+     "con": 10,
+     "int": 1,
+     "wis": 7,
+     "cha": 1
+    },
+    "challenge": "1/2",
+    "attacks": "Bites +3, 4d4 piercing (2d4 at half hit points)",
+    "traits": "Swarm"
+   },
+   "differs": "Only if the hive is robbed.",
+   "counter": "Smoke.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Ash-spinner",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: its ash-filled web tells how long a door has been shut.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Moth-hawk",
+   "tier": "I, friend",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "It thins the moths at dusk.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Stoveworm",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "It bores toward warmth: a stove-ship rots from the stove outward.",
+   "counter": "Pitch, and a look under the galley every thaw.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Cinder-ant",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "Its bite burns for a day: 1 fire damage and disadvantage on tests with that hand.",
+   "counter": "A shovel, not a hand.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Barrow-blue",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A butterfly. It does nothing.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Rime-flea",
+   "tier": "I",
+   "size": "Tiny",
+   "fights": false,
+   "footing": "None. It is a sign or a hazard, not a fight.",
+   "block": null,
+   "differs": "A sign: it blackens rotten snow that will not bear a sledge.",
+   "counter": "None needed.",
+   "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  }
+ ],
+ "bands": [
+  {
+   "name": "The Charter's Heirs",
+   "zones": [
+    "z1"
+   ],
+   "strength": "About fourteen, with two ponies.",
+   "the_data_says": "Guards led by a bandit captain.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Bandit captain",
+     "armour_class": 15,
+     "hit_points": 65,
+     "attacks": "Three attacks: two with a scimitar +5, 1d6+3 slashing, one with a dagger +5, 1d4+3 piercing",
+     "traits": "Parry: +2 Armour Class against one melee attack, as a reaction",
+     "challenge": "2"
+    },
+    {
+     "footing": "SRD 5.1: Guard",
+     "armour_class": 16,
+     "hit_points": 11,
+     "attacks": "Spear +3, 1d6+1 piercing (1d8+1 in two hands)",
+     "traits": "none",
+     "challenge": "1/8"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  },
+  {
+   "name": "The Dumb Company",
+   "zones": [
+    "z2"
+   ],
+   "strength": "About nine.",
+   "the_data_says": "Commoners with tools, led by a thug.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Commoner",
+     "armour_class": 10,
+     "hit_points": 4,
+     "attacks": "Club +2, 1d4 bludgeoning",
+     "traits": "none",
+     "challenge": "0"
+    },
+    {
+     "footing": "SRD 5.1: Thug",
+     "armour_class": 11,
+     "hit_points": 32,
+     "attacks": "Two attacks with a mace +4, 1d6+2 bludgeoning",
+     "traits": "Pack tactics",
+     "challenge": "1/2"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  },
+  {
+   "name": "The Crooked Line",
+   "zones": [
+    "z4"
+   ],
+   "strength": "About eleven, in four punts.",
+   "the_data_says": "Scouts, with a spy at their head.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Scout",
+     "armour_class": 13,
+     "hit_points": 16,
+     "attacks": "Two attacks: shortsword +4, 1d6+2 piercing, or longbow +4, 1d8+2 piercing",
+     "traits": "Keen hearing and sight",
+     "challenge": "1/2"
+    },
+    {
+     "footing": "SRD 5.1: Spy",
+     "armour_class": 12,
+     "hit_points": 27,
+     "attacks": "Two attacks with a shortsword +4, 1d6+2 piercing",
+     "traits": "Cunning action; sneak attack 2d6",
+     "challenge": "1"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  },
+  {
+   "name": "The Unhired",
+   "zones": [
+    "z5"
+   ],
+   "strength": "About sixteen.",
+   "the_data_says": "Guards, with a veteran leading.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Guard",
+     "armour_class": 16,
+     "hit_points": 11,
+     "attacks": "Spear +3, 1d6+1 piercing (1d8+1 in two hands)",
+     "traits": "none",
+     "challenge": "1/8"
+    },
+    {
+     "footing": "SRD 5.1: Veteran",
+     "armour_class": 17,
+     "hit_points": 58,
+     "attacks": "Two attacks with a longsword +5, 1d8+3 slashing, and one with a shortsword +5, 1d6+3 piercing",
+     "traits": "none",
+     "challenge": "3"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  },
+  {
+   "name": "The Quay Children",
+   "zones": [
+    "z6"
+   ],
+   "strength": "About twenty. The number is never the same two weeks running.",
+   "the_data_says": "Commoners in number. They are not there to be fought.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Commoner",
+     "armour_class": 10,
+     "hit_points": 4,
+     "attacks": "Club +2, 1d4 bludgeoning",
+     "traits": "none",
+     "challenge": "0"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  },
+  {
+   "name": "The Sledge-men",
+   "zones": [
+    "z7",
+    "z14"
+   ],
+   "strength": "About eight men and two sledges.",
+   "the_data_says": "Scouts, with a veteran.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Scout",
+     "armour_class": 13,
+     "hit_points": 16,
+     "attacks": "Two attacks: shortsword +4, 1d6+2 piercing, or longbow +4, 1d8+2 piercing",
+     "traits": "Keen hearing and sight",
+     "challenge": "1/2"
+    },
+    {
+     "footing": "SRD 5.1: Veteran",
+     "armour_class": 17,
+     "hit_points": 58,
+     "attacks": "Two attacks with a longsword +5, 1d8+3 slashing, and one with a shortsword +5, 1d6+3 piercing",
+     "traits": "none",
+     "challenge": "3"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  },
+  {
+   "name": "The Quiet Hands",
+   "zones": [
+    "z8a"
+   ],
+   "strength": "About twelve on a job. Half the Limewalks will lie for them.",
+   "the_data_says": "Thugs, with a spy leading.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Thug",
+     "armour_class": 11,
+     "hit_points": 32,
+     "attacks": "Two attacks with a mace +4, 1d6+2 bludgeoning",
+     "traits": "Pack tactics",
+     "challenge": "1/2"
+    },
+    {
+     "footing": "SRD 5.1: Spy",
+     "armour_class": 12,
+     "hit_points": 27,
+     "attacks": "Two attacks with a shortsword +4, 1d6+2 piercing",
+     "traits": "Cunning action; sneak attack 2d6",
+     "challenge": "1"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  },
+  {
+   "name": "The Gleaners",
+   "zones": [
+    "z8b"
+   ],
+   "strength": "About thirty in a Hunger, six between.",
+   "the_data_says": "Commoners in number, with a priest's steadiness in the man who leads them and no spells.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Commoner",
+     "armour_class": 10,
+     "hit_points": 4,
+     "attacks": "Club +2, 1d4 bludgeoning",
+     "traits": "none",
+     "challenge": "0"
+    },
+    {
+     "footing": "SRD 5.1: Priest",
+     "armour_class": 13,
+     "hit_points": 27,
+     "attacks": "Mace +2, 1d6 bludgeoning",
+     "traits": "The open rules' spells are taken out",
+     "challenge": "2"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  },
+  {
+   "name": "The Low Water men",
+   "zones": [
+    "z8c"
+   ],
+   "strength": "About ten to a gate, on four gates.",
+   "the_data_says": "Bandits with a noble's manners at the top.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Bandit",
+     "armour_class": 12,
+     "hit_points": 11,
+     "attacks": "Scimitar +3, 1d6+1 slashing; light crossbow +3, 1d8+1 piercing",
+     "traits": "none",
+     "challenge": "1/8"
+    },
+    {
+     "footing": "SRD 5.1: Noble",
+     "armour_class": 15,
+     "hit_points": 9,
+     "attacks": "Rapier +3, 1d8+1 piercing",
+     "traits": "Parry",
+     "challenge": "1/8"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  },
+  {
+   "name": "The Proctors",
+   "zones": [
+    "z8d"
+   ],
+   "strength": "About twenty.",
+   "the_data_says": "Guards, with a spy leading.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Guard",
+     "armour_class": 16,
+     "hit_points": 11,
+     "attacks": "Spear +3, 1d6+1 piercing (1d8+1 in two hands)",
+     "traits": "none",
+     "challenge": "1/8"
+    },
+    {
+     "footing": "SRD 5.1: Spy",
+     "armour_class": 12,
+     "hit_points": 27,
+     "attacks": "Two attacks with a shortsword +4, 1d6+2 piercing",
+     "traits": "Cunning action; sneak attack 2d6",
+     "challenge": "1"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  },
+  {
+   "name": "The False Cradle",
+   "zones": [
+    "z9"
+   ],
+   "strength": "About seventeen, of four generations.",
+   "the_data_says": "Bandits. The grandmother is a commoner with one bought wind-knot and no craft of her own.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Commoner",
+     "armour_class": 10,
+     "hit_points": 4,
+     "attacks": "Club +2, 1d4 bludgeoning",
+     "traits": "none",
+     "challenge": "0"
+    },
+    {
+     "footing": "SRD 5.1: Bandit",
+     "armour_class": 12,
+     "hit_points": 11,
+     "attacks": "Scimitar +3, 1d6+1 slashing; light crossbow +3, 1d8+1 piercing",
+     "traits": "none",
+     "challenge": "1/8"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  },
+  {
+   "name": "The Oil-men",
+   "zones": [
+    "z9",
+    "z8m"
+   ],
+   "strength": "About seven, with one six-oared boat.",
+   "the_data_says": "Scouts, with a veteran.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Scout",
+     "armour_class": 13,
+     "hit_points": 16,
+     "attacks": "Two attacks: shortsword +4, 1d6+2 piercing, or longbow +4, 1d8+2 piercing",
+     "traits": "Keen hearing and sight",
+     "challenge": "1/2"
+    },
+    {
+     "footing": "SRD 5.1: Veteran",
+     "armour_class": 17,
+     "hit_points": 58,
+     "attacks": "Two attacks with a longsword +5, 1d8+3 slashing, and one with a shortsword +5, 1d6+3 piercing",
+     "traits": "none",
+     "challenge": "3"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  },
+  {
+   "name": "The Dodgers",
+   "zones": [
+    "z12"
+   ],
+   "strength": "About nine, and six mules.",
+   "the_data_says": "Bandits, with a scout's eye in both leaders.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Bandit",
+     "armour_class": 12,
+     "hit_points": 11,
+     "attacks": "Scimitar +3, 1d6+1 slashing; light crossbow +3, 1d8+1 piercing",
+     "traits": "none",
+     "challenge": "1/8"
+    },
+    {
+     "footing": "SRD 5.1: Scout",
+     "armour_class": 13,
+     "hit_points": 16,
+     "attacks": "Two attacks: shortsword +4, 1d6+2 piercing, or longbow +4, 1d8+2 piercing",
+     "traits": "Keen hearing and sight",
+     "challenge": "1/2"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  },
+  {
+   "name": "The Debt's Hands",
+   "zones": [
+    "z5",
+    "z6"
+   ],
+   "strength": "About six. They were twenty.",
+   "the_data_says": "Acolytes with no spells, and a priest whose one small craft is kindle.",
+   "blocks": [
+    {
+     "footing": "SRD 5.1: Acolyte",
+     "armour_class": 10,
+     "hit_points": 9,
+     "attacks": "Club +2, 1d4 bludgeoning",
+     "traits": "The open rules' spells are taken out",
+     "challenge": "1/4"
+    },
+    {
+     "footing": "SRD 5.1: Priest",
+     "armour_class": 13,
+     "hit_points": 27,
+     "attacks": "Mace +2, 1d6 bludgeoning",
+     "traits": "The open rules' spells are taken out",
+     "challenge": "2"
+    }
+   ],
+   "people": "They are people: they have morale, names and dependants. They yield, bargain, run and come back with friends (lore). A band that loses its leader or half its number makes a Wisdom save (DC 12) or breaks."
+  }
+ ]
+}

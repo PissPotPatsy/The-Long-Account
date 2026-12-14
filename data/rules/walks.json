@@ -1,0 +1,640 @@
+{
+ "made": "tools/gen_rules.js",
+ "status": "New, not ruled on. The sixteen walks, their cards, knacks and flaws are the lore's (godot-people.md, the-round-and-the-long-account.md). The lore says there are no classes; the owner asked for the open rules, so each walk stands on one of five ways of fighting, each an open-rules class with its spells taken out. Levels one to five are written. The balance is untried.",
+ "everyone": "Everyone is human (O1): the open rules' human, one more in every ability. Abilities by the open rules' standard set: 15, 14, 13, 12, 10, 8.",
+ "ways": {
+  "drilled": {
+   "name": "Drilled",
+   "footing": "SRD 5.1 Fighter",
+   "hit_die": "d10",
+   "saves": [
+    "Strength",
+    "Constitution"
+   ],
+   "armour": "all armour and shields",
+   "weapons": "simple and martial",
+   "levels": {
+    "1": [
+     "Fighting Style (a drill: the passage, the shield or the long weapon)",
+     "Second Wind, called Getting your breath"
+    ],
+    "2": [
+     "Action Surge, called The second effort"
+    ],
+    "3": [
+     "Champion: Improved Critical, called The practised blow"
+    ],
+    "4": [
+     "Ability Score Improvement"
+    ],
+    "5": [
+     "Extra Attack"
+    ]
+   }
+  },
+  "quick": {
+   "name": "Quick",
+   "footing": "SRD 5.1 Rogue",
+   "hit_die": "d8",
+   "saves": [
+    "Dexterity",
+    "Intelligence"
+   ],
+   "armour": "light armour",
+   "weapons": "simple weapons, hand crossbows, longswords, rapiers, shortswords",
+   "levels": {
+    "1": [
+     "Expertise in two skills",
+     "Sneak Attack 1d6, called The unwatched side",
+     "Thieves' Cant is taken out: the Watch's Signs or the hewers' hand can be learned instead"
+    ],
+    "2": [
+     "Cunning Action"
+    ],
+    "3": [
+     "Thief: Fast Hands, Second-Story Work",
+     "Sneak Attack 2d6"
+    ],
+    "4": [
+     "Ability Score Improvement"
+    ],
+    "5": [
+     "Uncanny Dodge",
+     "Sneak Attack 3d6"
+    ]
+   }
+  },
+  "strong": {
+   "name": "Strong-backed",
+   "footing": "SRD 5.1 Barbarian",
+   "hit_die": "d12",
+   "saves": [
+    "Strength",
+    "Constitution"
+   ],
+   "armour": "light and medium armour, shields",
+   "weapons": "simple and martial",
+   "levels": {
+    "1": [
+     "Rage, called Putting your back into it: twice between long rests, the open rules' bonuses and resistances, and nothing uncanny about it",
+     "Unarmored Defense, called Hard to kill"
+    ],
+    "2": [
+     "Reckless Attack, called The heavy blow",
+     "Danger Sense"
+    ],
+    "3": [
+     "Berserker: Frenzy, with its level of exhaustion kept"
+    ],
+    "4": [
+     "Ability Score Improvement"
+    ],
+    "5": [
+     "Extra Attack",
+     "Fast Movement"
+    ]
+   }
+  },
+  "roadwise": {
+   "name": "Road-wise",
+   "footing": "SRD 5.1 Ranger, with its spells taken out",
+   "hit_die": "d10",
+   "saves": [
+    "Strength",
+    "Dexterity"
+   ],
+   "armour": "light and medium armour, shields",
+   "weapons": "simple and martial",
+   "levels": {
+    "1": [
+     "Favored Enemy, called What you know the ways of: one kind of beast from the bestiary",
+     "Natural Explorer, called Your own ground: one country of the world"
+    ],
+    "2": [
+     "Fighting Style. No spells: in their place, one more country as your own ground"
+    ],
+    "3": [
+     "Hunter: Colossus Slayer, Giant Killer or Horde Breaker. Primeval Awareness is taken out: in its place, read the signs of your known beast without a test"
+    ],
+    "4": [
+     "Ability Score Improvement"
+    ],
+    "5": [
+     "Extra Attack"
+    ]
+   }
+  },
+  "steadying": {
+   "name": "Steadying",
+   "footing": "SRD 5.1 Bard, with its spells taken out",
+   "hit_die": "d8",
+   "saves": [
+    "Dexterity",
+    "Charisma"
+   ],
+   "armour": "light armour",
+   "weapons": "simple weapons, hand crossbows, longswords, rapiers, shortswords",
+   "levels": {
+    "1": [
+     "Bardic Inspiration (d6), called A steady word: it is a word, a hand on a shoulder or a count, and no craft. No spells: in their place the walk's own working, and a third skill"
+    ],
+    "2": [
+     "Jack of All Trades",
+     "Song of Rest (d6), called Keeping the fire: needs a fire"
+    ],
+    "3": [
+     "Expertise in two skills",
+     "College of Lore: Cutting Words, called The right word at the wrong moment, and three more skills"
+    ],
+    "4": [
+     "Ability Score Improvement"
+    ],
+    "5": [
+     "A steady word becomes a d8",
+     "Font of Inspiration"
+    ]
+   }
+  }
+ },
+ "walks": [
+  {
+   "name": "Watch Deserter",
+   "way": "drilled",
+   "card": "You held the Causeway tower until you didn't. The sword is the one you were issued.",
+   "knack": {
+    "name": "Drilled",
+    "lore": "cheaper blocks",
+    "rule": "The Protection drill costs no reaction once each round."
+   },
+   "flaw": {
+    "name": "Old wound",
+    "lore": "a spear-thrust under the left arm that closed wrong",
+    "rule": "Hit point maximum is lower by 1 for each level."
+   },
+   "kit": [
+    "lore-1",
+    "lore-4",
+    "lore-5",
+    "lore-12",
+    "lore-12"
+   ],
+   "working": [],
+   "skills": [
+    "Athletics",
+    "Perception"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Cinder Factor",
+   "way": "roadwise",
+   "card": "A road carrier. You have walked every embankment of the Blackfen with a load on your back.",
+   "knack": {
+    "name": "Packhorse",
+    "lore": "26 kg; a full pack clatters less",
+    "rule": "Carrying capacity counts Strength as 4 higher, and a full pack gives no disadvantage on Stealth."
+   },
+   "flaw": {
+    "name": "Bad knees",
+    "lore": "they can walk all day and cannot run",
+    "rule": "Speed 25 feet, and the Dash action adds only 15."
+   },
+   "kit": [
+    "lore-2",
+    "lore-5",
+    "lore-12",
+    "lore-12"
+   ],
+   "working": [],
+   "skills": [
+    "Survival",
+    "Insight"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Chapel Cleaner",
+   "way": "quick",
+   "card": "You swept a chapel floor for twenty years and know where everything is kept.",
+   "knack": {
+    "name": "Quiet hands",
+    "lore": "searches a third faster; quieter steps",
+    "rule": "Expertise must be in Investigation and Stealth. A search takes two thirds of the time."
+   },
+   "flaw": {
+    "name": "Untrained",
+    "lore": "attacks cost a third more and wear a weapon twice as fast",
+    "rule": "Proficient with no weapon but the cudgel, the staff and the knife until third level. A weapon in these hands wears twice as fast."
+   },
+   "kit": [
+    "lore-4",
+    "lore-5",
+    "lore-12",
+    "lore-12",
+    "lore-12",
+    "lore-12"
+   ],
+   "working": [],
+   "skills": [
+    "Investigation",
+    "Stealth",
+    "Religion"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Peat-cutter",
+   "way": "strong",
+   "card": "Your arms were made by the fen. The axe was for roots; it serves for other things.",
+   "knack": {
+    "name": "Strong back",
+    "lore": "23 kg; heavy strikes harder",
+    "rule": "Carrying capacity counts Strength as 2 higher. The heavy blow adds 1 to its damage."
+   },
+   "flaw": {
+    "name": "Winded",
+    "lore": "the cutters' chest: short of breath after any long effort and slow to get it back",
+    "rule": "One hit die fewer comes back from every long rest, to a least of one."
+   },
+   "kit": [
+    "lore-3",
+    "lore-5",
+    "lore-12"
+   ],
+   "working": [],
+   "skills": [
+    "Athletics",
+    "Nature"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Gutter-kin",
+   "way": "quick",
+   "card": "You grew up under the Roofed Mile taking what wasn't watched. The sword was someone else's.",
+   "knack": {
+    "name": "Soft-footed",
+    "lore": "steps carry a third less; a little further sight",
+    "rule": "Expertise must include Stealth. Steps are heard at two thirds the distance."
+   },
+   "flaw": {
+    "name": "Frail",
+    "lore": "wounds bleed half again as long",
+    "rule": "Hit die d6. A death saving throw of 5 or less counts as two failures."
+   },
+   "kit": [
+    "lore-1",
+    "lore-5",
+    "lore-12",
+    "lore-12"
+   ],
+   "working": [],
+   "skills": [
+    "Stealth",
+    "Sleight of Hand",
+    "Perception"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Hedge-priest",
+   "way": "steadying",
+   "card": "No chapel will have you, so the road is your chapel. You keep the light lit.",
+   "knack": {
+    "name": "Steady",
+    "lore": "steadier under blows; breath back a quarter faster",
+    "rule": "Advantage on saves against being frightened, and so has anyone within 10 feet who can see the priest's light."
+   },
+   "flaw": {
+    "name": "Sworn hands",
+    "lore": "no heavy blows",
+    "rule": "Uses no weapon with the heavy or two-handed property, and never strikes a person who has yielded."
+   },
+   "kit": [
+    "lore-4",
+    "lore-5",
+    "lore-12",
+    "lore-12",
+    "lore-12"
+   ],
+   "working": [
+    "The ward",
+    "The naming"
+   ],
+   "skills": [
+    "Religion",
+    "Persuasion",
+    "Medicine"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Fen Healer",
+   "way": "steadying",
+   "card": "You have closed more wounds than you have made. You see poorly in the dark, and know it.",
+   "knack": {
+    "name": "Deft",
+    "lore": "bandaging twice as fast, healing twice as much",
+    "rule": "A healer's roll is used as a bonus action. A person the healer tends at a rest adds the healer's Wisdom modifier to each hit die spent."
+   },
+   "flaw": {
+    "name": "Night-blind",
+    "lore": "a hunger sign, mended by liver, eggs and greens nobody has",
+    "rule": "Dim light is darkness to the healer."
+   },
+   "kit": [
+    "lore-2",
+    "lore-5",
+    "lore-12",
+    "lore-12",
+    "lore-12",
+    "lore-12",
+    "lore-12"
+   ],
+   "working": [
+    "Staunch"
+   ],
+   "skills": [
+    "Medicine",
+    "Nature",
+    "Insight"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Causeway Carter",
+   "way": "strong",
+   "card": "Carts and oxen, and a cart-axe for the things that come out of the reeds. One ear went to a squall.",
+   "knack": {
+    "name": "Hardy",
+    "lore": "hard to kill; wounds bleed a quarter less long",
+    "rule": "One more hit point for each level."
+   },
+   "flaw": {
+    "name": "One good ear",
+    "lore": "an ember the size of a thumbnail went into the left ear",
+    "rule": "Disadvantage on tests that turn on hearing. The Calls do not reach the carter beyond 30 feet."
+   },
+   "kit": [
+    "lore-3",
+    "lore-4",
+    "lore-8",
+    "lore-5",
+    "lore-12",
+    "lore-12"
+   ],
+   "working": [],
+   "skills": [
+    "Animal Handling",
+    "Athletics"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Plate-reaver, turned",
+   "way": "quick",
+   "card": "You stripped stoves out of dead houses for a quay licence, and stopped.",
+   "knack": {
+    "name": "Knows the weight",
+    "lore": "strips a stove in half the time; knows what is worth the weight",
+    "rule": "Expertise must include smith's tools. Salvage takes half the time, and the worth of any thing is known at a look."
+   },
+   "flaw": {
+    "name": "A known face",
+    "lore": "Wexhaven's people and the Greys start hostile",
+    "rule": "Charisma tests with Wexhaven's people and the Greys are made at disadvantage until a promise to them is kept."
+   },
+   "kit": [
+    "w-quay-shortsword",
+    "k-quay-crowbar",
+    "k-quay-smith",
+    "k-quay-torch"
+   ],
+   "working": [],
+   "skills": [
+    "Investigation",
+    "Athletics",
+    "Deception"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Lazaret keeper",
+   "way": "steadying",
+   "card": "You kept the sick on the Rocks for the Forty, and were seldom relieved.",
+   "knack": {
+    "name": "Reads lungs",
+    "lore": "the company sees exposure as numbers",
+    "rule": "Knows the stage of anyone's ash-lung at a glance, and how long a place's air can be borne."
+   },
+   "flaw": {
+    "name": "Will not leave the sick",
+    "lore": "refuses an order to abandon one",
+    "rule": "Cannot be made to leave a living person who cannot walk. No joint act that leaves one behind can include the keeper."
+   },
+   "kit": [
+    "k-quay-healer",
+    "k-quay-hooded",
+    "w-quay-quarterstaff",
+    "g-quay-mask"
+   ],
+   "working": [],
+   "skills": [
+    "Medicine",
+    "Insight",
+    "Persuasion"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Tallier's clerk",
+   "way": "steadying",
+   "card": "You kept a counting-house's books, and know what a seal is worth.",
+   "knack": {
+    "name": "Reads any paper",
+    "lore": "spots a forged seal",
+    "rule": "Reads every hand and tongue of the Round's papers. A forged seal is known without a test."
+   },
+   "flaw": {
+    "name": "A weak back",
+    "lore": "carries 4 kg less",
+    "rule": "Carrying capacity counts Strength as 2 lower."
+   },
+   "kit": [
+    "k-quay-callig",
+    "k-quay-wax",
+    "w-quay-dagger",
+    "t-quay-signet"
+   ],
+   "working": [
+    "The bound word"
+   ],
+   "skills": [
+    "Investigation",
+    "History",
+    "Insight"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Runaway oil-bond",
+   "way": "roadwise",
+   "card": "Seven years at the try-pots, with keep charged against them. You left.",
+   "knack": {
+    "name": "A boat's hand",
+    "lore": "rows, swims, never fouls a line",
+    "rule": "Swims at walking speed. Advantage on every test with a rope, an oar or a line. Own ground: the coast and the sea."
+   },
+   "flaw": {
+    "name": "Still owned",
+    "lore": "Skerry boats will demand them back",
+    "rule": "Any Skerry boat-master who learns of the bond claims it. It is a debt in the Account until it is bought out."
+   },
+   "kit": [
+    "w-skerry-javelin",
+    "w-skerry-dagger",
+    "k-skerry-rope",
+    "g-skerry-oilcape"
+   ],
+   "working": [
+    "Wind-knot"
+   ],
+   "skills": [
+    "Athletics",
+    "Survival"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Post-carver of the Weald",
+   "way": "roadwise",
+   "card": "You cut names into oak for a steading, oldest at the bottom.",
+   "knack": {
+    "name": "Reads timber",
+    "lore": "sees a collapse coming early; carves a name in a minute",
+    "rule": "Knows a beam, a roof or a tree that is about to go, a round before it goes. Own ground: forest."
+   },
+   "flaw": {
+    "name": "Will not burn the unnamed",
+    "lore": "will not burn a body that has not been named",
+    "rule": "Will take no part in burning a body that has no name. Liming is allowed."
+   },
+   "kit": [
+    "w-weald-handaxe",
+    "k-weald-carver",
+    "w-weald-shortbow",
+    "k-weald-arrows"
+   ],
+   "working": [],
+   "skills": [
+    "Nature",
+    "Survival",
+    "Perception"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Hewer's grandchild",
+   "way": "drilled",
+   "card": "Your grandmother's Lodge is gone. Her hands are in yours, and so is her chest.",
+   "knack": {
+    "name": "Hewers' hand",
+    "lore": "full hewers' hand, including with hewers the company meets; reads bad air",
+    "rule": "Speaks the hewers' hand. Knows bad air before it harms."
+   },
+   "flaw": {
+    "name": "The cough has started",
+    "lore": "the cough has already started",
+    "rule": "Begins at the first stage of ash-lung."
+   },
+   "kit": [
+    "w-halsing-warpick",
+    "k-halsing-lamp",
+    "k-halsing-pick",
+    "g-halsing-mask"
+   ],
+   "working": [
+    "Cold light"
+   ],
+   "skills": [
+    "Athletics",
+    "Perception"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "King's-ship deserter",
+   "way": "drilled",
+   "card": "You were born aboard a ship that takes the King's toll. You went over the side.",
+   "knack": {
+    "name": "Ship-handler",
+    "lore": "handles the Small Mercy in weather: sea legs cost less",
+    "rule": "A sea leg with the deserter at the helm takes a day less in bad weather."
+   },
+   "flaw": {
+    "name": "The Unpaid hang deserters",
+    "lore": "the Unpaid hang deserters",
+    "rule": "Any meeting with the Unpaid begins hostile, and cannot be talked down while the deserter is in sight."
+   },
+   "kit": [
+    "w-wrack-scimitar",
+    "a-wrack-leather",
+    "k-wrack-navig",
+    "k-wrack-rope"
+   ],
+   "working": [],
+   "skills": [
+    "Athletics",
+    "Acrobatics"
+   ],
+   "source": "lore"
+  },
+  {
+   "name": "Register novice of Qesh",
+   "way": "steadying",
+   "card": "You measured noon through smoked glass on every clear day, and wrote down what you saw.",
+   "knack": {
+    "name": "Measures light",
+    "lore": "reads tomorrow's weather half a day early",
+    "rule": "Knows the next day's weather at noon. Knows a light's reach and what can see it."
+   },
+   "flaw": {
+    "name": "Night-blind",
+    "lore": "helpless without a lamp",
+    "rule": "Dim light is darkness to the novice."
+   },
+   "kit": [
+    "k-sephar-lamp",
+    "k-sephar-oil",
+    "w-sephar-quarterstaff",
+    "k-sephar-mirror"
+   ],
+   "working": [
+    "Kindle"
+   ],
+   "skills": [
+    "Nature",
+    "Religion",
+    "Investigation"
+   ],
+   "source": "lore"
+  }
+ ],
+ "the_novels_three": [
+  {
+   "who": "Rafe Sedley",
+   "way": "drilled",
+   "note": "The Watch's Front. Let it come and the Count are his own."
+  },
+  {
+   "who": "Merrick",
+   "way": "drilled",
+   "note": "The Second, with the bill. The cough is his flaw."
+  },
+  {
+   "who": "Edda",
+   "way": "strong",
+   "note": "The fence-maul and the oak stake. The Long Swing and Set are hers."
+  }
+ ]
+}

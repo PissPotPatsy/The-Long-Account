@@ -1,0 +1,126 @@
+{
+ "status": "The names, who uses them and what each is are the novel's (approved, O31). What each does in the open rules' terms is new, not ruled on. A joint act is learned by the people who will do it together, at a fire, from someone who knows it.",
+ "joint_acts": [
+  {
+   "name": "Front and Second",
+   "who": "two: one with a shield or a point in front, one with a long weapon behind",
+   "lore": "The Watch's two-rank drill: one holds with the point, one kills over his shoulder with the bill.",
+   "needs": "a passage or a wall",
+   "cost": "both turns",
+   "does": "The Front takes the Dodge action and every attack meant for the Second. The Second attacks over the shoulder with advantage, and a shield does not count against it.",
+   "taught": "the prologue, chapters 1 and 2",
+   "footing": "Dodge, Help and reach (SRD 5.1)"
+  },
+  {
+   "name": "Let it come",
+   "who": "one, with a pointed weapon",
+   "lore": "Point out, feet set, the enemy runs onto it. The passage rule in one move.",
+   "needs": "nothing; best in a passage",
+   "cost": "the turn",
+   "does": "The Ready action, set against a charge: the first creature to come within reach takes the attack with advantage, and a second damage die if it moved 20 feet to get there.",
+   "taught": "chapter 1",
+   "footing": "Ready (SRD 5.1)"
+  },
+  {
+   "name": "The Long Swing",
+   "who": "one, with a two-handed weapon",
+   "lore": "The stake-driver's blow: slow to start, breaks what it lands on.",
+   "needs": "room to swing: not in file behind another",
+   "cost": "this turn and the next",
+   "does": "Wind up this turn. Next turn the blow lands with double the weapon's dice, and a shield it hits is broken. A hit taken while winding up needs a Constitution save (DC 10 or half the damage) to keep the wind-up.",
+   "taught": "chapter 3",
+   "footing": "new, on the concentration save (SRD 5.1)"
+  },
+  {
+   "name": "Set",
+   "who": "one, with a stake, spear or pike",
+   "lore": "Butt on the ground, point up, and the charging thing does the rest.",
+   "needs": "firm ground",
+   "cost": "the turn",
+   "does": "Braced until the next turn. A creature that moves into reach runs onto the point: an attack with advantage that deals double dice against anything Large or larger.",
+   "taught": "named in chapter 14",
+   "footing": "Ready (SRD 5.1)"
+  },
+  {
+   "name": "The Calls",
+   "who": "one calls; all answer",
+   "lore": "Fog-calls: here, still, back.",
+   "needs": "a voice. Heard at 300 feet.",
+   "cost": "a bonus action",
+   "does": "Until the caller's next turn nobody in the party can be surprised, and each may move 10 feet toward the caller without drawing a blow.",
+   "taught": "heard in chapter 1, taught in 4",
+   "footing": "new"
+  },
+  {
+   "name": "Under water",
+   "who": "one with the cough",
+   "lore": "Coughing with his face in water so nothing hears.",
+   "needs": "water to the wrist",
+   "cost": "the turn",
+   "does": "The cough makes no sound this round.",
+   "taught": "chapter 6",
+   "footing": "new"
+  },
+  {
+   "name": "The Signs",
+   "who": "all who have learned them",
+   "lore": "The Watch's twelve hand signs; the listeners' cant. HOLD, GO, LOOK, BELOW, LOUD, IN THE PASSAGE, THRUST.",
+   "needs": "sight of each other",
+   "cost": "nothing",
+   "does": "Orders and joint acts can be called in silence. In a Dead Calm it is the only way to call one.",
+   "taught": "chapters 7, 24 and 26",
+   "footing": "new"
+  },
+  {
+   "name": "The Hang",
+   "who": "three: a shield-hand, a long weapon, a heavy weapon",
+   "lore": "Rafe drops his sword and hangs on the shield rim; bill to the throat; maul to the skull.",
+   "needs": "an enemy with a shield",
+   "cost": "all three turns, and the first gives up his weapon for the turn",
+   "does": "The first grapples the shield (contested Strength): if he wins it is down until his next turn. The second and third then attack with advantage, and the third's blow is a critical hit if it lands.",
+   "taught": "chapter 7",
+   "footing": "Grapple and Help (SRD 5.1)"
+  },
+  {
+   "name": "Floor and Roof",
+   "who": "two",
+   "lore": "In a low pipe or a trench: one takes what comes along the floor, one what comes over.",
+   "needs": "a pipe, a trench or a low place",
+   "cost": "both turns",
+   "does": "Neither can be flanked or attacked from above or below this round, and each has advantage against whatever comes by its own way.",
+   "taught": "chapter 12",
+   "footing": "new, on cover (SRD 5.1)"
+  },
+  {
+   "name": "The Crab",
+   "who": "two",
+   "lore": "Back to back in open ground, turning together.",
+   "needs": "open ground",
+   "cost": "both turns",
+   "does": "Neither can be attacked with advantage for being surrounded, and the pair moves together at half speed without drawing a blow.",
+   "taught": "chapter 16",
+   "footing": "new"
+  },
+  {
+   "name": "The bellows lure",
+   "who": "two",
+   "lore": "Two-person sound lure: her lever, his fist for HOLD, then the pommel.",
+   "needs": "something that makes a noise at a distance",
+   "cost": "both turns",
+   "does": "Whatever hunts by sound within 300 feet goes to the noise for a minute. The Signs are needed to time it.",
+   "taught": "chapter 24",
+   "footing": "new"
+  },
+  {
+   "name": "Ring the pillar",
+   "who": "one, with a shield",
+   "lore": "Breaks an ork pack for one breath. Costs the shield.",
+   "needs": "iron or stone that will ring, and a shield to strike it with",
+   "cost": "the turn and the shield",
+   "does": "Every ork within 60 feet looks to the way down and loses its next turn. The shield is split. It works once in a place.",
+   "taught": "chapter 27",
+   "footing": "new. Why they look to the stair is not said: that door stays shut."
+  }
+ ],
+ "formations": "The four formations (file, wall, wedge, ring) are in game/js/fight.js and are not repeated here."
+}

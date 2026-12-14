@@ -1,0 +1,22 @@
+# Rules (batch D)
+
+All of this is new work, not ruled on, standing on the open rules (SRD 5.1, see `NOTICE.md`). The world's own
+names, kinds, walks and drills are the lore's and the novel's.
+
+| File | What | Built by | Count |
+|---|---|---|---|
+| `walks.json`, `walks.md` | D1. Five ways of fighting (each an open-rules class with its spells taken out), and the lore's sixteen walks, each with its knack, flaw, kit and working. Levels 1 to 5. | `tools/gen_rules.js` | 5 and 16 |
+| `kinds.json`, `kinds.md`, from `kinds.src.txt` | D2. A rules block for every kind in the bestiary and every band. | `tools/gen_kinds.js` | 91 kinds (46 that fight), 14 bands |
+| `joint-acts.json`, `joint-acts.md` | D3. The novel's twelve named drills as joint acts. | `tools/gen_rules.js` | 12 |
+| `the-cold-and-the-dark.json`, `.md` | D4. Rest, cold, breath, light, noise and dread. | `tools/gen_rules.js` | |
+
+## What these decide (for the owner to rule on)
+
+- **Classes.** The lore says "there are no classes"; the owner asked for the open rules. So a person is a **walk** (the lore's background: a knack, a flaw, a kit) standing on one of five **ways of fighting**: Drilled (Fighter), Quick (Rogue), Strong-backed (Barbarian), Road-wise (Ranger without spells), Steadying (Bard without spells). No way has a spell. A walk starts with at most the workings the lore gives it.
+- **The count of kinds.** The plan said 94. The bestiary's own tally is 93. This batch writes 91 blocks: every kind the lore gives, less the two that repeat (the ork pack and the walking bloom of the wider world are the fen's own), and **what the orks fled has no block**, by design.
+- **Footings.** Each kind names one open-rules creature for its numbers only. It keeps the bestiary's look, ways and counter. Two changes matter: the Blind Quarry-Troll does not knit its wounds, and the Unnamed's touch takes a hit die (warmth), not Strength.
+- **Not checked.** The creature numbers were written from memory of the SRD 5.1 and have not been checked line by line. The weapon and armour tables have been.
+- **Cold** is the open rules' extreme cold, graded 0 to 4 against a cover of 0 to 3 from garments.
+- **Ash-lung** has five stages and never gets better.
+- **A wound that stays** lowers the hit point maximum by the person's level until a long rest with a healer's roll.
+- **Balance is untried.** Nothing here has been played beyond the Causeway test fight.
