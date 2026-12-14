@@ -285,3 +285,8 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   Dexterity, the passage rule, the party sheet's acts, the Hang) with its numbers in `data/slice/causeway-fight.json`.
   `node tools/play_fight.js` plays it 400 times: 394 won, none stuck. A test, not chapter 7's staging; the look waits on
   the owner. K2 (Kell Tor's floor plans) and Z8b were put off for it and come next.
+- 2026-12-14, 01:44, the owner on the Causeway scene: "The characters need way way more detail and the animations need a
+  serious overhaul ... as close to realism as possible given the art style". Figures rebuilt in `game/js/art.js` on a
+  jointed skeleton at 3 cm to the pixel (a person about sixty pixels, seven and a half heads), limbs tapered and
+  shaded, 43 frames each: breathing, a guard stance, a 12-frame walk tied to distance walked, a 10-frame attack per
+  weapon, recoil and a fall. Camera brought closer. Waits on the owner's eye.
