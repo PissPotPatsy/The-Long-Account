@@ -70,11 +70,13 @@ export class Fight {
       if (a.id === 'over') { const r = this.unit('rafe'); if (r.down) why = 'Rafe is down: nobody to strike over.'; else targets = eng ? [eng] : []; }
       if (a.id === 'hook') targets = foes.filter(reach);
       if (a.id === 'swing') targets = foes.filter(reach);
+      if (this.data.pipe && (a.id === 'swing' || a.id === 'set')) { targets = []; why = a.id === 'swing' ? 'No room to swing in a pipe.' : 'No road to set a stake in.'; }      // a pipe a metre wide (W12): the maul cannot be swung nor a stake set (new)
       if (inside && (a.id === 'thrust' || a.id === 'swing' || a.id === 'set' || a.id === 'guard')) { targets = []; why = 'Inside the ring: only a long weapon reaches out.'; }
       if (!targets.length && !why) why = 'Nothing in reach.';
       out.push({ ...a, targets: targets.map((t) => t && t.id), why });
     }
-    const j = this.data.joint; if (j && j.needs.every((n) => { const p = this.unit(n); return !p.down && p.gauge >= 100 && !p.wind; })) {
+    const j = this.data.joint; if (j && j.id === 'floor') { if (j.needs.includes(id) && j.needs.every((n) => { const p = this.unit(n); return p && !p.down && p.gauge >= 100 && !p.wind; })) { const t = foes.filter(reach); out.push({ ...j, joint: true, targets: t.map((e) => e.id), why: t.length ? '' : 'Nothing coming along the pipe.' }); } }
+    else if (j && j.needs.every((n) => { const p = this.unit(n); return !p.down && p.gauge >= 100 && !p.wind; })) {
       const t = foes.filter((e) => reach(e) && e.shield && !e.shieldBroken); out.push({ ...j, joint: true, targets: t.map((e) => e.id), why: t.length ? '' : 'No shield in reach to hang on.' });
     }
     // what the bestiary says drives a kind off (its counter): lime thrown, if the company carries it; a light held at it, by the one who carries the lamp
@@ -111,6 +113,12 @@ export class Fight {
     else if (actId === 'swing') { u.wind = t.id; u.gauge = 30; this.emit({ t: 'wind', id, to: t.id, text: 'Edda draws the maul back.' }); }
     else if (actId === 'set') { u.braced = true; this.emit({ t: 'say', id, text: 'Edda sets the stake in the road.' }); spend(); }
     else if (actId === 'call') { const f = this.enemies.find((e) => !e.down && e.flank >= 0); if (f) f.surprise = false; this.called = true; this.emit({ t: 'say', id, text: 'Edda calls it: behind, north side.' }); spend(); u.gauge = 30; }
+    else if (actId === 'floor') {      // Floor and Roof (joint-acts.json, chapter 12): one takes what comes along the floor, one what comes over. The book: Rafe prone with the point, Edda ramming the cudgel over his back. Each has advantage; neither can be flanked this round
+      const [a, b] = this.data.joint.needs.map((n) => this.unit(n)); this.emit({ t: 'joint', name: 'Floor and Roof', to: t.id, text: a.name + ' goes down flat with the point; ' + b.name + ' rams the cudgel over his back.' });
+      this.attack(a, t, { act: 'thrust', name: 'The floor', adv: true });
+      const t2 = !t.down ? t : this.engaged(); if (t2 && !t2.down) this.attack(b, t2, { act: 'over', name: 'The roof', adv: true, ignoreShield: true, dmg: this.data.joint.cudgel || [1, 4, 3] });      // the cudgel as the open rules' club, 1d4 (new)
+      for (const p of [a, b]) { p.gauge = 0; p.held = false; p.guard = false; p.braced = false; p.floorRoof = true; } for (const e of this.enemies) if (e.flank >= 0 && e.flank < 2) e.flank = -1;
+    }
     else if (actId === 'hang') {
       const r = this.unit('rafe'), m = this.unit('merrick'), e = this.unit('edda');
       this.emit({ t: 'joint', name: 'The Hang', to: t.id }); t.shieldDown = 2;

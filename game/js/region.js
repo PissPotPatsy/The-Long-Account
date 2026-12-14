@@ -1125,7 +1125,7 @@ function buildUpLand(L, zoneData) {
       if (st) { const [[x0, z0], [x1, z1]] = st.rect; for (let i = 0; i < 9; i++) ub(x1 - x0, 0.25, (z1 - z0) / 9, ashM, (x0 + x1) / 2, y + B.depth * (9 - i) / 9 - 0.12, z0 + (i + 0.5) * (z1 - z0) / 9); for (const sx of [x0 - 0.3, x1 + 0.3]) ub(0.5, B.depth + 0.4, z1 - z0, brM, sx, y + B.depth / 2, (z0 + z1) / 2); walk.push(st.rect); }
       if (pas) { const [[x0, z0], [x1, z1]] = pas.rect; ub(x1 - x0, 0.1, z1 - z0, mat(tile('road', 256), (x1 - x0) / 2.6, 1, 0x6a645c), (x0 + x1) / 2, y - 0.05, (z0 + z1) / 2); ub(x1 - x0, 2.3, 0.5, brM, (x0 + x1) / 2, y + 1.15, z0 - 0.25); ub(x1 - x0, 0.5, 0.5, brM, (x0 + x1) / 2, y + 0.25, z1 + 0.25); const ch = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, 0.45), new THREE.MeshLambertMaterial({ color: 0x1a2426 })); ch.rotation.x = -Math.PI / 2; ch.position.set((x0 + x1) / 2, y + 0.02, z1 - 0.3); UG.add(ch); walk.push([[x0, z0], [x1 + 0.6, z1 - 0.55]]); }      // the feeder channel along it
       if (vault) { const [[x0, z0], [x1, z1]] = vault.rect, gW = pas ? [pas.rect[0][1], pas.rect[1][1]] : null, gE = culv ? [culv.rect[0][1] - 0.2, culv.rect[1][1] + 0.2] : null;
-        const seg = (x, za, zb) => { if (zb - za > 0.05) ub(0.6, 4.2, zb - za, brM, x, y + 2.1, (za + zb) / 2); }; if (gW) { seg(x0, z0, gW[0]); seg(x0, gW[1], z1); } else seg(x0, z0, z1); if (gE) { seg(x1, z0, gE[0]); seg(x1, gE[1], z1); } else seg(x1, z0, z1); ub(x1 - x0 + 0.6, 4.2, 0.6, brM, (x0 + x1) / 2, y + 2.1, z0); ub(x1 - x0 + 0.6, 0.6, 0.6, brM, (x0 + x1) / 2, y + 0.3, z1);
+        const seg = (x, za, zb) => { if (zb - za > 0.05) { const pv = new THREE.Group(); pv.position.set(x, y, (za + zb) / 2); UG.add(pv); const o = new THREE.Mesh(new THREE.BoxGeometry(0.6, 4.2, zb - za), brM); o.position.set(0, 2.1, 0); pv.add(o); cutaways.push({ g: pv, x: UG.position.x + x, z: UG.position.z + (za + zb) / 2, r: (zb - za) / 2 }); } };      // the vault's side walls cut down while they hide the party if (gW) { seg(x0, z0, gW[0]); seg(x0, gW[1], z1); } else seg(x0, z0, z1); if (gE) { seg(x1, z0, gE[0]); seg(x1, gE[1], z1); } else seg(x1, z0, z1); ub(x1 - x0 + 0.6, 4.2, 0.6, brM, (x0 + x1) / 2, y + 2.1, z0); ub(x1 - x0 + 0.6, 0.6, 0.6, brM, (x0 + x1) / 2, y + 0.3, z1);
         const ledge = 1.2, w = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0 - ledge * 2, z1 - z0 - ledge * 2), new THREE.MeshLambertMaterial({ color: 0x07090a })); w.rotation.x = -Math.PI / 2; w.position.set((x0 + x1) / 2, y - 0.2, (z0 + z1) / 2); UG.add(w);      // still black water
         for (const [a, b] of [[[x0, z0], [x1, z0 + ledge]], [[x0, z1 - ledge], [x1, z1]], [[x0, z0], [x0 + ledge, z1]], [[x1 - ledge, z0], [x1, z1]]]) { ub(b[0] - a[0], 0.2, b[1] - a[1], ashM, (a[0] + b[0]) / 2, y - 0.1, (a[1] + b[1]) / 2); walk.push([[a[0] + 0.15, a[1] + 0.15], [b[0] - 0.15, b[1] - 0.15]]); }
         const cn = B.marks.find((m) => /coins/.test(m.label || '')); if (cn) for (let i = 0; i < 9; i++) { const c = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.01, 8), new THREE.MeshBasicMaterial({ color: 0x6a5a2a })); c.position.set(cn.at[0] + (rnd() - 0.5) * 1.4, y - 0.12, cn.at[1] + (rnd() - 0.5) * 1.0); UG.add(c); }      // old coins on the floor, under the water
@@ -2154,19 +2154,20 @@ const NAMES = { rafe: 'Rafe', merrick: 'Merrick', edda: 'Edda' }, IX = { rafe: 0
 // them. A beat is staged only when everything it needs is drawn. Story state (which beats are done, who walks) is
 // kept in the browser where it can be. region.html?story starts or carries on the winter; without it the country is
 // open to walk with all three (the test country).
-const STORY_KEY = 'long-account-story-1', STAGED = { W0: stageW0, W1: stageW1, W2: stageW2, W3: stageW3, W10: stageW10 };
+const STORY_KEY = 'long-account-story-1', STAGED = { W0: stageW0, W1: stageW1, W2: stageW2, W3: stageW3, W10: stageW10, W12: stageW12 };
 const story = { on: false, done: [], wounds: [], beat: null, run: null };
 function present(id) { if (!story.on) return true; return storyParty().includes(id); }
-function storyParty() { const next = (zoneBook && zoneBook.road || []).find((r) => r.part === 'winter' && !story.done.includes(r.id)); const p = next && next.party ? next.party.toLowerCase() : 'rafe, merrick, edda'; return ['rafe', 'merrick', 'edda'].filter((id) => p.includes(id)); }
-function saveStory() { try { localStorage.setItem(STORY_KEY, JSON.stringify({ done: story.done, wounds: story.wounds, spent: story.spent || [], finds: story.finds || [], chill: story.chill || null })); } catch (e) { /* no store: this visit only */ } }
+function storyParty() { const next = story.beat || (zoneBook && zoneBook.road || []).find((r) => r.part === 'winter' && !story.done.includes(r.id)); const p = next && next.party ? next.party.toLowerCase() : 'rafe, merrick, edda'; return ['rafe', 'merrick', 'edda'].filter((id) => p.includes(id)); }
+function saveStory() { try { localStorage.setItem(STORY_KEY, JSON.stringify({ done: story.done, wounds: story.wounds, spent: story.spent || [], finds: story.finds || [], chill: story.chill || null, learned: story.learned || [] })); } catch (e) { /* no store: this visit only */ } }
 let zoneBook = null;
 function startStory() {
-  try { const s = JSON.parse(localStorage.getItem(STORY_KEY) || 'null'); if (s) { story.done = s.done || []; story.wounds = s.wounds || []; story.spent = s.spent || []; story.finds = s.finds || []; story.chill = s.chill || null; } } catch (e) { /* none */ }
+  try { const s = JSON.parse(localStorage.getItem(STORY_KEY) || 'null'); if (s) { story.done = s.done || []; story.wounds = s.wounds || []; story.spent = s.spent || []; story.finds = s.finds || []; story.chill = s.chill || null; story.learned = s.learned || []; } } catch (e) { /* none */ }
   if (story.done.includes('W3')) { const b = houses.find((h) => h.plan === 'watchhouse'); if (b && lew) w3After(b, false); }      // Lew is dead, and stays dead
   story.on = true; const beats = (zoneBook.road || []).filter((r) => r.part === 'winter');
   // a beat that cannot be staged yet is passed over, and said so: the winter starts at the first one that can
-  for (const b of beats) { if (story.done.includes(b.id)) continue; if (STAGED[b.id]) { story.beat = b; break; } story.skipped = (story.skipped || []).concat(b.id); break; }
-  arrangeParty(); if (story.beat) STAGED[story.beat.id](story.beat); else say('The winter goes on from here. Its next beat is not staged yet.');
+  story.skipped = []; for (const b of beats) { if (story.done.includes(b.id)) continue; if (STAGED[b.id]) { story.beat = b; break; } story.skipped.push(b.id); }      // a beat not staged yet (one waiting on a ruling) is passed over, not done
+  arrangeParty(); if (story.skipped.length && story.beat) say(`Passed over, not staged yet: ${story.skipped.map((id) => beats.find((b) => b.id === id).title).join(', ')}.`);
+  if (story.beat) { const b = story.beat; if (story.skipped.length) story.cues = (story.cues || []).concat([{ at: tNow + 3.2, fn: () => STAGED[b.id](b) }]); else STAGED[b.id](b); } else say('The winter goes on from here. Its next beat is not staged yet.');
 }
 // who walks: the beat's party; one who is not yet with them is where their sheet puts them (Edda at the hall post)
 function arrangeParty() { const ids = storyParty(); party.forEach((f, i) => { const id = ['rafe', 'merrick', 'edda'][i], on = ids.includes(id); f.away = !on; f.mesh.visible = f.shadow.visible = on;
@@ -2281,9 +2282,52 @@ function w10Finish(run) {
     story.finds = (story.finds || []).concat(['half a cart of lime: enough for one ground']); state.limeCart = (state.limeCart || 0) + 0.5;
     const T = run.T; T.beat = false; T.state = 'back'; party[IX.merrick].tied = false; story.done.push('W10'); story.run = null; saveStory(); state.beatDone = 'W10'; $('orders').replaceChildren(); story.nextAt = tNow + 8; }); }
 
+// W12, The culvert (the book; novel chapter 12): goblins digging at the cistern seam under Halwen's service yard. The
+// lower cistern is the Last Gardens' water (lore/halwen-house.md: "the larger lower cistern now used by the
+// settlement"; a failed seam in its lining is one of the lore's two causes of the loss), and Sella Morn, its keeper,
+// stops selling water when the level falls (lore/the-last-gardens.md). Merrick cannot fit; Rafe and Edda go in. The
+// book's tell ("Eyes shine back the lamp; they come along the pipe one at a time.") and counter (Floor and Roof:
+// Rafe prone with the point, Edda ramming the cudgel over his back) are the fight's: a pipe a metre wide, the file,
+// and the joint act Floor and Roof (joint-acts.json, chapter 12) first offered here. Its cost (Rafe's cheek opened
+// eye to ear; Edda's calf bitten) and finds (shared water points; white linen for Merrick's arm) go into the save.
+// By rule (new): two goblins (the nest rule, as W2), where they dig and stand, where Merrick waits, that the maul
+// cannot be swung nor a stake set in the pipe, the cudgel as the open rules' club, that the book's wounds are said at
+// the first hit on each and written at the end however the fight fell, and that a lost fight starts the beat again.
+function stageW12(beat) {
+  const U = under, A = (z) => U && U.areas.find((a) => a.z === z), culv = A(14), vault = A(13);
+  if (!U || !U.built || !culv || !vault) { say('Halwen House and the water under it are not drawn here.'); return; }
+  if (U.cur !== 1) { U.cur = 1; underShow(); } $('orders').replaceChildren();
+  const W = (x, z) => [U.ox + x, U.oz + z], st = W(U.foot[0], U.foot[1]), cz = (culv.rect[0][1] + culv.rect[1][1]) / 2;
+  storyParty().forEach((id, i) => { const f = party[IX[id]]; f.pos.set(st[0] - i * 0.6, 0, st[1] + (i % 2) * 0.4); f.to = null; f.anim = null; f.update(0); }); trail.length = 0; route = null; camAt.set(st[0], 0, st[1]);
+  const mh = W(vault.rect[1][0] - 0.6, cz + 1.4), m = party[IX.merrick]; m.away = true; m.tied = true; m.mesh.visible = m.shadow.visible = true; m.pos.set(mh[0], 0, mh[1]); m.face = 1; m.to = null; m.anim = null; m.update(0);
+  const gobs = [0, 1].map((i) => { const [x, z] = W(culv.rect[0][0] + 1.4 + i * 1.3, cz), f = new Fig('goblin', x, z, -1); f.speed = 3.0; f.update(0); return { fig: f, data: goblinData('w12g' + i), where: 'culvert' }; });
+  const joint = { id: 'floor', name: 'Floor and Roof', needs: ['rafe', 'edda'], says: 'In the pipe: Rafe flat with the point takes the floor, Edda over his back with the cudgel takes the roof.', cudgel: [1, 4, 3] };
+  story.run = { id: 'W12', U, culv, cz, gobs, joint, mh, step: 'down', t: 0, hit: {} };
+  say(`${beat.title}. Under Halwen's service yard: the Last Gardens' cistern. Sella Morn has stopped selling water; the level is falling.`);
+  story.cues = (story.cues || []).concat([{ at: tNow + 3.8, fn: () => say('Scraping, east, past the black water: something digging at the seam.') }]);
+}
+function w12Step(dt) { const run = story.run; if (!run || run.id !== 'W12') return; run.t += dt; for (const q of run.gobs) if (!(mode === 'fight' && fight && fight.swarm)) { if (!q.done) { q.fig.ready = run.step !== 'down'; q.fig.face = -1; } q.fig.update(dt); }
+  if (mode !== 'walk') return; const lead = party[0], lx = lead.pos.x - run.U.ox, lz = lead.pos.z - run.U.oz, x0 = run.culv.rect[0][0];
+  if (run.step === 'down' && Math.hypot(lx - (x0 - 0.6), lz - run.cz) < 3.2) { run.step = 'mouth'; say('The culvert: a crawl a metre wide. Merrick cannot fit. Rafe and Edda go in.'); }
+  if ((run.step === 'down' || run.step === 'mouth') && lx > x0 - 0.2 && Math.abs(lz - run.cz) < 0.8) { run.step = 'fight'; const g0 = run.gobs[0].fig;
+    swarmFight(run.gobs, true, 'w12', [lead.pos.x, run.U.oz + run.cz], 1, 'x', 'Eyes shine back the lamp. They come along the pipe one at a time.', { pipe: true, joint: run.joint }); g0.face = -1;
+    story.cues = (story.cues || []).concat([{ at: tNow + 2.5, fn: () => { if (fight && fight.swarm && fight.swarm.why === 'w12') say('Floor and Roof: hold Rafe until Edda is ready, then call it.'); } }]); } }
+function w12Hit(id) { const run = story.run; if (!run || run.id !== 'W12' || run.hit[id]) return; if (id === 'rafe') { run.hit.rafe = true; say('A blade along Rafe\'s face: his cheek opened, eye to ear.'); } else if (id === 'edda') { run.hit.edda = true; say('Teeth in Edda\'s calf.'); } }
+function w12End(run, e) {
+  for (const f of party) f.ready = false; for (const q of run.gobs) q.fig.ready = false;
+  if (e.result !== 'won') { card('<h1>The culvert keeps them</h1><p>The two are down in the pipe. Begin the beat again.</p>', 'Begin again', () => { for (const q of run.gobs) q.fig.mesh.visible = q.fig.shadow.visible = false; party.forEach((f) => { f.anim = null; }); story.run = null; stageW12(story.beat); }); return; }
+  for (const q of run.gobs) q.done = true; run.step = 'end';
+  const got = levels ? levels.award(levels.worth(run.gobs.map((q) => q.data.challenge)), ['rafe', 'edda']) : null;
+  story.cues = (story.cues || []).concat([{ at: tNow + 1.6, fn: () => card(`<h1>The culvert</h1><p>The seam is quiet. Sella Morn's water stops falling.</p><p><b>Cost.</b> Rafe's cheek opened eye to ear; Edda's calf bitten.</p><p><b>Found.</b> Shared water points. White linen for Merrick's arm.</p><p><b>Floor and Roof.</b> ${run.floorUsed ? 'Used here for the first time.' : 'Learned here, in the pipe.'}</p>${got ? `<p>Worth ${got.total}, ${got.each} each.${got.ups.length ? ' ' + got.ups.map((u) => `${NAMES[u.id]} is level ${u.level}.`).join(' ') : ''}</p>` : ''}`, 'Go on', () => {
+    story.wounds.push({ who: 'rafe', where: 'cheek, eye to ear', beat: 'W12' }, { who: 'edda', where: 'calf, bitten', beat: 'W12' });      // the book's cost stands, however the blows fell
+    story.finds = (story.finds || []).concat(['shared water points (the Last Gardens)', "white linen for Merrick's arm"]); story.learned = (story.learned || []).concat(['Floor and Roof']);
+    party[IX.merrick].tied = false; for (const q of run.gobs) q.fig.mesh.visible = q.fig.shadow.visible = false; story.done.push('W12'); story.run = null; saveStory(); state.beatDone = 'W12'; story.nextAt = tNow + 8; }) }]);
+}
+
 // the next beat, when one is done
 function nextBeat() { if (story.run && !story.done.includes(story.run.id)) return; story.beat = null; story.run = null; const beats = (zoneBook.road || []).filter((r) => r.part === 'winter');
-  for (const b of beats) { if (story.done.includes(b.id)) continue; if (STAGED[b.id]) { if (story.run && story.run.id === b.id) return; story.beat = b; arrangeParty(); STAGED[b.id](b); return; } arrangeParty(); say(`The winter goes on. ${b.title} is not staged yet.`); return; } }
+  const passed = []; for (const b of beats) { if (story.done.includes(b.id)) continue; if (STAGED[b.id]) { if (story.run && story.run.id === b.id) return; story.beat = b; arrangeParty(); if (passed.length) say(`Passed over, not staged yet: ${passed.join(', ')}.`); STAGED[b.id](b); return; } passed.push(b.title); }
+  arrangeParty(); if (passed.length) say(`The winter goes on. ${passed[0]} is not staged yet.`); }
 // W2, In the passage, thrust (the book; novel chapter 2; the warning book's second entry): goblins hold the house.
 // "Two goblins left in the house, we think. One in the yard by the door, one at the hall end of the passage. They
 // wait for a turned back." While the house is held, its people are at the Outside Fire (the Watchhouse people file).
@@ -2400,22 +2444,24 @@ function w3StandStep(dt, run) { const S = run.stand; if (!S) return; if (S.done)
     say(S.left.length ? `Lew Ashby is down at the ditch mouth. ${S.left.length} of them over him.` : 'Lew Ashby is down at the ditch mouth, and so are they.'); }
 }
 // a fight with more than one in it, in the country: the party's numbers, the formation chosen (the File in a passage)
-function swarmFight(gobs, passage, why, at, dir, axis, line) {
+function swarmFight(gobs, passage, why, at, dir, axis, line, opt = {}) {
   mode = 'fight'; const lead = party[0]; for (const f of party) { f.to = null; f.busy = false; f.ready = true; } for (const q of gobs) { q.fig.ready = true; q.fig.to = null; }
   const P = slice.party.filter((u) => present(u.id)).map((u) => { const gr = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + gr.hp, atk: u.atk + gr.atk, gains: levels ? levels.gains(u.id) : [] }; });
-  fight = new Fight({ ...slice, party: P, joint: P.length === 3 ? slice.joint : null, enemies: gobs.map((q) => q.data), tell: line || `Goblins. ${gobs[0].data.counter}`, finds: '', form: passage ? 'file' : form, passage: !!passage, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind) }, makeRng(Math.floor(tNow * 1000) + 7));
+  fight = new Fight({ ...slice, party: P, joint: opt.joint || (P.length === 3 ? slice.joint : null), pipe: !!opt.pipe, enemies: gobs.map((q) => q.data), tell: line || `Goblins. ${gobs[0].data.counter}`, finds: '', form: passage ? 'file' : form, passage: !!passage, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind) }, makeRng(Math.floor(tNow * 1000) + 7));
   fight.swarm = { gobs, why, axis: axis || 'x' }; fight.hold = at || [lead.pos.x, lead.pos.z]; fight.dir = dir || Math.sign(gobs[0].fig.pos.x - fight.hold[0]) || 1;      // a fight by a wall is stood out from it
   state.log = []; say(line || `Goblins, ${gobs.length}. They wait for a turned back and go for a hand or an ankle.`); if (talk) talk.call('start', { who: 'rafe', tag: passage ? 'passage' : undefined, every: 0 }); drawOrders();
 }
 function swarmLayout(dt) {
   const S = fight.swarm, [fx, fz] = fight.hold, dir = fight.dir, alive = fight.party.filter((u) => !u.down), slots = SLOTS[fight.form] || SLOTS.file;
   const Z = S.axis === 'z', pt = (a, c) => Z ? new THREE.Vector3(fx + c, 0, fz + dir * a) : new THREE.Vector3(fx + dir * a, 0, fz + c);      // a file across the view, or one running into it (a door in a near wall)
-  alive.forEach((u, i) => { const s = slots[i] || [-i * 1.4, 0]; party[IX[u.id]].to = pt(Z ? s[0] * 0.85 : s[0], Z ? -0.12 * i : s[1]); });
-  let k = 0; for (const q of S.gobs) { if (fight.unit(q.data.id).down) { q.fig.update(dt); continue; } const off = 1.3 + k * 0.95; q.fig.to = pt(off, Z ? 0.35 + (k % 2 ? 0.2 : 0) : (k % 2 ? 0.45 : -0.2)); q.fig.update(dt, 3.0); k++; }
+  const pipe = !!fight.data.pipe;      // in a pipe a metre wide everyone keeps to its middle line
+  alive.forEach((u, i) => { const s = slots[i] || [-i * 1.4, 0]; party[IX[u.id]].to = pt(Z ? s[0] * 0.85 : pipe ? -i * 1.1 : s[0], Z ? -0.12 * i : pipe ? 0 : s[1]); });
+  let k = 0; for (const q of S.gobs) { if (fight.unit(q.data.id).down) { q.fig.update(dt); continue; } const off = 1.3 + k * (pipe ? 1.2 : 0.95); q.fig.to = pt(off, Z ? 0.35 + (k % 2 ? 0.2 : 0) : pipe ? 0 : (k % 2 ? 0.45 : -0.2)); q.fig.update(dt, 3.0); k++; }
   if (Z) { for (const u of alive) party[IX[u.id]].face = 1; for (const q of S.gobs) if (!fight.unit(q.data.id).down) q.fig.face = -1; }
 }
 function swarmEnd(e) {
   const run = story.run, S = fight.swarm; for (const f of party) f.ready = false; for (const q of S.gobs) q.fig.ready = false;
+  if (S.why === 'w12') { w12End(run, e); return; }
   if (e.result !== 'won' && S.why === 'w0') { card('<h1>The tower takes them</h1><p>The passage is lost. Begin the night again.</p>', 'Begin again', () => { w0Clear(run); stageW0(story.beat); }); return; }
   if (S.why === 'w0') { for (const q of S.gobs) q.done = true; w0Next(run); return; }
   if (e.result !== 'won') { card('<h1>The drain keeps them</h1><p>The swarm has the house. Begin the night again.</p>', 'Begin again', () => { w3Clear(run); stageW3(story.beat); }); return; }
@@ -2508,7 +2554,7 @@ function w0Finish(run) {
 function storyStep(dt) {
   if (story.nextAt && tNow >= story.nextAt) { story.nextAt = 0; nextBeat(); }      // the next beat, in the game's own time
   if (story.cues && story.cues.length) { const due = story.cues.filter((c) => tNow >= c.at); story.cues = story.cues.filter((c) => tNow < c.at); for (const c of due) c.fn(); }
-  w0Step(dt); w2Step(dt); w3Step(dt); w10Step(dt);
+  w0Step(dt); w2Step(dt); w3Step(dt); w10Step(dt); w12Step(dt);
   const run = story.run; if (!run || run.id !== 'W1' || mode !== 'walk') return; const lead = party[0], pk = run.pk; run.t += dt;
   const d = Math.hypot(lead.pos.x - run.fire[0], lead.pos.z - run.fire[1]);
   if (run.t > 5 && !run.seen) { run.seen = true; say('Greymaw. One comes in low with its tail down. It is not tame.'); setTimeout(() => say('Do not whistle. Keep moving to the fire.'), 3800); }
@@ -2536,6 +2582,8 @@ function take() {
   for (const e of fight.events.splice(0)) { let line = null; if ((fight.den || fight.beatFight || fight.swarm) && talk) voiceFor(talk, fight, e);
     if (e.t === 'say' && /splits/.test(e.text || '') && den.orks[e.id]) den.orks[e.id].setKind('ork-bare');
     if (e.t === 'attack' && e.act === 'charge') { const a = figOf(e.from), b = figOf(e.to); if (a && b && b !== party[0]) { const away = Math.sign(b.pos.x - party[0].pos.x) || -1; a.pos.x = b.pos.x + away * 1.5; a.pos.z = b.pos.z + 0.2; a.to = null; a.update(0); } }      // a charge from behind comes round to the rear rank
+    if (e.t === 'attack' && e.hit && fight.swarm && fight.swarm.why === 'w12') w12Hit(e.to);
+    if (e.t === 'joint' && fight.swarm && fight.swarm.why === 'w12' && story.run) story.run.floorUsed = true;
     if (e.t === 'attack') { const a = figOf(e.from), b = figOf(e.to); if (a && b) { a.face = Math.sign(b.pos.x - a.pos.x) || a.face; a.play('attack', 0.55); if (e.hit) setTimeout(() => { if (!(b.anim && b.anim.name === 'fall')) b.play('hurt', 0.5); }, 220); }
       line = `${fight.unit(e.from).name}, ${e.name}, at ${fight.unit(e.to).name}: ${e.total} against ${e.ac}, ${e.hit ? 'a hit for ' + e.dmg : 'a miss'}.`;
       if (talk && !fight.den && !fight.beatFight && !fight.swarm && fight.unit(e.to).side === 'party' && e.hit) talk.call(fight.unit(e.to).hp < fight.unit(e.to).max / 2 ? 'badly_hurt' : 'hit_taken', { who: e.to, every: 6 }); }
