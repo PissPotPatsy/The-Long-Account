@@ -4,7 +4,7 @@ const fs=require('fs'),path=require('path');const id=process.argv[2];
 const d=JSON.parse(fs.readFileSync(path.join(__dirname,'..','data','places',id+'.json'),'utf8'));
 const o=[];const h=(t)=>o.push('','## '+t,'');const li=(a)=>a.forEach((x)=>o.push('- '+x));
 o.push('# '+d.name,'',d.status);
-h('What the owner ruled (O34)');li(d.owner);
+h('What the owner ruled (O34, O35)');li(d.owner);
 h('What the atlas gives');li(d.atlas);
 h('The idea');d.idea.forEach((x)=>o.push(x,''));
 h('The house\'s own words');d.words.forEach((w)=>o.push('- **'+w.word+'.** '+w.means));
@@ -22,6 +22,7 @@ h('How the company gets in');d.ways_in.forEach((w,i)=>o.push((i+1)+'. **'+w.name
 h('How it plays');o.push('- **No beasts.** '+d.play.no_beasts,'- **Sound.** '+d.play.sound,'- **The set piece.** '+d.play.set_piece,'','**The choices,** each with a loss either way:','');d.play.choices.forEach((c)=>o.push('- '+c.choose+' *Lost:* '+c.lose));
 h('What it means for the rest of the game');li(d.implications);
 h('What stays shut');li(d.kept_shut);
+if(d.new_since_ruling){h('New since the ruling');li(d.new_since_ruling);}
 h('Open questions for the owner');d.open_questions.forEach((x,i)=>o.push((i+1)+'. '+x));
 fs.writeFileSync(path.join(__dirname,'..','data','places',id+'.md'),o.join('\n')+'\n');
 console.log(id+' | upper '+d.upper.length+' | library rooms '+d.library.rooms.length+' | deep '+d.deep.levels.length+' | signs '+d.signs.length+' | people '+d.people.length+' | ways in '+d.ways_in.length+' | choices '+d.play.choices.length+' | questions '+d.open_questions.length);

@@ -1,12 +1,16 @@
 {
  "id": "kell-tor",
  "name": "Kell Tor: what is inside",
- "status": "New work for the owner's ruling, written 2026-12-14 at the thirty-sixth sitting, on the owner's word (O34). Everything here is new except the lines given under 'What the atlas gives' and the four answers the owner gave. Nothing here is canon until he rules on it.",
+ "status": "Approved by the owner on 2026-12-14 at 01:19 (O35), with three answers of his own: the grain is sealed in with the thing; Ysmay Marne went down; the two keepers are alive. The lines listed under 'New since the ruling' follow from his first answer and wait on him.",
  "owner": [
   "They sealed something inside, with seven years of grain.",
   "Some of the Marnes went down into the deep levels and did not come back. A few kept the gate.",
   "The sealed thing is shown only by its signs: marks, sounds, the Marnes' own warnings. Never the thing itself.",
-  "The company gets in late in the game: after the main ending, as a last door."
+  "The company gets in late in the game: after the main ending, as a last door.",
+  "The grain is sealed in with the thing. (O35)",
+  "Ysmay Marne went down. (O35)",
+  "The two keepers are alive when the company comes. (O35)",
+  "The rest of the design is approved as written. (O35)"
  ],
  "atlas": [
   "House Marne's Citadel: exact, private, respected more than liked, with the best pumps and granaries in the north and the assay house that stamped every bar of Orlen's iron with its grade.",
@@ -26,9 +30,9 @@
  "idea": [
   "Kell Tor was good at two things: lifting water and weighing exactly. Ysmay Marne made her seal out of both.",
   "The walled galleries are on Kell Tor's lowest level. In the autumn of S.1 she let the pumps stand until the two lowest levels were drowned, and has held the water there ever since, at a line cut on a post: the Mark. Nothing that breathes comes up through two drowned levels.",
-  "A seal of water has one weakness. If the walls below ever open, the water runs away through them, and for as long as it takes to fill again the walls stand in air. So the house kept a reserve to let down at once: the tarn. And a reserve that is let down has to be lifted back, by people walking the treadwheels, and people who walk eat bread.",
-  "That is what the seven years of grain were for. The grain was never a hoard. It was the measure of how long the house could keep lifting. The Marnes weighed it out against the turns of the wheels, in a ledger, for thirty years.",
-  "So every saying about Kell Tor has a piece of it. They sealed something in. They did let water into the deep. They are alive, rationing, a very few of them. And most of them went down."
+  "A seal of water has one weakness. If the walls below ever open, the water runs away through them, and for as long as it takes to fill again the walls stand in air. So the house kept a reserve to let down at once: the tarn. And a reserve that is let down has to be lifted back, by people walking the treadwheels.",
+  "The seven years of grain went down first. Before the water rose, the house carried every sack out of the granaries to a dry stope on the tenth level, beside the walls, and drowned the way to it. The Level Book gives the order in one line, and one word for the reason: 'Seven years' grain to the dry stope on the tenth. Entered as paid.' The house itself has lived for thirty years on what it could grow in the warmth of its own pumped water.",
+  "So every saying about Kell Tor has a piece of it. They sealed something in. They did let water into the deep. They are alive, rationing, two of them. And most of them went down. The grain is all still there, as far as anyone knows, and nobody can reach it without opening the seal."
  ],
  "words": [
   {
@@ -42,6 +46,10 @@
   {
    "word": "the Drowned Levels",
    "means": "Levels nine and ten, under the water. The three walled galleries are on the tenth."
+  },
+  {
+   "word": "the dry stope",
+   "means": "A stope cut upward off the tenth level, beside the walls. When the level is drowned it holds its air like a bell. The seven years of grain are in it."
   },
   {
    "word": "the Reserve",
@@ -79,19 +87,23 @@
   },
   {
    "when": "S.1, autumn",
-   "what": "The surveyors go down out of turn. The same joints are raked hollow to a finger's depth, all round, on all three walls. Ysmay orders the gate walled. Everyone who stays presses a hand into the wet mortar. The pumps stand for three nights while the water rises to the Mark, and the beacon burns for those three nights. Then it is put out, and its fuel goes to the ovens."
+   "what": "The surveyors go down out of turn. The same joints are raked hollow to a finger's depth, all round, on all three walls. Ysmay orders the granaries emptied to the dry stope on the tenth, and then the gate walled. Everyone who stays presses a hand into the wet mortar. The pumps stand for three nights while the water rises to the Mark, and the beacon burns for those three nights. Then it is put out, and its fuel goes to the ovens."
   },
   {
-   "when": "S.1 to S.17",
-   "what": "The house keeps the Mark. The Draws come closer together. The house grows smaller."
+   "when": "S.1 to S.8",
+   "what": "The house keeps the Mark and plants the warm beds. No Draw is entered for seven years."
+  },
+  {
+   "when": "S.8 to S.17",
+   "what": "The first Draw is entered in the autumn of S.8. After that they come closer together, and the house grows smaller."
   },
   {
    "when": "S.17",
-   "what": "The blight goes through the east row of the granary in one season. Six bays of grain are carried up and burned on the wall-walk: the smoke Wilmot saw. Half of what was left to feed the walkers goes with it. That year someone knocks at the gate and leaves bread on the step."
+   "what": "The blight goes through the warm beds in one season. The crop is pulled and burned on the wall-walk: the smoke Wilmot saw. Half of what would have fed the walkers goes with it. That year someone knocks at the gate and leaves bread on the step."
   },
   {
    "when": "S.18",
-   "what": "The Level Book sets mouths against grain against turns of the wheel, and the sum will not come out for the house's whole number. It will for six. The entry reads: 'Balance struck.' Forty-one go down the Ninth Stair at the bottom of a Draw. Six stay to keep the Mark. The Reserve is let down at the fourth hour, as ordered. None return."
+   "what": "The Level Book sets mouths against bread against turns of the wheel, and the sum will not come out for the house's whole number. It will for six. The entry reads: 'Balance struck.' Ysmay Marne and forty others go down the Ninth Stair at the bottom of a Draw, to the tenth, where the grain is. Six stay to keep the Mark. The Reserve is let down at the fourth hour, as ordered. None return."
   },
   {
    "when": "S.18 to the end of the book",
@@ -120,16 +132,26 @@
    "finds": [
     "The grade stamps on their rack, one peg empty: the first-grade stamp is in the library, with the house roll.",
     "The master weights, in a case.",
-    "The ration board: every mouth a peg, most of the pegs drawn and laid in a tray."
+    "The ration board: every mouth a peg, most of the pegs drawn and laid in a tray.",
+    "The seed chest, closed with Ysmay Marne's own seal and never opened. Her order is cut in the lid: 'Seed. Not ours. For whoever opens the gate.' Grain from before the ash."
    ]
   },
   {
    "id": "granaries",
    "name": "The granaries",
-   "what": "Fourteen bays cut into the crag in two rows, each door with a lead seal and a tally of what went out and when. The west row is swept bare, bay by bay, down to the seventh, which has a winter left in it. The east row is scorched black: the blight of S.17 went through it, and its grain was carried up and burned.",
+   "what": "Fourteen bays cut into the crag in two rows, said to hold seven years of grain. Every one is swept bare. Each door carries a lead seal and a tally, and all fourteen tallies give the same week of the autumn of S.1 and the same three words: 'Out. To the tenth.'",
    "finds": [
-    "The fourteenth bay, at the end of the east row behind a second door, which the blight did not reach. It is sealed with Ysmay Marne's own seal and has never been opened. Her order is cut on the lintel: 'Seed. Not ours. For whoever opens the gate.' Grain from before the ash.",
-    "That the grain was never going to feed anyone outside. A shrinking house ate half of it in thirty years and burned the rest."
+    "That nothing was eaten from here. The whole seven years went down in one week, on the house's backs, before the water rose.",
+    "Sack-barrows, stacked in the last bay, their wheels worn flat on one side from the stair."
+   ]
+  },
+  {
+   "id": "beds",
+   "name": "The warm beds",
+   "what": "Terraces inside the south wall, where the overflow of the pumped water runs in stone channels under beds of black soil. They steam in snow. Barley, beans and kale grow there thin and pale under the Dim, and it is all the house has eaten since S.1. Most of the terraces have gone back to moss. Two are still dug.",
+   "finds": [
+    "The blighted terraces of S.17, never replanted, with the scorch of the burning still on the wall-walk above them.",
+    "That two people cannot dig enough to feed more than two."
    ]
   },
   {
@@ -204,7 +226,7 @@
    },
    {
     "level": "Nine and ten, the Drowned Levels",
-    "what": "Under the water, and known only from the plan chest. The three walled galleries are on the tenth. Nothing of them is seen. Nothing past them is drawn."
+    "what": "Under the water, and known only from the plan chest. The three walled galleries are on the tenth, and beside them the dry stope, with the seven years of grain in it. Nothing of them is seen. Nothing past the walls is drawn."
    }
   ],
   "orders": [
@@ -215,20 +237,30 @@
    "Draw nothing past the hand."
   ],
   "went_down": [
-   "Forty-one, in S.18, at the bottom of the deepest Draw the book records, when for four hours the Ninth Stair stood dry to the tenth level. They took lime, dressed stone, lamps and line, and went barefoot, for quiet.",
-   "Ysmay Marne led them. She was old.",
+   "Forty-one, in S.18, at the bottom of the deepest Draw the book records, when for four hours the Ninth Stair stood dry to the tenth level, where the grain is. They took lime, dressed stone, lamps and line, and went barefoot, for quiet.",
+   "Ysmay Marne led them. She was old. (Ruled, O35.)",
    "Each carried a lead assay seal struck with a number, one to forty-one.",
    "The six were chosen exactly: those who could read the Staff and keep the book, and the youngest strong enough to walk a wheel.",
    "At the fourth hour the six above let down the Reserve, as the fourth order says. The water was back at the Mark by the ninth hour.",
-   "The Level Book does not say what they went to do, or whether they did it. It says that no Draw was entered for eleven years afterwards.",
+   "The Level Book does not say what they went to do: to mend the walls, to keep them, or to stay beside them with seven years of bread. It does not say whether they did it. It says that no Draw was entered for eleven years afterwards.",
    "Their boots are still by the wheels."
   ]
  },
  "signs": [
   {
+   "sign": "The share. For two centuries the wall books enter one cost at every survey: 'To the Lodge, for the wall: one measure of grain.' No purpose is given. In S.1 Ysmay Marne sends down seven years of it and enters it as paid.",
+   "where": "The wall books; the Level Book.",
+   "plain": "A hewers' custom, like the salt-cutters' uncut gallery at Halsing. And in S.1 the Crown was taking grain against paper: what is under two drowned levels cannot be requisitioned."
+  },
+  {
    "sign": "The joints. New-pointed in S.-1 by nobody the house could name, raked hollow in S.1.",
    "where": "The sealed rolls in the library.",
    "plain": "The Lodge kept the walls in secret and stopped. Or the ash-water of the Grey Harvest ate the lime."
+  },
+  {
+   "sign": "The seven years. No Draw is entered from the sealing until the autumn of S.8.",
+   "where": "The Level Book.",
+   "plain": "It took that long for the ash-water to eat the lime."
   },
   {
    "sign": "The Draws. The water falls, by spans, and has to be put back. From S.9 they come at one hour: the end of the night shift.",
@@ -270,31 +302,31 @@
   {
    "name": "Ysmay Marne",
    "who": "Slag-Lord of Kell Tor. She was the one who stopped. She led the forty-one down in S.18.",
-   "new": "that she went down, and when"
+   "new": "when she went down; that she went is ruled (O35)"
   },
   {
    "name": "Wymark Ley",
    "who": "Gallery-clerk, keeper of the wall books. He wrote the last record and went down with the forty-one.",
-   "new": "all of him"
+   "new": "approved, O35"
   },
   {
    "name": "Sewal Holl",
    "who": "Pump-reeve. One of the six who kept the gate. He threw the lever in S.18. Dead some years.",
-   "new": "all of him"
+   "new": "approved, O35"
   },
   {
    "name": "Godith Marne",
    "who": "The last of the six, past sixty. She was the surveyor who took the rubbings of S.1, and is the only person living who has stood in front of the walls. She keeps the Level Book and has not missed a reading.",
    "looks": "Small and upright, hands dyed grey to the wrist with rubbing-wax, a loaf-weight on a cord at her belt.",
    "wants": "The Mark kept after her. A reader for the book.",
-   "new": "all of her"
+   "new": "approved, O35; alive when the company comes"
   },
   {
    "name": "Emmot Holl",
    "who": "Sewal's daughter, born inside in S.3, and the youngest of the six. She has never been further than the gate's step. At fourteen she took the bread off it. She walks the one wheel that still turns.",
    "looks": "Strong in the leg and pale as paper, with a walker's roll to her step. She has kept the bread-cloth.",
    "wants": "To see what the bread came from. To not leave Godith.",
-   "new": "all of her"
+   "new": "approved, O35; alive when the company comes"
   }
  ],
  "ways_in": [
@@ -324,8 +356,8 @@
     "lose": "Godith's trust, or the only look at the walls anyone will ever get."
    },
    {
-    "choose": "Carry the seed out to be sown, or leave it for the keepers to eat.",
-    "lose": "A year of bread for the wheels, or seed from before the ash, which nobody outside has."
+    "choose": "Carry the seed out to be sown, or leave it for the house's beds.",
+    "lose": "The house's next crop, or seed from before the ash, which nobody outside has."
    },
    {
     "choose": "Take Emmot out, stay and walk, or bring walkers in.",
@@ -333,12 +365,12 @@
    },
    {
     "choose": "Write Kell Tor into the Account, or keep its Quiet.",
-    "lose": "If it is written, people will come with drills, as Lady Maudren's surveyor came to the Black Seam. If it is not, the house's thirty years go unpaid and unknown."
+    "lose": "If it is written, people will come with drills, as Lady Maudren's surveyor came to the Black Seam, and hungry people will come for seven years of grain. If it is not, the house's thirty years go unpaid and unknown."
    }
   ]
  },
  "implications": [
-  "The grain. There is no hoard. The west row is eaten and the east row was burned. The fourteenth bay is seed: enough to sow a grange-hold's fields, not to feed a parish. It does not touch the errand at the Exchange.",
+  "The grain. Seven years of it lie on the tenth level beside the walls, behind two drowned levels. It cannot be had without draining the seal. Nobody outside knows it is there. Because the gate opens only after the main ending, it does not touch the errand at the Exchange: it is the question the place asks last.",
   "The receipts. Kell Tor is the second unpaid account of the game. Gytha's is what the Crown owes the fen. The Level Book is what everyone owes Kell Tor, and nobody knows it is owed.",
   "The Slagcrown. Nothing here explains the Black Seam, the breach or the Weight Gate. The wall books' leaf for the Slagcrown says 'None found.'",
   "Hob's Height. Its two walled galleries are in the wall books, with their rubbings. Adam Haddon walked his people out in S.1. Nobody keeps those walls.",
@@ -349,16 +381,21 @@
  "kept_shut": [
   "What is behind the three walls. It is never seen, named, drawn or described.",
   "Who made the walled galleries, and why the Lodges walled them.",
+  "Why the grain was sent down: as a share paid, as a hoard hidden, or as bread for those who would one day go down to it. The book says 'paid' and nothing else.",
+  "Whether any of the forty-one lived, and for how long.",
   "What took the water, and what the forty-one found.",
   "What the orks fled, who made the Vaults and why the Unnamed rise. The library answers none of them."
  ],
  "open_questions": [
-  "\"With seven years of grain\": read here as the grain being what fed the seal's keeping. If you meant the grain itself is sealed in with the thing, the granaries change and the rest holds.",
-  "Did Ysmay Marne go down, or keep the gate?",
-  "Are Godith and Emmot alive when the company comes, or is the house empty and the last page of the book a few months old?",
-  "When do the Draws begin again? If the first is entered in the winter of S.30, a reader will set it beside the Weight Gate's closing. That may be what you want, or may say too much.",
-  "Which way in: the bread, the culvert or the Drowned Mile? And how far down: to the Staff, as written here, or no further than the library?",
-  "The numbers: two hundred and twelve who stayed, forty-one who went down, six who kept the gate, three walls at Kell Tor and two at Hob's Height, fourteen bays, ten levels. All new.",
-  "The text of Ysmay Marne's letter, and of her five orders."
+  "Are the five lines under 'New since the ruling' as you want them? The one that says most is the third: seven years of grain, and seven years before the water first fell.",
+  "May the company ever go below the Staff for the grain, at the bottom of a Draw, with someone else at the lever? As approved, nobody goes below the Staff.",
+  "When do the Draws begin again? The design still gives no year."
+ ],
+ "new_since_ruling": [
+  "The dry stope: where on the tenth level the grain lies, and that it stays dry.",
+  "The reason entered: 'Entered as paid', and the wall books' old cost, one measure of grain to the Lodge at every survey.",
+  "That no Draw came for the first seven years.",
+  "The warm beds: what the house has eaten since S.1, now that the granaries are empty. The blight of S.17 is in the beds, not the bays.",
+  "The seed is in a chest in the assay house, not in a fourteenth bay."
  ]
 }

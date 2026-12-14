@@ -125,7 +125,9 @@ to it; where both can be true at different times, both are kept and the time is 
   `tools/gen_place.js`. A seal of water held at a mark, kept by walkers on the treadwheels, fed by the seven years of
   grain; the library (wall books, the Hanging Walls, the plan chest, the sealed rolls); ten levels, the lowest two
   drowned; eight signs, each with a plain cause; five people (four new names); three ways in; seven open questions.
-  New, on the owner's word (O34), not yet ruled on.
+  Approved (O35, 2026-12-14) with three answers: the grain is sealed in with the thing, on the tenth level in a dry
+  stope beside the walls; Ysmay went down; the two keepers are alive. Five lines that follow from the first answer are
+  listed in the page as new.
 - **Compared with the lore, 2026-12-14** (`docs/LORE-COMPARISON.md`; run again with `node tools/check_lore.js`):
   all 1,899 sheets and both books. Eleven corrections on the sheets, three in the books, two rows of the people
   index; six places where the lore disagrees with itself are listed for the owner.
@@ -270,3 +272,6 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   atlas fact kept; the sealed thing shown only by signs; nothing past the three walls seen, named or drawn. The design
   went to the owner as the project doc `claude/kell-tor-inside.md` with seven open questions. Next: K2, Kell Tor's
   floor plans, applying whatever the owner has answered; then Z8b.
+- 2026-12-14, 01:19, the owner on Kell Tor: "the grain is sealed in with the thing. she went down. the two are alive. I
+  approve of the rest" (O35). Design changed to fit: the granaries were emptied to the tenth level in S.1 and the house
+  has lived on warm beds; the forty-one went down to where the grain is. Next: K2, the floor plans; then Z8b.
