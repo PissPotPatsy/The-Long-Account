@@ -1,0 +1,1292 @@
+{
+ "zone": "z6",
+ "name": "Z6 · Wexhaven and the Burned Quay",
+ "sheets": [
+  {
+   "id": "z6-1",
+   "zone": "z6",
+   "n": 1,
+   "name": "The Salt Trace: from Whitlow (C2)",
+   "kind": "Threshold",
+   "cell": [
+    700,
+    10
+   ],
+   "light": "where the Salt Trace comes in from Whitlow",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the threshold: a Chart leg (C2)"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-2",
+   "zone": "z6",
+   "n": 2,
+   "name": "The last grange-hold's toll-post",
+   "kind": "Atlas place",
+   "cell": [
+    700,
+    80
+   ],
+   "light": "a post, and a chain across the Trace",
+   "sound": "the chain",
+   "smell": "wet chalk",
+   "use": [
+    "the toll",
+    "see the sheet \"A grange-hold on the Downs\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-3",
+   "zone": "z6",
+   "n": 3,
+   "name": "The inlet's masts first seen",
+   "kind": "Wayside",
+   "cell": [
+    700,
+    200
+   ],
+   "light": "the first sight of the inlet: masts standing out of grey water at every angle",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-4",
+   "zone": "z6",
+   "n": 4,
+   "name": "Greymaw at the city's edge",
+   "kind": "Hunting ground",
+   "cell": [
+    700,
+    300
+   ],
+   "light": "the edge of the upper town",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "greymaw, on the Trace above the city",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z6-5",
+   "zone": "z6",
+   "n": 5,
+   "name": "The upper town, every chimney broken open",
+   "kind": "Atlas place",
+   "cell": [
+    720,
+    450
+   ],
+   "light": "houses with every chimney broken open",
+   "sound": "wind in the chimneys",
+   "smell": "old soot",
+   "use": [
+    "the houses: gutted for their stoves",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [
+    {
+     "what": "stoves",
+     "dc": 12,
+     "how": "search the houses"
+    }
+   ],
+   "who": [
+    {
+     "who": "Corvin Hale's crew",
+     "where": "wherever the current job is",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "Corvin Hale's reavers, who will fight, trade or let a company go",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z6-6",
+   "zone": "z6",
+   "n": 6,
+   "name": "The Stove Sledge",
+   "kind": "Place",
+   "cell": [
+    580,
+    480
+   ],
+   "light": "a sledge jammed across a lane, a stove still on it",
+   "sound": "wind",
+   "smell": "old soot",
+   "use": [
+    "the sledge: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that the rope has been cut, as if the crew left in a hurry",
+     "dc": 10,
+     "how": "look at the rope"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-7",
+   "zone": "z6",
+   "n": 7,
+   "name": "A gutted house, its stove dragged out",
+   "kind": "Wayside",
+   "cell": [
+    450,
+    500
+   ],
+   "light": "a house with its chimney broken open, and drag marks from its door",
+   "sound": "wind",
+   "smell": "old soot",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "that a stove went out this way",
+     "dc": 10,
+     "how": "the drag marks"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-8",
+   "zone": "z6",
+   "n": 8,
+   "name": "The reavers' working camp",
+   "kind": "Atlas place",
+   "cell": [
+    1000,
+    520
+   ],
+   "light": "houses with every chimney broken open",
+   "sound": "voices",
+   "smell": "smoke",
+   "use": [
+    "the camp: it is wherever the current job is",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Corvin Hale's crew",
+     "where": "the camp",
+     "when": "not written"
+    },
+    {
+     "who": "Corvin Hale, reaver captain",
+     "where": "with his crew, or at Port Sable (which is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z6-9",
+   "zone": "z6",
+   "n": 9,
+   "name": "The Rear-guard Barricade",
+   "kind": "Place",
+   "cell": [
+    705,
+    560
+   ],
+   "light": "carts and doors piled across a stair head, black on one side",
+   "sound": "wind",
+   "smell": "char",
+   "use": [
+    "the barricade: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "Crown pikes, still in it",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-10",
+   "zone": "z6",
+   "n": 10,
+   "name": "A lane of houses gutted for their stoves",
+   "kind": "Wayside",
+   "cell": [
+    700,
+    700
+   ],
+   "light": "a lane of houses gutted for their stoves, every chimney broken open",
+   "sound": "wind",
+   "smell": "old soot",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Corvin Hale's reavers, if they are working the lane",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z6-11",
+   "zone": "z6",
+   "n": 11,
+   "name": "The Long Steps",
+   "kind": "Atlas place",
+   "cell": [
+    695,
+    780
+   ],
+   "light": "a long stair down through the burned lower city",
+   "sound": "stone falling, below",
+   "smell": "char",
+   "use": [
+    "the stair: down to the quay",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [
+    {
+     "what": "salvage",
+     "dc": 12,
+     "how": "search beside the stair"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "fallen floors in the lower city",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z6-12",
+   "zone": "z6",
+   "n": 12,
+   "name": "The hoist-shaft shortcut",
+   "kind": "Atlas place",
+   "cell": [
+    820,
+    850
+   ],
+   "light": "a fallen warehouse's hoist-shaft, down through the burned lower city",
+   "sound": "none",
+   "smell": "char",
+   "use": [
+    "the shortcut: down to the quay, once it is opened",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-13",
+   "zone": "z6",
+   "n": 13,
+   "name": "The harbour square, its fountain full of ash",
+   "kind": "Atlas place",
+   "cell": [
+    690,
+    880
+   ],
+   "light": "a square with a dry fountain full of ash",
+   "sound": "wind",
+   "smell": "ash",
+   "use": [
+    "the fountain",
+    "the square, where the proclamation was read",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-14",
+   "zone": "z6",
+   "n": 14,
+   "name": "The Burned Quay and Gytha Marrin's chair",
+   "kind": "Atlas place",
+   "cell": [
+    750,
+    920
+   ],
+   "light": "black warehouse ribs and fallen cranes on a black shelf of quay",
+   "sound": "water on the quay",
+   "smell": "char, salt",
+   "use": [
+    "Gytha Marrin's chair, set where she can see the inlet",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [
+    {
+     "what": "rope",
+     "dc": 12,
+     "how": "search the quay"
+    },
+    {
+     "what": "ship's stores",
+     "dc": 12,
+     "how": "search the quay"
+    }
+   ],
+   "who": [
+    {
+     "who": "Gytha Marrin, the Receipt-Wife",
+     "where": "her chair on the quay",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z6-15",
+   "zone": "z6",
+   "n": 15,
+   "name": "The customs vaults",
+   "kind": "Great complex",
+   "cell": [
+    600,
+    930
+   ],
+   "light": "stone vaults under the quay",
+   "sound": "voices",
+   "smell": "smoke",
+   "use": [
+    "the vaults",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [
+    {
+     "what": "the receipts, in barrels",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "a few hundred people",
+     "where": "the vaults",
+     "when": "always"
+    },
+    {
+     "who": "Mother Grice, midwife of the vaults",
+     "where": "the customs vaults",
+     "when": "not written"
+    },
+    {
+     "who": "Enoch Crowder, once a prover of the fleet's stoves",
+     "where": "the customs vaults, where he lives",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z6-16",
+   "zone": "z6",
+   "n": 16,
+   "name": "Cranes fallen across the lanes",
+   "kind": "Wayside",
+   "cell": [
+    450,
+    940
+   ],
+   "light": "cranes fallen across the lower lanes",
+   "sound": "wind",
+   "smell": "char",
+   "use": [
+    "the cranes: they have to be climbed over or crawled under"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-17",
+   "zone": "z6",
+   "n": 17,
+   "name": "Wat Hebble's slip",
+   "kind": "Atlas place",
+   "cell": [
+    220,
+    1050
+   ],
+   "light": "a slip",
+   "sound": "water",
+   "smell": "salt",
+   "use": [
+    "the slip: where the Small Mercy was built from wreck timber",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Wat Hebble, shipwright",
+     "where": "the slip",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z6-18",
+   "zone": "z6",
+   "n": 18,
+   "name": "Black warehouse ribs",
+   "kind": "Wayside",
+   "cell": [
+    880,
+    950
+   ],
+   "light": "black warehouse ribs standing along the quay",
+   "sound": "wind in the ribs",
+   "smell": "char",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-19",
+   "zone": "z6",
+   "n": 19,
+   "name": "The Fishers' Stair",
+   "kind": "Place",
+   "cell": [
+    990,
+    960
+   ],
+   "light": "worn steps down a black wall",
+   "sound": "water",
+   "smell": "salt",
+   "use": [
+    "the stair: down the quay's face to the water, east of the vaults",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "vault people, fishing with lines weighted with nails",
+     "where": "the stair's foot",
+     "when": "night"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z6-20",
+   "zone": "z6",
+   "n": 20,
+   "name": "The Breakwater",
+   "kind": "Atlas place",
+   "cell": [
+    1100,
+    950
+   ],
+   "light": "a stone arm out to a dead light-tower",
+   "sound": "water on stone",
+   "smell": "salt",
+   "use": [
+    "the arm",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [
+    {
+     "what": "glass that catches the dusk",
+     "dc": 10,
+     "how": "look out along the arm at dusk"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-21",
+   "zone": "z6",
+   "n": 21,
+   "name": "The Breakwater's cut stones, half under",
+   "kind": "Wayside",
+   "cell": [
+    1250,
+    1150
+   ],
+   "light": "the Breakwater's cut stones, half under water",
+   "sound": "water on stone",
+   "smell": "salt",
+   "use": [
+    "the stones: the arm runs out to the dead light-tower"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the tide",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z6-22",
+   "zone": "z6",
+   "n": 22,
+   "name": "The dead light-tower",
+   "kind": "Atlas place",
+   "cell": [
+    1350,
+    1300
+   ],
+   "light": "a dead light-tower at the end of the stone arm",
+   "sound": "water on stone",
+   "smell": "salt",
+   "use": [
+    "the tower",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [
+    {
+     "what": "its glass, which catches the dusk",
+     "dc": 10,
+     "how": "look at dusk"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-23",
+   "zone": "z6",
+   "n": 23,
+   "name": "The inlet of drowned hulls",
+   "kind": "Atlas place",
+   "cell": [
+    650,
+    1100
+   ],
+   "light": "a forest of masts standing out of grey water at every angle",
+   "sound": "water in the hulls",
+   "smell": "salt",
+   "use": [
+    "the crossing: hull to hull, at dead low water",
+    "the Constance is at the deep end",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hull-seals on the drowned decks",
+     "when": "always"
+    },
+    {
+     "what": "the tide",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z6-24",
+   "zone": "z6",
+   "n": 24,
+   "name": "The masts at dawn, a drowned wood",
+   "kind": "Wayside",
+   "cell": [
+    620,
+    1200
+   ],
+   "light": "the inlet at dawn: masts like a drowned wood",
+   "sound": "water",
+   "smell": "salt",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-25",
+   "zone": "z6",
+   "n": 25,
+   "name": "The hulk-conger's dark",
+   "kind": "Hunting ground",
+   "cell": [
+    600,
+    1300
+   ],
+   "light": "the Constance's hold, under water and dark",
+   "sound": "none",
+   "smell": "salt",
+   "use": [
+    "none: it holds one dark space and strikes whatever enters it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the hulk-conger",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z6-26",
+   "zone": "z6",
+   "n": 26,
+   "name": "The Constance",
+   "kind": "Great complex",
+   "cell": [
+    560,
+    1450
+   ],
+   "light": "a hull on her side, her exposed flank walked like a sloping street at dead low water",
+   "sound": "water in the hull",
+   "smell": "salt, char",
+   "use": [
+    "the flank: the way aboard, at dead low water",
+    "the Constance has her own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the hulk-conger, in the hold",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z6-27",
+   "zone": "z6",
+   "n": 27,
+   "name": "The inlet's mouth: the sea (S1)",
+   "kind": "Threshold",
+   "cell": [
+    600,
+    1525
+   ],
+   "light": "the inlet's mouth",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the sea, and the first sea leg (S1)"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-28",
+   "zone": "z6",
+   "n": 28,
+   "name": "Salt-pan smoke over the roofs",
+   "kind": "Wayside",
+   "cell": [
+    1250,
+    600
+   ],
+   "light": "smoke from the salt-pans, seen over the roofs to the east",
+   "sound": "wind",
+   "smell": "smoke",
+   "use": [
+    "the smoke: somebody is working the pans, which did not burn"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-29",
+   "zone": "z6",
+   "n": 29,
+   "name": "The salt-pans east of the city",
+   "kind": "Atlas place",
+   "cell": [
+    1450,
+    650
+   ],
+   "light": "salt-pans east of the city, which did not burn; smoke over them",
+   "sound": "wind",
+   "smell": "salt, smoke",
+   "use": [
+    "the pans: worked",
+    "whoever works them has not been met"
+   ],
+   "finds": [
+    {
+     "what": "a rake, left lying",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-30",
+   "zone": "z6",
+   "n": 30,
+   "name": "A slip of the lower city's stone",
+   "kind": "Wayside",
+   "cell": [
+    300,
+    990
+   ],
+   "light": "a slip of fallen stone in the lower city",
+   "sound": "stone settling",
+   "smell": "char",
+   "use": [
+    "none: the burned streets are still coming down"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "falling stone",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z6-31",
+   "zone": "z6",
+   "n": 31,
+   "name": "Reavers' sentries on the lanes",
+   "kind": "Hunting ground",
+   "cell": [
+    860,
+    535
+   ],
+   "light": "the lanes of the upper town; sentries on them",
+   "sound": "wind",
+   "smell": "old soot",
+   "use": [
+    "none: they will fight, trade or let a company go"
+   ],
+   "finds": [
+    {
+     "what": "a sentry, before he sees you",
+     "dc": 12,
+     "how": "watch the lane ends"
+    }
+   ],
+   "who": [
+    {
+     "who": "Corvin Hale's reavers, as sentries",
+     "where": "the lanes",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "Corvin Hale's reavers",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z6-32",
+   "zone": "z6",
+   "n": 32,
+   "name": "The Burned Ropewalk",
+   "kind": "Place",
+   "cell": [
+    1130,
+    560
+   ],
+   "light": "a straight line of black stumps",
+   "sound": "wind",
+   "smell": "char",
+   "use": [
+    "the walk: a quarter of a mile, on the way to the salt-pans",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-33",
+   "zone": "z6",
+   "n": 33,
+   "name": "A reaver's stove-hook left in a chimney",
+   "kind": "Wayside",
+   "cell": [
+    790,
+    492
+   ],
+   "light": "a broken chimney with an iron stove-hook left in it",
+   "sound": "wind",
+   "smell": "old soot",
+   "use": [
+    "the stove-hook: a reaver's tool, and its owner will be back for it"
+   ],
+   "finds": [
+    {
+     "what": "the stove-hook",
+     "dc": 10,
+     "how": "look in the chimney"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-34",
+   "zone": "z6",
+   "n": 34,
+   "name": "A fallen warehouse's floors, the hoist-shaft open",
+   "kind": "Wayside",
+   "cell": [
+    847,
+    640
+   ],
+   "light": "a fallen warehouse with its floors gone and its hoist-shaft open to the sky",
+   "sound": "wind",
+   "smell": "char",
+   "use": [
+    "the hoist-shaft: the shortcut, once it is opened"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-35",
+   "zone": "z6",
+   "n": 35,
+   "name": "The burned lower city seen down the shaft",
+   "kind": "Wayside",
+   "cell": [
+    833,
+    745
+   ],
+   "light": "the burned lower city, seen straight down the hoist-shaft",
+   "sound": "none",
+   "smell": "char",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-36",
+   "zone": "z6",
+   "n": 36,
+   "name": "A fishing boat burned to its keel",
+   "kind": "Wayside",
+   "cell": [
+    375,
+    965
+   ],
+   "light": "a fishing boat burned to its keel on the quay",
+   "sound": "water",
+   "smell": "char",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-37",
+   "zone": "z6",
+   "n": 37,
+   "name": "A dead gull on the breakwater's wall",
+   "kind": "Wayside",
+   "cell": [
+    1175,
+    1050
+   ],
+   "light": "a dead gull on the Breakwater's wall",
+   "sound": "water on stone",
+   "smell": "salt",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-38",
+   "zone": "z6",
+   "n": 38,
+   "name": "The lamp-room glass catching the low sun",
+   "kind": "Wayside",
+   "cell": [
+    1300,
+    1225
+   ],
+   "light": "the dead light-tower's lamp-room, its glass catching the low sun",
+   "sound": "water",
+   "smell": "salt",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-39",
+   "zone": "z6",
+   "n": 39,
+   "name": "A hull's ribs walked like a ladder at low water",
+   "kind": "Wayside",
+   "cell": [
+    669,
+    1004
+   ],
+   "light": "a hull on her side with her ribs bare",
+   "sound": "water",
+   "smell": "salt",
+   "use": [
+    "the ribs: walked like a ladder, at low water"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the tide",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z6-40",
+   "zone": "z6",
+   "n": 40,
+   "name": "A salt-rake left by the pans, nobody in sight",
+   "kind": "Wayside",
+   "cell": [
+    1350,
+    625
+   ],
+   "light": "a salt-rake lying by the pans, with nobody in sight",
+   "sound": "wind",
+   "smell": "salt, smoke",
+   "use": [
+    "the rake: whoever works the pans does not wait to be met"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-41",
+   "zone": "z6",
+   "n": 41,
+   "name": "A cairn of stove-bricks",
+   "kind": "Wayside",
+   "cell": [
+    280,
+    305
+   ],
+   "light": "a stack of fire-bricks at a lane end",
+   "sound": "wind",
+   "smell": "old soot",
+   "use": [
+    "the stack: a reavers' marker, meaning this row is done"
+   ],
+   "finds": [
+    {
+     "what": "what the stack means",
+     "dc": 12,
+     "how": "know the reavers' markers"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-42",
+   "zone": "z6",
+   "n": 42,
+   "name": "The Watching Hill",
+   "kind": "Place",
+   "cell": [
+    110,
+    110
+   ],
+   "light": "a chalk hill north-west of the upper town, its whole seaward face scratched with writing, small and close, from the turf down to as high as a person can reach",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the hill: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-43",
+   "zone": "z6",
+   "n": 43,
+   "name": "A dead reaver under a fallen lintel",
+   "kind": "Wayside",
+   "cell": [
+    1330,
+    355
+   ],
+   "light": "a reaver caught by the lintel he was prising",
+   "sound": "wind",
+   "smell": "old soot",
+   "use": [
+    "none: he is dead"
+   ],
+   "finds": [
+    {
+     "what": "his stove-hook, still in the wall",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-44",
+   "zone": "z6",
+   "n": 44,
+   "name": "The Proving House",
+   "kind": "Place",
+   "cell": [
+    1410,
+    110
+   ],
+   "light": "a long brick shed alone in the fields north-east of the city; behind it, a slope of rusted iron plates thrown down like broken crockery",
+   "sound": "wind",
+   "smell": "rust",
+   "use": [
+    "the shed: nobody lives there",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-45",
+   "zone": "z6",
+   "n": 45,
+   "name": "The inlet's masts seen from the hill",
+   "kind": "Wayside",
+   "cell": [
+    205,
+    830
+   ],
+   "light": "the drowned hulls' masts in the inlet below, like a burned wood",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-46",
+   "zone": "z6",
+   "n": 46,
+   "name": "The Seamark",
+   "kind": "Place",
+   "cell": [
+    110,
+    670
+   ],
+   "light": "a blunt stone pyramid on the high ground west of the city, above the slip, grey now, with a rusted iron ring at its top",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the mark: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z6-47",
+   "zone": "z6",
+   "n": 47,
+   "name": "Hull-seals on the drowned decks",
+   "kind": "Hunting ground",
+   "cell": [
+    700,
+    1140
+   ],
+   "light": "drowned decks, polished by bellies",
+   "sound": "a cough from a dark hold",
+   "smell": "salt",
+   "use": [
+    "none: crossing hull to hull at low water is crossing bulls",
+    "they fear fire"
+   ],
+   "finds": [
+    {
+     "what": "which hulls they hold",
+     "dc": 12,
+     "how": "listen for the cough, and look for a polished deck"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hull-seals",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z6-48",
+   "zone": "z6",
+   "n": 48,
+   "name": "A fluecowl in the upper town",
+   "kind": "Hunting ground",
+   "cell": [
+    770,
+    420
+   ],
+   "light": "one lived-in house among the gutted ones",
+   "sound": "wind",
+   "smell": "smoke",
+   "use": [
+    "the house: lived in",
+    "by whom is not written"
+   ],
+   "finds": [
+    {
+     "what": "the one chimney that draws badly on a still night",
+     "dc": 12,
+     "how": "watch the smoke"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a fluecowl, in the chimney",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z6-49",
+   "zone": "z6",
+   "n": 49,
+   "name": "The Quay Children under the black waterfront",
+   "kind": "Hunting ground",
+   "cell": [
+    640,
+    960
+   ],
+   "light": "under the black waterfront",
+   "sound": "water",
+   "smell": "salt, char",
+   "use": [
+    "none: a company that feeds them is shown the harbour's chains for nothing, where the reavers sell a chart",
+    "a company that sails with reavers is robbed"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Quay Children, about twenty (the number is never the same two weeks running)",
+     "where": "under the black waterfront",
+     "when": "slack tide"
+    },
+    {
+     "who": "Siskin, about fourteen, who leads them",
+     "where": "with the band",
+     "when": "not written"
+    },
+    {
+     "who": "Pip Stave, about eleven, her second",
+     "where": "with the band",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Quay Children, who cut the reavers' mooring lines and rob their boats",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z6-50",
+   "zone": "z6",
+   "n": 50,
+   "name": "The Debt's Hands on the hill road at dusk",
+   "kind": "Hunting ground",
+   "cell": [
+    150,
+    140
+   ],
+   "light": "the hill road, at dusk",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "none: they can be argued with",
+    "they keep a count"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Debt's Hands, about six, with Collector Ishar and Tamesh",
+     "where": "the hill road",
+     "when": "dusk"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Debt's Hands, who come to a door at dusk and ask for the house's light",
+     "when": "dusk"
+    },
+    {
+     "what": "the dark, for a company with no lantern",
+     "when": "night"
+    }
+   ]
+  }
+ ]
+}

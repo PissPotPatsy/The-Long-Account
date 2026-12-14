@@ -1,0 +1,1077 @@
+{
+ "zone": "z6",
+ "plans": [
+  {
+   "id": "grange-hold",
+   "name": "A grange-hold on the Downs",
+   "rooms": 8
+  },
+  {
+   "id": "wexhaven",
+   "name": "Wexhaven and the Burned Quay",
+   "rooms": 9
+  },
+  {
+   "id": "constance",
+   "name": "The Constance",
+   "rooms": 6
+  },
+  {
+   "id": "site-z6-6",
+   "name": "The Stove Sledge",
+   "rooms": 3
+  },
+  {
+   "id": "site-z6-9",
+   "name": "The Rear-guard Barricade",
+   "rooms": 3
+  },
+  {
+   "id": "site-z6-19",
+   "name": "The Fishers’ Stair",
+   "rooms": 3
+  },
+  {
+   "id": "site-z6-32",
+   "name": "The Burned Ropewalk",
+   "rooms": 3
+  },
+  {
+   "id": "site-z6-42",
+   "name": "The Watching Hill",
+   "rooms": 3
+  },
+  {
+   "id": "site-z6-44",
+   "name": "The Proving House",
+   "rooms": 3
+  },
+  {
+   "id": "site-z6-46",
+   "name": "The Seamark",
+   "rooms": 3
+  }
+ ],
+ "sheets": [
+  {
+   "id": "grange-hold-1",
+   "zone": "z6",
+   "name": "The toll-post",
+   "light": "a post, and a chain across the Trace",
+   "sound": "the chain",
+   "smell": "wet chalk",
+   "use": [
+    "the toll",
+    "see the sheet \"A grange-hold on the Downs\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "grange-hold",
+   "planName": "A grange-hold on the Downs",
+   "room": "1",
+   "same_as": "z6-2"
+  },
+  {
+   "id": "grange-hold-2",
+   "plan": "grange-hold",
+   "planName": "A grange-hold on the Downs",
+   "room": "2",
+   "name": "The outer field",
+   "zone": "z6",
+   "light": "a field sown in strips",
+   "sound": "as the zone",
+   "smell": "wet earth",
+   "use": [
+    "the strips: rye"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "grange-hold-3",
+   "plan": "grange-hold",
+   "planName": "A grange-hold on the Downs",
+   "room": "3",
+   "name": "The wall and its gate",
+   "zone": "z6",
+   "light": "a wall with a gate wide enough for a wagon",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the gate"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "wintermen",
+     "where": "the gate",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "grange-hold-4",
+   "plan": "grange-hold",
+   "planName": "A grange-hold on the Downs",
+   "room": "4",
+   "name": "The yard and the tithe barn",
+   "zone": "z6",
+   "light": "a yard, and a timber barn the size of a church",
+   "sound": "as the zone",
+   "smell": "straw",
+   "use": [
+    "the yard: wagons",
+    "the barn: the threshing floor down the middle, the aisles on either side",
+    "its great doors, blessed by the Keeping"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "grange-hold-5",
+   "plan": "grange-hold",
+   "planName": "A grange-hold on the Downs",
+   "room": "5",
+   "name": "The granary",
+   "zone": "z6",
+   "light": "a granary on staddle stones",
+   "sound": "as the zone",
+   "smell": "grain",
+   "use": [
+    "the granary: rye, under guard day and night"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "guards",
+     "where": "the granary",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "grange-hold-6",
+   "plan": "grange-hold",
+   "planName": "A grange-hold on the Downs",
+   "room": "6",
+   "name": "The steward's house",
+   "zone": "z6",
+   "light": "a house with a hall",
+   "sound": "as the zone",
+   "smell": "smoke",
+   "use": [
+    "the hall: the march-lord's empty chair",
+    "the counting room, north-east",
+    "the steward's chamber, south-east"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "grange-hold-7",
+   "plan": "grange-hold",
+   "planName": "A grange-hold on the Downs",
+   "room": "7",
+   "name": "The wintermen's barracks",
+   "zone": "z6",
+   "light": "a low range of four rooms",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the barracks"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "wintermen: hired swords, paid in grain",
+     "where": "the barracks",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "grange-hold-8",
+   "plan": "grange-hold",
+   "planName": "A grange-hold on the Downs",
+   "room": "8",
+   "name": "The watch tower",
+   "zone": "z6",
+   "light": "a watch tower",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the tower: the view to the next grange-hold's tower"
+   ],
+   "finds": [
+    {
+     "what": "news from the coast",
+     "dc": 10,
+     "how": "ask at the tower"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "wexhaven-1",
+   "plan": "wexhaven",
+   "planName": "Wexhaven and the Burned Quay",
+   "room": "1",
+   "name": "The Trace road in",
+   "zone": "z6",
+   "light": "the road coming in past the last toll-post",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the road: the first sight of the upper town"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "greymaw, on the Trace above the city",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "wexhaven-2",
+   "zone": "z6",
+   "name": "The upper town",
+   "light": "houses with every chimney broken open",
+   "sound": "wind in the chimneys",
+   "smell": "old soot",
+   "use": [
+    "the houses: gutted for their stoves",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [
+    {
+     "what": "stoves",
+     "dc": 12,
+     "how": "search the houses"
+    }
+   ],
+   "who": [
+    {
+     "who": "Corvin Hale's crew",
+     "where": "wherever the current job is",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "Corvin Hale's reavers, who will fight, trade or let a company go",
+     "when": "not written"
+    }
+   ],
+   "plan": "wexhaven",
+   "planName": "Wexhaven and the Burned Quay",
+   "room": "2",
+   "same_as": "z6-5"
+  },
+  {
+   "id": "wexhaven-3",
+   "zone": "z6",
+   "name": "The Long Steps",
+   "light": "a long stair down through the burned lower city",
+   "sound": "stone falling, below",
+   "smell": "char",
+   "use": [
+    "the stair: down to the quay",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [
+    {
+     "what": "salvage",
+     "dc": 12,
+     "how": "search beside the stair"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "fallen floors in the lower city",
+     "when": "always"
+    }
+   ],
+   "plan": "wexhaven",
+   "planName": "Wexhaven and the Burned Quay",
+   "room": "3",
+   "same_as": "z6-11"
+  },
+  {
+   "id": "wexhaven-4",
+   "zone": "z6",
+   "name": "The harbour square",
+   "light": "a square with a dry fountain full of ash",
+   "sound": "wind",
+   "smell": "ash",
+   "use": [
+    "the fountain",
+    "the square, where the proclamation was read",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "wexhaven",
+   "planName": "Wexhaven and the Burned Quay",
+   "room": "4",
+   "same_as": "z6-13"
+  },
+  {
+   "id": "wexhaven-5",
+   "zone": "z6",
+   "name": "The Burned Quay",
+   "light": "black warehouse ribs and fallen cranes on a black shelf of quay",
+   "sound": "water on the quay",
+   "smell": "char, salt",
+   "use": [
+    "Gytha Marrin's chair, set where she can see the inlet",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [
+    {
+     "what": "rope",
+     "dc": 12,
+     "how": "search the quay"
+    },
+    {
+     "what": "ship's stores",
+     "dc": 12,
+     "how": "search the quay"
+    }
+   ],
+   "who": [
+    {
+     "who": "Gytha Marrin, the Receipt-Wife",
+     "where": "her chair on the quay",
+     "when": "not written"
+    }
+   ],
+   "hunts": [],
+   "plan": "wexhaven",
+   "planName": "Wexhaven and the Burned Quay",
+   "room": "5",
+   "same_as": "z6-14"
+  },
+  {
+   "id": "wexhaven-6",
+   "plan": "wexhaven",
+   "planName": "Wexhaven and the Burned Quay",
+   "room": "6",
+   "name": "The customs vaults",
+   "zone": "z6",
+   "light": "stone vaults under the quay, stone-roofed and unburned",
+   "sound": "voices",
+   "smell": "smoke",
+   "use": [
+    "the middle vault: the receipts, eleven thousand, in barrels",
+    "the four other vaults, two on either side, where people live"
+   ],
+   "finds": [
+    {
+     "what": "a receipt",
+     "dc": 12,
+     "how": "search the barrels in the middle vault"
+    }
+   ],
+   "who": [
+    {
+     "who": "a few hundred people",
+     "where": "the four other vaults",
+     "when": "always"
+    },
+    {
+     "who": "Mother Grice, midwife of the vaults",
+     "where": "the customs vaults",
+     "when": "not written"
+    },
+    {
+     "who": "Enoch Crowder, once a prover of the fleet's stoves",
+     "where": "the customs vaults, where he lives",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "wexhaven-7",
+   "plan": "wexhaven",
+   "planName": "Wexhaven and the Burned Quay",
+   "room": "7",
+   "name": "Wat Hebble's slip",
+   "zone": "z6",
+   "light": "a slip",
+   "sound": "water",
+   "smell": "salt",
+   "use": [
+    "the slip: where the shipwright built the Small Mercy from wreck timber, over nine years"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Wat Hebble, shipwright",
+     "where": "the slip",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "wexhaven-8",
+   "zone": "z6",
+   "name": "The Breakwater",
+   "light": "a stone arm out to a dead light-tower",
+   "sound": "water on stone",
+   "smell": "salt",
+   "use": [
+    "the arm",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [
+    {
+     "what": "glass that catches the dusk",
+     "dc": 10,
+     "how": "look out along the arm at dusk"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "wexhaven",
+   "planName": "Wexhaven and the Burned Quay",
+   "room": "8",
+   "same_as": "z6-20"
+  },
+  {
+   "id": "wexhaven-9",
+   "zone": "z6",
+   "name": "The inlet of drowned hulls",
+   "light": "a forest of masts standing out of grey water at every angle",
+   "sound": "water in the hulls",
+   "smell": "salt",
+   "use": [
+    "the crossing: hull to hull, at dead low water",
+    "the Constance is at the deep end",
+    "see the sheet \"Wexhaven and the Burned Quay\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hull-seals on the drowned decks",
+     "when": "always"
+    },
+    {
+     "what": "the tide",
+     "when": "not written"
+    }
+   ],
+   "plan": "wexhaven",
+   "planName": "Wexhaven and the Burned Quay",
+   "room": "9",
+   "same_as": "z6-23"
+  },
+  {
+   "id": "constance-1",
+   "plan": "constance",
+   "planName": "The Constance",
+   "room": "1",
+   "name": "The exposed side",
+   "zone": "z6",
+   "light": "a sloping flank of planking",
+   "sound": "water in the hull",
+   "smell": "salt",
+   "use": [
+    "the flank: the way aboard, walked like a sloping street at dead low water"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the tide",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "constance-2",
+   "plan": "constance",
+   "planName": "The Constance",
+   "room": "2",
+   "name": "The upper deck",
+   "zone": "z6",
+   "light": "a deck burned to the beams",
+   "sound": "as the zone",
+   "smell": "char",
+   "use": [
+    "none: char"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "constance-3",
+   "plan": "constance",
+   "planName": "The Constance",
+   "room": "3",
+   "name": "The gun deck",
+   "zone": "z6",
+   "light": "a deck half flooded",
+   "sound": "standing water",
+   "smell": "as the zone",
+   "use": [
+    "the gun deck"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "constance-4",
+   "plan": "constance",
+   "planName": "The Constance",
+   "room": "4",
+   "name": "The galley",
+   "zone": "z6",
+   "light": "the galley",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the slag-iron stove, on its iron bed: too heavy for one"
+   ],
+   "finds": [
+    {
+     "what": "the stove",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "constance-5",
+   "zone": "z6",
+   "name": "The hold",
+   "light": "the Constance's hold, under water and dark",
+   "sound": "none",
+   "smell": "salt",
+   "use": [
+    "none: it holds one dark space and strikes whatever enters it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the hulk-conger",
+     "when": "always"
+    }
+   ],
+   "plan": "constance",
+   "planName": "The Constance",
+   "room": "5",
+   "same_as": "z6-25"
+  },
+  {
+   "id": "constance-6",
+   "plan": "constance",
+   "planName": "The Constance",
+   "room": "6",
+   "name": "The great cabin",
+   "zone": "z6",
+   "light": "a cabin at the stern, its windows staved in",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the great cabin"
+   ],
+   "finds": [
+    {
+     "what": "whatever the cabin held that the fire missed (what is not written)",
+     "dc": 15,
+     "how": "search the cabin"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-6-1",
+   "plan": "site-z6-6",
+   "planName": "The Stove Sledge",
+   "room": "1",
+   "name": "The lane’s turn",
+   "zone": "z6",
+   "light": "a tight turn between house walls, too tight for a loaded sledge",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the turn: the jam"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-6-2",
+   "zone": "z6",
+   "name": "The sledge",
+   "light": "a sledge jammed across a lane, a stove still on it",
+   "sound": "wind",
+   "smell": "old soot",
+   "use": [
+    "the sledge: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that the rope has been cut, as if the crew left in a hurry",
+     "dc": 10,
+     "how": "look at the rope"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z6-6",
+   "planName": "The Stove Sledge",
+   "room": "2",
+   "same_as": "z6-6"
+  },
+  {
+   "id": "site-z6-6-3",
+   "plan": "site-z6-6",
+   "planName": "The Stove Sledge",
+   "room": "3",
+   "name": "The stove",
+   "zone": "z6",
+   "light": "a stove roped on, the rope cut",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the stove: a load for two"
+   ],
+   "finds": [
+    {
+     "what": "that the rope was cut",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-9-1",
+   "plan": "site-z6-9",
+   "planName": "The Rear-guard Barricade",
+   "room": "1",
+   "name": "The head of the Long Steps",
+   "zone": "z6",
+   "light": "the top of a long stair, where the Steps reach the upper town",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the stair head: the way down to the harbour"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-9-2",
+   "zone": "z6",
+   "name": "The barricade",
+   "light": "carts and doors piled across a stair head, black on one side",
+   "sound": "wind",
+   "smell": "char",
+   "use": [
+    "the barricade: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "Crown pikes, still in it",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z6-9",
+   "planName": "The Rear-guard Barricade",
+   "room": "2",
+   "same_as": "z6-9"
+  },
+  {
+   "id": "site-z6-9-3",
+   "plan": "site-z6-9",
+   "planName": "The Rear-guard Barricade",
+   "room": "3",
+   "name": "The burned side",
+   "zone": "z6",
+   "light": "the harbour side, charred",
+   "sound": "as the zone",
+   "smell": "char",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "that whoever held it held it the night the harbour burned",
+     "dc": 12,
+     "how": "the char is on the harbour side"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-19-1",
+   "plan": "site-z6-19",
+   "planName": "The Fishers’ Stair",
+   "room": "1",
+   "name": "The quay’s face",
+   "zone": "z6",
+   "light": "the quay's face, east of the customs vaults",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the wall"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-19-2",
+   "zone": "z6",
+   "name": "The stair",
+   "light": "worn steps down a black wall",
+   "sound": "water",
+   "smell": "salt",
+   "use": [
+    "the stair: down the quay's face to the water, east of the vaults",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "vault people, fishing with lines weighted with nails",
+     "where": "the stair's foot",
+     "when": "night"
+    }
+   ],
+   "hunts": [],
+   "plan": "site-z6-19",
+   "planName": "The Fishers’ Stair",
+   "room": "2",
+   "same_as": "z6-19"
+  },
+  {
+   "id": "site-z6-19-3",
+   "plan": "site-z6-19",
+   "planName": "The Fishers’ Stair",
+   "room": "3",
+   "name": "The water",
+   "zone": "z6",
+   "light": "dark water at the stair's foot",
+   "sound": "water",
+   "smell": "as the zone",
+   "use": [
+    "the water"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "vault people, fishing with lines weighted with nails",
+     "where": "the stair's foot",
+     "when": "night"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-32-1",
+   "plan": "site-z6-32",
+   "planName": "The Burned Ropewalk",
+   "room": "1",
+   "name": "The walk’s head",
+   "zone": "z6",
+   "light": "the head of the line",
+   "sound": "as the zone",
+   "smell": "char",
+   "use": [
+    "the walk's head: where the royal fleet's rope was laid"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-32-2",
+   "zone": "z6",
+   "name": "The stumps",
+   "light": "a straight line of black stumps",
+   "sound": "wind",
+   "smell": "char",
+   "use": [
+    "the walk: a quarter of a mile, on the way to the salt-pans",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z6-32",
+   "planName": "The Burned Ropewalk",
+   "room": "2",
+   "same_as": "z6-32"
+  },
+  {
+   "id": "site-z6-32-3",
+   "plan": "site-z6-32",
+   "planName": "The Burned Ropewalk",
+   "room": "3",
+   "name": "The way on",
+   "zone": "z6",
+   "light": "the track going on",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the track: to the salt-pans"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-42-1",
+   "plan": "site-z6-42",
+   "planName": "The Watching Hill",
+   "room": "1",
+   "name": "The sheep path",
+   "zone": "z6",
+   "light": "a path up the back of the hill, worn to chalk",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the path"
+   ],
+   "finds": [
+    {
+     "what": "candle ends in a hollow",
+     "dc": 12,
+     "how": "look off the path"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-42-2",
+   "plan": "site-z6-42",
+   "planName": "The Watching Hill",
+   "room": "2",
+   "name": "The face",
+   "zone": "z6",
+   "light": "a wall of chalk cut with thousands of names and one date repeated",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the face"
+   ],
+   "finds": [
+    {
+     "what": "names of those who sailed, cut by those who stayed",
+     "dc": 10,
+     "how": "read the face"
+    },
+    {
+     "what": "a second date, added below some of the names",
+     "dc": 12,
+     "how": "read closely"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-42-3",
+   "plan": "site-z6-42",
+   "planName": "The Watching Hill",
+   "room": "3",
+   "name": "The top line",
+   "zone": "z6",
+   "light": "along the top, one sentence in letters a foot high",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the top line"
+   ],
+   "finds": [
+    {
+     "what": "WE SAW YOU GO",
+     "dc": 10,
+     "how": "read it"
+    },
+    {
+     "what": "under it, smaller and newer: AND WE ARE STILL HERE",
+     "dc": 12,
+     "how": "read closely"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-44-1",
+   "plan": "site-z6-44",
+   "planName": "The Proving House",
+   "room": "1",
+   "name": "The cart road",
+   "zone": "z6",
+   "light": "a paved road from the city, grassed over",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the road"
+   ],
+   "finds": [
+    {
+     "what": "a plate-sledge with a broken trace",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-44-2",
+   "plan": "site-z6-44",
+   "planName": "The Proving House",
+   "room": "2",
+   "name": "The bays",
+   "zone": "z6",
+   "light": "twelve brick bays, each with a stove-bed and a flue",
+   "sound": "as the zone",
+   "smell": "rust, old soot",
+   "use": [
+    "the bays"
+   ],
+   "finds": [
+    {
+     "what": "a galley stove, whole, in the seventh bay, sitting where it was proved and never collected",
+     "dc": 12,
+     "how": "walk the bays"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-44-3",
+   "plan": "site-z6-44",
+   "planName": "The Proving House",
+   "room": "3",
+   "name": "The tip",
+   "zone": "z6",
+   "light": "hundreds of cracked plates lying down the bank",
+   "sound": "as the zone",
+   "smell": "rust",
+   "use": [
+    "the tip"
+   ],
+   "finds": [
+    {
+     "what": "a ship's name, stamped on each plate",
+     "dc": 10,
+     "how": "turn one over"
+    },
+    {
+     "what": "that some of the names are in the inlet, and some never came back to it",
+     "dc": 15,
+     "how": "know the inlet's hulls"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-46-1",
+   "plan": "site-z6-46",
+   "planName": "The Seamark",
+   "room": "1",
+   "name": "The cliff path",
+   "zone": "z6",
+   "light": "a path up the slope from Wat Hebble's slip",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the path"
+   ],
+   "finds": [
+    {
+     "what": "a lime bucket, the lime set solid in it",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-46-2",
+   "plan": "site-z6-46",
+   "planName": "The Seamark",
+   "room": "2",
+   "name": "The mark",
+   "zone": "z6",
+   "light": "a stepped pyramid with no door, its seaward face cleaner than the rest",
+   "sound": "as the zone",
+   "smell": "lime",
+   "use": [
+    "the mark"
+   ],
+   "finds": [
+    {
+     "what": "that the seaward face has been limewashed again, not long ago, as high as a brush on a pole reaches",
+     "dc": 12,
+     "how": "look at the seaward face"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z6-46-3",
+   "plan": "site-z6-46",
+   "planName": "The Seamark",
+   "room": "3",
+   "name": "The ring",
+   "zone": "z6",
+   "light": "an iron ring at the top, with a block and a frayed line",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the line: for hoisting a lantern"
+   ],
+   "finds": [
+    {
+     "what": "tallow on the top step",
+     "dc": 12,
+     "how": "climb to the top"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}

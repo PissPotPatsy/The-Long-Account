@@ -63,6 +63,11 @@ nothing. Slag dust, rust and cold stone on the rim; brimstone on the Scald; wet 
 hold walls on rises, each watch tower in sight of the next; the White Horse on the highest down. Wind over open
 down, a toll chain, voices at a gate. Wet chalk and wet turf; straw and smoke near a hold.
 
+**Z6, Wexhaven and the Burned Quay.** A chalk hill town above a burned harbour: houses with every chimney broken
+open, a long stair down through black streets, black warehouse ribs on a black shelf of quay, and an inlet of
+masts standing out of grey water at every angle; the dead light-tower's glass catching the dusk. Wind in broken
+chimneys, water in drowned hulls, stone still coming down in the lower city. Old soot above, char and salt below.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
@@ -74,3 +79,4 @@ down, a toll chain, voices at a gate. Wet chalk and wet turf; straw and smoke ne
 | Z1 | 67 of 67 | 58 of 58, in 16 plans: `z1-rooms.json` (23 point to the zone sheet). Kell Tor's inside is kept shut |
 | Z7 | 81 of 81 | 132 of 132, in 25 plans: `z7-rooms.json` (11 point to the zone sheet). `vault-edge` has no sheets, by rule; the walled galleries and Kell Tor's inside are kept shut |
 | Z5 | 48 of 48 | 66 of 66, in 14 plans: `z5-rooms.json` (4 point to the zone sheet). The Salt Trace's fen stretch is here, because Z5's sheet points to it |
+| Z6 | 50 of 50 | 44 of 44, in 10 plans: `z6-rooms.json` (12 point to the zone sheet). The typical grange-hold plan is here, because Z6's sheet points to it |

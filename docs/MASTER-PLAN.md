@@ -82,8 +82,9 @@ story where the game needs it; make a new public repo for the game, separate fro
   in Z2's 27 plans** (`data/areas/z2-rooms.json`). **67 of 67 places on the Z1 zone sheet** (`data/areas/z1.json`) and **58 of 58 rooms
   in Z1's 16 plans** (`data/areas/z1-rooms.json`). **81 of 81 places on the Z7 zone sheet** (`data/areas/z7.json`) and **132 of 132 rooms in
   Z7's 25 plans** (`data/areas/z7-rooms.json`; the Vault edge has no sheets, by rule). **48 of 48 places on the Z5 zone sheet**
-  (`data/areas/z5.json`) and **66 of 66 rooms in Z5's 14 plans** (`data/areas/z5-rooms.json`). New, not ruled on.
-  In all: 479 zone places and 625 rooms of 7 zones; 21 zones to go.
+  (`data/areas/z5.json`) and **66 of 66 rooms in Z5's 14 plans** (`data/areas/z5-rooms.json`). **50 of 50 places on the Z6 zone sheet**
+  (`data/areas/z6.json`) and **44 of 44 rooms in Z6's 10 plans** (`data/areas/z6-rooms.json`). New, not ruled on.
+  In all: 529 zone places and 669 rooms of 8 zones; 20 zones to go.
 - Five pictures of the look.
 
 ## The work, in order
@@ -95,7 +96,7 @@ story where the game needs it; make a new public repo for the game, separate fro
   (doors, levers, bells, hearths, thresholds); what can be found and how hard it is to find; who stands where at
   each time of day; what hunts and when. One zone per batch, in the order of the road below. Each zone is two
   batches: the places on its zone sheet, then the numbered rooms of its own plans (`data/areas/<zone>-rooms`).
-  The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2, Z1, Z7 and Z5 done (zone sheets and rooms). Z6 next.**
+  The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2, Z1, Z7, Z5 and Z6 done (zone sheets and rooms). The Round (Z8a) next.**
 
 **B. An area book for each of the 28 zones**: its lore in one page; its characters; its part of the main road; side
 quests (at least one for each named place); shops with stock and prices; every person's lines; cutscenes as numbered
@@ -163,3 +164,4 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-13, sixteenth sitting: A2 for the other 63 rooms of Z7 done (Z7 complete: 132 rooms in 25 plans). Next: Z5's zone sheet.
 - 2026-12-13, seventeenth sitting: A2 for Z5's zone sheet done (48 sheets). The owner on the old kinds' looks: "yes the look is good" (the goblin, ork, ogre and troll stand as they are). Next: Z5's rooms, then Z6.
 - 2026-12-13, eighteenth sitting: A2 for the 66 rooms of Z5's 14 plans done. Noticed: the Kings' Barrows show eight name-stones standing and one barrow without, while Whitlow's east wall holds four barrow-stones; left as written, for the owner. Next: Z6's zone sheet.
+- 2026-12-13, nineteenth sitting: A2 for Z6 done, zone sheet (50) and rooms (44 in 10 plans) in one pull request. Next: the Round, Z8a first.
