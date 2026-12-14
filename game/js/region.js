@@ -34,7 +34,7 @@ const tex = (cv, rx = 1, rz = 1) => { const t = new THREE.CanvasTexture(cv); t.m
 
 // ---- figures: one drawing per kind, shared by everyone of that kind
 const base = {}; const texOfKind = (k) => { if (!base[k]) { const s = sheet(k), t = new THREE.CanvasTexture(s.canvas); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; base[k] = { s, t }; } const b = base[k], t = b.t.clone(); t.repeat.set(1 / SHEET_COLS, 1 / SHEET_ROWS); t.needsUpdate = true; return { s: b.s, t }; };
-const STRIDE = { greymaw: 1.25, boar: 1.0, rook: 0.24 };      // metres to one walk cycle
+const STRIDE = { greymaw: 1.25, 'greymaw-yellow': 1.25, boar: 1.0, rook: 0.24 };      // metres to one walk cycle
 class Fig {
   constructor(kind, x, z, face = 1) {
     const { s, t } = texOfKind(kind); this.kind = kind; this.pos = new THREE.Vector3(x, 0, z); this.to = null; this.face = face; this.t = Math.random() * 3; this.dist = 0; this.speed = 2.3; this.tex = t;
@@ -977,19 +977,22 @@ function buildUpLand(L, zoneData) {
     const yard = A('yard')[0], yc = mid(yard);
     for (const a of L.areas.filter((x) => x.k === 'room' && x.rect)) house(a, { h: 2.3, roof: a.z === 4 ? 'timber' : 'slate', doorToward: yc, smoke: !a.z && a.rect[0][1] > -3 });
     for (const w of L.walls) { const a = w.pts[0], b = w.pts[w.pts.length - 1], f = L.flat.find((x) => x.rect && inR(a[0], a[1], x.rect, 0.2)); stoneWall(a, b, f ? f.y : H(...a), 2.3, 0.4, []); }      // the partitions between the cottages
-    const kilnAt = (a, split) => { const [cx, cz, r] = a.circle, y = (L.flat.find((f) => f.circle === a.circle || (f.circle && f.circle[0] === cx)) || { y: H(cx, cz) }).y, hh = r * 1.9, n = 18;      // a squat stone tower, battered in toward its lip
+    const kilnAt0 = (a, split) => { const [cx, cz, r] = a.circle, y = (L.flat.find((f) => f.circle === a.circle || (f.circle && f.circle[0] === cx)) || { y: H(cx, cz) }).y, hh = r * 1.9, n = 18;      // a squat stone tower, battered in toward its lip
       for (let i = 0; i < n; i++) { const a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2, am = (a0 + a1) / 2; if (split && Math.abs(Math.sin((am - 0.9) / 2)) < 0.1) continue;      // the crack, lip to firemouth, wide enough to walk into
         const isMouth = !split && Math.abs(am - Math.PI / 2) < 0.2, seg = box(2 * Math.PI * r / n + 0.05, isMouth ? hh - 1.4 : hh, 0.9, ashM, cx + Math.cos(am) * (r - 0.45), y + (isMouth ? 1.4 + (hh - 1.4) / 2 : hh / 2), cz + Math.sin(am) * (r - 0.45), -am + Math.PI / 2); seg.rotation.x = 0; seg.scale.z = 1; }
       for (let i = 0; i < n; i++) { const a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2; if (split && Math.abs(Math.sin(((a0 + a1) / 2 - 0.9) / 2)) < 0.1) continue; solid.push({ ax: ox + cx + Math.cos(a0) * (r - 0.4), az: oz + cz + Math.sin(a0) * (r - 0.4), bx: ox + cx + Math.cos(a1) * (r - 0.4), bz: oz + cz + Math.sin(a1) * (r - 0.4), r: 0.45 }); }
       if (!split) { const fm = box(1.0, 1.1, 0.2, new THREE.MeshBasicMaterial({ color: 0xfff2d0 }), cx, y + 0.6, cz + r - 0.15); const l = new THREE.PointLight(0xffe2b0, 40, 22, 1.4); l.position.set(cx, y + 1.2, cz + r + 1.2); G.add(l); litFires.push([ox + cx, oz + cz + r + 1]); const top = new THREE.Mesh(new THREE.CircleGeometry(r - 0.9, 16), new THREE.MeshLambertMaterial({ color: 0x3a302a, emissive: 0x5a1e08 })); top.rotation.x = -Math.PI / 2; top.position.set(cx, y + hh - 0.4, cz); G.add(top); smokeAt(cx, cz, y + hh); S.kiln = [cx, cz + r + 2]; S.fire = S.kiln; }
       else { S.crack = [cx + Math.cos(0.9) * (r + 1.5), cz + Math.sin(0.9) * (r + 1.5)]; for (let i = 0; i < 8; i++) box(0.6 + rnd() * 0.5, 0.4, 0.5, ashM, cx + (rnd() - 0.5) * r, y + 0.2, cz + (rnd() - 0.5) * r, rnd() * 3); } };
+    // each kiln is its own group, so it can be cut down to a stump while the party is behind it from the camera
+    const kilnAt = (a, split) => { const n0 = G.children.length, [cx, cz, r] = a.circle, y = (L.flat.find((f) => f.circle === a.circle || (f.circle && f.circle[0] === cx)) || { y: H(cx, cz) }).y; kilnAt0(a, split);
+      const T = new THREE.Group(); T.position.set(cx, y, cz); for (const o of G.children.slice(n0)) { o.position.x -= cx; o.position.y -= y; o.position.z -= cz; T.add(o); } G.add(T); cutaways.push({ g: T, x: ox + cx, z: oz + cz, r }); };
     for (const a of L.areas.filter((x) => x.circle)) kilnAt(a, a.k === 'ruin');
     // the chalk cut: a white face going up behind the kilns, in benches, along the far edges of the cut
     for (const a of A('snow')) { const pts = a.poly || [[a.rect[0][0], a.rect[0][1]], [a.rect[1][0], a.rect[0][1]], [a.rect[1][0], a.rect[1][1]], [a.rect[0][0], a.rect[1][1]]], zmin = Math.min(...pts.map((q) => q[1])), xmax = Math.max(...pts.map((q) => q[0]));
       for (const [p, q] of pts.map((pp, i) => [pp, pts[(i + 1) % pts.length]])) { const north = Math.abs(p[1] - zmin) < 0.5 && Math.abs(q[1] - zmin) < 0.5, east = Math.abs(p[0] - xmax) < 0.5 && Math.abs(q[0] - xmax) < 0.5; if (!north && !east) continue;
         const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz), n = Math.max(1, Math.round(l / 2.5)); for (let i = 0; i < n; i++) { const t = (i + 0.5) / n, px = p[0] + dx * t, pz = p[1] + dz * t, y = H(px, pz); for (let k = 0; k < 4; k++) { const hh = 2.4 + rnd() * 1.4, dd = 1.6 + rnd() * 1.2, jog = (rnd() - 0.5) * 0.9; const o = box(l / n + 0.3 + rnd() * 0.6, hh, dd, chalkM, px + (east ? k * 1.7 + jog : jog * 0.4), y + k * 2.4 + hh / 2 - 0.3, pz - (north ? k * 1.7 + jog : jog * 0.4), -Math.atan2(dz, dx) + (rnd() - 0.5) * 0.12); o.rotation.z = (rnd() - 0.5) * 0.06; } }
         wallSolid(p, q, 1.0); } }
-    for (const a of A('water').filter((x) => x.rect)) { const [[x0, z0], [x1, z1]] = a.rect, c = mid(a), y = H(...c); const wtr = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), new THREE.MeshLambertMaterial({ color: 0x8fa0a0 })); wtr.rotation.x = -Math.PI / 2; wtr.position.set(c[0], y + 0.05, c[1]); G.add(wtr); for (const [p, q] of [[[x0, z0], [x1, z0]], [[x1, z0], [x1, z1]], [[x1, z1], [x0, z1]], [[x0, z1], [x0, z0]]]) wallSolid(p, q, 0.3); }      // the pool in the cut, milky with lime
+    for (const a of A('water').filter((x) => x.rect)) { const [[x0, z0], [x1, z1]] = a.rect, c = mid(a), y = H(...c); const wtr = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), new THREE.MeshPhongMaterial({ color: 0xb4beb4, emissive: 0x151a18, specular: 0x8a948e, shininess: 90 })); wtr.rotation.x = -Math.PI / 2; wtr.position.set(c[0], y + 0.04, c[1]); G.add(wtr); const edge = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0 + 0.5, z1 - z0 + 0.5), new THREE.MeshLambertMaterial({ color: 0x6f7770 })); edge.rotation.x = -Math.PI / 2; edge.position.set(c[0], y + 0.02, c[1]); G.add(edge); for (let i = 0; i < 22; i++) { const t = i / 22, side = i % 4, px = side < 2 ? x0 + (x1 - x0) * ((t * 4) % 1) : side === 2 ? x0 - 0.2 : x1 + 0.2, pz = side === 0 ? z0 - 0.2 : side === 1 ? z1 + 0.2 : z0 + (z1 - z0) * ((t * 4) % 1); box(0.5 + rnd() * 0.6, 0.18 + rnd() * 0.2, 0.4 + rnd() * 0.4, chalkM, px, y + 0.1, pz, rnd() * 3); } for (let i = 0; i < 9; i++) { const f = new THREE.Mesh(new THREE.CircleGeometry(0.12 + rnd() * 0.25, 7), new THREE.MeshLambertMaterial({ color: 0xe4e2d8 })); f.rotation.x = -Math.PI / 2; f.position.set(x0 + 0.5 + rnd() * (x1 - x0 - 1), y + 0.06, z0 + 0.4 + rnd() * (z1 - z0 - 0.8)); G.add(f); } for (const [p, q] of [[[x0, z0], [x1, z0]], [[x1, z0], [x1, z1]], [[x1, z1], [x0, z1]], [[x0, z1], [x0, z0]]]) wallSolid(p, q, 0.3); }      // the pool in the cut, milky with lime
     for (const a of A('rock')) { const c = mid(a); for (let i = 0; i < 3; i++) { const o = new THREE.Mesh(new THREE.DodecahedronGeometry(1.2 + i * 0.3, 0), chalkM); o.position.set(c[0] + (i - 1) * 1.6, H(...c) + 0.8, c[1]); o.rotation.set(i, i * 2, 0); G.add(o); } blockAt(c[0], c[1], 2.4); }
     for (const m of L.marks.filter((x) => x.t === 'nest')) { const [mx, mz] = m.at; for (let i = 0; i < 16; i++) box(0.3 + rnd() * 0.5, 0.12, 0.3 + rnd() * 0.5, new THREE.MeshLambertMaterial({ color: [0xd8d4c6, 0x9a968a, 0x6a645a, 0xbfb7a6][i % 4] }), mx + (rnd() - 0.5) * 2.4, H(mx, mz) + 0.08, mz + (rnd() - 0.5) * 2, rnd() * 3); for (let i = 0; i < 4; i++) box(0.08, 0.08, 0.8, boneM, mx + (rnd() - 0.5) * 2, H(mx, mz) + 0.12, mz + (rnd() - 0.5) * 2, rnd() * 3); }      // the troll's lie in the cut: bones in the chalk
     S.yard = yc; S.track = yc; }
@@ -1682,6 +1685,7 @@ function climb(dir) { if (underClimb(dir)) return true; if (bankClimb(dir)) retu
 // badly hurt (all the lore's, bestiary.md).
 const DRAWN = { greymaw: /greymaw/i, goblin: /goblin/i }, OUT = { greymaw: ['ashfall', 'miasma', 'hoarfrost'], goblin: ['ashfall'] };      // (the peat-boar is drawn only with the clock running: boarStep)      // the bestiary's weather table: Greymaw on the roads in ashfall, close in by smell in miasma, hunt by moon in hoarfrost; goblins hunt by ash-light and go to ground in sleet
 const SEEN = { greymaw: 'Greymaw. They pace you, out past the light.', goblin: 'Goblins. They keep out of reach and wait for a turned back.', boar: 'Peat-boar, rooting in the wet ground. Shy, until they are cornered.' };
+const cutaways = [];      // tall things cut down to a stump while they stand between the camera and the party (the kilns)
 const packs = []; let rules = null, slice = null, levels = null, fight = null, mode = 'walk', litFires = [], coldFires = [];
 const areaMid = (a) => a.rect ? [(a.rect[0][0] + a.rect[1][0]) / 2, (a.rect[0][1] + a.rect[1][1]) / 2] : a.circle ? [a.circle[0], a.circle[1]] : a.poly ? [a.poly.reduce((v, q) => v + q[0], 0) / a.poly.length, a.poly.reduce((v, q) => v + q[1], 0) / a.poly.length] : [0, 0];
 function setHunters(zoneData) {
@@ -2070,10 +2074,11 @@ function trollStep(dt) {
   const lead = party[0], moving = !!(party[0].to || keys.w || keys.a || keys.s || keys.d || keys.arrowup || keys.arrowdown || keys.arrowleft || keys.arrowright), running = moving && (keys.shift || state.run), k = wx ? (HEAR[wx.id] === undefined ? 1 : HEAR[wx.id]) : 1;
   for (const T of trolls) { const d = T.dogs[0], f = d.fig; f.mesh.visible = f.shadow.visible = !d.gone && !(story.run && !T.beat);
     if (T.spent || mode !== 'walk') { if (!d.down) f.update(dt); continue; }
-    T.t += dt; const reach = (running ? 14 : moving ? 6 : 0) * k, near = Math.hypot(f.pos.x - lead.pos.x, f.pos.z - lead.pos.z);
-    if (reach > 0 && near < reach) { const er = near * 0.35, ea = Math.sin(tNow * 12.9898 + T.home[0]) * 43758.5453 % 6.283; T.spot = [lead.pos.x + Math.cos(ea) * er, lead.pos.z + Math.sin(ea) * er]; T.heard = tNow; if (T.state === 'rest' || T.state === 'back') { T.state = 'go'; if (!T.told) { T.told = true; say('The stone on the shelf turns its head. Stand still and be stone.'); } } }
+    T.t += dt; const bare = T.beat && story.run && story.run.id === 'W10' ? (story.run.calm ? 0 : story.run.bare ? 0.5 : 1) : 1, reach = (running ? 14 : moving ? 6 : 0) * k * bare, near = Math.hypot(f.pos.x - lead.pos.x, f.pos.z - lead.pos.z);
+    if (reach > 0 && near < reach) { const er = near * 0.35, ea = Math.sin(tNow * 12.9898 + T.home[0]) * 43758.5453 % 6.283; T.spot = [lead.pos.x + Math.cos(ea) * er, lead.pos.z + Math.sin(ea) * er]; T.heard = tNow; T.stone = false; if (T.beat) w10Heard(T); if (T.state === 'rest' || T.state === 'back') { T.state = 'go'; if (!T.told) { T.told = true; say('The stone on the shelf turns its head. Stand still and be stone.'); } } }
+    if (T.beat && w10Sump(T, dt)) { f.update(dt, 2.9); continue; }
     if (T.state === 'go') { f.ready = true; const dd = Math.hypot(f.pos.x - T.spot[0], f.pos.z - T.spot[1]); if (dd > 1.3) f.to = new THREE.Vector3(T.spot[0], 0, T.spot[1]); else { f.to = null; T.state = 'pound'; T.pt = 0; f.play('attack', 1.1); } }
-    else if (T.state === 'pound') { T.pt += dt; if (T.pt > 0.62 && !T.struck) { T.struck = true; if (party.some((q) => !q.away && Math.hypot(q.pos.x - T.spot[0], q.pos.z - T.spot[1]) < 2.1)) { T.state = 'fight'; startFight(T); continue; } }
+    else if (T.state === 'pound') { T.pt += dt; if (T.pt > 0.62 && !T.struck) { T.struck = true; if (party.some((q) => !q.away && Math.hypot(q.pos.x - T.spot[0], q.pos.z - T.spot[1]) < 2.1)) { if (T.beat) { w10Caught(T); } else { T.state = 'fight'; startFight(T); continue; } } }
       if (T.pt > 1.2) { T.struck = false; T.state = tNow - T.heard < 6 ? 'listen' : 'back'; } }
     else if (T.state === 'listen') { f.ready = true; f.to = null; if (tNow - T.heard >= 6) T.state = 'back'; else if (Math.hypot(f.pos.x - T.spot[0], f.pos.z - T.spot[1]) > 1.3) T.state = 'go'; }
     if (T.state === 'go' && tNow - T.heard > 6) T.state = 'back';
@@ -2149,7 +2154,7 @@ const NAMES = { rafe: 'Rafe', merrick: 'Merrick', edda: 'Edda' }, IX = { rafe: 0
 // them. A beat is staged only when everything it needs is drawn. Story state (which beats are done, who walks) is
 // kept in the browser where it can be. region.html?story starts or carries on the winter; without it the country is
 // open to walk with all three (the test country).
-const STORY_KEY = 'long-account-story-1', STAGED = { W0: stageW0, W1: stageW1, W2: stageW2, W3: stageW3 };
+const STORY_KEY = 'long-account-story-1', STAGED = { W0: stageW0, W1: stageW1, W2: stageW2, W3: stageW3, W10: stageW10 };
 const story = { on: false, done: [], wounds: [], beat: null, run: null };
 function present(id) { if (!story.on) return true; return storyParty().includes(id); }
 function storyParty() { const next = (zoneBook && zoneBook.road || []).find((r) => r.part === 'winter' && !story.done.includes(r.id)); const p = next && next.party ? next.party.toLowerCase() : 'rafe, merrick, edda'; return ['rafe', 'merrick', 'edda'].filter((id) => p.includes(id)); }
@@ -2186,6 +2191,95 @@ function stageW1(beat) {
   story.run = { id: 'W1', pk, fire: [fx, fz], d0: Math.hypot(start[0] - fx, start[1] - fz), bitten: false, t: 0 };
   say(`${beat.title}. The south wet, at dusk; the Watchhouse fire somewhere north.`);
 }
+
+// W10, Lime (the book; novel chapter 10): the blind quarry-troll over the chalk cut at the Split Kiln. Rafe and Edda
+// go; Merrick is kept back from the lime, in the yard. The book's tell ("Ears turn before it moves. It goes to the last
+// sound.") and counter ("Walk barefoot; throw a stone to move it; lead it to the lime sump.") are played through the
+// troll's own hearing (lore/bestiary.md); the cost (four of Rafe's left ribs; the Watch shield) and the find (half a
+// cart of lime, enough for one ground) go into the story's save. Two notes call a dog off Merrick's hand at the kiln,
+// and a yellow Greymaw dog with one white foot comes to it: a clue only, and it stays a dog.
+// By rule (new): where the two start; that bare feet halve what a step carries; that a chalk lump goes 9 m the way
+// they last walked and is heard within 16 m (the bestiary's blade-on-stone reach); that the troll comes to a stone in
+// the sump only to the edge, but goes over the edge after a person's sound there; that a catch is the troll's two
+// claws under its own block (no stand-up fight: it is tier IV, leave), and a hero brought to nothing ends the try;
+// that the book's blow lands at the first catch near Rafe or, failing that, as it goes into the sump; that the lime
+// water sends it back up to its shelf, burned and quiet for the rest of the beat (the atlas keeps it in the cut); and
+// when the dog comes and goes.
+function stageW10(beat) {
+  const L = lands.find((q) => q.plan === 'split-kiln'), T = trolls.find((t) => t.plan === 'split-kiln'), wa = L && L.areas.find((a) => a.k === 'water' && a.rect);
+  if (!L || !T || !wa) { say('The Split Kiln, its troll or its sump is not drawn here.'); return; }
+  const free = (x, z) => { for (let r = 0; r < 6; r += 0.5) for (let a = 0; a < 6.28; a += 0.6) { const px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r; if (!blocked(px, pz)) return [px, pz]; } return [x, z]; };
+  const [[x0, z0], [x1, z1]] = wa.rect, sump = [L.at[0] + x0, L.at[1] + z0, L.at[0] + x1, L.at[1] + z1];
+  const st = free(L.at[0] + 31.5, L.at[1] + 15.5), mh = free(L.at[0] + 24.2, L.at[1] + 21);
+  storyParty().forEach((id, i) => { const f = party[IX[id]]; f.pos.set(st[0] - i * 0.9, 0, st[1] + i * 0.6); f.to = null; f.anim = null; f.update(0); }); trail.length = 0; route = null;
+  const m = party[IX.merrick]; m.away = true; m.tied = true; m.mesh.visible = m.shadow.visible = true; m.pos.set(mh[0], 0, mh[1]); m.face = 1; m.to = null; m.update(0);
+  T.beat = true; T.state = 'rest'; T.spent = false; T.told = false; T.stone = false; const tf = T.dogs[0].fig; tf.pos.set(T.home[0], 0, T.home[1]); tf.to = null; tf.anim = null; tf.update(0);
+  const dog = new Fig('greymaw-yellow', mh[0] - 10, mh[1] + 2.5, 1); dog.speed = 2.2; dog.mesh.visible = dog.shadow.visible = false; dog.update(0);
+  const S = slice.party, hp = {}; for (const id of storyParty()) { const u = S.find((q) => q.id === id), g = levels ? levels.grown(id) : { hp: 0 }; hp[id] = u.hp + g.hp; }
+  story.run = { id: 'W10', T, L, sump, hp, ac: Object.fromEntries(S.map((u) => [u.id, u.ac])), bare: false, calm: false, dir: [1, -0.6], last: [st[0], st[1]], cost: false, step: 'cut', dog, mh, t: 0, stones: 0, rng: makeRng(1010 + Math.floor(tNow * 1000)) };
+  camAt.set(st[0], 0, st[1]); w10Buttons();
+  say(`${beat.title}. The Split Kiln. Merrick stays in the yard, back from the lime; Rafe and Edda go up the chalk cut.`);
+  story.cues = (story.cues || []).concat([{ at: tNow + 3.6, fn: () => say('G: boots off or on. T: throw a lump of chalk the way you last walked. Lead it to the lime sump.') }]);
+}
+const inSump = (x, z, m = 0) => { const s = story.run && story.run.sump; return !!s && x >= s[0] - m && x <= s[2] + m && z >= s[1] - m && z <= s[3] + m; };
+function w10Buttons() { const run = story.run, box = $('orders'); box.replaceChildren(); if (!run || run.id !== 'W10' || run.step !== 'cut' || mode !== 'walk') return;
+  for (const [name, fn] of [[run.bare ? 'Boots on' : 'Boots off', w10Boots], ['Throw a stone', w10Stone]]) { const b = document.createElement('button'); b.type = 'button'; b.textContent = name; b.onclick = () => { fn(); }; box.append(b); } }
+function w10Boots() { const run = story.run; if (!run || run.id !== 'W10' || run.step !== 'cut') return false; run.bare = !run.bare;
+  say(run.bare ? 'Boots off. Bare feet on the chalk: a step carries half as far.' : 'Boots on.'); w10Buttons(); return true; }
+function w10Heard(T) { const run = story.run; if (!run || run.id !== 'W10' || run.tell) return; run.tell = true; say('Its ears turn before it moves. It goes to the last sound.'); }
+function w10Stone() { const run = story.run; if (!run || run.id !== 'W10' || run.step !== 'cut' || run.fly) return false; const T = run.T, lead = party[0];
+  if (Math.hypot(lead.pos.x - T.home[0], lead.pos.z - T.home[1]) > 34) return false;
+  const [dx, dz] = run.dir, L = Math.hypot(dx, dz) || 1, b = [lead.pos.x + dx / L * 9, lead.pos.z + dz / L * 9];
+  const mesh = new THREE.Mesh(new THREE.DodecahedronGeometry(0.12), new THREE.MeshLambertMaterial({ color: 0xe6e2d6 })); mesh.position.set(lead.pos.x, height(lead.pos.x, lead.pos.z) + 1.5, lead.pos.z); root.add(mesh);
+  run.fly = { a: [lead.pos.x, lead.pos.z], b, t: 0, mesh }; run.stones++; return true; }
+function w10Land(run) { const T = run.T, f = T.dogs[0].fig, [x, z] = run.fly.b; run.fly.mesh.position.set(x, height(x, z) + 0.08, z); run.lumps = (run.lumps || []).concat(run.fly.mesh); run.fly = null;
+  if (Math.hypot(f.pos.x - x, f.pos.z - z) > 16) { say('The chalk clacks down. Too far off for it to hear.'); return; }
+  let spot = [x, z]; if (inSump(x, z)) { const s = run.sump, d = [x - s[0], s[2] - x, z - s[1], s[3] - z], k = d.indexOf(Math.min(...d)); spot = [k === 0 ? s[0] - 0.6 : k === 1 ? s[2] + 0.6 : x, k === 2 ? s[1] - 0.6 : k === 3 ? s[3] + 0.6 : z];
+    say('A plop in the lime water. It comes to the edge and stands: water is not ground it pounds.'); } else say('A lump of chalk clacks down nine paces on.');
+  T.spot = spot; T.heard = tNow; T.stone = true; w10Heard(T); if (T.state === 'rest' || T.state === 'back' || T.state === 'listen') T.state = 'go'; }
+// a catch: both fists, under the troll's own block
+function w10Caught(T) { const run = story.run; if (!run || run.id !== 'W10') return; const d = T.dogs[0].data;
+  for (const id of storyParty()) { const q = party[IX[id]]; if (q.away || Math.hypot(q.pos.x - T.spot[0], q.pos.z - T.spot[1]) >= 2.1) continue;
+    if (id === 'rafe' && !run.cost) { w10Blow(run); continue; }
+    let dmg = 0; for (let k = 0; k < 2; k++) { const r = 1 + Math.floor(run.rng() * 20); if (r === 1 || (r < 20 && r + d.atk < run.ac[id])) continue; let x = d.dmg[2]; for (let j = 0; j < d.dmg[0] * (r === 20 ? 2 : 1); j++) x += 1 + Math.floor(run.rng() * d.dmg[1]); dmg += x; }
+    run.hp[id] = Math.max(0, run.hp[id] - dmg); q.play(run.hp[id] ? 'hurt' : 'fall', 0.8, !run.hp[id]);
+    say(dmg ? `Both fists, on ${NAMES[id]}: ${dmg}. ${run.hp[id]} left.` : `Both fists, into the chalk beside ${NAMES[id]}.`); if (dmg && talk) talk.call('hit_taken', { who: id, every: 0 }); }
+  if (storyParty().some((id) => run.hp[id] <= 0)) { run.step = 'lost'; story.cues = (story.cues || []).concat([{ at: tNow + 1.6, fn: () => w10Lost(run) }]); } }
+function w10Blow(run) { const r = party[IX.rafe], d = run.T.dogs[0].data; run.cost = true; let x = d.dmg[2]; for (let j = 0; j < d.dmg[0]; j++) x += 1 + Math.floor(run.rng() * d.dmg[1]);
+  run.hp.rafe = Math.max(1, run.hp.rafe - x); r.play('hurt', 0.8); if (talk) talk.call('hit_taken', { who: 'rafe', every: 0 });
+  say(`Both fists, on Rafe. Four of his left ribs; the Watch shield. ${x}; ${run.hp.rafe} left.`); story.wounds.push({ who: 'rafe', where: 'four left ribs', beat: 'W10' }); saveStory(); }
+function w10Lost(run) { card('<h1>The cut keeps them</h1><p>One of the two is down in the troll\'s ring. Nobody goes back up for lime today.</p>', 'Back to the yard', () => {
+  for (const l of run.lumps || []) root.remove(l); if (run.fly) root.remove(run.fly.mesh); run.dog.mesh.visible = run.dog.shadow.visible = false; party.forEach((f) => { f.anim = null; });
+  if (run.cost) story.wounds = story.wounds.filter((w) => w.beat !== 'W10'); saveStory(); story.run = null; stageW10(story.beat); }); }
+// the sump: after a person's sound at its edge it goes over, and the lime water sends it back to its shelf
+function w10Sump(T, dt) { const run = story.run; if (!run || run.id !== 'W10') return false; const f = T.dogs[0].fig;
+  if (run.step === 'cut' && T.state === 'go' && !T.stone && T.spot && inSump(T.spot[0], T.spot[1], 1.8)) { run.step = 'sump'; T.state = 'sump'; run.st = 0; const s = run.sump;
+    run.into = [Math.max(s[0] + 1.2, Math.min(s[2] - 1.2, T.spot[0])), Math.max(s[1] + 1.0, Math.min(s[3] - 1.0, T.spot[1]))]; f.to = new THREE.Vector3(run.into[0], 0, run.into[1]); w10Buttons(); }
+  if (T.state !== 'sump') return false; run.st += dt; f.ready = true;
+  if (run.st > 1.4 && !run.burned) { run.burned = true; f.to = null; f.play('hurt', 1.0); say('It comes to the last sound and goes over the edge, into the lime water. The lime takes its hide. It thrashes.');
+    if (!run.cost) { const r = party[IX.rafe]; if (Math.hypot(r.pos.x - f.pos.x, r.pos.z - f.pos.z) < 10) w10Blow(run); } }
+  if (run.burned && run.st < 7 && !f.anim) f.play('hurt', 0.9);
+  if (run.burned && run.st < 7 && (run.rip || 0) < run.st) { run.rip = run.st + 0.8; const g = new THREE.Mesh(new THREE.RingGeometry(0.5, 0.6, 28), new THREE.MeshBasicMaterial({ color: 0xf2f0e6, transparent: true, opacity: 0.5, depthWrite: false })); g.rotation.x = -Math.PI / 2; g.position.set(f.pos.x, height(f.pos.x, f.pos.z) + 0.12, f.pos.z); g.userData.t0 = run.st; root.add(g); (run.rings = run.rings || []).push(g); }
+  for (const g of run.rings || []) { const a = run.st - g.userData.t0, k = 1 + a * 2.6; g.scale.set(k, k, k); g.material.opacity = Math.max(0, 0.5 - a * 0.25); if (a > 2.2 && g.parent) root.remove(g); }
+  if (run.st >= 7) { run.calm = true; run.step = 'down'; T.state = 'back'; T.stone = false; say('It drags itself out and back up to its shelf, white to the shoulders, and sits. Back down to the yard.'); }
+  return true; }
+function w10Step(dt) { const run = story.run; if (!run || run.id !== 'W10') return; const lead = party[0]; run.t += dt;
+  const dx = lead.pos.x - run.last[0], dz = lead.pos.z - run.last[1]; if (dx * dx + dz * dz > 0.04) { run.dir = [dx, dz]; run.last = [lead.pos.x, lead.pos.z]; }
+  if (run.fly) { const F = run.fly; F.t += dt; const u = Math.min(1, F.t / 0.55), x = F.a[0] + (F.b[0] - F.a[0]) * u, z = F.a[1] + (F.b[1] - F.a[1]) * u; F.mesh.position.set(x, height(x, z) + 1.5 * (1 - u) + 2.4 * Math.sin(Math.PI * u), z); F.mesh.rotation.x += dt * 9; if (u >= 1) w10Land(run); }
+  if (mode !== 'walk') return; const g = run.dog;
+  if (run.step === 'down' && Math.hypot(lead.pos.x - run.mh[0], lead.pos.z - run.mh[1]) < 10) { run.step = 'dog'; run.dt = 0; g.mesh.visible = g.shadow.visible = true; say('A dog comes in off the road\'s edge: yellow, one white foot. It comes to Merrick\'s hand.'); }
+  if (run.step !== 'dog') return; run.dt += dt; const tx = run.mh[0] - 0.95, tz = run.mh[1] + 0.25;
+  if (run.dt < 6.5) { if (Math.hypot(g.pos.x - tx, g.pos.z - tz) > 0.3) g.to = new THREE.Vector3(tx, 0, tz); else { g.to = null; g.face = 1; } }
+  if (run.dt > 6.5 && !run.notes) { run.notes = true; say('Two notes, from somewhere past the kiln. Nobody to be seen.'); }
+  if (run.dt > 8) g.to = new THREE.Vector3(run.mh[0] - 34, 0, run.mh[1] + 20);
+  g.update(dt, run.dt > 8 ? 2.8 : 2.0);
+  if (run.dt > 15 && !run.ended) { run.ended = true; g.mesh.visible = g.shadow.visible = false; say('It goes to the notes. Merrick looks at his hand.'); w10Finish(run); } }
+function w10Finish(run) {
+  card('<h1>Lime</h1><p>The troll sits on its shelf over the chalk cut, white to the shoulders. Madge Furlow\'s households load the lime.</p><p><b>Cost.</b> Four of Rafe\'s left ribs; the Watch shield.</p><p><b>Found.</b> Half a cart of lime. Enough for one ground.</p><p><b>At the kiln.</b> Two notes called a dog off Merrick\'s hand: yellow, one white foot. Nobody was seen.</p>', 'Go on', () => {
+    if (!run.cost) { story.wounds.push({ who: 'rafe', where: 'four left ribs', beat: 'W10' }); }      // the book's cost stands, however the blow fell
+    story.spent = (story.spent || []).concat(['the Watch shield (the book gives it as this beat\'s cost; it is split in the hall in chapter 27, so the game keeps it in hand)']);
+    story.finds = (story.finds || []).concat(['half a cart of lime: enough for one ground']); state.limeCart = (state.limeCart || 0) + 0.5;
+    const T = run.T; T.beat = false; T.state = 'back'; party[IX.merrick].tied = false; story.done.push('W10'); story.run = null; saveStory(); state.beatDone = 'W10'; $('orders').replaceChildren(); story.nextAt = tNow + 8; }); }
 
 // the next beat, when one is done
 function nextBeat() { if (story.run && !story.done.includes(story.run.id)) return; story.beat = null; story.run = null; const beats = (zoneBook.road || []).filter((r) => r.part === 'winter');
@@ -2414,7 +2508,7 @@ function w0Finish(run) {
 function storyStep(dt) {
   if (story.nextAt && tNow >= story.nextAt) { story.nextAt = 0; nextBeat(); }      // the next beat, in the game's own time
   if (story.cues && story.cues.length) { const due = story.cues.filter((c) => tNow >= c.at); story.cues = story.cues.filter((c) => tNow < c.at); for (const c of due) c.fn(); }
-  w0Step(dt); w2Step(dt); w3Step(dt);
+  w0Step(dt); w2Step(dt); w3Step(dt); w10Step(dt);
   const run = story.run; if (!run || run.id !== 'W1' || mode !== 'walk') return; const lead = party[0], pk = run.pk; run.t += dt;
   const d = Math.hypot(lead.pos.x - run.fire[0], lead.pos.z - run.fire[1]);
   if (run.t > 5 && !run.seen) { run.seen = true; say('Greymaw. One comes in low with its tail down. It is not tame.'); setTimeout(() => say('Do not whistle. Keep moving to the fire.'), 3800); }
@@ -2511,6 +2605,7 @@ function step(dt) {
     if (mode === 'walk' && !den.spent && slice && Math.abs(lead.pos.z - den.at[1]) < 9 && lead.pos.x > den.at[0] - 13.5 && lead.pos.x < den.at[0] + 8) startDen(); }
   for (const pk of packs) if (pk.spent) for (const d of pk.dogs) { if (d.fled && !d.gone) { d.fig.update(dt, 5); if (d.fig.pos.distanceTo(party[0].pos) > 35) d.gone = true; } else if (d.down) d.fig.update(dt); }
   camAt.lerp(new THREE.Vector3(lead.pos.x + 2.5 * lead.face, 0, lead.pos.z * 1), Math.min(1, dt * 2.2));
+  for (const c of cutaways) { const occ = c.z > lead.pos.z - 1 && c.z - lead.pos.z < 13 && Math.abs(camAt.x - c.x) < c.r + 3.5, t = occ ? 0.2 : 1; c.g.scale.y += (t - c.g.scale.y) * Math.min(1, dt * 6); }
   camY += ((Math.abs(lead.pos.y) > 1 ? lead.pos.y : 0) - camY) * Math.min(1, dt * 4);
   { const vw = window.__region.view; camera.position.set(camAt.x, (vw ? vw.h : 10.2) + camY, camAt.z + (vw ? vw.d : 14.5)); } camera.lookAt(camAt.x, 1.0 + camY, camAt.z - 0.6);      // view: a higher look, for the stills only
   { const e = party[2]; lamp.position.set(e.pos.x + 0.6, e.pos.y + 2.1, e.pos.z + 1.6); lamp.intensity = e.away ? 0 : (13 + Math.sin(tNow * 9) * 0.8 + Math.sin(tNow * 23) * 0.5) * lampK; moths.visible = moths.visible && !e.away; }
@@ -2524,12 +2619,12 @@ function step(dt) {
 }
 function resize() { const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(1, 1280 / w); const W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); frame.size(W, H); }
 addEventListener('resize', resize);
-addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (FKEYS[k] && mode === 'walk' && state.ready) { form = FKEYS[k]; say(`${FORMS[form].name}. ${FORMS[form].says}`); } if (!keys[k] && (k === 'e' || k === 'q') && state.ready && mode === 'walk') climb(k === 'e' ? 1 : -1); if (!keys[k] && k === 'r' && state.ready && mode === 'walk') restMenu(); if (!keys[k] && k === 'f' && state.ready && mode === 'walk') { if (!takeLime() && !cowlAct() && !taper() && !clapRing()) lightFire(); } keys[k] = true; });
+addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (FKEYS[k] && mode === 'walk' && state.ready) { form = FKEYS[k]; say(`${FORMS[form].name}. ${FORMS[form].says}`); } if (!keys[k] && (k === 'e' || k === 'q') && state.ready && mode === 'walk') climb(k === 'e' ? 1 : -1); if (!keys[k] && k === 'r' && state.ready && mode === 'walk') restMenu(); if (!keys[k] && k === 'g' && state.ready && mode === 'walk') w10Boots(); if (!keys[k] && k === 't' && state.ready && mode === 'walk') w10Stone(); if (!keys[k] && k === 'f' && state.ready && mode === 'walk') { if (!takeLime() && !cowlAct() && !taper() && !clapRing()) lightFire(); } keys[k] = true; });
 addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { w10Stone, w10Boots, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
