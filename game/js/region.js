@@ -66,17 +66,18 @@ let houses = [];
 // a building and where a point stands against it: local metres, and how far outside its walls (0 inside)
 function houseAt(x, z) { for (const b of houses) { const lx = x - b.at[0], lz = z - b.at[1], ex = Math.max(0, Math.abs(lx) - b.half[0]), ez = Math.max(0, Math.abs(lz) - b.half[1]), d = Math.hypot(ex, ez); if (d < 10) return { b, lx, lz, d }; } return null; }
 const PAD = 0.1;
-function height(x, z) { const h = ground(x, z), hs = houses.length ? houseAt(x, z) : null; if (!hs) return h; const b = hs.b, pad = b.pad === undefined ? PAD : b.pad;
+function height(x, z) { const sf = siteFloor(x, z); if (sf !== null) return sf; const h = ground(x, z), hs = houses.length ? houseAt(x, z) : null; if (!hs) return h; const b = hs.b, pad = b.pad === undefined ? PAD : b.pad;
   if (hs.d === 0 && b.cur > 0) return pad + b.cur * b.floor_h;      // on an upper floor
   if (b.water && hs.d > 0) { const wd = Math.hypot(hs.lx - b.water.at[0], hs.lz - b.water.at[1]); if (wd < 5) { const k = Math.min(1, Math.max(0, (5 - wd) / 3)); return pad + ((WATER_Y - 0.5) - pad) * k; } }      // the culvert's arch stands half in water
   const k = Math.min(1, Math.max(0, (10 - hs.d) / 4.5)); return h + (pad - h) * k; }
 function ground(x, z) {
+  let mere = null; if (site) { const lx = x - site.at[0], lz = z - site.at[1]; if (Math.abs(lx) < 60 && Math.abs(lz) < 50 && inPoly(lx / 1.12, lz / 1.12, site.ground)) return -7; const sp = spurAt(x, z); if (sp !== null) return sp; const r = Math.hypot(lx / 52, lz / 44); if (r < 2.4) mere = { deep: WATER_Y - 1.4 - (r < 1.6 ? 0 : 0), t: Math.max(0, Math.min(1, (r - 1.7) / 0.7)) }; }      // the site's island stands on its own; round it the mere is deep (its fabric: everything else is water)      // the site's island stands on its own; under it the mere is deep
   const w = nearWay(x, z); const half = w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2;
   if (w.d <= half + 0.3) return w.kind === 'road' ? 0.22 : 0.06;
   const n = noise(x, z), pl = nearPlace(x, z).d;
   const firm = Math.min(1, Math.max(0, (w.d - half - (w.kind === 'road' ? 1.4 : 2)) / (w.kind === 'road' ? 3.5 : 9))), keep = Math.min(1, Math.max(0, (pl - 14) / 16));        // the ground falls away from a way over nine metres, and holds up round a place
   const wet = n > -0.05 ? Math.min(1, (n + 0.05) / 0.3) : 0;
-  return 0.05 - firm * 0.12 + n * 0.1 - wet * firm * keep * 3.6;
+  const g0 = 0.05 - firm * 0.12 + n * 0.1 - wet * firm * keep * 3.6; return mere ? Math.min(g0, mere.deep + (g0 - mere.deep) * mere.t) : g0;
 }
 const dry = (x, z) => height(x, z) > WATER_Y + 0.15;
 
@@ -89,7 +90,7 @@ const moths = new THREE.Points(new THREE.BufferGeometry().setAttribute('position
 let talk = null, wx = null;
 const herons = [], trail = []; let camY = 0;
 const WADE = 0.75, WADE_PACE = 0.4;          // new: water to the thigh can be waded at 40 parts in 100; deeper, the mere takes a walker
-const canGo = (x, z) => height(x, z) > WATER_Y - WADE && !blocked(x, z);
+const canGo = (x, z) => { if (site && site.cur > 0) { const f = siteFloor(x, z), lx = x - site.at[0], lz = z - site.at[1]; if (f === null || (site.cur === 2 && !inR(lx, lz, site.steps))) { if (site.cur === 2 && tNow - (state.wadeSaid || -99) > 6) { state.wadeSaid = tNow; say('The steps down: do not wade. Eels.'); } return false; } return !blocked(x, z); } return height(x, z) > WATER_Y - WADE && !blocked(x, z); };
 const solid = [];       // wall pieces and blocking props, as segments in metres with a half-thickness
 // how far a point stands clear of every solid (negative inside one)
 function clearance(x, z) { let c = 1e9; for (const q of solid) { if (q.b && (q.k || 0) !== q.b.cur) continue; const dx = q.bx - q.ax, dz = q.bz - q.az, L = Math.hypot(dx, dz); let d; if (L < 0.01) d = Math.hypot(x - q.ax, z - q.az); else { const ux = dx / L, uz = dz / L, al = (x - q.ax) * ux + (z - q.az) * uz, pe = Math.abs((x - q.ax) * uz - (z - q.az) * ux), out = al < 0 ? -al : al > L ? al - L : 0, side = pe - q.r; d = out > 0 && side > 0 ? Math.hypot(out, side) : Math.max(out, side); c = Math.min(c, d); continue; } c = Math.min(c, d - q.r); } return c; }      // square-ended, as blocked() is
@@ -130,7 +131,7 @@ function weatherLook(dt) {
 
 function build(zoneData) {
   for (const r of R.routes) if (r.kind !== 'listen') for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i]; segs.push({ ax: a[0], az: a[1], bx: b[0], bz: b[1], L2: (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, kind: r.kind }); }
-  houses = R.buildings || [];
+  houses = R.buildings || []; if (R.sites && R.sites[0]) site = { ...R.sites[0], cur: 0, built: false };
   const [x0, x1] = R.bounds.x, [z0, z1] = R.bounds.y, M = 90, step = 4;
   const nx = Math.ceil((x1 - x0 + 2 * M) / step), nz = Math.ceil((z1 - z0 + 2 * M) / step);
   // the ground, a height at every six metres, tinted by wetness and by a slow patchwork so no two fields look alike
@@ -144,7 +145,7 @@ function build(zoneData) {
     for (let i = 0; i < 2600; i++) { c.fillStyle = ['#2a271f', '#454030', '#322e24', '#4d4a34', '#26241d'][i % 5]; const x = r() * 256, y = r() * 256, w = 2 + r() * 9, h = 1 + r() * 3; c.fillRect(x, y, w, h); c.fillRect(x - 256, y, w, h); c.fillRect(x, y - 256, w, h); }
     for (let i = 0; i < 1500; i++) { c.strokeStyle = ['#6b6a40', '#585a36', '#7a744a', '#4a4c30'][i % 4]; c.lineWidth = 1; const x = r() * 256, y = r() * 256, l = 3 + r() * 7, a = -0.5 + r() * 0.5; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
     for (let i = 0; i < 40; i++) { c.fillStyle = '#1c1f1f'; const x = r() * 240, y = r() * 240; c.beginPath(); c.ellipse(x, y, 3 + r() * 7, 2 + r() * 3, 0, 0, 7); c.fill(); } }
-  root.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(gc), vertexColors: true })));
+  { const gm = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(gc), vertexColors: true })); root.add(gm); (state.surfaceOnly = state.surfaceOnly || []).push(gm); }
   frame.water.scale.set(5, 5, 1); frame.water.position.set((x0 + x1) / 2, WATER_Y, (z0 + z1) / 2);
   // the ways: a ribbon along each drawn line. A road is paved and stands a little proud on its bank; a track is worn earth.
   const roadM = new THREE.MeshLambertMaterial({ map: tex(tile('road', 256)) }), bankM = new THREE.MeshLambertMaterial({ map: tex(tile('rubble', 128)) }), trackM = new THREE.MeshLambertMaterial({ map: tex(tile('mud', 128)), color: 0xb9a184 });
@@ -161,7 +162,7 @@ function build(zoneData) {
   let sd = 20261214; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const lists = [[], [], [], []];
   let reedN = 0; for (let i = 0; i < 60000 && reedN < 20000; i++) { const [x, z] = spot(), h = height(x, z); if (h > -0.05 || h < WATER_Y - 0.5) continue; if (h < WATER_Y + 0.1 && rnd() < 0.75) continue; lists[i % 4].push([x, Math.max(h, WATER_Y), z, 0.8 + rnd() * 0.9]); reedN++; }
-  lists.forEach((l, k) => { const im = new THREE.InstancedMesh(reedG, reedM[k], l.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)); l.forEach((p, i) => { m4.compose(new THREE.Vector3(p[0], p[1], p[2]), q, new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); });
+  lists.forEach((l, k) => { const im = new THREE.InstancedMesh(reedG, reedM[k], l.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)); l.forEach((p, i) => { m4.compose(new THREE.Vector3(p[0], p[1], p[2]), q, new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); state.surfaceOnly.push(im); });
   state.reeds = lists.flat().length;
   // more of what grows and lives in a fen, each by rule and each from the lore: sedge tussocks on the wet ground,
   // drowned bog-pine snags standing in the meres (the bog-pine the peat-cutters dig), and gallows herons, which the
@@ -182,7 +183,7 @@ function build(zoneData) {
     // a place stands beside its way, not on it: three metres clear of a road's edge on the side it was drawn
     let [x, z] = p.at; const use = (s.use || []).join(' ; ').toLowerCase() + ' ' + s.name.toLowerCase(), y = () => height(x, z);
     const props = []; let k = 0; const spot = () => { const a = k++ * 2.1 + p.n; return [x + Math.cos(a) * 3.2, z + Math.sin(a) * 2.2 - 2.5]; };
-    const ownB = houses.some((b) => b.place === p.id), has = (re) => !ownB && re.test(use);      // a place with its own building has its props from the plan
+    const ownB = houses.some((b) => b.place === p.id) || (R.sites || []).some((q) => q.place === p.id), has = (re) => !ownB && re.test(use);      // a place with its own building has its props from the plan
     if (has(/cairn/)) { const [px, pz] = spot(); for (let i = 0; i < 9; i++) add(new THREE.DodecahedronGeometry(0.34 - i * 0.02), stoneM, px + Math.cos(i * 2.4) * (0.5 - i * 0.05), height(px, pz) + 0.2 + Math.floor(i / 3) * 0.36, pz + Math.sin(i * 2.4) * (0.5 - i * 0.05), i); props.push('cairn'); }
     if (has(/stump/)) { const [px, pz] = spot(); add(new THREE.CylinderGeometry(0.42, 0.5, 0.7, 9), woodM, px, height(px, pz) + 0.35, pz); props.push('stump'); }
     if (has(/\bstones?\b|marker|milestone/)) { const [px, pz] = spot(); add(new THREE.BoxGeometry(0.8, 1.4, 0.4), stoneM, px, height(px, pz) + 0.7, pz, 0.2).rotation.z = 0.05; props.push('stone'); }
@@ -193,7 +194,7 @@ function build(zoneData) {
     if (has(/\bstack\b|peat/)) { const [px, pz] = spot(), h0 = height(px, pz); for (let i = 0; i < 3; i++) add(new THREE.BoxGeometry(1.6 - i * 0.3, 0.4, 1.0 - i * 0.15), new THREE.MeshLambertMaterial({ color: 0x2c2520 }), px, h0 + 0.2 + i * 0.4, pz); props.push('stack'); }
     const lit = has(/hearth|\bfire\b|kiln/) && !has(/\bcold\b|can be laid|dead fire|burned out|nobody burns/);
     if (has(/\bfire\b|hearth|kiln/)) { const [px, pz] = spot(), h0 = height(px, pz); add(new THREE.CylinderGeometry(0.95, 1.05, 0.3, 10), stoneM, px, h0 + 0.15, pz); if (lit) { litFires.push([px, pz]); add(new THREE.SphereGeometry(0.34, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffa24a }), px, h0 + 0.36, pz).scale.y = 0.45; const l = new THREE.PointLight(0xff9a50, 22, 16, 1.6); l.position.set(px, h0 + 1.1, pz + 0.4); root.add(l); } props.push(lit ? 'fire, lit' : 'fire ring, cold'); }
-    const own = houses.find((b) => b.place === p.id), ofBuilt = p.into && houses.some((b) => b.plan === p.into.plan);
+    const own = houses.find((b) => b.place === p.id) || (R.sites || []).find((q) => q.place === p.id), ofBuilt = p.into && (houses.some((b) => b.plan === p.into.plan) || (R.sites || []).some((q) => q.plan === p.into.plan));
     if (p.into && !ofBuilt) { for (const sx of [-0.8, 0.8]) add(new THREE.BoxGeometry(0.18, 2.3, 0.18), dark, x + sx, y() + 1.15, z - 4.2); add(new THREE.BoxGeometry(1.9, 0.18, 0.2), dark, x, y() + 2.3, z - 4.2); props.push('door'); }
     const people = []; let n = 0;
     for (const who of own ? [] : s.who || []) { const name = who.who.split(/,| who | with /)[0].trim(); if (/^Edda\b/.test(name)) continue; let h = 0; for (const c of name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
@@ -204,6 +205,7 @@ function build(zoneData) {
     state.places.push({ ...p, x, z, props, people, tag, hunts: (s.hunts || []).length });
   }
   for (const b of houses) buildHouse(b, zoneData);
+  if (site) buildSite(site, zoneData);
   // Lew Ashby (his sheet: "in the game, at the Outside Fire's edge"), three paces from the fire, the coughers' rule
   { const of = state.places.find((p) => p.id === 'z3-10'); if (of) { let fx = of.x, fz = of.z, bd = 1e9; for (const [x, z] of litFires) { const d = Math.hypot(x - of.x, z - of.z); if (d < bd) { bd = d; fx = x; fz = z; } } lew = new Fig('lew', fx + 2.4, fz + 0.6, -1); lew.speed = 0; lew.update(0); state.lewAt = [fx + 2.4, fz + 0.6]; } }
   buildDen();
@@ -229,6 +231,194 @@ const WHERE = {        // where in a room each sheet's person stands, in the bui
 // where his pyre is built. In the house's own metres; west of the track, across from the door.
 const LEANTO = { wood: [-10.5, -3.4], lean: [-12.5, -3.2], bundle: [-11.3, -2.5], fallen: [-12.2, 0.4], mouth: [-5.05, 4.8], hold: [-5.85, 3.7], pyre: [-11.2, 4.4] };
 const YARD_PROPS = { 'causeway-2': [{ t: 'bell', at: [6.6, 7.2], label: 'on its side, its tongue gone' }] };      // props a yard's own sheet names, placed by rule (new)
+
+// ---- a site: a great complex on ground of its own, with rooms below the ground and a tower above it, built from
+// its plan's sheets as tools/gen_region.js writes them (data/regions/<zone>.json sites). The Drowned Lantern first:
+// a low island in the mere, the old spur coming onto it at the landing, the roofless yard and stables, the taproom
+// (the only roofed room above ground), the upper floors open to the sky, the lantern tower at its corner, and under
+// it the dry cellars and the flooded brew-cellar. Its levels: 0 the island, 1 the dry cellars, 2 the brew-cellar's
+// steps, 3 the lamp-room. New and by rule, besides what gen_region.js marks: the island's height above the water, the
+// deck's, the walls' heights (taproom 3.6 m, ruins ragged to 2.2 m and 6.5 m, cellars 2.6 m), the three stalls, the
+// tables in the taproom, the tower's door, where each of the band stands, and the lantern lit every night.
+let site = null;
+const ISLAND_Y = 0.3, DECK_Y = 0.42;
+function inPoly(x, z, P) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
+const inR = (x, z, r, m = 0) => x >= r[0][0] - m && x <= r[1][0] + m && z >= r[0][1] - m && z <= r[1][1] + m;
+// the floor under a walker on the site at the level the party is on, or null where the site has no floor
+function siteFloor(x, z) {
+  const s = site; if (!s || !s.built) return null; const lx = x - s.at[0], lz = z - s.at[1];
+  if (s.cur === 0) { if (inR(lx, lz, s.deck)) return DECK_Y; if (inPoly(lx, lz, s.ground)) return ISLAND_Y; return null; }
+  if (s.cur === 1) return inR(lx, lz, s.dry) ? s.levels[1].y : null;
+  if (s.cur === 2) return inR(lx, lz, s.steps) ? s.stepY : inR(lx, lz, s.brew) ? s.brewY : null;
+  if (s.cur === 3) return Math.hypot(lx - s.tower.at[0], lz - s.tower.at[1]) < s.tower.r - 0.4 ? s.tower.lamp_y : null;
+  return null;
+}
+// the old spur: awash along the zone sheet's line, two stretches knee-deep, rising onto the road and onto the landing
+function spurAt(x, z) {
+  const s = site; if (!s) return null; const P = s.spur.pts; let best = 1e9, at = 0, run = 0;
+  for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], dx = b[0] - a[0], dz = b[1] - a[1], L = Math.hypot(dx, dz), t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / (L * L))), d = Math.hypot(x - a[0] - dx * t, z - a[1] - dz * t); if (d < best) { best = d; at = run + t * L; } run += L; }
+  if (best > 2.3) return null; const f = at / run;
+  if (at < 14) return 0.22 + (WATER_Y + 0.04 - 0.22) * (at / 14);
+  if (run - at < 12) return DECK_Y + (WATER_Y + 0.04 - DECK_Y) * ((run - at) / 12);
+  for (const [a, b] of s.spur.knee) if (f > a && f < b) return WATER_Y - 0.42;
+  return WATER_Y + 0.04;
+}
+function buildSite(S, zoneData) {
+  const s = site = { ...S, cur: 0, built: false, rooms: {}, lights: [], cut: [], people: [] }, [ox, oz] = s.at, L0 = s.levels[0], L1 = s.levels[1];
+  s.deck = L0.areas.find((a) => a.k === 'deck').rect; s.dry = L1.areas.find((a) => a.k === 'room').rect; s.brew = L1.areas.find((a) => a.k === 'water').rect;
+  const sd = L1.stairs[1].rect; s.steps = [[sd[0][0], s.dry[1][1] - 0.2], [sd[1][0], s.brew[0][1] + 1.6]]; s.stepY = L1.y - 1.4; s.brewY = L1.deeper.y; s.upStair = L1.stairs[0].rect; s.downStair = L0.stairs[0].rect;
+  for (const a of [...L0.areas, ...L1.areas]) if (a.room && zoneData.sheets.get(a.room)) s.rooms[a.room] = zoneData.sheets.get(a.room);
+  const top = new THREE.Group(), low = new THREE.Group(), lamp = new THREE.Group(); top.position.set(ox, 0, oz); low.position.set(ox, 0, oz); lamp.position.set(ox, 0, oz); root.add(top, low, lamp); s.top = top; s.low = low; s.lampG = lamp; low.visible = false;
+  let q = 61; const rnd = () => (q = (q * 16807) % 2147483647) / 2147483647;
+  const M = (cv, rx, ry, color) => new THREE.MeshLambertMaterial({ map: tex(cv, rx, ry), color: color || 0xffffff });
+  const stoneCv = tile('grit', 128), stoneM = M(stoneCv, 1, 1, 0xa39e94), woodM = M(tile('wood', 64), 1, 1, 0x6e5a48), dark = new THREE.MeshLambertMaterial({ color: 0x1c1a19 }), iron = new THREE.MeshLambertMaterial({ color: 0x2e2c2b });
+  const box = (G, w, h, d, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry; G.add(o); return o; };
+  // a run of wall: straight, with its doors cut through; a ruin's top ragged; every piece low enough to drop to the
+  // sill when the party is behind it
+  const wall = (G, a, b, thick, y0, h, k, o = {}) => {
+    const dx = b[0] - a[0], dz = b[1] - a[1], Lw = Math.hypot(dx, dz), ux = dx / Lw, uz = dz / Lw; if (Lw < 0.05) return;
+    const gaps = []; for (const d of o.doors || []) { const al = (d.at[0] - a[0]) * ux + (d.at[1] - a[1]) * uz, off = Math.abs((d.at[0] - a[0]) * uz - (d.at[1] - a[1]) * ux); if (off < 0.2 && al > 0 && al < Lw) gaps.push([al - d.w / 2, al + d.w / 2, d]); }
+    for (const g of o.gaps || []) gaps.push(g); gaps.sort((p, r) => p[0] - r[0]);
+    const runs = []; let t = 0; for (const [g0, g1] of gaps) { if (g0 > t) runs.push([t, g0]); t = Math.max(t, g1); } if (t < Lw) runs.push([t, Lw]);
+    const mat = o.mat || stoneM;
+    for (const [f0, f1] of runs) { let c = f0; while (c < f1 - 0.01) { const c1 = o.ragged ? Math.min(f1, c + 0.5 + rnd() * 1.0) : Math.min(f1, c + 2.4), hh = o.ragged ? o.ragged[0] + rnd() * (o.ragged[1] - o.ragged[0]) : h, l = c1 - c, mx = a[0] + ux * (c + c1) / 2, mz = a[1] + uz * (c + c1) / 2;
+        const p = box(G, l + 0.01, hh, thick, o.ragged ? mat : M(stoneCv, Math.max(1, l / 2), Math.max(1, hh / 2), o.tint || 0xa39e94), mx, y0 + hh / 2, mz, -Math.atan2(uz, ux)); s.cut.push({ o: p, h: hh, y0, mx, mz, k }); c = c1; }
+      solid.push({ ax: ox + a[0] + ux * f0, az: oz + a[1] + uz * f0, bx: ox + a[0] + ux * f1, bz: oz + a[1] + uz * f1, r: thick / 2, k, b: s }); }
+    if (o.lintel) for (const [g0, g1] of gaps) { if (g1 - g0 > 2.6 && o.lintel === 'small') continue; const mx = a[0] + ux * (g0 + g1) / 2, mz = a[1] + uz * (g0 + g1) / 2, p = box(G, g1 - g0, h - 2.3, thick + 0.04, mat, mx, y0 + 2.3 + (h - 2.3) / 2, mz, -Math.atan2(uz, ux)); s.cut.push({ o: p, h: h - 2.3, y0: y0 + 2.3, mx, mz, k, high: true }); }
+  };
+  // the island: its ground outline raised out of the mere, trodden ash on mud, the shore broken down into the water
+  { const P = s.ground, sh = new THREE.Shape(P.map((p) => new THREE.Vector2(p[0], -p[1]))), g = new THREE.ExtrudeGeometry(sh, { depth: ISLAND_Y - WATER_Y + 1.6, bevelEnabled: true, bevelThickness: 1.2, bevelSize: 2.2, bevelSegments: 2 });
+    g.rotateX(-Math.PI / 2); g.translate(0, ISLAND_Y - (ISLAND_Y - WATER_Y + 1.6) - 1.2, 0); const uv = g.attributes.uv, pos = g.attributes.position; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / 6, pos.getZ(i) / 6);
+    const isl = new THREE.Mesh(g, M(tile('grit', 128), 1, 1, 0x6f675b)); top.add(isl); s.island = isl;
+    for (let i = 0; i < 60; i++) { const a = P[i % P.length], b = P[(i + 1) % P.length], t = rnd(), x = a[0] + (b[0] - a[0]) * t, z = a[1] + (b[1] - a[1]) * t; const st = new THREE.Mesh(new THREE.DodecahedronGeometry(0.3 + rnd() * 0.4), stoneM); st.position.set(x + (rnd() - 0.5) * 2, WATER_Y + 0.1 + rnd() * 0.5, z + (rnd() - 0.5) * 2); st.rotation.set(rnd() * 3, rnd() * 3, 0); top.add(st); } }
+  // the spur: the old road bed coming in awash, its stones showing where it is shallow; drawn in the country's frame
+  { const P = site.spur.pts, pts = []; for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 2); for (let k = i === 1 ? 0 : 1; k <= n; k++) pts.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); }
+    const bed = M(tile('road', 256), 1, 1, 0x5a5650); for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], mx = (a[0] + b[0]) / 2, mz = (a[1] + b[1]) / 2, y = spurAt(mx, mz); if (y < WATER_Y - 0.2) continue; const o = new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.3, Math.hypot(b[0] - a[0], b[1] - a[1]) + 0.05), bed); o.position.set(mx, y - 0.15, mz); o.rotation.y = Math.atan2(b[0] - a[0], b[1] - a[1]); root.add(o); if (rnd() < 0.35) { const st = new THREE.Mesh(new THREE.DodecahedronGeometry(0.18 + rnd() * 0.15), stoneM); st.position.set(mx + (rnd() - 0.5) * 3.4, y + 0.05, mz + (rnd() - 0.5) * 1.5); root.add(st); } } }
+  // the landing: a timber deck on posts over the water, the band's boat moored below it
+  { const [[ax, az], [cx, cz]] = s.deck, w = cx - ax, d = cz - az; for (let i = 0; i < Math.round(w / 0.3); i++) box(top, 0.28, 0.08, d, M(tile('wood', 64), 1, 3, 0x5e4c3c), ax + 0.15 + i * 0.3, DECK_Y - 0.04, az + d / 2);
+    for (let x = ax + 0.4; x < cx; x += 2.4) for (const z of [az + 0.3, cz - 0.3]) box(top, 0.22, DECK_Y - WATER_Y + 1.2, 0.22, dark, x, (DECK_Y + WATER_Y - 1.2) / 2, z);
+    const bt = L0.marks.find((m) => m.t === 'boat'); if (bt) { const [bx, bz] = bt.at, hull = box(top, 1.3, 0.45, 4.2, M(tile('wood', 64), 1, 2, 0x4a3a2c), bx, WATER_Y + 0.12, bz, 0.4); for (const o of [-1.2, 0, 1.2]) box(top, 1.2, 0.06, 0.18, woodM, bx + Math.sin(0.4) * o, WATER_Y + 0.38, bz + Math.cos(0.4) * o, 0.4); box(top, 0.06, 0.06, 3.4, woodM, bx + 0.6, WATER_Y + 0.42, bz - 0.4, 0.6); hull.rotation.z = 0.03; } }
+  const doors0 = L0.doors;
+  // the yard and the stables: roofless, the walls broken down to the height of a man or less, three stalls along the north wall
+  { const a = L0.areas.find((x) => x.room && /-2$/.test(x.room)), [[x0, z0], [x1, z1]] = a.rect, rr = [0.7, 2.2];
+    wall(top, [x0, z0], [x1, z0], 0.6, ISLAND_Y, 2, 0, { ragged: rr }); wall(top, [x1, z0], [x1, z1], 0.6, ISLAND_Y, 2, 0, { ragged: rr, gaps: [[10.2, 14.4]] });
+    wall(top, [x1, z1], [x0, z1], 0.6, ISLAND_Y, 2, 0, { ragged: [0.4, 1.2] }); wall(top, [x0, z1], [x0, z0], 0.6, ISLAND_Y, 2, 0, { ragged: rr, gaps: [[18.0, 22.6]] });
+    const n = a.cells || 3; for (let i = 1; i < n; i++) wall(top, [x0 + (x1 - x0) * i / n, z0], [x0 + (x1 - x0) * i / n, z0 + 8], 0.35, ISLAND_Y, 1.6, 0, { ragged: [0.9, 1.6], mat: woodM });
+    for (const m of L0.marks.filter((x) => x.t === 'cart')) { const [px, pz] = m.at; box(top, 1.0, 0.42, 1.6, woodM, px, ISLAND_Y + 0.6, pz, 0.2); for (const sx of [-0.56, 0.56]) { const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.38, 0.38, 0.08, 12), woodM); wh.rotation.z = Math.PI / 2; wh.position.set(px + sx, ISLAND_Y + 0.38, pz + 0.1); top.add(wh); } box(top, 0.06, 0.06, 1.8, woodM, px - 0.3, ISLAND_Y + 0.75, pz + 1.4, 0.2); box(top, 0.06, 0.06, 1.8, woodM, px + 0.3, ISLAND_Y + 0.75, pz + 1.4, 0.2); solid.push({ ax: ox + px, az: oz + pz - 0.5, bx: ox + px, bz: oz + pz + 0.5, r: 0.6, k: 0, b: s }); }
+    for (let i = 0; i < 14; i++) { const st = box(top, 0.4 + rnd() * 0.3, 0.2, 0.3, stoneM, x0 + 1 + rnd() * (x1 - x0 - 2), ISLAND_Y + 0.08, z0 + 1 + rnd() * (z1 - z0 - 2), rnd() * 3); st.rotation.z = (rnd() - 0.5) * 0.4; } }
+  // the taproom: the only roofed room above ground; grey stone built for the coach trade, the bar across it, the
+  // tally wall behind, the fire, and the back room behind a door that shuts. The tower takes its north-east corner.
+  const tw = s.tower, inTower = (x, z, m = 0) => Math.hypot(x - tw.at[0], z - tw.at[1]) < tw.r + m;
+  { const a = L0.areas.find((x) => x.room && /-3$/.test(x.room)), [[x0, z0], [x1, z1]] = a.rect, H = 3.6; s.tap = a.rect;
+    for (const w of L0.walls) for (let i = 1; i < w.pts.length; i++) { let A = w.pts[i - 1], B = w.pts[i]; const clip = (P, Q) => { for (let t = 0; t <= 1; t += 0.02) { const x = P[0] + (Q[0] - P[0]) * t, z = P[1] + (Q[1] - P[1]) * t; if (inTower(x, z, 0.3)) return [x, z]; } return Q; };      // the tower stands in the corner: the walls stop at its round
+      if (inTower(A[0], A[1], 0.3)) { const r = clip(B, A); A = r; } if (inTower(B[0], B[1], 0.3)) B = clip(A, B); wall(top, A, B, w.thick, ISLAND_Y, H, 0, { doors: doors0, lintel: true }); }
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), M(tile('road', 256), (x1 - x0) / 2.6, (z1 - z0) / 2.6, 0x8f897f)); fl.rotation.x = -Math.PI / 2; fl.position.set((x0 + x1) / 2, ISLAND_Y + 0.02, (z0 + z1) / 2); top.add(fl);
+    // the roof: dark plank under ash, ridged along the long side, lifted away while the party is inside
+    const roof = new THREE.Group(), ex = (x1 - x0) / 2 + 0.6, eb = (z1 - z0) / 2 + 0.6, rise = 2.4, sl = Math.hypot(eb, rise), pm = M(tile('wood', 64), ex / 0.8, sl / 0.8, 0x6d6862); pm.side = THREE.DoubleSide;
+    for (const sg of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(ex * 2, sl), pm); m.position.set(0, ISLAND_Y + H + rise / 2, sg * eb / 2); m.rotation.x = -sg * Math.atan2(eb, rise); roof.add(m); }
+    roof.position.set((x0 + x1) / 2, 0, (z0 + z1) / 2); top.add(roof); s.roof = roof;
+    const bar = L0.marks.find((m) => m.t === 'table' && m.rect); if (bar) { const [[bx0, bz0], [bx1, bz1]] = bar.rect; box(top, bx1 - bx0, 1.05, bz1 - bz0, new THREE.MeshLambertMaterial({ color: 0x4a3628 }), (bx0 + bx1) / 2, ISLAND_Y + 0.52, (bz0 + bz1) / 2); box(top, bx1 - bx0 + 0.3, 0.07, bz1 - bz0 + 0.2, new THREE.MeshLambertMaterial({ color: 0x7a6248 }), (bx0 + bx1) / 2, ISLAND_Y + 1.08, (bz0 + bz1) / 2); solid.push({ ax: ox + (bx0 + bx1) / 2, az: oz + bz0, bx: ox + (bx0 + bx1) / 2, bz: oz + bz1, r: (bx1 - bx0) / 2 + 0.1, k: 0, b: s }); s.bar = bar.rect;
+      for (let i = 0; i < 5; i++) { const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.045, 0.12, 6), new THREE.MeshLambertMaterial({ color: 0x8a6a4a })); cup.position.set((bx0 + bx1) / 2, ISLAND_Y + 1.17, bz0 + 1 + i * 2.3); top.add(cup); } }
+    // the tally wall: thousands of notches, every share the band has given
+    const tl = L0.marks.find((m) => m.t === 'board'); if (tl) { const c = document.createElement('canvas'); c.width = 256; c.height = 96; const x = c.getContext('2d'); x.fillStyle = '#4b4339'; x.fillRect(0, 0, 256, 96); let r2 = 5; const R2 = () => (r2 = (r2 * 16807) % 2147483647) / 2147483647; for (let row = 0; row < 11; row++) for (let i = 0; i < 64; i++) { const px = 3 + i * 4 + (row % 2), py = 4 + row * 8; x.fillStyle = R2() < 0.12 ? '#2a241e' : '#c9bfae'; x.fillRect(px, py, 1, 5); if (i % 5 === 4) { x.fillStyle = '#d8cfbe'; x.fillRect(px - 16, py + 2, 18, 1); } }
+      const p = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 1.6), new THREE.MeshLambertMaterial({ map: tex(c) })); p.position.set(tl.at[0] - 1.5, ISLAND_Y + 1.7, z0 + 0.5); top.add(p); }
+    const fi = L0.marks.find((m) => m.t === 'fire'); if (fi) { const [fx, fz] = fi.at; for (let i = 0; i < 9; i++) box(top, 0.26, 0.18, 0.22, stoneM, fx + Math.cos(i * 0.7) * 0.55, ISLAND_Y + 0.09, fz + Math.sin(i * 0.7) * 0.45, i * 0.7);
+      const fire = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.55, 6), new THREE.MeshBasicMaterial({ color: 0xffa23c, transparent: true, opacity: 0.85 })); fire.position.set(fx, ISLAND_Y + 0.35, fz); top.add(fire); const l = new THREE.PointLight(0xff8a40, 26, 12, 1.4); l.position.set(fx, ISLAND_Y + 1.3, fz + 0.4); top.add(l); s.lights.push({ l, fire, base: 26 }); solid.push({ ax: ox + fx, az: oz + fz, bx: ox + fx, bz: oz + fz, r: 0.5, k: 0, b: s }); litFires.push([ox + fx, oz + fz]); }
+    for (const [tx, tz] of [[8.5, -14.5], [8.5, -10], [21.5, -13.5]]) { box(top, 2.2, 0.07, 0.8, woodM, tx, ISLAND_Y + 0.76, tz); for (const o of [-0.95, 0.95]) box(top, 0.08, 0.74, 0.7, woodM, tx + o, ISLAND_Y + 0.37, tz); for (const o of [-0.7, 0.7]) box(top, 2.0, 0.06, 0.28, woodM, tx, ISLAND_Y + 0.44, tz + o); solid.push({ ax: ox + tx - 1, az: oz + tz, bx: ox + tx + 1, bz: oz + tz, r: 0.8, k: 0, b: s }); }
+    const bd = doors0.find((d) => d.along === 'x' && d.w < 2); if (bd) { const leaf = box(top, 0.06, 2.1, bd.w * 0.95, M(tile('wood', 64), 1, 2, 0x4e3f33), bd.at[0] - bd.w / 2 + 0.05, ISLAND_Y + 1.05, bd.at[1] + bd.w * 0.47); leaf.rotation.y = 0.15; } }
+  // the upper floors: the rooms over the coaching range, their roof long gone, open to the sky; the stair down to the cellars
+  { const a = L0.areas.find((x) => x.room && /-4$/.test(x.room)), [[x0, z0], [x1, z1]] = a.rect; s.upper = a.rect;
+    wall(top, [x1, z0], [x1, z1], 0.7, ISLAND_Y, 5, 0, { ragged: [2.4, 6.5] }); wall(top, [x1, z1], [x0, z1], 0.7, ISLAND_Y, 5, 0, { ragged: [1.2, 5.5] }); wall(top, [x0, z1], [x0, z0], 0.7, ISLAND_Y, 5, 0, { ragged: [2.2, 6.5], gaps: [[6, 9.5]] });
+    wall(top, [(x0 + x1) / 2, z0 + 0.4], [(x0 + x1) / 2, z1 - 6], 0.4, ISLAND_Y, 3, 0, { ragged: [0.6, 3.2] });
+    for (let i = 0; i < 6; i++) { const bm = box(top, 0.22, 0.22, 4 + rnd() * 3, woodM, x0 + 2 + rnd() * (x1 - x0 - 4), ISLAND_Y + 0.15, z0 + 3 + rnd() * (z1 - z0 - 6), rnd() * 3); bm.rotation.z = (rnd() - 0.5) * 0.3; }
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), M(tile('rubble', 128), (x1 - x0) / 4, (z1 - z0) / 4, 0x8c867c)); fl.rotation.x = -Math.PI / 2; fl.position.set((x0 + x1) / 2, ISLAND_Y + 0.02, (z0 + z1) / 2); top.add(fl);
+    const [[sx0, sz0], [sx1, sz1]] = s.downStair, hole = new THREE.Mesh(new THREE.PlaneGeometry(sx1 - sx0 - 1, sz1 - sz0 - 1), new THREE.MeshBasicMaterial({ color: 0x07070a })); hole.rotation.x = -Math.PI / 2; hole.position.set((sx0 + sx1) / 2, ISLAND_Y + 0.04, (sz0 + sz1) / 2); top.add(hole);
+    for (let i = 0; i < 8; i++) { const c = new THREE.Color(0x46423d).multiplyScalar(Math.pow(1 - i / 8, 1.6)); box(top, sx1 - sx0 - 1.3 - i * 0.06, 0.04, (sz1 - sz0 - 1) / 8 - 0.06, new THREE.MeshLambertMaterial({ color: c }), (sx0 + sx1) / 2, ISLAND_Y + 0.06, sz0 + 0.5 + (i + 0.5) * (sz1 - sz0 - 1) / 8); }      // the steps going down into the dark
+    for (const [px, pz] of [[sx0, sz0], [sx1, sz0], [sx0, sz1], [sx1, sz1]]) box(top, 0.3, 0.7, 0.3, stoneM, px, ISLAND_Y + 0.35, pz); }
+  // the lantern tower: round, at the corner; a door into the taproom, the spiral stair up the inside of the wall, and
+  // the lamp-room at the top in its glass, still whole. The band lights it every night; it is seen across the east fen.
+  { const [tx, tz] = tw.at, R = tw.r, H = tw.lamp_y, n = 22, ang = Math.atan2(s.tap[1][1] - tz, s.tap[0][0] - tx), dA = 1.4 / R;
+    for (let i = 0; i < n; i++) { const a0 = i / n * Math.PI * 2, a1 = (i + 1) / n * Math.PI * 2, am = (a0 + a1) / 2, dd = Math.atan2(Math.sin(am - ang), Math.cos(am - ang)); const A = [tx + Math.cos(a0) * R, tz + Math.sin(a0) * R], B = [tx + Math.cos(a1) * R, tz + Math.sin(a1) * R];
+      if (Math.abs(dd) < dA) { const p = box(top, Math.hypot(B[0] - A[0], B[1] - A[1]) + 0.02, H - 2.3, 0.9, stoneM, (A[0] + B[0]) / 2, ISLAND_Y + 2.3 + (H - 2.3) / 2, (A[1] + B[1]) / 2, -Math.atan2(B[1] - A[1], B[0] - A[0])); s.cut.push({ o: p, h: H - 2.3, y0: ISLAND_Y + 2.3, mx: (A[0] + B[0]) / 2, mz: (A[1] + B[1]) / 2, k: 0, high: true, tower: true }); continue; }      // the door
+      wall(top, A, B, 0.9, ISLAND_Y, H, 0); s.cut[s.cut.length - 1].tower = true; }
+    s.towerDoor = [tx + Math.cos(ang) * (R - 1.4), tz + Math.sin(ang) * (R - 1.4)];
+    for (let i = 0; i < 40; i++) { const a = ang + Math.PI * 0.35 + i * 0.27, y = ISLAND_Y + (i + 0.5) * (H - ISLAND_Y) / 40; box(top, 1.3, 0.14, 0.5, M(stoneCv, 1, 0.4, 0x9a968f), tx + Math.cos(a) * (R - 1.25), y, tz + Math.sin(a) * (R - 1.25), -a); }
+    box(top, 0.5, H, 0.5, stoneM, tx, ISLAND_Y + H / 2, tz);
+    // the lamp-room: a stone floor, an iron frame, the glass, and the lamp
+    const lf = new THREE.Mesh(new THREE.CylinderGeometry(R, R, 0.3, 24), stoneM); lf.position.set(tx, H - 0.15, tz); lamp.add(lf);
+    const glass = new THREE.MeshLambertMaterial({ color: 0xd8c690, transparent: true, opacity: 0.28, emissive: 0x6a5020, side: THREE.DoubleSide });
+    for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2; box(lamp, 0.1, 2.6, 0.1, iron, tx + Math.cos(a) * (R - 0.3), H + 1.3, tz + Math.sin(a) * (R - 0.3)); const pa = a + Math.PI / 12, p = new THREE.Mesh(new THREE.PlaneGeometry(2 * (R - 0.3) * Math.sin(Math.PI / 12), 2.4), glass); p.position.set(tx + Math.cos(pa) * (R - 0.32) * Math.cos(Math.PI / 12), H + 1.3, tz + Math.sin(pa) * (R - 0.32) * Math.cos(Math.PI / 12)); p.rotation.y = -pa + Math.PI / 2; lamp.add(p);
+      solid.push({ ax: ox + tx + Math.cos(a) * (R - 0.3), az: oz + tz + Math.sin(a) * (R - 0.3), bx: ox + tx + Math.cos(a + Math.PI / 6) * (R - 0.3), bz: oz + tz + Math.sin(a + Math.PI / 6) * (R - 0.3), r: 0.12, k: 3, b: s }); }
+    const cap = new THREE.Mesh(new THREE.ConeGeometry(R + 0.3, 2.2, 24), M(tile('wood', 64), 4, 1, 0x3c3a38)); cap.position.set(tx, H + 2.6 + 1.1, tz); lamp.add(cap); s.cap = cap;
+    const lampM = new THREE.MeshBasicMaterial({ color: 0xffd889 }), lb = new THREE.Mesh(new THREE.CylinderGeometry(0.55, 0.7, 1.1, 12), lampM); lb.position.set(tx, H + 0.9, tz); lamp.add(lb); box(lamp, 1.6, 0.4, 1.6, iron, tx, H + 0.2, tz);
+    solid.push({ ax: ox + tx, az: oz + tz, bx: ox + tx, bz: oz + tz, r: 0.9, k: 3, b: s });
+    const l = new THREE.PointLight(0xffc870, 70, 70, 1.3); l.position.set(tx, H + 1.4, tz); lamp.add(l); s.lampLight = l;
+    const gc = document.createElement('canvas'); gc.width = gc.height = 64; { const x = gc.getContext('2d'), gr = x.createRadialGradient(32, 32, 1, 32, 32, 31); gr.addColorStop(0, 'rgba(255,235,180,1)'); gr.addColorStop(0.25, 'rgba(255,200,110,0.55)'); gr.addColorStop(1, 'rgba(255,180,90,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); }
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(gc), fog: false, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); sp.scale.set(9, 9, 1); sp.position.set(tx, H + 1.2, tz); lamp.add(sp); s.glow = sp; }
+  // the dry cellars: four stone-vaulted bays; the Watch's salt, the Watchhouse's rope and the healer's needles, where
+  // the band sleeps. Below them, by steps through both walls, the brew-cellar: black water, waist-deep, and eels.
+  { const y = L1.y, [[x0, z0], [x1, z1]] = s.dry, H = 2.6, gapX = [s.steps[0][0], s.steps[1][0]];
+    const fl = new THREE.Mesh(new THREE.PlaneGeometry(x1 - x0, z1 - z0), M(tile('road', 256), (x1 - x0) / 2.6, (z1 - z0) / 2.6, 0x8a847a)); fl.rotation.x = -Math.PI / 2; fl.position.set((x0 + x1) / 2, y + 0.02, (z0 + z1) / 2); low.add(fl);
+    wall(low, [x0, z0], [x1, z0], 0.9, y, H, 1); wall(low, [x1, z0], [x1, z1], 0.9, y, H, 1); wall(low, [x0, z1], [x0, z0], 0.9, y, H, 1);
+    wall(low, [x0, z1], [x1, z1], 0.9, y, H, 1, { gaps: [[gapX[0] - x0, gapX[1] - x0]] });
+    const n = L1.areas.find((a) => a.k === 'room').cells || 4; for (let i = 1; i < n; i++) { const xv = x0 + (x1 - x0) * i / n; for (const [za, zb] of [[z0, z0 + 2], [z1 - 2, z1]]) box(low, 0.8, H, zb - za, stoneM, xv, y + H / 2, (za + zb) / 2); const arch = new THREE.Mesh(new THREE.TorusGeometry((z1 - z0) / 2 - 1.6, 0.35, 6, 16, Math.PI), stoneM); arch.rotation.y = Math.PI / 2; arch.position.set(xv, y + H - 0.6, (z0 + z1) / 2); arch.scale.y = 0.35; low.add(arch); solid.push({ ax: ox + xv, az: oz + z0, bx: ox + xv, bz: oz + z0 + 2, r: 0.4, k: 1, b: s }, { ax: ox + xv, az: oz + z1 - 2, bx: ox + xv, bz: oz + z1, r: 0.4, k: 1, b: s }); }
+    for (const m of L1.marks) { const [mx, mz] = m.at || [0, 0];
+      if (m.t === 'loot' && /salt/.test(m.label || '')) { for (let i = 0; i < 6; i++) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.28, 0.75, 10), M(tile('wood', 64), 1, 1, 0x7a6048)); b.position.set(mx - 0.9 + (i % 3) * 0.7, y + 0.38, mz - 0.4 + Math.floor(i / 3) * 0.7); low.add(b); } for (let i = 0; i < 3; i++) box(low, 0.5, 0.3, 0.4, new THREE.MeshLambertMaterial({ color: 0xd9d4c8 }), mx + 1.3, y + 0.15 + i * 0.3, mz + 0.2, i * 0.4); solid.push({ ax: ox + mx - 1, az: oz + mz, bx: ox + mx + 1.4, bz: oz + mz, r: 0.6, k: 1, b: s }); }
+      else if (m.t === 'loot') { for (let i = 0; i < 4; i++) { const t = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.08, 6, 12), new THREE.MeshLambertMaterial({ color: 0x8b7a55 })); t.rotation.x = Math.PI / 2; t.position.set(mx - 0.6 + i * 0.4, y + 0.08 + (i % 2) * 0.16, mz); low.add(t); } box(low, 0.45, 0.2, 0.3, woodM, mx + 1.0, y + 0.1, mz + 0.4); }
+      else if (m.t === 'bed') { box(low, 0.8, 0.12, 1.9, new THREE.MeshLambertMaterial({ color: 0x4a3d30 }), mx, y + 0.08, mz); box(low, 0.75, 0.1, 1.0, new THREE.MeshLambertMaterial({ color: 0x6d6255 }), mx, y + 0.18, mz + 0.3); }
+      else if (m.t === 'nest') { for (let i = 0; i < 18; i++) box(low, 0.2 + rnd() * 0.3, 0.06, 0.15 + rnd() * 0.25, new THREE.MeshLambertMaterial({ color: [0x3f372c, 0x5a4b3a, 0x2c2621, 0xbfb7a6][i % 4] }), mx + (rnd() - 0.5) * 1.6, s.brewY + 0.95, mz + (rnd() - 0.5) * 1.0, rnd() * 3); } }
+    for (const [lx, lz] of [[x0 + 6, z0 + 1.2], [x1 - 14, z1 - 1.2]]) { const l = new THREE.PointLight(0xffa860, 9, 13, 1.5); l.position.set(lx, y + 1.9, lz); low.add(l); const f = new THREE.Mesh(new THREE.SphereGeometry(0.06, 6, 4), new THREE.MeshBasicMaterial({ color: 0xffc070 })); f.position.copy(l.position); low.add(f); }
+    // the stair up, and the steps down to the brew-cellar
+    const [[ux0, uz0], [ux1, uz1]] = s.upStair; for (let i = 0; i < 8; i++) box(low, ux1 - ux0 - 0.6, 0.2, (uz1 - uz0) / 8, stoneM, (ux0 + ux1) / 2, y + 0.1 + i * 0.4, uz1 - (i + 0.5) * (uz1 - uz0) / 8);
+    const [[bx0, bz0], [bx1, bz1]] = s.brew, by = s.brewY, wy = by + 0.9;
+    wall(low, [bx0, bz0], [bx1, bz0], 0.9, by, H + 1.4, 2, { gaps: [[gapX[0] - bx0, gapX[1] - bx0]] }); wall(low, [bx1, bz0], [bx1, bz1], 0.9, by, H, 2); wall(low, [bx1, bz1], [bx0, bz1], 0.9, by, H, 2); wall(low, [bx0, bz1], [bx0, bz0], 0.9, by, H, 2);
+    for (let i = 0; i < 7; i++) box(low, gapX[1] - gapX[0] - 0.2, 0.2, 0.6, stoneM, (gapX[0] + gapX[1]) / 2, y - 0.1 - i * (y - wy) / -7 * -1, z1 + 0.2 + i * 0.6);
+    const water = new THREE.Mesh(new THREE.PlaneGeometry(bx1 - bx0, bz1 - bz0 - 0.6), new THREE.MeshLambertMaterial({ color: 0x07090a, emissive: 0x050607 })); water.rotation.x = -Math.PI / 2; water.position.set((bx0 + bx1) / 2, wy, (bz0 + bz1) / 2 + 0.3); low.add(water); s.brewWater = water;
+    const fl2 = new THREE.Mesh(new THREE.PlaneGeometry(gapX[1] - gapX[0], s.steps[1][1] - bz0), M(tile('road', 256), 2, 2, 0x7e786e)); fl2.rotation.x = -Math.PI / 2; fl2.position.set((gapX[0] + gapX[1]) / 2, s.stepY + 0.02, (bz0 + s.steps[1][1]) / 2); low.add(fl2);
+    const l = new THREE.PointLight(0x9fb0b8, 4, 16, 1.6); l.position.set((bx0 + bx1) / 2, by + 3, (bz0 + bz1) / 2); low.add(l);
+    solid.push({ ax: ox + gapX[0] - 0.4, az: oz + s.steps[1][1] + 0.25, bx: ox + gapX[1] + 0.4, bz: oz + s.steps[1][1] + 0.25, r: 0.25, k: 2, b: s }); }      // the water's edge at the foot of the steps: do not wade
+  // the band, when it is home: the Doleman at the bar, the rest in the room round the fire, lookouts on the landing and the upper floors
+  { const fi = (L0.marks.find((m) => m.t === 'fire') || { at: [8.5, -4.5] }).at, spots = { bar: [[s.bar ? s.bar[1][0] + 0.9 : 17, -10.5]], room: [[fi[0] + 1.8, fi[1] - 0.6], [fi[0] - 1.6, fi[1] - 0.9], [fi[0] + 0.6, fi[1] - 2.0], [fi[0] + 2.4, fi[1] - 2.2], [fi[0] - 0.8, fi[1] - 2.6]], landing: [[s.deck[0][0] + 6, -1.5]], 'upper floors': [[s.upper[0][0] + 4, s.upper[0][1] + 15], [s.upper[1][0] - 4, s.upper[0][1] + 3]] }, used = {};
+    for (const [room, sh] of Object.entries(s.rooms)) for (const w of sh.who || []) { const where = (w.where || '').replace(/^the /, ''), list = spots[where]; if (!list) continue; const names = /^Wynn Carrow and Cuddy/.test(w.who) ? ['Wynn Carrow', 'Cuddy'] : /lookout/.test(w.who) ? list.map((_, i) => 'a lookout' + i) : [w.who.split(/,| who /)[0].trim()];
+      for (const nm of names) { const i = used[where] = (used[where] || 0), p = list[i % list.length]; used[where] = i + 1; const f = new Fig('folk-e', ox + p[0], oz + p[1], p[0] < fi[0] ? 1 : -1); f.speed = 0; f.update(0); s.people.push({ fig: f, name: nm.replace(/\d$/, ''), room }); } } }
+  s.built = true; state.site = { plan: s.plan, people: s.people.map((p) => p.name), cut: s.cut.length };
+}
+function siteRoomAt(x, z) {
+  const s = site; if (!s || !s.built) return null; const lx = x - s.at[0], lz = z - s.at[1], id = (n) => s.plan + '-' + n;
+  if (s.cur === 1) return { b: s, id: id(6), inside: true }; if (s.cur === 2) return { b: s, id: id(7), inside: true }; if (s.cur === 3) return { b: s, id: id(5), inside: true };
+  if (Math.hypot(lx - s.tower.at[0], lz - s.tower.at[1]) < s.tower.r - 0.5) return { b: s, id: id(5), inside: true };
+  for (const a of s.levels[0].areas) if (a.room && a.rect && inR(lx, lz, a.rect)) return { b: s, id: a.room, inside: a.k === 'hall' || a.k === 'ruin' };
+  return inPoly(lx, lz, s.ground) ? { b: s, id: null, inside: false } : null;
+}
+// the site's stairs: down to the cellars and the brew-cellar's steps, up the tower to the lamp-room (E up, Q down)
+function siteClimb(dir) {
+  const s = site; if (!s || !s.built) return false; const lead = party[0], lx = lead.pos.x - s.at[0], lz = lead.pos.z - s.at[1];
+  const go = (to, p, line) => { s.cur = to; const [px, pz] = p; party.forEach((f, i) => { f.pos.set(s.at[0] + px - i * 0.8, 0, s.at[1] + pz + (i % 2) * 0.5); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(s.at[0] + px, 0, s.at[1] + pz); state.room = null; say(line); return true; };
+  const mid = (r) => [(r[0][0] + r[1][0]) / 2, (r[0][1] + r[1][1]) / 2];
+  if (s.cur === 0 && inR(lx, lz, s.downStair, 1.2)) { if (dir > 0) { say('The stair goes down, not up.'); return true; } const m = mid(s.upStair); return go(1, [s.upStair[0][0] - 1.4, m[1]], 'Down to the dry cellars: four stone-vaulted bays.'); }
+  if (s.cur === 1 && inR(lx, lz, s.upStair, 2.2)) { if (dir < 0) { say('Q goes down; this stair goes up.'); return true; } const m = mid(s.downStair); return go(0, [s.downStair[0][0] - 1.4, m[1]], 'Up into the upper floors, under the sky.'); }
+  if (s.cur === 1 && lz > s.dry[1][1] - 3 && lx > s.steps[0][0] - 1 && lx < s.steps[1][0] + 1) { if (dir > 0) { say('The steps go down.'); return true; } return go(2, [(s.steps[0][0] + s.steps[1][0]) / 2 + 0.8, s.steps[1][1] - 0.9], 'The brew-cellar: black water, waist-deep. Do not wade.'); }
+  if (s.cur === 2) { if (dir < 0) { say('The steps end in the water. Do not wade.'); return true; } return go(1, [(s.steps[0][0] + s.steps[1][0]) / 2 + 0.8, s.dry[1][1] - 1.6], 'Back up into the dry cellars.'); }
+  if (s.cur === 0 && Math.hypot(lx - s.tower.at[0], lz - s.tower.at[1]) < s.tower.r - 0.4) { if (dir < 0) { say('This is the foot of the tower.'); return true; } return go(3, [s.tower.at[0] - 1.6, s.tower.at[1] + 1.8], 'The lamp-room, in its glass. The lamp is lit; it is seen across the east fen.'); }
+  if (s.cur === 3) { if (dir > 0) { say('The stair ends here, at the lamp.'); return true; } return go(0, [s.towerDoor[0], s.towerDoor[1]], 'The foot of the tower.'); }
+  return false;
+}
+// what can be seen: below ground, only the cellars; above, the island; the walls between the camera and the party drop
+function siteView(dt) {
+  const s = site; if (!s || !s.built) return; const lead = party[0], lx = lead.pos.x - s.at[0], lz = lead.pos.z - s.at[1], under = s.cur === 1 || s.cur === 2;
+  const near = Math.hypot(lx, lz) < 140; s.top.visible = !under; s.low.visible = under; frame.noWater = under; frame.water.visible = !under; for (const m of state.surfaceOnly || []) m.visible = !under;
+  const rm = siteRoomAt(lead.pos.x, lead.pos.z), inside = !!(rm && rm.inside) && s.cur === 0, inTap = s.cur === 0 && inR(lx, lz, s.tap);
+  if (s.roof) s.roof.visible = !inTap;
+  const key = (under ? 'u' : inside ? 'i' + Math.round(lx / 2) + ':' + Math.round(lz / 2) : 'o') + s.cur;
+  if (key !== s.shown) { s.shown = key;
+    for (const c of s.cut) { const low = (inside || under || s.cur === 3) && c.mz > lz - 0.6 && c.mz - lz < 13 && Math.abs(c.mx - lx) < 18 && (c.k === s.cur || (c.k === 2 && s.cur === 1) || (c.k === 1 && s.cur === 2) || (c.tower && s.cur === 3));
+      if (c.high) { c.o.visible = !low; continue; } c.o.scale.y = low ? 0.45 / c.h : 1; c.o.position.y = low ? c.y0 + 0.22 : c.y0 + c.h / 2; } }
+  for (const q of s.lights) { q.l.intensity = near && !under ? q.base + Math.sin(tNow * 7 + q.base) * 2.5 : 0; q.fire.scale.set(1, 0.85 + Math.sin(tNow * 11) * 0.15, 1); }
+  if (s.lampLight) s.lampLight.intensity = under ? 0 : 60 + Math.sin(tNow * 3) * 4; if (s.glow) s.glow.visible = !under; if (s.cap) s.cap.visible = s.cur !== 3;
+  if (near) for (const p of s.people) p.fig.update(dt);
+  for (const p of s.people) p.fig.mesh.visible = p.fig.shadow.visible = !under;
+}
+
 function buildYard(b, box, mat, stoneCv, wood, wool, dark) {
   const L = b.layers[0], [ox, oz] = b.at, Y = LEANTO, logM = new THREE.MeshLambertMaterial({ color: 0x6b5442 }), endM = new THREE.MeshLambertMaterial({ color: 0xb59a74 });
   // the woodpile: split logs, ends out
@@ -385,7 +575,7 @@ function roomAt(x, z) { const hs = houseAt(x, z); if (!hs) return null; const { 
     const a = b.areas.find((q) => q.room && q.rect && (q.floor || 0) === b.cur && b.rooms[q.room] && lx >= q.rect[0][0] && lx <= q.rect[1][0] && lz >= q.rect[0][1] && lz <= q.rect[1][1]); return { b, id: a ? a.room : b.room, inside: true }; }
   return hs.d < 7 ? { b, id: b.yard || null, inside: false } : null; }
 // the stair: up or down a floor, the party with you
-function climb(dir) { const lead = party[0], hs = houseAt(lead.pos.x, lead.pos.z); if (!hs || !hs.b.stair || hs.d > 0) return false; const b = hs.b, [sx, sz] = b.stair;
+function climb(dir) { if (siteClimb(dir)) return true; const lead = party[0], hs = houseAt(lead.pos.x, lead.pos.z); if (!hs || !hs.b.stair || hs.d > 0) return false; const b = hs.b, [sx, sz] = b.stair;
   if (Math.hypot(hs.lx - sx, hs.lz - sz) > 2.6) { say('The stair is in the north-west corner.'); return false; }
   const to = b.cur + dir; if (to < 0 || to >= b.floors) { say(dir > 0 ? 'The stair ends here.' : 'This is the ground floor.'); return false; }
   b.cur = to; const px = b.at[0] + sx + 1.35, pz = b.at[1] + sz + 1.2; party.forEach((f, i) => { f.pos.set(px + (i % 2) * 0.7, 0, pz + i * 0.55); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(px, 0, pz);
@@ -814,16 +1004,16 @@ function step(dt) {
   if (route && !lead.to && mode === 'walk') { while (route.pts[route.i] && route.i < route.pts.length - 1 && clearance(route.pts[route.i][0], route.pts[route.i][1]) < 0.3) route.i++;      // a route point under a wall is passed over
     const p = route.pts[route.i++]; if (p) lead.to = new THREE.Vector3(p[0], 0, p[1]); else { state.routeDone = route.id; route = null; } }
   const w = nearWay(lead.pos.x, lead.pos.z), on = w.d <= (w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2) + 0.4;
-  const foot = weatherLook(dt), deep = height(lead.pos.x, lead.pos.z) < WATER_Y - 0.05; state.wading = deep;
+  const foot = weatherLook(dt), deep = siteFloor(lead.pos.x, lead.pos.z) === null && height(lead.pos.x, lead.pos.z) < WATER_Y - 0.05; state.wading = deep;
   const sp = 2.3 * (deep ? WADE_PACE : on ? 1 : OFF_ROAD) * (keys.shift || state.run ? (deep ? 1 : RUN) : 1) * foot; state.onWay = on ? w.kind : null;
   const before = lead.dist; lead.update(dt, sp); state.walked += lead.dist - before;
-  if (lead.to && height(lead.pos.x + Math.sign(lead.to.x - lead.pos.x) * 0.4, lead.pos.z + Math.sign(lead.to.z - lead.pos.z) * 0.4) <= WATER_Y - WADE && !route) { lead.to = null; if (tNow - (state.deepSaid || -99) > 12) { state.deepSaid = tNow; say('Too deep. The mere takes a walker here: go round, or find where it shallows.'); } }
+  if (lead.to && !(site && site.cur > 0) && height(lead.pos.x + Math.sign(lead.to.x - lead.pos.x) * 0.4, lead.pos.z + Math.sign(lead.to.z - lead.pos.z) * 0.4) <= WATER_Y - WADE && !route) { lead.to = null; if (tNow - (state.deepSaid || -99) > 12) { state.deepSaid = tNow; say('Too deep. The mere takes a walker here: go round, or find where it shallows.'); } }
   // the others walk where the lead walked, so they come through a door the way the lead did
   if (!trail.length || Math.hypot(trail[trail.length - 1][0] - lead.pos.x, trail[trail.length - 1][1] - lead.pos.z) > 0.25) { trail.push([lead.pos.x, lead.pos.z]); if (trail.length > 60) trail.shift(); }
   for (let i = 1; i < party.length; i++) { const b = party[i]; if (b.away) { if (b.tied) b.update(dt, 0); continue; } if (b.busy) { b.update(dt, 2.2); continue; } const k = trail.length - 1 - 5 * i; if (k >= 0) { const [tx, tz] = trail[k]; if (Math.hypot(tx - b.pos.x, tz - b.pos.z) > 0.3) b.to = new THREE.Vector3(tx, 0, tz); } else if (party[i - 1].pos.distanceTo(b.pos) > 1.35) b.to = party[i - 1].pos.clone().add(new THREE.Vector3(-party[i - 1].face * 1.1, 0, 0)); b.update(dt, sp * 1.08); }
   // rooms: inside a building the book follows the room; the roof lifts away, the floors above are hidden and the
   // near walls drop to the sill
-  { const rm = roomAt(lead.pos.x, lead.pos.z), id = rm ? rm.id : null; if (id !== state.room) { state.room = id; const sh = rm && rm.b.rooms[id]; if (sh) say(`${sh.name}. ${sh.smell ? sh.smell[0].toUpperCase() + sh.smell.slice(1) + '.' : sh.light || ''}`); }
+  { const rm = roomAt(lead.pos.x, lead.pos.z) || siteRoomAt(lead.pos.x, lead.pos.z), id = rm ? rm.id : null; if (id !== state.room) { state.room = id; const sh = rm && rm.b.rooms[id]; if (sh) say(`${sh.name}. ${sh.smell ? sh.smell[0].toUpperCase() + sh.smell.slice(1) + '.' : sh.light || ''}`); }
     for (const b of houses) { const inside = !!(rm && rm.b === b && rm.inside), key = inside + ':' + b.cur;
       const hidesParty = !inside && Math.abs(lead.pos.x - b.at[0]) < b.half[0] + 2.5 && lead.pos.z < b.at[1] + b.half[1] && lead.pos.z > b.at[1] - b.half[1] - 5 && (b.floors * b.floor_h > 4.5 || lead.pos.z < b.at[1] - b.half[1] + 1.2);
       const view = inside ? 'in' : hidesParty ? 'cut' : 'out', key2 = view + ':' + b.cur;
@@ -831,7 +1021,9 @@ function step(dt) {
         for (const c of b.cut[k]) { const low = (view === 'in' && k === b.cur && c.near) || (view === 'cut' && k === 0); if (c.high) { c.o.visible = !low; continue; } c.o.scale.y = low ? 0.5 / c.h : 1; c.o.position.y = low ? c.y1 + 0.25 : c.y1 + c.h / 2; } }); }
       for (const q of b.lights) { q.l.intensity = inside || Math.hypot(lead.pos.x - b.at[0], lead.pos.z - b.at[1]) < 14 ? q.base + Math.sin(tNow * 7 + q.base) * 2.5 + Math.sin(tNow * 17) * 1.5 : 0; q.fire.scale.set(1, 0.85 + Math.sin(tNow * 11 + q.base) * 0.15, 1); }
       for (const q of b.people || []) q.fig.update(dt); }
-    state.indoors = !!(rm && rm.inside && (rm.b.roof || rm.b.cur < rm.b.floors - 1)); state.floor = rm && rm.inside ? rm.b.cur : 0; }
+    state.indoors = !!(rm && rm.inside && (rm.b.roof || rm.b.cur < rm.b.floors - 1)); state.floor = rm && rm.inside ? rm.b.cur : 0;
+    if (rm && rm.b === site) state.indoors = site.cur === 1 || site.cur === 2 || (site.cur === 0 && inR(lead.pos.x - site.at[0], lead.pos.z - site.at[1], site.tap)); }
+  siteView(dt);
   // the nearest place: its name comes up on approach, and the book follows it
   let best = null, bd = 1e9; for (const p of state.places) { const d = Math.hypot(p.x - lead.pos.x, p.z - lead.pos.z); p.d = d; if (d < bd) { bd = d; best = p; } }
   if (best && bd < 45 && state.near !== best) { state.near = best; say(best.name); }
@@ -842,7 +1034,7 @@ function step(dt) {
     if (mode === 'walk' && !den.spent && slice && Math.abs(lead.pos.z - den.at[1]) < 9 && lead.pos.x > den.at[0] - 13.5 && lead.pos.x < den.at[0] + 8) startDen(); }
   for (const pk of packs) if (pk.spent) for (const d of pk.dogs) { if (d.fled && !d.gone) { d.fig.update(dt, 5); if (d.fig.pos.distanceTo(party[0].pos) > 35) d.gone = true; } else if (d.down) d.fig.update(dt); }
   camAt.lerp(new THREE.Vector3(lead.pos.x + 2.5 * lead.face, 0, lead.pos.z * 1), Math.min(1, dt * 2.2));
-  camY += ((lead.pos.y > 1 ? lead.pos.y : 0) - camY) * Math.min(1, dt * 4);
+  camY += ((Math.abs(lead.pos.y) > 1 ? lead.pos.y : 0) - camY) * Math.min(1, dt * 4);
   camera.position.set(camAt.x, 10.2 + camY, camAt.z + 14.5); camera.lookAt(camAt.x, 1.0 + camY, camAt.z - 0.6);
   { const e = party[2]; lamp.position.set(e.pos.x + 0.6, e.pos.y + 2.1, e.pos.z + 1.6); lamp.intensity = e.away ? 0 : 13 + Math.sin(tNow * 9) * 0.8 + Math.sin(tNow * 23) * 0.5; moths.visible = moths.visible && !e.away; }
   { const a = moths.geometry.attributes.position, e = party[2]; for (let i = 0; i < 14; i++) { const ph = tNow * (1.3 + i * 0.17) + i * 2.4, rr = 0.35 + 0.3 * Math.sin(tNow * 0.7 + i); a.setXYZ(i, e.pos.x + 0.5 + Math.cos(ph) * rr, e.pos.y + 1.5 + Math.sin(ph * 1.7 + i) * 0.35, e.pos.z + 0.4 + Math.sin(ph) * rr); } a.needsUpdate = true; }
@@ -860,7 +1052,7 @@ addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; } };

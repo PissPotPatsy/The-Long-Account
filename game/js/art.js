@@ -128,7 +128,7 @@ function pole(g, h1, ang, below, above, head) { const b = at(h1, below, ang + Ma
 
 // The people of a place (new): the same body in four plain dresses, with nothing in the hand.
 let FOLK = null, BARE = false;
-const FOLKS = () => ({ a: { cloth: R.jack, pants: R.hide, head: { hair: R.hairGrey } }, b: { cloth: R.cloak, pants: R.wool, head: { hair: R.hairDark, kerchief: R.rust, skin: R.skinPale } }, c: { cloth: R.watch, pants: R.cloak, head: { hair: R.hairGrey, stubble: true } }, d: { cloth: R.hide, pants: R.wool, head: { hair: R.hairDark, skin: R.skinPale } } });
+const FOLKS = () => ({ a: { cloth: R.jack, pants: R.hide, head: { hair: R.hairGrey } }, b: { cloth: R.cloak, pants: R.wool, head: { hair: R.hairDark, kerchief: R.rust, skin: R.skinPale } }, c: { cloth: R.watch, pants: R.cloak, head: { hair: R.hairGrey, stubble: true } }, d: { cloth: R.hide, pants: R.wool, head: { hair: R.hairDark, skin: R.skinPale } }, e: { cloth: R.hide, pants: R.cloak, head: { hair: R.hairDark, mouth: ramp('#5f5a50') } } });      // e: the band's, faces wrapped
 function person(who, p) {
   const W = 96, H = 88, g = new Fine(W, H), B = BODY[who], J = joints(B, p, W, H), sway = (p.hipN || 0) * 3;
   const cloth = FOLK ? FOLK.cloth : who === 'rafe' ? R.watch : who === 'merrick' ? R.jack : who === 'lew' ? R.hide : R.wool, pants0 = who === 'rafe' ? R.cloak : who === 'merrick' ? R.hide : who === 'lew' ? R.wool : R.wool, pants = FOLK ? FOLK.pants : pants0;

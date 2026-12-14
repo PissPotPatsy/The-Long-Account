@@ -62,9 +62,9 @@ export class Frame {
   render(t, focus, hurt) {
     const r = this.r, root = this.root;
     // 1. the world upside down, cut at the water, for the meres to show
-    this.water.visible = false; root.scale.y = -1; root.position.y = 2 * WATER_Y; root.updateMatrixWorld(true);
-    r.clippingPlanes = [this.clip]; r.setRenderTarget(this.refl); r.render(this.scene, this.cam);
-    r.clippingPlanes = []; root.scale.y = 1; root.position.y = 0; root.updateMatrixWorld(true); this.water.visible = true;
+    this.water.visible = false; if (!this.noWater) { root.scale.y = -1; root.position.y = 2 * WATER_Y; root.updateMatrixWorld(true);
+    r.clippingPlanes = [this.clip]; r.setRenderTarget(this.refl); r.render(this.scene, this.cam); }      // below ground there is no water to mirror anything
+    r.clippingPlanes = []; root.scale.y = 1; root.position.y = 0; root.updateMatrixWorld(true); this.water.visible = !this.noWater;
     // 2. the world
     const wu = this.water.material.uniforms; wu.tRefl.value = this.refl.texture; wu.res.value.set(this.w, this.h); wu.t.value = t;
     r.setRenderTarget(this.a); r.render(this.scene, this.cam);
