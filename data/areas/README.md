@@ -49,6 +49,10 @@ carrying over water from the bank houses. Marsh, eel, wood smoke on the banks.
 tower every eight miles; the red sun at noon and early dark. Wind over walls, sheep where there are any, a bell only
 where one still hangs. Wet stone, heather, lime near the kiln, birch smoke near a hearth.
 
+**Z1, the highland edge and the ledge.** Frost and hoarfrost on the high rock; the coal sun over the Slagcrown to
+the west; warm ground that is green in midwinter and steams. Wind over the scarp, a lark where the air is good,
+silence where it is not. Cold stone, warm turf, hot slag dust under the rim.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
@@ -57,3 +61,4 @@ where one still hangs. Wet stone, heather, lime near the kiln, birch smoke near 
 | Z4 | 79 of 79 | 83 of 83, in 18 plans: `z4-rooms.json` (11 point to the zone sheet). The Corpseway's and Low Harrow's rooms are in `z3-rooms.json` with their plans. The Lower Ossuary of Saint Orra's Steps is kept shut: its sheet says only what the plan says |
 | Z4b | 57 of 57 | 59 of 59, in 16 plans: `z4b-rooms.json` (15 point to the zone sheet) |
 | Z2 | 80 of 80 | 133 of 133, in 27 plans: `z2-rooms.json` (21 point to the zone sheet). Halwen House's room nobody claims is kept shut |
+| Z1 | 67 of 67 | Not yet |

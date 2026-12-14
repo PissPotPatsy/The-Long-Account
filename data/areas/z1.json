@@ -1,0 +1,1933 @@
+{
+ "zone": "z1",
+ "name": "Z1 · The highland edge and the ledge",
+ "sheets": [
+  {
+   "id": "z1-1",
+   "zone": "z1",
+   "n": 1,
+   "name": "The ledge (la_ledge)",
+   "kind": "Great complex",
+   "cell": [
+    990,
+    140
+   ],
+   "light": "frosted rock, hoarfrost underfoot; due west, a day and a half on foot, the Slagcrown under the coal sun",
+   "sound": "wind over the canyon",
+   "smell": "cold stone",
+   "use": [
+    "the ledge: where the company stands when the game opens",
+    "the ramp down"
+   ],
+   "finds": [
+    {
+     "what": "the Slagcrown to the west",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "the shape on the shelf that is not a rock",
+     "dc": 12,
+     "how": "it turns"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "one walking bloom on the shelf",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-2",
+   "zone": "z1",
+   "n": 2,
+   "name": "Marget Sayle's bothy (la_bothy)",
+   "kind": "Great complex",
+   "cell": [
+    1040,
+    110
+   ],
+   "light": "field stone laid dry under turf and heather; a banked peat fire inside",
+   "sound": "the fire; a kettle",
+   "smell": "peat smoke, lamp oil",
+   "use": [
+    "the bothy: a fire and a roof, by her leave",
+    "lamp oil",
+    "peat"
+   ],
+   "finds": [
+    {
+     "what": "her lantern",
+     "dc": 10,
+     "how": "she gives it"
+    }
+   ],
+   "who": [
+    {
+     "who": "Marget Sayle",
+     "where": "the bothy",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z1-3",
+   "zone": "z1",
+   "n": 3,
+   "name": "The ramp foot: the ledge's way down",
+   "kind": "Threshold",
+   "cell": [
+    1000,
+    250
+   ],
+   "light": "open; every way lies in front of you",
+   "sound": "wind",
+   "smell": "heather",
+   "use": [
+    "the ramp foot: the first standing on the open slope"
+   ],
+   "finds": [
+    {
+     "what": "the ways from here",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-4",
+   "zone": "z1",
+   "n": 4,
+   "name": "Marget's peat bank",
+   "kind": "Place",
+   "cell": [
+    960,
+    380
+   ],
+   "light": "a short black cut in the moss",
+   "sound": "none",
+   "smell": "cut peat",
+   "use": [
+    "the peat bank: a slane left standing in it, a stack under turf",
+    "it is Marget Sayle's"
+   ],
+   "finds": [
+    {
+     "what": "a warm crack in the bank that steams with no smell of sulphur",
+     "dc": 12,
+     "how": "do not put a hand in it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "vent-adders, a knot",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-5",
+   "zone": "z1",
+   "n": 5,
+   "name": "The Greystair fork",
+   "kind": "Atlas place",
+   "cell": [
+    900,
+    520
+   ],
+   "light": "a fork; a furnace glow down one arm at night",
+   "sound": "wind; a carrier's frame creaking",
+   "smell": "cold iron",
+   "use": [
+    "the fork: Greystair one way, Coldbarrow the other"
+   ],
+   "finds": [
+    {
+     "what": "which arm is which",
+     "dc": 10,
+     "how": "the glow"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Bloomery Company's carriers",
+     "where": "the fork",
+     "when": "day"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "ork packs on the Greystair road",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-6",
+   "zone": "z1",
+   "n": 6,
+   "name": "The Bloom drifts, the east hollow",
+   "kind": "Atlas place",
+   "cell": [
+    760,
+    380
+   ],
+   "light": "still hollows; grey dust lying like snow, white threads in the soil",
+   "sound": "none",
+   "smell": "sweet and wrong",
+   "use": [
+    "none: stay on the rim",
+    "the dead here are the miners'"
+   ],
+   "finds": [
+    {
+     "what": "brass tags, heavy",
+     "dc": 12,
+     "how": "on the dead, at the rim only"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking blooms",
+     "when": "always",
+     "note": "worst in still air"
+    }
+   ]
+  },
+  {
+   "id": "z1-7",
+   "zone": "z1",
+   "n": 7,
+   "name": "The flower ground",
+   "kind": "Atlas place",
+   "cell": [
+    620,
+    260
+   ],
+   "light": "green turf in flower, in midwinter",
+   "sound": "bees",
+   "smell": "flowers, warm earth",
+   "use": [
+    "the flower ground: warmth",
+    "early herbs"
+   ],
+   "finds": [
+    {
+     "what": "early herbs",
+     "dc": 10,
+     "how": "gather"
+    },
+    {
+     "what": "which flowers are not flowers",
+     "dc": 15,
+     "how": "one turns"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking blooms among the flowers",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-8",
+   "zone": "z1",
+   "n": 8,
+   "name": "The Warm Skeps",
+   "kind": "Place",
+   "cell": [
+    650,
+    320
+   ],
+   "light": "straw skeps on stone stools along the warmest turf",
+   "sound": "bees",
+   "smell": "honey, straw",
+   "use": [
+    "the skeps: set out by Slagcrown households before the Breaking, and the bees live in them still"
+   ],
+   "finds": [
+    {
+     "what": "honey",
+     "dc": 12,
+     "how": "with smoke, and slowly"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-9",
+   "zone": "z1",
+   "n": 9,
+   "name": "The Boiling Stone",
+   "kind": "Place",
+   "cell": [
+    570,
+    350
+   ],
+   "light": "a flat stone over a vent; steam",
+   "sound": "water boiling with no fire",
+   "smell": "wet stone, steam",
+   "use": [
+    "the Boiling Stone: water boils here without a fire",
+    "a pot is chained to it"
+   ],
+   "finds": [
+    {
+     "what": "a hollow below it where someone sat down to rest and did not get up",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "why",
+     "dc": 12,
+     "how": "a taper held at knee height"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "still air in the hollow",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-10",
+   "zone": "z1",
+   "n": 10,
+   "name": "The Slag Fall",
+   "kind": "Place",
+   "cell": [
+    380,
+    150
+   ],
+   "light": "a fan of grey slag at the scarp foot; striped orange at dusk where the herd lies",
+   "sound": "slag ticking as it cools",
+   "smell": "hot dust",
+   "use": [
+    "the Slag Fall: lumps of slag-iron that still take a fire and hold it"
+   ],
+   "finds": [
+    {
+     "what": "slag-iron lumps",
+     "dc": 12,
+     "how": "turn the fan over"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "pleatbacks, a herd of five",
+     "when": "always",
+     "note": "they walk to the warmest thing they feel"
+    }
+   ]
+  },
+  {
+   "id": "z1-11",
+   "zone": "z1",
+   "n": 11,
+   "name": "The last climb: to the Slagcrown (Z7)",
+   "kind": "Threshold",
+   "cell": [
+    260,
+    60
+   ],
+   "light": "open under the rim",
+   "sound": "wind off the scarp",
+   "smell": "cold stone",
+   "use": [
+    "the last climb: the walker's way up to the Slagcrown's crown, for a company that will not trust the Iron Stair"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-12",
+   "zone": "z1",
+   "n": 12,
+   "name": "The upper slope: to the Slagcrown's lower gate",
+   "kind": "Threshold",
+   "cell": [
+    160,
+    90
+   ],
+   "light": "open under the scarp",
+   "sound": "wind",
+   "smell": "warm turf",
+   "use": [
+    "the upper slope: the way to the Slagcrown's lower gate, as the households came down to their skeps and flowers"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-13",
+   "zone": "z1",
+   "n": 13,
+   "name": "The Bloom drifts, the west hollows",
+   "kind": "Atlas place",
+   "cell": [
+    300,
+    260
+   ],
+   "light": "still hollows; grey dust, white threads",
+   "sound": "none",
+   "smell": "sweet and wrong",
+   "use": [
+    "none: stay on the rim"
+   ],
+   "finds": [
+    {
+     "what": "brass tags, heavy",
+     "dc": 12,
+     "how": "on the dead, at the rim only"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking blooms",
+     "when": "always"
+    },
+    {
+     "what": "teal-guts grazing the caps",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-14",
+   "zone": "z1",
+   "n": 14,
+   "name": "The vent line",
+   "kind": "Atlas place",
+   "cell": [
+    330,
+    360
+   ],
+   "light": "a row of cracks, steaming",
+   "sound": "steam",
+   "smell": "wet rock",
+   "use": [
+    "the vent line: heat enough to boil water in places"
+   ],
+   "finds": [
+    {
+     "what": "a crack with a row of small black lizards on the wall above it",
+     "dc": 12,
+     "how": "a live flue behind"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-15",
+   "zone": "z1",
+   "n": 15,
+   "name": "Walking blooms among the flowers",
+   "kind": "Hunting ground",
+   "cell": [
+    360,
+    480
+   ],
+   "light": "green turf in flower",
+   "sound": "none; no bees here",
+   "smell": "flowers, and under them something sweet",
+   "use": [
+    "none: this is why nobody picks flowers on the warm slopes"
+   ],
+   "finds": [
+    {
+     "what": "which are blooms",
+     "dc": 15,
+     "how": "wait for one to turn"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking blooms",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-16",
+   "zone": "z1",
+   "n": 16,
+   "name": "The lower slope: the ogre",
+   "kind": "Hunting ground",
+   "cell": [
+    410,
+    560
+   ],
+   "light": "open lower slope; a bone heap",
+   "sound": "none",
+   "smell": "old bone, fresh meat",
+   "use": [
+    "none: it holds one feeding ground at a time and kills anything that stays on it"
+   ],
+   "finds": [
+    {
+     "what": "the bone heap",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "whether it is on this ground now",
+     "dc": 12,
+     "how": "fresh meat"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "an ogre, alone",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-17",
+   "zone": "z1",
+   "n": 17,
+   "name": "A miner's dead in the drifts, with a brass tag",
+   "kind": "Wayside",
+   "cell": [
+    560,
+    610
+   ],
+   "light": "a hollow of grey dust",
+   "sound": "none",
+   "smell": "sweet and wrong",
+   "use": [
+    "none: a hewer dead in the drifts, half under the caps"
+   ],
+   "finds": [
+    {
+     "what": "the brass tag on a thong at the neck",
+     "dc": 12,
+     "how": "from the rim, with a pole",
+     "note": "it is a name to carry"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking blooms",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-18",
+   "zone": "z1",
+   "n": 18,
+   "name": "The Warm Shieling",
+   "kind": "Place",
+   "cell": [
+    380,
+    760
+   ],
+   "light": "a roofless hut of dry field stone over a vent crack; its hearth never wanted peat",
+   "sound": "a tick of steam",
+   "smell": "warm stone",
+   "use": [
+    "the shieling: warm by day",
+    "nobody sleeps there twice, because the air in it goes bad at night"
+   ],
+   "finds": [
+    {
+     "what": "how bad the air is",
+     "dc": 12,
+     "how": "a taper held low"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "still air",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "z1-19",
+   "zone": "z1",
+   "n": 19,
+   "name": "The edge of the venting slopes",
+   "kind": "Atlas place",
+   "cell": [
+    700,
+    700
+   ],
+   "light": "warm ground at the road's edge; frost stops in a line",
+   "sound": "a lark, while the air is good",
+   "smell": "warm turf",
+   "use": [
+    "the edge: the venting slopes lie beyond"
+   ],
+   "finds": [
+    {
+     "what": "whether the air is good",
+     "dc": 10,
+     "how": "the lark is singing"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-20",
+   "zone": "z1",
+   "n": 20,
+   "name": "The crown seen whole from the road",
+   "kind": "Wayside",
+   "cell": [
+    800,
+    610
+   ],
+   "light": "a turn of the road; the whole crown shows: the nine heaps, the headframe, the coal sun over it",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "a look-out: the crown, whole"
+   ],
+   "finds": [
+    {
+     "what": "the nine heaps",
+     "dc": 10,
+     "how": "count them"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-21",
+   "zone": "z1",
+   "n": 21,
+   "name": "Ork packs coming down in silence",
+   "kind": "Hunting ground",
+   "cell": [
+    740,
+    780
+   ],
+   "light": "open on the upper road",
+   "sound": "nothing: they come down without a sound; the birds stop first",
+   "smell": "ork",
+   "use": [
+    "none: leave the road when the birds stop"
+   ],
+   "finds": [
+    {
+     "what": "that the birds have stopped",
+     "dc": 10,
+     "how": "listen"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs, coming down",
+     "when": "this thaw"
+    }
+   ]
+  },
+  {
+   "id": "z1-22",
+   "zone": "z1",
+   "n": 22,
+   "name": "The Listeners' Cairn",
+   "kind": "Place",
+   "cell": [
+    760,
+    870
+   ],
+   "light": "a cairn by the road with a stone wrapped in felt on top",
+   "sound": "none",
+   "smell": "wet felt",
+   "use": [
+    "the cairn: the listeners' sign that the quiet way runs here",
+    "felt is left under it for whoever needs it"
+   ],
+   "finds": [
+    {
+     "what": "felt",
+     "dc": 10,
+     "how": "under the cairn"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-23",
+   "zone": "z1",
+   "n": 23,
+   "name": "The Hewers' Cross",
+   "kind": "Atlas place",
+   "cell": [
+    720,
+    960
+   ],
+   "light": "a stone cross where the road meets the hewers' old track",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the cross"
+   ],
+   "finds": [
+    {
+     "what": "a cold-light mark, worn into its face",
+     "dc": 12,
+     "how": "look in poor light"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-24",
+   "zone": "z1",
+   "n": 24,
+   "name": "The tenth tower of the carrying line",
+   "kind": "Atlas place",
+   "cell": [
+    810,
+    1090
+   ],
+   "light": "the tower on its rise",
+   "sound": "wind in the belfry",
+   "smell": "wet stone",
+   "use": [
+    "the tenth tower",
+    "see the Bell Road's own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-25",
+   "zone": "z1",
+   "n": 25,
+   "name": "The Downhill Den",
+   "kind": "Place",
+   "cell": [
+    1050,
+    1000
+   ],
+   "light": "a spoil gully; one opening facing downhill and away from the Citadels",
+   "sound": "none",
+   "smell": "ork, old",
+   "use": [
+    "the den: empty this thaw",
+    "its plunder is on its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "which way the opening faces",
+     "dc": 10,
+     "how": "downhill, away from the Citadels"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "nothing this thaw"
+    }
+   ]
+  },
+  {
+   "id": "z1-26",
+   "zone": "z1",
+   "n": 26,
+   "name": "Quarry-troll ground",
+   "kind": "Hunting ground",
+   "cell": [
+    1200,
+    1060
+   ],
+   "light": "split boulders",
+   "sound": "none; keep it so",
+   "smell": "stone dust",
+   "use": [
+    "none: the ground is crossed by standing still and by moving when it moves"
+   ],
+   "finds": [
+    {
+     "what": "which outcrop is the troll",
+     "dc": 15,
+     "how": "watch for dust that shifts"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a blind quarry-troll",
+     "when": "always",
+     "note": "it hunts by sound alone"
+    }
+   ]
+  },
+  {
+   "id": "z1-27",
+   "zone": "z1",
+   "n": 27,
+   "name": "The Dropping Place",
+   "kind": "Place",
+   "cell": [
+    690,
+    1190
+   ],
+   "light": "a bend of the switchbacks heaped with what was let fall",
+   "sound": "goblins scattering and coming back",
+   "smell": "ash, old cloth",
+   "use": [
+    "the heap: a cradle, a loom frame, stove plates under the ash"
+   ],
+   "finds": [
+    {
+     "what": "stove plates",
+     "dc": 12,
+     "how": "under the ash"
+    },
+    {
+     "what": "a hewer's lamp with its number",
+     "dc": 12,
+     "how": "in the heap"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins, a dozen or so",
+     "when": "always",
+     "note": "they scatter at a shout"
+    }
+   ]
+  },
+  {
+   "id": "z1-28",
+   "zone": "z1",
+   "n": 28,
+   "name": "The Ponies' Shelf",
+   "kind": "Place",
+   "cell": [
+    830,
+    1290
+   ],
+   "light": "a shelf cut into the hill; iron tethering rings",
+   "sound": "wind",
+   "smell": "old bone",
+   "use": [
+    "the shelf: a rest out of the wind",
+    "the rings"
+   ],
+   "finds": [
+    {
+     "what": "a carrier's horn on a nail",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-29",
+   "zone": "z1",
+   "n": 29,
+   "name": "A cairn with a cache under it",
+   "kind": "Wayside",
+   "cell": [
+    700,
+    1380
+   ],
+   "light": "a road cairn",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the cairn: a dry cache under its bottom stone, stocked for whoever came next",
+    "take, and leave"
+   ],
+   "finds": [
+    {
+     "what": "tinder, a heel of candle, a twist of salt",
+     "dc": 12,
+     "how": "under the bottom stone"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-30",
+   "zone": "z1",
+   "n": 30,
+   "name": "Coldbarrow, its north gate (SOUTH painted inside)",
+   "kind": "Great complex",
+   "cell": [
+    760,
+    1480
+   ],
+   "light": "a grey town on a shelf of the hills, walled on its north side only",
+   "sound": "a gate; a town's noise, if it is still held",
+   "smell": "smoke",
+   "use": [
+    "the north gate, with SOUTH painted on it",
+    "see its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "see its own sheet"
+    }
+   ]
+  },
+  {
+   "id": "z1-31",
+   "zone": "z1",
+   "n": 31,
+   "name": "Coldbarrow's south road: on into Z2",
+   "kind": "Threshold",
+   "cell": [
+    760,
+    1530
+   ],
+   "light": "open; the road goes south",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the south road: the Bell Road country begins",
+    "the upper road's days, on the Chart"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-32",
+   "zone": "z1",
+   "n": 32,
+   "name": "Greystair's bloomery glow over the spur",
+   "kind": "Wayside",
+   "cell": [
+    1100,
+    450
+   ],
+   "light": "at night, a red glow over the spur",
+   "sound": "wind",
+   "smell": "none",
+   "use": [
+    "a sign: somebody is still working iron in the north"
+   ],
+   "finds": [
+    {
+     "what": "the glow",
+     "dc": 10,
+     "how": "at night"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-33",
+   "zone": "z1",
+   "n": 33,
+   "name": "A Company carrier dead with his heat-stones",
+   "kind": "Wayside",
+   "cell": [
+    1200,
+    415
+   ],
+   "light": "open at the roadside",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "none: a Bloomery Company carrier, dead, his pack of heat-stones still strapped on and long cold",
+    "he should be named or limed"
+   ],
+   "finds": [
+    {
+     "what": "the heat-stones",
+     "dc": 10,
+     "how": "his pack",
+     "note": "they can be carried on"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-34",
+   "zone": "z1",
+   "n": 34,
+   "name": "Ork packs on the Greystair road",
+   "kind": "Hunting ground",
+   "cell": [
+    1350,
+    360
+   ],
+   "light": "open on the Greystair road",
+   "sound": "nothing",
+   "smell": "ork",
+   "use": [
+    "none: the short road to the furnace is the dangerous one"
+   ],
+   "finds": [
+    {
+     "what": "their crossing place",
+     "dc": 12,
+     "how": "prints all one way"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-35",
+   "zone": "z1",
+   "n": 35,
+   "name": "Greystair's lower gate (Z7)",
+   "kind": "Threshold",
+   "cell": [
+    1500,
+    300
+   ],
+   "light": "a gate a mile below the upper courts",
+   "sound": "a challenge",
+   "smell": "furnace smoke",
+   "use": [
+    "the lower gate: the way into Greystair (Z7)"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Company's gate-watch",
+     "where": "the gate",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z1-36",
+   "zone": "z1",
+   "n": 36,
+   "name": "The Iron Stair's Foot (Z7)",
+   "kind": "Threshold",
+   "cell": [
+    1490,
+    100
+   ],
+   "light": "a stone gatehouse and the chute's spill-heap",
+   "sound": "scratching in the chute",
+   "smell": "rust, goblin",
+   "use": [
+    "the Iron Stair's Foot: the fast way up the scarp, for anyone with the nerve"
+   ],
+   "finds": [
+    {
+     "what": "shattered bone on the flat rock, and a stove tile among it",
+     "dc": 10,
+     "how": "look, and look up"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins in the chute",
+     "when": "always"
+    },
+    {
+     "what": "marrowkites, a pair",
+     "when": "day"
+    }
+   ]
+  },
+  {
+   "id": "z1-37",
+   "zone": "z1",
+   "n": 37,
+   "name": "Quarry-troll on the high ground",
+   "kind": "Hunting ground",
+   "cell": [
+    1230,
+    500
+   ],
+   "light": "high ground east of the road",
+   "sound": "none; keep it so",
+   "smell": "stone dust",
+   "use": [
+    "none: it is passed in silence"
+   ],
+   "finds": [
+    {
+     "what": "where it lies",
+     "dc": 15,
+     "how": "watch"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a blind quarry-troll",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-38",
+   "zone": "z1",
+   "n": 38,
+   "name": "The view of Kell Tor's black tarn",
+   "kind": "Atlas place",
+   "cell": [
+    1350,
+    560
+   ],
+   "light": "still black water, steaming; small pale lights drift across it at night and go out",
+   "sound": "none",
+   "smell": "steam",
+   "use": [
+    "a look-out: Kell Tor's black tarn",
+    "see its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the lights",
+     "dc": 10,
+     "how": "at night",
+     "note": "what they are is not written"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-39",
+   "zone": "z1",
+   "n": 39,
+   "name": "Wilmot's Fold",
+   "kind": "Place",
+   "cell": [
+    1320,
+    780
+   ],
+   "light": "a dry-stone fold on high ground; Kell Tor's crag shows from it",
+   "sound": "wind",
+   "smell": "sheep, long gone",
+   "use": [
+    "the fold: walls against the wind",
+    "the one place on the edge from which the crag shows"
+   ],
+   "finds": [
+    {
+     "what": "notches on its gatepost",
+     "dc": 12,
+     "how": "read them"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-40",
+   "zone": "z1",
+   "n": 40,
+   "name": "A dead pony still in its pack-straps",
+   "kind": "Wayside",
+   "cell": [
+    765,
+    1335
+   ],
+   "light": "open; a pony dead in its straps",
+   "sound": "none",
+   "smell": "old leather",
+   "use": [
+    "the load: still roped on, and gone through by goblins"
+   ],
+   "finds": [
+    {
+     "what": "what they could not use: lamp oil, a ledger",
+     "dc": 12,
+     "how": "the pack"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-41",
+   "zone": "z1",
+   "n": 41,
+   "name": "A hewer's spare boots set side by side on a wall",
+   "kind": "Wayside",
+   "cell": [
+    760,
+    1240
+   ],
+   "light": "a field wall; two boots set side by side on it",
+   "sound": "wind",
+   "smell": "old leather",
+   "use": [
+    "the boots: left for the next walker"
+   ],
+   "finds": [
+    {
+     "what": "a hewer's spare boots",
+     "dc": 10,
+     "how": "the wall"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-42",
+   "zone": "z1",
+   "n": 42,
+   "name": "Goblins picking the Dropping Place over",
+   "kind": "Hunting ground",
+   "cell": [
+    750,
+    1140
+   ],
+   "light": "the Dropping Place",
+   "sound": "a dozen small things running",
+   "smell": "goblin",
+   "use": [
+    "a shout scatters them",
+    "they come back"
+   ],
+   "finds": [
+    {
+     "what": "what they have dragged aside",
+     "dc": 12,
+     "how": "a second heap"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins, a dozen or so",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-43",
+   "zone": "z1",
+   "n": 43,
+   "name": "Coldbarrow's roofs seen far below",
+   "kind": "Wayside",
+   "cell": [
+    765,
+    1025
+   ],
+   "light": "a bend; Coldbarrow's roofs show far below",
+   "sound": "wind",
+   "smell": "none",
+   "use": [
+    "a look-out: whether any roof is smoking"
+   ],
+   "finds": [
+    {
+     "what": "smoke",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-44",
+   "zone": "z1",
+   "n": 44,
+   "name": "Steam from a crack in the turf",
+   "kind": "Wayside",
+   "cell": [
+    830,
+    450
+   ],
+   "light": "steam from a crack in the turf; the grass green round it in midwinter",
+   "sound": "a tick of steam",
+   "smell": "warm turf",
+   "use": [
+    "a sign: warm ground is safe to stand on and deadly to sleep on"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-45",
+   "zone": "z1",
+   "n": 45,
+   "name": "Slag lumps still warm to the hand",
+   "kind": "Wayside",
+   "cell": [
+    475,
+    250
+   ],
+   "light": "slag lumps at the path side",
+   "sound": "none",
+   "smell": "warm iron",
+   "use": [
+    "the lumps: still warm to the hand",
+    "a walker can warm their fingers and fill a pocket"
+   ],
+   "finds": [
+    {
+     "what": "slag-iron lumps",
+     "dc": 10,
+     "how": "pick them up"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-46",
+   "zone": "z1",
+   "n": 46,
+   "name": "A fallen stretch of field wall",
+   "kind": "Wayside",
+   "cell": [
+    1000,
+    485
+   ],
+   "light": "a stretch of field wall fallen outward",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "a sign: something heavy went through it"
+   ],
+   "finds": [
+    {
+     "what": "which way it was going",
+     "dc": 12,
+     "how": "the stones lie downhill"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-47",
+   "zone": "z1",
+   "n": 47,
+   "name": "Troll dung and a split boulder",
+   "kind": "Wayside",
+   "cell": [
+    1275,
+    388
+   ],
+   "light": "a boulder split clean in two",
+   "sound": "none",
+   "smell": "dung",
+   "use": [
+    "a sign: the warning before the troll's ground",
+    "from here on, sound is what kills"
+   ],
+   "finds": [
+    {
+     "what": "troll dung",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-48",
+   "zone": "z1",
+   "n": 48,
+   "name": "Greystair's terraces seen stepping down the face",
+   "kind": "Wayside",
+   "cell": [
+    1425,
+    330
+   ],
+   "light": "grey terraces stepping down the face like a giant's stair, the top one broken",
+   "sound": "wind",
+   "smell": "furnace smoke, faint",
+   "use": [
+    "a look-out: Greystair, whole"
+   ],
+   "finds": [
+    {
+     "what": "the broken top terrace",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-49",
+   "zone": "z1",
+   "n": 49,
+   "name": "Frost stopping in a line where the warm ground starts",
+   "kind": "Wayside",
+   "cell": [
+    630,
+    655
+   ],
+   "light": "a line across the slope where the frost simply stops",
+   "sound": "none",
+   "smell": "warm turf",
+   "use": [
+    "a sign: the edge of the warm ground"
+   ],
+   "finds": [
+    {
+     "what": "the line",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-50",
+   "zone": "z1",
+   "n": 50,
+   "name": "An ogre's half-eaten kill",
+   "kind": "Wayside",
+   "cell": [
+    485,
+    585
+   ],
+   "light": "open; a kill, half eaten and dragged a little way",
+   "sound": "none",
+   "smell": "fresh meat",
+   "use": [
+    "a sign: the ogre is not far, and will come back"
+   ],
+   "finds": [
+    {
+     "what": "how fresh",
+     "dc": 12,
+     "how": "the blood"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "an ogre",
+     "when": "near"
+    }
+   ]
+  },
+  {
+   "id": "z1-51",
+   "zone": "z1",
+   "n": 51,
+   "name": "A goblin's cache of bright scraps under a stone",
+   "kind": "Wayside",
+   "cell": [
+    230,
+    175
+   ],
+   "light": "a flat stone",
+   "sound": "none",
+   "smell": "goblin",
+   "use": [
+    "the stone: a goblin's hoard is under it"
+   ],
+   "finds": [
+    {
+     "what": "buttons, a spoon bowl, glass, a brass tag",
+     "dc": 12,
+     "how": "lift the stone",
+     "note": "the tag belongs to somebody's dead"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a goblin",
+     "when": "not far"
+    }
+   ]
+  },
+  {
+   "id": "z1-52",
+   "zone": "z1",
+   "n": 52,
+   "name": "Bones of a sheep that sat down in a hollow",
+   "kind": "Wayside",
+   "cell": [
+    395,
+    660
+   ],
+   "light": "a hollow on warm ground",
+   "sound": "none",
+   "smell": "nothing",
+   "use": [
+    "a sign: still air gathers in hollows on warm ground"
+   ],
+   "finds": [
+    {
+     "what": "the bones of a sheep, lying whole",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "still air",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-53",
+   "zone": "z1",
+   "n": 53,
+   "name": "An ork's dropped cleaver",
+   "kind": "Wayside",
+   "cell": [
+    930,
+    1045
+   ],
+   "light": "open on the path",
+   "sound": "none",
+   "smell": "rust",
+   "use": [
+    "the cleaver: a strip of Citadel plate with a rag grip"
+   ],
+   "finds": [
+    {
+     "what": "the cleaver",
+     "dc": 10,
+     "how": "pick it up"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-54",
+   "zone": "z1",
+   "n": 54,
+   "name": "Salt-licked stones on the den's spoil",
+   "kind": "Wayside",
+   "cell": [
+    1125,
+    1030
+   ],
+   "light": "the den's spoil; stones licked white and smooth",
+   "sound": "none",
+   "smell": "salt, ork",
+   "use": [
+    "a sign: orks crave salt"
+   ],
+   "finds": [
+    {
+     "what": "the licked stones",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-55",
+   "zone": "z1",
+   "n": 55,
+   "name": "Kell Tor's crag shows over the ridge",
+   "kind": "Wayside",
+   "cell": [
+    1335,
+    670
+   ],
+   "light": "a gap in the ridge; Kell Tor's crag shows, small and black, far to the east",
+   "sound": "wind",
+   "smell": "none",
+   "use": [
+    "a look-out: as near as most people come to Kell Tor"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-56",
+   "zone": "z1",
+   "n": 56,
+   "name": "The Iron Stair's black zigzag climbing into cloud",
+   "kind": "Wayside",
+   "cell": [
+    1495,
+    200
+   ],
+   "light": "a black zigzag up the scarp face, climbing into cloud",
+   "sound": "wind on iron, far off",
+   "smell": "none",
+   "use": [
+    "a look-out: the whole climb, and the gap near the top"
+   ],
+   "finds": [
+    {
+     "what": "the gap near the top",
+     "dc": 12,
+     "how": "look before anyone starts"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-57",
+   "zone": "z1",
+   "n": 57,
+   "name": "A cairn with a cache under it",
+   "kind": "Wayside",
+   "cell": [
+    495,
+    1230
+   ],
+   "light": "a waist-high cairn off the road",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the cairn: a cache under its flat stone"
+   ],
+   "finds": [
+    {
+     "what": "a twist of dry tinder, a hewer's candle stub and a heel of oatcake gone hard",
+     "dc": 12,
+     "how": "under the flat stone"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-58",
+   "zone": "z1",
+   "n": 58,
+   "name": "A dead carrier with his frame still on",
+   "kind": "Wayside",
+   "cell": [
+    305,
+    1270
+   ],
+   "light": "a bank; a carrier sitting against it with his frame on",
+   "sound": "none",
+   "smell": "old canvas",
+   "use": [
+    "none: he did not get up",
+    "he should be named or limed"
+   ],
+   "finds": [
+    {
+     "what": "a coil of rope",
+     "dc": 10,
+     "how": "his frame"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-59",
+   "zone": "z1",
+   "n": 59,
+   "name": "The Charter Stones",
+   "kind": "Place",
+   "cell": [
+    110,
+    1310
+   ],
+   "light": "tall grey posts marching over the moor, out of sight both ways",
+   "sound": "wind in the line",
+   "smell": "wet stone",
+   "use": [
+    "the posts: each cut on its uphill face with a pick and on its downhill face with a crown",
+    "the fourth is down"
+   ],
+   "finds": [
+    {
+     "what": "the pick and the crown",
+     "dc": 10,
+     "how": "look at both faces"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-60",
+   "zone": "z1",
+   "n": 60,
+   "name": "The scarp seen end to end",
+   "kind": "Wayside",
+   "cell": [
+    1305,
+    1235
+   ],
+   "light": "the whole rim as one grey line; the spoil heaps on it like teeth",
+   "sound": "wind",
+   "smell": "none",
+   "use": [
+    "a look-out: the scarp, end to end"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z1-61",
+   "zone": "z1",
+   "n": 61,
+   "name": "The Tower That Never Rang",
+   "kind": "Place",
+   "cell": [
+    1410,
+    1410
+   ],
+   "light": "the stump of a chapel tower on a knoll; a bell on the turf under rotten canvas",
+   "sound": "canvas flapping",
+   "smell": "wet bronze",
+   "use": [
+    "the tower stump: walls",
+    "the bell, which never hung"
+   ],
+   "finds": [
+    {
+     "what": "the bell",
+     "dc": 10,
+     "how": "under the canvas"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins at the scaffold ropes",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "z1-62",
+   "zone": "z1",
+   "n": 62,
+   "name": "Pleatbacks on the Slag Fall",
+   "kind": "Hunting ground",
+   "cell": [
+    420,
+    190
+   ],
+   "light": "warm spoil; dark shapes by day, striped orange at dusk",
+   "sound": "a slow tread on slag",
+   "smell": "hot dust",
+   "use": [
+    "none: douse your fire and they lose interest"
+   ],
+   "finds": [
+    {
+     "what": "how many",
+     "dc": 10,
+     "how": "five"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "pleatbacks, a herd of five",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-63",
+   "zone": "z1",
+   "n": 63,
+   "name": "Vent-adders knotted in a warm crack",
+   "kind": "Hunting ground",
+   "cell": [
+    370,
+    400
+   ],
+   "light": "steam from a crack with no smell of sulphur",
+   "sound": "a dry hiss",
+   "smell": "warm rock",
+   "use": [
+    "none: do not put a hand in a warm hole"
+   ],
+   "finds": [
+    {
+     "what": "that there is no sulphur in the steam",
+     "dc": 12,
+     "how": "smell it from a pace off"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "vent-adders, a hundred in one ball",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-64",
+   "zone": "z1",
+   "n": 64,
+   "name": "A sinkbreath in a dry ditch",
+   "kind": "Hunting ground",
+   "cell": [
+    1280,
+    840
+   ],
+   "light": "a hollow; bones lying whole",
+   "sound": "no birdsong",
+   "smell": "nothing",
+   "use": [
+    "none: hold a taper at knee height before you go down, and keep to the high side"
+   ],
+   "finds": [
+    {
+     "what": "that no bird sings here",
+     "dc": 10,
+     "how": "listen"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a sinkbreath",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z1-65",
+   "zone": "z1",
+   "n": 65,
+   "name": "Slabfleece on the switchbacks",
+   "kind": "Hunting ground",
+   "cell": [
+    860,
+    1180
+   ],
+   "light": "fog above the road",
+   "sound": "a clacking in the fog",
+   "smell": "lanolin",
+   "use": [
+    "none: stand with the wall beside you, not behind"
+   ],
+   "finds": [
+    {
+     "what": "which side the old ram is blind on",
+     "dc": 12,
+     "how": "the horn that has closed over an eye"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "slabfleece",
+     "when": "always",
+     "note": "the rams charge from uphill on the blind-horn side"
+    }
+   ]
+  },
+  {
+   "id": "z1-66",
+   "zone": "z1",
+   "n": 66,
+   "name": "Marrowkites over the Iron Stair's foot",
+   "kind": "Hunting ground",
+   "cell": [
+    1440,
+    150
+   ],
+   "light": "flat rock under the scarp",
+   "sound": "a bone striking stone",
+   "smell": "none",
+   "use": [
+    "none: climb under the overhang, or in twos"
+   ],
+   "finds": [
+    {
+     "what": "shattered bone, and a stove tile among it",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "marrowkites, a pair",
+     "when": "day"
+    }
+   ]
+  },
+  {
+   "id": "z1-67",
+   "zone": "z1",
+   "n": 67,
+   "name": "The Charter's Heirs at the fallen post",
+   "kind": "Hunting ground",
+   "cell": [
+    150,
+    1340
+   ],
+   "light": "the fallen fourth post; a steelyard",
+   "sound": "a weight sliding on its beam",
+   "smell": "waxed canvas, slag dust",
+   "use": [
+    "a toll: they weigh what a company carries and take a ninth",
+    "they can be paid, argued with on points of law, or shown a truer claim"
+   ],
+   "finds": [
+    {
+     "what": "that none of them can read the old chancery hand",
+     "dc": 15,
+     "how": "offer them a written line"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Charter's Heirs, about fourteen",
+     "where": "the fallen post",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  }
+ ]
+}
