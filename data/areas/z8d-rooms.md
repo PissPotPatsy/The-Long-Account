@@ -62,7 +62,7 @@ The same place as `z8d-9` on the zone sheet.
 - **Light:** dark: close-jointed stone across the seam
 - **Sound:** none
 - **Smell:** a warm draught
-- **Can be used:** none: the Wall; fire-setting is planned for the thaw of S.32, eleven days, as at the Slagcrown
+- **Can be used:** none: the Wall; fire-setting is planned for the thaw of S.31, eleven days, as at the Slagcrown
 - **Can be found:** the warm draught (DC 10: hold a hand to the joints)
 
 ## The Empty Traps

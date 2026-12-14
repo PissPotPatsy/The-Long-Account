@@ -7,7 +7,7 @@ halsing 3 ~ lamp-lit: salt halls large enough for a church, level below level ~ 
 halsing 4 ~ a hall carved entirely in salt, altar and saints, lit by a hundred lamps ~ a drip of brine ~ salt, lamp oil ~ the altar; the saints ~ that the saints weep brine in the warm draught@10@look ~ ~
 halsing 5 ~ dark: a broken salt floor ~ the pumps ~ wet stone ~ the break: where the salt floor was broken in S.27; the ore workings below it ~ ~ ~ collapse@always
 halsing 6 ~ dark: the Company's engines ~ the pumps ~ steam, oil ~ the pumps: they keep the seam dry; break them on a Dead Calm night and the ore drowns for years ~ ~ ~ the Company's law@always
-halsing 7 ~ dark: close-jointed stone across the seam ~ none ~ a warm draught ~ none: the Wall; fire-setting is planned for the thaw of S.32, eleven days, as at the Slagcrown ~ the warm draught@10@hold a hand to the joints ~ ~
+halsing 7 ~ dark: close-jointed stone across the seam ~ none ~ a warm draught ~ none: the Wall; fire-setting is planned for the thaw of S.31, eleven days, as at the Slagcrown ~ the warm draught@10@hold a hand to the joints ~ ~
 site-z8d-4 1 ~ a wall along the carting road ~ ~ ~ the wall ~ ~ ~
 site-z8d-4 2 = z8d-4
 site-z8d-4 3 ~ the row of traps, left as it is ~ ~ ~ none: the Company cites the empty deep as proof that Halsing is safe ~ ~ ~

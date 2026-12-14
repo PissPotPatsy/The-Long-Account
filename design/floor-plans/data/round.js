@@ -161,6 +161,6 @@ P.push({ id:'halsing', region:'round', name:'Halsing and the White Deeps', alias
   key:[ {z:1, n:'Halsing town', d:'The Company’s offices, the carters’ and bakers’ lanes, the chapels, the bunkhouses where the bonded hewers live.', c:'2', dz:'II'}, {z:2, n:'The Old Pit-heads', d:'Six hundred years of winding gear and stair-heads, and the Company’s pumping house.', c:'1, 3', dz:'II'},
         {z:3, n:'The White Galleries', d:'Salt halls large enough for a church, level below level; each level’s last gallery left uncut as the landlord’s share.', c:'2, 4, 5', dz:'III', lv:'sheet 2'}, {z:4, n:'The Chapel Gallery', d:'A hall carved entirely in salt, altar and saints, lit by a hundred lamps; the saints weep brine in the warm draught.', c:'3', dz:'I', lv:'sheet 2'},
         {z:5, n:'The Sump', d:'Where the salt floor was broken in S.27, and the ore workings below it.', c:'3, 6, 7', dz:'IV', lv:'sheet 2'}, {z:6, n:'The pumps', d:'The Company’s engines that keep the seam dry. Break them on a Dead Calm night and the ore drowns for years.', c:'5', dz:'IV', lv:'sheet 2'},
-        {z:7, n:'The Wall', h:true, d:'Close-jointed stone across the seam. A warm draught. Fire-setting is planned for the thaw of S.32: eleven days, as at the Slagcrown.', c:'5', dz:'V', lv:'sheet 2'} ]
+        {z:7, n:'The Wall', h:true, d:'Close-jointed stone across the seam. A warm draught. Fire-setting is planned for the thaw of S.31: eleven days, as at the Slagcrown.', c:'5', dz:'V', lv:'sheet 2'} ]
 });
 }

@@ -1,0 +1,915 @@
+{
+ "zone": "z8d",
+ "name": "Z8d, Halsing and the White Deeps",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the fortieth sitting. The novel does not come here, so the book is all thaw: Halsing's part of the lore's Act II, the bunkhouses as a wintering roof, and Act III, the eleven days. Nothing behind or beyond the Wall is seen, named, drawn or described. The atlas answers none of it, and neither does this book.",
+ "proposed_people": [],
+ "lore": [
+  "The oldest rock-salt mines on the Round, first cut about S.-600, under the mine town of Halsing in the Saltback mountains between Vauclere and Sephar. In S.27 a sump crew broke through the salt floor into dark, heavy, greasy stone that, fired, holds heat for hours. Assayers argue whether it is slag-iron or a poorer cousin.",
+  "The Deeps Company was chartered at Port Sable in S.29, with shares in all three southern realms, the first thing the three have agreed on in thirty years. Nobody in the south knows how to work the ore, so the Company bonds the grandchildren of Orlen's Hewers' Lodges. They know exactly what they are looking at.",
+  "In the autumn of S.30 the seam runs into close-fitted stone: the Wall. A warm draught. Lamps that lean toward the crack. Here cold light gutters, which nowhere else it does. Fire-setting is planned to begin at the thaw of S.31. It took eleven days to break the wall at the Slagcrown, and the Company's engineers have planned for the same.",
+  "What lives here: nothing. Salt mines never held rats, bats or beetles, and no goblin has been seen in Halsing's drains. The Company cites this as proof the deep is empty. The hewers say nothing came up at the Slagcrown either, until the wall was broken.",
+  "The Low Lodge, the bonded hewers' lodge, is unlawful under the Company's charter. The Company's sworn men, the Proctors, hunt it."
+ ],
+ "after_the_seal": [
+  {
+   "what": "The north's Seal is known in Halsing only as what Marget Sayle is willing to say, and it is short.",
+   "from": "new"
+  },
+  {
+   "what": "The hewers say nothing came up at the Slagcrown either, until the wall was broken.",
+   "from": "atlas"
+  }
+ ],
+ "people": [
+  {
+   "name": "Ines Corrant",
+   "who": "Steward of the Deeps Company. The case for breaking the wall is hers, made in numbers: last winter's dead are in her ledger by parish. She is not in debt and she is not proud. She has counted.",
+   "at": [
+    "z8d-6",
+    "halsing-1"
+   ],
+   "wants": "heat for forty thousand people in the valley towns before another winter"
+  },
+  {
+   "name": "Edith Brode",
+   "who": "Spokeswoman of the Low Lodge, Ancel Brode's granddaughter. The case against breaking the wall is hers: unknown ground, wrong air, the right of refusal. Her Lodge is unlawful under the Company's charter. She carries a lamp she will not carry past the wall.",
+   "at": [
+    "z8d-8",
+    "site-z8d-8-3"
+   ],
+   "wants": "the right of refusal, which no southern law grants"
+  },
+  {
+   "name": "Ansgar Voll",
+   "who": "A master cutter of the Deeps, about fifty-five. Taciturn, proud of the work, sick of the Company and of the Lodge alike. He will take a company down, and he is the only man in the valley who says the First Adit is just a hole.",
+   "at": [
+    "z8d-6",
+    "halsing-1"
+   ],
+   "looks": "Salt-cured skin, white lashes, a cutter's pick with a haft he has replaced nine times.",
+   "wants": "to cut clean salt and be let alone"
+  },
+  {
+   "name": "Tilde Maas",
+   "who": "Baker to the Low Lodge, about forty. Merry, discreet, afraid of nothing above ground. A loaf with a mark pressed in the crust says where the Lodge meets tonight.",
+   "at": [
+    "z8d-12"
+   ],
+   "looks": "Floured to the eyebrows, strong-wristed, a salt scar on one cheek from a childhood below.",
+   "wants": "the right of refusal, and her ovens left alone"
+  },
+  {
+   "name": "Jost Brenner",
+   "who": "The Company's watchman at the Assay Heap, about fifty. Bored, friendly, not paid to wonder. He has noticed that the new stone is warm. He has told nobody, because nobody asked.",
+   "at": [
+    "z8d-29",
+    "site-z8d-29-1"
+   ],
+   "looks": "A salt-white beard, a sheepskin, a horn lantern, a stool worn to his shape.",
+   "wants": "his pipe and his relief"
+  },
+  {
+   "name": "Proctor Aldis Wenn",
+   "who": "Leader of the Proctors, about forty-five: spare, fair, precise, with a ledger hand and a habit of finishing other people's sentences correctly. The Proctors do not hate the hewers. They audit them.",
+   "at": [
+    "z8d-32"
+   ]
+  },
+  {
+   "name": "Kasper Ruhl",
+   "who": "Wenn's rod-bearer, about thirty: a hewer's son who took the Company's coat to clear a bond, and eats alone.",
+   "at": [
+    "z8d-32"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The carting road",
+   "at": [
+    "z8d-1",
+    "z8d-2",
+    "z8d-3",
+    "z8d-17"
+   ],
+   "what": "New placement. Up from Saint-Aumere by the carting road, marked in snow by salt-block cairns, past the Company's toll. From the pass: grey mountains with white scars, and Halsing's steam."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The steward's numbers",
+   "at": [
+    "z8d-6",
+    "halsing-1"
+   ],
+   "who": [
+    "Ines Corrant"
+   ],
+   "what": "The lore's Act II and III: Ines Corrant makes the case for the ore in numbers. Forty thousand people in the valley towns heat with wood, and the wood went to the terraces for rye. Last winter's dead are in her ledger by parish."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "Leather on a door",
+   "at": [
+    "z8d-8",
+    "site-z8d-8-3",
+    "site-z8d-8-2"
+   ],
+   "who": [
+    "Edith Brode"
+   ],
+   "what": "The Low Lodge's door is hung with leather, as the listeners hang theirs: a sign a northerner will know. Behind it Edith Brode makes the case against: unknown ground, wrong air, the right of refusal."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "Down to the Wall",
+   "at": [
+    "z8d-10",
+    "halsing-3",
+    "halsing-4",
+    "halsing-5",
+    "halsing-7"
+   ],
+   "who": [
+    "Ansgar Voll"
+   ],
+   "what": "Ansgar Voll takes the company down: the White Galleries under a hundred lamps, the Chapel Gallery's saints weeping brine in the warm draught, the Sump, and the Wall. Close-jointed stone across the seam. Lamps that lean toward the crack. Cold light gutters. Nothing past the stone is seen."
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "The turn",
+   "at": [
+    "halsing-7"
+   ],
+   "who": [
+    "Marget Sayle"
+   ],
+   "what": "The lore's turn of Act II: at the harvest the seam at the White Deeps meets the wall. The news reaches the company wherever it is. Marget says: now."
+  },
+  {
+   "id": "T6",
+   "part": "thaw",
+   "title": "A roof in the bunkhouses",
+   "at": [
+    "z8d-7",
+    "site-z8d-8-1"
+   ],
+   "what": "The lore's wintering: the bunkhouses at Halsing are one of three roofs, with the Limewalks and the guest-house at Saint-Aumere. Each roof is a set of obligations, and each enters Act III through a different door. This one is the hewers'."
+  },
+  {
+   "id": "T7",
+   "part": "thaw",
+   "title": "The eleven days",
+   "at": [
+    "halsing-7",
+    "halsing-6",
+    "z8d-6"
+   ],
+   "who": [
+    "Ines Corrant",
+    "Edith Brode"
+   ],
+   "what": "The lore's Act III. Fire-setting begins at the thaw. It took eleven days to break the wall at the Slagcrown, and the Company's engineers have planned for the same. Each day, each person in the company can do one thing."
+  },
+  {
+   "id": "T8",
+   "part": "thaw",
+   "title": "Marget before the Lodge",
+   "at": [
+    "z8d-27",
+    "site-z8d-27-2"
+   ],
+   "who": [
+    "Marget Sayle",
+    "Edith Brode",
+    "Ines Corrant"
+   ],
+   "what": "The hinge of the game, as the lore gives it. The hewers ask what she saw. She will not describe it. She says what she is willing to say, and it is short. Corrant's answer is fair: then you have told us nothing. The players cannot make Marget say more. A warning without proof is all the north has."
+  }
+ ],
+ "choices": [
+  {
+   "title": "The refusal",
+   "part": "thaw",
+   "at": [
+    "z8d-27",
+    "z8d-12"
+   ],
+   "sides": [
+    {
+     "choose": "The Lodge strikes, and the town's carters and bakers stand with it",
+     "lose": "The valley winters cold, and the game gives the count. The Company evicts the hewers' families in spring. It needs Marget heard, and a spokesman who is not forsworn. It does not prove the wall mattered: next year there is another steward."
+    }
+   ]
+  },
+  {
+   "title": "On their own hazard",
+   "part": "thaw",
+   "at": [
+    "z8d-6",
+    "halsing-7"
+   ],
+   "sides": [
+    {
+     "choose": "Amend the charter on Orlen's old clause: volunteers, double pay, the dependants' covenant paid in advance, and a gate built before the breach",
+     "lose": "The Account is spent on strangers. The wall is opened on the twelfth day. It does not show what the draught brings: the game ends on the lamps."
+    }
+   ]
+  },
+  {
+   "title": "Drown it",
+   "part": "thaw",
+   "at": [
+    "halsing-6"
+   ],
+   "sides": [
+    {
+     "choose": "Break the pumps on a Dead Calm night",
+     "lose": "The ore is under water for years. The hewers lose their wages and are blamed. The company is hunted in three realms and can never present the Account. It does not prove anything was behind the stone."
+    }
+   ]
+  },
+  {
+   "title": "A name for the Proctors",
+   "part": "thaw",
+   "at": [
+    "z8d-32"
+   ],
+   "sides": [
+    {
+     "choose": "Lie to them",
+     "lose": "Nothing, if the lie holds."
+    },
+    {
+     "choose": "Bribe them with Company paper",
+     "lose": "The paper."
+    },
+    {
+     "choose": "Give them a name",
+     "lose": "A price the giver learns later."
+    }
+   ]
+  },
+  {
+   "title": "The wintering roof",
+   "part": "thaw",
+   "at": [
+    "z8d-7"
+   ],
+   "sides": [
+    {
+     "choose": "Winter in the bunkhouses",
+     "lose": "The Company's goodwill: the company is counted with the bonded."
+    },
+    {
+     "choose": "Winter elsewhere",
+     "lose": "This door into Act III."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "The loaf tonight",
+   "giver": "Tilde Maas",
+   "need": "A loaf with a mark pressed in the crust says where the Lodge meets tonight.",
+   "steps": [
+    {
+     "do": "Buy bread in the bakers' lanes.",
+     "at": [
+      "z8d-12"
+     ],
+     "who": [
+      "Tilde Maas"
+     ]
+    },
+    {
+     "do": "Read the crust.",
+     "at": [
+      "z8d-12"
+     ]
+    },
+    {
+     "do": "Go where it says.",
+     "at": [
+      "site-z8d-8-2"
+     ]
+    }
+   ],
+   "outcome": "A place at the back of the room, if the baker chose to sell that loaf.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "The fourteenth seat",
+   "giver": "Edith Brode",
+   "need": "The Lodge Stones: seats facing inward on a flat stone where a lamp stood. The fourteenth seat is northern work: the bonded hewers from Orlen were given a seat, and the Company does not know it.",
+   "steps": [
+    {
+     "do": "Take the shelf path past the lookout's seat.",
+     "at": [
+      "site-z8d-27-1"
+     ]
+    },
+    {
+     "do": "Stand in the ring.",
+     "at": [
+      "site-z8d-27-2"
+     ]
+    },
+    {
+     "do": "Read the sign cut in the fourteenth seat.",
+     "at": [
+      "site-z8d-27-3"
+     ]
+    }
+   ],
+   "outcome": "That the south's hewers made room for the north's. Whether to say so aloud in Halsing is the company's.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "Just a hole",
+   "giver": "Ansgar Voll",
+   "need": "The First Adit: a drift six centuries old and dry as a bone, with lamps of fired clay in the niches, a shape nobody makes now. At its end, hand-prints in lamp-black on the face, dozens, adults and children. The Proctors will not go down it, and nobody has asked them why. Ansgar Voll says it is just a hole.",
+   "steps": [
+    {
+     "do": "Go down the worn steps.",
+     "at": [
+      "site-z8d-16-1"
+     ]
+    },
+    {
+     "do": "Walk the drift.",
+     "at": [
+      "site-z8d-16-2"
+     ]
+    },
+    {
+     "do": "Stand at the end.",
+     "at": [
+      "site-z8d-16-3"
+     ]
+    }
+   ],
+   "outcome": "The hand-prints, and no account of them. Why the Proctors will not go down is not written.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "The warm heap",
+   "giver": "Jost Brenner",
+   "need": "The Assay Heap: kilns, assay trays, and a book of firings with the results cut out of every page. The fired pieces on top of the heap are still warm to the hand. The watchman has noticed. He has told nobody, because nobody asked.",
+   "steps": [
+    {
+     "do": "Sit with the watchman at his brazier.",
+     "at": [
+      "site-z8d-29-1"
+     ],
+     "who": [
+      "Jost Brenner"
+     ]
+    },
+    {
+     "do": "Read what is left of the book of firings.",
+     "at": [
+      "site-z8d-29-2"
+     ]
+    },
+    {
+     "do": "Lay a hand on the heap.",
+     "at": [
+      "site-z8d-29-3"
+     ]
+    }
+   ],
+   "outcome": "That the ore holds heat far longer than the Company has said. Who cut the results out is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "Bonds, not shifts",
+   "giver": "nobody: the face",
+   "need": "The Tally Face: the count of every shift worked at Halsing by free hewers, kept clean by the Low Lodge, with a master's sign at the head of each band. Below the line, a new count in fresh cuts, in a different tally: bonds, not shifts.",
+   "steps": [
+    {
+     "do": "Take the path with the cutting-iron on its chain.",
+     "at": [
+      "site-z8d-31-1"
+     ]
+    },
+    {
+     "do": "Read the bands.",
+     "at": [
+      "site-z8d-31-2"
+     ]
+    },
+    {
+     "do": "Read the last band.",
+     "at": [
+      "site-z8d-31-3"
+     ]
+    }
+   ],
+   "outcome": "A count of the bonded, cut where the free were counted. Carried to the steward or to the Lodge, it is a different thing in each hand.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "The tally stops",
+   "giver": "the carters",
+   "need": "The Salt Saint: carters touch its foot going out. A mark-tally on the pillar, recut every seventh year for six centuries, stops at S.29, the year the Company was chartered. Where the canopy's crack lets rain in, the figure's shoulder has run.",
+   "steps": [
+    {
+     "do": "Leave a pinch of salt in the hollowed stone.",
+     "at": [
+      "site-z8d-22-1"
+     ]
+    },
+    {
+     "do": "See the crack in the canopy.",
+     "at": [
+      "site-z8d-22-2"
+     ]
+    },
+    {
+     "do": "Read the tally on the pillar.",
+     "at": [
+      "site-z8d-22-3"
+     ]
+    }
+   ],
+   "outcome": "The tally can be recut, or left. Mending the canopy is a day's work the carters will remember.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q7",
+   "part": "thaw",
+   "title": "The seventh flue",
+   "giver": "nobody: the pans",
+   "need": "The Brine House: a spring strong enough to float an egg, pans, rakes, skimmers and a mould for salt loaves. The seventh flue's ash is fresh: somebody boils salt here at night and carries it out past the Company's toll.",
+   "steps": [
+    {
+     "do": "Taste the spring.",
+     "at": [
+      "site-z8d-19-1"
+     ]
+    },
+    {
+     "do": "See the pans.",
+     "at": [
+      "site-z8d-19-2"
+     ]
+    },
+    {
+     "do": "Find the seventh flue.",
+     "at": [
+      "site-z8d-19-3"
+     ]
+    }
+   ],
+   "outcome": "Who boils it is not set. Telling the Company and keeping quiet are both possible, and salt by the old way can be had here if somebody feeds the flues.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q8",
+   "part": "thaw",
+   "title": "Tied from inside",
+   "giver": "nobody: the house",
+   "need": "The Crown Hole: a pit that took half a house. The board on the fence gives a fine for crossing, not a warning. A rope of knotted sheets hangs from the remaining bedroom, and it is tied from inside. In the kitchen the table is laid.",
+   "steps": [
+    {
+     "do": "Read the board.",
+     "at": [
+      "site-z8d-25-1"
+     ]
+    },
+    {
+     "do": "Look down the drop.",
+     "at": [
+      "site-z8d-25-2"
+     ]
+    },
+    {
+     "do": "Go into the half house.",
+     "at": [
+      "site-z8d-25-3"
+     ]
+    }
+   ],
+   "outcome": "That somebody went down by the rope and did not come back up it. Who, and why down, is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q9",
+   "part": "thaw",
+   "title": "The Company's proof",
+   "giver": "nobody: the traps",
+   "need": "The Empty Traps: set along the road wall, and none was ever sprung. The Company cites the empty deep as proof that Halsing is safe.",
+   "steps": [
+    {
+     "do": "Walk the road wall.",
+     "at": [
+      "site-z8d-4-1"
+     ]
+    },
+    {
+     "do": "Look in the traps.",
+     "at": [
+      "site-z8d-4-2"
+     ]
+    },
+    {
+     "do": "Read the Company's proof.",
+     "at": [
+      "site-z8d-4-3"
+     ]
+    }
+   ],
+   "outcome": "The same fact reads two ways, and both are said in Halsing.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q10",
+   "part": "thaw",
+   "title": "We came up alive",
+   "giver": "nobody: the bench",
+   "need": "A hewers' bench by a spring with words cut in it, in a northern hand: WE CAME UP ALIVE. Not far off, a hand-sign cut small on a rock, in hewers' hand.",
+   "steps": [
+    {
+     "do": "Read the bench.",
+     "at": [
+      "z8d-18"
+     ]
+    },
+    {
+     "do": "Find the mark on the rock.",
+     "at": [
+      "z8d-24"
+     ]
+    }
+   ],
+   "outcome": "Whose hand cut the bench is not set. The sign on the rock can be read by anyone who has hewers' hand.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q11",
+   "part": "thaw",
+   "title": "The cut rope",
+   "giver": "the carters",
+   "need": "A broken winding-rope in coils. It was cut.",
+   "steps": [
+    {
+     "do": "Look at the rope's end.",
+     "at": [
+      "z8d-23"
+     ]
+    },
+    {
+     "do": "Ask at the Old Pit-heads.",
+     "at": [
+      "z8d-9",
+      "halsing-2"
+     ]
+    }
+   ],
+   "outcome": "That it was cut. By whom, and whether to stop a cage going down or coming up, is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q12",
+   "part": "thaw",
+   "title": "The landlord's share",
+   "giver": "Ansgar Voll",
+   "need": "Each level's last gallery in the White Galleries is left uncut, as the landlord's share. Nobody remembers why.",
+   "steps": [
+    {
+     "do": "Go down by the stair-heads.",
+     "at": [
+      "z8d-10"
+     ]
+    },
+    {
+     "do": "Walk a level to its last gallery.",
+     "at": [
+      "halsing-3"
+     ],
+     "who": [
+      "Ansgar Voll"
+     ]
+    }
+   ],
+   "outcome": "Nobody remembers why, and the book does not say.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q13",
+   "part": "thaw",
+   "title": "The saints that weep",
+   "giver": "the cutters",
+   "need": "The Chapel Gallery: a hall carved entirely in salt by the cutters, altar, saints and all, lit by a hundred lamps. The saints weep brine in the warm draught.",
+   "steps": [
+    {
+     "do": "Stand in the Chapel Gallery.",
+     "at": [
+      "halsing-4"
+     ]
+    },
+    {
+     "do": "Find where the draught comes from.",
+     "at": [
+      "halsing-5"
+     ]
+    }
+   ],
+   "outcome": "The draught is the same warm draught as at the Wall. New: the cutters say the saints did not weep before the seam met it.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q14",
+   "part": "thaw",
+   "title": "The bond terms",
+   "giver": "a bonded hewer's household",
+   "need": "A Company notice on a post gives the bond terms: keep charged against wages.",
+   "steps": [
+    {
+     "do": "Read the notice.",
+     "at": [
+      "z8d-28"
+     ]
+    },
+    {
+     "do": "Sit at a bonded hewer's door.",
+     "at": [
+      "z8d-13"
+     ]
+    }
+   ],
+   "outcome": "What a bond costs a household, in its own figures.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q15",
+   "part": "thaw",
+   "title": "The carter under his cart",
+   "giver": "nobody: the road",
+   "need": "A carter dead under his cart. The blocks have run together over him.",
+   "steps": [
+    {
+     "do": "Find him.",
+     "at": [
+      "z8d-15"
+     ]
+    },
+    {
+     "do": "Carry word to the carter's yard.",
+     "at": [
+      "z8d-11"
+     ]
+    }
+   ],
+   "outcome": "A name returned to the yard. Lime him or meet him is law on every coast.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q16",
+   "part": "thaw",
+   "title": "The lamp in the cairn",
+   "giver": "nobody: the niche",
+   "need": "A cairn with a Skerry-oil lamp in it, dry. Further on, a sledge of timber props, abandoned.",
+   "steps": [
+    {
+     "do": "Find the lamp.",
+     "at": [
+      "z8d-26"
+     ]
+    },
+    {
+     "do": "Fill it, or leave it.",
+     "at": [
+      "z8d-26"
+     ]
+    },
+    {
+     "do": "See the abandoned sledge.",
+     "at": [
+      "z8d-30"
+     ]
+    }
+   ],
+   "outcome": "A light on the Lodge road, which the Proctors count.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "Tilde Maas",
+   "part": "thaw",
+   "at": [
+    "z8d-12"
+   ],
+   "how": "Bread, for silver. Some loaves carry a mark in the crust, and those are not for everyone.",
+   "stock": [
+    {
+     "what": "A loaf",
+     "price": "not set"
+    },
+    {
+     "what": "A loaf with a mark pressed in the crust",
+     "price": "not for silver"
+    }
+   ]
+  },
+  {
+   "keeper": "The carters' yards",
+   "part": "thaw",
+   "at": [
+    "z8d-11"
+   ],
+   "how": "Salt by the block, and carriage down the valley road.",
+   "stock": [
+    {
+     "what": "Rock salt, by the block",
+     "price": "not set"
+    },
+    {
+     "what": "Carriage to Saint-Aumere",
+     "price": "not set, and the Company's toll besides"
+    }
+   ]
+  },
+  {
+   "keeper": "The Company's offices",
+   "part": "thaw",
+   "at": [
+    "z8d-6"
+   ],
+   "how": "Company paper, and bonds.",
+   "stock": [
+    {
+     "what": "A share in the Deeps Company",
+     "price": "not set; the best-performing paper on the Exchange floor"
+    },
+    {
+     "what": "A bond bought out",
+     "price": "not set"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Ines Corrant"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Then you have told us nothing.",
+   "when": "to Marget, before the Lodge (the lore gives this answer)"
+  },
+  {
+   "who": [
+    "Ines Corrant"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Forty thousand, in the valley towns. Here are last winter's dead, by parish. Tell me which page I should be willing to write again.",
+   "when": "at the Company's offices"
+  },
+  {
+   "who": [
+    "Edith Brode"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Unknown ground. Wrong air. And nobody has asked us. That is the whole of it.",
+   "when": "in the back room"
+  },
+  {
+   "who": [
+    "Edith Brode"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "I'll carry this lamp anywhere in the Deeps but one place.",
+   "when": "at the Sump"
+  },
+  {
+   "who": [
+    "Ansgar Voll"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "It's a hole. Six hundred years old and dry. I've no patience for the rest.",
+   "when": "asked about the First Adit"
+  },
+  {
+   "who": [
+    "Tilde Maas"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "That one's spoken for. Take this one. It's the same bread.",
+   "when": "over the counter"
+  },
+  {
+   "who": [
+    "Jost Brenner"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Warm? Aye, it's warm. It's been warm since Tuesday week. Nobody asked.",
+   "when": "at the Assay Heap"
+  },
+  {
+   "who": [
+    "Proctor Aldis Wenn"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "You were going to say you saw no lanterns. You saw four.",
+   "when": "on the Lodge road"
+  },
+  {
+   "who": [
+    "Kasper Ruhl"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "I cleared the bond. That's all the coat is.",
+   "when": "alone, eating"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "White to every horizon",
+   "part": "thaw",
+   "at": [
+    "halsing-3",
+    "halsing-4"
+   ],
+   "beats": [
+    "Galleries of white salt so large a church would fit in them.",
+    "The walls glittering in lamplight, the floors worn smooth by six centuries of feet.",
+    "A hall carved entirely in salt, altar, saints and all, under a hundred lamps.",
+    "The saints are weeping brine."
+   ]
+  },
+  {
+   "title": "The Wall",
+   "part": "thaw",
+   "at": [
+    "halsing-7"
+   ],
+   "beats": [
+    "Dark, heavy, greasy stone, and across it close-jointed blocks.",
+    "A warm draught.",
+    "Every lamp leans toward the crack.",
+    "A cold light, held up, gutters.",
+    "Nobody speaks of what is past it, and nothing of it is shown."
+   ]
+  },
+  {
+   "title": "What she is willing to say",
+   "part": "thaw",
+   "at": [
+    "site-z8d-27-2"
+   ],
+   "beats": [
+    "A ring of seats facing inward on a flat stone, and a lamp on it.",
+    "The hewers ask Marget Sayle what she saw.",
+    "She will not describe it.",
+    "She says what she is willing to say, and it is short.",
+    "The steward answers, fairly.",
+    "Nobody can make her say more."
+   ]
+  },
+  {
+   "title": "The first day",
+   "part": "thaw",
+   "at": [
+    "halsing-7",
+    "z8d-5"
+   ],
+   "beats": [
+    "The thaw. The pumping house steaming beside the old pit-heads.",
+    "Timber carried down for the fire-setting.",
+    "Eleven days, the engineers have said, as at the Slagcrown.",
+    "One."
+   ]
+  }
+ ],
+ "built_from": "z8d.src.json"
+}
