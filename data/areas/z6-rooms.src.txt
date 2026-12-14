@@ -1,0 +1,47 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# plan room = z6-N   means: the same place as that one on the zone sheet
+# An empty sound or smell means "as the zone".
+grange-hold 1 = z6-2
+grange-hold 2 ~ a field sown in strips ~ ~ wet earth ~ the strips: rye ~ ~ ~
+grange-hold 3 ~ a wall with a gate wide enough for a wagon ~ ~ ~ the gate ~ ~ wintermen@the gate@always ~
+grange-hold 4 ~ a yard, and a timber barn the size of a church ~ ~ straw ~ the yard: wagons; the barn: the threshing floor down the middle, the aisles on either side; its great doors, blessed by the Keeping ~ ~ ~
+grange-hold 5 ~ a granary on staddle stones ~ ~ grain ~ the granary: rye, under guard day and night ~ ~ guards@the granary@always ~
+grange-hold 6 ~ a house with a hall ~ ~ smoke ~ the hall: the march-lord's empty chair; the counting room, north-east; the steward's chamber, south-east ~ ~ ~
+grange-hold 7 ~ a low range of four rooms ~ ~ ~ the barracks ~ ~ wintermen: hired swords, paid in grain@the barracks@not written ~
+grange-hold 8 ~ a watch tower ~ ~ ~ the tower: the view to the next grange-hold's tower ~ news from the coast@10@ask at the tower ~ ~
+wexhaven 1 ~ the road coming in past the last toll-post ~ ~ ~ the road: the first sight of the upper town ~ ~ ~ greymaw, on the Trace above the city@always
+wexhaven 2 = z6-5
+wexhaven 3 = z6-11
+wexhaven 4 = z6-13
+wexhaven 5 = z6-14
+wexhaven 6 ~ stone vaults under the quay, stone-roofed and unburned ~ voices ~ smoke ~ the middle vault: the receipts, eleven thousand, in barrels; the four other vaults, two on either side, where people live ~ a receipt@12@search the barrels in the middle vault ~ a few hundred people@the four other vaults@always; Mother Grice, midwife of the vaults@the customs vaults@not written; Enoch Crowder, once a prover of the fleet's stoves@the customs vaults, where he lives@not written ~
+wexhaven 7 ~ a slip ~ water ~ salt ~ the slip: where the shipwright built the Small Mercy from wreck timber, over nine years ~ ~ Wat Hebble, shipwright@the slip@not written ~
+wexhaven 8 = z6-20
+wexhaven 9 = z6-23
+constance 1 ~ a sloping flank of planking ~ water in the hull ~ salt ~ the flank: the way aboard, walked like a sloping street at dead low water ~ ~ ~ the tide@not written
+constance 2 ~ a deck burned to the beams ~ ~ char ~ none: char ~ ~ ~
+constance 3 ~ a deck half flooded ~ standing water ~ ~ the gun deck ~ ~ ~
+constance 4 ~ the galley ~ ~ ~ the slag-iron stove, on its iron bed: too heavy for one ~ the stove@10@look ~ ~
+constance 5 = z6-25
+constance 6 ~ a cabin at the stern, its windows staved in ~ ~ ~ the great cabin ~ whatever the cabin held that the fire missed (what is not written)@15@search the cabin ~ ~
+site-z6-6 1 ~ a tight turn between house walls, too tight for a loaded sledge ~ ~ ~ the turn: the jam ~ ~ ~
+site-z6-6 2 = z6-6
+site-z6-6 3 ~ a stove roped on, the rope cut ~ ~ ~ the stove: a load for two ~ that the rope was cut@10@look ~ ~
+site-z6-9 1 ~ the top of a long stair, where the Steps reach the upper town ~ ~ ~ the stair head: the way down to the harbour ~ ~ ~
+site-z6-9 2 = z6-9
+site-z6-9 3 ~ the harbour side, charred ~ ~ char ~ none ~ that whoever held it held it the night the harbour burned@12@the char is on the harbour side ~ ~
+site-z6-19 1 ~ the quay's face, east of the customs vaults ~ ~ ~ the wall ~ ~ ~
+site-z6-19 2 = z6-19
+site-z6-19 3 ~ dark water at the stair's foot ~ water ~ ~ the water ~ ~ vault people, fishing with lines weighted with nails@the stair's foot@night ~
+site-z6-32 1 ~ the head of the line ~ ~ char ~ the walk's head: where the royal fleet's rope was laid ~ ~ ~
+site-z6-32 2 = z6-32
+site-z6-32 3 ~ the track going on ~ ~ ~ the track: to the salt-pans ~ ~ ~
+site-z6-42 1 ~ a path up the back of the hill, worn to chalk ~ ~ ~ the path ~ candle ends in a hollow@12@look off the path ~ ~
+site-z6-42 2 ~ a wall of chalk cut with thousands of names and one date repeated ~ ~ ~ the face ~ names of those who sailed, cut by those who stayed@10@read the face; a second date, added below some of the names@12@read closely ~ ~
+site-z6-42 3 ~ along the top, one sentence in letters a foot high ~ ~ ~ the top line ~ WE SAW YOU GO@10@read it; under it, smaller and newer: AND WE ARE STILL HERE@12@read closely ~ ~
+site-z6-44 1 ~ a paved road from the city, grassed over ~ ~ ~ the road ~ a plate-sledge with a broken trace@10@look ~ ~
+site-z6-44 2 ~ twelve brick bays, each with a stove-bed and a flue ~ ~ rust, old soot ~ the bays ~ a galley stove, whole, in the seventh bay, sitting where it was proved and never collected@12@walk the bays ~ ~
+site-z6-44 3 ~ hundreds of cracked plates lying down the bank ~ ~ rust ~ the tip ~ a ship's name, stamped on each plate@10@turn one over; that some of the names are in the inlet, and some never came back to it@15@know the inlet's hulls ~ ~
+site-z6-46 1 ~ a path up the slope from Wat Hebble's slip ~ ~ ~ the path ~ a lime bucket, the lime set solid in it@10@look ~ ~
+site-z6-46 2 ~ a stepped pyramid with no door, its seaward face cleaner than the rest ~ ~ lime ~ the mark ~ that the seaward face has been limewashed again, not long ago, as high as a brush on a pole reaches@12@look at the seaward face ~ ~
+site-z6-46 3 ~ an iron ring at the top, with a block and a frayed line ~ ~ ~ the line: for hoisting a lantern ~ tallow on the top step@12@climb to the top ~ ~

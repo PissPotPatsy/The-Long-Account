@@ -1,0 +1,51 @@
+# num ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+1 ~ where the Salt Trace comes in from Whitlow ~ wind ~ wet chalk ~ the threshold: a Chart leg (C2) ~ ~ ~
+2 ~ a post, and a chain across the Trace ~ the chain ~ wet chalk ~ the toll; see the sheet "A grange-hold on the Downs" ~ ~ ~
+3 ~ the first sight of the inlet: masts standing out of grey water at every angle ~ wind ~ salt ~ the view ~ ~ ~
+4 ~ the edge of the upper town ~ wind ~ wet chalk ~ none ~ ~ ~ greymaw, on the Trace above the city@always
+5 ~ houses with every chimney broken open ~ wind in the chimneys ~ old soot ~ the houses: gutted for their stoves; see the sheet "Wexhaven and the Burned Quay" ~ stoves@12@search the houses ~ Corvin Hale's crew@wherever the current job is@not written ~ Corvin Hale's reavers, who will fight, trade or let a company go@not written
+6 ~ a sledge jammed across a lane, a stove still on it ~ wind ~ old soot ~ the sledge: it has its own sheet ~ that the rope has been cut, as if the crew left in a hurry@10@look at the rope ~ ~
+7 ~ a house with its chimney broken open, and drag marks from its door ~ wind ~ old soot ~ none ~ that a stove went out this way@10@the drag marks ~ ~
+8 ~ houses with every chimney broken open ~ voices ~ smoke ~ the camp: it is wherever the current job is; see the sheet "Wexhaven and the Burned Quay" ~ ~ Corvin Hale's crew@the camp@not written; Corvin Hale, reaver captain@with his crew, or at Port Sable (which is not written)@not written ~
+9 ~ carts and doors piled across a stair head, black on one side ~ wind ~ char ~ the barricade: it has its own sheet ~ Crown pikes, still in it@10@look ~ ~
+10 ~ a lane of houses gutted for their stoves, every chimney broken open ~ wind ~ old soot ~ none ~ ~ ~ Corvin Hale's reavers, if they are working the lane@not written
+11 ~ a long stair down through the burned lower city ~ stone falling, below ~ char ~ the stair: down to the quay; see the sheet "Wexhaven and the Burned Quay" ~ salvage@12@search beside the stair ~ ~ fallen floors in the lower city@always
+12 ~ a fallen warehouse's hoist-shaft, down through the burned lower city ~ none ~ char ~ the shortcut: down to the quay, once it is opened; see the sheet "Wexhaven and the Burned Quay" ~ ~ ~
+13 ~ a square with a dry fountain full of ash ~ wind ~ ash ~ the fountain; the square, where the proclamation was read; see the sheet "Wexhaven and the Burned Quay" ~ ~ ~
+14 ~ black warehouse ribs and fallen cranes on a black shelf of quay ~ water on the quay ~ char, salt ~ Gytha Marrin's chair, set where she can see the inlet; see the sheet "Wexhaven and the Burned Quay" ~ rope@12@search the quay; ship's stores@12@search the quay ~ Gytha Marrin, the Receipt-Wife@her chair on the quay@not written ~
+15 ~ stone vaults under the quay ~ voices ~ smoke ~ the vaults; see the sheet "Wexhaven and the Burned Quay" ~ the receipts, in barrels@10@look ~ a few hundred people@the vaults@always; Mother Grice, midwife of the vaults@the customs vaults@not written; Enoch Crowder, once a prover of the fleet's stoves@the customs vaults, where he lives@not written ~
+16 ~ cranes fallen across the lower lanes ~ wind ~ char ~ the cranes: they have to be climbed over or crawled under ~ ~ ~
+17 ~ a slip ~ water ~ salt ~ the slip: where the Small Mercy was built from wreck timber; see the sheet "Wexhaven and the Burned Quay" ~ ~ Wat Hebble, shipwright@the slip@not written ~
+18 ~ black warehouse ribs standing along the quay ~ wind in the ribs ~ char ~ none ~ ~ ~
+19 ~ worn steps down a black wall ~ water ~ salt ~ the stair: down the quay's face to the water, east of the vaults; it has its own sheet ~ ~ vault people, fishing with lines weighted with nails@the stair's foot@night ~
+20 ~ a stone arm out to a dead light-tower ~ water on stone ~ salt ~ the arm; see the sheet "Wexhaven and the Burned Quay" ~ glass that catches the dusk@10@look out along the arm at dusk ~ ~
+21 ~ the Breakwater's cut stones, half under water ~ water on stone ~ salt ~ the stones: the arm runs out to the dead light-tower ~ ~ ~ the tide@not written
+22 ~ a dead light-tower at the end of the stone arm ~ water on stone ~ salt ~ the tower; see the sheet "Wexhaven and the Burned Quay" ~ its glass, which catches the dusk@10@look at dusk ~ ~
+23 ~ a forest of masts standing out of grey water at every angle ~ water in the hulls ~ salt ~ the crossing: hull to hull, at dead low water; the Constance is at the deep end; see the sheet "Wexhaven and the Burned Quay" ~ ~ ~ hull-seals on the drowned decks@always; the tide@not written
+24 ~ the inlet at dawn: masts like a drowned wood ~ water ~ salt ~ the view ~ ~ ~
+25 ~ the Constance's hold, under water and dark ~ none ~ salt ~ none: it holds one dark space and strikes whatever enters it ~ ~ ~ the hulk-conger@always
+26 ~ a hull on her side, her exposed flank walked like a sloping street at dead low water ~ water in the hull ~ salt, char ~ the flank: the way aboard, at dead low water; the Constance has her own sheet ~ ~ ~ the hulk-conger, in the hold@always
+27 ~ the inlet's mouth ~ the sea ~ salt ~ the threshold: the sea, and the first sea leg (S1) ~ ~ ~
+28 ~ smoke from the salt-pans, seen over the roofs to the east ~ wind ~ smoke ~ the smoke: somebody is working the pans, which did not burn ~ ~ ~
+29 ~ salt-pans east of the city, which did not burn; smoke over them ~ wind ~ salt, smoke ~ the pans: worked; whoever works them has not been met ~ a rake, left lying@10@look ~ ~
+30 ~ a slip of fallen stone in the lower city ~ stone settling ~ char ~ none: the burned streets are still coming down ~ ~ ~ falling stone@always
+31 ~ the lanes of the upper town; sentries on them ~ wind ~ old soot ~ none: they will fight, trade or let a company go ~ a sentry, before he sees you@12@watch the lane ends ~ Corvin Hale's reavers, as sentries@the lanes@not written ~ Corvin Hale's reavers@not written
+32 ~ a straight line of black stumps ~ wind ~ char ~ the walk: a quarter of a mile, on the way to the salt-pans; it has its own sheet ~ ~ ~
+33 ~ a broken chimney with an iron stove-hook left in it ~ wind ~ old soot ~ the stove-hook: a reaver's tool, and its owner will be back for it ~ the stove-hook@10@look in the chimney ~ ~
+34 ~ a fallen warehouse with its floors gone and its hoist-shaft open to the sky ~ wind ~ char ~ the hoist-shaft: the shortcut, once it is opened ~ ~ ~
+35 ~ the burned lower city, seen straight down the hoist-shaft ~ none ~ char ~ the view ~ ~ ~
+36 ~ a fishing boat burned to its keel on the quay ~ water ~ char ~ none ~ ~ ~
+37 ~ a dead gull on the Breakwater's wall ~ water on stone ~ salt ~ none ~ ~ ~
+38 ~ the dead light-tower's lamp-room, its glass catching the low sun ~ water ~ salt ~ the view ~ ~ ~
+39 ~ a hull on her side with her ribs bare ~ water ~ salt ~ the ribs: walked like a ladder, at low water ~ ~ ~ the tide@not written
+40 ~ a salt-rake lying by the pans, with nobody in sight ~ wind ~ salt, smoke ~ the rake: whoever works the pans does not wait to be met ~ ~ ~
+41 ~ a stack of fire-bricks at a lane end ~ wind ~ old soot ~ the stack: a reavers' marker, meaning this row is done ~ what the stack means@12@know the reavers' markers ~ ~
+42 ~ a chalk hill north-west of the upper town, its whole seaward face scratched with writing, small and close, from the turf down to as high as a person can reach ~ wind ~ wet chalk ~ the hill: it has its own sheet ~ ~ ~
+43 ~ a reaver caught by the lintel he was prising ~ wind ~ old soot ~ none: he is dead ~ his stove-hook, still in the wall@10@look ~ ~
+44 ~ a long brick shed alone in the fields north-east of the city; behind it, a slope of rusted iron plates thrown down like broken crockery ~ wind ~ rust ~ the shed: nobody lives there; it has its own sheet ~ ~ ~
+45 ~ the drowned hulls' masts in the inlet below, like a burned wood ~ wind ~ salt ~ the view ~ ~ ~
+46 ~ a blunt stone pyramid on the high ground west of the city, above the slip, grey now, with a rusted iron ring at its top ~ wind ~ salt ~ the mark: it has its own sheet ~ ~ ~
+47 ~ drowned decks, polished by bellies ~ a cough from a dark hold ~ salt ~ none: crossing hull to hull at low water is crossing bulls; they fear fire ~ which hulls they hold@12@listen for the cough, and look for a polished deck ~ ~ hull-seals@always
+48 ~ one lived-in house among the gutted ones ~ wind ~ smoke ~ the house: lived in; by whom is not written ~ the one chimney that draws badly on a still night@12@watch the smoke ~ ~ a fluecowl, in the chimney@not written
+49 ~ under the black waterfront ~ water ~ salt, char ~ none: a company that feeds them is shown the harbour's chains for nothing, where the reavers sell a chart; a company that sails with reavers is robbed ~ ~ the Quay Children, about twenty (the number is never the same two weeks running)@under the black waterfront@slack tide; Siskin, about fourteen, who leads them@with the band@not written; Pip Stave, about eleven, her second@with the band@not written ~ the Quay Children, who cut the reavers' mooring lines and rob their boats@not written
+50 ~ the hill road, at dusk ~ wind ~ wet chalk ~ none: they can be argued with; they keep a count ~ ~ the Debt's Hands, about six, with Collector Ishar and Tamesh@the hill road@dusk ~ the Debt's Hands, who come to a door at dusk and ask for the house's light@dusk; the dark, for a company with no lantern@night
