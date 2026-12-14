@@ -1331,7 +1331,8 @@ function standPeople() {
     const nm0 = (w) => w.who.split(/,| who | with /)[0].trim(), inRoom = new Set(list.filter((w) => w.room !== p.id).map(nm0)); for (let i = list.length - 1; i >= 0; i--) if (list[i].room === p.id && inRoom.has(nm0(list[i]))) list.splice(i, 1);      // one a plan's own room puts somewhere stands there, not where the zone sheet's line for the whole place would
     const seen = new Set();
     for (const w of list) { if (!w.when) continue;      // a sheet line naming a thing, not a person
-      if (/^if\b/i.test(w.when)) { skipped.push(w.who + ' (' + w.when + ')'); continue; }      // one there only if something is so (Brida Coyle, if she is still working her rope) is not stood until the game plays it (new)
+      if (/^if\b/i.test(w.when)) { skipped.push(w.who + ' (' + w.when + ')'); continue; }
+      if (/^after the move/i.test(w.when)) { skipped.push(w.who + ' (' + w.when + ')'); continue; }      // the Kin's move to the Old Charcoal Lodge is not played yet, and the atlas does not say which of the six is not there; until then they are at the glasshouse range      // one there only if something is so (Brida Coyle, if she is still working her rope) is not stood until the game plays it (new)
       if (PART === 'winter' && /summer/.test(w.when) && !/winter/.test(w.when)) { skipped.push(w.who + ' (summer)'); continue; }
       const name = w.who.split(/,| who | with /)[0].trim().replace(/^(her|his|their) (sons|daughters|children) /, ''), crowd = /^the\b|'s (people|cutters|band)|\b(folk|coughers|cutters|drovers|travellers|people|band)\b/i.test(name) && !/^the (Doleman|hut|stack)\b$/i.test(name);
       if (/^Edda\b/.test(name) || seen.has(name) || (!crowd && [...held].some((h) => name === h || name.startsWith(h + ' ')))) continue; seen.add(name);      // one the house holds is not stood again, whatever the line goes on to say of him
@@ -1339,10 +1340,10 @@ function standPeople() {
       for (const [re, keys, rr] of WHERE_AT) if (re.test(where)) { for (const k of keys) { const q = land && land.spots[k] ? [land.at[0] + land.spots[k][0], land.at[1] + land.spots[k][1]] : anchors[k]; if (q) { at = q; r = rr || 1.8; break; } } if (at) break; }
       if (!at && /track|passing|road|way/.test(where)) { let bd = 1e9; for (const q of segs) { if (q.land) continue; const dx = q.bx - q.ax, dz = q.bz - q.az, t = Math.max(0, Math.min(1, ((x - q.ax) * dx + (z - q.az) * dz) / q.L2)), px = q.ax + dx * t, pz = q.az + dz * t, d = Math.hypot(x - px, z - pz); if (d < bd) { bd = d; const l = Math.hypot(dx, dz) || 1; at = [px - dz / l * 3, pz + dx / l * 3]; } } r = 1.4; }      // on the verge of the way they pass on
       if (!at) { const first = Object.values(anchors)[0]; at = first || [x, z - 1.4]; r = 2.2; }
-      const n = /one at a time/.test(w.who) ? 1 : crowd ? 3 : / and /.test(name) ? 2 : 1, names = / and /.test(name) && !crowd ? name.split(/ and /) : Array(n).fill(name);
+      const kin = /Gutter Kin/.test(name), n = /one at a time/.test(w.who) ? 1 : crowd ? 3 : / and /.test(name) ? 2 : 1, names = kin ? KIN.filter((k) => !(k === 'Sere' && storyHas('W14'))) : / and /.test(name) && !crowd ? name.split(/ and /) : Array(n).fill(name);      // the Gutter Kin are the six their members' file names, each as themselves (lore/gutter-kin-members.md); Sere is not stood once the story has played W14
       names.forEach((nm, i) => { let h = 0; for (const c of nm + i) h = (h * 31 + c.charCodeAt(0)) >>> 0; const band = /Doleman|band/i.test(w.who);
         for (let tr = 0; tr < 10; tr++) { const a = i * 2.2 + tr * 0.7 + p.n * 0.37, fx = at[0] + Math.cos(a) * r * (1 + tr * 0.12), fz = at[1] + Math.sin(a) * r * (r > 2.4 ? 1 : 0.75) * (1 + tr * 0.12); if (!dry(fx, fz) || blocked(fx, fz)) continue;
-          const f = new Fig(band ? 'folk-e' : 'folk-' + 'abcd'[h % 4], fx, fz, fx < at[0] ? 1 : -1); f.speed = 0; if (/child/i.test(nm)) f.small = 0.72; f.update(0); people.push({ fig: f, name: nm, who: w.who, where: w.where, when: w.when }); stood++; (state.peopleAt = state.peopleAt || []).push([nm, Math.round(fx), Math.round(fz)]); break; } });
+          const f = new Fig(band ? 'folk-e' : kin ? KIN_KIND[nm] : /Edrin/.test(nm) ? 'folk-edrin' : /Ossa Denn/.test(nm) ? 'folk-ossa' : 'folk-' + 'abcd'[h % 4], fx, fz, fx < at[0] ? 1 : -1); f.speed = 0; if (/child/i.test(nm)) f.small = 0.72; f.update(0); people.push({ fig: f, name: nm, who: w.who, where: w.where, when: w.when }); stood++; (state.peopleAt = state.peopleAt || []).push([nm, Math.round(fx), Math.round(fz)]); break; } });
       if (!crowd) held.add(name); } }
   state.people = { stood, skipped };
 }
@@ -1658,9 +1659,12 @@ function buildHouse(b, zoneData) {
   const seen = new Set(); b.people = []; b.rooms = {};
   const ids = [...new Set([b.yard, b.room, ...b.areas.map((a) => a.room), b.water && b.water.room].filter(Boolean))];
   for (const room of ids) { const sh = zoneData.sheets.get(room); if (!sh) continue; b.rooms[room] = sh;
-    for (const who of sh.who || []) { const name = who.who.split(/,| who | with /)[0].trim(); if (/^Edda\b/.test(name) || seen.has(name)) continue; const spots = WHERE[room] || {}, key = Object.keys(spots).find((k) => (who.where || '').toLowerCase().startsWith(k)); if (!key) continue; seen.add(name);
-      const list = Array.isArray(spots[key][0]) ? spots[key] : [spots[key]], many = /two\b/i.test(name) ? 2 : 1;
-      for (let i = 0; i < many; i++) { const [px, pz] = list[i % list.length]; let h = 0; for (const c of name + i) h = (h * 31 + c.charCodeAt(0)) >>> 0; const f = new Fig('folk-' + 'abcd'[h % 4], ox + px, oz + pz, px > 1 ? 1 : -1); f.speed = 0; if (/child/i.test(name)) f.small = 0.72; f.update(0); b.people.push({ fig: f, name, room, when: who.when }); } } }
+    for (const who of sh.who || []) { const name = who.who.split(/,| who | with /)[0].trim(); if (/^Edda\b/.test(name) || seen.has(name)) continue; const spots = WHERE[room] || {}, key = Object.keys(spots).find((k) => (who.where || '').toLowerCase().startsWith(k));
+      let list = null; if (key) list = Array.isArray(spots[key][0]) ? spots[key] : [spots[key]];
+      else { const ar = b.areas.find((a) => a.room === room && a.rect && !(a.floor > 0)); if (ar) { const [[x0, z0], [x1, z1]] = ar.rect, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2, rx = Math.max(0.3, (x1 - x0) / 2 - 0.9), rz = Math.max(0.3, (z1 - z0) / 2 - 0.9); const nx = (x1 - x0) <= (z1 - z0) ? rx * 0.45 : 0, nz = nx ? 0 : rz * 0.45; list = [[cx + nx, cz + nz], [cx - rx * 0.6, cz + rz * 0.5], [cx + rx * 0.6, cz - rz * 0.4], [cx - rx * 0.3, cz - rz * 0.6]]; } }      // a room with no hand-placed spots: its own floor, spread from the middle, the first a little off the ridge line so the roof's beam does not hide them (new)
+      if (!list) continue; seen.add(name);
+      const crowd = /\b(households|people|carriers|travellers|folk)\b/i.test(name), many = /two\b/i.test(name) ? 2 : crowd ? 3 : 1, kindOf = (h) => /Edrin/.test(name) ? 'folk-edrin' : /Ossa Denn/.test(name) ? 'folk-ossa' : 'folk-' + 'abcd'[h % 4];      // a crowd is stood as three, as in the country (new); a person drawn as themselves where the game has them
+      for (let i = 0; i < many; i++) { const [px, pz] = list[i % list.length]; let h = 0; for (const c of name + i) h = (h * 31 + c.charCodeAt(0)) >>> 0; const f = new Fig(kindOf(h), ox + px, oz + pz, px > 1 ? 1 : -1); f.speed = 0; if (/child/i.test(name)) f.small = 0.72; f.update(0); b.people.push({ fig: f, name, room, when: who.when }); } } }
 }
 // which of a building's rooms a point is in: the plan's own areas on the floor the party stands on, else the
 // building's own room; near the water gate, the culvert; just outside, the yard
@@ -1754,6 +1758,8 @@ function setCrawler() {
 // at a hearth that is left after dark (a sign, with its counters). Fires are a state the game knows: lit or cold,
 // kept or left.
 const hourFor = (pk) => clock.hour == null || whenHolds(pk.when, clock.part || dayPart(clock.hour));
+const KIN = ['Hesh Split-Lip', 'Sere', 'Kett', 'Brik', 'Iss', 'Moth'], KIN_KIND = { 'Hesh Split-Lip': 'folk-hesh', Sere: 'folk-sere', Kett: 'folk-kett', Brik: 'folk-brik', Iss: 'folk-iss', Moth: 'folk-moth' };
+const storyHas = (id) => { try { const s = JSON.parse(localStorage.getItem('long-account-story-1') || 'null'); return !!(s && (s.done || []).includes(id)); } catch (e) { return false; } };
 const allPeople = () => [...state.places.flatMap((p) => p.people || []), ...houses.flatMap((b) => b.people || [])];
 function onPart(part) {
   for (const q of allPeople()) if (q.when && /\b(dawn|day|dusk|night)\b/i.test(q.when)) { const on = whenHolds(q.when, part); q.fig.mesh.visible = q.fig.shadow.visible = on; q.off = !on; }
