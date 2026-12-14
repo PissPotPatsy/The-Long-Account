@@ -1190,7 +1190,8 @@ function buildZ1Site(L, K) {
       for (const ns of BL.marks.filter((m) => m.t === 'nest')) { const n = nearRun(...ns.at), [nx, nz] = n.at, y = yAt(nx, nz); for (let k = 0; k < 20; k++) { const o = new THREE.Mesh(new THREE.BoxGeometry(0.12 + rnd() * 0.3, 0.06, 0.12 + rnd() * 0.25), lam([0x3f372c, 0x5a4b3a, 0x2c2621, 0xbfb7a6][k % 4])); o.position.set(nx + (rnd() - 0.5) * (n.r.ew ? 3 : 1.2), y + 0.04, nz + (rnd() - 0.5) * (n.r.ew ? 1.2 : 3)); o.rotation.y = rnd() * 3; UG.add(o); } }      // goblin litter where the sheet marks their nests
       const south = runs.find((r) => !r.ew && Math.abs(r.b - streamZ) < 1); if (south) { const x = south.c, z = streamZ, y = yAt(x, z), wl = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), new THREE.MeshLambertMaterial({ color: 0x1e2a2c })); wl.rotation.x = -Math.PI / 2; wl.position.set(x, y - 0.35, z + 3.2); UG.add(wl); const ol = new THREE.PointLight(0x9aa6aa, 6, 16, 1.6); ol.position.set(x, y + 2, z + 2); UG.add(ol); }      // the outfall, grey daylight over the stream
       for (const r of walk) r.dy = 0;
-      under = { ox: L.at[0], oz: L.at[1], y: yAt(0, 0), yAt, walk, areas: BL.areas, rooms: {}, ways, foot: ways[0] ? ways[0].foot : [0, 0], group: UG, cur: 0, built: true, line: ['Down the iron rungs under the grate. The drains: brick vaults, walked stooping, scratching everywhere.', 'Up the rungs and out through the grate.'] };
+      const nests = BL.marks.filter((m) => m.t === 'nest').map((m) => { const at = nearRun(...m.at).at; return [L.at[0] + at[0], L.at[1] + at[1]]; });
+      under = { ox: L.at[0], oz: L.at[1], y: yAt(0, 0), yAt, walk, nests, areas: BL.areas, rooms: {}, ways, foot: ways[0] ? ways[0].foot : [0, 0], group: UG, cur: 0, built: true, line: ['Down the iron rungs under the grate. The drains: brick vaults, walked stooping, scratching everywhere.', 'Up the rungs and out through the grate.'] };
       const sh = zoneData && zoneData.sheets && zoneData.sheets.get(BL.room); if (sh) under.rooms[BL.room] = sh; L.drains = { runs: runs.length, stubs: runs.filter((r) => r.stub).length, ways: ways.length, metres: Math.round(runs.reduce((s2, r) => s2 + r.b - r.a, 0)) }; }
     L.spots.street = [0, 40]; L.spots.road = [0, 600]; L.spots.track = L.spots.gate || [0, 8]; }
 
@@ -1988,6 +1989,11 @@ const SEEN = { greymaw: 'Greymaw. They pace you, out past the light.', goblin: '
 const cutaways = [];      // tall things cut down to a stump while they stand between the camera and the party (the kilns)
 const packs = []; let rules = null, slice = null, levels = null, fight = null, mode = 'walk', litFires = [], coldFires = [];
 const areaMid = (a) => a.rect ? [(a.rect[0][0] + a.rect[1][0]) / 2, (a.rect[0][1] + a.rect[1][1]) / 2] : a.circle ? [a.circle[0], a.circle[1]] : a.poly ? [a.poly.reduce((v, q) => v + q[0], 0) / a.poly.length, a.poly.reduce((v, q) => v + q[1], 0) / a.poly.length] : [0, 0];
+// how many a sheet's hunts line names: its own words where it gives a number ("a dozen or so", "a pair", "five", "a goblin",
+// "alone"); a swarm 5 and a pack 4 by the older rule; otherwise two (new)
+const huntCount = (what) => { const w = (what || '').toLowerCase(), nums = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, twelve: 12 };
+  if (/\ba dozen\b/.test(w)) return 12; if (/\ba pair\b/.test(w)) return 2; for (const [k, v] of Object.entries(nums)) if (new RegExp('\\b' + k + '\\b').test(w)) return v;
+  if (/\balone\b/.test(w) || /^(a|an|one)\s+[a-z-]+$/.test(w.trim())) return 1; return /\bswarm\b/.test(w) ? 5 : /\bpack\b/.test(w) ? 4 : 2; };
 function setHunters(zoneData) {
   const kinds = { greymaw: rules && [...rules.kinds.values()].find((k) => k.name === 'Greymaw'), goblin: rules && [...rules.kinds.values()].find((k) => k.name === 'Goblin'), boar: rules && [...rules.kinds.values()].find((k) => k.name === 'Peat-boar') };
   let id = 0;
@@ -1996,9 +2002,13 @@ function setHunters(zoneData) {
   const where = (sh) => { if (sh.cell) return { at: sh.cell, n: sh.n || 1, id: sh.id }; const lr = landRoom(sh); if (lr) return lr.below ? null : lr; const b = houses.find((h) => h.rooms && h.rooms[sh.id]); if (b) return { at: b.at, n: 7, id: b.place, b }; let p = R.places.find((q) => q.into && q.into.to === sh.id); if (!p && sh.plan) { const one = R.places.filter((q) => q.into && q.into.plan === sh.plan); if (one.length === 1) p = one[0]; } return p ? { at: p.at, n: p.n, id: p.id } : null; };      // or the one place its plan stands for      // a room: its own building, else the place whose way leads into it
   for (const sh of zoneData.sheets.values()) for (const [kname, re] of Object.entries(clock.hour != null ? { ...DRAWN, boar: /peat-boar/i } : DRAWN)) {
     const h = (sh.hunts || []).find((x) => re.test(x.what || '') && !/^nothing/i.test(x.what || '') && !/salt is broken/i.test(x.note || '')); if (!h || !kinds[kname]) continue;
+    const lb = kname === 'goblin' && under && under.nests && lands.some((L) => L.below && L.below.room === sh.id);
+    if (lb) { if (packs.some((q) => q.below)) continue; const home = under.nests[0], n = huntCount(h.what), kind = kinds[kname], dogs = [];      // below the town, in the drains: at the nest the drains' sheet marks; seen only below
+      for (let i = 0; i < n; i++) { const f = new Fig(kname, home[0] + (i - n / 2) * 1.2, home[1], i % 2 ? 1 : -1); f.speed = 3.4; f.mesh.visible = f.shadow.visible = false; BANK_KEEP.add(f.mesh); BANK_KEEP.add(f.shadow); dogs.push({ fig: f, data: { ...goblinData('h' + id++) }, gone: false }); }
+      packs.push({ place: sh.id, kind: kname, kindName: kind.name, what: h.what, when: h.when || '', home, dogs, counter: kind.counter, state: 'rest', t: 0, spent: false, below: true }); continue; }
     const w = where(sh); if (!w || packs.some((q) => q.place === w.id && q.kind === kname)) continue;
     const kind = kinds[kname], m = /\+(\d+), (\d+)d(\d+)(?:\s*([+-])\s*(\d+))?/.exec(kind.block.attacks), dmg = kname === 'goblin' ? [1, 4, 2] : [+m[2], +m[3], (m[4] === '-' ? -1 : 1) * (+m[5] || 0)];
-    const n = /\bswarm\b/i.test(h.what) ? 5 : /\bpack\b/i.test(h.what) ? 4 : 2, rnd = makeRng(w.n * 7919 + 3 + (kname === 'goblin' ? 17 : 0)), dogs = [];
+    const n = huntCount(h.what), rnd = makeRng(w.n * 7919 + 3 + (kname === 'goblin' ? 17 : 0)), dogs = [];
     let home = null;
     if (w.b) home = [w.b.at[0], w.b.at[1] + w.b.half[1] + 2.5];      // a nest inside a building: they come out by its wall
     if (w.land) home = w.at;      // in a country plan, at the room its sheet is for (the spillway, the gallery's north mouth)
@@ -2027,6 +2037,14 @@ function setTrolls(zoneData) {
     const m = /two claws \+(\d+), (\d+)d(\d+)\s*\+\s*(\d+)/.exec(kind.block.attacks), dmg = m ? [+m[2], +m[3], +m[4]] : [2, 6, 4];
     const data = { id: 't' + trolls.length, name: 'Blind Quarry-Troll', kind: 'beast', kindName: 'Blind Quarry-Troll', size: kind.size, hp: kind.block.hit_points, ac: kind.block.armour_class, dex: kind.block.abilities.dex, atk: m ? +m[1] : 7, dmg, chop: dmg, blow: 'Both fists', breaks: false, challenge: kind.block.challenge };
     trolls.push({ place: L.place, plan: L.plan, kind: 'troll', kindName: kind.name, home, dogs: [{ fig: f, data, gone: false }], counter: kind.counter, state: 'rest', spot: null, heard: -99, t: 0, spent: false, told: false }); }
+  // a zone place whose own sheet names a quarry-troll, with no country plan: one troll at rest near the place, off the way (Z1's
+  // Quarry-troll ground and the high ground; new: where near the place it rests)
+  for (const sh of zoneData.sheets.values()) { if (!sh.cell || !(sh.hunts || []).some((h) => /quarry-troll/i.test(h.what || ''))) continue; if (trolls.some((t) => t.place === sh.id)) continue;
+    const rnd = makeRng((sh.n || 1) * 6151 + 7); let home = null; for (let a = 0; a < 80 && !home; a++) { const ang = rnd() * 6.283, r = 12 + rnd() * 14, x = sh.cell[0] + Math.cos(ang) * r, z = sh.cell[1] + Math.sin(ang) * r; if (height(x, z) > WATER_Y + 0.25 && !blocked(x, z) && nearWay(x, z).d > 6) home = [x, z]; } if (!home) continue;
+    const f = new Fig('troll', home[0], home[1], -1); f.speed = 2.7; f.big = 1.3; f.shadow.scale.set(2.2, 1.2, 1); f.update(0);
+    const m = /two claws \+(\d+), (\d+)d(\d+)\s*\+\s*(\d+)/.exec(kind.block.attacks), dmg = m ? [+m[2], +m[3], +m[4]] : [2, 6, 4];
+    const data = { id: 't' + trolls.length, name: 'Blind Quarry-Troll', kind: 'beast', kindName: 'Blind Quarry-Troll', size: kind.size, hp: kind.block.hit_points, ac: kind.block.armour_class, dex: kind.block.abilities.dex, atk: m ? +m[1] : 7, dmg, chop: dmg, blow: 'Both fists', breaks: false, challenge: kind.block.challenge };
+    trolls.push({ place: sh.id, plan: sh.id, kind: 'troll', kindName: kind.name, home, dogs: [{ fig: f, data, gone: false }], counter: kind.counter, state: 'rest', spot: null, heard: -99, t: 0, spent: false, told: false }); }
   state.trolls = trolls.map((q) => q.plan);
 }
 // ---- the Roofed Mile animal, the gallery-crawler (lore/bestiary.md): "a single authored encounter at the Roofed Mile
@@ -2347,9 +2365,16 @@ function crawlerStep(dt) {
 // the hunting ground's mark to the road's south end, then again), 12 m of smell, "above" as 8 m off the way and half a metre up.
 const orkPacks = [];
 function setOrks(zoneData) {
-  if (!slice || !R || R.zone !== 'z2') return; const base = slice.enemies, ork = rules && [...rules.kinds.values()].find((k) => k.name === 'Ork'), mk = (i, j) => ({ ...base[j], id: 'ok' + orkPacks.length + '-' + i, challenge: ork ? ork.block.challenge : '1/2' });
+  if (!slice || !R || !/^z[12]$/.test(R.zone)) return; const base = slice.enemies, ork = rules && [...rules.kinds.values()].find((k) => k.name === 'Ork'), mk = (i, j) => ({ ...base[j], id: 'ok' + orkPacks.length + '-' + i, challenge: ork ? ork.block.challenge : '1/2' });
   for (const sh of zoneData.sheets.values()) { const h = (sh.hunts || []).find((x) => /\bork pack/i.test(x.what || '')); if (!h) continue;
-    const road = /coming south/i.test(h.what), dogs = [];
+    if (/this thaw/i.test(h.when || '')) continue;      // a thaw line waits for the thaw
+    const road = /coming south|on the greystair road/i.test(h.what) || (R.zone === 'z1' && /greystair road/i.test(sh.name || '')), dogs = [];
+    if (road && R.zone === 'z1' && sh.cell) { const gp = R.places.find((q) => /greystair road/i.test(q.name)) || { at: sh.cell }, rt = R.routes.filter((r) => r.kind === 'road').map((r) => ({ r, b: Math.min(...r.pts.map((q) => Math.hypot(q[0] - gp.at[0], q[1] - gp.at[1]))) })).sort((a, b) => a.b - b.b)[0]; if (!rt || orkPacks.some((q) => q.route === rt.r)) continue;      // the Greystair road: the road nearest the place named for it
+      // the Greystair road: one pack walking it each way between the fork and its far end, in silence (new: the count, four to a pack as on the Bell Road, and the ways they walk)
+      for (const back of [false, true]) { const path = back ? rt.r.pts.slice().reverse() : rt.r.pts.slice(), ds = [];
+        for (let i = 0; i < 4; i++) { const f = new Fig(i === 3 ? 'ork-shield' : 'ork-cleaver', path[0][0] + (i % 2) * 1.2 - 0.6, path[0][1] - Math.floor(i / 2) * 1.6, 1); f.speed = 1.3; f.update(0); ds.push({ fig: f, data: mk(i, i === 3 ? 2 : 0), gone: false }); }
+        orkPacks.push({ place: sh.id, route: rt.r, kind: 'ork', kindName: 'Orks', road: true, path, k: 0, u: back ? 0 : 0, dogs: ds, counter: 'Get off the road and above it.', state: 'walk', spent: false, told: false, tell: h.what.charAt(0).toUpperCase() + h.what.slice(1) + '.' }); }
+      continue; }
     if (road && sh.cell) { const rt = R.routes.filter((r) => r.kind === 'road').map((r) => { let b = 1e9, bi = 0; r.pts.forEach((q, i) => { const d = Math.hypot(q[0] - sh.cell[0], q[1] - sh.cell[1]); if (d < b) { b = d; bi = i; } }); return { r, b, bi }; }).sort((a, b) => a.b - b.b)[0]; if (!rt) continue;
       const path = rt.r.pts.slice(rt.bi); if (path[path.length - 1][1] < path[0][1]) path.reverse(); if (path.length < 2) continue;
       for (let i = 0; i < 4; i++) { const f = new Fig(i === 3 ? 'ork-shield' : 'ork-cleaver', path[0][0] + (i % 2) * 1.2 - 0.6, path[0][1] - Math.floor(i / 2) * 1.6, 1); f.speed = 1.3; f.update(0); dogs.push({ fig: f, data: mk(i, i === 3 ? 2 : 0), gone: false }); }
@@ -2370,7 +2395,7 @@ function orkStep(dt) {
     live.forEach((d, i) => { const back = Math.floor(i / 2) * 1.6, side = (i % 2) * 1.2 - 0.6, tx = hx - ux * back - uz * side, tz = hz - uz * back + ux * side; d.fig.to = new THREE.Vector3(tx, 0, tz); d.fig.ready = !calm; d.fig.update(dt, calm ? 0 : 1.6); });
     const near = Math.hypot(hx - lead.pos.x, hz - lead.pos.z), nw = nearWay(lead.pos.x, lead.pos.z), above = nw.d > 8 && height(lead.pos.x, lead.pos.z) > height(hx, hz) + 0.5;
     state.orkHead = [Math.round(hx), Math.round(hz), Math.round(near)];
-    if (!pk.told && near < 60) { pk.told = true; say('Silence where there should be birds. Prints in the road, all one way.'); }
+    if (!pk.told && near < 60) { pk.told = true; say(pk.tell || 'Silence where there should be birds. Prints in the road, all one way.'); }
     if (near < 12 && !above) { pk.state = 'fight'; startFight(pk); } }
   state.orkState = orkPacks.map((q) => q.state);
 }
@@ -2391,10 +2416,23 @@ function trollStep(dt) {
     f.update(dt, T.state === 'back' ? 2.2 : 2.9); }
   state.trollState = trolls.map((q) => q.state);
 }
+// below ground (Coldbarrow's drains): the goblins keep to their nest until the party comes within 30 m along the vaults,
+// then come at it down the drain one behind another; there is no circling in a vault a stoop wide (new: the distance, the file)
+function underHunt(dt) { const lead = party[0];
+  for (const pk of packs) { if (!pk.below) continue; const live = pk.dogs.filter((d) => !d.gone); for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = !d.gone;
+    if (pk.spent || mode !== 'walk') { for (const d of live) if (!d.down) d.fig.update(dt); continue; }
+    const dist = Math.hypot(pk.home[0] - lead.pos.x, pk.home[1] - lead.pos.z); pk.t += dt;
+    if (dist > 30) { if (pk.state !== 'rest') pk.state = 'rest'; } else if (pk.state === 'rest') { pk.state = 'close'; pk.t = 0; say(SEEN.goblin || 'Scratching, everywhere.'); }
+    live.forEach((d, i) => { const f = d.fig, tx = pk.state === 'rest' ? pk.home[0] + (i - live.length / 2) * 1.2 : lead.pos.x, tz = pk.state === 'rest' ? pk.home[1] : lead.pos.z;
+      if (underFloor(tx, tz) !== null) f.to = new THREE.Vector3(tx, 0, tz); f.ready = pk.state !== 'rest'; f.update(dt, pk.state === 'rest' ? 1.2 : 3.4); });
+    if (pk.state === 'close' && live.some((d) => d.fig.pos.distanceTo(lead.pos) < 3.0)) {      // the fight is the file in the vault, everyone on its middle line, as in Halwen's pipe
+      const wr = under.walk.find((r) => inR(lead.pos.x - under.ox, lead.pos.z - under.oz, r)), axis = wr && wr[1][0] - wr[0][0] < wr[1][1] - wr[0][1] ? 'z' : 'x', g0 = live[0].fig, dir = (axis === 'x' ? Math.sign(g0.pos.x - lead.pos.x) : Math.sign(g0.pos.z - lead.pos.z)) || 1;
+      pk.state = 'fight'; swarmFight(live, true, 'drains', [lead.pos.x, lead.pos.z], dir, axis, `Goblins, ${live.length}. Scratching, everywhere.`, { pipe: true }); fight.drains = pk; } } }
 function hunt(dt) {
-  if ((bank && bank.cur === 1) || (under && under.cur === 1)) return;      // below the ground nothing of the country hunts the party
+  if (under && under.cur === 1) { underHunt(dt); return; }      // below the ground nothing of the country hunts the party; what lives below does
+  if (bank && bank.cur === 1) return;
   const lead = party[0], outFor = (k) => !wx || OUT[k || 'greymaw'].includes(wx.id), held = state.indoors || litFires.some((f) => Math.hypot(f[0] - lead.pos.x, f[1] - lead.pos.z) < 5);
-  for (const pk of packs) { if (pk.kind === 'boar') { boarStep(pk, dt); continue; } const live = pk.dogs.filter((d) => !d.gone), out = outFor(pk.kind) && hourFor(pk);
+  for (const pk of packs) { if (pk.below) { for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = false; continue; } if (pk.kind === 'boar') { boarStep(pk, dt); continue; } const live = pk.dogs.filter((d) => !d.gone), out = outFor(pk.kind) && hourFor(pk);
     if (story.run && pk !== story.run.pk && !pk.spent) { for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = false; continue; }      // while a beat runs, its pack is the pack
     for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = (out || d.down || pk.beat) && !d.gone;
     if (pk.spent || (!out && !pk.beat) || mode !== 'walk') { for (const d of live) if (!d.down) d.fig.update(dt); continue; }
@@ -2854,6 +2892,9 @@ function swarmLayout(dt) {
 }
 function swarmEnd(e) {
   const run = story.run, S = fight.swarm; for (const f of party) f.ready = false; for (const q of S.gobs) q.fig.ready = false;
+  if (S.why === 'drains') { const pk = fight.drains; pk.spent = true; for (const q of S.gobs) if (fight.unit(q.data.id).down) q.down = true;      // a fight in the drains, outside the story
+    if (e.result === 'won') { const got = levels ? levels.award(levels.worth(S.gobs.map((q) => q.data.challenge || '1/4')), fight.party.map((u) => u.id)) : null; state.lastTally = got; say(`It is over.${got ? ` Worth ${got.total}, ${got.each} each.` : ''}`); }
+    else say('The company is down. They come to where they fell, in the dark of the drain.'); return; }
   if (S.why === 'w12') { w12End(run, e); return; }
   if (e.result !== 'won' && S.why === 'w0') { card('<h1>The tower takes them</h1><p>The passage is lost. Begin the night again.</p>', 'Begin again', () => { w0Clear(run); stageW0(story.beat); }); return; }
   if (S.why === 'w0') { for (const q of S.gobs) q.done = true; w0Next(run); return; }

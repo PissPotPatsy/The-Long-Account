@@ -293,3 +293,18 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   - which side of the line is warm (taken by rule as the side facing the middle of Z1's warm places, north-west);
   - the frost line's length, reach and look.
   **Still waiting on the owner:** z1-31's place, the Listeners' Cairn, the Charter Stones, and the Tower That Never Rang. Checks: routes z1 11/11, z2 and z3 16/16 each, W0-W3, W10, W12 and W15 (and their lost tries), W22, lan, bank, index, play_fight 296/300, check_lore 0, check_hours agrees; down a grate, along the drains to the outfall, and up again walked.
+- **Eighty-fifth sitting (M3, fifth part): Z1's hunters, first part, the kinds already drawn.** Every Z1 hunts line was read: 30 zone places and 17 rooms.
+  - **Goblins** stand by the general rule at seven places: the Dropping Place, the Iron Stair's foot, the goblins picking the Dropping Place over, the goblin's cache, the Tower That Never Rang (by night), the Slag Fall's pickings, and Coldbarrow's slaughter quarter.
+  - **Counts from the sheets' own words:** a new rule, `huntCount`, reads "a dozen or so" as 12, "a pair" as 2, a number word as itself, and "a goblin" or "alone" as 1. Lines with no number keep the old rule (two, a pack four, a swarm five). So the Dropping Place's goblins are now a dozen, and a dozen were fought there to the end and won.
+  - **Goblins in Coldbarrow's drains:** new. They stand below the town at the nest the drains' sheet marks, seen only below. Within 30 m along the vaults they come down the drain one behind another. The fight is the file in the vault, everyone on its middle line, as in Halwen's pipe. Fought and won (worth 100).
+  - **Blind quarry-trolls:** now also stand at zone places with no country plan. One rests off the way at Quarry-troll ground (z1-26) and one on the high ground (z1-37), and they hunt by sound as on the Bell Road.
+  - **Ork packs on the Greystair road (z1-5, z1-34):** two packs of four (new: the count and the ways they walk), one walking each way along the road nearest the place named for it, in silence. Their warning is the sheet's own words: "Ork packs on the Greystair road." "Ork packs, coming down" (z1-21) is a thaw line and waits for the thaw.
+  - **Already standing from before:** the sinkbreath (z1-64) and the slabfleece (z1-65).
+  **Not drawn yet,** each in the bestiary or its additions and waiting for its own sitting:
+  - the walking bloom (the ledge, the Bloom drifts, the flower ground, the miner's dead);
+  - vent-adders (Marget's peat bank, the warm crack);
+  - pleatbacks (the Slag Fall);
+  - the ogre (the lower slope, the half-eaten kill);
+  - teal-guts (the west hollows);
+  - marrowkites (the Iron Stair's foot).
+  "Still air" (the Boiling Stone, the Warm Shieling, the sheep's hollow) is a danger of the place, not a beast, and is not played yet. **Fixed:** a comment had swallowed the check that stops a second ork pack on the same road. **New, for the owner:** the count rule; the drains' 30 m and their file; where near their places the two trolls rest; the ork packs' count and their two ways. Checks: routes z1 11/11 (hunters kept out), z2 and z3 16/16 each, W0-W3, W10, W12 and W15 (and their lost tries), W22, lan, bank, index, play_fight 296/300, check_lore 0, check_hours agrees.
