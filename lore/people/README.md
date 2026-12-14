@@ -289,6 +289,13 @@ toll-keeper are retired with it.
 | Wynn Carrow | The band's archer | The Drowned Lantern | Alive | [`godot-people.md` §3](../godot-people.md) |
 | Wystan Prowse | Serjeant who counted the stores | The Causeway | Unsettled | [`the-watchhouse.md`](the-watchhouse.md) |
 | Yaresh | A register-priest of Qesh | The temple at Qesh | Alive | [`people-additions`](../people-additions/README.md) |
+| Joran Tey | Master Shipwright | Pennick | Alive | [`8-the-wider-round.md`](../atlas/8-the-wider-round.md) |
+| Bastien Holm | Granary-Reeve | Wendlemouth | Alive | [`8-the-wider-round.md`](../atlas/8-the-wider-round.md) |
+| Odile Brask | Chainmaster | Kestle Head | Alive | [`8-the-wider-round.md`](../atlas/8-the-wider-round.md) |
+| Helis Stroud | Factor of the oil exchange | Corvane | Alive | [`8-the-wider-round.md`](../atlas/8-the-wider-round.md) |
+| Annis Quill | Mother Annis Quill, an old Grey | Lisk | Alive | [`8-the-wider-round.md`](../atlas/8-the-wider-round.md) |
+| Tobias Wren | Licenser | Brineholt | Alive | [`8-the-wider-round.md`](../atlas/8-the-wider-round.md) |
+| Ilse Danner | Passage-broker | Seaverne | Alive | [`8-the-wider-round.md`](../atlas/8-the-wider-round.md) |
 | Ysabeau, Queen | Queen of Vauclere | Saint-Aumere | Alive | [`the-round.md`](the-round.md) |
 | Ysmay Marne | Slag-Lord of Kell Tor | Kell Tor | Behind its gate since S.1 | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
 | Ysolde Vey | Gate-reeve | Dunmere | Alive | [`the-fen.md`](the-fen.md) |
