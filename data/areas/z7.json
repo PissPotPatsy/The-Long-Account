@@ -2174,6 +2174,33 @@
      "when": "always"
     }
    ]
+  },
+  {
+   "id": "z7-82",
+   "zone": "z7",
+   "n": 82,
+   "name": "The Listeners' Curtained Crack",
+   "kind": "Wayside",
+   "cell": [
+    2380,
+    1470
+   ],
+   "light": "a crack in the foot of the scarp hung with three leather curtains; beside it a shut iron postern",
+   "sound": "none: the listeners keep the Quiet",
+   "smell": "as the zone",
+   "use": [
+    "the curtains: the listeners' second way in (the novel, chapter 26)",
+    "the postern stays shut"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Aud",
+     "where": "at the curtains",
+     "when": "the novel's chapter 26, winter"
+    }
+   ],
+   "hunts": []
   }
  ]
 }

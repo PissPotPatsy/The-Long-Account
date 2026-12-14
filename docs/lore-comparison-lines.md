@@ -2,7 +2,7 @@
 
 Written by `node tools/check_lore.js --write`. Each line below, from an area sheet, uses a word that the atlas text and plan of its own place do not use. This is a list of lines to read, not a list of faults. **word not in the lore** means the word is in no lore file at all: the line is new detail. **worded differently** means the lore has the word somewhere else (a person's entry, a band, the bestiary, another place), or the sheet says the same thing in other words; some of these lines are new detail too. **rules** is an SRD check. Light, sound and smell are new on every sheet and are not listed. Everything on an area sheet is new work until it is ruled on.
 
-643 of 5414 lines: 11 with a word not in the lore, 619 worded differently, 13 rules.
+642 of 5417 lines: 11 with a word not in the lore, 618 worded differently, 13 rules.
 
 ## z1
 
@@ -603,7 +603,6 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `z8a-9` The Limewalks · hunts · **worded differently**: the Quiet Hands, for whom half the Limewalks will lie, not written
 - `z8a-35` The Closed Accounts · use · **worded differently**: the graveyard: it has its own sheet
 - `z8a-39` The Compact Stones · who · **worded differently**: Serjeant Petrok Nance, about forty-five, of the Compact patrol, riding the ditch, not written
-- `z8a-42` Hull-seals on the Lazaret hulks · use · **worded differently**: none: a bull will not give up a deck, and a man crossing hull to hull is crossing bulls
 - `z8a-43` The Quiet Hands on the lime road · who · **worded differently**: the Quiet Hands, about twelve on a job, the lime road and the pan road, not written
 - `z8a-43` The Quiet Hands on the lime road · who · **worded differently**: Marta Lowick, about forty, signed as Two Taps, who leads them, with the band, not written
 - `z8a-43` The Quiet Hands on the lime road · who · **worded differently**: Jem Carraway, about sixty, called Deaf Jem, her second, with the band, not written

@@ -164,5 +164,5 @@ steaming water; bare cracked ground that shimmers. Water, and otherwise nothing.
 | Z10 | 7 of 7 | 6 of 6, in 1 plan (4 point to the zone sheet) |
 | Z11 | 6 of 6 | 5 of 5, in 1 plan (all point to the zone sheet) |
 
-**All 28 zones are done: 910 zone places and 989 rooms in 228 plans.** The one plan without sheets is `vault-edge`,
-by rule. 910 + 989 + its 2 entries = the 1,901 key entries of the floor plans page.
+**All 28 zones are done: 911 zone places and 989 rooms in 228 plans.** The one plan without sheets is `vault-edge`,
+by rule. 911 + 989 + its 2 entries = the 1,902 key entries of the floor plans page.
