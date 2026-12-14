@@ -25,7 +25,7 @@
 #hint .t{display:block;font-size:26px;color:var(--paper);letter-spacing:.01em;margin-bottom:2px}
 </style>
 <p id="tell" role="status"></p>
-<p id="hint"><span class="t">The Old Causeway</span>Walk east, toward the wall. <b>Arrow keys</b> or <b>W A S D</b>, or press on the road. <b>Z X C V</b> change the formation.</p>
+<p id="hint"><span class="t">The Old Causeway</span>Walk east, toward the wall. <b>Arrow keys</b> or <b>W A S D</b>, or press on the road. <b>Z X C V</b> change the formation. <b>B</b> opens the book, <b>F</b> searches.</p>
 
 <style>
 #book{position:fixed;left:16px;bottom:14px;width:min(46vw,430px);pointer-events:none}
@@ -76,5 +76,19 @@
 <div id="card" hidden></div>
 
 <script type="module" src="js/main.js"></script>
+
+<style>
+#acct{position:fixed;right:16px;top:16px;bottom:16px;width:min(44vw,460px);overflow:auto;background:linear-gradient(#d9d2bff2,#cfc7b2f2);color:var(--ink);border-left:3px solid var(--blood);box-shadow:0 6px 28px #000c;padding:14px 18px 18px;font-size:15px;line-height:1.4}
+#acct h2{margin:0;font-size:24px;font-weight:normal}#acct .sub{margin:0 0 8px;font-style:italic;color:#4a4638}
+#acct nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-bottom:10px}
+#acct nav button{font:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:4px 9px;color:#4a4638;cursor:pointer}
+#acct nav button.on{color:var(--ink);border-bottom-color:var(--blood)}
+#acct button:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+#acct p{margin:0 0 8px}#acct .say{font-style:italic;margin-left:14px}#acct .none,#acct .hunts{font-style:italic;color:#4a4638}
+#acct .road{border-left:2px solid var(--rule);padding-left:10px}
+#acct ol,#acct ul{margin:0 0 10px;padding-left:22px}
+#acct .act{font:inherit;background:var(--ink);color:var(--paper);border:0;padding:7px 12px;margin:4px 0 10px;cursor:pointer}#acct .act:disabled{background:none;color:#4a4638;border:1px solid var(--rule);cursor:default}
+@media (max-width:760px){#acct{left:10px;right:10px;width:auto;top:auto;height:56vh}}
+</style>
 </body>
 </html>
