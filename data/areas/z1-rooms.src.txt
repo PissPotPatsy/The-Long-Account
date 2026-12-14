@@ -1,0 +1,60 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# plan room = z1-N   means: the same place as that one on the zone sheet
+upper-road 1 ~ switchbacks above the town; fog on the upper turns ~ wind; a clacking in the fog ~ cold stone ~ the switchbacks: the steep pull out of Coldbarrow ~ ~ ~ quarry-trolls on the high ground@always; slabfleece@always
+upper-road 2 = z1-23
+upper-road 3 = z1-19
+upper-road 4 = z1-38
+upper-road 5 = z1-5
+upper-road 6 = z1-11
+venting-slopes 1 = z1-16
+venting-slopes 2 = z1-14
+venting-slopes 3 = z1-7
+venting-slopes 4 = z1-6
+venting-slopes 5 = z1-12
+kell-tor 1 = z1-38
+kell-tor 2 ~ a blank wall of dressed stone ~ none ~ cold stone ~ none: Kell Tor never opened its gates, and its inside is not set down here ~ what the old plans name behind the wall: the assay house, the granaries, the pump houses, the beacon tower, the Marne library@15@from the old plans only ~ ~
+site-z1-4 1 = z1-4
+site-z1-4 2 ~ a hump of turves under sods ~ none ~ dry peat ~ the stack: dry peat for the banked fire; it is Marget Sayle's ~ ~ ~
+site-z1-4 3 ~ open in the cut ~ none ~ wet peat ~ the slane, standing upright in the cut ~ ~ ~
+site-z1-8 1 = z1-8
+site-z1-8 2 ~ flat stones on three feet ~ bees ~ honey ~ the stone stools ~ a house mark cut in each@10@look under the skep's rim ~ ~
+site-z1-8 3 ~ a strip of turf where frost never lies ~ bees; a lark ~ warm turf ~ the warmest turf: warm ground and good air ~ ~ ~
+site-z1-9 1 = z1-9
+site-z1-9 2 ~ an iron pot on a length of chain ~ the chain ~ wet iron ~ the chained pot: left for whoever comes next ~ ~ ~
+site-z1-9 3 ~ a hollow below the stone; its air is still ~ none ~ nothing ~ none: one dead walker lies here; do not go down without testing the air ~ how bad the air is@12@a taper held at knee height ~ ~ still air@always
+site-z1-10 1 ~ the foot of the scarp, where the slag lands ~ slag ticking ~ hot dust ~ none: the newest slag comes down here ~ ~ ~
+site-z1-10 2 = z1-10
+site-z1-10 3 ~ dark lumps among the grey ~ small things picking ~ hot dust, goblin ~ the pickings: slag-iron that still takes a fire and holds it ~ slag-iron@12@turn the lumps over ~ ~ goblins, picking@always
+site-z1-18 1 = z1-18
+site-z1-18 2 ~ a crack across the floor, warm to the hand ~ a tick of steam ~ warm stone ~ the vent crack: warmth without peat ~ ~ ~
+site-z1-18 3 ~ a bench along the wall ~ none ~ warm stone ~ the sleeping bench: bad air, at night ~ ~ ~ still air@night
+site-z1-22 1 = z1-22
+site-z1-22 2 ~ a top stone bound in felt ~ none ~ wet felt ~ the wrapped stone: the listeners' sign ~ ~ ~
+site-z1-22 3 ~ a fold of felt under the cairn ~ none ~ wet felt ~ the felt: to wrap a buckle or a boot ~ felt@10@under the cairn ~ ~
+site-z1-25 1 ~ a cut in the old spoil, out of the wind ~ none ~ old spoil ~ the spoil gully: out of the wind ~ ~ ~
+site-z1-25 2 = z1-25
+site-z1-25 3 ~ a heap at the back of the chamber ~ none ~ salt, ork ~ the plunder pile: what the pack carried and could not use ~ what is in the pile, salt-licked@12@search it ~ ~
+site-z1-27 1 = z1-27
+site-z1-27 2 ~ open at the roadside ~ none ~ old wood ~ the cradle and the loom frame ~ ~ ~
+site-z1-27 3 ~ flat shapes under the ash ~ none ~ ash ~ the stove plates ~ Greystair stove plates@12@under the ash ~ ~
+site-z1-27 4 ~ open in the heap ~ none ~ old oil ~ the lamp ~ a hewer's lamp, numbered to the Slagcrown's lamp-room@12@in the heap ~ ~
+site-z1-28 1 = z1-28
+site-z1-28 2 ~ iron rings in the rock ~ none ~ old bone ~ the tethering rings ~ pony bones, under two of them@10@look ~ ~
+site-z1-28 3 ~ a horn on a nail ~ none ~ old horn ~ the carrier's horn: it still sounds ~ ~ ~
+site-z1-39 1 = z1-39
+site-z1-39 2 ~ a gatepost cut with notches ~ wind ~ wet stone ~ the gatepost ~ a count of days in S.17@12@count the notches ~ ~
+site-z1-39 3 ~ the view east from the gate ~ wind ~ none ~ the sight line: Kell Tor's crag ~ ~ ~
+site-z1-59 1 ~ a grey post by the track; a pick cut deep on one face and a crown on the other, both still sharp ~ wind ~ wet stone ~ the first post ~ a lead seal let into the top, stamped with the Crown's mark@12@look at the top ~ ~
+site-z1-59 2 = z1-59
+site-z1-59 3 ~ the ninth post; its downhill face dressed flat and never cut ~ wind ~ wet stone ~ the last post: it has no crown ~ that the face was dressed and never cut@10@look; whether the Crown's mason stopped or was stopped is not recorded ~ ~
+site-z1-61 1 ~ a sledge-way of worn turf up the knoll; two blocks of dressed stone left on it ~ wind ~ wet turf ~ the masons' track ~ a mason's line-pins and a plumb bob in a rotted bag@12@by the blocks ~ ~
+site-z1-61 2 ~ a square of trampled ground inside a low wall: a lime pit gone hard, a banker stone ~ canvas flapping ~ wet bronze, old lime ~ the yard: the bell lies here on its side under canvas, green, its tongue wrapped in sacking by someone careful ~ the wrapped tongue@10@lift the canvas ~ ~
+site-z1-61 3 = z1-61
+coldbarrow 1 ~ the road coming in on the open south side ~ a town's noise, if it is still held ~ smoke ~ the south road: there is no wall on this side ~ ~ ~
+coldbarrow 2 ~ tall stone stores with hoist beams ~ a chain on a pulley ~ grain, oil ~ the warehouses: the hoist and chain; food and oil, for the climb ~ food and oil@10@by trade ~ ~
+coldbarrow 3 ~ a row of a dozen forges ~ hammers, where a forge is lit ~ hot iron, coal smoke ~ the fixed anvil: it can be used but not taken; marked tools in the racks ~ whose mark is on a tool@12@look at the tang ~ ~
+coldbarrow 4 ~ long low roofs over killing floors ~ scratching in the drains ~ old blood ~ the hanging racks; the blood channels into the drains ~ ~ ~ goblins@always
+coldbarrow 5 ~ dark brick vaults under the streets ~ scratching, everywhere ~ drain, goblin ~ the drains: the goblins' road under the whole town ~ where a drain comes up@12@follow the channels ~ ~ goblins@always
+coldbarrow 6 ~ a squat walled store with iron shutters, like a keep ~ a shutter bar ~ iron, stored grain ~ the fortified store: the storehouse remnant holds it; iron shutters ~ ~ the storehouse remnant@the store@always ~
+coldbarrow 7 ~ a gate in the north wall ~ wind through the gate ~ wet paint, old ~ the northern gate ~ its two painted words@10@read both sides ~ ~
+coldbarrow 8 ~ the road climbing out toward the scarp ~ wind ~ cold stone ~ the upper road: the Citadels, ahead ~ ~ ~

@@ -1,0 +1,1475 @@
+{
+ "zone": "z1",
+ "plans": [
+  {
+   "id": "upper-road",
+   "name": "The upper road",
+   "rooms": 6
+  },
+  {
+   "id": "venting-slopes",
+   "name": "The venting slopes and the Bloom drifts",
+   "rooms": 5
+  },
+  {
+   "id": "kell-tor",
+   "name": "Kell Tor and its black tarn",
+   "rooms": 2
+  },
+  {
+   "id": "site-z1-4",
+   "name": "Marget’s peat bank",
+   "rooms": 3
+  },
+  {
+   "id": "site-z1-8",
+   "name": "The Warm Skeps",
+   "rooms": 3
+  },
+  {
+   "id": "site-z1-9",
+   "name": "The Boiling Stone",
+   "rooms": 3
+  },
+  {
+   "id": "site-z1-10",
+   "name": "The Slag Fall",
+   "rooms": 3
+  },
+  {
+   "id": "site-z1-18",
+   "name": "The Warm Shieling",
+   "rooms": 3
+  },
+  {
+   "id": "site-z1-22",
+   "name": "The Listeners’ Cairn",
+   "rooms": 3
+  },
+  {
+   "id": "site-z1-25",
+   "name": "The Downhill Den",
+   "rooms": 3
+  },
+  {
+   "id": "site-z1-27",
+   "name": "The Dropping Place",
+   "rooms": 4
+  },
+  {
+   "id": "site-z1-28",
+   "name": "The Ponies’ Shelf",
+   "rooms": 3
+  },
+  {
+   "id": "site-z1-39",
+   "name": "Wilmot’s Fold",
+   "rooms": 3
+  },
+  {
+   "id": "site-z1-59",
+   "name": "The Charter Stones",
+   "rooms": 3
+  },
+  {
+   "id": "site-z1-61",
+   "name": "The Tower That Never Rang",
+   "rooms": 3
+  },
+  {
+   "id": "coldbarrow",
+   "name": "Coldbarrow",
+   "rooms": 8
+  }
+ ],
+ "sheets": [
+  {
+   "id": "upper-road-1",
+   "plan": "upper-road",
+   "planName": "The upper road",
+   "room": "1",
+   "name": "The switchbacks above Coldbarrow",
+   "zone": "z1",
+   "light": "switchbacks above the town; fog on the upper turns",
+   "sound": "wind; a clacking in the fog",
+   "smell": "cold stone",
+   "use": [
+    "the switchbacks: the steep pull out of Coldbarrow"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "quarry-trolls on the high ground",
+     "when": "always"
+    },
+    {
+     "what": "slabfleece",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "upper-road-2",
+   "zone": "z1",
+   "name": "The Hewers' Cross",
+   "light": "a stone cross where the road meets the hewers' old track",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the cross"
+   ],
+   "finds": [
+    {
+     "what": "a cold-light mark, worn into its face",
+     "dc": 12,
+     "how": "look in poor light"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "upper-road",
+   "planName": "The upper road",
+   "room": "2",
+   "same_as": "z1-23"
+  },
+  {
+   "id": "upper-road-3",
+   "zone": "z1",
+   "name": "The edge of the venting slopes",
+   "light": "warm ground at the road's edge; frost stops in a line",
+   "sound": "a lark, while the air is good",
+   "smell": "warm turf",
+   "use": [
+    "the edge: the venting slopes lie beyond"
+   ],
+   "finds": [
+    {
+     "what": "whether the air is good",
+     "dc": 10,
+     "how": "the lark is singing"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "upper-road",
+   "planName": "The upper road",
+   "room": "3",
+   "same_as": "z1-19"
+  },
+  {
+   "id": "upper-road-4",
+   "zone": "z1",
+   "name": "The view of Kell Tor's tarn",
+   "light": "still black water, steaming; small pale lights drift across it at night and go out",
+   "sound": "none",
+   "smell": "steam",
+   "use": [
+    "a look-out: Kell Tor's black tarn",
+    "see its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the lights",
+     "dc": 10,
+     "how": "at night",
+     "note": "what they are is not written"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "upper-road",
+   "planName": "The upper road",
+   "room": "4",
+   "same_as": "z1-38"
+  },
+  {
+   "id": "upper-road-5",
+   "zone": "z1",
+   "name": "The fork to Greystair",
+   "light": "a fork; a furnace glow down one arm at night",
+   "sound": "wind; a carrier's frame creaking",
+   "smell": "cold iron",
+   "use": [
+    "the fork: Greystair one way, Coldbarrow the other"
+   ],
+   "finds": [
+    {
+     "what": "which arm is which",
+     "dc": 10,
+     "how": "the glow"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Bloomery Company's carriers",
+     "where": "the fork",
+     "when": "day"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "ork packs on the Greystair road",
+     "when": "always"
+    }
+   ],
+   "plan": "upper-road",
+   "planName": "The upper road",
+   "room": "5",
+   "same_as": "z1-5"
+  },
+  {
+   "id": "upper-road-6",
+   "zone": "z1",
+   "name": "The last climb to the Slagcrown",
+   "light": "open under the rim",
+   "sound": "wind off the scarp",
+   "smell": "cold stone",
+   "use": [
+    "the last climb: the walker's way up to the Slagcrown's crown, for a company that will not trust the Iron Stair"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "upper-road",
+   "planName": "The upper road",
+   "room": "6",
+   "same_as": "z1-11"
+  },
+  {
+   "id": "venting-slopes-1",
+   "zone": "z1",
+   "name": "The lower slope",
+   "light": "open lower slope; a bone heap",
+   "sound": "none",
+   "smell": "old bone, fresh meat",
+   "use": [
+    "none: it holds one feeding ground at a time and kills anything that stays on it"
+   ],
+   "finds": [
+    {
+     "what": "the bone heap",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "whether it is on this ground now",
+     "dc": 12,
+     "how": "fresh meat"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "an ogre, alone",
+     "when": "always"
+    }
+   ],
+   "plan": "venting-slopes",
+   "planName": "The venting slopes and the Bloom drifts",
+   "room": "1",
+   "same_as": "z1-16"
+  },
+  {
+   "id": "venting-slopes-2",
+   "zone": "z1",
+   "name": "The vent line",
+   "light": "a row of cracks, steaming",
+   "sound": "steam",
+   "smell": "wet rock",
+   "use": [
+    "the vent line: heat enough to boil water in places"
+   ],
+   "finds": [
+    {
+     "what": "a crack with a row of small black lizards on the wall above it",
+     "dc": 12,
+     "how": "a live flue behind"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "venting-slopes",
+   "planName": "The venting slopes and the Bloom drifts",
+   "room": "2",
+   "same_as": "z1-14"
+  },
+  {
+   "id": "venting-slopes-3",
+   "zone": "z1",
+   "name": "The flower ground",
+   "light": "green turf in flower, in midwinter",
+   "sound": "bees",
+   "smell": "flowers, warm earth",
+   "use": [
+    "the flower ground: warmth",
+    "early herbs"
+   ],
+   "finds": [
+    {
+     "what": "early herbs",
+     "dc": 10,
+     "how": "gather"
+    },
+    {
+     "what": "which flowers are not flowers",
+     "dc": 15,
+     "how": "one turns"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking blooms among the flowers",
+     "when": "always"
+    }
+   ],
+   "plan": "venting-slopes",
+   "planName": "The venting slopes and the Bloom drifts",
+   "room": "3",
+   "same_as": "z1-7"
+  },
+  {
+   "id": "venting-slopes-4",
+   "zone": "z1",
+   "name": "The Bloom drifts",
+   "light": "still hollows; grey dust lying like snow, white threads in the soil",
+   "sound": "none",
+   "smell": "sweet and wrong",
+   "use": [
+    "none: stay on the rim",
+    "the dead here are the miners'"
+   ],
+   "finds": [
+    {
+     "what": "brass tags, heavy",
+     "dc": 12,
+     "how": "on the dead, at the rim only"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking blooms",
+     "when": "always",
+     "note": "worst in still air"
+    }
+   ],
+   "plan": "venting-slopes",
+   "planName": "The venting slopes and the Bloom drifts",
+   "room": "4",
+   "same_as": "z1-6"
+  },
+  {
+   "id": "venting-slopes-5",
+   "zone": "z1",
+   "name": "The upper slope",
+   "light": "open under the scarp",
+   "sound": "wind",
+   "smell": "warm turf",
+   "use": [
+    "the upper slope: the way to the Slagcrown's lower gate, as the households came down to their skeps and flowers"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "venting-slopes",
+   "planName": "The venting slopes and the Bloom drifts",
+   "room": "5",
+   "same_as": "z1-12"
+  },
+  {
+   "id": "kell-tor-1",
+   "zone": "z1",
+   "name": "The black tarn",
+   "light": "still black water, steaming; small pale lights drift across it at night and go out",
+   "sound": "none",
+   "smell": "steam",
+   "use": [
+    "a look-out: Kell Tor's black tarn",
+    "see its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the lights",
+     "dc": 10,
+     "how": "at night",
+     "note": "what they are is not written"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "1",
+   "same_as": "z1-38"
+  },
+  {
+   "id": "kell-tor-2",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "2",
+   "name": "The gate",
+   "zone": "z1",
+   "light": "a blank wall of dressed stone",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "none: Kell Tor never opened its gates, and its inside is not set down here"
+   ],
+   "finds": [
+    {
+     "what": "what the old plans name behind the wall: the assay house, the granaries, the pump houses, the beacon tower, the Marne library",
+     "dc": 15,
+     "how": "from the old plans only"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-4-1",
+   "zone": "z1",
+   "name": "The cut",
+   "light": "a short black cut in the moss",
+   "sound": "none",
+   "smell": "cut peat",
+   "use": [
+    "the peat bank: a slane left standing in it, a stack under turf",
+    "it is Marget Sayle's"
+   ],
+   "finds": [
+    {
+     "what": "a warm crack in the bank that steams with no smell of sulphur",
+     "dc": 12,
+     "how": "do not put a hand in it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "vent-adders, a knot",
+     "when": "always"
+    }
+   ],
+   "plan": "site-z1-4",
+   "planName": "Marget’s peat bank",
+   "room": "1",
+   "same_as": "z1-4"
+  },
+  {
+   "id": "site-z1-4-2",
+   "plan": "site-z1-4",
+   "planName": "Marget’s peat bank",
+   "room": "2",
+   "name": "The stack",
+   "zone": "z1",
+   "light": "a hump of turves under sods",
+   "sound": "none",
+   "smell": "dry peat",
+   "use": [
+    "the stack: dry peat for the banked fire",
+    "it is Marget Sayle's"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-4-3",
+   "plan": "site-z1-4",
+   "planName": "Marget’s peat bank",
+   "room": "3",
+   "name": "The slane",
+   "zone": "z1",
+   "light": "open in the cut",
+   "sound": "none",
+   "smell": "wet peat",
+   "use": [
+    "the slane, standing upright in the cut"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-8-1",
+   "zone": "z1",
+   "name": "The skeps",
+   "light": "straw skeps on stone stools along the warmest turf",
+   "sound": "bees",
+   "smell": "honey, straw",
+   "use": [
+    "the skeps: set out by Slagcrown households before the Breaking, and the bees live in them still"
+   ],
+   "finds": [
+    {
+     "what": "honey",
+     "dc": 12,
+     "how": "with smoke, and slowly"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z1-8",
+   "planName": "The Warm Skeps",
+   "room": "1",
+   "same_as": "z1-8"
+  },
+  {
+   "id": "site-z1-8-2",
+   "plan": "site-z1-8",
+   "planName": "The Warm Skeps",
+   "room": "2",
+   "name": "The stone stools",
+   "zone": "z1",
+   "light": "flat stones on three feet",
+   "sound": "bees",
+   "smell": "honey",
+   "use": [
+    "the stone stools"
+   ],
+   "finds": [
+    {
+     "what": "a house mark cut in each",
+     "dc": 10,
+     "how": "look under the skep's rim"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-8-3",
+   "plan": "site-z1-8",
+   "planName": "The Warm Skeps",
+   "room": "3",
+   "name": "The warmest turf",
+   "zone": "z1",
+   "light": "a strip of turf where frost never lies",
+   "sound": "bees; a lark",
+   "smell": "warm turf",
+   "use": [
+    "the warmest turf: warm ground and good air"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-9-1",
+   "zone": "z1",
+   "name": "The stone",
+   "light": "a flat stone over a vent; steam",
+   "sound": "water boiling with no fire",
+   "smell": "wet stone, steam",
+   "use": [
+    "the Boiling Stone: water boils here without a fire",
+    "a pot is chained to it"
+   ],
+   "finds": [
+    {
+     "what": "a hollow below it where someone sat down to rest and did not get up",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "why",
+     "dc": 12,
+     "how": "a taper held at knee height"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "still air in the hollow",
+     "when": "always"
+    }
+   ],
+   "plan": "site-z1-9",
+   "planName": "The Boiling Stone",
+   "room": "1",
+   "same_as": "z1-9"
+  },
+  {
+   "id": "site-z1-9-2",
+   "plan": "site-z1-9",
+   "planName": "The Boiling Stone",
+   "room": "2",
+   "name": "The chained pot",
+   "zone": "z1",
+   "light": "an iron pot on a length of chain",
+   "sound": "the chain",
+   "smell": "wet iron",
+   "use": [
+    "the chained pot: left for whoever comes next"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-9-3",
+   "plan": "site-z1-9",
+   "planName": "The Boiling Stone",
+   "room": "3",
+   "name": "The hollow",
+   "zone": "z1",
+   "light": "a hollow below the stone; its air is still",
+   "sound": "none",
+   "smell": "nothing",
+   "use": [
+    "none: one dead walker lies here",
+    "do not go down without testing the air"
+   ],
+   "finds": [
+    {
+     "what": "how bad the air is",
+     "dc": 12,
+     "how": "a taper held at knee height"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "still air",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z1-10-1",
+   "plan": "site-z1-10",
+   "planName": "The Slag Fall",
+   "room": "1",
+   "name": "The scarp foot",
+   "zone": "z1",
+   "light": "the foot of the scarp, where the slag lands",
+   "sound": "slag ticking",
+   "smell": "hot dust",
+   "use": [
+    "none: the newest slag comes down here"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-10-2",
+   "zone": "z1",
+   "name": "The fan",
+   "light": "a fan of grey slag at the scarp foot; striped orange at dusk where the herd lies",
+   "sound": "slag ticking as it cools",
+   "smell": "hot dust",
+   "use": [
+    "the Slag Fall: lumps of slag-iron that still take a fire and hold it"
+   ],
+   "finds": [
+    {
+     "what": "slag-iron lumps",
+     "dc": 12,
+     "how": "turn the fan over"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "pleatbacks, a herd of five",
+     "when": "always",
+     "note": "they walk to the warmest thing they feel"
+    }
+   ],
+   "plan": "site-z1-10",
+   "planName": "The Slag Fall",
+   "room": "2",
+   "same_as": "z1-10"
+  },
+  {
+   "id": "site-z1-10-3",
+   "plan": "site-z1-10",
+   "planName": "The Slag Fall",
+   "room": "3",
+   "name": "The pickings",
+   "zone": "z1",
+   "light": "dark lumps among the grey",
+   "sound": "small things picking",
+   "smell": "hot dust, goblin",
+   "use": [
+    "the pickings: slag-iron that still takes a fire and holds it"
+   ],
+   "finds": [
+    {
+     "what": "slag-iron",
+     "dc": 12,
+     "how": "turn the lumps over"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins, picking",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z1-18-1",
+   "zone": "z1",
+   "name": "The hut",
+   "light": "a roofless hut of dry field stone over a vent crack; its hearth never wanted peat",
+   "sound": "a tick of steam",
+   "smell": "warm stone",
+   "use": [
+    "the shieling: warm by day",
+    "nobody sleeps there twice, because the air in it goes bad at night"
+   ],
+   "finds": [
+    {
+     "what": "how bad the air is",
+     "dc": 12,
+     "how": "a taper held low"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "still air",
+     "when": "night"
+    }
+   ],
+   "plan": "site-z1-18",
+   "planName": "The Warm Shieling",
+   "room": "1",
+   "same_as": "z1-18"
+  },
+  {
+   "id": "site-z1-18-2",
+   "plan": "site-z1-18",
+   "planName": "The Warm Shieling",
+   "room": "2",
+   "name": "The vent crack",
+   "zone": "z1",
+   "light": "a crack across the floor, warm to the hand",
+   "sound": "a tick of steam",
+   "smell": "warm stone",
+   "use": [
+    "the vent crack: warmth without peat"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-18-3",
+   "plan": "site-z1-18",
+   "planName": "The Warm Shieling",
+   "room": "3",
+   "name": "The sleeping bench",
+   "zone": "z1",
+   "light": "a bench along the wall",
+   "sound": "none",
+   "smell": "warm stone",
+   "use": [
+    "the sleeping bench: bad air, at night"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "still air",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "site-z1-22-1",
+   "zone": "z1",
+   "name": "The cairn",
+   "light": "a cairn by the road with a stone wrapped in felt on top",
+   "sound": "none",
+   "smell": "wet felt",
+   "use": [
+    "the cairn: the listeners' sign that the quiet way runs here",
+    "felt is left under it for whoever needs it"
+   ],
+   "finds": [
+    {
+     "what": "felt",
+     "dc": 10,
+     "how": "under the cairn"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z1-22",
+   "planName": "The Listeners’ Cairn",
+   "room": "1",
+   "same_as": "z1-22"
+  },
+  {
+   "id": "site-z1-22-2",
+   "plan": "site-z1-22",
+   "planName": "The Listeners’ Cairn",
+   "room": "2",
+   "name": "The wrapped stone",
+   "zone": "z1",
+   "light": "a top stone bound in felt",
+   "sound": "none",
+   "smell": "wet felt",
+   "use": [
+    "the wrapped stone: the listeners' sign"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-22-3",
+   "plan": "site-z1-22",
+   "planName": "The Listeners’ Cairn",
+   "room": "3",
+   "name": "The felt",
+   "zone": "z1",
+   "light": "a fold of felt under the cairn",
+   "sound": "none",
+   "smell": "wet felt",
+   "use": [
+    "the felt: to wrap a buckle or a boot"
+   ],
+   "finds": [
+    {
+     "what": "felt",
+     "dc": 10,
+     "how": "under the cairn"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-25-1",
+   "plan": "site-z1-25",
+   "planName": "The Downhill Den",
+   "room": "1",
+   "name": "The spoil gully",
+   "zone": "z1",
+   "light": "a cut in the old spoil, out of the wind",
+   "sound": "none",
+   "smell": "old spoil",
+   "use": [
+    "the spoil gully: out of the wind"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-25-2",
+   "zone": "z1",
+   "name": "The den",
+   "light": "a spoil gully; one opening facing downhill and away from the Citadels",
+   "sound": "none",
+   "smell": "ork, old",
+   "use": [
+    "the den: empty this thaw",
+    "its plunder is on its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "which way the opening faces",
+     "dc": 10,
+     "how": "downhill, away from the Citadels"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "nothing this thaw"
+    }
+   ],
+   "plan": "site-z1-25",
+   "planName": "The Downhill Den",
+   "room": "2",
+   "same_as": "z1-25"
+  },
+  {
+   "id": "site-z1-25-3",
+   "plan": "site-z1-25",
+   "planName": "The Downhill Den",
+   "room": "3",
+   "name": "The plunder pile",
+   "zone": "z1",
+   "light": "a heap at the back of the chamber",
+   "sound": "none",
+   "smell": "salt, ork",
+   "use": [
+    "the plunder pile: what the pack carried and could not use"
+   ],
+   "finds": [
+    {
+     "what": "what is in the pile, salt-licked",
+     "dc": 12,
+     "how": "search it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-27-1",
+   "zone": "z1",
+   "name": "The bend",
+   "light": "a bend of the switchbacks heaped with what was let fall",
+   "sound": "goblins scattering and coming back",
+   "smell": "ash, old cloth",
+   "use": [
+    "the heap: a cradle, a loom frame, stove plates under the ash"
+   ],
+   "finds": [
+    {
+     "what": "stove plates",
+     "dc": 12,
+     "how": "under the ash"
+    },
+    {
+     "what": "a hewer's lamp with its number",
+     "dc": 12,
+     "how": "in the heap"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins, a dozen or so",
+     "when": "always",
+     "note": "they scatter at a shout"
+    }
+   ],
+   "plan": "site-z1-27",
+   "planName": "The Dropping Place",
+   "room": "1",
+   "same_as": "z1-27"
+  },
+  {
+   "id": "site-z1-27-2",
+   "plan": "site-z1-27",
+   "planName": "The Dropping Place",
+   "room": "2",
+   "name": "The cradle and the loom frame",
+   "zone": "z1",
+   "light": "open at the roadside",
+   "sound": "none",
+   "smell": "old wood",
+   "use": [
+    "the cradle and the loom frame"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-27-3",
+   "plan": "site-z1-27",
+   "planName": "The Dropping Place",
+   "room": "3",
+   "name": "The stove plates",
+   "zone": "z1",
+   "light": "flat shapes under the ash",
+   "sound": "none",
+   "smell": "ash",
+   "use": [
+    "the stove plates"
+   ],
+   "finds": [
+    {
+     "what": "Greystair stove plates",
+     "dc": 12,
+     "how": "under the ash"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-27-4",
+   "plan": "site-z1-27",
+   "planName": "The Dropping Place",
+   "room": "4",
+   "name": "The hewer’s lamp",
+   "zone": "z1",
+   "light": "open in the heap",
+   "sound": "none",
+   "smell": "old oil",
+   "use": [
+    "the lamp"
+   ],
+   "finds": [
+    {
+     "what": "a hewer's lamp, numbered to the Slagcrown's lamp-room",
+     "dc": 12,
+     "how": "in the heap"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-28-1",
+   "zone": "z1",
+   "name": "The shelf",
+   "light": "a shelf cut into the hill; iron tethering rings",
+   "sound": "wind",
+   "smell": "old bone",
+   "use": [
+    "the shelf: a rest out of the wind",
+    "the rings"
+   ],
+   "finds": [
+    {
+     "what": "a carrier's horn on a nail",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z1-28",
+   "planName": "The Ponies’ Shelf",
+   "room": "1",
+   "same_as": "z1-28"
+  },
+  {
+   "id": "site-z1-28-2",
+   "plan": "site-z1-28",
+   "planName": "The Ponies’ Shelf",
+   "room": "2",
+   "name": "The tethering rings",
+   "zone": "z1",
+   "light": "iron rings in the rock",
+   "sound": "none",
+   "smell": "old bone",
+   "use": [
+    "the tethering rings"
+   ],
+   "finds": [
+    {
+     "what": "pony bones, under two of them",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-28-3",
+   "plan": "site-z1-28",
+   "planName": "The Ponies’ Shelf",
+   "room": "3",
+   "name": "The carrier’s horn",
+   "zone": "z1",
+   "light": "a horn on a nail",
+   "sound": "none",
+   "smell": "old horn",
+   "use": [
+    "the carrier's horn: it still sounds"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-39-1",
+   "zone": "z1",
+   "name": "The fold",
+   "light": "a dry-stone fold on high ground; Kell Tor's crag shows from it",
+   "sound": "wind",
+   "smell": "sheep, long gone",
+   "use": [
+    "the fold: walls against the wind",
+    "the one place on the edge from which the crag shows"
+   ],
+   "finds": [
+    {
+     "what": "notches on its gatepost: a count of days in S.17",
+     "dc": 12,
+     "how": "read them"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z1-39",
+   "planName": "Wilmot’s Fold",
+   "room": "1",
+   "same_as": "z1-39"
+  },
+  {
+   "id": "site-z1-39-2",
+   "plan": "site-z1-39",
+   "planName": "Wilmot’s Fold",
+   "room": "2",
+   "name": "The gatepost",
+   "zone": "z1",
+   "light": "a gatepost cut with notches",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the gatepost"
+   ],
+   "finds": [
+    {
+     "what": "a count of days in S.17",
+     "dc": 12,
+     "how": "count the notches"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-39-3",
+   "plan": "site-z1-39",
+   "planName": "Wilmot’s Fold",
+   "room": "3",
+   "name": "The sight line",
+   "zone": "z1",
+   "light": "the view east from the gate",
+   "sound": "wind",
+   "smell": "none",
+   "use": [
+    "the sight line: Kell Tor's crag"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-59-1",
+   "plan": "site-z1-59",
+   "planName": "The Charter Stones",
+   "room": "1",
+   "name": "The first post",
+   "zone": "z1",
+   "light": "a grey post by the track; a pick cut deep on one face and a crown on the other, both still sharp",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the first post"
+   ],
+   "finds": [
+    {
+     "what": "a lead seal let into the top, stamped with the Crown's mark",
+     "dc": 12,
+     "how": "look at the top"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-59-2",
+   "zone": "z1",
+   "name": "The line",
+   "light": "tall grey posts marching over the moor, out of sight both ways",
+   "sound": "wind in the line",
+   "smell": "wet stone",
+   "use": [
+    "the posts: each cut on its uphill face with a pick and on its downhill face with a crown",
+    "the fourth is down"
+   ],
+   "finds": [
+    {
+     "what": "the pick and the crown",
+     "dc": 10,
+     "how": "look at both faces"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z1-59",
+   "planName": "The Charter Stones",
+   "room": "2",
+   "same_as": "z1-59"
+  },
+  {
+   "id": "site-z1-59-3",
+   "plan": "site-z1-59",
+   "planName": "The Charter Stones",
+   "room": "3",
+   "name": "The last post",
+   "zone": "z1",
+   "light": "the ninth post; its downhill face dressed flat and never cut",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the last post: it has no crown"
+   ],
+   "finds": [
+    {
+     "what": "that the face was dressed and never cut",
+     "dc": 10,
+     "how": "look",
+     "note": "whether the Crown's mason stopped or was stopped is not recorded"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-61-1",
+   "plan": "site-z1-61",
+   "planName": "The Tower That Never Rang",
+   "room": "1",
+   "name": "The masons' track",
+   "zone": "z1",
+   "light": "a sledge-way of worn turf up the knoll; two blocks of dressed stone left on it",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the masons' track"
+   ],
+   "finds": [
+    {
+     "what": "a mason's line-pins and a plumb bob in a rotted bag",
+     "dc": 12,
+     "how": "by the blocks"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-61-2",
+   "plan": "site-z1-61",
+   "planName": "The Tower That Never Rang",
+   "room": "2",
+   "name": "The yard",
+   "zone": "z1",
+   "light": "a square of trampled ground inside a low wall: a lime pit gone hard, a banker stone",
+   "sound": "canvas flapping",
+   "smell": "wet bronze, old lime",
+   "use": [
+    "the yard: the bell lies here on its side under canvas, green, its tongue wrapped in sacking by someone careful"
+   ],
+   "finds": [
+    {
+     "what": "the wrapped tongue",
+     "dc": 10,
+     "how": "lift the canvas"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z1-61-3",
+   "zone": "z1",
+   "name": "The stump",
+   "light": "the stump of a chapel tower on a knoll; a bell on the turf under rotten canvas",
+   "sound": "canvas flapping",
+   "smell": "wet bronze",
+   "use": [
+    "the tower stump: walls",
+    "the bell, which never hung"
+   ],
+   "finds": [
+    {
+     "what": "the bell",
+     "dc": 10,
+     "how": "under the canvas"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins at the scaffold ropes",
+     "when": "night"
+    }
+   ],
+   "plan": "site-z1-61",
+   "planName": "The Tower That Never Rang",
+   "room": "3",
+   "same_as": "z1-61"
+  },
+  {
+   "id": "coldbarrow-1",
+   "plan": "coldbarrow",
+   "planName": "Coldbarrow",
+   "room": "1",
+   "name": "The south road and the open south side",
+   "zone": "z1",
+   "light": "the road coming in on the open south side",
+   "sound": "a town's noise, if it is still held",
+   "smell": "smoke",
+   "use": [
+    "the south road: there is no wall on this side"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "coldbarrow-2",
+   "plan": "coldbarrow",
+   "planName": "Coldbarrow",
+   "room": "2",
+   "name": "The warehouses",
+   "zone": "z1",
+   "light": "tall stone stores with hoist beams",
+   "sound": "a chain on a pulley",
+   "smell": "grain, oil",
+   "use": [
+    "the warehouses: the hoist and chain",
+    "food and oil, for the climb"
+   ],
+   "finds": [
+    {
+     "what": "food and oil",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "coldbarrow-3",
+   "plan": "coldbarrow",
+   "planName": "Coldbarrow",
+   "room": "3",
+   "name": "The smithies' row",
+   "zone": "z1",
+   "light": "a row of a dozen forges",
+   "sound": "hammers, where a forge is lit",
+   "smell": "hot iron, coal smoke",
+   "use": [
+    "the fixed anvil: it can be used but not taken",
+    "marked tools in the racks"
+   ],
+   "finds": [
+    {
+     "what": "whose mark is on a tool",
+     "dc": 12,
+     "how": "look at the tang"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "coldbarrow-4",
+   "plan": "coldbarrow",
+   "planName": "Coldbarrow",
+   "room": "4",
+   "name": "The slaughter quarter",
+   "zone": "z1",
+   "light": "long low roofs over killing floors",
+   "sound": "scratching in the drains",
+   "smell": "old blood",
+   "use": [
+    "the hanging racks",
+    "the blood channels into the drains"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "coldbarrow-5",
+   "plan": "coldbarrow",
+   "planName": "Coldbarrow",
+   "room": "5",
+   "name": "The drains",
+   "zone": "z1",
+   "light": "dark brick vaults under the streets",
+   "sound": "scratching, everywhere",
+   "smell": "drain, goblin",
+   "use": [
+    "the drains: the goblins' road under the whole town"
+   ],
+   "finds": [
+    {
+     "what": "where a drain comes up",
+     "dc": 12,
+     "how": "follow the channels"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "coldbarrow-6",
+   "plan": "coldbarrow",
+   "planName": "Coldbarrow",
+   "room": "6",
+   "name": "The fortified store",
+   "zone": "z1",
+   "light": "a squat walled store with iron shutters, like a keep",
+   "sound": "a shutter bar",
+   "smell": "iron, stored grain",
+   "use": [
+    "the fortified store: the storehouse remnant holds it",
+    "iron shutters"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the storehouse remnant",
+     "where": "the store",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "coldbarrow-7",
+   "plan": "coldbarrow",
+   "planName": "Coldbarrow",
+   "room": "7",
+   "name": "The northern gate",
+   "zone": "z1",
+   "light": "a gate in the north wall",
+   "sound": "wind through the gate",
+   "smell": "wet paint, old",
+   "use": [
+    "the northern gate"
+   ],
+   "finds": [
+    {
+     "what": "its two painted words",
+     "dc": 10,
+     "how": "read both sides"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "coldbarrow-8",
+   "plan": "coldbarrow",
+   "planName": "Coldbarrow",
+   "room": "8",
+   "name": "The upper road",
+   "zone": "z1",
+   "light": "the road climbing out toward the scarp",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the upper road: the Citadels, ahead"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}
