@@ -4,13 +4,13 @@
 // a walker off the road. Address: region.html#<zone> or region.html#<place id> to start at a place.
 import * as THREE from '../vendor/three.module.js';
 import { sheet, tile, reedTuft, heronPic, ANIM, SHEET_COLS, SHEET_ROWS } from './art.js';
-import { Talk, loadTalk, TALK_CSS } from './talk.js';
+import { Talk, loadTalk, TALK_CSS, voiceFor } from './talk.js';
 import { Weather, loadWeather } from './weather.js';
 import { Frame } from './post.js';
 import { WATER_Y, buildAsh } from './world.js';
 import { loadZone, loadRegion, zoneFor } from './data.js';
 import { openBook } from './book.js';
-import { makeRng, Fight } from './fight.js';
+import { makeRng, Fight, FORMS } from './fight.js';
 import { loadSlice, loadRules } from './data.js';
 import { loadLevels } from './levels.js';
 
@@ -36,10 +36,14 @@ class Fig {
     this.mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide })); this.mesh.rotation.x = -0.2; root.add(this.mesh);
     const sh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 12), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.scale.y = 0.55; this.shadow = sh; root.add(sh);
   }
+  setKind(kind) { const { s, t } = texOfKind(kind); this.kind = kind; this.tex = t; this.mesh.material.map = t; this.mesh.material.needsUpdate = true; }
   play(name, dur, hold) { this.anim = { name, t0: this.t, dur, hold: !!hold }; }
   update(dt, speed) {
     this.t += dt; let moving = false;
-    if (this.to) { const d = this.to.clone().sub(this.pos); d.y = 0; const L = d.length(); if (L > 0.05) { const st = Math.min(L, (speed || this.speed) * dt); this.pos.addScaledVector(d.normalize(), st); this.dist += st; moving = true; if (Math.abs(d.x) > 0.2) this.face = d.x > 0 ? 1 : -1; } else this.to = null; }
+    if (this.to) { const d = this.to.clone().sub(this.pos); d.y = 0; const L = d.length(); if (L > 0.05) { const st = Math.min(L, (speed || this.speed) * dt); d.normalize();
+      if (this.solid) { const c0 = clearance(this.pos.x, this.pos.z), free = (x, z) => { const c = clearance(x, z); return c > 0.24 || c >= c0 - 0.01; };      // a step is free if it ends clear, or no deeper in a wall than before
+        if (!free(this.pos.x + d.x * st, this.pos.z + d.z * st)) { let ok = false; const sg = this.slide || 1; for (const a of [0.5, 1.0, 1.5, 1.57].flatMap((v) => [v * sg, -v * sg])) { const c = Math.cos(a), s = Math.sin(a), rx = d.x * c - d.z * s, rz = d.x * s + d.z * c; if (free(this.pos.x + rx * st, this.pos.z + rz * st)) { d.set(rx, 0, rz); this.slide = Math.sign(a); ok = true; break; } } if (!ok) { this.to = null; return this.update(0); } } }      // the one who walks goes round a wall, never through it
+      this.pos.addScaledVector(d, st); this.dist += st; moving = true; if (Math.abs(d.x) > 0.2) this.face = d.x > 0 ? 1 : -1; } else this.to = null; }
     this.pos.y = height(this.pos.x, this.pos.z);
     const fr = (name, k) => ANIM[name][0] + Math.min(ANIM[name][1] - 1, Math.floor(k * ANIM[name][1]));
     let col = moving ? fr('walk', (this.dist / (this.kind === 'greymaw' ? 1.25 : 1.55)) % 1) : fr(this.ready ? 'ready' : 'idle', (this.t * 0.45) % 1);
@@ -62,7 +66,10 @@ let houses = [];
 // a building and where a point stands against it: local metres, and how far outside its walls (0 inside)
 function houseAt(x, z) { for (const b of houses) { const lx = x - b.at[0], lz = z - b.at[1], ex = Math.max(0, Math.abs(lx) - b.half[0]), ez = Math.max(0, Math.abs(lz) - b.half[1]), d = Math.hypot(ex, ez); if (d < 10) return { b, lx, lz, d }; } return null; }
 const PAD = 0.1;
-function height(x, z) { const h = ground(x, z), hs = houses.length ? houseAt(x, z) : null; if (!hs) return h; const k = Math.min(1, Math.max(0, (10 - hs.d) / 4.5)); return h + (PAD - h) * k; }
+function height(x, z) { const h = ground(x, z), hs = houses.length ? houseAt(x, z) : null; if (!hs) return h; const b = hs.b, pad = b.pad === undefined ? PAD : b.pad;
+  if (hs.d === 0 && b.cur > 0) return pad + b.cur * b.floor_h;      // on an upper floor
+  if (b.water && hs.d > 0) { const wd = Math.hypot(hs.lx - b.water.at[0], hs.lz - b.water.at[1]); if (wd < 5) { const k = Math.min(1, Math.max(0, (5 - wd) / 3)); return pad + ((WATER_Y - 0.5) - pad) * k; } }      // the culvert's arch stands half in water
+  const k = Math.min(1, Math.max(0, (10 - hs.d) / 4.5)); return h + (pad - h) * k; }
 function ground(x, z) {
   const w = nearWay(x, z); const half = w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2;
   if (w.d <= half + 0.3) return w.kind === 'road' ? 0.22 : 0.06;
@@ -80,11 +87,13 @@ const lamp = new THREE.PointLight(0xffa860, 13, 22, 1.5); root.add(lamp);
 // ash-moths: the bestiary has them anywhere a flame burns, so a few turn round Edda's lamp
 const moths = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(14 * 3), 3)), new THREE.PointsMaterial({ color: 0xd8d2c4, size: 0.07, transparent: true, opacity: 0.85 })); moths.frustumCulled = false; root.add(moths);
 let talk = null, wx = null;
-const herons = [], trail = [];
+const herons = [], trail = []; let camY = 0;
 const WADE = 0.75, WADE_PACE = 0.4;          // new: water to the thigh can be waded at 40 parts in 100; deeper, the mere takes a walker
 const canGo = (x, z) => height(x, z) > WATER_Y - WADE && !blocked(x, z);
 const solid = [];       // wall pieces and blocking props, as segments in metres with a half-thickness
-function blocked(x, z) { for (const q of solid) { const dx = q.bx - q.ax, dz = q.bz - q.az, L = Math.hypot(dx, dz); if (L < 0.01) { if (Math.hypot(x - q.ax, z - q.az) < q.r + 0.28) return true; continue; } const ux = dx / L, uz = dz / L, sx = (x - q.ax) * ux + (z - q.az) * uz, px = Math.abs((x - q.ax) * uz - (z - q.az) * ux); if (sx > -0.28 && sx < L + 0.28 && px < q.r + 0.28) return true; } return false; }      // square-ended: a door's full width is clear
+// how far a point stands clear of every solid (negative inside one)
+function clearance(x, z) { let c = 1e9; for (const q of solid) { if (q.b && (q.k || 0) !== q.b.cur) continue; const dx = q.bx - q.ax, dz = q.bz - q.az, L = Math.hypot(dx, dz); let d; if (L < 0.01) d = Math.hypot(x - q.ax, z - q.az); else { const ux = dx / L, uz = dz / L, al = (x - q.ax) * ux + (z - q.az) * uz, pe = Math.abs((x - q.ax) * uz - (z - q.az) * ux), out = al < 0 ? -al : al > L ? al - L : 0, side = pe - q.r; d = out > 0 && side > 0 ? Math.hypot(out, side) : Math.max(out, side); c = Math.min(c, d); continue; } c = Math.min(c, d - q.r); } return c; }      // square-ended, as blocked() is
+function blocked(x, z) { for (const q of solid) { if (q.b && (q.k || 0) !== q.b.cur) continue; const dx = q.bx - q.ax, dz = q.bz - q.az, L = Math.hypot(dx, dz); if (L < 0.01) { if (Math.hypot(x - q.ax, z - q.az) < q.r + 0.28) return true; continue; } const ux = dx / L, uz = dz / L, sx = (x - q.ax) * ux + (z - q.az) * uz, px = Math.abs((x - q.ax) * uz - (z - q.az) * ux); if (sx > -0.24 && sx < L + 0.24 && px < q.r + 0.24) return true; } return false; }      // square-ended: a door's full width is clear
 // what falls: sleet in long slanted streaks, cinders on the red wind, frost-glitter in the hard cold. Ash is the ordinary night's.
 const fallN = 1400, fallG = new THREE.BufferGeometry(); { const p = new Float32Array(fallN * 3), sd = new Float32Array(fallN); for (let i = 0; i < fallN; i++) { p[i * 3] = Math.random() * 60 - 30; p[i * 3 + 1] = Math.random() * 20; p[i * 3 + 2] = Math.random() * 44 - 22; sd[i] = Math.random(); } fallG.setAttribute('position', new THREE.BufferAttribute(p, 3)); fallG.setAttribute('seed', new THREE.BufferAttribute(sd, 1)); }
 const fallM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, c: { value: new THREE.Vector3() }, sleet: { value: 0 }, cinder: { value: 0 }, frost: { value: 0 } },
@@ -113,8 +122,8 @@ function weatherLook(dt) {
   scene.fog.density = 0.0125 * Math.pow(24 / n.sight, 0.62);
   const fc = new THREE.Color(0x24282b).lerp(new THREE.Color(0x2c3a2a), sh('miasma')).lerp(new THREE.Color(0x3a1f14), sh('squall') * 0.8).lerp(new THREE.Color(0x1d2733), sh('hoarfrost') * 0.8).lerp(new THREE.Color(0x1c2024), sh('sleet') * 0.6); scene.fog.color.copy(fc);
   hemi.intensity = (state.indoors ? 0.42 : 1) * (1.7 + 0.9 * sh('hoarfrost') + 0.35 * sh('calm') - 0.35 * sh('sleet') - 0.2 * sh('miasma')); hemi.color.set(0x9aa6b3).lerp(new THREE.Color(0xbfd6ff), sh('hoarfrost')).lerp(new THREE.Color(0xff9a6a), sh('squall') * 0.6).lerp(new THREE.Color(0xa9c49a), sh('miasma') * 0.5);
-  fallM.uniforms.t.value = tNow; fallM.uniforms.c.value.copy(camAt); fallM.uniforms.sleet.value = 0; fallM.uniforms.cinder.value = sh('squall') * 0.5; streakM.uniforms.t.value = tNow; streakM.uniforms.c.value.copy(camAt); streakM.uniforms.sleet.value = sh('sleet'); streakM.uniforms.cinder.value = sh('squall'); fallM.uniforms.frost.value = sh('hoarfrost');
-  ash.uniforms.px.value = 2 * (sh('ashfall') + 0.5 * sh('miasma') + 0.6 * sh('sleet') + 0.8 * sh('squall'));        // nothing falls in the Calm or the frost
+  fallM.uniforms.t.value = tNow; fallM.uniforms.c.value.copy(camAt); fallM.uniforms.sleet.value = 0; fallM.uniforms.cinder.value = sh('squall') * 0.5; streakM.uniforms.t.value = tNow; streakM.uniforms.c.value.copy(camAt); const roofed = state.indoors ? 0.06 : 1; streakM.uniforms.sleet.value = sh('sleet') * roofed; streakM.uniforms.cinder.value = sh('squall') * roofed; fallM.uniforms.frost.value *= roofed; fallM.uniforms.frost.value = sh('hoarfrost');
+  ash.uniforms.px.value = (state.indoors ? 0.15 : 1) * 2 * (sh('ashfall') + 0.5 * sh('miasma') + 0.6 * sh('sleet') + 0.8 * sh('squall'));        // nothing falls in the Calm or the frost
   { const out = sh('ashfall') + sh('squall') < 0.5; for (const h of herons) h.visible = out; }      // the lore: herons go to ground in ashfall and in a squall
   moths.visible = sh('sleet') < 0.5; lamp.intensity = 13 * (1 + 0.25 * sh('squall') - 0.3 * sh('sleet'));
   state.weather = n.id; state.sight = n.sight; return n.footing; }        // Edda's lamp, as on the Causeway
@@ -173,7 +182,7 @@ function build(zoneData) {
     // a place stands beside its way, not on it: three metres clear of a road's edge on the side it was drawn
     let [x, z] = p.at; const use = (s.use || []).join(' ; ').toLowerCase() + ' ' + s.name.toLowerCase(), y = () => height(x, z);
     const props = []; let k = 0; const spot = () => { const a = k++ * 2.1 + p.n; return [x + Math.cos(a) * 3.2, z + Math.sin(a) * 2.2 - 2.5]; };
-    const has = (re) => re.test(use);
+    const ownB = houses.some((b) => b.place === p.id), has = (re) => !ownB && re.test(use);      // a place with its own building has its props from the plan
     if (has(/cairn/)) { const [px, pz] = spot(); for (let i = 0; i < 9; i++) add(new THREE.DodecahedronGeometry(0.34 - i * 0.02), stoneM, px + Math.cos(i * 2.4) * (0.5 - i * 0.05), height(px, pz) + 0.2 + Math.floor(i / 3) * 0.36, pz + Math.sin(i * 2.4) * (0.5 - i * 0.05), i); props.push('cairn'); }
     if (has(/stump/)) { const [px, pz] = spot(); add(new THREE.CylinderGeometry(0.42, 0.5, 0.7, 9), woodM, px, height(px, pz) + 0.35, pz); props.push('stump'); }
     if (has(/\bstones?\b|marker|milestone/)) { const [px, pz] = spot(); add(new THREE.BoxGeometry(0.8, 1.4, 0.4), stoneM, px, height(px, pz) + 0.7, pz, 0.2).rotation.z = 0.05; props.push('stone'); }
@@ -195,103 +204,159 @@ function build(zoneData) {
     state.places.push({ ...p, x, z, props, people, tag, hunts: (s.hunts || []).length });
   }
   for (const b of houses) buildHouse(b, zoneData);
+  buildDen();
   const start = R.places.find((p) => p.id === hash) || R.places[0];
   const sx = start.at[0], sz = start.at[1] + 3;
   party.push(new Fig('rafe', sx, sz), new Fig('merrick', sx - 1.3, sz + 0.2), new Fig('edda', sx - 2.6, sz));
+  for (const f of party) f.solid = true;
   camAt.set(sx, 0, sz); $('title').textContent = R.name.replace(/^Z\w+ · /, ''); state.ready = true;
 }
 
 
 // ---- a building from its floor plan (data/regions/<zone>.json buildings, written by tools/gen_region.js from the
 // plan's own walls, doors, areas and marks). Stone walls stand to their height with the doors cut through; a timber
-// partition the fabric says burned is a line of char on the flags; the roof lifts away while the party is inside,
-// and the walls nearest the camera drop to sill height so the room can be seen.
+// partition the fabric says burned is a line of char on the flags; a building drawn floor by floor stands its floors
+// one on another, joined by the stair; the roof (where it has one) lifts away while the party is inside, the floors
+// above the party's are hidden, and the walls nearest the camera drop to the sill so the room can be seen.
 const WHERE = {        // where in a room each sheet's person stands, in the building's metres: by rule, new
   'watchhouse-5': { 'the hall': [0.4, -1.4], 'the tally room': [-2.5, 3.2], 'the hearth': [2.25, 0.35], 'near the hearth': [[1.8, 1.1], [2.35, 1.55]] },
   'watchhouse-4': { 'the doorway': [-5.6, 0.55] },
   'watchhouse-3': { 'the copper in the yard': [-7.6, 3.1] } };
-function stoneTex() { const c = tile('grit', 128); return c; }
+const YARD_PROPS = { 'causeway-2': [{ t: 'bell', at: [6.6, 7.2], label: 'on its side, its tongue gone' }] };      // props a yard's own sheet names, placed by rule (new)
 function buildHouse(b, zoneData) {
-  const g = new THREE.Group(), [ox, oz] = b.at, y0 = PAD; g.position.set(ox, y0, oz); root.add(g); b.group = g; b.cut = []; b.inside = false;
-  const stoneCv = stoneTex(), mat = (cv, rx, ry, color) => new THREE.MeshLambertMaterial({ map: tex(cv, rx, ry), color: color || 0xffffff });
+  const [ox, oz] = b.at; b.pad = b.astride ? 0.22 : PAD; b.cur = 0; b.inside = false; b.layers = []; b.cut = []; b.lights = [];
+  const g = new THREE.Group(); g.position.set(ox, b.pad, oz); root.add(g); b.group = g;
+  const fh = b.floor_h, top = b.floors - 1;
+  for (let k = 0; k < b.floors; k++) { const L = new THREE.Group(); L.position.y = k * fh; g.add(L); b.layers.push(L); b.cut.push([]); }
+  const stoneCv = tile('grit', 128), mat = (cv, rx, ry, color) => new THREE.MeshLambertMaterial({ map: tex(cv, rx, ry), color: color || 0xffffff });
   // the passage walls carry the scars at blade height: the same stone, cut across at a man's chest on both faces
   const scarCv = document.createElement('canvas'); scarCv.width = scarCv.height = 128; { const c = scarCv.getContext('2d'); c.drawImage(stoneCv, 0, 0); let q = 5; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
     for (let i = 0; i < 26; i++) { const yy = 64 - 14 + r() * 22, xx = r() * 128, l = 6 + r() * 14, a = -0.35 + r() * 0.7; c.strokeStyle = r() < 0.5 ? '#c9c4b8' : '#3a3936'; c.lineWidth = 1; c.beginPath(); c.moveTo(xx, yy); c.lineTo(xx + Math.cos(a) * l, yy + Math.sin(a) * l); c.stroke(); } }
-  const box = (w, h, d, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry; g.add(o); return o; };
-  const wallPiece = (a, c, from, to, y1, y2, thick, cv, cut) => {      // from/to: metres along the wall a->c
-    const dx = c[0] - a[0], dz = c[1] - a[1], L = Math.hypot(dx, dz), ux = dx / L, uz = dz / L, len = to - from; if (len <= 0.01) return;
-    const mx = a[0] + ux * (from + to) / 2, mz = a[1] + uz * (from + to) / 2, h = y2 - y1;
-    const o = box(len, h, thick, mat(cv, len / 2, h / 2), mx, y1 + h / 2, mz, -Math.atan2(uz, ux));
-    solid.push({ ax: ox + a[0] + ux * from, az: oz + a[1] + uz * from, bx: ox + a[0] + ux * to, bz: oz + a[1] + uz * to, r: thick / 2, low: y1 > 0.5 });
-    if (y1 > 0.5) solid.pop();                       // a lintel blocks nobody
-    if (cut && y1 < 0.5) b.cut.push({ o, h, y1 });
-    return o; };
+  let rq = b.plan.length * 131 + 7; const rnd = () => (rq = (rq * 16807) % 2147483647) / 2147483647;
+  const box = (L, w, h, d, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry; L.add(o); return o; };
+  const wallPiece = (k, a, c, from, to, y1, y2, thick, cv, cut, block) => {      // from/to: metres along the wall a->c
+    const dx = c[0] - a[0], dz = c[1] - a[1], Lw = Math.hypot(dx, dz), ux = dx / Lw, uz = dz / Lw, len = to - from; if (len <= 0.01) return;
+    const ragged = !b.roof && k === top && y1 < 0.5, cuts = [0]; if (ragged) { let t = 0; while (t < len - 0.3) { t = Math.min(len, t + 0.35 + rnd() * 1.1); cuts.push(t); } if (cuts[cuts.length - 1] < len) cuts.push(len); } else cuts.push(len); const n = cuts.length - 1;
+    let hPrev = 0.7; for (let i = 0; i < n; i++) { const f0 = from + cuts[i], f1 = from + cuts[i + 1], l = f1 - f0, mx = a[0] + ux * (f0 + f1) / 2, mz = a[1] + uz * (f0 + f1) / 2, yt = ragged ? y1 + (y2 - y1) * (hPrev = Math.max(0.3, Math.min(1, hPrev + (rnd() - 0.5) * 0.45))) : y2, h = yt - y1;
+      const o = box(b.layers[k], l + 0.002, h, thick, mat(cv, l / 2, h / 2), mx, y1 + h / 2, mz, -Math.atan2(uz, ux)); b.cut[k].push({ o, h, y1, near: !!cut, high: y1 >= 0.5 }); }
+    if (block && y1 < 0.5 && k === 0) solid.push({ ax: ox + a[0] + ux * from, az: oz + a[1] + uz * from, bx: ox + a[0] + ux * to, bz: oz + a[1] + uz * to, r: thick / 2, k: 0, b });
+    else if (block && y1 < 0.5) solid.push({ ax: ox + a[0] + ux * from, az: oz + a[1] + uz * from, bx: ox + a[0] + ux * to, bz: oz + a[1] + uz * to, r: thick / 2, k, b }); };
   for (const w of b.walls) {
-    const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], L = Math.hypot(dx, dz), horiz = Math.abs(dz) < 0.01;
+    const k = w.floor || 0, dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], Lw = Math.hypot(dx, dz), horiz = Math.abs(dz) < 0.01;
     if (!w.stands) {               // a burned partition: char on the flags, and the stubs of its posts
-      const n = Math.max(2, Math.round(L / 0.9)); for (let i = 0; i <= n; i++) { const t = i / n, px = w.a[0] + dx * t, pz = w.a[1] + dz * t; box(0.12, 0.05 + (i % 3) * 0.06, 0.12, new THREE.MeshLambertMaterial({ color: 0x141110 }), px, 0.03, pz); }
-      const ch = new THREE.Mesh(new THREE.PlaneGeometry(L, 0.32), new THREE.MeshBasicMaterial({ color: 0x0f0d0c, transparent: true, opacity: 0.8, depthWrite: false })); ch.rotation.x = -Math.PI / 2; ch.rotation.z = -Math.atan2(dz, dx); ch.position.set(w.a[0] + dx / 2, 0.035, w.a[1] + dz / 2); g.add(ch); continue; }
-    // the doors through this wall, in metres along it; an outer wall runs on past its ends by half its thickness, to close the corners
+      const n = Math.max(2, Math.round(Lw / 0.9)); for (let i = 0; i <= n; i++) { const t = i / n; box(b.layers[k], 0.12, 0.05 + (i % 3) * 0.06, 0.12, new THREE.MeshLambertMaterial({ color: 0x141110 }), w.a[0] + dx * t, 0.03, w.a[1] + dz * t); }
+      const ch = new THREE.Mesh(new THREE.PlaneGeometry(Lw, 0.32), new THREE.MeshBasicMaterial({ color: 0x0f0d0c, transparent: true, opacity: 0.8, depthWrite: false })); ch.rotation.x = -Math.PI / 2; ch.rotation.z = -Math.atan2(dz, dx); ch.position.set(w.a[0] + dx / 2, 0.035, w.a[1] + dz / 2); b.layers[k].add(ch); continue; }
     const ext = w.outer ? w.thick / 2 : 0, gaps = [];
-    for (const d of b.doors) { if (d.kind === 'sealed') continue; const along = (d.at[0] - w.a[0]) * dx / L + (d.at[1] - w.a[1]) * dz / L, off = Math.abs((d.at[0] - w.a[0]) * dz / L - (d.at[1] - w.a[1]) * dx / L); if (off < 0.05 && along > 0 && along < L) gaps.push([along - d.w / 2, along + d.w / 2]); }
-    gaps.sort((p, q) => p[0] - q[0]); let t = -ext; const cut = horiz && (w.a[1] + w.b[1]) / 2 > -0.5;     // the walls on the camera's side
-    const cv = w.outer ? stoneCv : scarCv;
-    for (const [g0, g1] of gaps) { wallPiece(w.a, w.b, t, g0, 0, w.h, w.thick, cv, cut); wallPiece(w.a, w.b, g0, g1, b.door_h, w.h, w.thick + 0.06, cv, false); t = g1; }
-    wallPiece(w.a, w.b, t, L + ext, 0, w.h, w.thick, cv, cut);
+    for (const d of b.doors) { if ((d.floor || 0) !== k) continue; if (d.kind === 'sealed' && !w.outer) continue; const along = (d.at[0] - w.a[0]) * dx / Lw + (d.at[1] - w.a[1]) * dz / Lw, off = Math.abs((d.at[0] - w.a[0]) * dz / Lw - (d.at[1] - w.a[1]) * dx / Lw); if (off < 0.05 && along > 0 && along < Lw) gaps.push([along - d.w / 2, along + d.w / 2, d]); }
+    gaps.sort((p, q) => p[0] - q[0]); let t = -ext; const cut = horiz && (w.a[1] + w.b[1]) / 2 > -0.5;        // the walls on the camera's side
+    const cv = w.outer || w.added ? stoneCv : scarCv;
+    for (const [g0, g1, d] of gaps) { wallPiece(k, w.a, w.b, t, g0, 0, w.h, w.thick, cv, cut, true);
+      const dh = d.h || b.door_h; wallPiece(k, w.a, w.b, g0, g1, dh, w.h, w.thick + 0.06, cv, cut, false);
+      if (d.kind === 'sealed') { const fill = wallPiece(k, w.a, w.b, g0, g1, 0, dh, w.thick * 0.8, tile('rubble', 128), cut, true); for (let i = 0; i < 7; i++) { const tt = g0 + (g1 - g0) * (i + 0.5) / 7, px = w.a[0] + dx / Lw * tt, pz = w.a[1] + dz / Lw * tt; box(b.layers[k], 0.34, 0.24, 0.3, mat(stoneCv, 1, 1, 0x8d8a84), px + (horiz ? 0 : 0.5 * Math.sign(px)), 0.12, pz + (horiz ? 0.5 * Math.sign(pz) : 0), i); } }   // the door stopped with stone
+      t = g1; }
+    wallPiece(k, w.a, w.b, t, Lw + ext, 0, w.h, w.thick, cv, cut, true);
   }
-  // the clerk's hatch, bricked: small dark brick in the passage's south wall, low down
-  for (const d of b.doors.filter((x) => x.kind === 'sealed')) { const bc = document.createElement('canvas'); bc.width = bc.height = 32; const c = bc.getContext('2d'); c.fillStyle = '#2b2522'; c.fillRect(0, 0, 32, 32); for (let j = 0; j < 8; j++) for (let i = 0; i < 4; i++) { c.fillStyle = ['#5b4a40', '#4c3e36', '#66544a'][(i + j) % 3]; c.fillRect(i * 8 + (j % 2) * 4 + 1, j * 4 + 1, 6, 3); } box(d.w, 0.62, 0.44, mat(bc, 1, 1), d.at[0], 0.42, d.at[1]); }
-  // the floor: flags, worn at the door and the hearth
-  const fl = new THREE.Mesh(new THREE.PlaneGeometry(b.half[0] * 2, b.half[1] * 2), mat(tile('road', 256), b.half[0] * 2 / 2.6, b.half[1] * 2 / 2.6, 0x9a948a)); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.025; g.add(fl);
+  // the clerk's hatch, bricked: small dark brick, low in an inner wall
+  for (const d of b.doors.filter((x) => x.kind === 'sealed' && !x.outer)) { const bc = document.createElement('canvas'); bc.width = bc.height = 32; const c = bc.getContext('2d'); c.fillStyle = '#2b2522'; c.fillRect(0, 0, 32, 32); for (let j = 0; j < 8; j++) for (let i = 0; i < 4; i++) { c.fillStyle = ['#5b4a40', '#4c3e36', '#66544a'][(i + j) % 3]; c.fillRect(i * 8 + (j % 2) * 4 + 1, j * 4 + 1, 6, 3); } box(b.layers[d.floor || 0], d.w, 0.62, 0.44, mat(bc, 1, 1), d.at[0], 0.42, d.at[1]); }
+  // an iron door in a gate: the leaf stands open against the wall
+  const iron = new THREE.MeshLambertMaterial({ color: 0x2e2c2b }), dark = new THREE.MeshLambertMaterial({ color: 0x1c1a19 });
+  for (const d of b.doors.filter((x) => x.kind === 'gate' && !b.astride)) { const L = b.layers[d.floor || 0], leaf = box(L, d.w * 0.95, 1.85, 0.07, iron, d.at[0] + (d.along === 'x' ? d.w * 0.48 : 0.5), 0.95, d.at[1] + (d.along === 'x' ? -0.5 : d.w * 0.48), d.along === 'x' ? Math.PI / 2 : 0); for (let i = 0; i < 3; i++) box(L, 0.04, 0.05, d.w * 0.9, dark, leaf.position.x + (d.along === 'x' ? 0.04 : 0), 0.4 + i * 0.6, leaf.position.z, d.along === 'x' ? 0 : Math.PI / 2); }
+  // the water gate: water standing in the arch and a step down into it
+  for (const d of b.doors.filter((x) => x.kind === 'water')) { b.water = d; const L = b.layers[0]; for (let i = 0; i < 3; i++) box(L, d.w, 0.12, 0.35, mat(stoneCv, 1, 1, 0x6c6a66), d.at[0], -0.08 - i * 0.16, d.at[1] - 0.5 - i * 0.35); }
+  // floors: flags on the ground floor, planks above, a hole where the stair comes up, the top floor broken
+  const plank = (k, w, d, x, z) => box(b.layers[k], w, 0.16, d, mat(tile('wood', 64), w / 1.4, d / 1.4, 0x6a5848), x, -0.06, z);
+  { const fl = new THREE.Mesh(new THREE.PlaneGeometry(b.half[0] * 2, b.half[1] * 2), mat(tile('road', 256), b.half[0] * 2 / 2.6, b.half[1] * 2 / 2.6, b.astride ? 0x8a857e : 0x9a948a)); fl.rotation.x = -Math.PI / 2; fl.position.y = 0.025; b.layers[0].add(fl); }
+  for (let k = 1; k < b.floors; k++) { const hx = b.half[0] - 0.4, hz = b.half[1] - 0.4, st = b.stair, n = 10;
+    for (let i = 0; i < n; i++) { const z0 = -hz + (2 * hz) * i / n, z1 = -hz + (2 * hz) * (i + 1) / n, zc = (z0 + z1) / 2; if (k === top && rnd() < 0.3) continue;      // the top floor's planks are half gone
+      if (st && Math.abs(zc - st[1]) < 1.3) { const xl = st[0] + 1.25; plank(k, hx - xl, z1 - z0 - 0.04, (xl + hx) / 2, zc); continue; }        // the stair's well
+      plank(k, 2 * hx, z1 - z0 - 0.04, 0, zc); } }
+  // the spiral stair in its corner, turning so the one above has the sword arm (the plan's caption)
+  if (b.stair) for (let k = 0; k < b.floors - 1; k++) { const L = b.layers[k], [sx, sz] = b.stair; box(L, 0.36, fh, 0.36, mat(stoneCv, 1, 3), sx, fh / 2, sz);
+    for (let i = 0; i < 14; i++) { const a = -i * (Math.PI * 2 / 14) * 1.0 + Math.PI * 0.25, y = (i + 0.5) * fh / 14; box(L, 1.05, 0.12, 0.42, mat(stoneCv, 1, 0.4, 0x9a968f), sx + Math.cos(a) * 0.7, y, sz + Math.sin(a) * 0.7, -a); }
+    solid.push({ ax: ox + sx, az: oz + sz, bx: ox + sx, bz: oz + sz, r: 0.6, k, b }); }
   // the roof: dark plank under a skin of ash, on a ridge along the longer side; gable ends in the walls' stone
-  const roof = new THREE.Group(), hx = b.half[0] + 0.55, hz = b.half[1] + 0.55, rise = 1.4, slope = Math.hypot(hz, rise), wh = b.wall_h;
-  const plank = document.createElement('canvas'); plank.width = plank.height = 64; { const c = plank.getContext('2d'); c.drawImage(tile('wood', 64), 0, 0); c.globalAlpha = 0.55; let q = 9; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 420; i++) { c.fillStyle = ['#8b8781', '#77736d', '#9a958d'][i % 3]; c.fillRect(r() * 64, r() * 64, 2 + r() * 5, 1 + r() * 2); } }
-  for (const sgn of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(hx * 2, slope), mat(plank, hx * 2 / 1.6, slope / 1.6, 0x77726b)); m.material.side = THREE.DoubleSide; m.position.set(0, wh + rise / 2, sgn * hz / 2); m.rotation.x = -sgn * Math.atan2(hz, rise); roof.add(m); }
-  for (const sx of [-1, 1]) { const tg = new THREE.BufferGeometry(); const X = sx * (b.half[0] + 0.02); tg.setAttribute('position', new THREE.Float32BufferAttribute([X, wh, -b.half[1] - 0.44, X, wh, b.half[1] + 0.44, X, wh + rise, 0], 3)); tg.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, 4.5, 0, 2.25, 0.8], 2)); tg.computeVertexNormals(); const m = new THREE.Mesh(tg, mat(stoneCv, 1, 1)); m.material.side = THREE.DoubleSide; roof.add(m); }
-  g.add(roof); b.roof = roof;
-  // what the plan marks inside and at the door
-  const wood = mat(tile('wood', 64), 1, 1, 0x6e5a48), dark = new THREE.MeshLambertMaterial({ color: 0x1c1a19 }), iron = new THREE.MeshLambertMaterial({ color: 0x2e2c2b }), wool = new THREE.MeshLambertMaterial({ color: 0x6d6255 }), stoneM = mat(stoneCv, 1, 1);
-  const inner = (v, h) => Math.max(-h + 0.5, Math.min(h - 0.5, v));
-  for (const m of b.marks) { const [mx, mz] = m.at || [0, 0];
+  if (b.roof) { const roof = new THREE.Group(), along = b.half[0] >= b.half[1], ha = along ? b.half[0] : b.half[1], hb = along ? b.half[1] : b.half[0], ex = ha + 0.55, eb = hb + 0.55, rise = Math.max(1.4, hb * 0.55), slope = Math.hypot(eb, rise), wh = b.walls.find((w) => w.outer).h;
+    const pc = document.createElement('canvas'); pc.width = pc.height = 64; { const c = pc.getContext('2d'); c.drawImage(tile('wood', 64), 0, 0); c.globalAlpha = 0.55; let q = 9; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 420; i++) { c.fillStyle = ['#8b8781', '#77736d', '#9a958d'][i % 3]; c.fillRect(r() * 64, r() * 64, 2 + r() * 5, 1 + r() * 2); } }
+    for (const sgn of [-1, 1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(ex * 2, slope), mat(pc, ex * 2 / 1.6, slope / 1.6, 0x77726b)); m.material.side = THREE.DoubleSide; m.position.set(0, wh + rise / 2, sgn * eb / 2); m.rotation.x = -sgn * Math.atan2(eb, rise); roof.add(m); }
+    for (const sx of [-1, 1]) { const tg = new THREE.BufferGeometry(), X = sx * (ha + 0.02); tg.setAttribute('position', new THREE.Float32BufferAttribute([X, wh, -hb - 0.44, X, wh, hb + 0.44, X, wh + rise, 0], 3)); tg.setAttribute('uv', new THREE.Float32BufferAttribute([0, 0, hb, 0, hb / 2, 0.8], 2)); tg.computeVertexNormals(); const m = new THREE.Mesh(tg, mat(stoneCv, 1, 1)); m.material.side = THREE.DoubleSide; roof.add(m); }
+    if (!along) roof.rotation.y = Math.PI / 2; g.add(roof); b.roofMesh = roof; }
+  // what the plan marks, by what each mark is and what it is labelled
+  const wood = mat(tile('wood', 64), 1, 1, 0x6e5a48), wool = new THREE.MeshLambertMaterial({ color: 0x6d6255 }), stoneM = mat(stoneCv, 1, 1), boneM = new THREE.MeshLambertMaterial({ color: 0xc9c1ad }), ragM = new THREE.MeshLambertMaterial({ color: 0x3d3a34 });
+  const inner = (v, h) => Math.max(-h + 0.5, Math.min(h - 0.5, v)), wh = b.half[0] * 2, isWH = b.plan === 'watchhouse';
+  for (const m of b.marks) { const L = b.layers[m.floor || 0], [mx, mz] = m.at || [0, 0], inside = Math.abs(mx) < b.half[0] && Math.abs(mz) < b.half[1], X = inside ? inner(mx, b.half[0] - 0.1) : mx, Z = inside ? inner(mz, b.half[1] - 0.1) : mz;
     if (m.t === 'furnace') { const r = b.areas.find((a) => a.rect && a.k === 'room' && !a.name && Math.abs((a.rect[0][0] + a.rect[1][0]) / 2 - mx) < 1.5); const [ax, az] = r ? r.rect[0] : [mx - 0.6, mz - 1], [cx, cz] = r ? r.rect[1] : [mx + 0.6, mz + 1]; const x2 = Math.min(cx, b.half[0] - 0.44), w = x2 - ax, d = cz - az;
-      box(w, 0.45, d, stoneM, ax + w / 2, 0.225, az + d / 2); solid.push({ ax: ox + ax + w / 2, az: oz + az + 0.1, bx: ox + ax + w / 2, bz: oz + cz - 0.1, r: w / 2 });
-      for (let i = 0; i < 7; i++) box(0.28, 0.12, 0.16, new THREE.MeshLambertMaterial({ color: 0x2a1c14, emissive: 0x7a2a08, emissiveIntensity: 0.6 + (i % 3) * 0.25 }), ax + w / 2 + Math.cos(i * 2.4) * 0.22, 0.5, az + d / 2 + Math.sin(i * 2.4) * 0.3, i);
-      const fire = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.55, 6), new THREE.MeshBasicMaterial({ color: 0xffa23c, transparent: true, opacity: 0.85 })); fire.position.set(ax + w / 2, 0.82, az + d / 2); g.add(fire); b.flame = fire;
-      const l = new THREE.PointLight(0xff8a40, 0, 9, 1.4); l.position.set(ax + w / 2 - 0.4, 1.3, az + d / 2); g.add(l); b.hearth = l; }
-    else if (m.t === 'grate') { box(0.62, 0.03, 0.62, iron, mx, 0.04, mz); for (let i = -2; i <= 2; i++) box(0.04, 0.035, 0.56, dark, mx + i * 0.11, 0.05, mz); }
-    else if (m.t === 'loot' && /chest/.test(m.label || '')) { const x = inner(mx, b.half[0] - 0.1), z = inner(mz, b.half[1] - 0.1); box(0.95, 0.55, 0.6, wood, x, 0.28, z); for (const o of [-0.3, 0.3]) box(0.06, 0.57, 0.62, iron, x + o, 0.29, z); solid.push({ ax: ox + x - 0.4, az: oz + z, bx: ox + x + 0.4, bz: oz + z, r: 0.3 }); }
-    else if (m.t === 'ladder') { const x = inner(mx, b.half[0] - 0.1); for (let i = 0; i < 4; i++) box(0.5, 0.06, 0.32, wood, x - 0.05, 0.2 + i * 0.38, mz - 0.6 + i * 0.3); box(0.06, 1.7, 0.06, wood, x + 0.22, 0.85, mz); }
-    else if (m.t === 'col' && mx > 0) { const x = inner(mx, b.half[0] - 0.1), z = inner(mz, b.half[1] - 0.1); box(0.24, 2.4, 0.24, new THREE.MeshLambertMaterial({ map: tex(tile('wood', 64), 1, 3), color: 0xb08a68, emissive: 0x24170e }), x, 1.2, z); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.025, 6, 12), iron); ring.position.set(x - 0.14, 1.05, z); ring.rotation.y = Math.PI / 2; g.add(ring); solid.push({ ax: ox + x, az: oz + z, bx: ox + x, bz: oz + z, r: 0.15 }); }
-    else if (m.t === 'col') { box(0.2, 1.9, 0.2, mat(tile('wood', 64), 1, 3, 0x6a5a4c), mx, 0.95, mz); for (let i = 0; i < 30; i++) box(0.21, 0.012, 0.03, dark, mx, 0.35 + i * 0.045, mz + 0.09); }       // the ash-post: thirty notches
-    else if (m.t === 'board' && mx < -b.half[0]) { box(0.08, 0.75, 1.0, mat(tile('wood', 64), 1, 1, 0x3b3631), mx, 1.35, mz); for (const o of [-0.45, 0.45]) box(0.1, 1.4, 0.1, wood, mx, 0.7, mz + o); for (let i = 0; i < 5; i++) box(0.09, 0.02, 0.3 + (i % 2) * 0.35, new THREE.MeshBasicMaterial({ color: 0xcfcac0 }), mx - 0.01, 1.15 + i * 0.12, mz - 0.1); }      // the chalked barter board
-    else if (m.t === 'bed' && m.s > 2) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.85, 8), wool); r.rotation.x = Math.PI / 2; r.position.set(mx, 0.21, inner(mz, b.half[1] - 0.05)); g.add(r); }          // bedding rolled against the wall by day
-    else if (m.t === 'bed') { const x = inner(mx, b.half[0] - 0.1), z = inner(mz, b.half[1] - 0.1); for (const o of [[0, -0.85], [0, 0.85]]) box(0.08, 0.28, 0.08, dark, x + o[0], 0.14, z + o[1]); box(0.7, 0.05, 1.8, new THREE.MeshLambertMaterial({ color: 0x2b2420 }), x, 0.3, z); }      // the couriers' bunks, charred
-    else if (m.t === 'nest') { let q = 3; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 26; i++) box(0.18 + r() * 0.35, 0.06 + r() * 0.1, 0.12 + r() * 0.3, new THREE.MeshLambertMaterial({ color: [0x3f372c, 0x5a4b3a, 0x2c2621, 0x6b6052, 0xbfb7a6][i % 5] }), mx + (r() - 0.5) * 1.4, 0.05 + r() * 0.12, mz + (r() - 0.5) * 1.1, r() * 3); }      // the goblin nest: rags, straw and gnawed bone
-    else if (m.t === 'table') { const [[ax, az], [cx, cz]] = m.rect, x2 = Math.min(cx, -b.half[0] - 0.44); box(x2 - ax, 0.7, cz - az, wood, (ax + x2) / 2, 0.35, (az + cz) / 2); for (let i = 0; i < 9; i++) box(0.015, 0.12, 0.015, iron, ax + 0.1 + (i % 3) * 0.12, 0.76, az + 0.2 + Math.floor(i / 3) * 0.35); solid.push({ ax: ox + (ax + x2) / 2, az: oz + az, bx: ox + (ax + x2) / 2, bz: oz + cz, r: (x2 - ax) / 2 }); }      // the nail shrine
+      box(L, w, 0.45, d, stoneM, ax + w / 2, 0.225, az + d / 2); solid.push({ ax: ox + ax + w / 2, az: oz + az + 0.1, bx: ox + ax + w / 2, bz: oz + cz - 0.1, r: w / 2, k: 0, b });
+      for (let i = 0; i < 7; i++) box(L, 0.28, 0.12, 0.16, new THREE.MeshLambertMaterial({ color: 0x2a1c14, emissive: 0x7a2a08, emissiveIntensity: 0.6 + (i % 3) * 0.25 }), ax + w / 2 + Math.cos(i * 2.4) * 0.22, 0.5, az + d / 2 + Math.sin(i * 2.4) * 0.3, i);
+      const fire = new THREE.Mesh(new THREE.ConeGeometry(0.2, 0.55, 6), new THREE.MeshBasicMaterial({ color: 0xffa23c, transparent: true, opacity: 0.85 })); fire.position.set(ax + w / 2, 0.82, az + d / 2); L.add(fire);
+      const l = new THREE.PointLight(0xff8a40, 0, 9, 1.4); l.position.set(ax + w / 2 - 0.4, 1.3, az + d / 2); L.add(l); b.lights.push({ l, fire, base: 30 }); }
+    else if (m.t === 'fire') {      // a hearth on the floor: a ring of stones, the fire kept in
+      for (let i = 0; i < 9; i++) { const a = i * 0.7; box(L, 0.26, 0.18, 0.22, stoneM, X + Math.cos(a) * 0.55, 0.09, Z + Math.sin(a) * 0.45, a); }
+      for (let i = 0; i < 5; i++) box(L, 0.24, 0.1, 0.14, new THREE.MeshLambertMaterial({ color: 0x2a1c14, emissive: 0x7a2a08, emissiveIntensity: 0.7 }), X + Math.cos(i * 2.4) * 0.16, 0.08, Z + Math.sin(i * 2.4) * 0.16, i);
+      const fire = new THREE.Mesh(new THREE.ConeGeometry(0.18, 0.5, 6), new THREE.MeshBasicMaterial({ color: 0xffa23c, transparent: true, opacity: 0.85 })); fire.position.set(X, 0.35, Z); L.add(fire);
+      const l = new THREE.PointLight(0xff8a40, 0, 8, 1.4); l.position.set(X, 1.1, Z + 0.3); L.add(l); b.lights.push({ l, fire, base: 24 }); solid.push({ ax: ox + X, az: oz + Z, bx: ox + X, bz: oz + Z, r: 0.5, k: m.floor || 0, b }); }
+    else if (m.t === 'grate') { box(L, 0.62, 0.03, 0.62, iron, mx, 0.04, mz); for (let i = -2; i <= 2; i++) box(L, 0.04, 0.035, 0.56, dark, mx + i * 0.11, 0.05, mz); }
+    else if (m.t === 'loot' && /chest|salt/.test(m.label || '')) { box(L, 0.95, 0.55, 0.6, wood, X, 0.28, Z); for (const o of [-0.3, 0.3]) box(L, 0.06, 0.57, 0.62, iron, X + o, 0.29, Z); solid.push({ ax: ox + X - 0.4, az: oz + Z, bx: ox + X + 0.4, bz: oz + Z, r: 0.3, k: m.floor || 0, b }); }
+    else if (m.t === 'loot' && /armoury/.test(m.label || '')) {      // the armoury racks: a frame on the wall, mostly empty, a few spears and a blade left
+      const z = -b.half[1] + 0.75; box(L, 2.4, 0.08, 0.3, wood, X, 1.55, z); box(L, 2.4, 0.08, 0.3, wood, X, 0.35, z); for (const o of [-1.15, 1.15]) box(L, 0.08, 1.8, 0.3, wood, X + o, 0.9, z);
+      for (let i = 0; i < 4; i++) { const s = box(L, 0.04, 2.1, 0.04, wood, X - 0.8 + i * 0.5, 1.05, z + 0.05); s.rotation.z = 0.08; box(L, 0.07, 0.22, 0.03, iron, X - 0.8 + i * 0.5 + 0.08, 2.15, z + 0.05); } box(L, 0.05, 0.9, 0.03, new THREE.MeshLambertMaterial({ color: 0x8e979c }), X + 0.95, 1.0, z + 0.08); }
+    else if (m.t === 'loot' && /press/.test(m.label || '')) { box(L, 1.1, 1.9, 0.5, mat(tile('wood', 64), 1, 2, 0x4d3c2e), X, 0.95, Z); box(L, 0.04, 1.6, 0.02, dark, X, 0.95, Z + 0.26); solid.push({ ax: ox + X - 0.45, az: oz + Z, bx: ox + X + 0.45, bz: oz + Z, r: 0.3, k: 0, b }); }
+    else if (m.t === 'loot' && !/doorstep|plunder/.test(m.label || '')) { for (let i = 0; i < 4; i++) box(L, 0.4 + (i % 2) * 0.15, 0.3 + (i % 3) * 0.08, 0.35, new THREE.MeshLambertMaterial({ color: [0x6b5d48, 0x5a4e3c, 0x7a6a50, 0x4a4034][i] }), X + (i % 2) * 0.45 - 0.2, 0.17, Z + Math.floor(i / 2) * 0.4 - 0.2, i * 0.4); }       // sacks and bundles
+    else if (m.t === 'ladder') { const x = inner(mx, b.half[0] - 0.1); for (let i = 0; i < 4; i++) box(L, 0.5, 0.06, 0.32, wood, x - 0.05, 0.2 + i * 0.38, mz - 0.6 + i * 0.3); box(L, 0.06, 1.7, 0.06, wood, x + 0.22, 0.85, mz); }
+    else if (m.t === 'col' && isWH && mx > 0) { box(L, 0.24, 2.4, 0.24, new THREE.MeshLambertMaterial({ map: tex(tile('wood', 64), 1, 3), color: 0xb08a68, emissive: 0x24170e }), X, 1.2, Z); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.025, 6, 12), iron); ring.position.set(X - 0.14, 1.05, Z); ring.rotation.y = Math.PI / 2; L.add(ring); solid.push({ ax: ox + X, az: oz + Z, bx: ox + X, bz: oz + Z, r: 0.15, k: 0, b }); }
+    else if (m.t === 'col' && isWH) { box(L, 0.2, 1.9, 0.2, mat(tile('wood', 64), 1, 3, 0x6a5a4c), mx, 0.95, mz); for (let i = 0; i < 30; i++) box(L, 0.21, 0.012, 0.03, dark, mx, 0.35 + i * 0.045, mz + 0.09); }       // the ash-post: thirty notches
+    else if (m.t === 'board' && mx < -b.half[0]) { box(L, 0.08, 0.75, 1.0, mat(tile('wood', 64), 1, 1, 0x3b3631), mx, 1.35, mz); for (const o of [-0.45, 0.45]) box(L, 0.1, 1.4, 0.1, wood, mx, 0.7, mz + o); for (let i = 0; i < 5; i++) box(L, 0.09, 0.02, 0.3 + (i % 2) * 0.35, new THREE.MeshBasicMaterial({ color: 0xcfcac0 }), mx - 0.01, 1.15 + i * 0.12, mz - 0.1); }      // the chalked barter board
+    else if (m.t === 'board') {      // a board on the nearest wall, chalked
+      const toN = b.half[1] + mz, toE = b.half[0] - mx, toW = b.half[0] + mx, near = Math.min(toN, toE, toW), wz = near === toN ? -b.half[1] + 0.48 : mz, wx = near === toE ? b.half[0] - 0.48 : near === toW ? -b.half[0] + 0.48 : mx, ry = near === toN ? 0 : Math.PI / 2;
+      box(L, 1.2, 0.85, 0.05, mat(tile('wood', 64), 1, 1, 0x34302b), wx, 1.5, wz, ry); for (let i = 0; i < 6; i++) box(L, 0.3 + (i % 3) * 0.25, 0.02, 0.06, new THREE.MeshBasicMaterial({ color: 0xcfcac0 }), wx + (ry ? 0.02 : -0.3 + (i % 2) * 0.2), 1.25 + i * 0.1, wz + (ry ? -0.3 + (i % 2) * 0.2 : 0.02), ry); }
+    else if (m.t === 'bed' && m.s > 2) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.85, 8), wool); r.rotation.x = Math.PI / 2; r.position.set(mx, 0.21, inner(mz, b.half[1] - 0.05)); L.add(r); }          // bedding rolled against the wall by day
+    else if (m.t === 'bed') { for (const o of [[0, -0.85], [0, 0.85]]) box(L, 0.08, 0.28, 0.08, dark, X + o[0], 0.14, Z + o[1]); box(L, 0.7, 0.05, 1.8, new THREE.MeshLambertMaterial({ color: isWH ? 0x2b2420 : 0x4a3d30 }), X, 0.3, Z); if (!isWH) box(L, 0.66, 0.08, 1.1, wool, X, 0.36, Z + 0.25); }
+    else if (m.t === 'nest') { let q = 3; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 26; i++) box(L, 0.18 + r() * 0.35, 0.06 + r() * 0.1, 0.12 + r() * 0.3, new THREE.MeshLambertMaterial({ color: [0x3f372c, 0x5a4b3a, 0x2c2621, 0x6b6052, 0xbfb7a6][i % 5] }), X + (r() - 0.5) * 1.4, 0.05 + r() * 0.12, Z + (r() - 0.5) * 1.1, r() * 3); }      // a nest: rags, straw and gnawed bone
+    else if (m.t === 'bones') {      // the Watch's dead, where they fell: bone and the rags of the grey coat
+      let q = 11 + Math.round(mx * 7); const r = () => (q = (q * 16807) % 2147483647) / 2147483647; const n = Math.round(14 * (m.s || 1));
+      for (let i = 0; i < n; i++) { const o = box(L, 0.05 + r() * 0.04, 0.05, 0.3 + r() * 0.25, boneM, X + (r() - 0.5) * 1.3, 0.04, Z + (r() - 0.5) * 1.0, r() * 3); o.rotation.z = (r() - 0.5) * 0.3; }
+      for (let i = 0; i < 4; i++) box(L, 0.4 + r() * 0.3, 0.04, 0.3 + r() * 0.3, ragM, X + (r() - 0.5) * 1.1, 0.03, Z + (r() - 0.5) * 0.8, r() * 3);
+      const sk = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), boneM); sk.position.set(X + 0.4, 0.1, Z - 0.2); sk.scale.set(1, 0.85, 1.2); L.add(sk); }
+    else if (m.t === 'table' && isWH) { const [[ax, az], [cx, cz]] = m.rect, x2 = Math.min(cx, -b.half[0] - 0.44); box(L, x2 - ax, 0.7, cz - az, wood, (ax + x2) / 2, 0.35, (az + cz) / 2); for (let i = 0; i < 9; i++) box(L, 0.015, 0.12, 0.015, iron, ax + 0.1 + (i % 3) * 0.12, 0.76, az + 0.2 + Math.floor(i / 3) * 0.35); solid.push({ ax: ox + (ax + x2) / 2, az: oz + az, bx: ox + (ax + x2) / 2, bz: oz + cz, r: (x2 - ax) / 2, k: 0, b }); }      // the nail shrine
+    else if (m.t === 'table') { const [[ax, az], [cx, cz]] = m.rect, w = cx - ax, d = cz - az, x = (ax + cx) / 2, z = (az + cz) / 2;
+      if (m.floor === top && !b.roof && w > wh * 0.9) { box(L, b.half[0] * 2 + 0.6, 0.38, 0.4, mat(tile('wood', 64), 6, 1, 0x3f3227), 0, fh - 0.4, z); box(L, 0.5, 0.06, 0.5, iron, -1.2, fh - 0.18, z); }      // the bell-loft beam, spanning the walls
+      else if (b.plan === 'corpseway') { box(L, w, 1.0, d, mat(stoneCv, 1, 1, 0xb5b0a6), x, 0.5, z); solid.push({ ax: ox + x, az: oz + az + 0.2, bx: ox + x, bz: oz + cz - 0.2, r: w / 2, k: 0, b }); }      // the altar, bare
+      else if (b.astride && !(Math.abs(x) < b.half[0])) { const y = 1.05; const bar = box(L, w, 0.14, 0.14, mat(tile('wood', 64), 4, 1, 0x5a4636), x, y, z); for (const o of [ax, cx]) box(L, 0.22, 1.3, 0.22, mat(tile('wood', 64), 1, 2, 0x4a3b2e), o, 0.65, z); for (let i = 0; i < 3; i++) box(L, 0.06, 0.17, 0.17, iron, ax + w * (i + 0.5) / 3, y, z); }      // the toll bar, iron-shod timber: you go under it
+      else { box(L, w, 0.08, d, wood, x, 0.76, z); for (const [px, pz] of [[ax + 0.1, az + 0.1], [cx - 0.1, az + 0.1], [ax + 0.1, cz - 0.1], [cx - 0.1, cz - 0.1]]) box(L, 0.08, 0.74, 0.08, wood, px, 0.37, pz); solid.push({ ax: ox + ax + 0.2, az: oz + z, bx: ox + cx - 0.2, bz: oz + z, r: d / 2, k: m.floor || 0, b }); } }
+    else if (m.t === 'grave') { const o = new THREE.Mesh(new THREE.SphereGeometry(1, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ color: 0x3f3a2c })); o.scale.set(0.7, 0.25, 1.1); o.position.set(mx, -0.02, mz); L.add(o); box(L, 0.42, 0.75, 0.12, mat(stoneCv, 1, 1, 0x8a8780), mx, 0.37, mz - 1.05); }
+    else if (m.t === 'bell') { const bell = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.55, 0.9, 14, 1, true), new THREE.MeshLambertMaterial({ color: 0x5b4a2e, side: THREE.DoubleSide })); bell.position.set(mx, 0.05, mz); bell.rotation.z = Math.PI / 2; L.add(bell); }      // a bell on its side, or its rim in the turf where it was buried
   }
-  // the door itself, face-down by the step, and nobody moves it
-  { const d = b.main_door, s = Math.sign(d.at[0]); const door = box(1.0, 0.09, 1.95, mat(tile('wood', 64), 1, 2, 0x4e3f33), d.at[0] + s * 1.35, 0.05, d.at[1] - 2.3, 0.08); door.rotation.z = 0.03; }
-  // the yard ditch along the south wall, and the ash against every wall
-  for (const a of b.areas.filter((x) => x.k === 'water' && x.rect)) { const [[ax, az], [cx, cz]] = a.rect; const m = new THREE.Mesh(new THREE.PlaneGeometry(cx - ax, cz - az), new THREE.MeshLambertMaterial({ color: 0x141b1e })); m.rotation.x = -Math.PI / 2; m.position.set((ax + cx) / 2, -0.06, (az + cz) / 2); g.add(m); box(cx - ax, 0.1, 0.08, new THREE.MeshLambertMaterial({ color: 0x2a2622 }), (ax + cx) / 2, -0.02, az); }
+  for (const p of YARD_PROPS[b.yard] || []) { const L = b.layers[0], bell = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.6, 0.95, 14, 1, true), new THREE.MeshLambertMaterial({ color: 0x5b4a2e, side: THREE.DoubleSide })); bell.position.set(p.at[0], 0.35, p.at[1]); bell.rotation.z = Math.PI / 2 - 0.15; bell.rotation.y = 0.6; L.add(bell); solid.push({ ax: ox + p.at[0], az: oz + p.at[1], bx: ox + p.at[0], bz: oz + p.at[1], r: 0.5, k: 0, b }); }
+  // the door itself (the Watchhouse's lies face-down by the step; a church door stands open)
+  if (b.main_door && isWH) { const d = b.main_door, s = Math.sign(d.at[0]), door = box(b.layers[0], 1.0, 0.09, 1.95, mat(tile('wood', 64), 1, 2, 0x4e3f33), d.at[0] + s * 1.35, 0.05, d.at[1] - 2.3, 0.08); door.rotation.z = 0.03; }
+  else if (b.main_door) { const d = b.main_door; box(b.layers[0], 0.08, b.door_h - 0.05, d.w * 0.95, mat(tile('wood', 64), 1, 2, 0x4e3f33), d.at[0] + 0.55, b.door_h / 2, d.at[1] - d.w * 0.52, Math.PI / 2 * 0.85); }
+  // water drawn in the plan, and the ash against every wall
+  for (const a of b.areas.filter((x) => x.k === 'water' && x.rect)) { const [[ax, az], [cx, cz]] = a.rect; const m = new THREE.Mesh(new THREE.PlaneGeometry(cx - ax, cz - az), new THREE.MeshLambertMaterial({ color: 0x141b1e })); m.rotation.x = -Math.PI / 2; m.position.set((ax + cx) / 2, -0.06, (az + cz) / 2); b.layers[0].add(m); box(b.layers[0], cx - ax, 0.1, 0.08, new THREE.MeshLambertMaterial({ color: 0x2a2622 }), (ax + cx) / 2, -0.02, az); }
   const ashM = new THREE.MeshLambertMaterial({ color: 0x4f4d49 });
-  for (const w of b.walls.filter((x) => x.outer)) { const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], L = Math.hypot(dx, dz), nx = dz / L, nz = -dx / L, mx = (w.a[0] + w.b[0]) / 2, mz = (w.a[1] + w.b[1]) / 2, out = Math.sign(nx * mx + nz * mz) || 1;
-    for (let i = 0; i < 9; i++) { const t = (i + 0.5) / 9 - 0.5 + Math.sin(i * 7.3) * 0.03, px = mx + dx * t + nx * out * (w.thick / 2 + 0.15), pz = mz + dz * t + nz * out * (w.thick / 2 + 0.15); if (b.doors.some((d) => d.outer && Math.hypot(d.at[0] - px, d.at[1] - pz) < 1.6)) continue; const o = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2), ashM); const along = L / 7 * (0.8 + (i * 37 % 10) / 25), across = 0.45 + (i * 13 % 7) / 25; o.scale.set(Math.abs(dx) > 0.1 ? along : across, 0.1 + (i % 3) * 0.05, Math.abs(dz) > 0.1 ? along : across); o.position.set(px, -0.06, pz); g.add(o); } }
-  // trodden ash in front of the door
-  { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 4, 32, 32, 31); gr.addColorStop(0, 'rgba(118,114,108,0.55)'); gr.addColorStop(0.6, 'rgba(110,106,100,0.3)'); gr.addColorStop(1, 'rgba(110,106,100,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); const m = new THREE.Mesh(new THREE.PlaneGeometry(6, 5), new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(b.main_door.at[0] - 2.8, 0.02, b.main_door.at[1]); g.add(m); }
-  // the copper in the yard
-  { const [cx, cz] = WHERE['watchhouse-3']['the copper in the yard']; const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.32, 0.5, 12, 1, true), new THREE.MeshLambertMaterial({ color: 0x5c3a24, side: THREE.DoubleSide })); pot.position.set(cx + 0.9, 0.45, cz - 0.2); g.add(pot); for (let i = 0; i < 3; i++) box(0.22, 0.2, 0.22, stoneM, cx + 0.9 + Math.cos(i * 2.1) * 0.34, 0.1, cz - 0.2 + Math.sin(i * 2.1) * 0.34); }
+  for (const w of b.walls.filter((x) => x.outer && (x.floor || 0) === 0)) { const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], Lw = Math.hypot(dx, dz), nx = dz / Lw, nz = -dx / Lw, mx = (w.a[0] + w.b[0]) / 2, mz = (w.a[1] + w.b[1]) / 2, out = Math.sign(nx * mx + nz * mz) || 1;
+    for (let i = 0; i < 9; i++) { const t = (i + 0.5) / 9 - 0.5 + Math.sin(i * 7.3) * 0.03, px = mx + dx * t + nx * out * (w.thick / 2 + 0.15), pz = mz + dz * t + nz * out * (w.thick / 2 + 0.15); if (b.doors.some((d) => d.outer && Math.hypot(d.at[0] - px, d.at[1] - pz) < Math.max(1.6, d.w))) continue; if (b.astride && Math.abs(pz) < 3.2) continue; const o = new THREE.Mesh(new THREE.SphereGeometry(1, 8, 4, 0, Math.PI * 2, 0, Math.PI / 2), ashM); const along = Lw / 7 * (0.8 + (i * 37 % 10) / 25), across = 0.45 + (i * 13 % 7) / 25; o.scale.set(Math.abs(dx) > 0.1 ? along : across, 0.1 + (i % 3) * 0.05, Math.abs(dz) > 0.1 ? along : across); o.position.set(px, -0.06, pz); b.layers[0].add(o); } }
+  if (isWH) {
+    { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), gr = x.createRadialGradient(32, 32, 4, 32, 32, 31); gr.addColorStop(0, 'rgba(118,114,108,0.55)'); gr.addColorStop(0.6, 'rgba(110,106,100,0.3)'); gr.addColorStop(1, 'rgba(110,106,100,0)'); x.fillStyle = gr; x.fillRect(0, 0, 64, 64); const m = new THREE.Mesh(new THREE.PlaneGeometry(6, 5), new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(b.main_door.at[0] - 2.8, 0.02, b.main_door.at[1]); b.layers[0].add(m); }
+    { const [cx, cz] = WHERE['watchhouse-3']['the copper in the yard']; const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.32, 0.5, 12, 1, true), new THREE.MeshLambertMaterial({ color: 0x5c3a24, side: THREE.DoubleSide })); pot.position.set(cx + 0.9, 0.45, cz - 0.2); b.layers[0].add(pot); for (let i = 0; i < 3; i++) box(b.layers[0], 0.22, 0.2, 0.22, stoneM, cx + 0.9 + Math.cos(i * 2.1) * 0.34, 0.1, cz - 0.2 + Math.sin(i * 2.1) * 0.34); } }
   // the people each room's sheet puts here, where the sheet says, once each
-  const seen = new Set(); b.people = [];
-  for (const room of ['watchhouse-3', 'watchhouse-4', 'watchhouse-5']) { const sh = zoneData.sheets.get(room); if (!sh) continue; b.rooms = b.rooms || {}; b.rooms[room] = sh;
+  const seen = new Set(); b.people = []; b.rooms = {};
+  const ids = [...new Set([b.yard, b.room, ...b.areas.map((a) => a.room), b.water && b.water.room].filter(Boolean))];
+  for (const room of ids) { const sh = zoneData.sheets.get(room); if (!sh) continue; b.rooms[room] = sh;
     for (const who of sh.who || []) { const name = who.who.split(/,| who | with /)[0].trim(); if (/^Edda\b/.test(name) || seen.has(name)) continue; const spots = WHERE[room] || {}, key = Object.keys(spots).find((k) => (who.where || '').toLowerCase().startsWith(k)); if (!key) continue; seen.add(name);
       const list = Array.isArray(spots[key][0]) ? spots[key] : [spots[key]], many = /two\b/i.test(name) ? 2 : 1;
       for (let i = 0; i < many; i++) { const [px, pz] = list[i % list.length]; let h = 0; for (const c of name + i) h = (h * 31 + c.charCodeAt(0)) >>> 0; const f = new Fig('folk-' + 'abcd'[h % 4], ox + px, oz + pz, px > 1 ? 1 : -1); f.speed = 0; if (/child/i.test(name)) f.small = 0.72; f.update(0); b.people.push({ fig: f, name, room }); } } }
-  b.rooms = b.rooms || {};
 }
-// which of a building's rooms a point is in, by the plan's own areas; the burned partitions make the rest one hall
-function roomAt(x, z) { const hs = houseAt(x, z); if (!hs) return null; const { b, lx, lz } = hs, inX = Math.abs(lx) < b.half[0] - 0.4, inZ = Math.abs(lz) < b.half[1] - 0.4;
-  if (inX && inZ) { const a = b.areas.find((q) => q.room && q.rect && lx >= q.rect[0][0] && lx <= q.rect[1][0] && lz >= q.rect[0][1] && lz <= q.rect[1][1]); return { b, id: a ? a.room : b.plan + '-5', inside: true }; }
-  return hs.d < 7 ? { b, id: b.plan + '-3', inside: false } : null; }
+// which of a building's rooms a point is in: the plan's own areas on the floor the party stands on, else the
+// building's own room; near the water gate, the culvert; just outside, the yard
+function roomAt(x, z) { const hs = houseAt(x, z); if (!hs) return null; const { b, lx, lz } = hs, inX = Math.abs(lx) < b.half[0] - 0.3, inZ = Math.abs(lz) < b.half[1] - 0.3;
+  if (inX && inZ) { if (b.water && b.cur === 0 && Math.hypot(lx - b.water.at[0], lz - b.water.at[1]) < 1.8 && b.rooms[b.water.room]) return { b, id: b.water.room, inside: true };
+    const a = b.areas.find((q) => q.room && q.rect && (q.floor || 0) === b.cur && b.rooms[q.room] && lx >= q.rect[0][0] && lx <= q.rect[1][0] && lz >= q.rect[0][1] && lz <= q.rect[1][1]); return { b, id: a ? a.room : b.room, inside: true }; }
+  return hs.d < 7 ? { b, id: b.yard || null, inside: false } : null; }
+// the stair: up or down a floor, the party with you
+function climb(dir) { const lead = party[0], hs = houseAt(lead.pos.x, lead.pos.z); if (!hs || !hs.b.stair || hs.d > 0) return false; const b = hs.b, [sx, sz] = b.stair;
+  if (Math.hypot(hs.lx - sx, hs.lz - sz) > 2.6) { say('The stair is in the north-west corner.'); return false; }
+  const to = b.cur + dir; if (to < 0 || to >= b.floors) { say(dir > 0 ? 'The stair ends here.' : 'This is the ground floor.'); return false; }
+  b.cur = to; const px = b.at[0] + sx + 1.35, pz = b.at[1] + sz + 1.2; party.forEach((f, i) => { f.pos.set(px + (i % 2) * 0.7, 0, pz + i * 0.55); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(px, 0, pz);
+  say((b.floor_names && b.floor_names[to]) || `Floor ${to}`); state.room = null; return true; }
 
 
 // ---- what hunts. A kind stands in the country only once it is drawn (docs/PRODUCTION.md): so far the Greymaw.
@@ -319,42 +384,136 @@ function setHunters(zoneData) {
 function hunt(dt) {
   const lead = party[0], out = !wx || OUT.greymaw.includes(wx.id), held = state.indoors || litFires.some((f) => Math.hypot(f[0] - lead.pos.x, f[1] - lead.pos.z) < 5);
   for (const pk of packs) { const live = pk.dogs.filter((d) => !d.gone);
-    for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = (out || d.down) && !d.gone;
-    if (pk.spent || !out || mode !== 'walk') { for (const d of live) if (!d.down) d.fig.update(dt); continue; }
-    const dist = Math.hypot(pk.home[0] - lead.pos.x, pk.home[1] - lead.pos.z); pk.t += dt;
-    if (dist > 34 && pk.state !== 'rest') pk.state = 'rest';
-    else if (dist <= 34 && pk.state === 'rest') { pk.state = 'circle'; pk.t = 0; if (talk && !(wx && wx.deaf)) talk.call('flank_seen', { who: 'edda', every: 30 }); say('Greymaw. They pace you, out past the light.'); }
+    if (story.run && story.run.pk && pk !== story.run.pk && !pk.spent) { for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = false; continue; }      // while a beat runs, its pack is the pack
+    for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = (out || d.down || pk.beat) && !d.gone;
+    if (pk.spent || (!out && !pk.beat) || mode !== 'walk') { for (const d of live) if (!d.down) d.fig.update(dt); continue; }
+    const dist = pk.beat ? 0 : Math.hypot(pk.home[0] - lead.pos.x, pk.home[1] - lead.pos.z); pk.t += dt;
+    if (dist > 34 && pk.state !== 'rest' && !pk.beat) pk.state = 'rest';
+    else if (dist <= 34 && pk.state === 'rest' && !pk.beat) { pk.state = 'circle'; pk.t = 0; if (talk && !(wx && wx.deaf)) talk.call('flank_seen', { who: 'edda', every: 30 }); say('Greymaw. They pace you, out past the light.'); }
     live.forEach((d, i) => { const f = d.fig; let tx, tz;
       if (pk.state === 'rest') { tx = pk.home[0] + Math.cos(i * 2.2) * 1.6; tz = pk.home[1] + Math.sin(i * 2.2) * 1.2; f.ready = false; }
       else { const ang = pk.t * 0.35 + i * (6.283 / live.length), close = pk.state === 'close' && !held, rad = close ? 2.4 : held ? 10 : 11 - Math.min(5, pk.t * 0.4); tx = lead.pos.x + Math.cos(ang) * rad; tz = lead.pos.z + Math.sin(ang) * rad * 0.8; f.ready = true; }
       if (height(tx, tz) > WATER_Y + 0.05 && !blocked(tx, tz)) f.to = new THREE.Vector3(tx, 0, tz);        // they will not cross deep water
       f.update(dt, pk.state === 'rest' ? 1.2 : 3.4); });
-    if (pk.state === 'circle' && pk.t > 7 && !held) pk.state = 'close';
+    if (pk.beat) { const moving = party[0].to || keys.w || keys.a || keys.s || keys.d || keys.arrowup || keys.arrowdown || keys.arrowleft || keys.arrowright; pk.stand = moving ? 0 : pk.stand + dt; if (pk.state === 'circle' && pk.stand > 3 && !held) { pk.state = 'close'; say('You stood. They come in.'); } }
+    else if (pk.state === 'circle' && pk.t > 7 && !held) pk.state = 'close';
     if (pk.state === 'close' && !held && live.some((d) => d.fig.pos.distanceTo(lead.pos) < 3.0)) startFight(pk); }
 }
+
+// ---- the pack's wall at the East Choke Point (the causeway plan's room 1, z3-22): tower rubble heaped across the
+// road, one narrow gap on its north-east side, the plunder pile behind it, salt uppermost. The pack holds the gap in
+// silence, always (its sheet). Folded in from the Causeway scene (main.js): its slots, its layout and the same Fight,
+// with the passage rule, the Hang and the formations. Where each stone lies is by rule (new), as it was there.
+const SLOTS = { file: [[0, 0], [-1.55, -0.35], [-3.1, 0.3]], wall: [[0, 0], [-0.15, -1.7], [-0.15, 1.7]], wedge: [[0.5, 0], [-0.95, -1.15], [-0.95, 1.15]], ring: [[0, 0], [-2.3, -0.1], [-1.15, 0.45]] };
+const FKEYS = { z: 'file', x: 'wall', c: 'wedge', v: 'ring' };
+let form = 'file';
+const den = { place: 'z3-22', at: null, orks: {}, spent: false };
+function buildDen() {
+  const p = R.places.find((q) => q.id === den.place); if (!p) return; const [wx, wz] = p.at; den.at = [wx, wz];
+  const r = makeRng(22), half = ROAD_W / 2 + 1.2, gap = [-3.3, -1.9];
+  const rub = [new THREE.MeshLambertMaterial({ map: tex(tile('grit', 128), 0.6, 0.6), color: 0xbfbab2 }), new THREE.MeshLambertMaterial({ map: tex(tile('grit', 128), 0.5, 0.5), color: 0x9c978f }), new THREE.MeshLambertMaterial({ map: tex(tile('rubble', 128), 0.6, 0.6), color: 0xc8c2b8 })];
+  for (let i = 0; i < 170; i++) { const z = -half - 0.6 + r() * (half * 2 + 1.2); if (z > gap[0] - 0.05 && z < gap[1] + 0.05) continue; const lvl = Math.floor(r() * r() * 4), sz = 0.55 + r() * 0.75, m = new THREE.Mesh(new THREE.BoxGeometry(sz * (0.9 + r() * 0.8), sz * 0.7, sz), rub[i % 3]); m.position.set(wx + (r() - 0.5) * 1.9, height(wx, wz + z) + 0.2 + lvl * 0.52, wz + z); m.rotation.set((r() - 0.5) * 0.5, r() * 3, (r() - 0.5) * 0.5); root.add(m); }
+  const wood = new THREE.MeshLambertMaterial({ map: tex(tile('wood', 64)), color: 0x8a7460 }), salt = new THREE.MeshLambertMaterial({ color: 0xd9d4c6 });
+  const beam = new THREE.Mesh(new THREE.BoxGeometry(0.3, 0.3, 4.2), wood); beam.position.set(wx - 0.2, 1.9, wz + 1.2); beam.rotation.set(0.1, 0.2, 0.25); root.add(beam);
+  for (let i = 0; i < 9; i++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.8, 0.42, 0.5), i < 4 ? salt : wood); m.position.set(wx + 3 + r() * 1.6, 0.4 + (i % 3) * 0.4, wz + 0.5 + r() * 2); m.rotation.y = r() * 3; root.add(m); }
+  for (const [a, b] of [[-half - 0.6, gap[0]], [gap[1], half + 0.6]]) solid.push({ ax: wx, az: wz + a, bx: wx, bz: wz + b, r: 0.95 });
+  for (const [id, dx, dz, kind] of [['ork1', -0.9, -2.6, 'ork-cleaver'], ['ork2', 2.2, -1.4, 'ork-cleaver'], ['ork3', 3.4, -2.9, 'ork-shield']]) { const f = new Fig(kind, wx + dx + (id === 'ork1' ? 1.9 : 0), wz + dz, -1); f.speed = 2.1; f.home0 = [f.pos.x, f.pos.z]; f.update(0); den.orks[id] = f; }
+}
+function denLayout() {
+  if (!fight || !fight.den) return; const fx = fight.fx, z0 = den.at[1], alive = fight.party.filter((u) => !u.down), S = SLOTS[fight.form], two = FORMS[fight.form].front === 2;
+  alive.forEach((u, i) => { party[IX[u.id]].to = new THREE.Vector3(fx + S[i][0], 0, z0 + S[i][1]); });
+  let q = 0; for (const e of fight.enemies) { if (e.down) continue; const f = den.orks[e.id];
+    if (e.flank === 1) f.to = new THREE.Vector3(fx - 0.6, 0, z0 - 2.7); else if (e.flank >= 2) { const back = Math.min(...alive.map((u, i) => S[i][0])); f.to = new THREE.Vector3(fx + back - 2.1, 0, z0 - 0.4); }
+    else { const dead = fight.enemies.filter((x) => x.down && !(x.flank > 0)).length, lone = fight.enemies.filter((x) => !x.down && !(x.flank > 0)).length < 2, ahead = fight.form === 'wedge' ? 0.5 : 0;
+      if (two && q < 2 && !lone) f.to = new THREE.Vector3(fx + ahead + 2.2 - dead * 0.5, 0, z0 + (q === 0 ? -1.0 : 1.0)); else if (two && q >= 2) f.to = new THREE.Vector3(fx + ahead + 4.2 + (q - 2) * 1.9, 0, z0 + 0.2);
+      else f.to = new THREE.Vector3(fx + ahead + 2.15 + q * 1.9 - dead * 0.25, 0, z0 + (q ? (q % 2 ? -0.5 : 0.4) : 0) + [0, 1.35, -1.35][Math.min(2, dead)]); q++; } }
+}
+function startDen() {
+  mode = 'fight'; const lead = party[0]; for (const f of party) { f.to = null; f.ready = true; } for (const f of Object.values(den.orks)) f.ready = true;
+  const P = slice.party.filter((u) => present(u.id)).map((u) => { const g = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + g.hp, atk: u.atk + g.atk, gains: levels ? levels.gains(u.id) : [] }; });
+  fight = new Fight({ ...slice, party: P, joint: P.length === 3 ? slice.joint : null, form, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind) }, makeRng(Math.floor(tNow * 1000) + 7)); fight.den = true; fight.fx = Math.min(lead.pos.x + 1, den.at[0] - 7.5);
+  state.log = []; state.fightAt = den.place; say('The den has gone quiet. Then they come out of the gap.'); if (talk) talk.call('start', { who: 'rafe', tag: 'passage', every: 0 }); drawOrders();
+}
+function card(html, button, then) { const c = $('card'); c.innerHTML = html + `<button type="button" id="cardgo">${button}</button>`; c.hidden = false; $('cardgo').onclick = () => { c.hidden = true; then && then(); }; $('cardgo').focus(); }
+function denEnd(e) {
+  for (const f of party) f.ready = false; den.spent = e.result === 'won'; form = fight.form;
+  if (e.result === 'won') { const got = levels ? levels.award(levels.worth(fight.enemies.map(() => '1/2')), fight.party.map((u) => u.id)) : null; state.lastTally = got;
+    card(`<h1>The gap is open</h1><p class="k">What it cost</p>${e.costs.map((x) => `<p>${x}</p>`).join('')}<p class="k">What was found</p><p>${e.finds}</p>` + (got ? `<p class="k">What it was worth</p><p>${got.total} in all, ${got.each} each. ${Object.keys(NAMES).map((id) => `${NAMES[id]}: level ${levels.who[id].level}, ${levels.toNext(id)} to the next`).join('. ')}.</p>` + got.ups.map((u) => `<p class="k">${NAMES[u.id]} is level ${u.level}</p><p>${u.hp} more hit points.${u.own ? ` <b>${u.own.name}.</b> ${u.own.does}` : ''}</p>`).join('') : ''), 'Go on', null); }
+  else card('<h1>The road keeps them</h1><p>Nobody is left standing at the pack\'s wall.</p>', 'Back to the Watchhouse yard', () => { const b = houses.find((h) => h.plan === 'watchhouse'); party.forEach((f, i) => { f.pos.set(b.at[0] - 8 - i, 0, b.at[1] + 1.6); f.anim = null; f.to = null; }); for (const [id, f] of Object.entries(den.orks)) { f.pos.set(f.home0[0], 0, f.home0[1]); f.anim = null; f.to = null; f.ready = false; if (id === 'ork3') f.setKind('ork-shield'); } trail.length = 0; });
+}
+
 const NAMES = { rafe: 'Rafe', merrick: 'Merrick', edda: 'Edda' }, IX = { rafe: 0, merrick: 1, edda: 2 };
-function figOf(id) { if (IX[id] !== undefined) return party[IX[id]]; for (const pk of packs) for (const d of pk.dogs) if (d.data.id === id) return d.fig; return null; }
+// ---- the road: the winter's beats from the zone's book (data/books/<zone>.json road), staged where the book puts
+// them. A beat is staged only when everything it needs is drawn. Story state (which beats are done, who walks) is
+// kept in the browser where it can be. region.html?story starts or carries on the winter; without it the country is
+// open to walk with all three (the test country).
+const STORY_KEY = 'long-account-story-1', STAGED = { W1: stageW1 };        // W0 waits on the tower as it was the night it fell; W2 and W3 on the goblin being drawn
+const story = { on: false, done: [], wounds: [], beat: null, run: null };
+function present(id) { if (!story.on) return true; return storyParty().includes(id); }
+function storyParty() { const next = (zoneBook && zoneBook.road || []).find((r) => r.part === 'winter' && !story.done.includes(r.id)); const p = next && next.party ? next.party.toLowerCase() : 'rafe, merrick, edda'; return ['rafe', 'merrick', 'edda'].filter((id) => p.includes(id)); }
+function saveStory() { try { localStorage.setItem(STORY_KEY, JSON.stringify({ done: story.done, wounds: story.wounds })); } catch (e) { /* no store: this visit only */ } }
+let zoneBook = null;
+function startStory() {
+  try { const s = JSON.parse(localStorage.getItem(STORY_KEY) || 'null'); if (s) { story.done = s.done || []; story.wounds = s.wounds || []; } } catch (e) { /* none */ }
+  story.on = true; const beats = (zoneBook.road || []).filter((r) => r.part === 'winter');
+  // a beat that cannot be staged yet is passed over, and said so: the winter starts at the first one that can
+  for (const b of beats) { if (story.done.includes(b.id)) continue; if (STAGED[b.id]) { story.beat = b; break; } story.skipped = (story.skipped || []).concat(b.id); if (b.id === 'W0') { story.done.push('W0'); } else break; }
+  arrangeParty(); if (story.beat) STAGED[story.beat.id](story.beat); else say('The winter goes on from here. Its next beat is not staged yet.');
+}
+// who walks: the beat's party; one who is not yet with them is where their sheet puts them (Edda at the hall post)
+function arrangeParty() { const ids = storyParty(); party.forEach((f, i) => { const id = ['rafe', 'merrick', 'edda'][i], on = ids.includes(id); f.away = !on; f.mesh.visible = f.shadow.visible = on;
+  if (!on && id === 'edda') { const b = houses.find((h) => h.plan === 'watchhouse'), post = b && b.marks.find((m) => m.t === 'col' && m.at[0] > 0); if (post) { f.pos.set(b.at[0] + post.at[0] - 0.45, 0, b.at[1] + post.at[1] + 0.1); f.face = 1; f.mesh.visible = f.shadow.visible = true; f.tied = true; f.update(0); } } }); }
+// W1, the Outside Fire (the book; novel chapter 1; the warning book's first entry): a Greymaw pack paces Rafe and
+// Merrick across the south wet to the fire. The pack is six (the warning book: "Nine, or six counted twice"). They
+// pace while the two keep moving and close if they stand; one comes in low and takes Merrick's left forearm (the
+// beat's cost); at the fire's light they hold off. Where on the south wet the two start, how far, when the one comes
+// in and how long a stand they allow are by rule (new).
+function stageW1(beat) {
+  const fire = state.places.find((p) => p.id === 'z3-10'); if (!fire) return; const fx = fire.x, fz = fire.z;
+  let start = null; for (let r = 95; r < 140 && !start; r += 5) for (let a = -0.6; a <= 0.6 && !start; a += 0.15) { const x = fx + Math.sin(a) * r, z = fz + Math.cos(a) * r; if (height(x, z) > WATER_Y + 0.25 && !blocked(x, z)) start = [x, z]; }
+  if (!start) { say('No dry ground on the south wet to begin from.'); return; }
+  const ids = storyParty(); ids.forEach((id, i) => { const f = party[IX[id]]; f.pos.set(start[0] - i * 1.1, 0, start[1] + i * 0.4); f.to = null; f.update(0); }); trail.length = 0; route = null;
+  camAt.set(start[0], 0, start[1]);
+  if (wx) wx.set('ashfall');
+  const kind = rules && [...rules.kinds.values()].find((k) => k.name === 'Greymaw'), m = /\+(\d+), (\d+)d(\d+)(?:\s*([+-])\s*(\d+))?/.exec(kind.block.attacks), dmg = [+m[2], +m[3], (m[4] === '-' ? -1 : 1) * (+m[5] || 0)];
+  const dogs = []; for (let i = 0; i < 6; i++) { const a = i * 1.05, f = new Fig('greymaw', start[0] + Math.cos(a) * 26, start[1] + Math.sin(a) * 20, i % 2 ? 1 : -1); f.speed = 3.2; f.update(0); dogs.push({ fig: f, data: { id: 'w1g' + i, name: 'Greymaw', kind: 'beast', kindName: 'Greymaw', size: kind.size, hp: kind.block.hit_points, ac: kind.block.armour_class, dex: kind.block.abilities.dex, atk: +m[1], dmg, chop: dmg, blow: 'Bite', breaks: true, challenge: kind.block.challenge }, gone: false }); }
+  const pk = { place: 'z3-10', what: 'Greymaw, a pack', when: 'dusk', home: start, dogs, counter: kind.counter, state: 'circle', t: 0, spent: false, beat: 'W1', stand: 0 }; packs.push(pk);
+  story.run = { id: 'W1', pk, fire: [fx, fz], d0: Math.hypot(start[0] - fx, start[1] - fz), bitten: false, t: 0 };
+  say(`${beat.title}. The south wet, at dusk; the Watchhouse fire somewhere north.`);
+}
+function storyStep(dt) {
+  const run = story.run; if (!run || run.id !== 'W1' || mode !== 'walk') return; const lead = party[0], pk = run.pk; run.t += dt;
+  const d = Math.hypot(lead.pos.x - run.fire[0], lead.pos.z - run.fire[1]);
+  if (run.t > 5 && !run.seen) { run.seen = true; say('Greymaw. One comes in low with its tail down. It is not tame.'); setTimeout(() => say('Do not whistle. Keep moving to the fire.'), 3800); }
+  if (!run.bitten && d < run.d0 * 0.55) { run.bitten = true; const dog = pk.dogs[0].fig, m = party[IX.merrick]; dog.to = m.pos.clone(); dog.play('attack', 0.55); setTimeout(() => { m.play('hurt', 0.5); say('It takes Merrick by the left forearm, and lets go, and is gone.'); if (talk) talk.call('hit_taken', { who: 'merrick', every: 0 }); }, 400); story.wounds.push({ who: 'merrick', where: 'left forearm', beat: 'W1' }); saveStory(); }
+  if (d < 6 && !run.arrived) { run.arrived = true; pk.spent = true; pk.state = 'rest'; for (const g of pk.dogs) { const f = g.fig, ax = f.pos.x - run.fire[0], az = f.pos.z - run.fire[1], L = Math.hypot(ax, az) || 1; f.to = new THREE.Vector3(run.fire[0] + ax / L * 30, 0, run.fire[1] + az / L * 30); }
+    say('They will not come into the firelight.'); setTimeout(() => say('The Outside Fire. Lew Ashby keeps three paces from it: the coughers\' rule.'), 3500); story.done.push('W1'); story.run = null; saveStory(); state.beatDone = 'W1'; }
+}
+
+function figOf(id) { if (IX[id] !== undefined) return party[IX[id]]; if (den.orks[id]) return den.orks[id]; for (const pk of packs) for (const d of pk.dogs) if (d.data.id === id) return d.fig; return null; }
 function startFight(pk) {
   mode = 'fight'; state.fightAt = pk.place; const lead = party[0];
   for (const f of party) { f.to = null; f.ready = true; }
   pk.dogs.forEach((d, i) => { const f = d.fig, side = f.pos.x >= lead.pos.x ? 1 : -1; f.to = new THREE.Vector3(lead.pos.x + side * (2.2 + (i % 2) * 0.9), 0, lead.pos.z + (i - 1.5) * 0.7); f.ready = true; });
-  const P = slice.party.map((u) => { const g = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + g.hp, atk: u.atk + g.atk, gains: levels ? levels.gains(u.id) : [] }; });
-  fight = new Fight({ ...slice, party: P, enemies: pk.dogs.map((d) => d.data), tell: `Greymaw. ${pk.counter}`, finds: '', form: 'file', passage: false, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind) }, makeRng(pk.dogs.length * 104729 + Math.floor(tNow * 1000)));
+  const P = slice.party.filter((u) => present(u.id)).map((u) => { const g = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + g.hp, atk: u.atk + g.atk, gains: levels ? levels.gains(u.id) : [] }; });
+  fight = new Fight({ ...slice, party: P, joint: P.length === 3 ? slice.joint : null, enemies: pk.dogs.map((d) => d.data), tell: `Greymaw. ${pk.counter}`, finds: '', form: 'file', passage: false, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind) }, makeRng(pk.dogs.length * 104729 + Math.floor(tNow * 1000)));
   fight.pack = pk; state.log = []; say(`Greymaw. ${pk.counter}`); if (talk) talk.call('start', { who: 'rafe', every: 0 }); drawOrders();
 }
 function drawOrders() {
   const box = $('orders'); box.replaceChildren(); if (!fight || fight.over || !fight.waiting) return;
   const u = fight.unit(fight.waiting), h = document.createElement('p'); h.textContent = `${u.name}: ${u.hp} of ${u.max}`; box.append(h);
-  for (const o of fight.options(fight.waiting)) { if (o.why || !o.targets.length || o.form) continue; const b = document.createElement('button'); b.type = 'button'; b.textContent = o.name; b.title = o.says || ''; b.onclick = () => order(o.id, o.targets[0]); box.append(b); }
+  for (const o of fight.options(fight.waiting)) { if (o.why || !o.targets.length || (o.form && !fight.den)) continue; const b = document.createElement('button'); b.type = 'button'; b.textContent = o.name; b.title = o.says || ''; b.onclick = () => order(o.id, o.targets[0]); box.append(b); }
 }
 function order(act, target) { if (!fight || !fight.waiting) return; fight.act(fight.waiting, act, target); take(); drawOrders(); }
 function take() {
-  for (const e of fight.events.splice(0)) { let line = null;
-    if (e.t === 'attack') { const a = figOf(e.from), b = figOf(e.to); if (a && b) { a.face = Math.sign(b.pos.x - a.pos.x) || a.face; a.play('attack', 0.55); if (e.hit) setTimeout(() => b.play('hurt', 0.5), 220); }
+  for (const e of fight.events.splice(0)) { let line = null; if (fight.den && talk) voiceFor(talk, fight, e);
+    if (e.t === 'say' && /splits/.test(e.text || '') && den.orks[e.id]) den.orks[e.id].setKind('ork-bare');
+    if (e.t === 'attack') { const a = figOf(e.from), b = figOf(e.to); if (a && b) { a.face = Math.sign(b.pos.x - a.pos.x) || a.face; a.play('attack', 0.55); if (e.hit) setTimeout(() => { if (!(b.anim && b.anim.name === 'fall')) b.play('hurt', 0.5); }, 220); }
       line = `${fight.unit(e.from).name}, ${e.name}, at ${fight.unit(e.to).name}: ${e.total} against ${e.ac}, ${e.hit ? 'a hit for ' + e.dmg : 'a miss'}.`;
-      if (talk && fight.unit(e.to).side === 'party' && e.hit) talk.call(fight.unit(e.to).hp < fight.unit(e.to).max / 2 ? 'badly_hurt' : 'hit_taken', { who: e.to, every: 6 }); }
-    else if (e.t === 'down') { const f = figOf(e.id); if (f) f.play('fall', 0.9, true); line = `${fight.unit(e.id).name} is down.`; if (talk) talk.call(fight.unit(e.id).side === 'party' ? 'ally_down' : 'enemy_down', { every: 2, ...(fight.unit(e.id).side === 'party' ? { not: e.id } : {}) }); }
+      if (talk && !fight.den && fight.unit(e.to).side === 'party' && e.hit) talk.call(fight.unit(e.to).hp < fight.unit(e.to).max / 2 ? 'badly_hurt' : 'hit_taken', { who: e.to, every: 6 }); }
+    else if (e.t === 'down') { const f = figOf(e.id); if (f) f.play('fall', 0.9, true); line = `${fight.unit(e.id).name} is down.`; if (talk && !fight.den) talk.call(fight.unit(e.id).side === 'party' ? 'ally_down' : 'enemy_down', { every: 2, ...(fight.unit(e.id).side === 'party' ? { not: e.id } : {}) }); }
     else if (e.t === 'flee') { line = e.text; for (const d of fight.pack.dogs) if (d.data.id === e.id) { d.fled = true; const f = d.fig, ax = f.pos.x - party[0].pos.x || 1, az = f.pos.z - party[0].pos.z; const L = Math.hypot(ax, az) || 1; f.to = new THREE.Vector3(f.pos.x + ax / L * 40, 0, f.pos.z + az / L * 40); f.ready = false; } }
+    else if (e.t === 'end' && fight.den) { mode = 'walk'; $('orders').replaceChildren(); line = e.result === 'won' ? 'The gap is open.' : 'The company is down.'; denEnd(e); state.fights = (state.fights || 0) + 1; state.lastResult = e.result; setTimeout(() => { fight = null; }, 0); }
     else if (e.t === 'end') { mode = 'walk'; $('orders').replaceChildren(); for (const f of party) f.ready = false; const pk = fight.pack; pk.spent = true;
       for (const d of pk.dogs) if (fight.unit(d.data.id).down && !d.fled) d.down = true;
       if (e.result === 'won') { const got = levels ? levels.award(levels.worth(pk.dogs.map((d) => d.data.challenge)), fight.party.map((u) => u.id)) : null;
@@ -366,7 +525,8 @@ function take() {
 }
 function fightStep(dt) {
   if (mode !== 'fight' || !fight) return; const was = fight.waiting; fight.tick(dt); take(); if (fight && fight.waiting !== was) drawOrders();
-  for (const d of fight ? fight.pack.dogs : []) d.fig.update(dt, 3.4);
+  if (fight && fight.den) { denLayout(); for (const f of Object.values(den.orks)) f.update(dt, 2.6); }
+  else for (const d of fight ? fight.pack.dogs : []) d.fig.update(dt, 3.4);
 }
 
 function step(dt) {
@@ -375,30 +535,39 @@ function step(dt) {
   if (keys.arrowleft || keys.a) dx -= 1; if (keys.arrowright || keys.d) dx += 1; if (keys.arrowup || keys.w) dz -= 1; if (keys.arrowdown || keys.s) dz += 1;
   if (mode === 'fight') { dx = dz = 0; lead.to = null; }
   if (dx || dz) { route = null; const L = Math.hypot(dx, dz), nx = lead.pos.x + dx / L * 0.8, nz = lead.pos.z + dz / L * 0.8; if (canGo(nx, nz)) lead.to = new THREE.Vector3(nx, 0, nz); else if (canGo(nx, lead.pos.z)) lead.to = new THREE.Vector3(nx, 0, lead.pos.z); else if (canGo(lead.pos.x, nz)) lead.to = new THREE.Vector3(lead.pos.x, 0, nz); else lead.to = null; }
-  if (route && !lead.to && mode === 'walk') { const p = route.pts[route.i++]; if (p) lead.to = new THREE.Vector3(p[0], 0, p[1]); else { state.routeDone = route.id; route = null; } }
+  if (route && !lead.to && mode === 'walk') { while (route.pts[route.i] && route.i < route.pts.length - 1 && clearance(route.pts[route.i][0], route.pts[route.i][1]) < 0.3) route.i++;      // a route point under a wall is passed over
+    const p = route.pts[route.i++]; if (p) lead.to = new THREE.Vector3(p[0], 0, p[1]); else { state.routeDone = route.id; route = null; } }
   const w = nearWay(lead.pos.x, lead.pos.z), on = w.d <= (w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2) + 0.4;
   const foot = weatherLook(dt), deep = height(lead.pos.x, lead.pos.z) < WATER_Y - 0.05; state.wading = deep;
   const sp = 2.3 * (deep ? WADE_PACE : on ? 1 : OFF_ROAD) * (keys.shift || state.run ? (deep ? 1 : RUN) : 1) * foot; state.onWay = on ? w.kind : null;
   const before = lead.dist; lead.update(dt, sp); state.walked += lead.dist - before;
-  if (lead.to && !canGo(lead.pos.x + Math.sign(lead.to.x - lead.pos.x) * 0.4, lead.pos.z + Math.sign(lead.to.z - lead.pos.z) * 0.4) && !route) { lead.to = null; if (tNow - (state.deepSaid || -99) > 12) { state.deepSaid = tNow; say('Too deep. The mere takes a walker here: go round, or find where it shallows.'); } }
+  if (lead.to && height(lead.pos.x + Math.sign(lead.to.x - lead.pos.x) * 0.4, lead.pos.z + Math.sign(lead.to.z - lead.pos.z) * 0.4) <= WATER_Y - WADE && !route) { lead.to = null; if (tNow - (state.deepSaid || -99) > 12) { state.deepSaid = tNow; say('Too deep. The mere takes a walker here: go round, or find where it shallows.'); } }
   // the others walk where the lead walked, so they come through a door the way the lead did
   if (!trail.length || Math.hypot(trail[trail.length - 1][0] - lead.pos.x, trail[trail.length - 1][1] - lead.pos.z) > 0.25) { trail.push([lead.pos.x, lead.pos.z]); if (trail.length > 60) trail.shift(); }
-  for (let i = 1; i < party.length; i++) { const b = party[i], k = trail.length - 1 - 5 * i; if (k >= 0) { const [tx, tz] = trail[k]; if (Math.hypot(tx - b.pos.x, tz - b.pos.z) > 0.3) b.to = new THREE.Vector3(tx, 0, tz); } else if (party[i - 1].pos.distanceTo(b.pos) > 1.35) b.to = party[i - 1].pos.clone().add(new THREE.Vector3(-party[i - 1].face * 1.1, 0, 0)); b.update(dt, sp * 1.08); }
-  // rooms: inside a building the book follows the room, the roof lifts away and the near walls drop to the sill
-  { const rm = roomAt(lead.pos.x, lead.pos.z), id = rm ? rm.id : null; if (id !== state.room) { state.room = id; const sh = rm && rm.b.rooms[id]; if (sh) say(`${sh.name}. ${sh.smell[0].toUpperCase()}${sh.smell.slice(1)}.`); }
-    for (const b of houses) { const inside = !!(rm && rm.b === b && rm.inside); if (inside !== b.inside) { b.inside = inside; if (b.roof) b.roof.visible = !inside; for (const c of b.cut) { c.o.scale.y = inside ? 1.0 / c.h : 1; c.o.position.y = inside ? c.y1 + 0.5 : c.y1 + c.h / 2; } }
-      if (b.hearth) { const near = Math.hypot(lead.pos.x - b.at[0], lead.pos.z - b.at[1]); b.hearth.intensity = inside ? 30 + Math.sin(tNow * 7) * 2.5 + Math.sin(tNow * 17) * 1.5 : 0; if (b.flame) { b.flame.scale.set(1, 0.85 + Math.sin(tNow * 11) * 0.15, 1); } }
+  for (let i = 1; i < party.length; i++) { const b = party[i]; if (b.away) { if (b.tied) b.update(dt, 0); continue; } const k = trail.length - 1 - 5 * i; if (k >= 0) { const [tx, tz] = trail[k]; if (Math.hypot(tx - b.pos.x, tz - b.pos.z) > 0.3) b.to = new THREE.Vector3(tx, 0, tz); } else if (party[i - 1].pos.distanceTo(b.pos) > 1.35) b.to = party[i - 1].pos.clone().add(new THREE.Vector3(-party[i - 1].face * 1.1, 0, 0)); b.update(dt, sp * 1.08); }
+  // rooms: inside a building the book follows the room; the roof lifts away, the floors above are hidden and the
+  // near walls drop to the sill
+  { const rm = roomAt(lead.pos.x, lead.pos.z), id = rm ? rm.id : null; if (id !== state.room) { state.room = id; const sh = rm && rm.b.rooms[id]; if (sh) say(`${sh.name}. ${sh.smell ? sh.smell[0].toUpperCase() + sh.smell.slice(1) + '.' : sh.light || ''}`); }
+    for (const b of houses) { const inside = !!(rm && rm.b === b && rm.inside), key = inside + ':' + b.cur;
+      const hidesParty = !inside && Math.abs(lead.pos.x - b.at[0]) < b.half[0] + 2.5 && lead.pos.z < b.at[1] + b.half[1] && lead.pos.z > b.at[1] - b.half[1] - 5 && (b.floors * b.floor_h > 4.5 || lead.pos.z < b.at[1] - b.half[1] + 1.2);
+      const view = inside ? 'in' : hidesParty ? 'cut' : 'out', key2 = view + ':' + b.cur;
+      if (key2 !== b.shown) { b.shown = key2; if (b.roofMesh) b.roofMesh.visible = view === 'out'; b.layers.forEach((L, k) => { L.visible = view === 'out' || (view === 'in' ? k <= b.cur : k === 0);
+        for (const c of b.cut[k]) { const low = (view === 'in' && k === b.cur && c.near) || (view === 'cut' && k === 0); if (c.high) { c.o.visible = !low; continue; } c.o.scale.y = low ? 0.5 / c.h : 1; c.o.position.y = low ? c.y1 + 0.25 : c.y1 + c.h / 2; } }); }
+      for (const q of b.lights) { q.l.intensity = inside || Math.hypot(lead.pos.x - b.at[0], lead.pos.z - b.at[1]) < 14 ? q.base + Math.sin(tNow * 7 + q.base) * 2.5 + Math.sin(tNow * 17) * 1.5 : 0; q.fire.scale.set(1, 0.85 + Math.sin(tNow * 11 + q.base) * 0.15, 1); }
       for (const q of b.people || []) q.fig.update(dt); }
-    state.indoors = !!(rm && rm.inside); }
+    state.indoors = !!(rm && rm.inside && (rm.b.roof || rm.b.cur < rm.b.floors - 1)); state.floor = rm && rm.inside ? rm.b.cur : 0; }
   // the nearest place: its name comes up on approach, and the book follows it
   let best = null, bd = 1e9; for (const p of state.places) { const d = Math.hypot(p.x - lead.pos.x, p.z - lead.pos.z); p.d = d; if (d < bd) { bd = d; best = p; } }
   if (best && bd < 45 && state.near !== best) { state.near = best; say(best.name); }
   for (const p of state.places) if (p.d < 70) for (const q of p.people) q.fig.update(dt);
-  hunt(dt); fightStep(dt);
+  hunt(dt); fightStep(dt); storyStep(dt);
+  if (den.at) { if (mode === 'walk') for (const f of Object.values(den.orks)) f.update(dt);
+    if (mode === 'walk' && !den.spent && slice && Math.abs(lead.pos.z - den.at[1]) < 9 && lead.pos.x > den.at[0] - 13.5 && lead.pos.x < den.at[0] + 8) startDen(); }
   for (const pk of packs) if (pk.spent) for (const d of pk.dogs) { if (d.fled && !d.gone) { d.fig.update(dt, 5); if (d.fig.pos.distanceTo(party[0].pos) > 35) d.gone = true; } else if (d.down) d.fig.update(dt); }
   camAt.lerp(new THREE.Vector3(lead.pos.x + 2.5 * lead.face, 0, lead.pos.z * 1), Math.min(1, dt * 2.2));
-  camera.position.set(camAt.x, 10.2, camAt.z + 14.5); camera.lookAt(camAt.x, 1.0, camAt.z - 0.6);
-  { const e = party[2]; lamp.position.set(e.pos.x + 0.6, e.pos.y + 2.1, e.pos.z + 1.6); lamp.intensity = 13 + Math.sin(tNow * 9) * 0.8 + Math.sin(tNow * 23) * 0.5; }
+  camY += ((lead.pos.y > 1 ? lead.pos.y : 0) - camY) * Math.min(1, dt * 4);
+  camera.position.set(camAt.x, 10.2 + camY, camAt.z + 14.5); camera.lookAt(camAt.x, 1.0 + camY, camAt.z - 0.6);
+  { const e = party[2]; lamp.position.set(e.pos.x + 0.6, e.pos.y + 2.1, e.pos.z + 1.6); lamp.intensity = e.away ? 0 : 13 + Math.sin(tNow * 9) * 0.8 + Math.sin(tNow * 23) * 0.5; moths.visible = moths.visible && !e.away; }
   { const a = moths.geometry.attributes.position, e = party[2]; for (let i = 0; i < 14; i++) { const ph = tNow * (1.3 + i * 0.17) + i * 2.4, rr = 0.35 + 0.3 * Math.sin(tNow * 0.7 + i); a.setXYZ(i, e.pos.x + 0.5 + Math.cos(ph) * rr, e.pos.y + 1.5 + Math.sin(ph * 1.7 + i) * 0.35, e.pos.z + 0.4 + Math.sin(ph) * rr); } a.needsUpdate = true; }
   if (talk) { talk.walk(dt, lead.dist !== talk.seen && !(wx && (wx.quiet || wx.deaf)), state.onWay ? (state.near && state.near.d < 45 ? 'near' : 'road') : 'off'); talk.seen = lead.dist; talk.frame(dt); }
   ash.uniforms.t.value = tNow; ash.uniforms.c.value.copy(camAt);
@@ -409,12 +578,12 @@ function step(dt) {
 }
 function resize() { const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(1, 1280 / w); const W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); frame.size(W, H); }
 addEventListener('resize', resize);
-addEventListener('keydown', (e) => { keys[e.key.toLowerCase()] = true; });
+addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (FKEYS[k] && mode === 'walk' && state.ready) { form = FKEYS[k]; say(`${FORMS[form].name}. ${FORMS[form].says}`); } if (!keys[k] && (k === 'e' || k === 'q') && state.ready && mode === 'walk') climb(k === 'e' ? 1 : -1); keys[k] = true; });
 addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { step, party, state, height, dry, nearWay, houses: () => houses, roomAt, canGo, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { step, party, state, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; } };
@@ -428,8 +597,10 @@ window.__region = { step, party, state, height, dry, nearWay, houses: () => hous
   [rules, slice, levels] = await Promise.all([loadRules(), loadSlice(), loadLevels()]); setHunters(z); window.__region.levels = levels;
   const wd = await loadWeather();
   if (wd) { const q = new URLSearchParams(location.search); wx = new Weather(wd, makeRng(1203), q.get('wx')); wx.on.change = (w) => say(w.banner); wx.on.cue = (w) => say(w.cue); window.__region.weather = wx; say(wd.weathers[wx.id].banner); }
+  zoneBook = z.book;
   const lines = await loadTalk();
   if (lines) { const st = document.createElement('style'); st.textContent = TALK_CSS; document.head.append(st); const v3 = new THREE.Vector3(), ix = { rafe: 0, merrick: 1, edda: 2 };
-    talk = new Talk({ lines, layer: document.body, rng: makeRng(91), project: (id) => { const f = party[ix[id]]; if (!f) return null; const r = canvas.getBoundingClientRect(); v3.copy(f.pos); v3.y += 2.45; v3.project(camera); return { x: r.left + (v3.x + 1) / 2 * r.width, y: r.top + (1 - v3.y) / 2 * r.height }; } }); window.__region.talk = talk; }
+    talk = new Talk({ lines, layer: document.body, rng: makeRng(91), present, names: { rafe: 'Rafe', merrick: 'Merrick', edda: ['Edda', 'lamp'] }, project: (id) => { const f = party[ix[id]]; if (!f) return null; const r = canvas.getBoundingClientRect(); v3.copy(f.pos); v3.y += 2.45; v3.project(camera); return { x: r.left + (v3.x + 1) / 2 * r.width, y: r.top + (1 - v3.y) / 2 * r.height }; } }); window.__region.talk = talk; }
+  if (location.search.includes('story')) startStory();
   book = await openBook({ zone, part: 'winter', rng: makeRng(4242), mod: 2, say, where: () => state.room || (state.near ? state.near.id : R.places[0].id), canSearch: () => !!state.room || (!!state.near && state.near.d < 12) });
 })();

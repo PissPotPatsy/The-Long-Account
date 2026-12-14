@@ -28,43 +28,75 @@ for (const p of places) { let best = 1e9; for (const r of routes) for (let i = 1
 //  - a door is 1.9 m high; the roof rises 1.4 m to a ridge along the longer side;
 //  - an inner wall is timber unless it bounds an area whose key calls it stone; if the fabric says the partitions
 //    burned, a timber wall stands only as a line of char on the floor.
-const BUILD = [{ plan: 'watchhouse', level: 1, place: 'z3-11' }];
+const BUILD = [
+  { plan: 'watchhouse', level: 1, place: 'z3-11', room: 'watchhouse-5', yard: 'watchhouse-3', roof: true },
+  // the toll house: the road runs through it, between two gates. Placed astride the road with its street on the road's
+  // line. The gates are drawn 1 m wide, but the sheet's caption says carts passed under the arch and its street is 3 m,
+  // so the arches are the street's width and 2.8 m high (new).
+  { plan: 'causeway', level: 2, place: 'z3-36', room: 'causeway-7', astride: true, roof: true, door_h: 2.8, gateToStreet: true },
+  // the Causeway tower, one room to a floor, drawn side by side: four floors of the same square, 3.4 m each (new). No
+  // roof (the fabric: "the roof is gone"). The door is stopped with stone; the way in is the culvert's arch on the fen
+  // side, half under water, drawn here as a low arch in the north wall at the stair's head (where, is new). The iron
+  // door of the salt store is drawn without walls round the store; they are added on the store's edges (new).
+  { plan: 'causeway', level: 1, place: 'z3-24', room: 'causeway-3', yard: 'causeway-2', roof: false, floorH: 3.4, floors: [[4, 8], [33, 8], [62, 8], [91, 8]], size: [24, 24],
+    stair: [7.6, 11.6], waterGate: { at: [22, 8], w: 2.5, h: 3.2, room: 'causeway-4' },
+    addWalls: [{ floor: 1, pts: [[36, 22], [46, 22], [46, 30], [36, 30], [36, 22]], w: 1.6 }],
+    names: ['Ground floor: the guardroom', 'First floor: the armoury and the salt store', 'Second floor: the muster room', 'The top: the bell-loft beam'] },
+  // Saint Ebbe's: one long stone box with the vestry and its oil store at the east end. The line between them and the
+  // nave is not drawn, only the vestry's door in it; the wall is added along it (new).
+  { plan: 'corpseway', level: 1, place: 'z3-33', room: 'corpseway-6', roof: true, addWalls: [{ floor: 0, pts: [[42, 12], [42, 24]], w: 1.6 }] },
+];
 const WIDTH = { road: 5.0, track: 1.8 };
 const nearestWay = (p) => { let best = null; for (const r of routes) { if (r.kind === 'listen') continue; for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i], dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1, t = Math.max(0, Math.min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L)), q = [a[0] + t * dx, a[1] + t * dy], d = Math.hypot(p[0] - q[0], p[1] - q[1]); if (!best || d < best.d) best = { d, q, kind: r.kind, route: r.id }; } } return best; };
 const buildings = [];
 for (const B of BUILD) {
   const P = window.PLANS.find((x) => x.id === B.plan), L = P.levels[B.level], place = places.find((x) => x.id === B.place);
   const sq = /1 square = ([\d.]+) m/.exec(L.note || ''); const u = L.unit || (sq ? +sq[1] / (L.gridStep || 1) : 1);
-  const outer = L.walls[0].pts, bx = outer.map((q) => q[0]), by = outer.map((q) => q[1]);
-  const c0 = [(Math.min(...bx) + Math.max(...bx)) / 2, (Math.min(...by) + Math.max(...by)) / 2], M = (q) => [+((q[0] - c0[0]) * u).toFixed(3), +((q[1] - c0[1]) * u).toFixed(3)];
+  const fl = B.floors || [[0, 0]], f0 = fl[0];
+  // the footprint: the first floor's box (a floored sheet), else the first wall drawn
+  const box = B.floors ? [f0[0], f0[1], f0[0] + B.size[0], f0[1] + B.size[1]] : (() => { const o = L.walls[0].pts, xs = o.map((q) => q[0]), ys = o.map((q) => q[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; })();
+  const c0 = [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];
+  // which floor a drawn point belongs to, and that point brought onto the first floor's square
+  const floorOf = (q) => { if (!B.floors) return 0; let k = 0; for (let i = 0; i < fl.length; i++) if (q[0] >= fl[i][0] - 0.01 && q[0] <= fl[i][0] + B.size[0] + 0.01) k = i; return k; };
+  const M = (q, k) => { k = k === undefined ? floorOf(q) : k; const o = [fl[k][0] - f0[0], fl[k][1] - f0[1]]; return [+((q[0] - o[0] - c0[0]) * u).toFixed(3), +((q[1] - o[1] - c0[1]) * u).toFixed(3)]; };
   const fab = P.fabric || {}, built = fab['How it is built'] || '', wallH = +((/([\d.]+) m walls/.exec(built) || [0, 3])[1]), burned = /partitions? (were |was )?burned/i.test(built);
   const keyOf = (z) => P.key.find((k) => k.z === z) || {};
+  const halfX = (box[2] - box[0]) * u / 2, halfZ = (box[3] - box[1]) * u / 2;
+  const onBox = (a, b) => [a, b].every((q) => Math.abs(Math.abs(q[0]) - halfX) < 0.02 || Math.abs(Math.abs(q[1]) - halfZ) < 0.02) && (Math.abs(a[0] - b[0]) < 0.02 || Math.abs(a[1] - b[1]) < 0.02) && ((Math.abs(a[0] - b[0]) < 0.02 && Math.abs(Math.abs(a[0]) - halfX) < 0.02) || (Math.abs(a[1] - b[1]) < 0.02 && Math.abs(Math.abs(a[1]) - halfZ) < 0.02));
   const stoneAreas = (L.areas || []).filter((a) => a.z && a.r && /\bstone\b/i.test((keyOf(a.z).look || '') + ' ' + (keyOf(a.z).d || ''))).map((a) => a.r);
   const onEdge = (a, b, r) => { const [x, y, w, h] = r, inX = (v) => v >= x - 0.01 && v <= x + w + 0.01, inY = (v) => v >= y - 0.01 && v <= y + h + 0.01;
     if (Math.abs(a[1] - b[1]) < 0.01) return (Math.abs(a[1] - y) < 0.01 || Math.abs(a[1] - y - h) < 0.01) && inX(a[0]) && inX(b[0]);
     if (Math.abs(a[0] - b[0]) < 0.01) return (Math.abs(a[0] - x) < 0.01 || Math.abs(a[0] - x - w) < 0.01) && inY(a[1]) && inY(b[1]); return false; };
-  const doors = L.doors.map((d) => { const along = d.o === 'v' ? 'z' : 'x'; return { at: M(d.at), along, w: +(d.w * u).toFixed(3), kind: d.k, outer: false }; });
+  const street = (L.areas || []).find((a) => a.k === 'street' && a.r);
+  const doors = (L.doors || []).map((d) => { const k = floorOf(d.at), along = d.o === 'v' ? 'z' : 'x'; let w = d.w * u; if (B.gateToStreet && d.k === 'gate' && street) w = street.r[3] * u; return { at: M(d.at, k), floor: k, along, w: +w.toFixed(3), kind: d.k || 'open', outer: false }; });
+  if (B.waterGate) doors.push({ at: M(B.waterGate.at, 0), floor: 0, along: 'x', w: +(B.waterGate.w * u).toFixed(3), h: +(B.waterGate.h * u * 0.4 / 0.4 * 0.4).toFixed(3), kind: 'water', outer: false, room: B.waterGate.room });
   const segs = [];
-  L.walls.forEach((wl, wi) => { for (let i = 1; i < wl.pts.length; i++) { const a = wl.pts[i - 1], b = wl.pts[i];
-    const outerWall = wi === 0, stone = outerWall || stoneAreas.some((r) => onEdge(a, b, r));
-    segs.push({ a: M(a), b: M(b), thick: +Math.min(0.9, Math.max(0.2, (wl.w || 2) * u * 0.5)).toFixed(3), h: wallH, outer: outerWall, stands: stone || !burned, stuff: stone ? 'stone' : 'timber' }); } });
-  // a door on a wall's line marks that wall; an outer door is the way in
-  for (const d of doors) for (const g of segs) { const [a, b] = [g.a, g.b]; const vert = Math.abs(a[0] - b[0]) < 0.01; if ((d.along === 'z') !== vert) continue;
+  const addSeg = (a, b, k, wpx, stone, outerHint) => { const A = M(a, k), Bq = M(b, k), outer = onBox(A, Bq); segs.push({ a: A, b: Bq, floor: k, thick: +Math.min(0.9, Math.max(0.2, (wpx || 2) * u * 0.5)).toFixed(3), h: B.floorH || wallH, outer, stands: outer || stone || !burned, stuff: outer || stone ? 'stone' : 'timber' }); };
+  L.walls.forEach((wl) => { for (let i = 1; i < wl.pts.length; i++) { const a = wl.pts[i - 1], b = wl.pts[i], k = floorOf(a); addSeg(a, b, k, wl.w, stoneAreas.some((r) => onEdge(a, b, r))); } });
+  for (const aw of B.addWalls || []) for (let i = 1; i < aw.pts.length; i++) { addSeg(aw.pts[i - 1], aw.pts[i], aw.floor, aw.w, true); segs[segs.length - 1].added = true; }      // in the floor's own sheet coordinates
+  // a door on a wall's line marks that wall; an outer door is a way in
+  for (const d of doors) for (const g of segs) { if (g.floor !== d.floor) continue; const [a, b] = [g.a, g.b]; const vert = Math.abs(a[0] - b[0]) < 0.01; if ((d.along === 'z') !== vert) continue;
     const on = vert ? Math.abs(d.at[0] - a[0]) < 0.05 && d.at[1] >= Math.min(a[1], b[1]) && d.at[1] <= Math.max(a[1], b[1]) : Math.abs(d.at[1] - a[1]) < 0.05 && d.at[0] >= Math.min(a[0], b[0]) && d.at[0] <= Math.max(a[0], b[0]);
-    if (on) { (g.doors = g.doors || []).push(d); if (g.outer) d.outer = true; } }
-  const main = doors.find((d) => d.outer && d.kind === 'door') || doors.find((d) => d.outer);
-  const halfX = (Math.max(...bx) - Math.min(...bx)) * u / 2, halfZ = (Math.max(...by) - Math.min(...by)) * u / 2;
-  const nOut = main.along === 'z' ? [Math.sign(main.at[0]) || -1, 0] : [0, Math.sign(main.at[1]) || 1];
-  const way = nearestWay(place.at), clear = (WIDTH[way.kind] || 2) / 2 + 3;
-  const doorWorld = [way.q[0] - nOut[0] * clear, way.q[1] - nOut[1] * clear], at = [+(doorWorld[0] - main.at[0]).toFixed(2), +(doorWorld[1] - main.at[1]).toFixed(2)];
-  const area = (a) => a.r ? { rect: [M([a.r[0], a.r[1]]), M([a.r[0] + a.r[2], a.r[1] + a.r[3]])] } : a.c ? { circle: [...M([a.c[0], a.c[1]]), +(a.c[2] * u).toFixed(2)] } : a.p ? { poly: a.p.map(M) } : {};
-  buildings.push({ plan: P.id, name: P.name, level: L.name, place: place.id, at, half: [halfX, halfZ], unit: u, wall_h: wallH, door_h: 1.9, partitions_burned: burned,
-    main_door: main, faces: way.route, walls: segs.map(({ a, b, thick, h, stands, stuff, outer }) => ({ a, b, thick, h, stands, stuff, outer })), doors,
-    areas: (L.areas || []).map((a) => ({ z: a.z || null, room: a.z ? P.id + '-' + a.z : null, k: a.k, name: a.n || (a.z ? keyOf(a.z).n : null), ...area(a) })),
-    marks: (L.marks || []).map((m) => ({ t: m.t, label: m.label || null, s: m.s || 1, ...(m.at ? { at: M(m.at) } : {}), ...(m.r ? { rect: [M([m.r[0], m.r[1]]), M([m.r[0] + m.r[2], m.r[1] + m.r[3]])] } : {}) })),
-    text: (L.text || []).map((t) => ({ at: M(t.at), s: t.s })),
+    if (on && g.outer) d.outer = true; }
+  // where it stands
+  let at, mode, way = nearestWay(place.at);
+  if (B.astride && street) {             // the street's middle on the way's line
+    const sc = M([street.r[0] + street.r[2] / 2, street.r[1] + street.r[3] / 2], 0); at = [+(way.q[0] - sc[0]).toFixed(2), +(way.q[1] - sc[1]).toFixed(2)]; mode = 'astride its ' + way.kind; }
+  else if (way.d > 40) { at = [place.at[0], place.at[1]]; mode = 'at its own cell, ' + Math.round(way.d) + ' m from any way'; }
+  else { const main = doors.find((d) => d.outer && d.kind === 'door') || doors.find((d) => d.outer && d.floor === 0) || doors.find((d) => d.outer);
+    const nOut = main.along === 'z' ? [Math.sign(main.at[0]) || -1, 0] : [0, Math.sign(main.at[1]) || 1], clear = (WIDTH[way.kind] || 2) / 2 + 3;
+    const dw = [way.q[0] - nOut[0] * clear, way.q[1] - nOut[1] * clear]; at = [+(dw[0] - main.at[0]).toFixed(2), +(dw[1] - main.at[1]).toFixed(2)]; mode = 'its ' + main.kind + ' facing the ' + way.kind + ', 3 m clear'; }
+  const area = (a, k) => a.r ? { rect: [M([a.r[0], a.r[1]], k), M([a.r[0] + a.r[2], a.r[1] + a.r[3]], k)] } : a.c ? { circle: [...M([a.c[0], a.c[1]], k), +(a.c[2] * u).toFixed(2)] } : a.p ? { poly: a.p.map((q) => M(q, k)) } : {};
+  const ptFloor = (q) => floorOf(q);
+  buildings.push({ plan: P.id, name: P.name, level: L.name, place: place.id, at, placed: mode, half: [halfX, halfZ], unit: u, wall_h: wallH, door_h: B.door_h || 1.9, roof: B.roof !== false, partitions_burned: burned,
+    floors: fl.length, floor_h: B.floorH || wallH, floor_names: B.names || null, stair: B.stair ? M(B.stair, 0) : null, room: B.room, yard: B.yard || null, astride: !!B.astride,
+    main_door: doors.find((d) => d.outer && d.kind === 'door') || null, faces: way.route,
+    walls: segs, doors,
+    areas: (L.areas || []).map((a) => { const q = a.r ? [a.r[0], a.r[1]] : a.c ? a.c : a.p ? a.p[0] : [0, 0], k = ptFloor(q); return { z: a.z || null, floor: k, room: a.z ? P.id + '-' + a.z : null, k: a.k, name: a.n || (a.z ? keyOf(a.z).n : null), ...area(a, k) }; }),
+    marks: (L.marks || []).map((m) => { const q = m.at || (m.r ? [m.r[0], m.r[1]] : [0, 0]), k = ptFloor(q); return { t: m.t, floor: k, label: m.label || null, s: m.s || 1, ...(m.at ? { at: M(m.at, k) } : {}), ...(m.r ? { rect: [M([m.r[0], m.r[1]], k), M([m.r[0] + m.r[2], m.r[1] + m.r[3]], k)] } : {}) }; }),
+    text: (L.text || []).map((t) => ({ at: M(t.at), floor: ptFloor(t.at), s: t.s })),
     fabric: { materials: fab.Materials || '', built, inside: fab.Inside || '', outside: fab.Outside || '', colours: fab.Colours || '' },
-    new_here: 'Where it stands, wall thickness, door and roof height, and which inner walls are timber are set by rule (see tools/gen_region.js) and are new.' });
+    new_here: 'Set by rule (tools/gen_region.js) and new: where it stands, wall thickness, door and roof height, floor height, which inner walls are timber, walls added where a sheet draws a door but not its wall, and the tower\'s water gate.' });
 }
 const xs = [...places.map(p => p.at[0]), ...routes.flatMap(r => r.pts.map(p => p[0]))], ys = [...places.map(p => p.at[1]), ...routes.flatMap(r => r.pts.map(p => p[1]))];
 const out = { made: 'tools/gen_region.js', zone, name: plan.name, scale: 'metres; one sheet unit is 16 m; a place stands at its own cell', ground: lv.ground,
@@ -73,5 +105,5 @@ const out = { made: 'tools/gen_region.js', zone, name: plan.name, scale: 'metres
 fs.mkdirSync(path.join(R, 'data/regions'), { recursive: true });
 fs.writeFileSync(path.join(R, 'data/regions', zone + '.json'), JSON.stringify(out));
 const k = {}; for (const r of routes) k[r.kind] = (k[r.kind] || 0) + r.length;
-for (const b of buildings) console.log('building', b.plan, 'at', JSON.stringify(b.at), 'walls', b.walls.length, 'standing', b.walls.filter((w) => w.stands).length, 'doors', b.doors.length, 'marks', b.marks.length, 'main door', JSON.stringify(b.main_door));
+for (const b of buildings) console.log('building', b.plan, b.place, 'at', JSON.stringify(b.at), '(' + b.placed + ')', 'half', JSON.stringify(b.half), 'floors', b.floors, 'walls', b.walls.length, 'outer', b.walls.filter((w) => w.outer).length, 'standing', b.walls.filter((w) => w.stands).length, 'doors', b.doors.map((d) => d.kind + (d.outer ? '*' : '') + '@' + d.floor).join(' '), 'marks', b.marks.length);
 console.log('region', zone, 'places', places.length, 'routes', routes.length, JSON.stringify(k), 'bounds', JSON.stringify(out.bounds), 'places more than 60 m from any route:', places.filter(p => p.off_route > 60).map(p => p.id + ':' + p.off_route).join(' ') || 'none');
