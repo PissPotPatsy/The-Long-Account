@@ -366,30 +366,38 @@ function climb(dir) { const lead = party[0], hs = houseAt(lead.pos.x, lead.pos.z
 // the squall or the Calm, and there they are not drawn (new). How: testers, they circle and close on the slowest; a
 // fire or a wall at the party's back holds them off; they will not cross deep water; most packs break off if one is
 // badly hurt (all the lore's, bestiary.md).
-const DRAWN = { greymaw: /greymaw/i }, OUT = { greymaw: ['ashfall', 'miasma', 'hoarfrost'] };
+const DRAWN = { greymaw: /greymaw/i, goblin: /goblin/i }, OUT = { greymaw: ['ashfall', 'miasma', 'hoarfrost'], goblin: ['ashfall'] };      // the bestiary's weather table: Greymaw on the roads in ashfall, close in by smell in miasma, hunt by moon in hoarfrost; goblins hunt by ash-light and go to ground in sleet
+const SEEN = { greymaw: 'Greymaw. They pace you, out past the light.', goblin: 'Goblins. They keep out of reach and wait for a turned back.' };
 const packs = []; let rules = null, slice = null, levels = null, fight = null, mode = 'walk', litFires = [];
 function setHunters(zoneData) {
-  const kind = rules && [...rules.kinds.values()].find((k) => k.name === 'Greymaw'); if (!kind) return;
-  const m = /\+(\d+), (\d+)d(\d+)(?:\s*([+-])\s*(\d+))?/.exec(kind.block.attacks), dmg = [+m[2], +m[3], (m[4] === '-' ? -1 : 1) * (+m[5] || 0)];
+  const kinds = { greymaw: rules && [...rules.kinds.values()].find((k) => k.name === 'Greymaw'), goblin: rules && [...rules.kinds.values()].find((k) => k.name === 'Goblin') };
   let id = 0;
-  for (const p of R.places) { const sh = zoneData.sheets.get(p.id); if (!sh) continue; const h = (sh.hunts || []).find((x) => DRAWN.greymaw.test(x.what || '') && !/^nothing/i.test(x.what || '')); if (!h) continue;
-    const n = /\bpack\b/i.test(h.what) ? 4 : 2, rnd = makeRng(p.n * 7919 + 3), dogs = [];
-    let home = null; for (let a = 0; a < 60 && !home; a++) { const ang = rnd() * 6.283, r = 10 + rnd() * 10, x = p.at[0] + Math.cos(ang) * r, z = p.at[1] + Math.sin(ang) * r; if (height(x, z) > WATER_Y + 0.25 && !blocked(x, z) && nearWay(x, z).d > 3) home = [x, z]; }
+  // every sheet that says what hunts there: a zone place at its own position; a room at the place its plan stands for
+  const where = (sh) => { if (sh.cell) return { at: sh.cell, n: sh.n || 1, id: sh.id }; const b = houses.find((h) => h.rooms && h.rooms[sh.id]); if (b) return { at: b.at, n: 7, id: b.place, b }; let p = R.places.find((q) => q.into && q.into.to === sh.id); if (!p && sh.plan) { const one = R.places.filter((q) => q.into && q.into.plan === sh.plan); if (one.length === 1) p = one[0]; } return p ? { at: p.at, n: p.n, id: p.id } : null; };      // or the one place its plan stands for      // a room: its own building, else the place whose way leads into it
+  for (const sh of zoneData.sheets.values()) for (const [kname, re] of Object.entries(DRAWN)) {
+    const h = (sh.hunts || []).find((x) => re.test(x.what || '') && !/^nothing/i.test(x.what || '') && !/salt is broken/i.test(x.note || '')); if (!h || !kinds[kname]) continue;
+    const w = where(sh); if (!w || packs.some((q) => q.place === w.id && q.kind === kname)) continue;
+    const kind = kinds[kname], m = /\+(\d+), (\d+)d(\d+)(?:\s*([+-])\s*(\d+))?/.exec(kind.block.attacks), dmg = kname === 'goblin' ? [1, 4, 2] : [+m[2], +m[3], (m[4] === '-' ? -1 : 1) * (+m[5] || 0)];
+    const n = /\bswarm\b/i.test(h.what) ? 5 : /\bpack\b/i.test(h.what) ? 4 : 2, rnd = makeRng(w.n * 7919 + 3 + (kname === 'goblin' ? 17 : 0)), dogs = [];
+    let home = null;
+    if (w.b) home = [w.b.at[0], w.b.at[1] + w.b.half[1] + 2.5];      // a nest inside a building: they come out by its wall
+    for (let a = 0; a < 60 && !home; a++) { const ang = rnd() * 6.283, r = 10 + rnd() * 10, x = w.at[0] + Math.cos(ang) * r, z = w.at[1] + Math.sin(ang) * r; if (height(x, z) > WATER_Y + 0.25 && !blocked(x, z) && nearWay(x, z).d > 3) home = [x, z]; }
     if (!home) continue;
-    for (let i = 0; i < n; i++) { const f = new Fig('greymaw', home[0] + Math.cos(i * 2.2) * 1.6, home[1] + Math.sin(i * 2.2) * 1.2, i % 2 ? 1 : -1); f.speed = 3.0; f.update(0);
-      dogs.push({ fig: f, data: { id: 'g' + id++, name: 'Greymaw', kind: 'beast', kindName: 'Greymaw', size: kind.size, hp: kind.block.hit_points, ac: kind.block.armour_class, dex: kind.block.abilities.dex, atk: +m[1], dmg, chop: dmg, blow: 'Bite', breaks: true, challenge: kind.block.challenge }, gone: false }); }
-    packs.push({ place: p.id, what: h.what, when: h.when || '', home, dogs, counter: kind.counter, state: 'rest', t: 0, spent: false }); }
-  state.packs = packs.length; state.dogs = packs.reduce((n, q) => n + q.dogs.length, 0);
+    for (let i = 0; i < n; i++) { const f = new Fig(kname, home[0] + Math.cos(i * 2.2) * 1.6, home[1] + Math.sin(i * 2.2) * 1.2, i % 2 ? 1 : -1); f.speed = kname === 'goblin' ? 3.4 : 3.0; f.update(0);
+      const data = kname === 'goblin' ? { ...goblinData('h' + id++) } : { id: 'g' + id++, name: 'Greymaw', kind: 'beast', kindName: 'Greymaw', size: kind.size, hp: kind.block.hit_points, ac: kind.block.armour_class, dex: kind.block.abilities.dex, atk: +m[1], dmg, chop: dmg, blow: 'Bite', breaks: true, challenge: kind.block.challenge };
+      dogs.push({ fig: f, data, gone: false }); }
+    packs.push({ place: w.id, kind: kname, kindName: kind.name, what: h.what, when: h.when || '', home, dogs, counter: kind.counter, state: 'rest', t: 0, spent: false }); }
+  state.packs = packs.length; state.dogs = packs.reduce((n, q) => n + q.dogs.length, 0); state.packKinds = packs.map((q) => q.kind + '@' + q.place);
 }
 function hunt(dt) {
-  const lead = party[0], out = !wx || OUT.greymaw.includes(wx.id), held = state.indoors || litFires.some((f) => Math.hypot(f[0] - lead.pos.x, f[1] - lead.pos.z) < 5);
-  for (const pk of packs) { const live = pk.dogs.filter((d) => !d.gone);
+  const lead = party[0], outFor = (k) => !wx || OUT[k || 'greymaw'].includes(wx.id), held = state.indoors || litFires.some((f) => Math.hypot(f[0] - lead.pos.x, f[1] - lead.pos.z) < 5);
+  for (const pk of packs) { const live = pk.dogs.filter((d) => !d.gone), out = outFor(pk.kind);
     if (story.run && story.run.pk && pk !== story.run.pk && !pk.spent) { for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = false; continue; }      // while a beat runs, its pack is the pack
     for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = (out || d.down || pk.beat) && !d.gone;
     if (pk.spent || (!out && !pk.beat) || mode !== 'walk') { for (const d of live) if (!d.down) d.fig.update(dt); continue; }
     const dist = pk.beat ? 0 : Math.hypot(pk.home[0] - lead.pos.x, pk.home[1] - lead.pos.z); pk.t += dt;
     if (dist > 34 && pk.state !== 'rest' && !pk.beat) pk.state = 'rest';
-    else if (dist <= 34 && pk.state === 'rest' && !pk.beat) { pk.state = 'circle'; pk.t = 0; if (talk && !(wx && wx.deaf)) talk.call('flank_seen', { who: 'edda', every: 30 }); say('Greymaw. They pace you, out past the light.'); }
+    else if (dist <= 34 && pk.state === 'rest' && !pk.beat) { pk.state = 'circle'; pk.t = 0; say(SEEN[pk.kind || 'greymaw']); }
     live.forEach((d, i) => { const f = d.fig; let tx, tz;
       if (pk.state === 'rest') { tx = pk.home[0] + Math.cos(i * 2.2) * 1.6; tz = pk.home[1] + Math.sin(i * 2.2) * 1.2; f.ready = false; }
       else { const ang = pk.t * 0.35 + i * (6.283 / live.length), close = pk.state === 'close' && !held, rad = close ? 2.4 : held ? 10 : 11 - Math.min(5, pk.t * 0.4); tx = lead.pos.x + Math.cos(ang) * rad; tz = lead.pos.z + Math.sin(ang) * rad * 0.8; f.ready = true; }
@@ -447,7 +455,7 @@ const NAMES = { rafe: 'Rafe', merrick: 'Merrick', edda: 'Edda' }, IX = { rafe: 0
 // them. A beat is staged only when everything it needs is drawn. Story state (which beats are done, who walks) is
 // kept in the browser where it can be. region.html?story starts or carries on the winter; without it the country is
 // open to walk with all three (the test country).
-const STORY_KEY = 'long-account-story-1', STAGED = { W1: stageW1 };        // W0 waits on the tower as it was the night it fell; W2 and W3 on the goblin being drawn
+const STORY_KEY = 'long-account-story-1', STAGED = { W1: stageW1, W2: stageW2 };        // W0 waits on the tower as it was the night it fell; W2 and W3 on the goblin being drawn
 const story = { on: false, done: [], wounds: [], beat: null, run: null };
 function present(id) { if (!story.on) return true; return storyParty().includes(id); }
 function storyParty() { const next = (zoneBook && zoneBook.road || []).find((r) => r.part === 'winter' && !story.done.includes(r.id)); const p = next && next.party ? next.party.toLowerCase() : 'rafe, merrick, edda'; return ['rafe', 'merrick', 'edda'].filter((id) => p.includes(id)); }
@@ -462,6 +470,7 @@ function startStory() {
 }
 // who walks: the beat's party; one who is not yet with them is where their sheet puts them (Edda at the hall post)
 function arrangeParty() { const ids = storyParty(); party.forEach((f, i) => { const id = ['rafe', 'merrick', 'edda'][i], on = ids.includes(id); f.away = !on; f.mesh.visible = f.shadow.visible = on;
+  if (on) f.tied = false;
   if (!on && id === 'edda') { const b = houses.find((h) => h.plan === 'watchhouse'), post = b && b.marks.find((m) => m.t === 'col' && m.at[0] > 0); if (post) { f.pos.set(b.at[0] + post.at[0] - 0.45, 0, b.at[1] + post.at[1] + 0.1); f.face = 1; f.mesh.visible = f.shadow.visible = true; f.tied = true; f.update(0); } } }); }
 // W1, the Outside Fire (the book; novel chapter 1; the warning book's first entry): a Greymaw pack paces Rafe and
 // Merrick across the south wet to the fire. The pack is six (the warning book: "Nine, or six counted twice"). They
@@ -481,23 +490,78 @@ function stageW1(beat) {
   story.run = { id: 'W1', pk, fire: [fx, fz], d0: Math.hypot(start[0] - fx, start[1] - fz), bitten: false, t: 0 };
   say(`${beat.title}. The south wet, at dusk; the Watchhouse fire somewhere north.`);
 }
+
+// the next beat, when one is done
+function nextBeat() { if (story.run && !story.done.includes(story.run.id)) return; story.beat = null; story.run = null; const beats = (zoneBook.road || []).filter((r) => r.part === 'winter');
+  for (const b of beats) { if (story.done.includes(b.id)) continue; if (STAGED[b.id]) { if (story.run && story.run.id === b.id) return; story.beat = b; arrangeParty(); STAGED[b.id](b); return; } arrangeParty(); say(`The winter goes on. ${b.title} is not staged yet.`); return; } }
+// W2, In the passage, thrust (the book; novel chapter 2; the warning book's second entry): goblins hold the house.
+// "Two goblins left in the house, we think. One in the yard by the door, one at the hall end of the passage. They
+// wait for a turned back." While the house is held, its people are at the Outside Fire (the Watchhouse people file).
+// Rafe and Merrick take the yard one, then the passage one, in the passage (the passage rule); the cost is a shiv
+// through Rafe's left forearm; Edda is cut free from the hall post and says the lore's own words; the drain is found,
+// not shut; the house is retaken and its people come back in. Where each goblin stands is the warning book's; the
+// fights' own numbers are the rules'. How the people stand round the fire is by rule (new).
+function goblinData(id) { const k = rules && [...rules.kinds.values()].find((q) => q.name === 'Goblin'); return { id, name: 'Goblin', kind: 'beast', kindName: 'Goblin', size: k.size, hp: k.block.hit_points, ac: k.block.armour_class, dex: k.block.abilities.dex, atk: 4, dmg: [1, 4, 2], chop: [1, 4, 2], blow: 'Jab', challenge: k.block.challenge, counter: k.counter }; }      // "it bites and jabs with stolen scrap for 1d4+2" (the kind's block, what differs)
+function stageW2(beat) {
+  const b = houses.find((h) => h.plan === 'watchhouse'), fire = state.places.find((p) => p.id === 'z3-10'); if (!b || !fire) return;
+  // the house is held: its people wait at the fire
+  b.people.forEach((q, i) => { q.home = q.fig.pos.clone(); const a = i * 0.9 + 3.6; q.fig.pos.set(fire.x + Math.cos(a) * 3.4, 0, fire.z - 1.4 + Math.sin(a) * 2.2); q.fig.face = Math.cos(a) > 0 ? -1 : 1; q.fig.update(0); });
+  const d = b.main_door, yardG = new Fig('goblin', b.at[0] + d.at[0] - 1.6, b.at[1] + d.at[1] + 1.2, -1), passG = new Fig('goblin', b.at[0] - 0.9, b.at[1] + d.at[1], -1);
+  for (const f of [yardG, passG]) { f.speed = 3.0; f.update(0); }
+  story.run = { id: 'W2', b, step: 'yard', gobs: [{ fig: yardG, data: goblinData('gy'), where: 'yard' }, { fig: passG, data: goblinData('gp'), where: 'passage' }] };
+  say(`${beat.title}. The house is held. Its people are at the Outside Fire.`);
+}
+function beatFight(g, passage) {
+  mode = 'fight'; for (const f of party) { f.to = null; f.ready = true; } g.fig.ready = true;
+  const P = slice.party.filter((u) => present(u.id)).map((u) => { const gr = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + gr.hp, atk: u.atk + gr.atk, gains: levels ? levels.gains(u.id) : [] }; });
+  fight = new Fight({ ...slice, party: P, joint: P.length === 3 ? slice.joint : null, enemies: [g.data], tell: `Goblin. ${g.data.counter}`, finds: '', form: 'file', passage: !!passage, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind) }, makeRng(Math.floor(tNow * 1000) + 3));
+  fight.beatFight = g; const lead = party[0]; fight.hold = [lead.pos.x, lead.pos.z]; fight.dir = Math.sign(g.fig.pos.x - lead.pos.x) || 1;
+  state.log = []; say('They wait for a turned back and go for a hand or an ankle.'); if (talk) talk.call('start', { who: 'rafe', tag: passage ? 'passage' : undefined, every: 0 }); drawOrders();
+}
+function beatLayout(dt) {
+  if (!fight || !fight.beatFight) return; const g = fight.beatFight, [fx, fz] = fight.hold, dir = fight.dir, alive = fight.party.filter((u) => !u.down);
+  alive.forEach((u, i) => { party[IX[u.id]].to = new THREE.Vector3(fx - dir * i * 1.3, 0, fz + (i % 2 ? 0.15 : -0.1)); });
+  if (!fight.unit(g.data.id).down) g.fig.to = new THREE.Vector3(fx + dir * 1.25, 0, fz); g.fig.update(dt, 3.0);
+}
+function beatEnd(e) {
+  const run = story.run, g = fight.beatFight; for (const f of party) f.ready = false; g.fig.ready = false;
+  if (e.result !== 'won') { card('<h1>The house keeps them</h1><p>The goblins hold the Watchhouse.</p>', 'Back to the Outside Fire', () => { const fire = state.places.find((p) => p.id === 'z3-10'); party.forEach((f) => { if (!f.away) { f.pos.set(fire.x + 3, 0, fire.z + 3); f.anim = null; } }); trail.length = 0; for (const q of run.gobs) { if (!q.done) { q.fig.anim = null; } } camAt.set(fire.x, 0, fire.z); }); return; }
+  g.done = true; g.fig.play('fall', 0.9, true);
+  if (g.where === 'yard') { run.step = 'passage'; say('The one in the yard is down. One more, at the hall end of the passage.'); }
+  else { run.step = 'post'; story.wounds.push({ who: 'rafe', where: 'left forearm', beat: 'W2' }); saveStory(); say('A shiv through Rafe\'s left forearm.'); if (talk) talk.call('hit_taken', { who: 'rafe', every: 0 }); }
+}
+function w2Step(dt) {
+  const run = story.run; if (!run || run.id !== 'W2') return; for (const q of run.gobs) if (!(mode === 'fight' && fight && fight.beatFight === q)) q.fig.update(dt);
+  if (mode !== 'walk') return; const lead = party[0], b = run.b;
+  if (run.step === 'yard') { const g = run.gobs[0]; g.fig.ready = true; g.fig.face = Math.sign(lead.pos.x - g.fig.pos.x) || 1; if (lead.pos.distanceTo(g.fig.pos) < 4.5) beatFight(g, false); }
+  else if (run.step === 'passage') { const g = run.gobs[1]; if (state.room === b.plan + '-4' && lead.pos.distanceTo(g.fig.pos) < 3.2) beatFight(g, true); }
+  else if (run.step === 'post') { const e = party[IX.edda]; if (lead.pos.distanceTo(e.pos) < 2.2) {
+      run.step = 'done'; e.tied = false; if (talk) talk.bubble('edda', 'I owe you. Lead on; I\'ll keep your back.', 4); else say('"I owe you. Lead on; I\'ll keep your back."');
+      setTimeout(() => say('The drain under the hearth: found, not shut.'), 3200);
+      for (const q of b.people) if (q.home) { q.fig.pos.copy(q.home); q.fig.update(0); }      // the house is retaken: its people come back in
+      for (const q of run.gobs) { q.fig.mesh.visible = q.fig.shadow.visible = false; }
+      story.done.push('W2'); saveStory(); state.beatDone = 'W2'; story.nextAt = tNow + 6; } }
+}
+
 function storyStep(dt) {
+  if (story.nextAt && tNow >= story.nextAt) { story.nextAt = 0; nextBeat(); }      // the next beat, in the game's own time
+  w2Step(dt);
   const run = story.run; if (!run || run.id !== 'W1' || mode !== 'walk') return; const lead = party[0], pk = run.pk; run.t += dt;
   const d = Math.hypot(lead.pos.x - run.fire[0], lead.pos.z - run.fire[1]);
   if (run.t > 5 && !run.seen) { run.seen = true; say('Greymaw. One comes in low with its tail down. It is not tame.'); setTimeout(() => say('Do not whistle. Keep moving to the fire.'), 3800); }
   if (!run.bitten && d < run.d0 * 0.55) { run.bitten = true; const dog = pk.dogs[0].fig, m = party[IX.merrick]; dog.to = m.pos.clone(); dog.play('attack', 0.55); setTimeout(() => { m.play('hurt', 0.5); say('It takes Merrick by the left forearm, and lets go, and is gone.'); if (talk) talk.call('hit_taken', { who: 'merrick', every: 0 }); }, 400); story.wounds.push({ who: 'merrick', where: 'left forearm', beat: 'W1' }); saveStory(); }
   if (d < 6 && !run.arrived) { run.arrived = true; pk.spent = true; pk.state = 'rest'; for (const g of pk.dogs) { const f = g.fig, ax = f.pos.x - run.fire[0], az = f.pos.z - run.fire[1], L = Math.hypot(ax, az) || 1; f.to = new THREE.Vector3(run.fire[0] + ax / L * 30, 0, run.fire[1] + az / L * 30); }
-    say('They will not come into the firelight.'); setTimeout(() => say('The Outside Fire. Lew Ashby keeps three paces from it: the coughers\' rule.'), 3500); story.done.push('W1'); story.run = null; saveStory(); state.beatDone = 'W1'; }
+    say('They will not come into the firelight.'); setTimeout(() => say('The Outside Fire. Lew Ashby keeps three paces from it: the coughers\' rule.'), 3500); story.done.push('W1'); story.run = null; saveStory(); state.beatDone = 'W1'; story.nextAt = tNow + 7; }
 }
 
-function figOf(id) { if (IX[id] !== undefined) return party[IX[id]]; if (den.orks[id]) return den.orks[id]; for (const pk of packs) for (const d of pk.dogs) if (d.data.id === id) return d.fig; return null; }
+function figOf(id) { if (IX[id] !== undefined) return party[IX[id]]; if (den.orks[id]) return den.orks[id]; if (fight && fight.beatFight && fight.beatFight.data.id === id) return fight.beatFight.fig; for (const pk of packs) for (const d of pk.dogs) if (d.data.id === id) return d.fig; return null; }
 function startFight(pk) {
   mode = 'fight'; state.fightAt = pk.place; const lead = party[0];
   for (const f of party) { f.to = null; f.ready = true; }
   pk.dogs.forEach((d, i) => { const f = d.fig, side = f.pos.x >= lead.pos.x ? 1 : -1; f.to = new THREE.Vector3(lead.pos.x + side * (2.2 + (i % 2) * 0.9), 0, lead.pos.z + (i - 1.5) * 0.7); f.ready = true; });
   const P = slice.party.filter((u) => present(u.id)).map((u) => { const g = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + g.hp, atk: u.atk + g.atk, gains: levels ? levels.gains(u.id) : [] }; });
-  fight = new Fight({ ...slice, party: P, joint: P.length === 3 ? slice.joint : null, enemies: pk.dogs.map((d) => d.data), tell: `Greymaw. ${pk.counter}`, finds: '', form: 'file', passage: false, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind) }, makeRng(pk.dogs.length * 104729 + Math.floor(tNow * 1000)));
-  fight.pack = pk; state.log = []; say(`Greymaw. ${pk.counter}`); if (talk) talk.call('start', { who: 'rafe', every: 0 }); drawOrders();
+  fight = new Fight({ ...slice, party: P, joint: P.length === 3 ? slice.joint : null, enemies: pk.dogs.map((d) => d.data), tell: `${pk.kindName || 'Greymaw'}. ${pk.counter}`, finds: '', form: 'file', passage: false, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind) }, makeRng(pk.dogs.length * 104729 + Math.floor(tNow * 1000)));
+  fight.pack = pk; state.log = []; say(`${pk.kindName || 'Greymaw'}. ${pk.counter}`); if (talk) talk.call('start', { who: 'rafe', every: 0 }); drawOrders();
 }
 function drawOrders() {
   const box = $('orders'); box.replaceChildren(); if (!fight || fight.over || !fight.waiting) return;
@@ -506,13 +570,14 @@ function drawOrders() {
 }
 function order(act, target) { if (!fight || !fight.waiting) return; fight.act(fight.waiting, act, target); take(); drawOrders(); }
 function take() {
-  for (const e of fight.events.splice(0)) { let line = null; if (fight.den && talk) voiceFor(talk, fight, e);
+  for (const e of fight.events.splice(0)) { let line = null; if ((fight.den || fight.beatFight) && talk) voiceFor(talk, fight, e);
     if (e.t === 'say' && /splits/.test(e.text || '') && den.orks[e.id]) den.orks[e.id].setKind('ork-bare');
     if (e.t === 'attack') { const a = figOf(e.from), b = figOf(e.to); if (a && b) { a.face = Math.sign(b.pos.x - a.pos.x) || a.face; a.play('attack', 0.55); if (e.hit) setTimeout(() => { if (!(b.anim && b.anim.name === 'fall')) b.play('hurt', 0.5); }, 220); }
       line = `${fight.unit(e.from).name}, ${e.name}, at ${fight.unit(e.to).name}: ${e.total} against ${e.ac}, ${e.hit ? 'a hit for ' + e.dmg : 'a miss'}.`;
-      if (talk && !fight.den && fight.unit(e.to).side === 'party' && e.hit) talk.call(fight.unit(e.to).hp < fight.unit(e.to).max / 2 ? 'badly_hurt' : 'hit_taken', { who: e.to, every: 6 }); }
-    else if (e.t === 'down') { const f = figOf(e.id); if (f) f.play('fall', 0.9, true); line = `${fight.unit(e.id).name} is down.`; if (talk && !fight.den) talk.call(fight.unit(e.id).side === 'party' ? 'ally_down' : 'enemy_down', { every: 2, ...(fight.unit(e.id).side === 'party' ? { not: e.id } : {}) }); }
+      if (talk && !fight.den && !fight.beatFight && fight.unit(e.to).side === 'party' && e.hit) talk.call(fight.unit(e.to).hp < fight.unit(e.to).max / 2 ? 'badly_hurt' : 'hit_taken', { who: e.to, every: 6 }); }
+    else if (e.t === 'down') { const f = figOf(e.id); if (f) f.play('fall', 0.9, true); line = `${fight.unit(e.id).name} is down.`; if (talk && !fight.den && !fight.beatFight) talk.call(fight.unit(e.id).side === 'party' ? 'ally_down' : 'enemy_down', { every: 2, ...(fight.unit(e.id).side === 'party' ? { not: e.id } : {}) }); }
     else if (e.t === 'flee') { line = e.text; for (const d of fight.pack.dogs) if (d.data.id === e.id) { d.fled = true; const f = d.fig, ax = f.pos.x - party[0].pos.x || 1, az = f.pos.z - party[0].pos.z; const L = Math.hypot(ax, az) || 1; f.to = new THREE.Vector3(f.pos.x + ax / L * 40, 0, f.pos.z + az / L * 40); f.ready = false; } }
+    else if (e.t === 'end' && fight.beatFight) { mode = 'walk'; $('orders').replaceChildren(); line = e.result === 'won' ? 'It is over.' : 'The company is down.'; beatEnd(e); state.fights = (state.fights || 0) + 1; state.lastResult = e.result; setTimeout(() => { fight = null; }, 0); }
     else if (e.t === 'end' && fight.den) { mode = 'walk'; $('orders').replaceChildren(); line = e.result === 'won' ? 'The gap is open.' : 'The company is down.'; denEnd(e); state.fights = (state.fights || 0) + 1; state.lastResult = e.result; setTimeout(() => { fight = null; }, 0); }
     else if (e.t === 'end') { mode = 'walk'; $('orders').replaceChildren(); for (const f of party) f.ready = false; const pk = fight.pack; pk.spent = true;
       for (const d of pk.dogs) if (fight.unit(d.data.id).down && !d.fled) d.down = true;
@@ -525,7 +590,8 @@ function take() {
 }
 function fightStep(dt) {
   if (mode !== 'fight' || !fight) return; const was = fight.waiting; fight.tick(dt); take(); if (fight && fight.waiting !== was) drawOrders();
-  if (fight && fight.den) { denLayout(); for (const f of Object.values(den.orks)) f.update(dt, 2.6); }
+  if (fight && fight.beatFight) beatLayout(dt);
+  else if (fight && fight.den) { denLayout(); for (const f of Object.values(den.orks)) f.update(dt, 2.6); }
   else for (const d of fight ? fight.pack.dogs : []) d.fig.update(dt, 3.4);
 }
 
@@ -583,7 +649,7 @@ addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { step, party, state, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { step, party, state, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; } };
