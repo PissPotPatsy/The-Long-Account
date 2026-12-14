@@ -456,4 +456,19 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   country. The Pixel Engine key was tried once on the service's free balance check and refused ("Invalid or
   inactive API key"); it is not stored anywhere. The numbers check (creature and gear rows against the SRD 5.1) is
   put behind M1.
+- 2026-12-14, fifty-second sitting (04:05, the owner: "proceed"): **M1 part one: Z3 is one walkable country.**
+  `tools/gen_region.js` writes `data/regions/z3.json` from the zone sheet: 17 routes (2,469 m of road, 4,838 m of
+  track) and 67 places in one frame in metres (one sheet unit is 16 m; a place stands at its own cell; 66 of 67
+  places are within 60 m of a drawn route, z3-65 is 70 m off). `game/region.html` and `game/js/region.js` draw it at
+  true scale with no cut: roads paved on a bank, tracks as worn earth, the ground falling away from the ways into
+  mere with reed on the wet margins, each place's props and people at its position, its name coming up on approach,
+  the book following the nearest place, Edda's lamp, walking, running and pressing to go. **Walked by script: all 16
+  roads and tracks end to end, none stuck; the Causeway road is 1,908 m, about 14 minutes at a walk and 5 at a run.**
+  Stills looked at: the Bell Road's foot, the hard standing, a Watch cairn, Withy Bottom, Moss Hythe, the band's
+  boat, two points on the Causeway. Against the definition of done: done, one scene, every route walkable, every
+  place at its position. NOT done: the plans' buildings and rooms (a door frame marks them), the hunters (left out
+  until drawn), the road beats, ground variety beyond one mud tile tinted, the old Causeway scene's wall and fight
+  folded in, frame time (the headless figure of 2 ms is not a true measure), sound. New and by rule, since the sheet
+  draws only routes and places: where the water lies, the reed, the pace off the ways (55 in 100), the run (2.6
+  times). The "listen" line on the sheet is not drawn. Next: M1 part two.
 
