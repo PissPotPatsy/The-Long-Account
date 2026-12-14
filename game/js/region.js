@@ -1282,11 +1282,12 @@ function standPeople() {
   for (const P of pending) { const { p, s, x, z, anchors, people, land } = P;
     const list = [...(s.who || []).map((w) => ({ ...w, room: p.id })), ...(land ? Object.entries(land.rooms).flatMap(([room, sh]) => (sh.who || []).map((w) => ({ ...w, room }))) : [])];
     const pref = (w) => /always/.test(w.when) ? 0 : /\bday\b/.test(w.when) ? 1 : 2; list.sort((a, b) => pref(a) - pref(b));
+    const nm0 = (w) => w.who.split(/,| who | with /)[0].trim(), inRoom = new Set(list.filter((w) => w.room !== p.id).map(nm0)); for (let i = list.length - 1; i >= 0; i--) if (list[i].room === p.id && inRoom.has(nm0(list[i]))) list.splice(i, 1);      // one a plan's own room puts somewhere stands there, not where the zone sheet's line for the whole place would
     const seen = new Set();
     for (const w of list) { if (!w.when) continue;      // a sheet line naming a thing, not a person
       if (/^if\b/i.test(w.when)) { skipped.push(w.who + ' (' + w.when + ')'); continue; }      // one there only if something is so (Brida Coyle, if she is still working her rope) is not stood until the game plays it (new)
       if (PART === 'winter' && /summer/.test(w.when) && !/winter/.test(w.when)) { skipped.push(w.who + ' (summer)'); continue; }
-      const name = w.who.split(/,| who | with /)[0].trim(), crowd = /^the\b|'s (people|cutters|band)|\b(folk|coughers|cutters|drovers|travellers|people|band)\b/i.test(name) && !/^the (Doleman|hut|stack)\b$/i.test(name);
+      const name = w.who.split(/,| who | with /)[0].trim().replace(/^(her|his|their) (sons|daughters|children) /, ''), crowd = /^the\b|'s (people|cutters|band)|\b(folk|coughers|cutters|drovers|travellers|people|band)\b/i.test(name) && !/^the (Doleman|hut|stack)\b$/i.test(name);
       if (/^Edda\b/.test(name) || seen.has(name) || (!crowd && [...held].some((h) => name === h || name.startsWith(h + ' ')))) continue; seen.add(name);      // one the house holds is not stood again, whatever the line goes on to say of him
       const where = (w.where || '').toLowerCase(); let at = null, r = 1.8;
       for (const [re, keys, rr] of WHERE_AT) if (re.test(where)) { for (const k of keys) { const q = land && land.spots[k] ? [land.at[0] + land.spots[k][0], land.at[1] + land.spots[k][1]] : anchors[k]; if (q) { at = q; r = rr || 1.8; break; } } if (at) break; }
@@ -1295,7 +1296,7 @@ function standPeople() {
       const n = /one at a time/.test(w.who) ? 1 : crowd ? 3 : / and /.test(name) ? 2 : 1, names = / and /.test(name) && !crowd ? name.split(/ and /) : Array(n).fill(name);
       names.forEach((nm, i) => { let h = 0; for (const c of nm + i) h = (h * 31 + c.charCodeAt(0)) >>> 0; const band = /Doleman|band/i.test(w.who);
         for (let tr = 0; tr < 10; tr++) { const a = i * 2.2 + tr * 0.7 + p.n * 0.37, fx = at[0] + Math.cos(a) * r * (1 + tr * 0.12), fz = at[1] + Math.sin(a) * r * (r > 2.4 ? 1 : 0.75) * (1 + tr * 0.12); if (!dry(fx, fz) || blocked(fx, fz)) continue;
-          const f = new Fig(band ? 'folk-e' : 'folk-' + 'abcd'[h % 4], fx, fz, fx < at[0] ? 1 : -1); f.speed = 0; if (/child/i.test(nm)) f.small = 0.72; f.update(0); people.push({ fig: f, name: nm, who: w.who, where: w.where }); stood++; break; } });
+          const f = new Fig(band ? 'folk-e' : 'folk-' + 'abcd'[h % 4], fx, fz, fx < at[0] ? 1 : -1); f.speed = 0; if (/child/i.test(nm)) f.small = 0.72; f.update(0); people.push({ fig: f, name: nm, who: w.who, where: w.where }); stood++; (state.peopleAt = state.peopleAt || []).push([nm, Math.round(fx), Math.round(fz)]); break; } });
       if (!crowd) held.add(name); } }
   state.people = { stood, skipped };
 }
@@ -1661,7 +1662,7 @@ function setHunters(zoneData) {
       dogs.push({ fig: f, data, gone: false }); }
     packs.push({ place: w.id, kind: kname, kindName: kind.name, what: h.what, when: h.when || '', home, dogs, counter: kind.counter, state: 'rest', t: 0, spent: false }); }
   state.packs = packs.length; state.dogs = packs.reduce((n, q) => n + q.dogs.length, 0); state.packKinds = packs.map((q) => q.kind + '@' + q.place);
-  setTrolls(zoneData); setCrawler();
+  setTrolls(zoneData); setCrawler(); setOrks(zoneData);
 }
 // ---- the Blind Quarry-Troll (lore/bestiary.md). One to a country plan whose sheets name it, on the ground its sheets
 // give (at rest on its shelf). It hunts by sound alone: a walk carries 6 m, a run 14 m (the Godot build's reaches); the
@@ -1710,6 +1711,43 @@ function crawlerStep(dt) {
   if (C.state === 'fight' && C.spent && !C.dogs[0].down && !C.dogs[0].fled) { C.state = 'home'; C.t = 0; }      // it won: it goes home with what it has
   if (C.state === 'gone') f.mesh.visible = f.shadow.visible = false;
 }
+// ---- orks in the Bell Road's country (lore/bestiary.md, Orks). A road-pack comes south on the Bell Road in silence
+// "this winter" (the zone sheet's hunting ground): prints all one way, nothing heard before it. Its sheet's counsel is
+// the counter: get off the road and above it. On the road, or off it but not above it, the pack finds the company by
+// smell (keen) and fights. It moves under the cinder-squall and in every weather but the Dead Calm, when orks go
+// utterly silent: then it halts where it is. Another pack dens in Saint Vey's Fold's rear range, behind its packed
+// doors, and lets nothing in. Their numbers are the Causeway's orks (the SRD Orc footing in kinds.json). New and by
+// rule: a road-pack of four (three cleavers and a shield), a walking pace of 1.3 m/s, the stretch of road it walks (from
+// the hunting ground's mark to the road's south end, then again), 12 m of smell, "above" as 8 m off the way and half a metre up.
+const orkPacks = [];
+function setOrks(zoneData) {
+  if (!slice || !R || R.zone !== 'z2') return; const base = slice.enemies, ork = rules && [...rules.kinds.values()].find((k) => k.name === 'Ork'), mk = (i, j) => ({ ...base[j], id: 'ok' + orkPacks.length + '-' + i, challenge: ork ? ork.block.challenge : '1/2' });
+  for (const sh of zoneData.sheets.values()) { const h = (sh.hunts || []).find((x) => /\bork pack/i.test(x.what || '')); if (!h) continue;
+    const road = /coming south/i.test(h.what), dogs = [];
+    if (road && sh.cell) { const rt = R.routes.filter((r) => r.kind === 'road').map((r) => { let b = 1e9, bi = 0; r.pts.forEach((q, i) => { const d = Math.hypot(q[0] - sh.cell[0], q[1] - sh.cell[1]); if (d < b) { b = d; bi = i; } }); return { r, b, bi }; }).sort((a, b) => a.b - b.b)[0]; if (!rt) continue;
+      const path = rt.r.pts.slice(rt.bi); if (path[path.length - 1][1] < path[0][1]) path.reverse(); if (path.length < 2) continue;
+      for (let i = 0; i < 4; i++) { const f = new Fig(i === 3 ? 'ork-shield' : 'ork-cleaver', path[0][0] + (i % 2) * 1.2 - 0.6, path[0][1] - Math.floor(i / 2) * 1.6, 1); f.speed = 1.3; f.update(0); dogs.push({ fig: f, data: mk(i, i === 3 ? 2 : 0), gone: false }); }
+      orkPacks.push({ place: sh.id, kind: 'ork', kindName: 'Orks', road: true, path, k: 0, u: 0, dogs, counter: 'Get off the road and above it.', state: 'walk', spent: false, told: false }); }
+    else { const w = (() => { for (const L of lands) { const ar = L.areas.find((q) => q.room === sh.id); if (ar) { const c = areaMid(ar); return [L.at[0] + c[0], L.at[1] + c[1]]; } } return sh.cell || null; })(); if (!w) continue;
+      for (let i = 0; i < 3; i++) { const f = new Fig(i === 2 ? 'ork-shield' : 'ork-cleaver', w[0] + (i - 1) * 1.6, w[1] + (i % 2) * 1.4, i % 2 ? 1 : -1); f.speed = 1.3; f.update(0); dogs.push({ fig: f, data: mk(i, i === 2 ? 2 : 0), gone: false }); }
+      orkPacks.push({ place: sh.id, kind: 'ork', kindName: 'Orks', den: true, home: w, dogs, counter: 'They hold their den in silence.', state: 'den', spent: false }); } }
+  state.orkPacks = orkPacks.map((q) => (q.road ? 'road@' : 'den@') + q.place);
+}
+function orkStep(dt) {
+  const lead = party[0];
+  for (const pk of orkPacks) { const live = pk.dogs.filter((d) => !d.gone); for (const d of pk.dogs) d.fig.mesh.visible = d.fig.shadow.visible = !d.gone && !(story.run && !pk.beat);
+    if (pk.spent || mode !== 'walk' || story.run) { for (const d of live) if (!d.down) d.fig.update(dt); continue; }
+    if (pk.den) { for (const d of live) { d.fig.ready = false; d.fig.update(dt); } if (Math.hypot(pk.home[0] - lead.pos.x, pk.home[1] - lead.pos.z) < 4) { pk.state = 'fight'; startFight(pk); } continue; }
+    const calm = wx && wx.id === 'calm', P = pk.path;
+    if (!calm) { pk.u += 1.3 * dt; while (pk.k < P.length - 1) { const L = Math.hypot(P[pk.k + 1][0] - P[pk.k][0], P[pk.k + 1][1] - P[pk.k][1]); if (pk.u < L) break; pk.u -= L; pk.k++; } if (pk.k >= P.length - 1) { pk.k = 0; pk.u = 0; for (const d of live) d.fig.pos.set(P[0][0], 0, P[0][1]); } }
+    const a = P[pk.k], b = P[Math.min(P.length - 1, pk.k + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, t = Math.min(1, pk.u / L), hx = a[0] + (b[0] - a[0]) * t, hz = a[1] + (b[1] - a[1]) * t, ux = (b[0] - a[0]) / L, uz = (b[1] - a[1]) / L;
+    live.forEach((d, i) => { const back = Math.floor(i / 2) * 1.6, side = (i % 2) * 1.2 - 0.6, tx = hx - ux * back - uz * side, tz = hz - uz * back + ux * side; d.fig.to = new THREE.Vector3(tx, 0, tz); d.fig.ready = !calm; d.fig.update(dt, calm ? 0 : 1.6); });
+    const near = Math.hypot(hx - lead.pos.x, hz - lead.pos.z), nw = nearWay(lead.pos.x, lead.pos.z), above = nw.d > 8 && height(lead.pos.x, lead.pos.z) > height(hx, hz) + 0.5;
+    state.orkHead = [Math.round(hx), Math.round(hz), Math.round(near)];
+    if (!pk.told && near < 60) { pk.told = true; say('Silence where there should be birds. Prints in the road, all one way.'); }
+    if (near < 12 && !above) { pk.state = 'fight'; startFight(pk); } }
+  state.orkState = orkPacks.map((q) => q.state);
+}
 const HEAR = { calm: 1.6, hoarfrost: 1.25, squall: 0 };
 function trollStep(dt) {
   const lead = party[0], moving = !!(party[0].to || keys.w || keys.a || keys.s || keys.d || keys.arrowup || keys.arrowdown || keys.arrowleft || keys.arrowright), running = moving && (keys.shift || state.run), k = wx ? (HEAR[wx.id] === undefined ? 1 : HEAR[wx.id]) : 1;
@@ -1744,7 +1782,7 @@ function hunt(dt) {
     if (pk.beat) { const moving = party[0].to || keys.w || keys.a || keys.s || keys.d || keys.arrowup || keys.arrowdown || keys.arrowleft || keys.arrowright; pk.stand = moving ? 0 : pk.stand + dt; if (pk.state === 'circle' && pk.stand > 3 && !held) { pk.state = 'close'; say('You stood. They come in.'); } }
     else if (pk.state === 'circle' && pk.t > 7 && !held) pk.state = 'close';
     if (pk.state === 'close' && !held && live.some((d) => d.fig.pos.distanceTo(lead.pos) < 3.0)) startFight(pk); }
-  trollStep(dt); crawlerStep(dt); if (crawler) state.crawler.state = crawler.state;
+  trollStep(dt); crawlerStep(dt); orkStep(dt); if (crawler) state.crawler.state = crawler.state;
 }
 
 // ---- the pack's wall at the East Choke Point (the causeway plan's room 1, z3-22): tower rubble heaped across the
@@ -2068,7 +2106,7 @@ function storyStep(dt) {
     say('They will not come into the firelight.'); setTimeout(() => say('The Outside Fire. Lew Ashby keeps three paces from it: the coughers\' rule.'), 3500); story.done.push('W1'); story.run = null; saveStory(); state.beatDone = 'W1'; story.nextAt = tNow + 7; }
 }
 
-function figOf(id) { if (IX[id] !== undefined) return party[IX[id]]; if (fight && fight.swarm) { const q = fight.swarm.gobs.find((g) => g.data.id === id); if (q) return q.fig; } if (den.orks[id]) return den.orks[id]; if (fight && fight.beatFight && fight.beatFight.data.id === id) return fight.beatFight.fig; for (const pk of packs) for (const d of pk.dogs) if (d.data.id === id) return d.fig; return null; }
+function figOf(id) { if (IX[id] !== undefined) return party[IX[id]]; if (fight && fight.swarm) { const q = fight.swarm.gobs.find((g) => g.data.id === id); if (q) return q.fig; } if (den.orks[id]) return den.orks[id]; if (fight && fight.beatFight && fight.beatFight.data.id === id) return fight.beatFight.fig; if (fight && fight.pack) for (const d of fight.pack.dogs) if (d.data.id === id) return d.fig; for (const pk of packs) for (const d of pk.dogs) if (d.data.id === id) return d.fig; return null; }
 function startFight(pk) {
   mode = 'fight'; state.fightAt = pk.place; const lead = party[0];
   for (const f of party) { f.to = null; f.ready = true; }
@@ -2171,7 +2209,7 @@ addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { get gal() { return gal; }, get crawler() { return crawler; }, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
