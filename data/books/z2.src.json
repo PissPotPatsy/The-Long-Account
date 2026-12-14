@@ -2,32 +2,7 @@
  "zone": "z2",
  "name": "Z2, the Bell Road country",
  "status": "New work, not yet ruled on, except where a line is marked as the lore's, the atlas's or the novel's. Written 2026-12-14 at the twenty-ninth sitting. The novel's road runs through this zone in chapters 10 to 16 and 23; chapter 22's warning comes down it.",
- "proposed_people": [
-  {
-   "name": "Royce and Ivett Aske, Arn and Gilda",
-   "from": "the atlas (The Bent Span), names checked 2026-11-19; Royce also in the novel, chapters 23 and 30. Not yet in the people index."
-  },
-  {
-   "name": "Madge Furlow",
-   "from": "the novel, chapters 10, 15, 23 and 30 (approved 2026-12-13). Not yet in the people index."
-  },
-  {
-   "name": "Jude Marle",
-   "from": "the novel, chapter 13 (approved). Not yet in the people index."
-  },
-  {
-   "name": "Aldith",
-   "from": "the novel, chapter 16 (approved). Not yet in the people index."
-  },
-  {
-   "name": "Harne",
-   "from": "the novel, chapter 16 (approved). Not yet in the people index."
-  },
-  {
-   "name": "Dack",
-   "from": "the novel, chapter 16 (approved). Not yet in the people index."
-  }
- ],
+ "proposed_people": [],
  "lore": [
   "The Bell Road runs about ninety-six miles from the Watchhouse up to Greystair, nine days, a pale road in switchbacks between drystone walls. Eleven chapel towers stand about eight miles apart along it, each with a carrying bell cast at Hob's Height: the bells are how the road finds its way, and how its news once moved. Most now hang silent. At the Bell-Tender's House the bell's tongue is wrapped in felt, because noise reaches unwanted listeners.",
   "Side tracks leave the road for the lodge in the birch, the quarry at Rook's Stair, the dam at Hollowmere and the Spiral Fold on the drove road. The Roofed Mile, a long colonnade with a shale roof, is occupied, and carriers pay to take the sheep-track detour over it, which is exposed and no road for a loaded cart.",
@@ -352,7 +327,7 @@
    "wants": "to leave, and not to be the one who left"
   },
   {
-   "name": "Royce and Ivett Aske, Arn and Gilda",
+   "name": "Royce Aske",
    "who": "The Bent Span's household, who keep the bridge and its winch. In the novel Royce keeps the Span in chapters 23 and 30.",
    "at": [
     "bent-span-2"
@@ -521,7 +496,10 @@
     "bent-span-2"
    ],
    "who": [
-    "Royce and Ivett Aske, Arn and Gilda"
+    "Royce Aske",
+    "Ivett Aske",
+    "Arn Aske",
+    "Gilda Aske"
    ],
    "what": "The falling bank at the Bent Span, on the way north to Coldbarrow. Edda calls the ground. (Novel, chapter 23; Coldbarrow's half is the Z1 book's.)",
    "party": "Rafe, Merrick, Edda",
@@ -539,7 +517,10 @@
     "bent-span-2"
    ],
    "who": [
-    "Royce and Ivett Aske, Arn and Gilda"
+    "Royce Aske",
+    "Ivett Aske",
+    "Arn Aske",
+    "Gilda Aske"
    ],
    "what": "New placement. A company coming south from the ledge reaches the Bell Road at Coldbarrow's south road and the Bent Span, where the Aske household asks its price."
   },
@@ -1102,7 +1083,7 @@
    "id": "Q17",
    "part": "both",
    "title": "Free the fallen tree",
-   "giver": "Royce and Ivett Aske, Arn and Gilda",
+   "giver": "Royce Aske",
    "need": "The atlas's hook: free the fallen tree before the pier goes. Or cross by the low-water way and owe nobody.",
    "steps": [
     {
@@ -1632,7 +1613,7 @@
    ]
   },
   {
-   "keeper": "Royce and Ivett Aske, Arn and Gilda",
+   "keeper": "Royce Aske",
    "part": "both",
    "at": [
     "bent-span-2"
