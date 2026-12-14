@@ -90,24 +90,24 @@ to it; where both can be true at different times, both are kept and the time is 
 |---|---|
 | The new game's repo | `PissPotPatsy/The-Long-Account`: `lore/` (copied from the old repo's `docs/worldbuilding/`), `design/floor-plans/` (the page's files), `data/` (items, quests, dialogue, as JSON), `game/` (the game), `docs/` (this plan) |
 | The old repo (lore's first home, the earlier browser game) | `PissPotPatsy/Ashen-Wilds`, private. Pull requests 1 and 2 merged 2026-12-13 |
-| The floor plans | Artifact https://claude.ai/artifact/6LNbcr1u9eQXDyB38uRqnk: 257 plans, 290 sheets, 1,901 key entries |
+| The floor plans | Artifact https://claude.ai/artifact/6LNbcr1u9eQXDyB38uRqnk: 257 plans, 290 sheets, 1,902 key entries |
 | Status of the map pass | Project doc `claude/map-design-status.md` |
 | Creatures, people | Project docs `claude/bestiary-additions*.md`, `claude/bestiary-reed-jaw.md`, `claude/people-additions.md` |
 | The novel and story work | Another session. Project docs `claude/novel-plan.md`, `claude/held-the-gate-rpg-sheet.md`, `claude/novel-inventions-for-ruling.md`, `claude/novel-audit-2026-12-13.md`, `claude/novel-second-draft-guide.md`. The second draft is finished and approved (O29 to O31, 2026-12-13); what it established is `lore/held-the-gate.md`, and what the books must hold to is in `docs/STORY-CONSTRAINTS.md` |
 
 ## What is done (2026-12-13)
 
-- The map: 28 zones, 257 places with floor plans and detail, 910 zone places, 120 hunting grounds (page version
-  1797213466-7c02: 257 plans, 290 sheets, 1,901 key entries). All accepted (the 16 newest hunting grounds under O32,
+- The map: 28 zones, 257 places with floor plans and detail, 911 zone places, 120 hunting grounds (page version
+  1797228271-0a42: 257 plans, 290 sheets, 1,902 key entries). All accepted (the 16 newest hunting grounds under O32,
   2026-12-14).
 - 94 kinds of creature with full entries (the reed-jaw included). All accepted.
 - 14 hostile bands and 69 named people. All accepted. **On the map** (A1, 2026-12-13): 16 hunting grounds for the
   bands on 13 zone sheets, each zone sheet lists its bands and people, and 14 place pages name their keeper. The
   index `lore/people/README.md` has 246 entries (169, the 8 atlas people it lacked, the 69). As data:
   `data/people.json`, `data/bands.json`.
-- **Area sheets (A2): complete, 2026-12-13.** All 910 zone places and 989 rooms in 228 of 229 plans have a sheet
-  (`data/areas/`; the 229th plan is `vault-edge`, which has none by rule). 910 + 989 + its 2 entries = the page's
-  1,901 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. Approved (O32, 2026-12-14).
+- **Area sheets (A2): complete, 2026-12-13.** All 911 zone places and 989 rooms in 228 of 229 plans have a sheet
+  (`data/areas/`; the 229th plan is `vault-edge`, which has none by rule). 911 + 989 + its 2 entries = the page's
+  1,902 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. Approved (O32, 2026-12-14).
 - **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
   (`data/books/README.md`).
 - **Area books (B): 9 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
@@ -144,6 +144,12 @@ numbered beats. Before each book, read the zone's own lore files (for Z3: `lore/
 `lore/act-one-the-outskirts.md`, `lore/items-and-texts.md`). Order of the road: Z3 the Watchhouse and the Causeway, Z4 the Blackfen, Z4b the Measures, Z2 the Bell Road,
 Z1 the highland edge, Z7 the Citadels, Z5 the Downs, Z6 Wexhaven, then the Round (Z8a to Z8n), Z9, Z12, Z13, Z14,
 Z10, Z11.
+
+**K. Kell Tor's inside (the owner's ask, O34, 2026-12-14).** The Marnes sealed something in, with the seven years
+of grain; some of them went down into the deep levels; the sealed thing shows only its signs; the company gets in late
+in the game. Work out the library and the deep levels (and the rest the old plans name: the gate, the assay house,
+the granaries, the pump houses, the beacon tower) as a written design and floor plans, keeping the three shut doors
+shut. Taken before Z8b, because the owner asked for it.
 
 **C. Things.**
 - C1. A catalogue built by rule from the world's own materials and makers (slag-iron, Black Seam iron, bell-bronze,
@@ -249,3 +255,9 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   argued to stay in the vaults. The second listeners' entrance (chapter 26) is to go on the map. The six people the Z2
   book carried as proposed were already in the index (pull request 37); the book now names the Askes by their index
   rows. Next: add the listeners' entrance to the map (and the z8a 42 key line, L8), then Z8b.
+- 2026-12-14, thirty-fifth sitting: **the listeners' second entrance on the map** (O33): Z7 place 82, The Listeners'
+  Curtained Crack, at the foot of the scarp below Greystair, with its area sheet; the Z7 book's chapter 26 beat points
+  to it. The z8a 42 key line now gives the hull-seal's own danger (L8). Page version 1797228271-0a42: 257 plans, 290
+  sheets, 1,902 key entries, no page errors. The owner then ruled on Kell Tor (O34: they sealed something in, with the
+  seven years of grain; some went down; signs only; opened late) and asked for the library and the deep levels to be
+  worked out. Next: K, Kell Tor's inside; then Z8b.

@@ -273,6 +273,7 @@ Kept beside the floor plans page, not in the repo. Each "+" section adds rows, w
 | 75 | Hob's Seat [PROPOSED] | 150, 690 | new |
 | 76 | A prospectors' cairn still standing | 1075, 1030 | way |
 | 77 | The Refused Shaft [PROPOSED] | 1050, 810 | new |
+| 82 | The Listeners' Curtained Crack | 2380, 1470 | way |
 
 ### Ways
 
