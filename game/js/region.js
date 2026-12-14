@@ -243,9 +243,11 @@ function rooksLevel(L, lx, lz) { const P = L.pit, H = P.h, [x0, z0, x1, z1] = P.
   const w = smooth01(1 - (d - 2) / 26); return { rim: rim + noise(lx * 3, lz * 3) * 0.6 * Math.min(1, d / 4), w }; }
 // ---- Halwen House's service works under the yard (sheet 2): down the stair under the water inspection point (Q), up it again (E)
 let under = null;
-function underFloor(x, z) { const U = under; if (!U) return null; const lx = x - U.ox, lz = z - U.oz, y = U.y; for (const r of U.walk) if (inR(lx, lz, r)) return y + (r.dy || 0); return null; }
+function underFloor(x, z) { const U = under; if (!U) return null; const lx = x - U.ox, lz = z - U.oz, y = U.yAt ? U.yAt(lx, lz) : U.y; for (const r of U.walk) if (inR(lx, lz, r)) return y + (r.dy || 0); return null; }
 function underClimb(dir) { const U = under; if (!U || !U.built) return false; const lead = party[0], lx = lead.pos.x - U.ox, lz = lead.pos.z - U.oz;
   const go = (cur, x, z, line) => { U.cur = cur; party.forEach((f, i) => { f.pos.set(x - i * 0.6, 0, z + (i % 2) * 0.4); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); state.room = null; underShow(); say(line); return true; };
+  if (U.ways) { for (const w of U.ways) { if (U.cur === 0 && Math.hypot(lx - w.at[0], lz - w.at[1]) < 2.8) { if (dir > 0) return false; return go(1, U.ox + w.foot[0], U.oz + w.foot[1], U.line[0]); }      // several grates, each its own way down (Coldbarrow's drains)
+      if (U.cur === 1 && Math.hypot(lx - w.foot[0], lz - w.foot[1]) < 3) { if (dir < 0) { say('The rungs go up to the grate.'); return true; } return go(0, U.ox + w.at[0] + 1.8, U.oz + w.at[1] + 1.2, U.line[1]); } } return false; }
   if (U.cur === 0 && Math.hypot(lx, lz) < 2.8) { if (dir > 0) return false; return go(1, U.ox + U.foot[0], U.oz + U.foot[1], 'Down the stair under the water inspection point. The service passage, low, beside the feeder channel.'); }
   if (U.cur === 1 && Math.hypot(lx - U.foot[0], lz - U.foot[1]) < 3) { if (dir < 0) { say('The stair goes up to the service yard.'); return true; } return go(0, U.ox + 0.6, U.oz + 2.2, 'Up into the service yard.'); }
   return false; }
@@ -282,6 +284,20 @@ const TOWER_BELL = { eighth: 'hung', seventh: 'hung', sixth: 'hung', fourth: 'br
 // strokes, not letters. New: seven stones, 6 m apart on the verge of the place's side, their size and colour, which one
 // lies on its face.
 let halwenStones = null;
+// Z1's frost line (z1-49): "a line across the slope where the frost simply stops". The frost lies on the side away from the warm ground and
+// stops dead at the line; past it the turf is green and bare (new: the warm side, taken by rule as the side facing the middle of Z1's warm
+// places; the line's length, the frost's reach and its look)
+function buildFrostLine() { const p = R.places.find((q) => q.id === 'z1-49'); if (!p) return;
+  const warm = R.places.filter((q) => q.id !== p.id && /warm|vent|steam|boil/i.test(q.name)), cx = warm.reduce((s, q) => s + q.at[0], 0) / warm.length, cz = warm.reduce((s, q) => s + q.at[1], 0) / warm.length;
+  const dl = Math.hypot(cx - p.at[0], cz - p.at[1]) || 1, wx = (cx - p.at[0]) / dl, wz = (cz - p.at[1]) / dl, tx = -wz, tz = wx, half = 70, reach = 32;
+  let q = 4909; const r = () => (q = (q * 16807) % 2147483647) / 2147483647, list = [];
+  for (let i = 0; i < 2600; i++) { const s = (r() * 2 - 1) * half, d = Math.pow(r(), 1.6) * reach * (1 - Math.abs(s) / half * 0.6), x = p.at[0] + tx * s - wx * (d + 0.05), z = p.at[1] + tz * s - wz * (d + 0.05); list.push([x, height(x, z) + 0.03, z, 0.5 + r() * 1.3, r() * 3]); }
+  const cv = document.createElement('canvas'); cv.width = cv.height = 64; { const g = cv.getContext('2d'); for (let i = 0; i < 700; i++) { const a = r() * 6.283, rr = Math.sqrt(r()) * 30, x = 32 + Math.cos(a) * rr, y = 32 + Math.sin(a) * rr; g.fillStyle = `rgba(${228 + Math.floor(r() * 24)},${234 + Math.floor(r() * 18)},244,${(0.25 + r() * 0.5) * (1 - rr / 32)})`; g.fillRect(x, y, 1 + (r() < 0.2 ? 1 : 0), 1); } }      // rime, speckled, thinning to its edge
+  const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ map: tex(cv), transparent: true, depthWrite: false, color: 0xf2f4f6 }), list.length), m4 = new THREE.Matrix4(), qq = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3();
+  list.forEach(([x, y, z, s, ry], i) => { e.set(-Math.PI / 2, 0, ry); qq.setFromEuler(e); v.set(x, y, z); sc.set(s, s, 1); m4.compose(v, qq, sc); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im);
+  const n = 40, green = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshLambertMaterial({ color: 0x4f6a3a, transparent: true, opacity: 0.35, depthWrite: false }), n);      // the warm side's turf a shade greener, starting at the line
+  for (let i = 0; i < n; i++) { const s = -half + (i + 0.5) * 2 * half / n, x = p.at[0] + tx * s + wx * 4, z = p.at[1] + tz * s + wz * 4; e.set(-Math.PI / 2, 0, Math.atan2(tz, tx)); qq.setFromEuler(e); v.set(x, height(x, z) + 0.02, z); sc.set(2 * half / n + 0.2, 8, 1); m4.compose(v, qq, sc); green.setMatrixAt(i, m4); } green.frustumCulled = false; root.add(green);
+  state.frostLine = { at: p.at, warmToward: [+wx.toFixed(2), +wz.toFixed(2)], patches: list.length }; }
 function buildHalwenStones() { halwenStones = null; const p = R.places.find((q) => q.id === 'z2-37'); if (!p) return;
   let sg = null, bd = 1e9; for (const q of segs) { if (q.kind !== 'road') continue; const dx = q.bx - q.ax, dz = q.bz - q.az, t = Math.max(0, Math.min(1, ((p.at[0] - q.ax) * dx + (p.at[1] - q.az) * dz) / q.L2)), d = Math.hypot(p.at[0] - q.ax - t * dx, p.at[1] - q.az - t * dz); if (d < bd) { bd = d; sg = { q, t }; } } if (!sg) return;
   const { q, t } = sg, L = Math.sqrt(q.L2), tx = (q.bx - q.ax) / L, tz = (q.bz - q.az) / L, cx = q.ax + (q.bx - q.ax) * t, cz = q.az + (q.bz - q.az) * t, side = ((p.at[0] - cx) * -tz + (p.at[1] - cz) * tx) >= 0 ? 1 : -1, off = ROAD_W / 2 + 0.3;      // on the verge, inside the road's wall
@@ -526,7 +542,7 @@ function build(zoneData) {
   const dense = (pts, st = 6) => { const o = []; for (let i = 1; i < pts.length; i++) { const a = pts[i - 1], b = pts[i], n = Math.max(1, Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / st)); for (let k = i === 1 ? 0 : 1; k <= n; k++) o.push([a[0] + (b[0] - a[0]) * k / n, a[1] + (b[1] - a[1]) * k / n]); } return o; };
   if (COUNTRY === 'upland') { roadM.map = tex(paleRoad()); trackM.map = tex(paleRoad()); trackM.color.set(0xa89e88); const vergeM = new THREE.MeshLambertMaterial({ map: tex(paleRoad()), color: 0x8e8a7c }); const up = (o) => (p) => height(p[0], p[1]) + o - 0.2;      // the pale road between its walls, laid on the hills
     for (const r of R.routes) { if (r.kind === 'listen') continue; const d = dense(r.pts); if (r.kind === 'road') { ribbon(d, ROAD_W + 0.9, up(0.12), vergeM, 2.4); ribbon(d, ROAD_W, up(0.235), roadM, 5); } else ribbon(d, TRACK_W, up(0.225), trackM, 2.4); }
-    buildUpland(zoneData.sheets); buildTowers(zoneData.sheets); if (R.zone === 'z2') buildHalwenStones(); }
+    buildUpland(zoneData.sheets); buildTowers(zoneData.sheets); if (R.zone === 'z2') buildHalwenStones(); if (R.zone === 'z1') buildFrostLine(); }
   else for (const r of R.routes) { if (r.kind === 'listen') continue; const d = dense(r.pts); if (r.kind === 'road') { ribbon(d, ROAD_W + 2.4, 0.12, bankM, 2.4); ribbon(d, ROAD_W, 0.23, roadM, 4); } else ribbon(d, TRACK_W, 0.09, trackM, 2.4); }
   for (const L of lands) for (const r of L.routes.filter((q) => COUNTRY !== 'upland' || q.k === 'track' || q.k === 'road')) ribbon(dense(r.pts.map((q) => [L.at[0] + q[0], L.at[1] + q[1]]), COUNTRY === 'upland' ? 1.5 : 6), TRACK_W, COUNTRY === 'upland' ? (p) => height(p[0], p[1]) + 0.03 : 0.09, trackM, 2.4);
   // reed, by rule: thick where the ground goes under water, thin along the verges, none on the ways
@@ -972,7 +988,7 @@ function upLandTint(L, lx, lz, k) { let t = null;
 // Z1, the highland edge (M3 part two): the small sites, each drawn from its own sheet (design/floor-plans/data/detail.js) at
 // its place. Everything the sheets give is kept as written; every size, count and colour the sheets do not give is new.
 function buildZ1Site(L, K) {
-  const { box, drywall, blockAt, wallSolid, gapsOn, smokeAt, H, mat, rnd, G, dryM, woodM, dark, iron, turfM, boneM } = K, P = L.plan;
+  const { box, drywall, blockAt, wallSolid, gapsOn, smokeAt, H, mat, rnd, G, dryM, woodM, dark, iron, turfM, boneM, zoneData } = K, P = L.plan;
   const A = (k) => L.areas.filter((a) => a.k === k), M = (t) => L.marks.filter((m) => m.t === t);
   const lam = (color) => new THREE.MeshLambertMaterial({ color });
   const rockM = mat(fleck(32, '#2e2c2a', ['#24221f', '#3a3734', '#1c1a18', '#46413c'], 260, 41, 3, 2)), slagM = mat(fleck(32, '#7c7a76', ['#8e8c86', '#6a6864', '#a4a29c', '#5c5a56'], 240, 43, 2, 2));
@@ -1149,6 +1165,33 @@ function buildZ1Site(L, K) {
       inst(new THREE.BoxGeometry(0.12, 1.4, 1.0), dark, holes, ([x, y, z]) => { v.set(x, y, z); q.identity(); sc.set(1, 1, 1); });
       inst(new THREE.BoxGeometry(0.14, 2.2, 1.2), woodM, doorsF, ([x, y, z]) => { v.set(x, y, z); q.identity(); sc.set(1, 1, 1); });
       L.frontage = bodies.length; }
+    // the drains (the plan's sheet 2): brick vaults under the whole town to the stream, walked stooping; the goblins' road. The ways down are
+    // the grates: the two the town sheet draws, each joined by a short drain to the vault beside it, and the third the drains' sheet draws in the
+    // warehouses' yard (new: the vaults' width and height, their depth under the town, the joining drains, the light at the grates and the outfall)
+    const BL = L.below; if (BL && BL.same) { const UG = new THREE.Group(); UG.visible = false; G.parent.add(UG); UG.position.set(L.at[0], 0, L.at[1]);
+      const PL = L.pl || [H(0, 0), 0, 0], yAt = (lx, lz) => PL[0] + PL[1] * lx + PL[2] * lz + 0.12 - BL.depth, Wd = 1.6, Hd = 1.5;
+      const runs = BL.areas.filter((a) => a.k === 'street').map((a) => { const [[x0, z0], [x1, z1]] = a.rect, ew = x1 - x0 > z1 - z0; return ew ? { ew, c: (z0 + z1) / 2, a: x0, b: x1 } : { ew, c: (x0 + x1) / 2, a: z0, b: z1 }; });
+      const sth = BL.areas.find((a) => a.k === 'water'), streamZ = sth ? sth.rect[0][1] + 4 : 1e9, ew0 = runs.find((r) => r.ew);
+      for (const r of runs) if (!r.ew) { if (ew0 && r.a > ew0.c) r.a = ew0.c; if (r.b > streamZ) r.b = streamZ; }      // a drain that stops short of the cross drain joins it; the drains end at the stream
+      const nearRun = (x, z) => { let best = null; for (const r of runs) { const along = r.ew ? x : z, across = r.ew ? z : x, t = Math.max(r.a, Math.min(r.b, along)), d = Math.hypot(along - t, across - r.c); if (!best || d < best.d) best = { r, d, at: r.ew ? [t, r.c] : [r.c, t] }; } return best; };
+      const ways = [...M('grate').map((g) => g.at), ...BL.marks.filter((m) => m.t === 'grate' && !M('grate').some((g) => Math.hypot(g.at[0] - m.at[0], g.at[1] - m.at[1]) < 30)).map((m) => m.at)].map((at) => { const n = nearRun(...at); if (n.d > 0.5) runs.push(n.r.ew ? { ew: false, c: at[0], a: Math.min(at[1], n.at[1]), b: Math.max(at[1], n.at[1]), stub: true } : { ew: true, c: at[1], a: Math.min(at[0], n.at[0]), b: Math.max(at[0], n.at[0]), stub: true }); return { at, foot: at }; });
+      const brick = document.createElement('canvas'); brick.width = brick.height = 64; { const c = brick.getContext('2d'); c.fillStyle = '#241a15'; c.fillRect(0, 0, 64, 64); for (let r = 0; r < 16; r++) for (let x = -(r % 2) * 4; x < 64; x += 8) { const k = 62 + ((x * 7 + r * 13) % 36); c.fillStyle = `rgb(${k + 36},${k + 2},${k - 18})`; c.fillRect(x + 0.5, r * 4 + 0.5, 7, 3); } }
+      const brM = new THREE.MeshLambertMaterial({ map: tex(brick, 2, 1) }), flM = new THREE.MeshLambertMaterial({ map: tex(brick, 2, 1), color: 0x7a6e66 }), chM = new THREE.MeshLambertMaterial({ color: 0x15130f }), segs = [];
+      for (const r of runs) { const L2 = r.b - r.a, n = Math.max(1, Math.ceil(L2 / 3)); for (let k = 0; k < n; k++) { const m = r.a + (k + 0.5) * L2 / n, x = r.ew ? m : r.c, z = r.ew ? r.c : m; segs.push([x, yAt(x, z), z, L2 / n + 0.05, r.ew]); } }
+      const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), v = new THREE.Vector3(), sc = new THREE.Vector3(), mk = (m, f) => { const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), m, segs.length); segs.forEach((s2, i) => { f(s2); m4.compose(v, q, sc); im.setMatrixAt(i, m4); }); im.frustumCulled = false; UG.add(im); };
+      mk(flM, ([x, y, z, l, ew]) => { v.set(x, y - 0.1, z); sc.set(ew ? l : Wd + 0.8, 0.2, ew ? Wd + 0.8 : l); });
+      mk(chM, ([x, y, z, l, ew]) => { v.set(x, y + 0.01, z); sc.set(ew ? l : 0.4, 0.02, ew ? 0.4 : l); });      // the channel down the middle, wet and dark
+      for (const sd of [-1, 1]) mk(brM, ([x, y, z, l, ew]) => { v.set(x + (ew ? 0 : sd * (Wd / 2 + 0.25)), y + Hd / 2, z + (ew ? sd * (Wd / 2 + 0.25) : 0)); sc.set(ew ? l : 0.5, Hd, ew ? 0.5 : l); });
+      const ribs = segs.filter((_, i) => i % 4 === 0); { const im = new THREE.InstancedMesh(new THREE.TorusGeometry(Wd / 2 + 0.25, 0.12, 4, 10, Math.PI), brM, ribs.length); ribs.forEach(([x, y, z, l, ew], i) => { q.setFromEuler(new THREE.Euler(0, ew ? Math.PI / 2 : 0, 0)); v.set(x, y + Hd, z); sc.set(1, 0.5, 1); m4.compose(v, q, sc); im.setMatrixAt(i, m4); }); im.frustumCulled = false; UG.add(im); }      // the vault's ribs, low
+      const walk = runs.map((r) => r.ew ? [[r.a - 0.6, r.c - Wd / 2 + 0.15], [r.b + 0.6, r.c + Wd / 2 - 0.15]] : [[r.c - Wd / 2 + 0.15, r.a - 0.6], [r.c + Wd / 2 - 0.15, r.b + 0.6]]);
+      for (const w of ways) { const [gx, gz] = w.at, gy = H(gx, gz); if (!M('grate').some((g) => g.at === w.at)) { box(1.4, 0.06, 1.4, iron, gx, gy + 0.03, gz); for (let k = 0; k < 5; k++) box(0.08, 0.08, 1.4, dark, gx - 0.56 + k * 0.28, gy + 0.06, gz); }      // the grate above, and under it iron rungs and a grey light
+        const fy = yAt(gx, gz); for (let k = 0; k < 6; k++) { const o = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.05, 0.05), iron); o.position.set(gx, fy + 0.3 + k * (BL.depth - 0.2) / 6, gz - 0.7); UG.add(o); }
+        const gl = new THREE.PointLight(0x8a9aa0, 5, 12, 1.6); gl.position.set(gx, fy + 2.4, gz); UG.add(gl); }
+      for (const ns of BL.marks.filter((m) => m.t === 'nest')) { const n = nearRun(...ns.at), [nx, nz] = n.at, y = yAt(nx, nz); for (let k = 0; k < 20; k++) { const o = new THREE.Mesh(new THREE.BoxGeometry(0.12 + rnd() * 0.3, 0.06, 0.12 + rnd() * 0.25), lam([0x3f372c, 0x5a4b3a, 0x2c2621, 0xbfb7a6][k % 4])); o.position.set(nx + (rnd() - 0.5) * (n.r.ew ? 3 : 1.2), y + 0.04, nz + (rnd() - 0.5) * (n.r.ew ? 1.2 : 3)); o.rotation.y = rnd() * 3; UG.add(o); } }      // goblin litter where the sheet marks their nests
+      const south = runs.find((r) => !r.ew && Math.abs(r.b - streamZ) < 1); if (south) { const x = south.c, z = streamZ, y = yAt(x, z), wl = new THREE.Mesh(new THREE.PlaneGeometry(14, 6), new THREE.MeshLambertMaterial({ color: 0x1e2a2c })); wl.rotation.x = -Math.PI / 2; wl.position.set(x, y - 0.35, z + 3.2); UG.add(wl); const ol = new THREE.PointLight(0x9aa6aa, 6, 16, 1.6); ol.position.set(x, y + 2, z + 2); UG.add(ol); }      // the outfall, grey daylight over the stream
+      for (const r of walk) r.dy = 0;
+      under = { ox: L.at[0], oz: L.at[1], y: yAt(0, 0), yAt, walk, areas: BL.areas, rooms: {}, ways, foot: ways[0] ? ways[0].foot : [0, 0], group: UG, cur: 0, built: true, line: ['Down the iron rungs under the grate. The drains: brick vaults, walked stooping, scratching everywhere.', 'Up the rungs and out through the grate.'] };
+      const sh = zoneData && zoneData.sheets && zoneData.sheets.get(BL.room); if (sh) under.rooms[BL.room] = sh; L.drains = { runs: runs.length, stubs: runs.filter((r) => r.stub).length, ways: ways.length, metres: Math.round(runs.reduce((s2, r) => s2 + r.b - r.a, 0)) }; }
     L.spots.street = [0, 40]; L.spots.road = [0, 600]; L.spots.track = L.spots.gate || [0, 8]; }
 
   if (P === 'site-z1-39') {      // Wilmot's Fold: a dry-stone ring with one gate, on the high ground; the gatepost cut with notches (a count of days in S.17)
@@ -1417,7 +1460,7 @@ function buildUpLand(L, zoneData) {
       const rc = document.createElement('canvas'); rc.width = rc.height = 128; { const c = rc.getContext('2d'); c.fillStyle = '#b8b4ac'; c.fillRect(0, 0, 128, 128); let q = 7; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 900; i++) { const v = 150 + (r() * 70 | 0); c.fillStyle = `rgb(${v},${v - 2},${v - 6})`; c.fillRect(r() * 128, r() * 128, 1 + r() * 3, 1 + r() * 2); } c.strokeStyle = 'rgba(60,58,54,0.5)'; for (let i = 0; i < 7; i++) { c.beginPath(); let x = r() * 128, y = r() * 128; c.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (r() - 0.5) * 30; y += r() * 20; c.lineTo(x, y); } c.stroke(); } }
       const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(rc), vertexColors: true })); m.position.set(ox, 0, oz); root.add(m); }
     S.floor = [30, 47]; S.track = S.gate; }
-  if (/^site-z1-|^coldbarrow$/.test(P)) buildZ1Site(L, { box, drywall, blockAt, wallSolid, gapsOn, smokeAt, H, mat, rnd, G, dryM, woodM, dark, iron, turfM, boneM, house, roofOver, stoneWall, ashM, slateM });
+  if (/^site-z1-|^coldbarrow$/.test(P)) buildZ1Site(L, { box, drywall, blockAt, wallSolid, gapsOn, smokeAt, H, mat, rnd, G, dryM, woodM, dark, iron, turfM, boneM, house, roofOver, stoneWall, ashM, slateM, zoneData });
   if (P === 'hollowmere-dam') buildDam(L, { box, house, drywall, blockAt, roofOver, ashM, woodM, slateM, dark, iron });
   if (P === 'spiral-fold') {      // one wall wound inward fourteen times over a hillside, a ring to a generation; the inner rings mossed and sunken, the outer sharp
     const w = L.walls[0], room = L.areas.find((a) => a.z === 4), c = mid(room), far = Math.max(...w.pts.map((q) => Math.hypot(q[0] - c[0], q[1] - c[1])));

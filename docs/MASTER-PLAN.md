@@ -279,3 +279,17 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   - the 56 frontage houses;
   - the paint's colour and wear.
   **Not reached:** the frost line at z1-49. Checks: routes z1 11/11 (the road through the town walks), z2 and z3 16/16 each, W0-W3, W10, W12 and W15 (and their lost tries), W22, lan, bank, index, play_fight 296/300, check_lore 0, check_hours agrees.
+- **Eighty-fourth sitting (M3, fourth part): Coldbarrow's drains below the town, and the frost line.** `tools/gen_region.js` lays the Coldbarrow plan's sheet 2 under the town on the town's own grid. This is a new LANDS option, `below.same`. The drains are drawn in `buildZ1Site` as the land's world below ground.
+  - **The vaults:** six runs of brick vault, 2,292 m in all. Each has a wet dark channel down the middle and low ribs, and they run under the whole town to the stream. The plan's goblins' road runs along them.
+  - **The ways down:** three grates. Two are the ones the town sheet draws, each joined by a short drain to the vault beside it. The third is the one the drains' sheet draws in the warehouses' yard. At each grate, Q goes down the iron rungs and E comes up, with grey light falling through.
+  - **Inside:** the goblins' litter lies where the sheet marks their nests. At the outfall, grey daylight comes in over the stream.
+  - **What changed for this:** `under` can now have several ways down and a floor that follows the ground above it, and Halwen's single stair still works as before.
+  - **Not stood yet:** the drains' goblins (their sheet says "always"); they come with Z1's hunters.
+  **The frost line (z1-49):** frost lies on one side and stops dead at a line across the slope; past it the turf is a shade greener. It is 2,600 rime patches, 140 m along the line and up to 32 m deep.
+  **New, for the owner:**
+  - the vaults' 1.6 m width and 1.5 m height, and their 3 m depth;
+  - the two joining drains;
+  - the lights;
+  - which side of the line is warm (taken by rule as the side facing the middle of Z1's warm places, north-west);
+  - the frost line's length, reach and look.
+  **Still waiting on the owner:** z1-31's place, the Listeners' Cairn, the Charter Stones, and the Tower That Never Rang. Checks: routes z1 11/11, z2 and z3 16/16 each, W0-W3, W10, W12 and W15 (and their lost tries), W22, lan, bank, index, play_fight 296/300, check_lore 0, check_hours agrees; down a grate, along the drains to the outfall, and up again walked.
