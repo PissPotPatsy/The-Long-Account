@@ -436,4 +436,14 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   walking blooms at Withy Bottom, all won. Plain and new: every kind but the ork is a dark shape of the right size,
   not a drawing; nothing moves in the fight; counts (two for a plural, three for a pack) are guessed from the
   sheet's words; a third-level party beating the ogre says the numbers need tuning. Next: the open-country places.
+- 2026-12-14, fifty-first sitting: **F7, open country and travel.** `tools/gen_ways.js` now also gives each of the
+  911 zone places its four nearest places on the zone sheet (inferred from where they are drawn) and, for the 193 the
+  floor plans map to a plan, the way in; every room of such a plan has the way back out. `place.js` opens a zone
+  place as open country: ground by the zone's country (new), reed at the edges in the fen and on the shore, posts
+  for the ways. In a fight the one who strikes now turns and steps in. Water beasts (harrow eels, the canal-whisker,
+  the sluice-pike) are a line of warning, not a fight on dry ground. Looked at: Withy Bottom, a Watch cairn, the
+  Roofed Mile's north mouth, Reedwake's cut, the crown seen from the road, the great ring on the Bald Hills; walked
+  from Withy Bottom into its room and found the way back out; a fight played with ten blows shown. Plain: highland
+  and ice ground is the paving tile tinted, which is wrong for open hills; travel is one place at a time with no
+  days, food or weather. Next: check the creature and gear numbers against the SRD 5.1.
 

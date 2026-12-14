@@ -3,7 +3,7 @@
 // is new and plain: the ground is guessed from the sheet's own words, and the ways out are the plan's rooms in
 // the order of their numbers, because the data does not yet say which room opens on which.
 import * as THREE from '../vendor/three.module.js';
-import { sheet, tile, ANIM, SHEET_COLS, SHEET_ROWS } from './art.js';
+import { sheet, tile, reedTuft, ANIM, SHEET_COLS, SHEET_ROWS } from './art.js';
 import { Frame } from './post.js';
 import { loadZone, at, loadWays, zoneFor, loadRules, loadSlice } from './data.js';
 import { openBook } from './book.js';
@@ -44,7 +44,13 @@ const state = { ready: false, sheet: null, people: [], exits: [], indoor: false,
 const party = []; const keys = {}; let tNow = 0, book = null, leaving = false;
 const camAt = new THREE.Vector3(0, 0, 0);
 
+const COUNTRY = { z3: 'fen', z4: 'fen', z4b: 'fen', z2: 'upland', z1: 'high', z7: 'high', z12: 'high', z10: 'high', z11: 'high', z14: 'ice', z5: 'down', z13: 'wood', z6: 'shore', z9: 'shore' };
 function groundOf(s, way) {
+  if (s.cell && !s.plan) {      // a place on the zone sheet: open country, by the zone's own ground
+    const c = COUNTRY[s.zone] || 'shore', words = [s.name, ...(s.use || [])].join(' ').toLowerCase();
+    const kind = /\broad\b|causeway|trace|street|quay|bridge|span/.test(words) ? 'road' : c === 'fen' || c === 'shore' || c === 'down' || c === 'wood' ? 'mud' : 'grit';
+    return { indoor: false, kind, fire: /hearth|\bfire\b|kiln|forge/.test(words) && !/\bcold\b|can be laid|dead fire|burned out/.test(words), from: 'the zone\'s country (new)', country: c };
+  }
   if (way && way.kind) {      // the floor plan's own word for what the room is drawn as, and what its sheet stands on
     const indoor = ['room', 'hall', 'cell', 'vault', 'shaft'].includes(way.kind), wet = way.kind === 'water' || way.ground === 'water' && !indoor;
     const kind = indoor ? (way.kind === 'vault' || way.kind === 'shaft' ? 'grit' : 'wood') : wet ? 'mud' : way.kind === 'street' ? 'road' : way.kind === 'deck' ? 'wood' : ['reed', 'grass', 'snow'].includes(way.ground) ? 'mud' : 'grit';
@@ -74,6 +80,7 @@ function hunters(s, rules) {
     const text = (h.what || String(h)).toLowerCase();
     const kind = [...rules.kinds.values()].find((k) => text.includes(k.name.toLowerCase().replace(/^the /, '').replace(/s$/, '')));
     if (!kind) { out.signs.push({ what: h.what, note: 'No block is written for this.' }); continue; }
+    if (/cannot leave water|does not leave the water|strikes only what breaks the surface/.test(kind.differs)) { out.signs.push({ what: h.what, note: 'In the water, not on the ground. ' + kind.differs, counter: kind.counter }); continue; }
     if (!kind.fights || !kind.block) { out.signs.push({ what: h.what, note: kind.differs, counter: kind.counter }); continue; }
     const m = /\+(\d+), (\d+)d(\d+)(?:\s*([+-])\s*(\d+))?/.exec(kind.block.attacks) || /\+(\d+), (\d+)()()()/.exec(kind.block.attacks);
     if (!m) { out.signs.push({ what: h.what, note: kind.differs, counter: kind.counter }); continue; }
@@ -95,9 +102,14 @@ function drawOrders() {
   for (const o of fight.options(fight.waiting)) { if (o.why || !o.targets.length) continue; const b = document.createElement('button'); b.type = 'button'; b.textContent = o.name; b.title = o.says || ''; b.onclick = () => order(o.id, o.targets[0]); box.append(b); }
 }
 function order(act, target) { if (!fight || !fight.waiting) return; fight.act(fight.waiting, act, target); take(); drawOrders(); }
+// a blow is shown: the one who strikes turns to the one struck and steps in, then back
+const lunges = [];
+function bodyOf(id) { const i = ['rafe', 'merrick', 'edda'].indexOf(id); if (i >= 0) return { fig: party[i], mesh: party[i].mesh, pos: party[i].pos }; const f = state.foes.find((x) => x.data.id === id); return f ? { mesh: f.mesh, pos: f.pos } : null; }
+function lunge(from, to) { const a = bodyOf(from), b = bodyOf(to); if (!a || !b) return; const dir = Math.sign(b.pos.x - a.pos.x) || 1; if (a.fig) a.fig.face = dir; lunges.push({ mesh: a.mesh, dir, t: 0, base: a.fig ? null : a.pos.x }); state.lunged = (state.lunged || 0) + 1; }
 function take() {
   for (const e of fight.events.splice(0)) {
     let line = null;
+    if (e.t === 'attack') { lunge(e.from, e.to); }
     if (e.t === 'attack') line = `${fight.unit(e.from).name}, ${e.name}, at ${fight.unit(e.to).name}: ${e.total} against ${e.ac}, ${e.hit ? 'a hit for ' + e.dmg : 'a miss'}.`;
     else if (e.t === 'down') { const f = state.foes.find((x) => x.data.id === e.id); if (f) { f.mesh.rotation.z = Math.PI / 2; f.mesh.position.y = 0.25; } line = `${fight.unit(e.id).name} is down.`; }
     else if (e.t === 'end') { line = e.result === 'won' ? 'It is over. ' + e.costs.join(' ') : 'The company is down.'; mode = 'after'; $('orders').replaceChildren(); }
@@ -107,11 +119,13 @@ function take() {
 }
 function build(z, ways) {
   const a = at(z, placeId), s = a.sheet; state.sheet = s;
-  const way = ways && ways.rooms[placeId]; const g = groundOf(s, way); Object.assign(state, { indoor: g.indoor, ground: g.kind, fire: g.fire, groundFrom: g.from, way });
+  const way = ways && ways.rooms[placeId]; const g = groundOf(s, way); Object.assign(state, { indoor: g.indoor, ground: g.kind, fire: g.fire, groundFrom: g.from, way, country: g.country || null });
+  const zp = ways && ways.places && ways.places[placeId];
   scene.fog = new THREE.FogExp2(g.indoor ? 0x0b0a09 : 0x24282b, g.indoor ? 0.03 : 0.018);
   renderer.setClearColor(g.indoor ? 0x070606 : 0x2a2f33);
   const size = g.kind === 'road' ? 256 : g.kind === 'wood' ? 64 : 128, m = g.kind === 'road' ? 4 : g.kind === 'wood' ? 1 : 2.4;
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshLambertMaterial({ map: texOf(g.kind, size, W / m, D / m) })); floor.rotation.x = -Math.PI / 2; root.add(floor);
+  const tint = g.country === 'ice' ? 0xdfe6ea : g.country === 'high' ? 0xb8b4ac : 0xffffff;
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(W, D), new THREE.MeshLambertMaterial({ map: texOf(g.kind, size, W / m, D / m), color: tint })); floor.rotation.x = -Math.PI / 2; root.add(floor);
   const apron = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.MeshLambertMaterial({ color: g.indoor ? 0x060505 : 0x23262a })); apron.rotation.x = -Math.PI / 2; apron.position.y = -0.03; root.add(apron);
   root.add(new THREE.HemisphereLight(g.indoor ? 0x4a4c52 : 0x8a96a3, 0x3a3530, g.indoor ? (g.fire ? 0.55 : 1.0) : 1.2));
   if (g.indoor) {       // three walls and the posts of a hall; the fourth wall is the one we look through
@@ -125,6 +139,11 @@ function build(z, ways) {
     const pl = new THREE.Mesh(new THREE.CylinderGeometry(0.95, 1.05, 0.3, 10), new THREE.MeshLambertMaterial({ color: 0x4a4744 })); pl.position.set(fx, 0.15, fz); root.add(pl);
     const em = new THREE.Mesh(new THREE.SphereGeometry(0.34, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffa24a })); em.scale.y = 0.45; em.position.set(fx, 0.36, fz); root.add(em);
     state.lamp = new THREE.PointLight(0xff9a50, 26, 16, 1.6); state.lamp.position.set(fx, 1.1, fz + 0.4); root.add(state.lamp); state.firePos = [fx, fz];
+  }
+  if (g.country === 'fen' || g.country === 'shore') {     // reed at the edges, as on the Causeway
+    const mats = [1, 2, 3].map((i) => { const t = new THREE.CanvasTexture(reedTuft(i)); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide }); });
+    let sd = placeId.length * 131 + 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    for (let i = 0; i < 46; i++) { const q = new THREE.Mesh(new THREE.PlaneGeometry(0.75, 1.05), mats[i % 3]); const back = rnd() < 0.7; q.position.set((rnd() - 0.5) * (W + 3), 0.5, back ? -D / 2 - rnd() * 1.6 + 0.3 : D / 2 + rnd() * 0.8); q.rotation.x = -0.15; root.add(q); }
   }
   // props, from the sheet's own 'use' lines: plain shapes in the game's hand, one for each thing the sheet names
   const use = (s.use || []).join(' ; ').toLowerCase(), dark = new THREE.MeshLambertMaterial({ color: 0x2a2623 }), stoneM = new THREE.MeshLambertMaterial({ color: 0x66645f }), woodM = new THREE.MeshLambertMaterial({ map: texOf('wood', 64, 1, 1), color: 0x8a7460 });
@@ -159,8 +178,8 @@ function build(z, ways) {
   // does not connect falls back to its neighbours by number (new, and said so)
   const plan = s.plan, rooms = plan ? [...z.sheets.values()].filter((r) => r.plan === plan) : [];
   const i = rooms.findIndex((r) => r.id === placeId);
-  let outs = way && way.ways.length ? way.ways.map((x) => ({ id: x.to, name: x.name, side: x.side })) : [rooms[i - 1], rooms[i + 1]].filter(Boolean).map((r, k) => ({ id: r.id, name: r.name, side: k ? 'east' : 'west' }));
-  state.waysFrom = way && way.ways.length ? (way.inferred ? 'nearest on the plan (inferred)' : 'the floor plan') : 'room numbers (new)';
+  let outs = zp ? [...zp.ways.map((x) => ({ id: x.to, name: x.name, side: x.side })), ...(zp.into ? [{ id: zp.into.to, name: 'In: ' + zp.into.name, side: null }] : [])] : way && way.ways.length ? [...way.ways.map((x) => ({ id: x.to, name: x.name, side: x.side })), ...(way.out ? [{ id: way.out.to, name: 'Out: ' + way.out.name, side: null }] : [])] : [rooms[i - 1], rooms[i + 1]].filter(Boolean).map((r, k) => ({ id: r.id, name: r.name, side: k ? 'east' : 'west' }));
+  state.waysFrom = zp ? 'nearest on the zone sheet (inferred)' : way && way.ways.length ? (way.inferred ? 'nearest on the plan (inferred)' : 'the floor plan') : 'room numbers (new)';
   const used = {}; outs = outs.slice(0, 6);
   outs.forEach((o, k) => {
     const side = o.side || 'south', nth = used[side] = (used[side] || 0) + 1, sp = (nth - 1) * 2.6;
@@ -198,6 +217,7 @@ function step(dt) {
   for (let i = 1; i < party.length; i++) { const a = party[i - 1], b = party[i]; if (a.pos.distanceTo(b.pos) > 1.35) b.to = a.pos.clone().add(new THREE.Vector3(-a.face * 1.1, 0, i % 2 ? 0.25 : -0.2)); }
   for (const f of party) f.update(dt); for (const p of state.people) p.fig.update(dt);
   for (const e of state.exits) if (!leaving && tNow > 1 && Math.hypot(lead.pos.x - e.pos.x, lead.pos.z - e.pos.z) < 0.75) { leaving = true; say('To ' + e.name + '.'); if (!step.still) setTimeout(() => { location.hash = `#${e.id}`; location.reload(); }, 500); state.leftTo = e.id; }
+  for (let i = lunges.length - 1; i >= 0; i--) { const l = lunges[i]; l.t += dt; const off = l.dir * Math.sin(Math.min(1, l.t / 0.5) * Math.PI) * 0.55; if (l.base == null) l.mesh.position.x += off; else l.mesh.position.x = l.base + off; if (l.t >= 0.5) lunges.splice(i, 1); }
   if (state.lamp) state.lamp.intensity = 24 + Math.sin(tNow * 9) * 1.6 + Math.sin(tNow * 23) * 1.1;
   camAt.lerp(new THREE.Vector3(lead.pos.x * 0.55, 0, 0.3), Math.min(1, dt * 2.2));
   camera.position.set(camAt.x, 9.4, camAt.z + 13.2); camera.lookAt(camAt.x, 1.0, camAt.z - 0.8);
