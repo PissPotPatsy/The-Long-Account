@@ -1,0 +1,2917 @@
+{
+ "z1": [
+  {
+   "n": "59",
+   "name": "The Charter Stones",
+   "tmpl": "row",
+   "m": "Nine squared posts of scarp gritstone, each a man's height, set in a line across the slope a long bowshot apart. Each was bedded in a pit packed with slag.",
+   "col": "Grey grit, orange lichen, black slag at each foot.",
+   "d": "A line of tall grey posts marching over the moor and out of sight both ways, each cut on its uphill face with a pick and on its downhill face with a crown.",
+   "use": "A boundary a traveller can read: uphill of it the ground under the turf was the Citadels', downhill the Crown's. It gives the south-west of the zone a line to follow and something to find at its end.",
+   "why": "The Deep Charter of S.-196 gave the five Citadels everything under the highland turf (the-kingdom-and-the-breaking.md). A grant like that needs an edge somewhere, and the atlas does not draw one.",
+   "who": "Nobody. Ork packs coming down cross the line in silence. A quarry-troll has leaned on the fourth post and pushed it over.",
+   "parts": [
+    [
+     "The first post",
+     "A grey post by the track, a pick cut deep on one face and a crown on the other, both still sharp.",
+     "A lead seal let into the top, stamped with the Crown's mark."
+    ],
+    [
+     "The line",
+     "Nine posts over a mile of moor, the fourth lying flat with its pit open beside it.",
+     "In the open pit: packed slag, and under it a hewer's wedge laid crosswise, as the Lodges laid one under every boundary."
+    ],
+    [
+     "The last post",
+     "The ninth post has no crown. Its downhill face was dressed flat and never cut.",
+     "Nothing. Whether the Crown's mason stopped or was stopped is not recorded anywhere."
+    ]
+   ],
+   "x": 110,
+   "y": 1310,
+   "from": "The Dropping Place"
+  },
+  {
+   "n": "61",
+   "name": "The Tower That Never Rang",
+   "tmpl": "tower",
+   "m": "Dressed pale stone carted up the road, laid in lime mortar to three courses above a man's head. Oak scaffold poles still stand in their sockets.",
+   "col": "Pale stone, grey weathered oak, green bronze.",
+   "d": "The stump of a chapel tower on a knoll east of the road, square, roofless and never finished, with a bell standing on the turf beside it under a rotten canvas.",
+   "use": "A landmark for the empty south-east of the zone and a bell that can be rung once. It shows the carrying line was still being built when the north ended.",
+   "why": "The Ringing Field keeps bells that were never failures, waiting for towers that were never built (9-the-wilds-between.md). This is one of the towers. The Bell Road's chapel towers stand every eight miles (atlas).",
+   "who": "Nobody. Goblins have been at the scaffold ropes. The quarry-troll of the high ground comes to noise.",
+   "parts": [
+    [
+     "The masons' track",
+     "A sledge-way of worn turf up the knoll, two blocks of dressed stone left on it where the team stopped.",
+     "A mason's line-pins and a plumb bob in a rotted bag."
+    ],
+    [
+     "The yard",
+     "A square of trampled ground inside a low wall: a lime pit gone hard, a banker stone, a heap of unused blocks.",
+     "A waiting bell on its side under canvas, green, its tongue wrapped in sacking by someone careful."
+    ],
+    [
+     "The stump",
+     "Four walls to twice a man's height with the door arch turned and the stair begun: nine steps that end in sky.",
+     "On the ninth step, a founder's tally stick with a notch for every tower hung, and one notch left uncut."
+    ]
+   ],
+   "x": 1410,
+   "y": 1410,
+   "from": "Quarry-troll ground"
+  }
+ ],
+ "z2": [
+  {
+   "n": "61",
+   "name": "The Lambing Chapel",
+   "tmpl": "ruin",
+   "m": "Drystone walls of moor grit with a chancel end in mortar, once roofed in turf on birch poles. The poles have gone for firewood.",
+   "col": "Grey grit, black lichen, rust-brown bracken.",
+   "d": "A roofless field chapel no bigger than a byre, alone on the west moor, with a small bell hanging in a thorn tree beside it.",
+   "use": "The only roofed corner between the Roofed Mile and the Spiral Fold. A place to shelter, and a Keeping threshold that may still keep something out.",
+   "why": "Saint Vey's Fold shows the Keeping blessed flocks on this road, and the Keeping cut words into thresholds when it built (atlas, the Old Crafts). Drovers wintering at the Spiral Fold came this way for three hundred years.",
+   "who": "Nobody. Greymaw on the moor; they have never been seen to cross the sill.",
+   "parts": [
+    [
+     "The thorn and the bell",
+     "A bent thorn with a hand-bell hung in it on a chain: a plain bell, not a carrying one.",
+     "The bell. Its clapper is tied with wool."
+    ],
+    [
+     "The nave",
+     "Four walls to shoulder height, a stone bench round three sides, sheep dung a foot deep.",
+     "A niche for the register, empty. A shepherd's crook hung on a peg, perfectly kept."
+    ],
+    [
+     "The threshold",
+     "A single long sill stone with a line of words cut along it, worn by three centuries of hooves.",
+     "The words. Half are gone. Whether half a warding still wards is not known."
+    ]
+   ],
+   "x": 110,
+   "y": 930,
+   "from": "The travellers' walls"
+  },
+  {
+   "n": "64",
+   "name": "The Greystair Camp",
+   "tmpl": "graves",
+   "m": "Turf huts, now rings of bank a foot high. Graves marked with stove-plate fragments set on edge, since there was no stone to hand and no time.",
+   "col": "Green banks, rust-red iron, grey ash.",
+   "d": "A hollow under the eastern hills full of low green rings where huts stood, and beyond them rows of rusted iron plates standing in the turf like small headstones.",
+   "use": "A grave field to read and a hard choice: the plates are Greystair iron, worth a winter's food in the south, and every one is somebody's marker.",
+   "why": "Greystair took in refugees and died of it; four Citadels fell in two years (the-kingdom-and-the-breaking.md). People coming down from it in S.2 had to stop somewhere short of the Bell Road. Reavers hunt Greystair plates (atlas, Seaverne).",
+   "who": "Nobody living. Greymaw. Ork packs coming south pass along the ridge above and do not come down.",
+   "parts": [
+    [
+     "The hut rings",
+     "Thirty or forty rings of bank, each with a hearth stone, laid out in streets as a town-bred people would.",
+     "A child's wooden horse. A cracked crock of rendered fat."
+    ],
+    [
+     "The plates",
+     "Rows of stove-plate shards set upright, each scratched with a name and some with a trade.",
+     "The plates. The scratches are shallow and some are already gone."
+    ],
+    [
+     "The last row",
+     "The last row has plates with no scratches at all, and three graves with none.",
+     "Under a flat stone at the row's end, the scratching nail and a list on birch bark that stops in the middle of a name."
+    ]
+   ],
+   "x": 1410,
+   "y": 170,
+   "from": "The Bent Span and its warm gorge"
+  },
+  {
+   "n": "67",
+   "name": "The Colliers' Rings",
+   "tmpl": "ring",
+   "m": "Hearth floors of beaten earth ringed with kerb stones, each twelve paces across. A hut of turf and birch poles stands at the middle of the group.",
+   "col": "Black earth, white birch, grey ash.",
+   "d": "Circles of bare black ground in the birch scrub under the scarp where nothing has grown in two hundred years, and a turf hut among them.",
+   "use": "Charcoal to carry away, shelter under a sound turf roof, and the plainest sign of what the founders' trade took from the hills.",
+   "why": "Hob's Height made bells and charcoal (the-kingdom-and-the-breaking.md). Charcoal for a foundry is burned in the woods below it, and the Old Charcoal Lodge shows the trade reached down the road.",
+   "who": "Nobody. Greymaw in the birch.",
+   "parts": [
+    [
+     "The loading bank",
+     "A stone-faced bank where sledges were loaded, with a broken sledge still against it.",
+     "Charcoal in rotted sacks, most of it still good."
+    ],
+    [
+     "The rings",
+     "Eleven black circles among birch stumps, each kerbed with stones burned red.",
+     "Charcoal fines. A collier's rake with a burned shaft."
+    ],
+    [
+     "The hut",
+     "A turf hut with the door still hung and a tally of loads chalked on it.",
+     "The tally stops on the fourth day of a week. A full meal is set out on the table, dried to leather."
+    ]
+   ],
+   "x": 110,
+   "y": 110,
+   "from": "Quarry-troll on the high ground"
+  },
+  {
+   "n": "69",
+   "name": "The Halwen Icehouse",
+   "tmpl": "mound",
+   "m": "A brick dome sunk in a mound of clay and turf, reached by a brick passage with two doors.",
+   "col": "Red brick, green turf, black water.",
+   "d": "A round green mound in a stand of dead beeches at the park's far corner, with a low brick arch in its north side.",
+   "use": "A dry, cold, lockable room at the fen's edge. A place to keep meat, or people, or to find what a household put by when it left.",
+   "why": "Halwen House is an estate of a family that held from the Crown (the-kingdom-and-the-breaking.md). An estate of that rank cut pond ice each winter and kept it in a house like this. Since S.0 nothing here has needed keeping cold.",
+   "who": "Nobody. Greymaw lie up in the dead beeches.",
+   "parts": [
+    [
+     "The dead beeches",
+     "A double row of grey beeches leading from the carriage drive, bark hanging in sheets.",
+     "Beech mast thirty years old. A gardener's barrow."
+    ],
+    [
+     "The mound",
+     "A grassed dome with a brick arch and an oak door banded in iron, the lock rusted solid.",
+     "Behind the second door: a brick well ten feet deep with a ladder, and straw."
+    ],
+    [
+     "The well floor",
+     "A drain grate in the floor, and beside it a square of newer brick.",
+     "What is under the newer brick is for the owner to rule. The drawing says only that it was laid after the ice stopped coming."
+    ]
+   ],
+   "x": 1410,
+   "y": 2570,
+   "from": "Halwen House, the carriage drive"
+  },
+  {
+   "n": "71",
+   "name": "The Leat-House",
+   "tmpl": "tower",
+   "m": "Crown ashlar, the same pale stone as the dam, with an iron sluice-gate in a stone channel a stride wide. Roofed in stone slabs.",
+   "col": "Pale stone, black iron, green weed.",
+   "d": "A square stone hut astride a dry stone channel that runs straight across the hillside as far as the eye follows, with a gauge board on its wall.",
+   "use": "It shows where the dam's water was meant to go, and gives a walker a line to follow between Hollowmere and the fen.",
+   "why": "Hollowmere Dam was built by the Crown with the Causeway, S.-140, to feed the Causeway's sluices in dry summers (9-the-wilds-between.md). Water sent that far needs a channel and somebody to watch it.",
+   "who": "Nobody. The warden's household at the dam walks the channel once a year, by their own account.",
+   "parts": [
+    [
+     "The dry leat",
+     "A stone channel a stride wide and a stride deep, dead straight, with a walking path along its lip.",
+     "Silt, and a child's shoe."
+    ],
+    [
+     "The gate room",
+     "One room over the channel with an iron gate on a screw and a bench for the leat-man.",
+     "A gauge board painted with marks by the year. A brass key for the screw."
+    ],
+    [
+     "The gauge board",
+     "The marks climb year on year until one a hand above all the rest, with no date beside it.",
+     "The gate is shut. It was shut from inside and the screw's handle taken away."
+    ]
+   ],
+   "x": 1410,
+   "y": 2050,
+   "from": "Greymaw in the dry spillway"
+  },
+  {
+   "n": "73",
+   "name": "The Low Barrow",
+   "tmpl": "mound",
+   "m": "A long mound of turf over a chamber of unshaped boulders, with a later stone cross set upright on its top in a socket of mortar.",
+   "col": "Green turf, grey boulders, a white cross.",
+   "d": "A long low mound in the birch above the fen, with a stone cross standing on it that is plainly younger than the mound.",
+   "use": "Something older than the kingdom this far north, a robbers' hole to crawl, and a question about what the Keeping thought it was keeping down.",
+   "why": "The Kings' Barrows on the Downs were old when Godric II was crowned (9-the-wilds-between.md), so barrow-builders lived in this country before the kingdom. The Keeping names the dead so they lie still (atlas, the Old Crafts).",
+   "who": "Nobody. Peat-boar root in the wet ground below it.",
+   "parts": [
+    [
+     "The birch slope",
+     "A path through white birch to the mound's east end, kept open by somebody's feet.",
+     "A ribbon tied to a branch, not old."
+    ],
+    [
+     "The mound",
+     "Forty paces long, slumped at the middle where robbers went in.",
+     "A crawl-hole between two boulders, and inside a chamber swept bare."
+    ],
+    [
+     "The cross",
+     "A Keeping cross a man's height, its arms cut with a naming.",
+     "The naming gives no name. It says only: WHOEVER LIES HERE, LIE."
+    ]
+   ],
+   "x": 110,
+   "y": 2570,
+   "from": "The Old Charcoal Lodge and its burning floors"
+  },
+  {
+   "n": "75",
+   "name": "The Stray Mark",
+   "tmpl": "pool",
+   "m": "A spring rising in a basin of moor grit, with one standing stone at its lip, shoulder high.",
+   "col": "Brown water, grey stone, bright green moss.",
+   "d": "A spring in a fold of the moor a day east of the Spiral Fold, and beside it a single standing stone with one mark on it.",
+   "use": "Sweet water on the drove road, and a hook for the Spiral Fold: the same mark, found somewhere else.",
+   "why": "The oldest ring-stone at the Spiral Fold's centre carries a mark that matches no family, and nobody can read it (9-the-wilds-between.md). This stone carries the same mark. The drawing does not say what it means.",
+   "who": "Nobody. Drovers watered here; the last shepherd of the Spiral Fold knows the stone and does not talk about it.",
+   "parts": [
+    [
+     "The fold in the moor",
+     "A dip you do not see until you are in it, with a sheep-path down.",
+     "Wool on the heather."
+    ],
+    [
+     "The spring",
+     "Clear water welling in a stone basin and running off south.",
+     "Good water. A drover's horn cup on a chain."
+    ],
+    [
+     "The stone",
+     "A rough pillar with one mark cut on its east face, deep and clean.",
+     "The mark is the one on the centre stone of the Spiral Fold. It is cut with a different tool."
+    ]
+   ],
+   "x": 270,
+   "y": 1390,
+   "from": "The Spiral Fold"
+  }
+ ],
+ "z3": [
+  {
+   "n": "58",
+   "name": "The Causeway Pit",
+   "tmpl": "pool",
+   "m": "A quarry cut in steps into a hill of grey fen-stone, now flooded to the third step. Half-cut marker stones lie on the upper steps.",
+   "col": "Grey stone, black water, rust stains.",
+   "d": "A flooded quarry on the firm ground north of the road, its sides stepped like a theatre, with long grey stones lying about it roughed out and never finished.",
+   "use": "Cut stone for anyone who can move it, deep clear water, and the place the Causeway came from.",
+   "why": "The Causeway carries a leaning marker every mile (atlas), and the Crown built it in S.-140 (9-the-wilds-between.md, Hollowmere Dam). Its stone came from somewhere on the fen's firm north edge.",
+   "who": "Nobody. Harrow eels in the deep end. Gallows herons on the top step.",
+   "parts": [
+    [
+     "The cart ramp",
+     "A ramp of packed rubble down into the pit, rutted to the axle.",
+     "A stone-sledge with iron runners."
+    ],
+    [
+     "The water",
+     "Black water filling the pit to the third step, still enough to show the sky.",
+     "Harrow eels. On the second step under water, a crane's iron hook."
+    ],
+    [
+     "The unfinished markers",
+     "Seven mile-markers roughed out, each with its number half cut.",
+     "The numbers run past the Causeway's last marker. The Crown meant the road to go further than it goes."
+    ]
+   ],
+   "x": 1950,
+   "y": 110,
+   "from": "The Drowned Lantern's tower seen over the water"
+  },
+  {
+   "n": "60",
+   "name": "The Seed Clamp",
+   "tmpl": "mound",
+   "m": "A long clamp of earth over straw over sacked grain, sealed with a skin of puddled clay a hand thick. A parish seal is pressed in the clay at each end.",
+   "col": "Grey clay, cracked, with green along the cracks.",
+   "d": "A long low hump in a dry field north of Wick Hollow, clay-skinned and cracked like a dry pond, with a stake at each end.",
+   "use": "A choice. Thirty-year-old seed corn that may or may not still grow, sealed by a parish that meant to come back for it.",
+   "why": "S.1 was the Year Without Harvest (the-kingdom-and-the-breaking.md). A parish that would not eat its seed had to hide it from itself. Saint Ebbe's at Wick Hollow is the nearest house.",
+   "who": "Nobody. Ash-rats have not got in; the clay is whole.",
+   "parts": [
+    [
+     "The field",
+     "A field gone to rush, with plough ridges still showing under it.",
+     "A plough-share rusted to lace."
+    ],
+    [
+     "The clamp",
+     "Thirty paces of clay hump, shoulder high, sealed.",
+     "Sacked rye and barley, if the seal has held."
+    ],
+    [
+     "The end stake",
+     "An oak stake with a board nailed to it.",
+     "The board reads: SEED OF THIS PARISH. NOT FOOD. Under it, in another hand, a tally of nine names, each struck through."
+    ]
+   ],
+   "x": 1490,
+   "y": 110,
+   "from": "Saint Ebbe's at Wick Hollow"
+  },
+  {
+   "n": "62",
+   "name": "The Grievance Stones",
+   "tmpl": "row",
+   "m": "Field boulders dragged into a row along a cutters' track, each scored with tally cuts made with a slane's edge.",
+   "col": "Grey boulders, white tally scars.",
+   "d": "A row of boulders beside the Moss Hythe track, every one covered in short cut lines in fives, thousands of them.",
+   "use": "The fen's oldest quarrel made visible. Cutters still read it aloud to strangers.",
+   "why": "A peat-cutter's cart paid the Causeway toll and a Slag-Lord's twenty ore carts did not, and broke the road the cutters' tolls repaired: the fen's oldest grievance (the-kingdom-and-the-breaking.md).",
+   "who": "Moss Hythe's cutters pass daily. Nobody lives here.",
+   "parts": [
+    [
+     "The first stone",
+     "A boulder with a few dozen cuts, weathered almost flat.",
+     "Nothing."
+    ],
+    [
+     "The row",
+     "Fourteen stones, each newer than the last, each fuller.",
+     "One cut for every cart that paid. The cutters say so."
+    ],
+    [
+     "The last stone",
+     "The last stone has one face of tallies and one face clean, with a single deep cut across it.",
+     "The cut was made in S.29, the autumn the Causeway tower fell. Nobody has added one since."
+    ]
+   ],
+   "x": 890,
+   "y": 110,
+   "from": "Moss Hythe"
+  },
+  {
+   "n": "64",
+   "name": "The Sunk Farm",
+   "tmpl": "ruin",
+   "m": "A brick farmhouse of two storeys, of which one now shows. The ground has dropped under it evenly, so the walls stand true.",
+   "col": "Red brick, black scorched turf, yellow smoke.",
+   "d": "A farmhouse standing in a hollow of its own, sunk to its upper windows in ground that smokes, its chimney-pot level with the turf.",
+   "use": "A way to see what the burning does over years. A warm, dry upper floor to sleep in, at a price.",
+   "why": "East of Brackenreach the peat burns under the ground; smoke comes out of the moss and fire-wells open down into the Burning Banks (atlas, Z3 places). A house on such ground goes down as the peat goes out from under it.",
+   "who": "Nobody. Ash-rats in number, as at every fire-well.",
+   "parts": [
+    [
+     "The smoking yard",
+     "A yard a storey below the fields round it, ringed by a bank of fallen topsoil.",
+     "A cart sunk to its bed. Warm ground."
+    ],
+    [
+     "The upper floor",
+     "Bedrooms entered through the windows, dry, warm underfoot, the plaster yellowed.",
+     "Beds, a press of linen gone brown, a clock."
+    ],
+    [
+     "The stair down",
+     "The stair goes down into the ground floor, where the air is bad and the walls are hot to the hand.",
+     "The kitchen is as it was left. Nobody who went down to look has said more than that."
+    ]
+   ],
+   "x": 2330,
+   "y": 110,
+   "from": "The Causeway Pit"
+  }
+ ],
+ "z4": [
+  {
+   "n": "64",
+   "name": "The Old Timbers",
+   "tmpl": "row",
+   "m": "Split oak planks laid end to end on crossed pegs of hazel, black and hard as iron, held under the peat until a pool dried and showed them.",
+   "col": "Black oak, brown peat water.",
+   "d": "A line of black planks lying in the bed of a dried pool, running straight from one reed wall to the other, each plank pinned with crossed pegs.",
+   "use": "An older road than the fen's oldest, to follow until the water closes over it.",
+   "why": "The Trackway is two thousand years old, and where it was going and why anyone would build a road into a bog is one of the fen's questions (atlas). This is timber of the same kind. Whether it is the same road is for the owner to say.",
+   "who": "Nobody. Bloodwicks in the warm shallows beside it.",
+   "parts": [
+    [
+     "The dried pool",
+     "A pan of cracked black mud a hundred paces across with reed all round.",
+     "Eel bones."
+    ],
+    [
+     "The planks",
+     "Forty planks in line, each as long as a man, the pegs crossed over them like fingers.",
+     "Between two planks, pressed flat: a wooden bowl, whole."
+    ],
+    [
+     "Where it goes under",
+     "At the pool's north edge the planks go down under the reed at a slope, as if stepping into the water on purpose.",
+     "Nobody has followed it."
+    ]
+   ],
+   "x": 2190,
+   "y": 110,
+   "from": "Low Harrow"
+  },
+  {
+   "n": "66",
+   "name": "The Drowned Fair",
+   "tmpl": "ruin",
+   "m": "A market hall of oak posts on stone pads, open-sided, with a shingled roof now fallen in at one end. The fair field's booth-posts stand in the water round it.",
+   "col": "Grey oak, green weed, black water.",
+   "d": "A roof on posts standing in a knee-deep mere, and round it rows of single posts in the water where booths stood.",
+   "use": "A dry floor in the south fen, a great beam to weigh by, and the fen's memory of a summer.",
+   "why": "Before S.0 the fen had cutters, reed-men, eelers and a road with tolls on it (the-kingdom-and-the-breaking.md, Ordinary life). Such a country held a summer fair on its driest green. Since S.0 there has been no summer.",
+   "who": "Nobody. Harrow eels under the floor. A Gallows heron on the ridge.",
+   "parts": [
+    [
+     "The booth posts",
+     "Rows of posts in the water with rags of awning still nailed to some.",
+     "A pedlar's box sunk by one post: needles, thimbles, a mirror."
+    ],
+    [
+     "The hall",
+     "A plank floor a foot above the water, dry at the south end.",
+     "The fair's weigh-beam hanging from the tie-beam, its pans gone."
+    ],
+    [
+     "The steward's chest",
+     "An iron-bound chest bolted to the hall's end post, lid open.",
+     "The fair's book of stallage. The last page lists the stalls for a fair that was never held."
+    ]
+   ],
+   "x": 2190,
+   "y": 1410,
+   "from": "The ferry path"
+  },
+  {
+   "n": "68",
+   "name": "The Black Oaks",
+   "tmpl": "trees",
+   "m": "Stumps of oak, each as wide as a cart, rooted in the clay under the peat and showing at low water. The wood is black through.",
+   "col": "Black wood, grey water, white fungus.",
+   "d": "At low water, a wood of black stumps standing out of the mere west of Alder Fold, hundreds of them, in no order.",
+   "use": "Bog oak, which carves and burns and sells. A sight that tells you the fen was not always fen.",
+   "why": "The fen's people dig bog oak (atlas, Z4 places). Stumps in the place they grew mean a forest stood here before the water, older than the kingdom and the Trackway.",
+   "who": "Cutters from Alder Fold in a dry month. Harrow eels among the roots.",
+   "parts": [
+    [
+     "The causey of logs",
+     "A cutters' path of laid trunks out from the carr.",
+     "A drag-chain and a pair of timber dogs."
+    ],
+    [
+     "The stumps",
+     "Black stumps to the horizon of reeds, some with the trunk lying where it fell.",
+     "Bog oak, as much as can be dragged."
+    ],
+    [
+     "The cut stump",
+     "One stump was not broken by weather. It was felled, and the cut is clean.",
+     "The cut was made with a narrow blade, by many small strokes. No axe the fen owns would leave it."
+    ]
+   ],
+   "x": 110,
+   "y": 1290,
+   "from": "Alder Fold"
+  },
+  {
+   "n": "70",
+   "name": "The Old Corpseway",
+   "tmpl": "row",
+   "m": "Bench pairs of fen-stone on rubble humps, the track between them gone under. The benches are of the same pattern as the Corpseway's.",
+   "col": "Grey stone, green slime to the tide line.",
+   "d": "Pairs of stone benches standing in open water in a line, each pair on its own drowned hump, with no road between them.",
+   "use": "A way across for anyone who will wade from pair to pair, and a place where the dead were set down that nobody now visits.",
+   "why": "The Corpseway has a pair of benches every mile, where bearers set the dead down (atlas). A raised track across a fen sinks, and a parish that had to keep carrying its dead to Saint Orra's Steps would build a new line beside the old.",
+   "who": "Nobody. Greymaw follow anything carried along it.",
+   "parts": [
+    [
+     "The first pair",
+     "Two benches a stride apart on a hump just clear of the water.",
+     "Names cut on both, close as writing, worn smooth."
+    ],
+    [
+     "The line",
+     "Six pairs, each a bowshot from the last, the middle ones awash.",
+     "On one bench, a bier's carrying pole, rotten."
+    ],
+    [
+     "The pair with one bench",
+     "The fifth pair has one bench. The other was lifted and taken.",
+     "Nobody knows where it went, or who would carry a stone bench through a bog."
+    ]
+   ],
+   "x": 1090,
+   "y": 330,
+   "from": "The Corpseway"
+  },
+  {
+   "n": "72",
+   "name": "The Prentice Stakes",
+   "tmpl": "row",
+   "m": "Alder stakes as thick as a thigh driven in rows into the worst ground the stake-hands could find. Some stand true. Most have sunk.",
+   "col": "Black stake-heads, brown water.",
+   "d": "A patch of open bog set with rows of black stake-heads, some standing a hand high and many more showing only as rings in the surface.",
+   "use": "A place to learn what Staking was, and to see at a glance who had the word and who did not.",
+   "why": "Staking was a word said into each stake as it was driven; the old stakes hold and new ones sink in a season or two (atlas, the Old Crafts). Stakeby's hands broke up in S.29. A trade taught by mouth needs ground to teach on.",
+   "who": "Nobody. The last stake-hand comes here, by report, and counts.",
+   "parts": [
+    [
+     "The firm edge",
+     "A hump of clay with a mallet-rack on it, empty.",
+     "A beetle-headed mallet too heavy for one person."
+    ],
+    [
+     "The rows",
+     "Nine rows. In each, the first stake stands and the later ones have gone down.",
+     "Each standing stake has a hand's notch, the hands' own marks."
+    ],
+    [
+     "The newest row",
+     "One row is fresh. Its stakes are a season old and already a hand lower than they were driven.",
+     "The first of them has no notch."
+    ]
+   ],
+   "x": 1410,
+   "y": 790,
+   "from": "The Nine Stakes"
+  },
+  {
+   "n": "74",
+   "name": "The Fog-Bell",
+   "tmpl": "tower",
+   "m": "A frame of four oak legs on a stone pad, roofed with a cap of lead, carrying a bronze bell the height of a child. The frame leans.",
+   "col": "Grey oak, grey lead, green bronze.",
+   "d": "A bell under a little lead roof on four legs, standing on a hump in the reeds north of Low Harrow with nothing else in sight.",
+   "use": "A sound that carries to the Causeway. A thing to ring, with all that ringing brings.",
+   "why": "The Causeway Watch rang the fog-bells (the-kingdom-and-the-breaking.md). The dry ways leave the Causeway at the Cold Passing and cross this ground; a bell out here would call a lost walker back to them.",
+   "who": "Nobody. Greymaw on the dry ways.",
+   "parts": [
+    [
+     "The hump",
+     "A stone-faced hump five paces across with a mooring ring.",
+     "A punt pole."
+    ],
+    [
+     "The bell",
+     "A plain Watch bell, not a carrying bell, with a rope of new hemp.",
+     "The rope is new. Somebody replaces it."
+    ],
+    [
+     "The crack",
+     "A crack runs up the bell's lip a hand's length.",
+     "Rung, it gives two notes at once. The fen people say the second one is answered."
+    ]
+   ],
+   "x": 1830,
+   "y": 130,
+   "from": "The Old Timbers"
+  }
+ ],
+ "z4b": [
+  {
+   "n": "45",
+   "name": "The North Base",
+   "tmpl": "tower",
+   "m": "A pillar of Crown brick six feet square and twice a man's height, capped with a stone slab. A bronze stud is leaded into the slab's centre.",
+   "col": "Red brick, grey cap, green bronze.",
+   "d": "A square brick pillar alone on the basin's north-east rim, too thick to be a chimney and too short to be a tower.",
+   "use": "The one point in the basin that has not moved. Whoever stands on it can see how far everything else has.",
+   "why": "Royal surveyors walled the basin into measured fields two centuries ago (atlas, the Drowned Measures). A survey is laid out from a measured line between two fixed ends. The Silt Readers began when a mark stayed still while a bank moved.",
+   "who": "Nobody. The Silt Readers sight on it.",
+   "parts": [
+    [
+     "The rim path",
+     "A path along the dry rim, worn by one pair of feet at a time.",
+     "A reader's sighting staff left leaning."
+    ],
+    [
+     "The pillar",
+     "Brick laid tight, the corners still sharp, iron rungs up the south face.",
+     "On the cap, the stud, with a cross cut in it finer than a hair."
+    ],
+    [
+     "The cut on the east face",
+     "A line of words cut in the brick at eye height.",
+     "FROM THIS POINT. Nothing else. The matching words are at the other end."
+    ]
+   ],
+   "x": 1410,
+   "y": 110,
+   "from": "The King's Sluice"
+  },
+  {
+   "n": "47",
+   "name": "The Culvert Kilns",
+   "tmpl": "ruin",
+   "m": "Three clamp kilns of fired clay and brick, open-topped, beside pits where the clay was dug. The pits are ponds.",
+   "col": "Red and purple brick, yellow clay, green water.",
+   "d": "Three squat brick ovens on the basin's north edge with square ponds beside them, and wasters heaped between: bricks fused into lumps.",
+   "use": "Brick for mending a bank, which is worth more here than coin. Clay.",
+   "why": "The King's Measures drained through brick culverts (atlas). Brick is not carried forty miles if clay lies at hand, so the culverts' bricks were burned beside the work.",
+   "who": "Nobody. Harrow eels in the clay ponds.",
+   "parts": [
+    [
+     "The clay ponds",
+     "Four square ponds with a plank across one.",
+     "Clay, blue and clean, a spade deep."
+    ],
+    [
+     "The kilns",
+     "Three ovens, one still full: a last firing stacked and never lit.",
+     "Green bricks by the thousand, unfired, sound under their own dust."
+    ],
+    [
+     "The wasters",
+     "A heap of fused brick, and on top of it one brick set apart.",
+     "It is stamped with a crown and a surveyor's initials, and scratched under them: THE LAST."
+    ]
+   ],
+   "x": 970,
+   "y": 110,
+   "from": "The North Base"
+  },
+  {
+   "n": "49",
+   "name": "The South Base",
+   "tmpl": "tower",
+   "m": "The twin of the North Base, of the same brick. Only its cap and four courses show above water.",
+   "col": "Red brick under green weed, grey cap.",
+   "d": "A square of stone a hand above the water in the basin's flooded south-west, with brick showing under it.",
+   "use": "Proof the water has risen a pillar's height at this end, and the other end of the line every wall in the basin is square to.",
+   "why": "The same survey (atlas, the Drowned Measures). The basin fills a field at a time since nobody kept the sluices after S.0.",
+   "who": "Nobody. Reed-jaws, proposed in the bestiary, keep the deep pockets at this end.",
+   "parts": [
+    [
+     "The wall-top way",
+     "A drowned wall whose top is a path at low water, leading out to the cap.",
+     "A boat-hook."
+    ],
+    [
+     "The cap",
+     "A stone slab a hand above the water with a bronze stud at its centre.",
+     "The stud, the twin of the northern one."
+    ],
+    [
+     "The words under water",
+     "Below the surface on the west face, cut letters, felt by hand.",
+     "TO THIS POINT."
+    ]
+   ],
+   "x": 110,
+   "y": 1410,
+   "from": "Milebank, the south end and its waiting ground"
+  },
+  {
+   "n": "51",
+   "name": "The Pound",
+   "tmpl": "ring",
+   "m": "A round wall of mortared stone, head high and a stride thick, with one gate and a pinder's hut built against the outside.",
+   "col": "Grey stone, white mortar, brown dung.",
+   "d": "A round stone pen on a bank at the basin's west edge, its gate hung with a chain.",
+   "use": "A wall that keeps beasts in and water out. The one ring of dry ground on the west side that nobody disputes.",
+   "why": "The measured fields were let to tenants by the measure and their harvests weighed for rent (atlas). Where rent is owed, stock is seized for it and held until it is paid.",
+   "who": "An unnamed household keeps goats in it. They did not build it and pay nobody for it.",
+   "parts": [
+    [
+     "The gate",
+     "An oak gate on a chain, with a tariff board beside it.",
+     "The board lists the fee to redeem a cow, a pig, a goose."
+    ],
+    [
+     "The ring",
+     "A round yard twenty paces across, dry, deep in old dung.",
+     "Goats. A trough cut from one stone."
+    ],
+    [
+     "The pinder's hut",
+     "A lean-to against the wall with a slate hung inside.",
+     "The slate lists beasts held and never redeemed. The last entry is a plough-ox, S.0."
+    ]
+   ],
+   "x": 110,
+   "y": 650,
+   "from": "Rain-barrels and woodpiles kept off the passage"
+  },
+  {
+   "n": "53",
+   "name": "The Let Farm",
+   "tmpl": "ruin",
+   "m": "A tenant's farmhouse of Crown brick with a stone lintel, built to the pattern of every other in the basin. Roofless, standing on its own foundation platform a foot above water.",
+   "col": "Red brick, black rafters, grey water.",
+   "d": "A roofless brick farmhouse on a square island of its own footings on the basin's east side, with a lintel stone cut with words.",
+   "use": "A standing example of what every drowned house in the basin was, with its lease cut over the door.",
+   "why": "The Crown let the measures to tenants (atlas). The Peg Houses and the Crooked Pair are houses of this country; this one never got a household back.",
+   "who": "Nobody. Greymaw on the dry approach.",
+   "parts": [
+    [
+     "The platform",
+     "A brick platform a foot clear of the water with a boat ring.",
+     "Mussel shells in heaps: somebody ate here for a season."
+    ],
+    [
+     "The house",
+     "Two rooms and a dairy, the chimney breast whole.",
+     "A dresser. A cheese press."
+    ],
+    [
+     "The lintel",
+     "A stone over the door cut with a crown, a measure number and four lines.",
+     "The lines are the lease: so many bushels at harvest, and KEEP THE WALL. The wall is the one that failed."
+    ]
+   ],
+   "x": 1350,
+   "y": 510,
+   "from": "Far Bank Gate and the Return Shelf"
+  },
+  {
+   "n": "55",
+   "name": "The Surveyor's Grave",
+   "tmpl": "mound",
+   "m": "A low mound faced with Crown brick on the highest point of the west bank, with a headstone of pale stone.",
+   "col": "Red brick, pale stone, grey lichen.",
+   "d": "A brick-faced grave on a bank top with a tall headstone, alone, looking east over the whole basin.",
+   "use": "The best view of the measured fields there is, and the one man the basin buried with honour.",
+   "why": "The basin was the work of royal surveyors (atlas). One of them, dying on the job, would be buried where he could see it. The Surveyors' Mound is a mile east.",
+   "who": "Nobody. The Silt Readers keep the headstone clean.",
+   "parts": [
+    [
+     "The bank top",
+     "A grassed bank with a mown path. Somebody mows it.",
+     "A scythe-stone."
+    ],
+    [
+     "The grave",
+     "A mound a stride high with a brick kerb.",
+     "A surveyor's chain laid round the kerb, link by link, rusted to the brick."
+    ],
+    [
+     "The headstone",
+     "A crown, an office (HIS MAJESTY'S SURVEYOR OF THE MEASURES) and a blank where the name flaked away.",
+     "Under the blank, cut later by another hand: HE WAS OUT BY A FOOT."
+    ]
+   ],
+   "x": 110,
+   "y": 1030,
+   "from": "The South Base"
+  }
+ ],
+ "z5": [
+  {
+   "n": "36",
+   "name": "The March Beacon",
+   "tmpl": "tower",
+   "m": "A round tower of knapped flint with chalk-block quoins, three storeys, with an iron fire-basket on top. The stair is inside the wall.",
+   "col": "Black flint, white chalk, red rust.",
+   "d": "A round flint tower on the last high down before the coast country, with a rusted iron basket on its head.",
+   "use": "The far-seeing point of the south-east Downs. A fire here is seen at Whitlow and, they say, was once seen at Wexhaven.",
+   "why": "March-lords held the Downs from the Crown and owed it levies (the-kingdom-and-the-breaking.md). Lords who owe men for war keep a way to call them. Whitlow's march-lord sailed in S.3 (9-the-wilds-between.md).",
+   "who": "Wintermen from the nearest hold, some nights, watching the Trace.",
+   "parts": [
+    [
+     "The beacon green",
+     "A ring of mown turf with a tether post.",
+     "Horse dung, fresh."
+    ],
+    [
+     "The tower",
+     "A door a man must stoop through and a stair in the wall's thickness.",
+     "A firewood store, full, the faggots bound with the lord's own knot."
+    ],
+    [
+     "The basket",
+     "An iron basket a stride across, laid ready with dry furze under a tarred cloth.",
+     "It has been laid ready since S.3. The steward's order was to light it when the King came back."
+    ]
+   ],
+   "x": 1410,
+   "y": 1410,
+   "from": "A grange's mile ends at a chain"
+  },
+  {
+   "n": "38",
+   "name": "The Flint Pits",
+   "tmpl": "shaft",
+   "m": "Round shafts cut through chalk to a seam of black flint, each two men deep, with low galleries running off the bottom. Dug with antler.",
+   "col": "White chalk, black flint, yellow antler.",
+   "d": "A field of saucer-shaped hollows on the south-west down, dozens of them, each with a rim of grassed spoil.",
+   "use": "Flint, which strikes fire and cuts. Low dry galleries to hide in. A working older than anything else on the Downs.",
+   "why": "The Kings' Barrows were old when the first remembered king was crowned, and nobody knows who cut the White Horse (9-the-wilds-between.md). People were on these downs long before the kingdom.",
+   "who": "Nobody. Greymaw den in the open pits.",
+   "parts": [
+    [
+     "The hollows",
+     "Sixty or so dimples in the turf, each ten paces across.",
+     "Flint flakes in the molehills, sharp as the day they were struck."
+    ],
+    [
+     "The open pit",
+     "One pit has been dug out again: a white shaft with footholds.",
+     "At the bottom, three crawling galleries and a floor of chalk rubble."
+    ],
+    [
+     "The gallery end",
+     "At one gallery's end a pick of red deer antler lies where it was put down.",
+     "Its handle is printed with a thumb in chalk dust. Past it, the seam was left unworked."
+    ]
+   ],
+   "x": 110,
+   "y": 1410,
+   "from": "The warden's cottage at the ridge's end"
+  },
+  {
+   "n": "40",
+   "name": "Fallow Street",
+   "tmpl": "ruin",
+   "m": "Cob and flint cottages under fallen thatch, in one street on a dry valley floor. The church is flint with a wooden bell-turret.",
+   "col": "White cob, black flint, grey thatch.",
+   "d": "A village street in a fold of the eastern downs with every roof fallen in and every door standing shut.",
+   "use": "A whole village to search, door by door, with the record of its last year chalked on each.",
+   "why": "S.1 was the Year Without Harvest, and the Keeping's parish registers were the only record most people had (the-kingdom-and-the-breaking.md). The grange-holds that survived are the ones with walls; a village without them did not.",
+   "who": "Nobody. The holds on either side both claim its fields and neither will farm them.",
+   "parts": [
+    [
+     "The street",
+     "Fourteen doors, each with tallies chalked on it under a rain-board.",
+     "The tallies count mouths. On every door the count goes down."
+    ],
+    [
+     "The cottages",
+     "One room and a loft each, the thatch lying on the floor.",
+     "Pots. A cradle. Little else: the village sold what it had."
+    ],
+    [
+     "The church",
+     "A flint church with the register's desk by the door.",
+     "The register is there. Its last entry is a burial, written by the man it buries: the hand changes in the middle of the line."
+    ]
+   ],
+   "x": 1410,
+   "y": 970,
+   "from": "Wintermen at a toll chain"
+  },
+  {
+   "n": "42",
+   "name": "The Grey Figure",
+   "tmpl": "field",
+   "m": "A figure cut through turf to chalk, as the Horse is, and never scoured since. Grass has taken it back to a difference in the green.",
+   "col": "Two greens, and white where a hare has scratched.",
+   "d": "On the north down, in low light or light snow, a shape a furlong long shows in the turf. In flat light there is nothing there at all.",
+   "use": "A second mystery for the Downs and a quarrel: the holds will not agree what it shows, so nobody scours it.",
+   "why": "Nobody knows who cut the White Horse or when; the grange-holds scour it every spring, each hold its own stretch, though they agree on nothing else (9-the-wilds-between.md). A figure they could not agree to keep would be lost in a lifetime.",
+   "who": "Nobody. Shepherds avoid grazing it, from habit.",
+   "parts": [
+    [
+     "The viewing bank",
+     "A bank on the facing slope with a worn seat.",
+     "The best place to see it, at dawn."
+    ],
+    [
+     "The figure",
+     "Long curved lines in the turf, a different green.",
+     "Sallow Grange says a plough-team. Cleeve says a man with a staff. Nobody says a horse."
+    ],
+    [
+     "The one scoured patch",
+     "One patch, a few strides across, is kept white.",
+     "Whoever scours it comes at night, and scours only that: a round shape, set where a head or a sun would be."
+    ]
+   ],
+   "x": 830,
+   "y": 110,
+   "from": "A dew-pond on the open down"
+  },
+  {
+   "n": "44",
+   "name": "The Stone Flock",
+   "tmpl": "ring",
+   "m": "Grey sarsen boulders lying on the turf of a dry valley, hundreds, none taller than a ewe. Nobody set them.",
+   "col": "Grey stone, green turf, white lichen.",
+   "d": "A valley floor scattered with grey boulders that from the ridge look exactly like a flock lying down.",
+   "use": "A place shepherds count by and tell lies about. Stone, on downs that have none.",
+   "why": "The drove roads cross the Downs to the granges (atlas, Z5). Whitlow's walls and tithe barn needed stone the chalk does not give.",
+   "who": "Nobody. Greymaw lie among the stones and are not seen until they stand up.",
+   "parts": [
+    [
+     "The drove gate",
+     "A gap in a field bank with a counting post.",
+     "A drover's tally of the stones, cut on the post. It is one more than a count gives."
+    ],
+    [
+     "The flock",
+     "Boulders lying all one way, as sheep lie to the wind.",
+     "Half-split stones with the wedges still in: Whitlow's masons stopped mid-stroke."
+    ],
+    [
+     "The ram",
+     "One stone stands upright, alone, at the valley head.",
+     "It has a hollow ground into its top that holds rain. The hollow is worn glass-smooth, by what is not known."
+    ]
+   ],
+   "x": 470,
+   "y": 1390,
+   "from": "The Flint Pits"
+  }
+ ],
+ "z6": [
+  {
+   "n": "42",
+   "name": "The Watching Hill",
+   "tmpl": "mound",
+   "m": "A chalk bluff above the city with a face of bare chalk a hundred paces long, cut all over with names by knife-point.",
+   "col": "White chalk, green down, grey sea.",
+   "d": "A chalk hill north-west of the upper town whose whole seaward face is scratched with writing, small and close, from the turf down to as high as a person can reach.",
+   "use": "The place Wexhaven's left-behind go to find a name. The clearest view of the inlet and the open sea there is.",
+   "why": "In S.3 the King, the court, the treasury and the Keeping's senior clergy sailed south promising relief, and the harbour was burned behind them (the-kingdom-and-the-breaking.md). The people left on shore watched from somewhere.",
+   "who": "Nobody lives here. Fisher families come up on the day.",
+   "parts": [
+    [
+     "The sheep path",
+     "A path up the back of the hill, worn to chalk.",
+     "Candle ends in a hollow."
+    ],
+    [
+     "The face",
+     "A wall of chalk cut with thousands of names and one date repeated.",
+     "Names of those who sailed, cut by those who stayed. Some have a second date added below."
+    ],
+    [
+     "The top line",
+     "Along the top, in letters a foot high, one sentence.",
+     "WE SAW YOU GO. Under it, smaller and newer: AND WE ARE STILL HERE."
+    ]
+   ],
+   "x": 110,
+   "y": 110,
+   "from": "A gutted house, its stove dragged out"
+  },
+  {
+   "n": "44",
+   "name": "The Proving House",
+   "tmpl": "ruin",
+   "m": "A long shed of brick with twelve hearth bays and a slate roof, half fallen. A tip of cracked iron plates lies down the slope behind it.",
+   "col": "Red brick, blue slate, black and rust iron.",
+   "d": "A long brick shed alone in the fields north-east of the city, and behind it a slope of rusted iron plates thrown down like broken crockery.",
+   "use": "Slag-iron, cracked but still slag-iron, in a quantity the reavers have not found. It will start a fight when they do.",
+   "why": "The Crown refitted the fleet with slag-iron stoves, and under Osbert III the fleet learned to winter at sea (atlas, the Round). A stove that goes to sea is fired hard on land first, and the ones that crack are thrown out.",
+   "who": "Nobody yet. Corvin Hale's reavers work the upper town a mile away.",
+   "parts": [
+    [
+     "The cart road",
+     "A paved road from the city, grassed over.",
+     "A plate-sledge with a broken trace."
+    ],
+    [
+     "The bays",
+     "Twelve brick bays, each with a stove-bed and a flue.",
+     "In the seventh bay, a galley stove whole, sitting where it was proved and never collected."
+    ],
+    [
+     "The tip",
+     "Hundreds of cracked plates lying down the bank.",
+     "Each is stamped with a ship's name. Some of the names are in the inlet. Some never came back to it."
+    ]
+   ],
+   "x": 1410,
+   "y": 110,
+   "from": "Salt-pan smoke over the roofs"
+  },
+  {
+   "n": "46",
+   "name": "The Seamark",
+   "tmpl": "tower",
+   "m": "A stepped pyramid of mortared stone thirty feet high, once limewashed white, on the height west of the city. Solid, with no room inside.",
+   "col": "Grey stone, flakes of white, yellow lichen.",
+   "d": "A blunt stone pyramid on the high ground west of the city, above the slip, grey now, with a rusted iron ring at its top.",
+   "use": "A pilot's mark for the inlet's mouth. Line it up with the dead light-tower and you are in the channel.",
+   "why": "Wexhaven stands on a deep-water inlet, and the Royal Roads' buoys still ring thirty years untended (atlas). A harbour with royal buoys has leading marks on shore to steer by.",
+   "who": "Nobody. Gulls.",
+   "parts": [
+    [
+     "The cliff path",
+     "A path up the slope from Wat Hebble's slip.",
+     "A lime bucket, the lime set solid in it."
+    ],
+    [
+     "The mark",
+     "A stepped pyramid with no door, its seaward face cleaner than the rest.",
+     "The seaward face has been limewashed again, not long ago, as high as a brush on a pole reaches."
+    ],
+    [
+     "The ring",
+     "An iron ring at the top, with a block and a frayed line.",
+     "The line is for hoisting a lantern. There is tallow on the top step."
+    ]
+   ],
+   "x": 110,
+   "y": 670,
+   "from": "A slip of the lower city's stone"
+  }
+ ],
+ "z7": [
+  {
+   "n": "58",
+   "name": "The Green Hollow",
+   "tmpl": "pool",
+   "m": "A natural hollow in the tundra's edge, floored with moss a hand deep over warm gravel. A seep of rust-coloured water rises at its middle into a basin of laid stones.",
+   "col": "Bright green, rust orange, white frost at the rim.",
+   "d": "A round hollow on the Cold Edge filled with green moss, steaming faintly, with frost standing in a clean ring all the way round its lip.",
+   "use": "Warm ground to sleep on at the Edge, drinkable water, and the last grazing the Hoarfolk had.",
+   "why": "The Hoarfolk drove herds to the Edge every autumn to graze the warm moss (9-the-wilds-between.md, the Cold Edge). Green moss in midwinter is the only green in the north (atlas, the Hoar).",
+   "who": "Nobody. Hoar-bears walk the ice edge and do not come down onto the warm.",
+   "parts": [
+    [
+     "The frost ring",
+     "A hand-wide band of hoar frost circling the hollow where warm meets cold.",
+     "Antler tines pushed upright into the frost, a few dozen, grey with age."
+    ],
+    [
+     "The moss",
+     "Moss thick enough to lie on, cropped short in the past and now grown long.",
+     "Under it, reindeer droppings thirty years old, dry as chaff."
+    ],
+    [
+     "The seep",
+     "A basin of fitted stones a stride across, the water warm and tasting of iron.",
+     "A tin cup chained to a stone: southern prospectors drank here too, and somebody thought the next one would need a cup."
+    ]
+   ],
+   "x": 930,
+   "y": 110,
+   "from": "The Cold Edge and the frozen herd"
+  },
+  {
+   "n": "61",
+   "name": "The Drift Wall",
+   "tmpl": "row",
+   "m": "Boulders rolled into two low walls, knee high, running for a mile and closing toward each other. Where they meet there is a pen of larger stones.",
+   "col": "Grey stone, white ice, brown bone.",
+   "d": "Two lines of low stones running across the tundra edge and drawing together like the sides of a funnel, with a round pen at the narrow end.",
+   "use": "The Hoarfolk's own stonework, for comparison with the rings they say they did not raise. A pen that still holds whatever is driven into it.",
+   "why": "The Hoarfolk were reindeer herders who measured wealth in animals, and drove their herds to the Edge each autumn (atlas, the Hoar). Herders who drive need somewhere to drive to.",
+   "who": "Nobody. A hoar-bear uses the pen as a lie-up.",
+   "parts": [
+    [
+     "The wide mouth",
+     "Two rows of stones a bowshot apart, each stone no bigger than a man can roll.",
+     "A herder's antler-handled switch."
+    ],
+    [
+     "The walls",
+     "A mile of knee-high wall, straight, the gaps stopped with turf.",
+     "Tufts of reindeer hair in the stones."
+    ],
+    [
+     "The pen",
+     "A round pen of boulders chest high with one gap.",
+     "Its floor is bone, a hand deep. The last herd driven in was never let out; whether by choice is not known."
+    ]
+   ],
+   "x": 130,
+   "y": 110,
+   "from": "The Green Hollow"
+  },
+  {
+   "n": "63",
+   "name": "The Leaving Ground",
+   "tmpl": "ring",
+   "m": "Rings of hearth-stones and tent-weights on a gravel flat, thirty or more. Goods are stacked in the middle of each ring under hides weighted with stones.",
+   "col": "Grey gravel, brown hide, white frost.",
+   "d": "A gravel flat at the Edge set with rings of stones where tents stood, and in every ring a neat stack under a frozen hide.",
+   "use": "The household goods of a whole people, left in order by owners who meant to come back for them.",
+   "why": "Some Hoarfolk walked south across the Scald after their herds died between S.1 and S.5; carriers on the Bell Road call them ice-walkers (atlas, the Hoar). People crossing the Scald on foot carry only what they must.",
+   "who": "Nobody. Hoar-bears have been at some of the stacks.",
+   "parts": [
+    [
+     "The outer rings",
+     "Tent rings with their hearths swept and the weights set back in place.",
+     "Under the hides: sledges, cooking stones, sewn bags of dried fish gone to dust."
+    ],
+    [
+     "The middle rings",
+     "Larger rings, the stacks higher.",
+     "Carved antler, harness set with seal teeth, a drum."
+    ],
+    [
+     "The ring with no stack",
+     "One ring is empty and its hearth has fresh ash.",
+     "Somebody came back. They took what was theirs, lit one fire, and left again by the same line."
+    ]
+   ],
+   "x": 2110,
+   "y": 110,
+   "from": "The rings of the Bald Hills"
+  },
+  {
+   "n": "65",
+   "name": "The Last Cairn",
+   "tmpl": "mound",
+   "m": "A cairn three men high built of Scald stone, black and yellow, with a slate let into its south face behind a flap of lead.",
+   "col": "Black and sulphur-yellow stone, grey lead.",
+   "d": "The biggest cairn in the north, alone at the Scald's north-east corner where the Edge meets the first slopes of the Marrow.",
+   "use": "The prospectors' furthest point, and their register: who went past, and who came back to say so.",
+   "why": "Old cairns of the Citadel prospectors cross the Scald, many fallen (atlas). A line of cairns ends somewhere, and the last one is where people leave word.",
+   "who": "Nobody. Ork packs cross to the Marrow road south of it.",
+   "parts": [
+    [
+     "The approach",
+     "A line of small cairns leading in, each within sight of the next.",
+     "A walking pole stuck upright in each, where one survives."
+    ],
+    [
+     "The cairn",
+     "A tower of fitted stones, too well built to be hurried work.",
+     "A cache in its foot: lamp oil in a sealed can, hard bread, a coil of line."
+    ],
+    [
+     "The slate",
+     "A slate scratched with names in two columns under a lead flap.",
+     "OUT and BACK. The OUT column is three times the length of the other. The last name in it is not a Citadel name."
+    ]
+   ],
+   "x": 2610,
+   "y": 110,
+   "from": "The Leaving Ground"
+  },
+  {
+   "n": "67",
+   "name": "The Assayers' Hut",
+   "tmpl": "ruin",
+   "m": "A hut of mortared stone with a slate roof and a brick furnace built into one end. The door is iron.",
+   "col": "Grey stone, blue slate, red brick.",
+   "d": "A small stone hut with an iron door on the lower slope under the Marrow, with a furnace chimney too large for it.",
+   "use": "A sound roof on the ork-held side of the country, and Kell Tor's own tools left where its men put them down.",
+   "why": "Kell Tor kept the assay house that stamped iron's grade (the-kingdom-and-the-breaking.md). Prospect samples from the Scald would be tried near where they were dug before anything was carted to the crag. Kell Tor has been silent since S.1.",
+   "who": "Nobody. Ork packs on the Marrow road, a mile south.",
+   "parts": [
+    [
+     "The iron door",
+     "A plate door on strap hinges, shut with a bar on the outside.",
+     "The bar is on the outside. Whoever left meant to keep something out, not in."
+    ],
+    [
+     "The room",
+     "A bench, a furnace, shelves of crucibles and sample trays numbered in chalk.",
+     "Scales in a glass case. Ore samples by the hundred."
+    ],
+    [
+     "The stamp box",
+     "A locked box bolted under the bench.",
+     "Kell Tor's grading stamps, if they are still in it. With them any bar of iron on the Round could be stamped first grade."
+    ]
+   ],
+   "x": 2950,
+   "y": 490,
+   "from": "The Last Cairn"
+  },
+  {
+   "n": "70",
+   "name": "The Brimstone Diggings",
+   "tmpl": "shaft",
+   "m": "Shallow pits and trenches cut through the Scald's yellow crust, shored with slag-iron hoops where the ground is hot. Spoil lies in bright heaps.",
+   "col": "Sulphur yellow, brown crust, black iron.",
+   "d": "A patch of the western Scald dug over into pits, with heaps of yellow spoil beside them brighter than anything else in the country.",
+   "use": "Brimstone for the taking. A lesson in what the Scald's ground is before the walker meets a Sink.",
+   "why": "The Scald is a brown and yellow plain crusted with sulphur, and the air in its hollows kills (atlas). Citadel prospectors crossed it and left cairns; they would not have left the sulphur.",
+   "who": "Nobody. Nothing lives here.",
+   "parts": [
+    [
+     "The sledge stand",
+     "A levelled stand with a broken sledge and a stack of empty panniers.",
+     "Panniers, sound."
+    ],
+    [
+     "The spoil heaps",
+     "Yellow heaps as high as a man, crusted hard.",
+     "Brimstone, pure enough to burn blue."
+    ],
+    [
+     "The deep pit",
+     "One pit goes down four ladders and is hooped with iron all the way.",
+     "At the bottom the diggers stopped at a floor of black glass, as in the Glass Field. They did not try to break it."
+    ]
+   ],
+   "x": 710,
+   "y": 530,
+   "from": "A fallen cairn"
+  },
+  {
+   "n": "73",
+   "name": "The Proving Posts",
+   "tmpl": "row",
+   "m": "Oak posts as thick as a man's body, set a pace apart in a row and bound with iron hoops. Every one is hacked.",
+   "col": "Grey oak, rust, pale fresh-looking cuts.",
+   "d": "A row of great hacked posts on bare ground north of Dunmarrow, some cut half through, with a stone bench facing them.",
+   "use": "Where Dunmarrow tried its blades. It tells anyone who can read a cut what the smiths could do.",
+   "why": "Dunmarrow made blades and the Watch's swords, and its smiths cut marks into slag-iron: glim, keen, rime, ember, dull-voice (atlas, the Old Crafts). A blade is tried on something before it is stamped.",
+   "who": "Nobody. Ork packs are in force at Dunmarrow.",
+   "parts": [
+    [
+     "The masters' bench",
+     "A stone bench with a rack behind it for blades awaiting trial.",
+     "The rack is empty. A whetstone, worn to a saddle."
+    ],
+    [
+     "The posts",
+     "Twelve posts, each scarred with hundreds of test cuts at shoulder height.",
+     "Beside each cut, a small punch-mark: passed."
+    ],
+    [
+     "The seventh post",
+     "The seventh post is cut clean through, in one stroke, at the height of a neck.",
+     "The cut face is as smooth as planed wood. There is no punch-mark beside it."
+    ]
+   ],
+   "x": 2350,
+   "y": 650,
+   "from": "Dunmarrow's one gate"
+  },
+  {
+   "n": "75",
+   "name": "Hob's Seat",
+   "tmpl": "mound",
+   "m": "A natural outcrop of grit weathered into the shape of a chair, on a knoll. A step has been cut up to it and a niche under it.",
+   "col": "Grey grit, green bronze stains.",
+   "d": "A rock like a great chair on a knoll north of Hob's Height, facing out over the Scald, its seat worn to a polish.",
+   "use": "The founders' own holy place, if they had one. It looks straight down the line the bells' sound was meant to travel.",
+   "why": "Hob's Height is named for a miner of legend, and its people were poor, stubborn and devout (the-kingdom-and-the-breaking.md). A place named for a man keeps somewhere he is said to have sat.",
+   "who": "Nobody. Goblins from Hob's Height's shafts. The listener of Hob's Height is said to come up here.",
+   "parts": [
+    [
+     "The cut step",
+     "Nine steps cut in the knoll, worn hollow.",
+     "Sprue and casting scrap pressed into the cracks, bronze gone green."
+    ],
+    [
+     "The seat",
+     "A stone chair that fits a sitting man, polished by use.",
+     "Sit in it and the wind off the Scald hums in the hollow behind the head."
+    ],
+    [
+     "The niche",
+     "A niche under the seat closed with a slate.",
+     "Small bells, each no bigger than a thumb, one for every master founder. The row is not full: there is room for more."
+    ]
+   ],
+   "x": 150,
+   "y": 690,
+   "from": "Hob's Height and the Bell-Spire"
+  },
+  {
+   "n": "77",
+   "name": "The Refused Shaft",
+   "tmpl": "shaft",
+   "m": "A stone-lined shaft four paces across with a winding-frame never completed. The collar is capped with a single slab, and a Holding mark is cut across slab and collar together.",
+   "col": "Grey stone, black iron, a white-cut mark.",
+   "d": "A capped shaft on bare ground north of the rim, with half a winding-frame over it and no spoil heap to speak of.",
+   "use": "A place where hewers said no and the answer was cut in stone. Warm air comes up round the slab.",
+   "why": "Objections to digging deeper were filed under superstition (the-kingdom-and-the-breaking.md, The objections). The Hewers' Lodge kept Holding: marks cut so a roof would stand (atlas, the Old Crafts). A Lodge that would not sink a shaft further could close it in the one way nobody could undo.",
+   "who": "Nobody. Goblins at the spoil heaps to the south.",
+   "parts": [
+    [
+     "The frame",
+     "Two legs of a winding-frame standing, the other two lying beside them still in their slings.",
+     "A winding drum with no rope."
+    ],
+    [
+     "The spoil",
+     "A heap no bigger than a cottage: the shaft did not go far.",
+     "Ordinary rock. No ore."
+    ],
+    [
+     "The cap",
+     "A slab a hand thick lying over the collar, with a mark cut across the join.",
+     "Round the mark, the Lodge masters' own signs, and three words: NOT THIS ONE. The drawing does not say what they met."
+    ]
+   ],
+   "x": 1050,
+   "y": 810,
+   "from": "Goblins at a spoil heap"
+  }
+ ],
+ "z8a": [
+  {
+   "n": "35",
+   "name": "The Closed Accounts",
+   "tmpl": "graves",
+   "m": "Slabs of pale Shore stone laid flat, each cut as a ledger page in two columns. The ground is terraced and walled.",
+   "col": "Pale stone, black cut lines, dry grass.",
+   "d": "A walled hillside of flat pale gravestones, every one ruled and figured like a page from a counting-house book.",
+   "use": "The Tally's faith shown plainly. A place to learn what a quay family was worth, and who died owing.",
+   "why": "The Tally teaches that a soul's account closes at death and that dying in debt is the one sin (atlas, the Sable Shore).",
+   "who": "A warden of the ground, unnamed, paid by the counting-houses. No beasts.",
+   "parts": [
+    [
+     "The gate",
+     "An iron gate with a balance cut over it, both pans level.",
+     "A box for the warden's fee."
+    ],
+    [
+     "The ledgers",
+     "Hundreds of slabs, each with a name, two columns and a double line under them.",
+     "Every one balances. The sums are real: families pay to have them cut true."
+    ],
+    [
+     "The lower terrace",
+     "A terrace below the wall where the slabs lie face down.",
+     "Debtors. Turn one and the columns are there, with no line drawn under them."
+    ]
+   ],
+   "x": 110,
+   "y": 1410,
+   "from": "The Limewalks"
+  },
+  {
+   "n": "37",
+   "name": "The White Pit",
+   "tmpl": "shaft",
+   "m": "An open quarry in white limestone worked in benches, with kiln-roads cut down its sides. The oldest face is abandoned.",
+   "col": "White stone, white dust, grey smoke.",
+   "d": "A white pit in the hills south-east of the city, bright enough to hurt the eye, with carts crawling on its roads.",
+   "use": "Where the Limewalks' stone comes from, and where the Greys are out of the quays' sight.",
+   "why": "The Greys are Orlen's refugees and their children, and do the work the quays will not: salt-pans, lime kilns, dead-carts. They use hewers' hand as a language the quays cannot overhear (atlas).",
+   "who": "Greys, by the dozen, and a quay overseer. No beasts.",
+   "parts": [
+    [
+     "The kiln road",
+     "A rutted white road with a tally-hut at its head.",
+     "A tally of loads, kept in chalk."
+    ],
+    [
+     "The working benches",
+     "Three benches of fresh stone, the face drilled and wedged.",
+     "Wedges, feathers, sledge-hammers. Northern tools, some with Citadel stamps."
+    ],
+    [
+     "The old face",
+     "An abandoned face at the pit's far end, out of the overseer's line of sight.",
+     "Cut into it, a full hand high: the hewers' signs for the five Citadels, in a row, and under them fresh flowers."
+    ]
+   ],
+   "x": 1170,
+   "y": 1410,
+   "from": "The Limewalks"
+  },
+  {
+   "n": "39",
+   "name": "The Compact Stones",
+   "tmpl": "row",
+   "m": "Pillars of dressed pale stone, twice a man's height, set a mile apart along a ditch. Each is cut on two faces with a quay's mark.",
+   "col": "Pale stone, grey lichen.",
+   "d": "A line of tall pale pillars crossing the inland hills along a ditch, each with a different mark on its east and west face.",
+   "use": "The line where Port Sable's land ends. Cross it and a debt is owed to a different quay.",
+   "why": "The eleven ports swore the Compact of Quays in S.-381, which is how the quays count their years (atlas). Eleven seats that tax separately need to know where each one's ground stops.",
+   "who": "A Compact patrol rides the ditch. No beasts.",
+   "parts": [
+    [
+     "The ditch road",
+     "A grassed ditch with a path in it, straight over the hills.",
+     "Hoofprints."
+    ],
+    [
+     "The pillars",
+     "Each pillar carries Port Sable's mark on one face and a neighbour quay's on the other.",
+     "Under each mark, the Compact's year the stone was set: the first year of the count."
+    ],
+    [
+     "The eleventh mark",
+     "On one pillar a third mark has been added on the north face, much newer.",
+     "It is the mark of the youngest seat, cut where it has no boundary to mark. The older marks beside it have been struck with a hammer."
+    ]
+   ],
+   "x": 590,
+   "y": 1410,
+   "from": "The Limewalks"
+  },
+  {
+   "n": "41",
+   "name": "The Refused Camp",
+   "tmpl": "field",
+   "m": "Hut platforms cut into a slope, ditched and laid out in rows, with nothing standing on them. The ground has never been ploughed since.",
+   "col": "Brown grass, white lime patches.",
+   "d": "A slope inland of the coast road cut into hundreds of small level steps, bare, with patches where the grass will not grow.",
+   "use": "Where the north waited outside the wall. The Greys know which step was whose.",
+   "why": "The quays chained their harbours in S.3; seven of the royal fleet's ships reached the chain (atlas, the Lazaret Rocks). The people on them, and those who came after, were not let in, and the Limewalks grew from somewhere.",
+   "who": "Nobody lives here. Greys come on certain days.",
+   "parts": [
+    [
+     "The ditch",
+     "A ditch dug along the camp's seaward side, by the city's order.",
+     "Lime, a hand deep, the length of the ditch."
+    ],
+    [
+     "The steps",
+     "Level platforms the size of a hut, row above row.",
+     "Hearth stones. Northern things: a stove-leg, a bell-clapper, a boot-last."
+    ],
+    [
+     "The bare patches",
+     "Squares where the grass is dead in clean-edged shapes.",
+     "Limed graves. The Greys have marked some with hand-signs scratched on pebbles, and turn the pebbles face down when a quay patrol passes."
+    ]
+   ],
+   "x": 350,
+   "y": 1010,
+   "from": "Hold-goblins out of a drain"
+  }
+ ],
+ "z8b": [
+  {
+   "n": "18",
+   "name": "The Last Vintage",
+   "tmpl": "cave",
+   "m": "A cellar cut into a chalk bank and vaulted in brick, behind a door of oak a hand thick. Racks of oak hold barrels in three tiers.",
+   "col": "White chalk, red brick, black oak.",
+   "d": "A low door in a bank at the head of a dead vineyard, with a year chalked on it.",
+   "use": "The last wine of Vauclere's vines, which can be drunk once or sold once. Cool, dry and defensible.",
+   "why": "The vines failed in S.2, the Sour Years, and the old presses stand idle (atlas, Vauclere). The year before a failure is somebody's last good cellar.",
+   "who": "Nobody. The estate's heirs are in the city and do not know the cellar was never emptied.",
+   "parts": [
+    [
+     "The dead rows",
+     "Vine stocks in rows up the slope, black and brittle.",
+     "A vine-dresser's knife in a stump."
+    ],
+    [
+     "The door",
+     "An oak door with S.1 chalked on it and a bar across.",
+     "Behind it, a vaulted cellar and the smell of wine."
+    ],
+    [
+     "The third tier",
+     "The top tier holds nine barrels set apart, each with a cloth over the bung.",
+     "The cloths are fresh. Somebody tends these nine, tops them up, and has told no one."
+    ]
+   ],
+   "x": 110,
+   "y": 110,
+   "from": "The guest-house"
+  },
+  {
+   "n": "21",
+   "name": "The Hunger Field",
+   "tmpl": "mound",
+   "m": "A long mound of turned earth in a fallow field, never marked. It has sunk at the middle.",
+   "col": "Brown earth, green rye, white lime.",
+   "d": "A fallow field with one long low mound across it, and rye ears laid along the top of the mound in a row.",
+   "use": "What a put-down rising leaves. The country people know it; the court's maps do not show it.",
+   "why": "Vauclere has put down three peasant risings, which it numbers as the First, Second and Third Hunger (atlas). Gibbets at the crossroads show who was made an example of. The rest went somewhere.",
+   "who": "Nobody by day. Country people at night, one or two at a time.",
+   "parts": [
+    [
+     "The field gate",
+     "A gate off its hinges, propped open.",
+     "A notice board with the notice torn off."
+    ],
+    [
+     "The mound",
+     "A hundred paces of mound, waist high.",
+     "Rye ears, laid along it, some this year's."
+    ],
+    [
+     "The far end",
+     "At the far end the mound is fresh.",
+     "It has been lengthened since the Third Hunger. Nobody in the valley will say for whom."
+    ]
+   ],
+   "x": 1410,
+   "y": 1410,
+   "from": "The Queen's Granary"
+  },
+  {
+   "n": "24",
+   "name": "The Burned Mill",
+   "tmpl": "ruin",
+   "m": "A fulling mill of stone below and timber above, on a leat off a side stream. The timber is burned away and the wheel hangs in its pit.",
+   "col": "Grey stone, black timber, green water.",
+   "d": "The stone lower floor of a mill beside a stream, roofless and scorched, with a great wheel fallen sideways in its pit.",
+   "use": "Good stone walls by running water. The fulling stocks are oak and still sound.",
+   "why": "Vauclere is a kingdom of wine, cloth and grain, with cloth towns and tall halls (atlas). Cloth is fulled in mills, and mills belong to somebody a hungry valley has cause to hate.",
+   "who": "Nobody. The country in a Hunger is what hunts here.",
+   "parts": [
+    [
+     "The leat",
+     "A stone-lined leat, dry, with its sluice board gone.",
+     "A miller's eel-trap."
+    ],
+    [
+     "The mill floor",
+     "Stone walls to the first floor, the fulling stocks standing in a row.",
+     "Fuller's earth in a bin. A bolt of cloth burned to a crust."
+    ],
+    [
+     "The wheel pit",
+     "The wheel lies on its side in the pit, half under water.",
+     "Wedged under it, a strongbox, door open, empty. It was opened with its own key."
+    ]
+   ],
+   "x": 1410,
+   "y": 110,
+   "from": "The palace, the Orlen Court and the treasury vaults"
+  },
+  {
+   "n": "26",
+   "name": "The First Terrace",
+   "tmpl": "row",
+   "m": "A terrace wall of blocks each the size of an ox, laid dry and fitted close, far heavier than any wall above it.",
+   "col": "Grey stone, yellow lichen, brown rye.",
+   "d": "At the foot of a terraced hillside, one wall unlike the rest: huge blocks fitted without mortar, with every later terrace built on its shoulders.",
+   "use": "The oldest wall in the valley, older than the vines and perhaps than the kingdom. The pressers swear by it.",
+   "why": "Vauclere's valleys climb in terraces from slow rivers (atlas). Somebody built the first of them, before there was a court to record it. The Pressers' Shrine shows the vine-workers keep their own observances.",
+   "who": "Nobody. Pressers come at what was the vintage.",
+   "parts": [
+    [
+     "The foot path",
+     "A path along the wall's foot, worn into a trench.",
+     "Wine-cups, broken, hundreds, trodden into the path."
+    ],
+    [
+     "The wall",
+     "Nine courses of great blocks, the joints too tight for a knife.",
+     "Builders' marks on some blocks: a few strokes each, in no script the court uses."
+    ],
+    [
+     "The corner block",
+     "The corner block is cut with a shallow basin.",
+     "It is stained dark red to a depth no washing would reach. The first pressing of each year was poured here, until S.2."
+    ]
+   ],
+   "x": 650,
+   "y": 110,
+   "from": "The palace, the Orlen Court and the treasury vaults"
+  },
+  {
+   "n": "28",
+   "name": "The Dovecote",
+   "tmpl": "tower",
+   "m": "A round tower of stone with a conical roof of tiles, lined inside with nest-holes from floor to cap. The manor it served is a field of burned footings.",
+   "col": "Pale stone, red tile, white droppings.",
+   "d": "A round stone tower with a pointed roof standing alone in a field of nettles and burned foundations.",
+   "use": "The only roof left of a manor. Birds, which are meat. A ladder to a view.",
+   "why": "Three Hungers have been put down (atlas). A manor's dovecote fed the lord's table on the tenants' grain, and was the first thing a rising went for and the last thing it could burn.",
+   "who": "Nobody. Doves, gone wild.",
+   "parts": [
+    [
+     "The footings",
+     "Burned footings of a house and barns, nettle-grown.",
+     "A hearth-back cast with a coat of arms, cracked."
+    ],
+    [
+     "The tower",
+     "A doorless round tower, the potence ladder still turning on its post.",
+     "Doves by the hundred. Eggs."
+    ],
+    [
+     "The cap",
+     "At the top of the ladder, under the tiles, a plank floor.",
+     "A bed, a jug and a child's slate. Somebody hid here during the burning, long enough to practise their letters."
+    ]
+   ],
+   "x": 110,
+   "y": 630,
+   "from": "An idle wine press on the terraces"
+  },
+  {
+   "n": "30",
+   "name": "The Exiles' Ground",
+   "tmpl": "graves",
+   "m": "Graves under slabs of local stone, set facing north instead of the country's way. A low wall and a gate with no cross on it.",
+   "col": "Pale stone, dark yew, grey ash-coloured gravel.",
+   "d": "A small walled graveyard on the hill east of the city where every stone faces the same way, and it is not the way of the graves round it.",
+   "use": "Where the north's court lies. The names here are the other half of the Priory's registers.",
+   "why": "Aldric IV sailed in S.3 with the court and the senior clergy; Vauclere keeps the Orlen Court and an heir, and the Priory of the Keeping in Exile holds Orlen's parish books (atlas). A court thirty years in exile has buried people.",
+   "who": "A lay brother of the Priory, unnamed, keeps it. No beasts.",
+   "parts": [
+    [
+     "The gate",
+     "An iron gate with a bell-pull and no bell.",
+     "The bell was taken down. Nobody at the Priory will say when."
+    ],
+    [
+     "The rows",
+     "Forty or fifty slabs, each with a name and an Orlen office: chamberlain, almoner, master of the King's ships.",
+     "The dates run from S.3 on."
+    ],
+    [
+     "The slab with no date",
+     "One slab in the first row is cut with a name and three offices and no year of death.",
+     "The grass over it has never been lifted. The name is of a man still seen at the Orlen Court."
+    ]
+   ],
+   "x": 1410,
+   "y": 890,
+   "from": "The Petitioners' Steps"
+  },
+  {
+   "n": "32",
+   "name": "The Hidden Clos",
+   "tmpl": "well",
+   "m": "A walled plot no bigger than a threshing floor, in an old quarry, with a well. The walls are topped with thorn.",
+   "col": "White quarry stone, green leaves.",
+   "d": "In a worked-out quarry south of the river town, behind a wall with a locked door, a few rows of vines in leaf.",
+   "use": "Living vines, in a country that has none. Worth a rising or a royal pardon, depending who finds them.",
+   "why": "The vines failed in S.2 and rye grows badly on the terraces (atlas). A plant that failed everywhere may not have failed in one sheltered hole, and whoever had it would say nothing.",
+   "who": "An old vine-dresser, unnamed, who will not say whose it is.",
+   "parts": [
+    [
+     "The quarry mouth",
+     "A cart track into a quarry, blocked with brush.",
+     "Fresh footprints, one person's."
+    ],
+    [
+     "The clos",
+     "Six rows of vines on stakes inside a high wall, every leaf whole.",
+     "Grapes, small and sour, in the season."
+    ],
+    [
+     "The well",
+     "A stone well in the corner with a windlass.",
+     "Ordinary cold water. The quarry walls hold the day's heat and keep the frost off the rows, and that may be all the secret there is."
+    ]
+   ],
+   "x": 910,
+   "y": 1410,
+   "from": "The river town"
+  }
+ ],
+ "z8c": [
+  {
+   "n": "18",
+   "name": "The Flood Stair",
+   "tmpl": "well",
+   "m": "A square well of fired brick with a stair winding down its four sides, each step cut with a year. A gauge-house of mud brick stands at its head.",
+   "col": "Red brick, brown water stain, white salt.",
+   "d": "A square pit at the edge of the fields with a stair going down round its walls into shadow, and a little white house beside it.",
+   "use": "The river's record, a step for each year. The proof of what the temples teach, in brick.",
+   "why": "The river has flooded low every year since S.1 (atlas, Sephar). A country that lives by a flood measures it, and keeps the measure where anyone can check it.",
+   "who": "A gauge-keeper, unnamed. Ditch-monitors in the bottom water.",
+   "parts": [
+    [
+     "The gauge-house",
+     "One whitewashed room with a book-rest.",
+     "The flood book, in a hand that changes every generation."
+    ],
+    [
+     "The stair",
+     "Ninety steps round four walls, each with its high-water line and year.",
+     "Above a certain step the lines are near the top. Below it, every line is lower than the one before."
+    ],
+    [
+     "The bottom step",
+     "The lowest step is under a hand of water.",
+     "A line has been cut on it for a year that has not come yet, lower than any, and nobody admits to cutting it."
+    ]
+   ],
+   "x": 1410,
+   "y": 1410,
+   "from": "The oldest temple"
+  },
+  {
+   "n": "21",
+   "name": "The Sand Temple",
+   "tmpl": "ruin",
+   "m": "A stepped temple of fired brick, smaller and steeper than Qesh or Marrah, buried to its second step in blown sand. The roof disc is gone; its socket remains.",
+   "col": "Brown brick, yellow sand, green stain where bronze was.",
+   "d": "The top of a stepped temple standing out of the dunes west of the river, with a square socket on its roof and no disc.",
+   "use": "An older house of the Day than the two that quarrel. Its registers are on its walls, where nobody can amend them.",
+   "why": "The temples at Qesh and Marrah keep registers of noon light that disagree (atlas, Sephar). A third and older register would bear on that, and the desert buries what the river no longer reaches.",
+   "who": "Nobody. Temple law forbids digging here without leave.",
+   "parts": [
+    [
+     "The dune",
+     "A slope of sand up to the second step.",
+     "Potsherds."
+    ],
+    [
+     "The upper steps",
+     "Three steps clear of the sand, a doorway on the third.",
+     "A chamber with its walls painted in columns of noon readings, year after year."
+    ],
+    [
+     "The last column",
+     "The readings stop partway down the last wall.",
+     "They stop generations before the Dim. In the final years written, the figures were already falling."
+    ]
+   ],
+   "x": 110,
+   "y": 1410,
+   "from": "The Embassy Quay"
+  },
+  {
+   "n": "24",
+   "name": "The Disc Foundry",
+   "tmpl": "ruin",
+   "m": "A yard of mud-brick sheds round a casting pit lined with fired clay. A crane-post stands over the pit.",
+   "col": "Brown brick, black scorch, green bronze.",
+   "d": "A walled yard on the north-west bank with a pit in the middle and a great bronze disc lying face down beside it.",
+   "use": "Bronze by the ton. The temples would call taking it theft from the sun.",
+   "why": "Sephar's stepped temples carry bronze sun-discs on their roofs (atlas). Discs that size are cast near the river that carries them.",
+   "who": "Nobody. Ditch-monitors in the old quenching canal.",
+   "parts": [
+    [
+     "The gate",
+     "A gate of palm planks, sealed with a temple seal in clay.",
+     "The seal is whole."
+    ],
+    [
+     "The pit",
+     "A round pit a disc's width across with the mould still in it.",
+     "The mould is for a disc larger than any on a roof."
+    ],
+    [
+     "The fallen disc",
+     "A disc twice a man's height lying face down.",
+     "Its face cannot be seen without turning it. The foundrymen sealed the yard the day they cast it, and the temples have never sent for it."
+    ]
+   ],
+   "x": 110,
+   "y": 110,
+   "from": "The temple at Qesh and its smoked-glass house"
+  },
+  {
+   "n": "27",
+   "name": "The Six Slips",
+   "tmpl": "row",
+   "m": "Six slipways of brick and timber side by side on the river's seaward bank. At the head of each stands a lamp-post of bronze.",
+   "col": "Brown brick, grey timber, bronze, one small flame.",
+   "d": "Six empty slipways in a row on the bank below the city, with a bronze lamp on a post at the head of each.",
+   "use": "Where Sephar waits. A lamp is a lit promise here, and six of them are tended every night.",
+   "why": "In S.9 the Embassy of Lamps, six ships, sailed north to demand restitution. None came back, and nobody on any coast knows what became of them (atlas, Sephar).",
+   "who": "A lamp-tender, unnamed, of the temple. Ditch-monitors on the mud below.",
+   "parts": [
+    [
+     "The bank road",
+     "A paved road along the bank from the Embassy Quay.",
+     "Offerings of oil in sealed jars."
+    ],
+    [
+     "The slips",
+     "Six slipways, their timbers greased as if a hull were due.",
+     "Each has a ship's name on a board."
+    ],
+    [
+     "The sixth lamp",
+     "Five lamps burn. The sixth post has a lamp that is trimmed, filled and never lit.",
+     "The tender will not say why. The sixth ship's board has been turned to face the wall."
+    ]
+   ],
+   "x": 1410,
+   "y": 110,
+   "from": "The temple at Marrah"
+  },
+  {
+   "n": "29",
+   "name": "The Shadow Stones",
+   "tmpl": "row",
+   "m": "Pillars of sandstone, unshaped, set in a line across the desert's edge, each with a pavement of flat stones at its north foot.",
+   "col": "Red sandstone, white sand.",
+   "d": "A line of rough red pillars in the sand west of Qesh, each throwing its shadow onto a strip of paving scratched with lines.",
+   "use": "The oldest clocks in Sephar. The Garden of Hours is their descendant.",
+   "why": "The Garden of Hours is a garden of dials, and at dusk every dial's shadow lengthens together (atlas). Before dials there were posts and marks on the ground.",
+   "who": "Nobody. Temple novices are brought here once.",
+   "parts": [
+    [
+     "The first pillar",
+     "A pillar a man's height with a pavement of nine slabs.",
+     "Noon lines scratched on the slabs, one for each season."
+    ],
+    [
+     "The line",
+     "Nine pillars, each taller than the last.",
+     "Their noon shadows should touch the same scratched line on the same day. They did."
+    ],
+    [
+     "The newest scratches",
+     "On every pavement there is a second set of lines, sharper, beside the old.",
+     "The shadows fall short of the old lines now. Somebody has been marking by how much, each year since S.1."
+    ]
+   ],
+   "x": 110,
+   "y": 890,
+   "from": "The temple at Qesh and its smoked-glass house"
+  },
+  {
+   "n": "31",
+   "name": "The Stranded Barge",
+   "tmpl": "wreck",
+   "m": "A temple barge of acacia planks, flat-bottomed, lying in the bed of a dead canal. Its cargo is crated in palm-fibre.",
+   "col": "Grey wood, brown mud, black glass.",
+   "d": "A long barge sitting upright on cracked mud in a canal with no water in it, a day east of Marrah.",
+   "use": "A cargo of smoked glass, which is how Sephar looks at its sun. Whoever carries it out can name a price at either temple.",
+   "why": "Every temple roof has a smoked-glass sighting-house, and the Glass-Carriers' Path runs between Qesh and Marrah (atlas). The canals are low and stinking because the flood has failed.",
+   "who": "Nobody. A ditch-monitor dens under the hull.",
+   "parts": [
+    [
+     "The dry canal",
+     "A canal bed of cracked mud between brick banks.",
+     "A barge pole, and footprints baked hard."
+    ],
+    [
+     "The barge",
+     "Forty feet of hull, sound, its steering oar shipped.",
+     "Crates of smoked glass in sheets, packed in chaff."
+    ],
+    [
+     "The last crate",
+     "One crate is marked for Marrah with Qesh's seal over it.",
+     "Inside, glass smoked far darker than the rest. A reading taken through it would come out as the old registers say it should. The drawing does not say which temple ordered it."
+    ]
+   ],
+   "x": 1410,
+   "y": 890,
+   "from": "The temple at Marrah"
+  },
+  {
+   "n": "33",
+   "name": "The Monitor Pit",
+   "tmpl": "pool",
+   "m": "A temple cistern of fired brick, open to the sky, with a stair and a feeding platform. Its water is green.",
+   "col": "Brown brick, green water, grey scales.",
+   "d": "A great brick tank sunk in the ground south of the oldest temple, with broad shapes lying still along its ledges.",
+   "use": "A danger with a wall round it. What the temple kept the beasts for is not written.",
+   "why": "Ditch-monitors keep the canals and are best passed at dawn before the sun warms them (atlas, Z8c). The oldest temple has a sanctuary on its mound and a crypt.",
+   "who": "Ditch-monitors, many. Nobody else.",
+   "parts": [
+    [
+     "The rim",
+     "A parapet round the tank with a gate at the stair.",
+     "A rack of long hooked poles."
+    ],
+    [
+     "The water",
+     "Green water with ledges at three heights.",
+     "Monitors on every ledge, the largest as long as a boat."
+    ],
+    [
+     "The feeding platform",
+     "A platform over the deep end with a ring set in it.",
+     "The ring is worn bright on one side, as by a rope let down often: the temple fed them. Why a house of the Day keeps beasts of the ditch is not explained."
+    ]
+   ],
+   "x": 570,
+   "y": 1410,
+   "from": "The oldest temple"
+  }
+ ],
+ "z8d": [
+  {
+   "n": "16",
+   "name": "The First Adit",
+   "tmpl": "cave",
+   "m": "A drift cut by hand into a white scar, a man's height and a man's width, its walls ribbed with pick marks. Lamp niches every ten paces.",
+   "col": "White salt, grey rock, lamp-black.",
+   "d": "A small dark doorway in a white scar high on the north-east slope, with steps worn to a slope leading up to it.",
+   "use": "Six centuries old and dry as a bone. It shows the size the mine was when one family could work it.",
+   "why": "The Saltbacks hold the oldest rock-salt mines on the Round, first cut about S.-600 (atlas).",
+   "who": "Nobody. Nothing lives in it: that is the dread of the place.",
+   "parts": [
+    [
+     "The worn steps",
+     "Steps cut in the rock, hollowed until they are a ramp.",
+     "A salt-sledge runner."
+    ],
+    [
+     "The drift",
+     "A level tunnel in white salt, every pick stroke visible.",
+     "In the niches, lamps of fired clay, a shape nobody makes now."
+    ],
+    [
+     "The end",
+     "The drift stops at a flat face after two hundred paces.",
+     "On the face, hand-prints in lamp-black, dozens, adults and children. Whether the first hewers signed their work or took leave of it is not known."
+    ]
+   ],
+   "x": 1410,
+   "y": 110,
+   "from": "The stair-heads down to the White Galleries"
+  },
+  {
+   "n": "19",
+   "name": "The Brine House",
+   "tmpl": "ruin",
+   "m": "A boiling-house of stone with a roof of slate, long fallen, over a row of lead pans on brick flues. A salt spring rises behind it in a timbered well.",
+   "col": "Grey stone, grey lead, white crust.",
+   "d": "A long roofless building by a white-crusted stream in the south-east of the valley, with shallow metal pans in a row inside.",
+   "use": "Salt by the old way, with no Company and no bond. It still works if somebody feeds the flues.",
+   "why": "Halsing's rock salt has been cut since about S.-600 (atlas). Before anyone cuts rock for salt they boil a spring for it.",
+   "who": "Nobody. The Company owns the valley and has not noticed this.",
+   "parts": [
+    [
+     "The spring",
+     "A timber-lined well with white crust down its sides.",
+     "Brine, strong enough to float an egg."
+    ],
+    [
+     "The pans",
+     "Seven lead pans on brick flues, crusted but whole.",
+     "Rakes, skimmers, a mould for salt loaves."
+    ],
+    [
+     "The seventh flue",
+     "The last flue is clean and its ash is fresh.",
+     "Somebody boils salt here at night and carries it out past the Company's toll."
+    ]
+   ],
+   "x": 1410,
+   "y": 1410,
+   "from": "The stair-heads down to the White Galleries"
+  },
+  {
+   "n": "22",
+   "name": "The Salt Saint",
+   "tmpl": "tower",
+   "m": "A figure twice life size carved from a single block of rock salt, standing under a stone canopy on four pillars at the head of the pass.",
+   "col": "Grey-white salt, grey stone.",
+   "d": "A stone canopy at the top of the north-west pass, and under it a tall pale figure worn smooth, its face nearly gone.",
+   "use": "The valley's guardian, melting. The hewers used to recut it; the bonded have no leave to.",
+   "why": "The Chapel Gallery's saints are carved in salt and weep brine in the warm draught (atlas). A town that carves saints below ground sets one at its gate.",
+   "who": "Nobody. Carters touch its foot going out.",
+   "parts": [
+    [
+     "The pass road",
+     "The carting road's last rise, rutted in rock.",
+     "Salt offerings, a pinch each, in a hollowed stone."
+    ],
+    [
+     "The canopy",
+     "Four pillars and a slab roof, the slab cracked.",
+     "Where the crack lets rain in, the figure's shoulder has run."
+    ],
+    [
+     "The face",
+     "The features are worn to a smooth oval.",
+     "Recut every seventh year for six centuries, by the mark-tally on the pillar. The tally stops at S.29, the year the Company was chartered."
+    ]
+   ],
+   "x": 110,
+   "y": 110,
+   "from": "Salt-block cairns along the road"
+  },
+  {
+   "n": "25",
+   "name": "The Crown Hole",
+   "tmpl": "shaft",
+   "m": "A pit a hundred paces across where a gallery roof gave way. Its sides are white salt, banded. Half a farmhouse stands at the lip.",
+   "col": "White banded walls, black depth, grey stone.",
+   "d": "A round white-walled pit in the pasture south-west of the town, with half a house standing at its edge and the other half gone.",
+   "use": "A way to see the Deeps from above, and a warning of what is under the whole valley.",
+   "why": "The galleries below Halsing are so large a church would fit in them (atlas). Six hundred years of such rooms under a valley means some of the valley comes down.",
+   "who": "Nobody. Nothing.",
+   "parts": [
+    [
+     "The fence",
+     "A Company fence of posts and rope with a painted board.",
+     "The board gives a fine for crossing, not a warning."
+    ],
+    [
+     "The pit",
+     "Sheer white walls going down past sight, banded like cut bacon.",
+     "A rope of knotted sheets hanging from the house's remaining bedroom."
+    ],
+    [
+     "The half house",
+     "A kitchen and a stair, open on one side to the drop.",
+     "The table is laid. The family went down with the other half, or climbed down after it: the knotted rope is tied from inside."
+    ]
+   ],
+   "x": 250,
+   "y": 1410,
+   "from": "Salt-block cairns along the road"
+  },
+  {
+   "n": "27",
+   "name": "The Lodge Stones",
+   "tmpl": "ring",
+   "m": "Thirteen seats of mountain stone set in a ring on a shelf above the town, each cut with a tool: pick, wedge, lamp, sledge.",
+   "col": "Grey stone, white salt-stain.",
+   "d": "A ring of stone seats on a shelf north of Halsing, looking down on the pit-heads.",
+   "use": "Where Halsing's hewers ruled themselves before there was a Company or a meeting room.",
+   "why": "The Low Lodge has a Meeting Room in the town (atlas, Z8d). A lodge older than its room met in the open.",
+   "who": "Nobody by day. The Low Lodge, some nights, though the Company forbids it.",
+   "parts": [
+    [
+     "The shelf path",
+     "A goat path up from the town, out of sight of the offices.",
+     "A lookout's seat, with a view of the path."
+    ],
+    [
+     "The ring",
+     "Thirteen seats, worn, each with its tool.",
+     "The seats face inward on a flat stone where a lamp stood."
+    ],
+    [
+     "The fourteenth seat",
+     "A fourteenth seat has been added, of different stone, cut with a sign in hewers' hand.",
+     "It is northern work. The bonded hewers from Orlen were given a seat, and the Company does not know it."
+    ]
+   ],
+   "x": 550,
+   "y": 110,
+   "from": "The Low Lodge's Meeting Room"
+  },
+  {
+   "n": "29",
+   "name": "The Assay Heap",
+   "tmpl": "mound",
+   "m": "A tip of broken dark stone below a row of small test kilns of firebrick. The Company's fence runs round it.",
+   "col": "Black greasy stone, red firebrick, white frost that stops at the heap.",
+   "d": "A fenced heap of black rubble south of the town with three small kilns beside it. Snow lies everywhere but on the heap.",
+   "use": "The south's whole hope, thrown on a tip. A pocketful would tell a northerner what the Company has found.",
+   "why": "In S.27 a sump crew broke into dark, heavy, greasy stone that, fired, holds heat for hours; assayers argue whether it is slag-iron or a poorer cousin (atlas).",
+   "who": "A Company watchman, unnamed, by day.",
+   "parts": [
+    [
+     "The fence",
+     "Posts and wire, with the Company's seal on the gate.",
+     "A watchman's brazier."
+    ],
+    [
+     "The kilns",
+     "Three test kilns, one still ticking as it cools.",
+     "Assay trays, tongs, a book of firings with the results cut out of every page."
+    ],
+    [
+     "The heap",
+     "Fired and unfired stone thrown together.",
+     "The fired pieces on top are still warm to the hand. How long ago they were fired is on the pages cut out of the book."
+    ]
+   ],
+   "x": 970,
+   "y": 1410,
+   "from": "The carters' and bakers' lanes"
+  },
+  {
+   "n": "31",
+   "name": "The Tally Face",
+   "tmpl": "cave",
+   "m": "An open quarry face of rock salt under an overhang, cut all over with tally strokes in bands, one band to a generation.",
+   "col": "White salt, grey cuts, black overhang.",
+   "d": "A white wall under an overhang on the eastern slope, hatched from top to bottom with small cut strokes.",
+   "use": "The count of every shift worked at Halsing by free hewers. It is the Lodge's proof of what the mine owes them.",
+   "why": "The floors of the White Galleries are worn smooth by six centuries of feet (atlas). People who work that long in one place keep count.",
+   "who": "Nobody. The Low Lodge keeps it clean.",
+   "parts": [
+    [
+     "The path",
+     "A path cut along the slope, kept clear of scree.",
+     "A cutting-iron on a chain."
+    ],
+    [
+     "The face",
+     "Strokes in fives, in bands, the oldest high up and worn faint.",
+     "Each band is headed with a master's sign."
+    ],
+    [
+     "The last band",
+     "The lowest band stops in S.29 with a line drawn under it.",
+     "Below the line, in fresh cuts, somebody has started a new count. It is in a different tally: bonds, not shifts."
+    ]
+   ],
+   "x": 1410,
+   "y": 550,
+   "from": "The stair-heads down to the White Galleries"
+  }
+ ],
+ "z9": [
+  {
+   "n": "24",
+   "name": "The Wardens' Station",
+   "tmpl": "ruin",
+   "m": "A Crown building of mortared grey stone with a slate roof, two rooms and a signal mast socket. The roof is half down.",
+   "col": "Grey stone, blue slate, flaking limewash inside.",
+   "d": "A square stone building alone on the inland slope south-east of Gull's Throat, plainly Crown work, with a mast-step outside and no mast.",
+   "use": "The one place on the Shore that knew which fires were meant to burn. Its wall still says most of it.",
+   "why": "The fire-cradles were raised by the Crown's coast-wardens. Which fires guide boats in and which draw them onto the rocks is the Shore's oldest question, and each village gives a different answer about its neighbours (atlas, the Wrack Shore).",
+   "who": "Nobody. Wreckers of two coves both avoid it.",
+   "parts": [
+    [
+     "The mast-step",
+     "A stone socket a hand wide with iron stays set round it.",
+     "A signal lantern's frame, glass gone."
+    ],
+    [
+     "The watch room",
+     "A room with a hearth, bunks for four, and a wall limewashed and painted with a table.",
+     "The table is the fire roster: every headland by name, and beside each a mark for LIT or DARK."
+    ],
+    [
+     "The torn line",
+     "A strip of the painted plaster has been cut away with a knife, the width of one line.",
+     "The line cut out is one cove's. Both neighbouring coves say it was the other's."
+    ]
+   ],
+   "x": 1410,
+   "y": 1410,
+   "from": "Gull's Throat"
+  },
+  {
+   "n": "27",
+   "name": "The Borrowed Names",
+   "tmpl": "graves",
+   "m": "Graves under ships' planks set upright, each plank painted with a name. The ground is fenced with whale ribs.",
+   "col": "Grey planks, white bone, black paint.",
+   "d": "A burying ground on the moor behind the cliffs, fenced with great curved bones, where every marker is a plank off a ship.",
+   "use": "Where the Shore puts the drowned it cannot name. Each is given a name so they lie still, and the names are lent.",
+   "why": "The Keeping's namers name the dead so they lie still, and nobody agrees whether the name has to be true (atlas, the Old Crafts). The sea gives the wreckers bodies with no names at all.",
+   "who": "An old wrecker woman, unnamed, who paints the planks. Hoar-bears in a pack-ice winter.",
+   "parts": [
+    [
+     "The rib gate",
+     "Two whale ribs set as an arch.",
+     "A pot of lamp-black and a brush on a hook."
+    ],
+    [
+     "The planks",
+     "Sixty or more planks in rows, each with a name.",
+     "The names repeat. There are nine in all, the names of the cove's own first dead, used in turn."
+    ],
+    [
+     "The newest plank",
+     "One plank is fresh, its paint still sharp.",
+     "It carries a tenth name, one never used before. The woman who paints them will not say where she had it."
+    ]
+   ],
+   "x": 1410,
+   "y": 110,
+   "from": "A walker's pack left at the track side"
+  },
+  {
+   "n": "29",
+   "name": "The Cold Cradle",
+   "tmpl": "tower",
+   "m": "A fire-cradle of slag-iron, the oldest kind, on a stone tower at a headland's tip. The cove below it has fallen into the sea.",
+   "col": "Black iron, grey stone, white bird-lime.",
+   "d": "An iron fire-basket on a stub of tower at the very end of a narrow headland, with no path to it but the ridge.",
+   "use": "A cradle that holds a fire through the worst rain. A light where no village is left to light one.",
+   "why": "The oldest fire-cradles are slag-iron and hold a fire through the worst rain (atlas, the Wrack Shore).",
+   "who": "Nobody. Seabirds.",
+   "parts": [
+    [
+     "The ridge",
+     "A ridge a stride wide with a drop on both sides and a rope's rotted stumps.",
+     "Iron pins for a hand-line, every one loose."
+    ],
+    [
+     "The tower",
+     "A round stub of mortared stone with rungs.",
+     "A fuel store in its foot: wreck timber, cut and stacked, dry."
+    ],
+    [
+     "The cradle",
+     "A basket of black iron a stride across.",
+     "It is warm, and the ash in it is days old. No cove claims to tend it."
+    ]
+   ],
+   "x": 270,
+   "y": 110,
+   "from": "The sea caves behind the cove"
+  },
+  {
+   "n": "31",
+   "name": "The Fallen Cove",
+   "tmpl": "ruin",
+   "m": "Stone huts roofed with hull planking, as every cove builds, standing along a cliff edge that has moved. Three are whole and four are halved.",
+   "col": "Grey stone, tarred plank, raw brown cliff.",
+   "d": "A row of huts on the cliff top north of the cove, the last four cut through as if by a knife where the ground went into the sea.",
+   "use": "What the cliffs do. A village to search, if the searcher trusts the edge.",
+   "why": "A wreckers' village is a huddle of stone huts on a cove's back slope with a winch and a midden of wreck timber (atlas). The cliffs are two hundred feet high and are one of the Shore's named dangers.",
+   "who": "Nobody. The cliffs are what hunts.",
+   "parts": [
+    [
+     "The midden",
+     "A heap of wreck timber, sorted and never burned.",
+     "Copper nails by the handful. A ship's bell with no clapper."
+    ],
+    [
+     "The whole huts",
+     "Three huts with doors shut and wind-knots still hanging inside.",
+     "The wind-knots are untied in two. In the third, one knot is still tied."
+    ],
+    [
+     "The halved huts",
+     "Four huts open to the air on the seaward side, floors ending at the drop.",
+     "A table stands half over the edge with a lamp on it. Nobody has gone to fetch the lamp."
+    ]
+   ],
+   "x": 930,
+   "y": 110,
+   "from": "The headland fire-cradle"
+  },
+  {
+   "n": "33",
+   "name": "The Oil Cache",
+   "tmpl": "mound",
+   "m": "A stone-lined pit under a turf mound in a hollow of the moor, closed with a slab. A post beside it carries a knotted cord.",
+   "col": "Green turf, grey slab, amber oil.",
+   "d": "A low turf hump in a hollow inland of Gull's Throat, with a weathered post beside it and a cord tied to the post.",
+   "use": "Light, hidden. Skerry oil is the only plentiful light in Orlen, and somebody put by more than a cove would use in ten years.",
+   "why": "Skerry boats trade lamp oil for people on the Wrack Shore, and since S.0 every lamp on the Round burns Skerry oil or goes dark. Wind-knots bought from Skerry boat-wives hang in every hut (atlas).",
+   "who": "Nobody. A wrecker family knows it is here; the drawing does not say which.",
+   "parts": [
+    [
+     "The hollow",
+     "A fold in the moor out of sight of the cliff path.",
+     "Sledge tracks, old."
+    ],
+    [
+     "The mound",
+     "A turf hump over a slab with an iron ring.",
+     "Under it, forty sealed jars of lamp oil, packed in straw."
+    ],
+    [
+     "The post",
+     "A post with a wind-knot tied to it, out in the weather.",
+     "The knot is still tied. Whoever hid the oil paid for one breath of wind and left it here, unspent."
+    ]
+   ],
+   "x": 1250,
+   "y": 1070,
+   "from": "The Wardens' Station"
+  }
+ ],
+ "z12": [
+  {
+   "n": "22",
+   "name": "The Storm House",
+   "tmpl": "ruin",
+   "m": "A Crown refuge of mortared stone with walls a stride thick and a vaulted stone roof, built into the hillside. One door, no windows.",
+   "col": "Grey stone, black soot, white drifted snow.",
+   "d": "A stone hump with a door in it beside a loop of the old road on the eastern descent, half buried in drift.",
+   "use": "The only roof on the Passes that orks have not taken, because the door is too low for them.",
+   "why": "The Marrow Passes carry an old paved carting road, seven or eight days across, with a Crown toll-house at the Lower Gate (atlas). A Crown road over mountains keeps refuges, and the Crown built to last.",
+   "who": "Nobody. Ork packs hold the road above and below.",
+   "parts": [
+    [
+     "The low door",
+     "A door a man must crawl through, with a stone that rolls across inside.",
+     "The rule, cut over the door: BURN WHAT YOU NEED. LEAVE WHAT YOU CAN."
+    ],
+    [
+     "The vault",
+     "A single vaulted room with a hearth and stone sleeping benches.",
+     "Firewood, stacked by the last traveller. A carters' game board scratched on a bench."
+    ],
+    [
+     "The back wall",
+     "The back wall is living rock, covered in scratched tallies and initials.",
+     "The last scratch is a row of days, twenty-three. There is no twenty-fourth and no body."
+    ]
+   ],
+   "x": 1190,
+   "y": 1410,
+   "from": "The Weald Steps"
+  },
+  {
+   "n": "25",
+   "name": "The Smoking Crack",
+   "tmpl": "cave",
+   "m": "A fissure in grey rock high on the north-west slope, a stride wide and deeper than a rope. Its lips are bare of snow and furred with yellow crystals.",
+   "col": "Grey rock, yellow crystal, white breath.",
+   "d": "A black crack in a snowfield with a strip of bare wet rock along it and a thread of vapour standing over it in still air.",
+   "use": "The thing the Weald is afraid of, or a sign of it. Warm rock to sleep against in the worst country on the map.",
+   "why": "The Weald fears the Long Marrow is burning inside, and watches the west for a fire that has not come. The Kettle is a valley in the Marrow where snow never lies (atlas).",
+   "who": "Nobody. Ork packs pass below.",
+   "parts": [
+    [
+     "The bare strip",
+     "Wet black rock ten paces wide in a field of snow.",
+     "Moss. A prospector's marker stake."
+    ],
+    [
+     "The lip",
+     "A fissure breathing warm air that smells of struck flint.",
+     "Yellow crystals along the edge, as on the Scald."
+    ],
+    [
+     "The depth",
+     "The crack goes down past the reach of a lamp on a line.",
+     "A stone dropped in is not heard to land. The prospectors' stake is cut with a date and one word: WIDER."
+    ]
+   ],
+   "x": 110,
+   "y": 110,
+   "from": "The trail north"
+  },
+  {
+   "n": "28",
+   "name": "The West Watch",
+   "tmpl": "tower",
+   "m": "A platform of piled stone on a ridge top with a windbreak of logs and a great stack of dry wood under hides.",
+   "col": "Grey stone, brown hide, grey sky.",
+   "d": "A stone platform on the highest eastern ridge with a woodpile on it as big as a house, never lit.",
+   "use": "The Weald's eye on the west. If that woodpile burns, every steading in the forest starts cutting.",
+   "why": "In hard winters Weald scouts watch from the eastern ridges; the Weald watches the west for a fire that has not come (atlas).",
+   "who": "Weald scouts, two at a time, in hard winters. People, not beasts.",
+   "parts": [
+    [
+     "The ridge path",
+     "A path along the ridge marked with blazed stakes.",
+     "A scouts' cache: dried meat, a horn."
+    ],
+    [
+     "The platform",
+     "A levelled stand with a log windbreak facing west.",
+     "Two sleeping hides and a sighting notch cut in the top log."
+    ],
+    [
+     "The woodpile",
+     "Pitch-pine, stacked crosswise and tarred, under hides.",
+     "It has been rebuilt many times: the bottom layers are rotten. Thirty years of scouts have kept a fire ready and never needed it."
+    ]
+   ],
+   "x": 1410,
+   "y": 110,
+   "from": "The wall seen from above"
+  },
+  {
+   "n": "30",
+   "name": "The Carters' Chapel",
+   "tmpl": "ruin",
+   "m": "A chapel of the Keeping no bigger than a cart-shed, of mountain stone, its roof slabs fallen in. The door-posts are studded with nailed horseshoes.",
+   "col": "Grey stone, rust-red iron.",
+   "d": "A tiny roofless chapel on a spur above the old road, its doorway bristling with rusted horseshoes.",
+   "use": "A Keeping threshold on ork ground. Carters swore by it; whether it keeps anything out now can be tested.",
+   "why": "The Keeping cut words into thresholds, and some still keep something out (atlas, the Old Crafts). The Marrow road was a working cart road between Orlen and the Weald.",
+   "who": "Nobody. Ork packs.",
+   "parts": [
+    [
+     "The spur path",
+     "A cart-width path cut up to the spur.",
+     "A dropped shoe-nail box."
+    ],
+    [
+     "The door",
+     "Two stone posts covered in horseshoes, one for every safe crossing.",
+     "Hundreds. The oldest have rusted to rings of stain."
+    ],
+    [
+     "The sill",
+     "A sill stone cut with a line of words.",
+     "Ork sign lies thick up to the sill and there is none inside. The drawing does not say why."
+    ]
+   ],
+   "x": 870,
+   "y": 110,
+   "from": "The wall seen from above"
+  },
+  {
+   "n": "32",
+   "name": "The Dodgers' Hole",
+   "tmpl": "cave",
+   "m": "A natural cave widened by pick, its mouth screened by a dry wall built to look like scree. A mule-path leads to it round the back of the Lower Gate.",
+   "col": "Grey rock, brown mule dung, black soot.",
+   "d": "A slope of scree west of the road that is not scree: a wall, with a gap behind a boulder.",
+   "use": "A way round the Crown's toll, and the goods of the last people to use it.",
+   "why": "The Lower Gate was a Crown toll-house (atlas). Where there is a toll on a mountain road there is a path round it.",
+   "who": "Nobody. Ork packs at the Lower Gate, close.",
+   "parts": [
+    [
+     "The mule path",
+     "A path a mule wide, built up on the downhill side.",
+     "A mule shoe."
+    ],
+    [
+     "The cave",
+     "A dry cave twenty paces deep with tethering rings.",
+     "Bales: Weald pitch, charcoal, a crate of Dunmarrow blades in grease."
+    ],
+    [
+     "The tally wall",
+     "A wall chalked with loads and shares.",
+     "The shares are owed to initials. One set of initials has a small crown beside it: somebody in the toll-house was paid."
+    ]
+   ],
+   "x": 110,
+   "y": 590,
+   "from": "A carter's strongbox under a fallen cart"
+  },
+  {
+   "n": "34",
+   "name": "The Stone Men",
+   "tmpl": "row",
+   "m": "Cairns built in the shape of men, with a long stone for the body and a flat one for shoulders, each as high as the builder. There are hundreds.",
+   "col": "Grey stone, white snow caps.",
+   "d": "A slope south of the road crowded with man-shaped cairns, standing in rows like a company waiting for an order.",
+   "use": "A count of crossings. It tells how busy the road was, and how suddenly it stopped.",
+   "why": "The Marrow road was a carting road of seven or eight days (atlas). People who make a hard crossing often leave a mark of it.",
+   "who": "Nobody. Ork packs do not go among them.",
+   "parts": [
+    [
+     "The first row",
+     "A dozen figures by the road, the oldest, slumped.",
+     "A carter's knot of cord under each shoulder stone."
+    ],
+    [
+     "The company",
+     "Row behind row up the slope, a figure for every first crossing.",
+     "Some are small: children's."
+    ],
+    [
+     "The last figure",
+     "The newest stands apart, uphill, built of darker stone.",
+     "It is built facing the other way from all the rest: west, toward Orlen."
+    ]
+   ],
+   "x": 770,
+   "y": 1410,
+   "from": "A fallen cart, Weald pitch in sealed barrels"
+  },
+  {
+   "n": "36",
+   "name": "The Second Basin",
+   "tmpl": "pool",
+   "m": "A round hollow a stride and a half across in a shelf of grey rock, dry, with a spout notch at its lip. The surface inside is smooth.",
+   "col": "Grey rock, white frost.",
+   "d": "A dry stone bowl in a rock shelf on the trail north, the twin of the Kettle's basin with nothing in it.",
+   "use": "The other half of the prospectors' argument. Here there is no water to hide the tool marks, if there are any.",
+   "why": "The Kettle's hot spring steams in a stone basin that may be cut or may be natural; prospectors found it in S.-60 and argued about it for twenty years (9-the-wilds-between.md).",
+   "who": "Nobody.",
+   "parts": [
+    [
+     "The shelf",
+     "A shelf of rock above the trail with a prospectors' ring of sitting stones.",
+     "A broken dram cup and a gaming die."
+    ],
+    [
+     "The basin",
+     "A bowl of rock, dry, smooth as a quern.",
+     "A notch at the lip, where water would run out, worn as if by long flow."
+    ],
+    [
+     "The surface",
+     "The inside is smooth all over.",
+     "There are no pick marks and no chisel marks. Either water did this, or it was cut and then finished in a way that leaves none."
+    ]
+   ],
+   "x": 490,
+   "y": 130,
+   "from": "The Smoking Crack"
+  }
+ ],
+ "z13": [
+  {
+   "n": "18",
+   "name": "The Old Moot",
+   "tmpl": "ring",
+   "m": "A ring of name-posts, oak, each as thick as a barrel, most leaning and three fallen. The clearing has grown in with birch.",
+   "col": "Grey oak, green moss, white birch.",
+   "d": "A ring of great carved posts in young birch wood, mossed to the top, with saplings growing between them.",
+   "use": "An older Moot-ground than the one in use. Its posts carry the names the living Moot's posts leave out.",
+   "why": "The free steadings answer to the Moot of Posts, and each keeps a name-post carved with its dead, oldest at the bottom (atlas, the Weald).",
+   "who": "Nobody. Dead-edge wolves do not come this far into the living wood.",
+   "parts": [
+    [
+     "The birch",
+     "Thirty-year birch grown up in what was a clearing.",
+     "The old track's ruts under the leaves."
+    ],
+    [
+     "The ring",
+     "Nineteen posts, every face cut with names.",
+     "Steadings nobody now living can place."
+    ],
+    [
+     "The fallen three",
+     "Three posts lie flat, and they did not rot through. They were cut.",
+     "Their names have been adzed off, face by face. The Moot moved the year after."
+    ]
+   ],
+   "x": 790,
+   "y": 1410,
+   "from": "A steading"
+  },
+  {
+   "n": "21",
+   "name": "The Unclaimed Post",
+   "tmpl": "ruin",
+   "m": "A steading's hall of pine logs on a stone footing, roof fallen, in the Standing Dead. Its name-post stands before the door, sound.",
+   "col": "Grey logs, grey trunks, grey ash on everything.",
+   "d": "A fallen-in log hall among barkless dead trees, with a carved post standing straight in front of it.",
+   "use": "A whole steading, dry as tinder, with its dead recorded to the last. Anything here burns at a spark.",
+   "why": "The ash killed the western third of the Weald, and its trunks still stand: the Standing Dead, the largest pile of dry fuel on the Round (atlas).",
+   "who": "Nobody. A dead-edge wolf.",
+   "parts": [
+    [
+     "The dead track",
+     "A track between grey trunks, nothing growing on it.",
+     "Cart ruts, as sharp as the day they were made."
+    ],
+    [
+     "The hall",
+     "Log walls to the eaves, the roof down inside.",
+     "Tools on their pegs. A loom with the cloth still on it."
+    ],
+    [
+     "The post",
+     "A name-post cut with names to head height.",
+     "The last name is cut in a child's letters. Under it, the same hand has cut a line, as a post-carver does when a steading ends."
+    ]
+   ],
+   "x": 110,
+   "y": 110,
+   "from": "The Standing Dead"
+  },
+  {
+   "n": "24",
+   "name": "The Trade Stone",
+   "tmpl": "mound",
+   "m": "A flat boulder on a low mound at the forest's eastern edge, its top worn into a shallow dish. A ring of posts stands round it at ten paces.",
+   "col": "Grey stone, brown grass, green wood behind.",
+   "d": "A flat stone on a mound where the trees stop and the grass begins, with a ring of plain posts round it.",
+   "use": "Where the Weald and the Grass trade without meeting. Goods are left; the other side leaves what it thinks fair.",
+   "why": "At the edge posts the Weald trades with the Grass (atlas). The atlas draws nothing of the Grass itself.",
+   "who": "Steaders, on trade days. Nobody else is seen.",
+   "parts": [
+    [
+     "The posts",
+     "Twelve plain posts, uncarved: not name-posts.",
+     "A steading's mark burned on each."
+    ],
+    [
+     "The stone",
+     "A flat stone with a dish worn in it.",
+     "Pitch, charcoal and axe-handles laid out in lots."
+    ],
+    [
+     "The far side",
+     "On the grass side of the stone, a second dish.",
+     "What is left there is not drawn. The steaders take it and do not discuss it west of the Moot."
+    ]
+   ],
+   "x": 1410,
+   "y": 110,
+   "from": "Steaders watching the west"
+  },
+  {
+   "n": "27",
+   "name": "The Hollow Oak",
+   "tmpl": "trees",
+   "m": "A living oak, the largest in the Weald, its trunk hollow and wide enough inside to stand twelve people. Lesser oaks ring it at a distance.",
+   "col": "Brown bark, green moss, black hollow.",
+   "d": "An oak the width of a house in the deep south-east of the wood, with an opening in its trunk like a door.",
+   "use": "The oldest living thing on the map. The steadings say the first name-post was cut from a limb of it.",
+   "why": "Every clearing has its name-post, a carved oak trunk (atlas). A custom of carving oak begins with one tree.",
+   "who": "Nobody lives here. Steaders bring a child once.",
+   "parts": [
+    [
+     "The ring of oaks",
+     "A circle of ordinary great oaks, as if planted.",
+     "Acorns, which the steadings gather for planting."
+    ],
+    [
+     "The tree",
+     "A trunk fifteen paces round with one limb sawn off long ago, the scar healed over.",
+     "The scar is the width of a name-post."
+    ],
+    [
+     "The hollow",
+     "A room inside the tree, floor of leaf-mould, walls of living wood.",
+     "Names are cut inside, small, hundreds. They are not the dead. They are the newborn."
+    ]
+   ],
+   "x": 1410,
+   "y": 1390,
+   "from": "The Old Moot"
+  },
+  {
+   "n": "29",
+   "name": "The Fire-Break",
+   "tmpl": "row",
+   "m": "A strip a bowshot wide cleared through the Standing Dead from north to south, the trunks felled and dragged off, the stumps left.",
+   "col": "Grey stumps, bare earth, grey wall of trunks either side.",
+   "d": "A straight bare avenue of stumps cut through the dead forest as far as can be seen each way.",
+   "use": "The Weald's answer to the fire it expects. Walk along it and the scale of the fear is plain.",
+   "why": "The Standing Dead has not burned yet, and the Weald watches the west for a fire that has not come (atlas).",
+   "who": "Steaders, cutting, some weeks of the year. A dead-edge wolf follows the cutters.",
+   "parts": [
+    [
+     "The south end",
+     "Fresh stumps, white, with felled trunks still lying.",
+     "Axes, wedges, a drag-chain."
+    ],
+    [
+     "The avenue",
+     "A mile of grey stumps in rows.",
+     "Every tenth stump is cut with a steading's mark: their share of the work."
+    ],
+    [
+     "The gap in the line",
+     "A stretch of a hundred paces where no trunk has been felled.",
+     "The steading whose share it was is the one whose hall stands in the dead wood. Nobody has taken on its length."
+    ]
+   ],
+   "x": 110,
+   "y": 1410,
+   "from": "The Deer Yards"
+  },
+  {
+   "n": "31",
+   "name": "The Cut Name",
+   "tmpl": "ruin",
+   "m": "A one-room hut of logs and turf in a hollow north of the tracks, well kept, with no name-post and no clearing.",
+   "col": "Brown log, green turf.",
+   "d": "A small sound hut hidden in a hollow, with smoke some days, and no post before its door.",
+   "use": "Where someone lives who is on no post. In the Weald that is the same as not being.",
+   "why": "Each steading keeps a name-post carved with its dead, and the Moot of Posts is the only law (atlas). A law of posts can punish by the post.",
+   "who": "One person, unnamed by the Moot's own act. People, not a beast.",
+   "parts": [
+    [
+     "The hollow",
+     "A dip screened by holly.",
+     "Snares, well set."
+    ],
+    [
+     "The hut",
+     "One room, swept, with a bed and a bench.",
+     "A carver's tools, the best in the Weald."
+    ],
+    [
+     "The block",
+     "A length of oak on the bench, half carved.",
+     "It is a name-post, a hand high, with one name on it."
+    ]
+   ],
+   "x": 850,
+   "y": 110,
+   "from": "A steading burned out"
+  },
+  {
+   "n": "33",
+   "name": "The Green Tongue",
+   "tmpl": "pool",
+   "m": "A spring in a hollow of the Standing Dead, and round it an acre of living trees: alder, oak and one pine.",
+   "col": "Green, in grey.",
+   "d": "A patch of green leaves deep inside the dead third, seen from a long way off because nothing else there has a colour.",
+   "use": "Water and shade in the dead wood. The Weald's best evidence that what died might not stay dead.",
+   "why": "From the Passes the Weald is grey, then a hard line, then green (atlas). A line that hard has exceptions somewhere.",
+   "who": "Nobody. Deer, which is how it was found.",
+   "parts": [
+    [
+     "The grey edge",
+     "Dead trunks right up to the first green branch.",
+     "Deer tracks from every side."
+    ],
+    [
+     "The spring",
+     "Clear water rising in gravel under alders.",
+     "Cress."
+    ],
+    [
+     "The saplings",
+     "Along the stream's first hundred paces, oak saplings knee high growing among the dead trunks.",
+     "They are a few years old. Whether that means anything is argued at the Moot."
+    ]
+   ],
+   "x": 470,
+   "y": 250,
+   "from": "The Unclaimed Post"
+  }
+ ],
+ "z14": [
+  {
+   "n": "15",
+   "name": "The Shore Camp",
+   "tmpl": "ring",
+   "m": "Tent frames of whale rib lashed with sinew, set over rings of stone, on a gravel beach at the edge of the drawn ground. Hide covers are gone.",
+   "col": "White bone, grey gravel, white ice.",
+   "d": "A dozen arched frames of great bones standing on a shingle bank in the far north-east, with the sea ice beginning beyond them.",
+   "use": "The seal hunters' winter station. Past it nothing is drawn.",
+   "why": "The Hoarfolk are reindeer herders and seal hunters; further north is the sea ice (atlas, the Hoar). The sea ice is not drawn.",
+   "who": "Hoarfolk hunters in the dark of the year, a few. Hoar-bears on the ice.",
+   "parts": [
+    [
+     "The beach ridge",
+     "A shingle bank with sledges drawn up on it.",
+     "Harpoon shafts, lashed in bundles."
+    ],
+    [
+     "The frames",
+     "Twelve frames of whale rib, each over a stone ring.",
+     "Blubber lamps of soapstone. A drying rack."
+    ],
+    [
+     "The seaward frame",
+     "The frame nearest the ice is hung with seal skulls, all facing out.",
+     "One skull is not a seal's. It is a hoar-bear's, and it faces inland."
+    ]
+   ],
+   "x": 1410,
+   "y": 330,
+   "from": "The smaller rings"
+  },
+  {
+   "n": "18",
+   "name": "The Herd That Lay Down",
+   "tmpl": "field",
+   "m": "A shallow valley floored with reindeer bones lying in rows, every animal with its head to the south.",
+   "col": "White bone, grey lichen, white snow.",
+   "d": "A valley in the eastern tundra so full of bones that from the rim it looks like unmelted snow.",
+   "use": "A whole people's wealth, dead in one place. The Hoarfolk come here and will not be followed.",
+   "why": "The Hoarfolk's herds died between S.1 and S.5 on lichen that had taken up the ash. A people who measured wealth in animals now own none, and they do not bury the herds (atlas).",
+   "who": "Hoarfolk, some days. Hoar-bears do not scavenge here; the bones are too old.",
+   "parts": [
+    [
+     "The rim",
+     "A low rim with a line of carved antlers set along it.",
+     "One antler for each family that lost its herd here."
+    ],
+    [
+     "The bones",
+     "Thousands of animals, lying as they lay down.",
+     "Harness bells of bone on some of the skulls."
+    ],
+    [
+     "The clear lane",
+     "A lane a stride wide has been kept open through the bones, end to end.",
+     "It runs north to south. It is the line the ice-walkers took when they left."
+    ]
+   ],
+   "x": 1410,
+   "y": 1050,
+   "from": "Hoar-bears on the ice"
+  },
+  {
+   "n": "21",
+   "name": "The Stone Tents",
+   "tmpl": "ring",
+   "m": "Rings of large boulders, each ring a tent's width, sunk deep in the tundra and lichened over. There are nine.",
+   "col": "Grey stone, orange and black lichen.",
+   "d": "Nine boulder rings on a low rise in the south-west, far heavier than a tent needs and plainly very old.",
+   "use": "Rings the Hoarfolk say their own grandmothers raised. Set beside the Bald Hills, they show what Hoarfolk work looks like, and what it does not.",
+   "why": "The rings of the Bald Hills are rings of stones the Hoarfolk say they did not raise (atlas). People who say that of one set of rings can point to rings they did raise.",
+   "who": "Nobody. Hoar-bears pass.",
+   "parts": [
+    [
+     "The rise",
+     "A dry gravel rise, the only one for a mile.",
+     "A hearth of blackened stones, old."
+    ],
+    [
+     "The nine rings",
+     "Boulders set edge to edge, frost-heaved.",
+     "Frost lies inside these rings as it does outside."
+    ],
+    [
+     "The ninth ring",
+     "The last ring is of smaller stones, closer set, and has a flat stone at its centre.",
+     "Somebody built a copy of the great ring here, long ago. The flat stone in it frosts like any other."
+    ]
+   ],
+   "x": 110,
+   "y": 1410,
+   "from": "Hoar-bears on the ice"
+  },
+  {
+   "n": "23",
+   "name": "The Sledge Train",
+   "tmpl": "row",
+   "m": "Nine sledges of bone and driftwood drawn up nose to tail on the tundra, loaded and lashed, the harness laid out in front of each.",
+   "col": "Grey wood, brown hide, white rime.",
+   "d": "A line of loaded sledges standing in the open with their traces laid out ready, and nothing in the traces.",
+   "use": "A household's move, stopped at the first step. Everything is here but the people and the animals.",
+   "why": "The herds died between S.1 and S.5, and some Hoarfolk walked south across the Scald (atlas). A sledge needs something to pull it.",
+   "who": "Nobody.",
+   "parts": [
+    [
+     "The lead sledge",
+     "A long sledge with a carved prow-post.",
+     "Tent poles and a rolled cover."
+    ],
+    [
+     "The train",
+     "Eight more, each lashed down under hide.",
+     "Bedding, cooking stones, children's sledges nested inside the large ones."
+    ],
+    [
+     "The traces",
+     "Nine sets of harness laid out on the snow as if for hitching.",
+     "They are laid for reindeer. Whoever set them out knew there were none, and did it anyway."
+    ]
+   ],
+   "x": 1050,
+   "y": 690,
+   "from": "An ice-walkers' sign"
+  },
+  {
+   "n": "25",
+   "name": "The Warm Stone",
+   "tmpl": "mound",
+   "m": "A single boulder the size of a cart on flat tundra, with a strip of bare ground round its foot.",
+   "col": "Grey stone, green moss at its foot, white everywhere else.",
+   "d": "One boulder in a white plain with no snow on it and a ring of moss round its base.",
+   "use": "A mystery of the Bald Hills' kind, a long way from the Bald Hills. This drawing touches the Older Work and needs the owner's ruling before anything is made of it.",
+   "why": "At the centre of the great ring on the Bald Hills is a flat stone that is never frosted, and the Hoarfolk leave seal fat on it in the dark of the year (atlas). Snow never lay on those hills in the Hoarfolk's grandmothers' time.",
+   "who": "Nobody. Hoarfolk pass wide of it.",
+   "parts": [
+    [
+     "The moss ring",
+     "A hand-wide band of green round the stone's foot.",
+     "Nothing is left here: no fat, no antler."
+    ],
+    [
+     "The stone",
+     "A rough boulder, unworked, dry on a day when everything else is rimed.",
+     "It is not warm to the hand. It is only never frosted."
+    ],
+    [
+     "The north face",
+     "The north face is the same as the others.",
+     "There is no mark on it, cut or painted. The drawing does not say why the frost keeps off."
+    ]
+   ],
+   "x": 110,
+   "y": 970,
+   "from": "The Stone Tents"
+  },
+  {
+   "n": "27",
+   "name": "The Winter Hut",
+   "tmpl": "ruin",
+   "m": "A hut of turf blocks on a frame of sledge timbers, roofed with a sledge turned over, just north of the Cold Edge.",
+   "col": "Brown turf, grey wood, yellow Scald dust.",
+   "d": "A turf hut with an upturned sledge for a roof, a day inside the ice, with a pole and a rag beside it.",
+   "use": "The furthest north any southerner wintered. Their record of it is inside.",
+   "why": "Citadel prospectors crossed the Scald and left cairns and a Prospectors' Shelter (atlas). Some went on past the Edge.",
+   "who": "Nobody. Hoar-bears have dug at one wall.",
+   "parts": [
+    [
+     "The pole",
+     "A pole with a rag and a Citadel prospectors' cairn at its foot.",
+     "A cache: lamp oil, gone thick."
+    ],
+    [
+     "The hut",
+     "One room, a turf bench, a stove made from a slag-iron kettle.",
+     "Assay bags, empty. A calendar cut on the door post."
+    ],
+    [
+     "The door post",
+     "The calendar runs for a whole winter, a notch a day.",
+     "Beside the notches, small drawings: the hills, a ring, a figure standing in it. Whoever wintered here walked to the great ring and drew what was seen there. The drawing explains nothing."
+    ]
+   ],
+   "x": 1190,
+   "y": 1410,
+   "from": "The Herd That Lay Down"
+  },
+  {
+   "n": "29",
+   "name": "The Fishing Lake",
+   "tmpl": "pool",
+   "m": "A lake of clear ice with a row of stone windbreaks along one shore and a drying rack of whale rib. Holes are kept open with a bone chisel.",
+   "col": "Grey ice, black water in the holes, white bone.",
+   "d": "A frozen lake north of the ice-walkers' line with low curved walls of stone on its shore and a few dark dots on the ice.",
+   "use": "Food, for anyone the Hoarfolk let fish. One of the few places a stranger can sit down with them.",
+   "why": "The Hoar is frozen lakes and Hoarfolk camps; they are seal hunters with their own tongue (atlas).",
+   "who": "A Hoarfolk family, unnamed, in the season. Hoar-bears on the far shore.",
+   "parts": [
+    [
+     "The windbreaks",
+     "Five crescent walls of stone, knee high, each with a hide seat.",
+     "Lines of sinew, bone hooks."
+    ],
+    [
+     "The holes",
+     "A row of holes a hand wide, each with its ice-chisel standing in it.",
+     "Char, under the ice."
+    ],
+    [
+     "The rack",
+     "A drying rack of whale ribs hung with split fish.",
+     "One fish in every ten is hung apart, on the north end. It is not for people."
+    ]
+   ],
+   "x": 890,
+   "y": 330,
+   "from": "The Sledge Train"
+  }
+ ]
+}

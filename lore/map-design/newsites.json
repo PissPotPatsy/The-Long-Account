@@ -1,0 +1,314 @@
+{
+"z1": [
+{
+"n": "4",
+"name": "Marget's peat bank",
+"d": "A short black cut in the moss below the ramp where Marget Sayle digs the peat for her banked fire, a slane left standing in it and a stack under turf.",
+"why": "the bothy's fire is banked peat (people, Marget Sayle) and the highland edge builds under turf (O6); the peat has to come from somewhere near."
+},
+{
+"n": "8",
+"name": "The Warm Skeps",
+"d": "Straw bee-skeps on stone stools along the flower ground's warmest turf, set out by Slagcrown households before the Breaking; the bees live in them still and are out a month early. Honey and wax.",
+"why": "the atlas puts bees and early flowers on the venting slopes; skeps are the plainest reason bees would be kept there."
+},
+{
+"n": "9",
+"name": "The Boiling Stone",
+"d": "A flat stone over a vent where the water boils without a fire, a pot chained to it, and below it a hollow where someone sat down to rest and did not get up.",
+"why": "the vent line is \"warm enough to boil water in places\", and the Scald's rule (still air in hollows kills a walker who sits) holds here too."
+},
+{
+"n": "10",
+"name": "The Slag Fall",
+"d": "A fan of grey slag at the scarp foot, tipped over the rim from the crown's heaps for two hundred years; lumps of slag-iron in it that still take a fire and hold it. Goblins pick it over.",
+"why": "the crown's nine spoil heaps stand on the rim (atlas); slag-iron is the north's warmth (fact 2)."
+},
+{
+"n": "18",
+"name": "The Warm Shieling",
+"d": "A roofless summer hut of dry field stone built over a vent crack, so its hearth never wanted peat. Nobody sleeps there twice: the air in it goes bad at night.",
+"why": "it builds the highland way (P16) and turns the slopes' gift and danger into one room."
+},
+{
+"n": "22",
+"name": "The Listeners' Cairn",
+"d": "A cairn by the road with a stone wrapped in felt on top, the listeners' sign that the quiet way runs here. Felt under it, left for whoever needs it.",
+"why": "listeners on the upper road \"are seldom seen and see everyone\" (atlas); they wrap what rings."
+},
+{
+"n": "25",
+"name": "The Downhill Den",
+"d": "An ork den in a spoil gully, its one opening facing downhill and away from the Citadels like every den from the Fold to the Slagcrown; empty this thaw, its plunder pile salt-licked.",
+"why": "the atlas's own evidence (*The edge of the Vaults*), shown, not explained."
+},
+{
+"n": "27",
+"name": "The Dropping Place",
+"d": "A bend of the switchbacks heaped with what the Citadel folk let fall walking out in S.1: a cradle, a loom frame, stove plates under the ash, a hewer's lamp numbered to the Slagcrown's lamp-room.",
+"why": "the Citadels emptied down this road on foot in S.1 (atlas), and Coldbarrow's gate says why: TAKE NOTHING YOU CANNOT CARRY WHEN THE CART BREAKS."
+},
+{
+"n": "28",
+"name": "The Ponies' Shelf",
+"d": "A resting shelf cut into the hill with iron tethering rings, pony bones, and a carrier's horn on a nail.",
+"why": "nothing on wheels gets up the upper road, so the iron went down it on pack animals."
+},
+{
+"n": "39",
+"name": "Wilmot's Fold",
+"d": "The shepherd Wilmot's dry-stone fold on the high ground east of the road, the one place on the edge from which Kell Tor's crag shows; on its gatepost, notches for every day he watched smoke on the crag in S.17.",
+"why": "Wilmot is in the lore (people, *The Slag-Lords and their houses*) and is the only one who saw it."
+}
+],
+"z2": [
+{
+"n": "5",
+"name": "The Wether Bield",
+"d": "A curved dry-stone windbreak where one of the last Bell Road flocks lay down together in a white winter and stayed; among the bones, a bell-wether's collar with no bell on it.",
+"why": "the uplands lost most of their sheep after S.0, and wether bells are rare and costly (Bellwether Yard)."
+},
+{
+"n": "9",
+"name": "The Lime Fall",
+"d": "A hill where a lime carrier's wagon broke its axle, the sacks split, and the road has been white for a hundred paces ever since; carriers stop to scrape it up.",
+"why": "lime is the north's most needed thing after salt (*lime the dead or meet them*), and the Roofed Mile detour doubled what carriers charge for it."
+},
+{
+"n": "19",
+"name": "The Moth Barn",
+"d": "A roadside barn by the quarry junction where ash-moths winter on the beams in thousands and rise to any flame like snow falling upward.",
+"why": "the atlas puts the moths in the Roofed Mile; a barn half a day south gives them somewhere to go, and a reason to carry a light low."
+},
+{
+"n": "21",
+"name": "The Stone Ruts",
+"d": "The quarry branch worn into two ruts a hand deep by two hundred years of stone carts, and a dressed block left in them where a cart failed.",
+"why": "Rook's Stair cut the Slagcrown's halls and the Bell Road's chapels (atlas); the road shows the weight."
+},
+{
+"n": "25",
+"name": "The Carriers' Pit",
+"d": "A pit below the Split Kiln where the road's dead are limed, with a board of names nailed over it and lime thrown on every spring.",
+"why": "the kiln's lime \"is worth as much for graves as for chimneys\" (canon, fact 16)."
+},
+{
+"n": "31",
+"name": "The Last Coach",
+"d": "A coach on its side in a cutting, its horses long eaten, its doors used as a family's walls one winter; a timetable in the coach matches the one on Darnel Cross's wall.",
+"why": "Darnel Cross keeps \"a coaching timetable on the wall for a road nobody coaches\" (atlas)."
+},
+{
+"n": "37",
+"name": "The Halwen Stones",
+"d": "New-cut boundary stones along the road with the Halwen mark, *Possession has been resumed* chalked on each, and one knocked over.",
+"why": "the Remnant \"claim the road for Lady Maudren Halwen\" (atlas), and that is their words. - (The first tower is Halwen's chapel tower, inside the complex; the line's numbering is above.)"
+}
+],
+"z3": [
+{
+"n": "35",
+"name": "The Roll Stone",
+"d": "A Causeway marker on which the Watch, over twenty-six years, cut the names of travellers found dead on the road between the tower and the toll house, with the year beside each.",
+"why": "the Watch \"write down the dead\" like everyone in the archive; the markers already carry numbers and horns (atlas)."
+},
+{
+"n": "37",
+"name": "The Spent Beacon",
+"d": "An iron fire-basket on a cairn halfway between the toll house and the far reach, where the Watch lit a fire to call the next post; cold since S.29, with a bundle of dry fuel still lashed under it.",
+"why": "the Watch held the road from two posts (the tower and the toll house, atlas) and needed to signal along it."
+},
+{
+"n": "42",
+"name": "The Eel Weir",
+"d": "A fence of withies across a channel south of the road, its traps baited and emptied by someone nobody sees, like the boat at Low Harrow's market cross.",
+"why": "eels are the fen's food (Low Harrow, Brackenreach), and the fen is full of work done by hands nobody meets."
+}
+],
+"z4": [
+{
+"n": "5",
+"name": "The Penitents' Lime Cache",
+"d": "A stone box under one bench of the Corpseway where the penitents leave lime for the next carrier, and the next carrier leaves what they can.",
+"why": "the atlas finds \"lime, sometimes, left on a bench for the next carrier\"; this makes it a place."
+},
+{
+"n": "10",
+"name": "The Withy Beds",
+"d": "A stand of withies at the Steps' foot, cut for bier-poles and stretcher frames, the cut stools marked with the penitents' sign.",
+"why": "every stretcher on the Corpseway needs poles, and the halfway shelter keeps bier-poles (atlas)."
+},
+{
+"n": "15",
+"name": "The Eel Traps",
+"d": "Withy traps hung from stakes along the reed channel, each tied with a hamlet's colour of rag, emptied at dawn.",
+"why": "the reed hamlets beyond Merewick live on the water (people, Sib Arden)."
+},
+{
+"n": "21",
+"name": "The Claim Post",
+"d": "A post on the bargain road where claims on carts and loads are nailed, scraps of paper and cloth on every face, the newest on top.",
+"why": "on that road \"visible cargo attracts claims\" (atlas, the Nine Stakes) and Merewick's danger is the writing."
+},
+{
+"n": "38",
+"name": "Heron Holm",
+"d": "A drowned farm on a mound beside the first junction of the dry ways, its roof a Gallows heron rookery, every bird facing the way someone comes.",
+"why": "Gallows herons call everything to the dying (bestiary), and the dry ways pass close enough to be seen from it."
+}
+],
+"z4b": [
+{
+"n": "4",
+"name": "The Surveyors' Mound",
+"d": "An earth mound the King's surveyors raised two centuries ago to sight their lines, with a stone sighting table on top. At low water the whole field system shows from it under the surface, ruled like a ledger.",
+"why": "the atlas's wonder (\"from a height at low water the whole old field system shows\") needs a height, and surveyors build one."
+},
+{
+"n": "8",
+"name": "The Eel Garths",
+"d": "Plank pens along Milebank's lee side where the bank households keep eels alive until they are wanted.",
+"why": "a mile of crest with no fields needs food the water gives."
+},
+{
+"n": "14",
+"name": "The Rent Stones",
+"d": "Wall-tops between the Peg Houses and the Three Mouths, each corner stone cut with a measure number and the crown over a rod.",
+"why": "the basin was let to tenants by the measure (atlas, *the King's Measures*); the walls were the rent."
+}
+],
+"z5": [
+{
+"n": "10",
+"name": "Cleeve Grange** (3), **Sallow Grange** (6) and **Brockhold",
+"d": "Three grange-holds on the Trace, each the atlas's typical hold (toll-post, outer field, wall, tithe barn, granary on staddle stones, steward's house with the march-lord's empty chair, wintermen's barracks, watch tower), each with one thing of its own: Cleeve's chain is the first and its steward asks the fen's news before the toll; Sallow's tithe barn doors are blessed every spring and it says so on a board; Brockhold's wintermen include two in Watch cloaks.",
+"why": "\"a walled farm on every rise\" and every hold takes a toll on its mile (atlas); a five-day stretch needs several, and only Whitlow is named."
+},
+{
+"n": "4",
+"name": "The Gate Camp",
+"d": "Shelters of hurdle and sod against Cleeve's wall where fen people wait to be let in to work for a share.",
+"why": "\"in hard winters, people from the fen at the gates\" (atlas), and Dunmere's Lee shows what such a camp becomes."
+},
+{
+"n": "8",
+"name": "Hollow Grange",
+"d": "A hold that failed: its wall breached, its granary on its staddle stones empty, the march-lord's chair still at the head of the hall table, the toll chain lying in the road for anyone to step over.",
+"why": "thirty years of tolls and levies cannot have kept every hold alive; it shows the cost of the ones that stand."
+},
+{
+"n": "12",
+"name": "The Chalk Well",
+"d": "A deep well cut through the chalk at the Trace's side, shared by two holds that do not speak, with a rope each and two locks.",
+"why": "the Downs are chalk and dry; water is the one thing a grange-hold cannot toll."
+}
+],
+"z6": [
+{
+"n": "6",
+"name": "The Stove Sledge",
+"d": "A reavers' sledge stuck at a lane's turn with a stove still roped to it, the rope cut, as if the crew left in a hurry.",
+"why": "the upper town is quarried for slag-iron stoves (atlas); the stoves go down to the boats somehow."
+},
+{
+"n": "9",
+"name": "The Rear-guard Barricade",
+"d": "Carts and doors across the head of the Long Steps, Crown pikes still in it, burned on its harbour side. Whoever held it held it the night the harbour burned.",
+"why": "the harbour-marshal commanded a rear guard and did not sail (atlas, Hugh Ardern); this says where a rear guard stood, and nothing about him."
+},
+{
+"n": "19",
+"name": "The Fishers' Stair",
+"d": "Worn steps down the quay's face to the water east of the vaults, where vault people fish at night with lines weighted with nails.",
+"why": "a few hundred people living under the quay must eat from the inlet."
+},
+{
+"n": "32",
+"name": "The Burned Ropewalk",
+"d": "A straight line of black post-stumps a quarter of a mile long on the way to the salt-pans, where the royal fleet's rope was walked.",
+"why": "a harbour that refitted a fleet (atlas, Osbert III) walked its own rope; Brackenreach's ropewalk is the fen's."
+}
+],
+"z7": [
+{
+"n": "8",
+"name": "The Breathing Holes",
+"d": "Stone-capped shafts on the rim, a row of them, warm air coming up out of each in a slow breath; put an ear to one and the road below is heard. Goblins use them.",
+"why": "the Hewers' Road runs under the whole scarp and \"breathes\" at Greystair (atlas); a road sixty miles long needs air."
+},
+{
+"n": "17",
+"name": "The Lodge Cairn",
+"d": "A great cairn on the rim above the Hall of the Lodges, faced with five stones cut with the Lodges' signs (a pick, a lamp, a pair of hands), where hewers on the surface could stand over their own hall.",
+"why": "the five Lodges met once a year in that hall (atlas, *The Hewers' Road*); the cairn marks it from above without opening it."
+},
+{
+"n": "32",
+"name": "The Ice-walkers' Camp",
+"d": "A ring of stones at the Scald's foot where ice-walkers coming south stop, a carved antler on a cairn, and the signs they draw in the ash for anyone who will read them.",
+"why": "Hoarfolk walk south across the Scald and are seen on the upper Bell Road (atlas, *The Scald and the Hoar*); they come down here first."
+},
+{
+"n": "34",
+"name": "The Prospectors' Shelter",
+"d": "A Citadel prospectors' stone shelter on the Cairn Line, its lintel cut with a cold-light mark, because a flame on the Scald kills.",
+"why": "cold light is \"the only safe light on the Scald\" (atlas), and the Cairn Line is the prospectors' track."
+}
+],
+"z8a": [
+{
+"n": "16",
+"name": "The Hand-Sign Stones",
+"d": "A strip of shingle where the Greys bury their own, each stone cut with a hand in hewers' hand instead of a name.",
+"why": "the Greys keep the Keeping and speak hewers' hand among themselves (atlas); this is how they would name their dead where Quay law does not."
+},
+{
+"n": "17",
+"name": "The Debt Board",
+"d": "A board on the coast road where the Exchange posts the day's price of Orlen's ash-paper, chalked fresh each morning: \"a hundredth of face in a good week\".",
+"why": "the Exchange prices everything on the Round (atlas), and the company carries eleven thousand receipts past it."
+}
+],
+"z8b": [
+{
+"n": "4",
+"name": "The Pressers' Shrine",
+"d": "A wayside shrine of the vine-dressers' saint with its offerings changed from grapes to ears of rye.",
+"why": "the vines failed in S.2 (the Sour Years) and rye grows badly where they stood (atlas)."
+},
+{
+"n": "13",
+"name": "The Petitioners' Steps",
+"d": "The palace steps where Orlen's refugees wait to have a paper sealed under Osbert's seal, numbered by the day they came.",
+"why": "the Orlen Court's chancery \"issues paper under his seal\" (atlas), and paper draws petitioners."
+}
+],
+"z8c": [
+{
+"n": "6",
+"name": "The Glass-Carriers' Path",
+"d": "The canal bank between Qesh and Marrah, which no priest has walked with a glass in his hands.",
+"why": "\"nobody has ever carried one temple's glass to the other\" (atlas); this is the road that hook travels."
+},
+{
+"n": "11",
+"name": "The Embassy Quay",
+"d": "An empty quay with six mooring rings, each with a lamp-bracket, from which the Embassy of Lamps sailed north in S.9; lamps are still lit on it on that day each year.",
+"why": "six ships sailed and none came back (atlas); a quay remembers ships."
+}
+],
+"z8d": [
+{
+"n": "4",
+"name": "The Empty Traps",
+"d": "A row of rat-traps set along the road wall by the first Company engineers, never sprung, rusted shut and kept as proof.",
+"why": "the Company cites the empty deep as proof it is safe (atlas); people set traps before they believe it."
+},
+{
+"n": "8",
+"name": "The Low Lodge's Meeting Room",
+"d": "A back room behind the bunkhouses where the unlawful Low Lodge meets, its door hung with leather so it swings shut without a sound, as the listeners hang theirs.",
+"why": "Edith Brode's Lodge is unlawful (atlas) and the hewers' grandchildren keep the north's habits."
+}
+]
+}

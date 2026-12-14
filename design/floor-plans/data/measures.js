@@ -1,0 +1,113 @@
+{
+const P = window.PLANS;
+const fields = (x0,y0,c,r,w,h)=>Array.from({length:c*r},(_,i)=>({k:'water', r:[x0+(i%c)*w, y0+Math.floor(i/c)*h, w-0.6, h-0.6], noz:true}));
+
+P.push({ id:'kings-measures', region:'measures', name:"The King's Measures", alias:'basin route web Silt Readers Cutwardens reed-jaws', unit:250,
+  line:"Open country · a drowned drainage scheme a day across, off the Bell Road's quarry branch · held by its households · danger II, V in the water",
+  levels:[{ name:'Sheet 1 · The basin and its route web', note:'1 square = 250 m · north up', w:160, h:110, ground:'water', bar:4, gridStep:8,
+    areas:[ ...fields(8,8,18,12,8,8).map(a=>Object.assign(a,{k:'reed'})) ],
+    walls:[ ...Array.from({length:13},(_,j)=>({pts:[[8,8+j*8],[152,8+j*8]], w:1.2})), ...Array.from({length:19},(_,i)=>({pts:[[8+i*8,8],[8+i*8,104]], w:1.2})) ],
+    routes:[ {k:'road', pts:[[0,10],[20,14]]}, {k:'track', pts:[[20,14],[34,24],[60,24],[84,30],[96,48],[90,66],[112,82],[140,96]]}, {k:'track', pts:[[60,24],[66,40]]}, {k:'track', pts:[[96,48],[124,46]]} ],
+    marks:[ {t:'tower', at:[34,24], label:'Dry Table'}, {t:'tower', at:[60,24], label:'Milebank'}, {t:'tower', at:[84,30], label:'Peg Houses'}, {t:'tower', at:[96,48], label:'Three Mouths'}, {t:'tower', at:[124,46], label:'Long Cut'}, {t:'tower', at:[112,82], label:'Lower Measures'}, {t:'tower', at:[140,96], label:'Far Bank Gate'}, {t:'danger', at:[70,70]} ],
+    text:[ {at:[2,6], s:"from the Bell Road quarry branch, past Rook's Stair", sz:10, soft:true, a:'start'}, {at:[80,108], s:'at low water the old fields show through like a ledger ruled across the land', sz:10, it:true, soft:true} ],
+    cap:'No master lever: protecting one bank sends water toward another. Routes change with the water. Only the Silt Readers’ dated sheets map it.' }],
+  key:[ {z:'-', n:'The basin', d:'The Crown’s great drainage scheme, walled into measured fields two centuries ago and drained through cuts, mouths and brick culverts. After S.0 nobody kept the sluices and the water came back a field at a time. Each named place has its own plan.', c:'', dz:'II to V'} ]
+});
+P.push({ id:'dry-table', region:'measures', name:'The Dry Table, Milebank and the Red Stitch', alias:'Silt Readers Ulla Renn Neris Kett Dain Orrel Berra Tull correction board', unit:1,
+  line:"The Silt Readers' house, and the bank-road village beside it · danger I, V at the Stitch",
+  levels:[{ name:"Sheet 1 · The Dry Table (the King's weighing house)", note:'1 square = 2 m', w:60, h:40, ground:'water', bar:5, gridStep:2,
+    areas:[ {k:'ground', r:[6,6,48,28]}, {z:2, k:'room', r:[10,24,8,6], lab:[14,27]}, {z:3, k:'hall', r:[10,10,40,14], lab:[30,20]}, {z:6, k:'room', r:[40,24,10,6], lab:[45,27]} ],
+    walls:[ {pts:[[10,10],[50,10],[50,30],[10,30],[10,10]], w:3} ],
+    stairs:[ {r:[24,34,12,4], d:'n'} ],
+    doors:[ {at:[14,30], w:3}, {at:[45,24], w:2} ],
+    marks:[ {t:'table', r:[16,15,24,3]}, {t:'loot', at:[44,14], label:'record cupboard'}, {t:'ladder', at:[12,14]}, {t:'fire', at:[46,20]}, {t:'board', at:[4,22], label:'warnings, free'}, {t:'board', at:[4,30], label:'services and debts'}, {t:'board', at:[56,18], label:'correction board'} ],
+    zones:[ {z:1, at:[30,38], n:''}, {z:4, at:[30,6.5]}, {z:5, at:[48,13]} ],
+    cap:'The long stone table is cleared every night for bedding: dry floor is never unlimited. Thirty years of dated readings in one hand after another, the only true map of the basin.' },
+  { name:'Sheet 2 · Milebank and the Red Stitch', note:'1 square = 50 m · the bank is a mile long', w:200, h:30, ground:'water', bar:4, gridStep:4, north:null,
+    areas:[ {k:'street', r:[4,12,192,6]}, ...Array.from({length:16},(_,i)=>({k:'room', r:[10+i*11,8,8,4], noz:true})), {k:'iron', r:[96,12,14,6]}, {z:7, k:'ground', r:[0,10,8,10], lab:[4,15]} ],
+    marks:[ {t:'danger', at:[103,24], label:'the Red Stitch: red-brown cloth marks the work'} ],
+    zones:[ {z:8, at:[60,24], n:'the row'}, {z:9, at:[192,24], n:'north end: to the Peg Houses'} ],
+    text:[ {at:[60,4], s:'old house foundations under the water outside the bank', sz:10, soft:true} ],
+    cap:'Short doors face the crest; woodpiles and rain vessels kept out of the shared passage. Newcomers are expected to go into the water for bank labour.' }],
+  key:[ {z:1, n:'The raised foundation and its steps', d:'', c:'2', dz:'I'}, {z:2, n:'The screened entry', d:'Where Neris leaves wet gear.', c:'3', dz:'I'}, {z:3, n:'The long room and the stone table', h:true, d:'The weighing table, cleared nightly for beds; the oilcloth-covered record cupboard; the rack of banded poles.', c:'2, 5, 6', dz:'I'},
+        {z:4, n:'The hearth', d:'Where Dain keeps pole joints away from the records.', c:'3', dz:'I'}, {z:5, n:'The upper shutter', d:'Where Ulla works.', c:'3', dz:'I'}, {z:6, n:'The outside boards', d:'Immediate warnings (free), services and debts, and the public correction board.', c:'', dz:'I'},
+        {z:7, n:"Milebank's south end", d:'And its waiting ground.', c:'8', dz:'II', lv:'sheet 2'}, {z:8, n:'The row of homes and the Red Stitch', d:'A long repair seam of darker packed material held by salvaged boards. Berra Tull keeps its inspection history.', c:'7, 9', dz:'V', lv:'sheet 2'}, {z:9, n:'The north end', d:'Where the bank joins the Peg Houses.', c:'8', dz:'II', lv:'sheet 2'} ]
+});
+P.push({ id:'peg-houses', region:'measures', name:'The Peg Houses and the Crooked Pair', alias:'Orenna Sedge survey posts', unit:2,
+  line:'Post village · homes on surviving high foundations round old survey posts · danger II',
+  levels:[{ name:'Sheet 1 · The village on its foundations', note:'1 square = 4 m', w:80, h:50, ground:'water', bar:5, gridStep:2,
+    areas:[ ...[[6,8,12,10],[24,6,10,8],[44,10,12,10],[62,8,12,12],[10,30,12,10],[30,32,12,8],[56,30,14,10]].map((r,i)=>({k:'room', r, z:i===0?1:undefined, noz:i!==0, lab:i===0?[12,13]:undefined})), {z:4, k:'garden', r:[44,24,10,4], lab:[49,26]} ],
+    marks:[ {t:'col', at:[36,22], s:1.4}, {t:'col', at:[40,26], s:1.4}, {t:'loot', at:[16,36], label:"local book's cupboard"}, {t:'stone', at:[68,14], label:'crown over a measuring rod'} ],
+    routes:[ {k:'track', pts:[[18,13],[24,10],[34,10],[44,15],[62,14]]}, {k:'track', pts:[[16,30],[18,18]]}, {k:'track', pts:[[22,35],[30,36],[42,36],[56,35]]}, {k:'track', pts:[[0,20],[6,13]]} ],
+    zones:[ {z:2, at:[38,30], n:'the Crooked Pair'}, {z:3, at:[16,46]} ],
+    cap:'Two survey posts once read together; one now leans, so the local book and the Readers’ sheet disagree, and neither side is lying.' }],
+  key:[ {z:1, n:'The walks between foundations', d:'Short local walks joining stone rooms and timber additions.', c:'2', dz:'II'}, {z:2, n:'The Crooked Pair', h:true, d:'Two survey posts in open water between the houses; one leans.', c:'1', dz:'II'},
+        {z:3, n:"The local book's cupboard", d:'Orenna Sedge wants the notation taught locally.', c:'1', dz:'I'}, {z:4, n:'The drying screens', d:'Low ragged silhouettes against the sky.', c:'1', dz:'I'} ]
+});
+P.push({ id:'three-mouths', region:'measures', name:"The Three Mouths and the King's Sluice", alias:'culverts pumping hall treadwheel tapping', unit:10,
+  line:'Small site and deep place · three drainage openings, and the brick culverts behind them running under the whole basin · danger II, V inside',
+  glance:'Two sheets: the Mouths, and the culverts behind them to the pumping hall.',
+  levels:[{ name:'Sheet 1 · The Three Mouths', note:'1 square = 2 m', w:60, h:36, ground:'water', bar:5, gridStep:2,
+    areas:[ {k:'rock', r:[0,0,60,14]}, ...[[10,8],[26,8],[42,8]].map((p,i)=>({k:i===1?'pit':'water', r:[p[0],p[1],8,6], z:i+1, lab:[p[0]+4,p[1]+3]})) ],
+    marks:[ {t:'rubble', at:[30,11]}, {t:'board', at:[50,4], label:'old tool sockets'}, {t:'deadtree', at:[30,20]} ],
+    zones:[ {z:4, at:[46,22], n:'the patch'} ],
+    text:[ {at:[14,18], s:'partly useful', sz:10}, {at:[30,24], s:'holds debris', sz:10}, {at:[46,18], s:'narrowed by repairs', sz:10} ],
+    cap:'Pale water stains show the present arrangement was not the original one. A household’s recent patch protects its own room while worsening a neighbour’s route.' },
+  { name:"Sheet 2 · Behind the Mouths: the King's Sluice", note:'1 square = 100 m', w:160, h:60, ground:'rock', bar:5, gridStep:5,
+    areas:[ {k:'water', p:[[4,28],[60,28],[100,20],[140,24],[140,32],[100,28],[60,34],[4,34]]}, {z:6, k:'hall', r:[130,16,24,22], lab:[142,30]} ],
+    marks:[ ...[20,40,60,80,100,120].map(x=>({t:'grate', at:[x, x<60?31:(x<100?31-(x-60)*0.2:26)]})), {t:'lift', at:[142,24], s:1.4, label:'the great treadwheel'}, {t:'nest', at:[80,30]}, {t:'danger', at:[50,40], label:'water rises while you are inside'} ],
+    routes:[ {k:'main', pts:[[4,31],[60,31],[100,25],[130,27]], arrow:true} ],
+    zones:[ {z:5, at:[40,20], n:'the vaults, a mile under the basin'} ],
+    text:[ {at:[70,50], s:"surveyors' marks every hundred paces; sluice gates rusted open", sz:10, soft:true} ],
+    cap:'At low water a boat can go in a mile through vault after vault to the pumping hall. The tapping heard east of the Return Shelf may come from here.' }],
+  key:[ {z:1, n:'The first mouth', d:'Partly useful.', c:'5', dz:'II'}, {z:2, n:'The second mouth', d:'Holds debris.', c:'', dz:'II'}, {z:3, n:'The third mouth', d:'Narrowed by successive local repairs.', c:'', dz:'II'},
+        {z:4, n:'The patch', d:'A household’s repair that protects its own room and worsens a neighbour’s route.', c:'', dz:'II'}, {z:5, n:"The King's Sluice", d:'Tall brick vaults, flooded to the crown in most places, half-full at low water.', c:'1, 6', dz:'V', lv:'sheet 2'},
+        {z:6, n:'The pumping hall', h:true, d:'A great treadwheel standing in black water.', c:'5', dz:'V', lv:'sheet 2'} ]
+});
+P.push({ id:'long-cut', region:'measures', name:'The Long Cut and the Four Steps', alias:'drainage channel reading station', unit:50,
+  line:'A drainage channel straight for miles · danger II, III',
+  levels:[{ name:'Sheet 1 · The Cut', note:'1 square = 50 m', w:200, h:40, ground:'reed', bar:4, gridStep:4, north:null,
+    areas:[ {k:'water', r:[0,16,200,8]}, ...[[0,40],[60,30],[110,40],[170,30]].map(([x,w])=>({k:'street', r:[x,12,w,4], noz:true})), {z:4, k:'room', r:[96,24,8,6], lab:[100,27]} ],
+    marks:[ {t:'rubble', at:[50,13]}, {t:'rubble', at:[160,13]}, {t:'nest', at:[80,20]}, {t:'nest', at:[140,20]}, {t:'danger', at:[30,30]} ],
+    zones:[ {z:1, at:[6,6], n:'head'}, {z:2, at:[46,6], n:'maintenance walk'}, {z:3, at:[155,6], n:'the collapses'}, {z:5, at:[194,6], n:'tail'} ],
+    text:[ {at:[80,35], s:'reed-jaws in the deep pockets', sz:11, soft:true}, {at:[2,29], s:'from the Three Mouths', sz:10, soft:true, a:'start'}, {at:[198,29], s:'to the river', sz:10, soft:true, a:'end'} ],
+    cap:'A straight channel that promises a simple journey. Reeds hide the gaps in the walk. Signs: disturbed reeds, a slide, scraps above the waterline.' }],
+  key:[ {z:1, n:'The head', d:'Where the Cut leaves the Three Mouths.', c:'2', dz:'II'}, {z:2, n:'The maintenance walk', d:'Survives only in sections.', c:'1, 3', dz:'II'},
+        {z:3, n:'The collapses', d:'Where retaining walls have gone into the channel. Reed-jaws (a long ridge-backed ambush animal, proposed) and eels lie in the deep pockets and recesses; Greymaw wait on the dry approaches.', c:'2, 4', dz:'III'},
+        {z:4, n:'The Four Steps', h:true, d:'Midway. Exposed masonry used as a local reading station, if their stability is checked. Not a zero level for the whole basin.', c:'3, 5', dz:'II'}, {z:5, n:'The tail', d:'Where the Cut meets the river.', c:'4', dz:'II'} ]
+});
+P.push({ id:'lower-measures', region:'measures', name:'The Lower Measures and the Drowned Orchard', alias:'white blossom on black water', unit:10,
+  line:'Open water and fields · danger II',
+  levels:[{ name:'Sheet 1 · The lower fields and the orchard', note:'1 square = 50 m', w:100, h:60, ground:'water', bar:4, gridStep:5,
+    areas:[ ...fields(4,4,6,4,10,12), {z:2, k:'water', r:[66,8,30,44], lab:[81,46]} ],
+    walls:[ ...Array.from({length:5},(_,j)=>({pts:[[4,4+j*12],[64,4+j*12]], w:1.4})), ...Array.from({length:7},(_,i)=>({pts:[[4+i*10,4],[4+i*10,52]], w:1.4})) ],
+    marks:[ ...Array.from({length:20},(_,i)=>({t: i%6===2?'tree':'col', at:[70+(i%5)*6, 12+Math.floor(i/5)*8], s:.8})), {t:'board', at:[81,30], label:'disputed masonry socket'} ],
+    zones:[ {z:1, at:[34,56], n:'submerged walls and old planting lines'} ],
+    cap:'At low water the orchard’s ordered stumps show through. A few trees still stand above the water, alive, and flower over the flood in spring.' }],
+  key:[ {z:1, n:'The Lower Measures', d:'A field of submerged boundary walls, ridge tops and old planting lines.', c:'2', dz:'II'}, {z:2, n:'The Drowned Orchard', h:true, d:'Ordered stumps under the water and a few living tops above it: white blossom on black water. A disputed masonry socket might restore an older reference.', c:'1', dz:'II'} ]
+});
+P.push({ id:'far-bank-gate', region:'measures', name:'Far Bank Gate and the Return Shelf', alias:'tapping lost belongings', unit:1,
+  line:'A gate and a waiting place · danger II',
+  levels:[{ name:'Sheet 1 · The gate and the shelf', note:'1 square = 2 m', w:60, h:36, ground:'water', bar:5, gridStep:2,
+    areas:[ {k:'street', r:[0,14,30,8]}, {z:2, k:'deck', r:[34,10,18,12], lab:[43,16]} ],
+    marks:[ {t:'tower', at:[24,12], s:.8}, {t:'tower', at:[24,24], s:.8}, {t:'loot', at:[38,13], label:'a shoe, a tool, a strap'}, {t:'board', at:[48,13]}, {t:'vent', at:[58,16]} ],
+    zones:[ {z:1, at:[16,30], n:'two piers, no doors'}, {z:3, at:[56,28], n:'tapping, east'} ],
+    cap:'Travellers wait here for escorts, compare notices, and leave messages naming their next destination.' }],
+  key:[ {z:1, n:'Far Bank Gate', d:'Two gate piers above a drowned estate approach; the doors are gone.', c:'2', dz:'II'}, {z:2, n:'The Return Shelf', h:true, d:'A covered platform holding recovered belongings waiting to be claimed.', c:'1', dz:'I'},
+        {z:3, n:'The tapping', d:'East of the shelf. Drift against submerged stone explains some of it; the rest is untraced.', c:'', dz:'?'} ]
+});
+P.push({ id:'three-plots', region:'measures', name:'The three plots', alias:'Reed Yard Three Steps Bent Fence Marr Pell Hobb', unit:1,
+  line:'Household holdings in the lower Measures · a debris obstruction is backing water toward all three',
+  levels:[{ name:'Sheet 1 · The Reed Yard, the Three Steps and the Bent Fence', note:'1 square = 2 m', w:90, h:40, ground:'water', bar:5, gridStep:2,
+    areas:[ {z:1, k:'yard', r:[4,8,24,22], lab:[16,26]}, {k:'room', r:[6,10,10,6], n:'sleeping room', noz:true, nsz:9}, {k:'room', r:[18,10,8,8], n:'lean-to', noz:true, nsz:9},
+      {z:2, k:'room', r:[34,10,12,10], lab:[40,15]}, {k:'room', r:[48,22,8,6], n:'shed', noz:true, nsz:9}, {z:3, k:'garden', r:[62,8,24,22], lab:[74,20], cells:3} ],
+    stairs:[ {r:[36,20,8,6], d:'n'} ],
+    marks:[ {t:'loot', at:[52,25], label:'chest set too low'}, {t:'rubble', at:[44,36]}, {t:'danger', at:[48,36]}, {t:'cart', at:[80,12], label:'borrowed carrying frame'} ],
+    routes:[ {k:'track', pts:[[0,34],[90,34]]} ],
+    text:[ {at:[48,39], s:'the debris obstruction', sz:10, acc:true}, {at:[62,32], s:'the patched fence could block the shared approach', sz:10, soft:true, a:'start'} ],
+    cap:'Damp reaches the lowest reeds first. Hesta and Corren Marr; Widow Elsweth Pell and Jory; Devren and Alis Hobb and Noll.' }],
+  key:[ {z:1, n:'The Reed Yard', d:'Hesta and Corren Marr’s reed-drying lean-to, a sleeping room on a low stone sill, matting across a fenced yard.', c:'', dz:'I'},
+        {z:2, n:'The Three Steps', d:'Widow Elsweth Pell and Jory: three masonry steps to a cramped dwelling, a shed, a provision chest set lower than the water will stay.', c:'', dz:'I'},
+        {z:3, n:'The Bent Fence', h:true, d:'Devren and Alis Hobb and Noll: patch beds, a patched fence, the neighbourhood’s borrowed carrying frame.', c:'', dz:'I'} ]
+});
+}
