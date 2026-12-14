@@ -378,3 +378,23 @@ is the measure of how full and how finely made the world is; O22 stands, so noth
   **Next:** W13, W14 and W16 (O42), the gravenback's fight, then Brackenreach and Low Harrow, then road travel that keeps walking. After that comes V1, with more of the art from the bake workshop.
 
   **Checks:** routes z1 11/11, z2 and z3 16/16 each; W0–W3, W10, W12, W15, W23 (each with its lost try) and W22; lan, bank, index; play_fight 296/300; check_lore 0; check_hours agrees.
+- **O43 recorded** (the owner, 18:14): W11's side *Thrust at the shape* plays as the novel has it, and *Wait for the light* is still unruled. The gravenback is to have a larger head, with a very muscular jaw and large teeth.
+- **Eighty-ninth sitting (V, batch R, third part): W13 "The Kin", and the gravenback's head.**
+  - **W13** is staged (`data/rules/the-kin.md`).
+    - At night the six Kin stand in the wired trench along the back of Halwen's glasshouse range. Jude Marle walks with the company.
+    - The tell comes at 10 m: wires at ankle height, and nobody shouts.
+    - F lets Edda read the wires. Going near the edge first springs the ankle wire, and the try starts again.
+    - Hesh gives the terms, and Rafe reads them back twice. Jude runs at the trench in the dark, and the throat-height wire takes him (O42).
+    - Kett charges, and Rafe takes him with Let it come: advantage, +5 against 11, for two eights and 3. Hesh calls him back.
+    - Saved: Jude Marle and Rafe's welcome above the yard are spent, and the Kin agree to go if all six go.
+    - w13 and w13lost are in the regular checks. The story tests for W15, W22 and W23 now begin after W13.
+  - **The gravenback** was re-baked to O43:
+    - a broad skull with a heavy brow;
+    - jaw muscles bulging behind a small, deep-set eye;
+    - a long, deep upper jaw and a heavy lower one;
+    - large pale teeth, the front ones longest;
+    - a thicker neck. The body is set back 16 cm so the head fits the frame.
+
+  **Not reached:** W14 and W16. They are next, then the gravenback's fight, and then W11 once its second side is ruled.
+
+  **Checks:** routes z1 11/11, z2 and z3 16/16 each; W0–W3, W10, W12, W13, W15, W23 (each with its lost try) and W22; lan, bank, index; play_fight 296/300; check_lore 0; check_hours agrees.

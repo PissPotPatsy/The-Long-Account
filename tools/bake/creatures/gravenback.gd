@@ -9,6 +9,7 @@ const FW := 256
 const FH := 160
 const STRIDE := 1.8      # metres to one walk cycle (new)
 const BH := 0.98         # the trunk's middle above the ground (new)
+const BX := -0.16        # the trunk set back, to give the heavy head room in the frame (new)
 
 var root: Node3D
 var body: Node3D
@@ -147,34 +148,44 @@ func build() -> Node3D:
 			for s in [-1, 1]:
 				_mesh(pl, BoxMesh.new(), groove_m, Vector3(-0.07 + g * 0.05, hgt * (0.42 - g * 0.06), s * 0.03), Vector3(0, 0, -0.15), Vector3(0.012, hgt * (0.6 - g * 0.14), 0.03))
 	# neck and head: a small skull on a long jaw, carried low
-	var nk := _along(body, Vector3(0.82, 0.06, 0), 0.3, 0.21, hide_m)
+	var nk := _along(body, Vector3(0.8, 0.04, 0), 0.3, 0.27, hide_m)      # a thick neck to carry the heavy head
 	neck = nk[0]
 	var head := Node3D.new()
 	nk[1].add_child(head)
-	_mesh(head, _sph(0.16), hide_m, Vector3(0.02, 0.02, 0), Vector3.ZERO, Vector3(1.3, 0.85, 0.9))
-	_mesh(head, BoxMesh.new(), hide_m, Vector3(0.04, 0.11, 0), Vector3(0, 0, -0.2), Vector3(0.2, 0.05, 0.2))      # the brow
+	# O43 (the owner, 18:14): a larger head with a very muscular jaw and large teeth
+	_mesh(head, _sph(0.22), hide_m, Vector3(0.04, 0.03, 0), Vector3.ZERO, Vector3(1.3, 0.95, 0.95))      # the skull, broad
+	_mesh(head, BoxMesh.new(), hide_m, Vector3(0.1, 0.18, 0), Vector3(0, 0, -0.25), Vector3(0.28, 0.07, 0.3))      # the heavy brow
+	for z in [0.13, -0.13]:
+		_mesh(head, _sph(0.14), hide_m, Vector3(0.02, -0.07, z), Vector3.ZERO, Vector3(1.25, 1.05, 0.7))      # the jaw muscles, bulging behind the eye
 	var upj := Node3D.new()
 	head.add_child(upj)
-	upj.position = Vector3(0.1, 0.0, 0)
-	_mesh(upj, _cone(0.085, 0.032, 0.5), hide_m, Vector3(0.25, 0, 0), Vector3(0, 0, -PI / 2), Vector3(1, 1, 1.25))
-	for k in 6:      # a row of pale teeth along the upper jaw, pointing down
+	upj.position = Vector3(0.16, 0.02, 0)
+	_mesh(upj, _cone(0.13, 0.055, 0.58), hide_m, Vector3(0.28, 0, 0), Vector3(0, 0, -PI / 2), Vector3(1, 0.95, 1.2))      # the upper jaw, long and deep
+	for k in 6:      # large pale teeth along the upper jaw, pointing down, the front ones longest
 		var tm := PrismMesh.new()
-		tm.size = Vector3(0.03, 0.05, 0.02)
-		_mesh(upj, tm, plate_m, Vector3(0.1 + k * 0.065, -0.07 + k * 0.006, 0.05), Vector3(PI, 0, 0))
+		var tl := 0.07 + 0.035 * (1.0 if k >= 4 else 0.0) + 0.01 * k
+		tm.size = Vector3(0.05, tl, 0.035)
+		_mesh(upj, tm, plate_m, Vector3(0.08 + k * 0.085, -0.075 - tl / 2.0 + 0.01 * k, 0.06 - 0.004 * k), Vector3(PI, 0, 0))
 	var lo := Node3D.new()
 	head.add_child(lo)
-	lo.position = Vector3(0.06, -0.08, 0)
-	_mesh(lo, _cone(0.065, 0.028, 0.44), belly_m, Vector3(0.22, 0, 0), Vector3(0, 0, -PI / 2), Vector3(1, 1, 1.2))
+	lo.position = Vector3(0.1, -0.1, 0)
+	_mesh(lo, _cone(0.12, 0.05, 0.54), belly_m, Vector3(0.26, -0.02, 0), Vector3(0, 0, -PI / 2), Vector3(1, 1.05, 1.15))      # the lower jaw, heavy
+	_mesh(lo, _sph(0.12), hide_m, Vector3(0.0, -0.04, 0), Vector3.ZERO, Vector3(1.4, 0.9, 1.0))      # the muscle under the jaw's hinge
+	for k in 5:      # and the lower teeth, pointing up
+		var tm2 := PrismMesh.new()
+		var tl2 := 0.065 + 0.03 * (1.0 if k >= 3 else 0.0)
+		tm2.size = Vector3(0.045, tl2, 0.03)
+		_mesh(lo, tm2, plate_m, Vector3(0.12 + k * 0.085, 0.06 + tl2 / 2.0 - 0.01 * k, 0.055 - 0.004 * k))
 	jaw = lo
-	_mesh(head, _sph(0.022), eye_m, Vector3(0.1, 0.06, 0.12))
+	_mesh(head, _sph(0.028), eye_m, Vector3(0.16, 0.08, 0.15))      # a small eye set deep under the brow
 	# the tail: short and thick, carried low
 	var t0 := Node3D.new()
 	body.add_child(t0)
 	t0.position = Vector3(-0.95, 0.02, 0)
 	t0.rotation = Vector3(0, PI, 0)
-	var a := _taper(t0, 0.36, 0.24, 0.16, hide_m)
-	var b := _taper(a[1], 0.34, 0.16, 0.09, hide_m)
-	var c := _taper(b[1], 0.3, 0.09, 0.015, hide_m)
+	var a := _taper(t0, 0.3, 0.24, 0.16, hide_m)
+	var b := _taper(a[1], 0.28, 0.16, 0.09, hide_m)
+	var c := _taper(b[1], 0.26, 0.09, 0.015, hide_m)
 	tail = [a[0], b[0], c[0]]
 	# four thick legs, set upright under the body; the hind ones bend back at the hock
 	for nm in ["fn", "ff", "hn", "hf"]:
@@ -217,7 +228,7 @@ func _stand(bob: float) -> void:
 	_leg("ff", 0.04, -0.1, 0.06)
 	_leg("hn", -0.18, 0.34, -0.16)
 	_leg("hf", -0.12, 0.28, -0.16)
-	body.position = Vector3(0, BH + bob, 0)
+	body.position = Vector3(BX, BH + bob, 0)
 	body.rotation = Vector3(0, 0, 0.03)
 
 func pose(anim: String, t: float) -> void:
@@ -249,7 +260,7 @@ func pose(anim: String, t: float) -> void:
 					_leg(nm, 0.06 + 0.42 * swing, -0.12 - 0.75 * lift, 0.1 + 0.3 * lift)
 				else:
 					_leg(nm, -0.16 + 0.4 * swing, 0.3 + 0.65 * lift, -0.15 - 0.25 * lift)
-			body.position = Vector3(0, BH + 0.022 * cos(2 * w), 0)
+			body.position = Vector3(BX, BH + 0.022 * cos(2 * w), 0)
 			body.rotation = Vector3(0.03 * sin(w), 0, 0.025 * sin(2 * w))
 			neck.rotation.z = -0.34 + 0.06 * sin(2 * w + 1.0)
 			for k in 3:
@@ -260,7 +271,7 @@ func pose(anim: String, t: float) -> void:
 			var lunge: float = smoothstep(0.32, 0.5, t) * (1.0 - smoothstep(0.7, 1.0, t))
 			var hold: float = smoothstep(0.5, 0.6, t) * (1.0 - smoothstep(0.8, 1.0, t))
 			_stand(-0.05 * wind - 0.04 * lunge)
-			body.position.x = -0.12 * wind + 0.26 * lunge - 0.06 * hold
+			body.position.x = BX - 0.12 * wind + 0.22 * lunge - 0.06 * hold
 			body.rotation.z = 0.1 * wind - 0.08 * lunge
 			neck.rotation.z = -0.32 + 0.45 * wind - 0.15 * lunge
 			jaw.rotation.z = -0.15 * wind - 0.75 * lunge * (1.0 - hold) - 0.1 * hold
@@ -272,7 +283,7 @@ func pose(anim: String, t: float) -> void:
 		"hurt":
 			var k: float = sin(PI * min(1.0, t * 1.6)) * (1.0 - smoothstep(0.6, 1.0, t))
 			_stand(0.03 * k)
-			body.position.x = -0.14 * k
+			body.position.x = BX - 0.14 * k
 			body.rotation.z = 0.12 * k
 			body.rotation.x = 0.06 * k
 			neck.rotation.z = -0.32 + 0.55 * k
@@ -288,7 +299,7 @@ func pose(anim: String, t: float) -> void:
 			_leg("ff", 0.04 + 0.3 * g, -0.1 - 0.9 * g, 0.4 * g)
 			_leg("hn", -0.18 - 0.3 * g, 0.34 + 0.9 * g, -0.3 * g)
 			_leg("hf", -0.12 - 0.25 * g, 0.28 + 0.9 * g, -0.3 * g)
-			body.position = Vector3(-0.05 * g, lerpf(BH, 0.46, g) - 0.08 * r, 0.12 * r)
+			body.position = Vector3(BX - 0.05 * g, lerpf(BH, 0.46, g) - 0.08 * r, 0.12 * r)
 			body.rotation = Vector3(-1.25 * r, 0, -0.05 * g)
 			neck.rotation.z = -0.32 - 0.35 * g + 0.25 * r
 			jaw.rotation.z = -0.25 * r
