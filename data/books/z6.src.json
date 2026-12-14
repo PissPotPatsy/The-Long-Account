@@ -1,0 +1,830 @@
+{
+ "zone": "z6",
+ "name": "Z6, Wexhaven and the Burned Quay",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's, the atlas's or the novel's. Written 2026-12-14 at the thirty-third sitting. The novel does not come here, so the book is all thaw. Its road is the lore's own Act I, the Burned Quay, up to the crossing.",
+ "lore": [
+  "The royal city, and the place the kingdom ended. In the spring of S.3 the fleet sailed from here with Aldric IV, the court, the treasuries, archives and relics, and the night after, the harbour burned. Whether it was ordered is disputed four ways. The harbour-marshal Hugh Ardern commanded the rear guard, did not sail, and is not recorded after S.3. Nobody knows where the King is.",
+  "Now it is a black waterfront, an inlet full of drowned hulls, and an upper town that plate-reavers from across the sea strip for slag-iron stoves. A few hundred people live in the stone customs vaults under the quay. The salt-pans east of the city did not burn, and salt still comes up the Trace in small amounts. Who boils it is not said.",
+  "Gytha Marrin, the Receipt-Wife, has for twenty-eight years taken a royal grain receipt from everyone who came down the Trace and written them a line in exchange. She holds eleven thousand. This is where the voyage of the Round and the Long Account begins, and where it ends."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing of the novel's winter reaches Wexhaven.",
+   "from": "new"
+  },
+  {
+   "what": "In the thaw of S.30 the company comes down the Salt Trace with Marget Sayle, one of the four who came back from Ebba Cray's survey.",
+   "from": "lore (the prologue and the first Chart leg)"
+  }
+ ],
+ "people": [
+  {
+   "name": "Gytha Marrin",
+   "who": "The Receipt-Wife. She was a customs tallywoman at Wexhaven when the fleet sailed. She holds eleven thousand receipts. She has ash-lung at the crust stage and cannot go herself.",
+   "at": [
+    "z6-14",
+    "wexhaven-6"
+   ],
+   "looks": "A customs chair on the Burned Quay, a blanket, a tally-board on her knees, the crust at her lips.",
+   "wants": "An answer, before she stops answering."
+  },
+  {
+   "name": "Marget Sayle",
+   "who": "The witness: one of the four who came back from the breach in S.0. She has never described what she saw. She cannot walk far and coughs in the cold.",
+   "at": [
+    "z6-14"
+   ]
+  },
+  {
+   "name": "Wat Hebble",
+   "who": "Shipwright. He spent nine years building the Small Mercy from wreck timber. He sails with the company or lends the ship; either way he counts every plank on return.",
+   "at": [
+    "wexhaven-7"
+   ],
+   "looks": "Adze-scarred shins, a pencil behind each ear, wood shavings in his beard.",
+   "wants": "his hull back in one piece"
+  },
+  {
+   "name": "Corvin Hale",
+   "who": "Reaver captain. His crew is stripping Wexhaven's upper town for stoves. He is licensed, pays his crew, and thinks of himself as a salvor. He sells a chart of the harbour chains.",
+   "at": [
+    "z6-8"
+   ],
+   "wants": "stoves"
+  },
+  {
+   "name": "Mother Grice",
+   "who": "Midwife of the customs vaults; warm, unsentimental, bossy. She vouches, or she does not, and the vaults follow her.",
+   "at": [
+    "wexhaven-6"
+   ],
+   "looks": "broad, bare-armed in the vaults' cold, a lantern of fish-skin horn, a string of knots at her waist with one knot for each child born under the quay",
+   "wants": "lamp oil and clean linen"
+  },
+  {
+   "name": "Enoch Crowder",
+   "who": "Once a prover of the fleet's stoves; dry, secretive, bitter about what was thrown away. The one person who can tell a sound plate from a cracked one by its ring. He lives in the vaults.",
+   "at": [
+    "wexhaven-6"
+   ],
+   "looks": "a burned man: hairless brows, shiny hands, a leather skullcap, one ear on the Proving House at all times as if it might speak",
+   "wants": "the cracked plates to stay where they are"
+  },
+  {
+   "name": "Siskin",
+   "who": "Leader of the Quay Children, orphans of the customs vaults who cut the reavers' mooring lines, rob their boats and sink what they cannot carry. No other name. She decides.",
+   "at": [
+    "z6-49"
+   ],
+   "looks": "Narrow, burned brown by salt wind, with a voice that carries across water."
+  },
+  {
+   "name": "Pip Stave",
+   "who": "The Quay Children's best swimmer, who keeps a tame ribfish shoal fed under one hull so that the band can tell when a conger has moved in.",
+   "at": [
+    "z6-49"
+   ]
+  },
+  {
+   "name": "Collector Ishar",
+   "who": "Leader of the Debt's Hands, a company of Sephar's Collectors of the Debt who collect light.",
+   "at": [
+    "z6-50"
+   ]
+  },
+  {
+   "name": "Tamesh",
+   "who": "Called the Glass-Bearer, second of the Debt's Hands.",
+   "at": [
+    "z6-50"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "Down the Trace",
+   "at": [
+    "z6-2",
+    "z6-3",
+    "wexhaven-1"
+   ],
+   "who": [
+    "Marget Sayle"
+   ],
+   "what": "The end of the first Chart leg: the last grange-hold's toll-post, then the first sight of the inlet, masts standing out of grey water at every angle. The upper town first: grey roofs with no smoke, every chimney broken open where a stove was pulled out."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The stove",
+   "at": [
+    "constance-1",
+    "constance-4",
+    "z6-25"
+   ],
+   "what": "The lore's Act I, 1: the first landing at Wexhaven is the drowned hull of the royal ship Constance. The company lifts her slag-iron galley stove at low water. It teaches the two-person load, the tide as a clock, and the hulk-conger.",
+   "tell": "It holds one dark space and strikes whatever enters it.",
+   "counter": "Bait it out with meat on a line, or wait for low tide.",
+   "cost": "The tide coming back; the stove's weight on a sloping, wet deck.",
+   "finds": "The stove."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The reavers",
+   "at": [
+    "z6-8",
+    "z6-31"
+   ],
+   "who": [
+    "Corvin Hale"
+   ],
+   "what": "The lore's Act I, 2: Corvin Hale's crew is stripping the upper town. The company can fight them, trade with them (they sell a chart of the harbour chains), or sail in their wake and say nothing. A reaver the company spared at Wexhaven is in Port Sable in the summer."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "The barrels and the witness",
+   "at": [
+    "wexhaven-6",
+    "z6-14"
+   ],
+   "who": [
+    "Gytha Marrin",
+    "Marget Sayle"
+   ],
+   "what": "The lore's Act I, 3: Gytha's commission, with the witness now aboard. The first admissions argument: Marget is one more mouth and she is sick."
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "Out of the inlet",
+   "at": [
+    "wexhaven-7",
+    "z6-27"
+   ],
+   "who": [
+    "Wat Hebble"
+   ],
+   "what": "New placement. The Small Mercy off Wat Hebble's slip and out by the inlet's mouth to the first sea leg. The crossing and the Forty are the Round's books."
+  },
+  {
+   "id": "T6",
+   "part": "thaw",
+   "title": "Her chair",
+   "at": [
+    "z6-14"
+   ],
+   "who": [
+    "Gytha Marrin"
+   ],
+   "what": "The lore: the last scene of every ending is here, at her chair, with her in it or not. The game ends at the next thaw, back where it started, with the company writing down what was paid."
+  }
+ ],
+ "choices": [
+  {
+   "title": "The reavers",
+   "part": "thaw",
+   "at": [
+    "z6-8"
+   ],
+   "sides": [
+    {
+     "choose": "Fight them",
+     "lose": "Blood; and the reavers remember."
+    },
+    {
+     "choose": "Trade with them",
+     "lose": "The price of their chart; and the Quay Children rob a company that sails with reavers."
+    },
+    {
+     "choose": "Sail in their wake and say nothing",
+     "lose": "Nothing said; the vaults start hostile to anyone who looks like a reaver."
+    }
+   ]
+  },
+  {
+   "title": "The harbour chains",
+   "part": "thaw",
+   "at": [
+    "z6-49"
+   ],
+   "sides": [
+    {
+     "choose": "Feed the Quay Children",
+     "lose": "Food; they show the harbour's chains for nothing."
+    },
+    {
+     "choose": "Buy Corvin Hale's chart",
+     "lose": "The price; and the children."
+    }
+   ]
+  },
+  {
+   "title": "One more mouth",
+   "part": "thaw",
+   "at": [
+    "wexhaven-6"
+   ],
+   "sides": [
+    {
+     "choose": "Keep Marget aboard",
+     "lose": "One more mouth, and she is sick."
+    },
+    {
+     "choose": "Argue to leave her in the vaults",
+     "lose": "New: the witness and her one word. Whether the game allows it is the owner's to rule."
+    }
+   ]
+  },
+  {
+   "title": "The cracked plates",
+   "part": "thaw",
+   "at": [
+    "site-z6-44-3"
+   ],
+   "sides": [
+    {
+     "choose": "Leave them where they are",
+     "lose": "Iron the company could sell."
+    },
+    {
+     "choose": "Take them, or sell their place to the reavers",
+     "lose": "Enoch Crowder's help, and his ear for a plate's ring."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "The Constance",
+   "giver": "nobody",
+   "need": "A royal ship lying on her side in the grey water, her carved stern lettering still legible at low tide. The hulk-conger holds her hold.",
+   "steps": [
+    {
+     "do": "Walk the exposed side at dead low water.",
+     "at": [
+      "constance-1"
+     ]
+    },
+    {
+     "do": "Cross the upper deck, burned to the beams, and the half-flooded gun deck.",
+     "at": [
+      "constance-2",
+      "constance-3"
+     ]
+    },
+    {
+     "do": "Lift the stove off its iron bed: a two-person load.",
+     "at": [
+      "constance-4"
+     ]
+    },
+    {
+     "do": "Search the great cabin, its windows staved in.",
+     "at": [
+      "constance-6"
+     ]
+    }
+   ],
+   "outcome": "The stove. Whatever the cabin held that the fire missed is not written.",
+   "reward": "the galley stove"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "Gytha's commission",
+   "giver": "Gytha Marrin",
+   "need": "In S.1 and S.2 the Crown took the fen's grain against paper receipts, to be repaid in kind, by order of the King. She holds eleven thousand.",
+   "steps": [
+    {
+     "do": "Take the commission at her chair.",
+     "at": [
+      "z6-14"
+     ],
+     "who": [
+      "Gytha Marrin"
+     ]
+    },
+    {
+     "do": "Load the receipts, in barrels, from the vaults.",
+     "at": [
+      "wexhaven-6"
+     ]
+    }
+   ],
+   "outcome": "The whole game's errand: anyone who will answer for the Crown.",
+   "reward": "none until the end"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The Small Mercy",
+   "giver": "Wat Hebble",
+   "need": "Wat built her from wreck timber over nine years. Passage, if Wat's hull floats.",
+   "steps": [
+    {
+     "do": "Find him at his slip.",
+     "at": [
+      "wexhaven-7"
+     ],
+     "who": [
+      "Wat Hebble"
+     ]
+    },
+    {
+     "do": "Bring the galley stove aboard, so that she can sail in the cold.",
+     "at": [
+      "wexhaven-7"
+     ]
+    }
+   ],
+   "outcome": "He sails with the company or lends the ship.",
+   "reward": "the ship"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "Who taught them the harbour",
+   "giver": "Siskin",
+   "need": "The Quay Children want food, and the reavers gone. They know which hulls the hull-seals hold.",
+   "steps": [
+    {
+     "do": "Find them under the black waterfront at slack tide.",
+     "at": [
+      "z6-49"
+     ],
+     "who": [
+      "Siskin",
+      "Pip Stave"
+     ]
+    },
+    {
+     "do": "Feed them.",
+     "at": [
+      "z6-49"
+     ]
+    },
+    {
+     "do": "Cross hull to hull where they lead, not onto the seals' decks.",
+     "at": [
+      "z6-47"
+     ]
+    }
+   ],
+   "outcome": "The harbour's chains, shown for nothing. Who taught them the harbour: they say the old marshal's ghost, and laugh.",
+   "reward": "the chains"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "The Proving House",
+   "giver": "Enoch Crowder",
+   "need": "A long brick shed alone in the fields, and behind it a slope of rusted iron plates. It holds cracked slag-iron plates the reavers have not found.",
+   "steps": [
+    {
+     "do": "Follow the cart road past the plate-sledge with a broken trace.",
+     "at": [
+      "site-z6-44-1"
+     ]
+    },
+    {
+     "do": "Find the galley stove, whole, in the seventh bay.",
+     "at": [
+      "site-z6-44-2"
+     ]
+    },
+    {
+     "do": "Read the ships' names stamped on the plates at the tip.",
+     "at": [
+      "site-z6-44-3"
+     ]
+    }
+   ],
+   "outcome": "Some of the names are in the inlet, and some never came back to it.",
+   "reward": "C2: a whole stove, never collected"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "The Watching Hill",
+   "giver": "nobody",
+   "need": "A chalk hill whose seaward face is scratched with the names of those who sailed, cut by those who stayed.",
+   "steps": [
+    {
+     "do": "Climb the sheep path past the candle ends.",
+     "at": [
+      "site-z6-42-1"
+     ]
+    },
+    {
+     "do": "Read the names, and the second dates under some of them.",
+     "at": [
+      "site-z6-42-2"
+     ]
+    },
+    {
+     "do": "Read the top line.",
+     "at": [
+      "site-z6-42-3"
+     ]
+    }
+   ],
+   "outcome": "WE SAW YOU GO; under it, smaller and newer: AND WE ARE STILL HERE.",
+   "reward": "none"
+  },
+  {
+   "id": "Q7",
+   "part": "thaw",
+   "title": "The Seamark",
+   "giver": "nobody",
+   "need": "A blunt stone pyramid above the slip. Its seaward face has been limewashed again, not long ago, and there is tallow on the top step.",
+   "steps": [
+    {
+     "do": "Climb the cliff path past the lime bucket.",
+     "at": [
+      "site-z6-46-1"
+     ]
+    },
+    {
+     "do": "Look at the mark and the ring.",
+     "at": [
+      "site-z6-46-2",
+      "site-z6-46-3"
+     ]
+    }
+   ],
+   "outcome": "Who keeps it is not written.",
+   "reward": "none"
+  },
+  {
+   "id": "Q8",
+   "part": "thaw",
+   "title": "The rear guard",
+   "giver": "nobody",
+   "need": "Carts and doors across the head of the Long Steps, Crown pikes still in it, burned on its harbour side.",
+   "steps": [
+    {
+     "do": "Climb the barricade.",
+     "at": [
+      "site-z6-9-1"
+     ]
+    },
+    {
+     "do": "See its burned side.",
+     "at": [
+      "site-z6-9-3"
+     ]
+    }
+   ],
+   "outcome": "Whoever held it held it the night the harbour burned. Hugh Ardern commanded the rear guard; whether the burning was ordered is disputed four ways, and this quest does not settle it.",
+   "reward": "C2: a Crown pike"
+  },
+  {
+   "id": "Q9",
+   "part": "thaw",
+   "title": "The Stove Sledge",
+   "giver": "nobody",
+   "need": "A reavers' sledge jammed at a lane's turn, a stove still roped to it, the rope cut.",
+   "steps": [
+    {
+     "do": "See that the rope was cut.",
+     "at": [
+      "site-z6-6-3"
+     ]
+    }
+   ],
+   "outcome": "Why the crew left in a hurry is not written.",
+   "reward": "a stove, if two can move it"
+  },
+  {
+   "id": "Q10",
+   "part": "thaw",
+   "title": "The Fishers' Stair",
+   "giver": "nobody",
+   "need": "Worn steps down the quay's face where vault people fish at night with lines weighted with nails.",
+   "steps": [
+    {
+     "do": "Go down at night.",
+     "at": [
+      "site-z6-19-3"
+     ]
+    }
+   ],
+   "outcome": "New: what they catch is for the food batch (C3).",
+   "reward": "none"
+  },
+  {
+   "id": "Q11",
+   "part": "thaw",
+   "title": "The salt-pans",
+   "giver": "nobody",
+   "need": "Smoke over the pans, and a rake left lying. Whoever works them does not wait to be met.",
+   "steps": [
+    {
+     "do": "Walk the Burned Ropewalk east.",
+     "at": [
+      "site-z6-32-1",
+      "site-z6-32-3"
+     ]
+    },
+    {
+     "do": "Find the rake by the pans.",
+     "at": [
+      "z6-40"
+     ]
+    }
+   ],
+   "outcome": "Who boils the salt is not said, as the archive leaves it. The quest does not meet them.",
+   "reward": "none"
+  },
+  {
+   "id": "Q12",
+   "part": "thaw",
+   "title": "The dead light",
+   "giver": "nobody",
+   "need": "The dead light-tower's lamp-room glass is still whole and catches the low sun so that for a minute at dusk it seems lit.",
+   "steps": [
+    {
+     "do": "Walk the Breakwater out.",
+     "at": [
+      "z6-20",
+      "z6-21"
+     ]
+    },
+    {
+     "do": "Be at the tower at dusk.",
+     "at": [
+      "z6-22"
+     ]
+    }
+   ],
+   "outcome": "It is not lit.",
+   "reward": "none"
+  },
+  {
+   "id": "Q13",
+   "part": "thaw",
+   "title": "The proclamation",
+   "giver": "nobody",
+   "need": "The harbour square, where the proclamation was read promising relief before the second harvest.",
+   "steps": [
+    {
+     "do": "Stand at the dry fountain full of ash.",
+     "at": [
+      "z6-13"
+     ]
+    }
+   ],
+   "outcome": "No relief came.",
+   "reward": "none"
+  },
+  {
+   "id": "Q14",
+   "part": "thaw",
+   "title": "Oil and linen",
+   "giver": "Mother Grice",
+   "need": "She wants lamp oil and clean linen. She vouches, or she does not, and the vaults follow her.",
+   "steps": [
+    {
+     "do": "Bring oil and linen to the vaults.",
+     "at": [
+      "wexhaven-6"
+     ],
+     "who": [
+      "Mother Grice"
+     ]
+    }
+   ],
+   "outcome": "The vaults' trust, which starts hostile to reavers and anyone who looks like one.",
+   "reward": "the vaults' trust"
+  },
+  {
+   "id": "Q15",
+   "part": "thaw",
+   "title": "The hoist-shaft",
+   "giver": "nobody",
+   "need": "A fallen warehouse with its floors gone and its hoist-shaft open to the sky: the shortcut, once it is opened.",
+   "steps": [
+    {
+     "do": "Find the warehouse.",
+     "at": [
+      "z6-34"
+     ]
+    },
+    {
+     "do": "Open the way down.",
+     "at": [
+      "z6-12"
+     ]
+    }
+   ],
+   "outcome": "A short way from the upper town to the quay.",
+   "reward": "a shortcut"
+  },
+  {
+   "id": "Q16",
+   "part": "thaw",
+   "title": "Light for the Debt",
+   "giver": "Collector Ishar",
+   "need": "The Debt's Hands on the hill road at dusk. They collect light, and say they have not seen the Embassy of Lamps.",
+   "steps": [
+    {
+     "do": "Meet them on the hill road.",
+     "at": [
+      "z6-50"
+     ],
+     "who": [
+      "Collector Ishar",
+      "Tamesh"
+     ]
+    }
+   ],
+   "outcome": "They can be argued with. A company without a lantern in this country is in more danger from the dark than from them.",
+   "reward": "none"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "Corvin Hale",
+   "part": "thaw",
+   "at": [
+    "z6-8"
+   ],
+   "how": "His crew will trade.",
+   "stock": [
+    {
+     "what": "A chart of the harbour chains",
+     "price": "not set"
+    },
+    {
+     "what": "News from across the sea",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The people of the vaults",
+   "part": "thaw",
+   "at": [
+    "wexhaven-6"
+   ],
+   "how": "Once Mother Grice vouches.",
+   "stock": [
+    {
+     "what": "Salvage",
+     "price": "not set"
+    },
+    {
+     "what": "Rope",
+     "price": "not set"
+    },
+    {
+     "what": "Ship's stores",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "Wat Hebble",
+   "part": "thaw",
+   "at": [
+    "wexhaven-7"
+   ],
+   "how": "Passage, if his hull floats.",
+   "stock": [
+    {
+     "what": "Passage",
+     "price": "not set; he counts every plank on return"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Gytha Marrin"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "Present them to whoever answers for the Crown. Bring back what is paid. If nothing is paid, bring back the name of who refused.",
+   "when": "the commission"
+  },
+  {
+   "who": [
+    "Marget Sayle"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "don't",
+   "when": "the one word she means to say to the right people"
+  },
+  {
+   "who": [
+    "Wat Hebble"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Nine years. Every plank of her came out of that water. Bring her back and I'll count them.",
+   "when": "at the slip"
+  },
+  {
+   "who": [
+    "Corvin Hale"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Salvage. Licensed, paid, and nobody's using them.",
+   "when": "in the upper town"
+  },
+  {
+   "who": [
+    "Siskin"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Feed us and we'll show you the chains. Come with reavers and we'll have your boat.",
+   "when": "under the waterfront"
+  },
+  {
+   "who": [
+    "Mother Grice"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Oil, linen, and wipe your feet. Then we'll see.",
+   "when": "in the vaults"
+  },
+  {
+   "who": [
+    "Enoch Crowder"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Strike it. Listen. That one's sound. That one's cracked. Leave it.",
+   "when": "testing a plate"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The drowned wood",
+   "part": "thaw",
+   "at": [
+    "z6-24"
+   ],
+   "beats": [
+    "The inlet at dawn.",
+    "Masts standing out of the mist at every angle.",
+    "Like a drowned wood.",
+    "Somewhere among them, the Constance."
+   ]
+  },
+  {
+   "title": "For a minute at dusk",
+   "part": "thaw",
+   "at": [
+    "z6-22",
+    "z6-38"
+   ],
+   "beats": [
+    "The low sun on the Breakwater.",
+    "The dead light-tower's lamp-room glass catches it.",
+    "For a minute, it seems lit.",
+    "Then it is not."
+   ]
+  },
+  {
+   "title": "Counting",
+   "part": "thaw",
+   "at": [
+    "wexhaven-6"
+   ],
+   "who": [
+    "Gytha Marrin"
+   ],
+   "beats": [
+    "The vaults, warm with a few saved stoves.",
+    "Barrels of paper.",
+    "The sound of eleven thousand receipts being counted.",
+    "Gytha's hand on the tally-board."
+   ]
+  },
+  {
+   "title": "The stern",
+   "part": "thaw",
+   "at": [
+    "constance-1"
+   ],
+   "beats": [
+    "Low tide.",
+    "A royal ship on her side in the grey water.",
+    "Her carved stern lettering, still legible.",
+    "The tide turns."
+   ]
+  }
+ ]
+}
