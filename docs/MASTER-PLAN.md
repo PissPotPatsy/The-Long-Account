@@ -121,6 +121,11 @@ to it; where both can be true at different times, both are kept and the time is 
   quests. Z8a Port Sable: 10 people, 5 road beats (all thaw: the crossing, the Forty, the Exchange), 3 choices,
   15 side quests. Full counts in `data/books/README.md`. Approved: Z3, Z4, Z4b (O32);
   Z2, Z1, Z7, Z5, Z6 (O33). Z8a is new, not ruled on.
+- **Kell Tor's inside (K1), the design, 2026-12-14:** `data/places/kell-tor.json` and `.md`, built by
+  `tools/gen_place.js`. A seal of water held at a mark, kept by walkers on the treadwheels, fed by the seven years of
+  grain; the library (wall books, the Hanging Walls, the plan chest, the sealed rolls); ten levels, the lowest two
+  drowned; eight signs, each with a plain cause; five people (four new names); three ways in; seven open questions.
+  New, on the owner's word (O34), not yet ruled on.
 - **Compared with the lore, 2026-12-14** (`docs/LORE-COMPARISON.md`; run again with `node tools/check_lore.js`):
   all 1,899 sheets and both books. Eleven corrections on the sheets, three in the books, two rows of the people
   index; six places where the lore disagrees with itself are listed for the owner.
@@ -261,3 +266,7 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   sheets, 1,902 key entries, no page errors. The owner then ruled on Kell Tor (O34: they sealed something in, with the
   seven years of grain; some went down; signs only; opened late) and asked for the library and the deep levels to be
   worked out. Next: K, Kell Tor's inside; then Z8b.
+- 2026-12-14, thirty-sixth sitting (on Fable 5.2, at the owner's switch): **K1, Kell Tor's inside, the design.** Every
+  atlas fact kept; the sealed thing shown only by signs; nothing past the three walls seen, named or drawn. The design
+  went to the owner as the project doc `claude/kell-tor-inside.md` with seven open questions. Next: K2, Kell Tor's
+  floor plans, applying whatever the owner has answered; then Z8b.
