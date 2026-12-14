@@ -81,7 +81,7 @@ function joints(B, p, W, H) {
   const gx = W / 2 - 2, gy = H - 5; let pel = [gx, gy - (B.thigh + B.shin + 3)];
   const leg = (hip, knee) => { const h = [pel[0], pel[1] + 1], k = at(h, B.thigh, hip), a = at(k, B.shin, hip - knee), toe = [a[0] + 5 * Math.cos(Math.min(0.5, Math.max(-0.5, (hip - knee) * 0.5))), a[1] + 2 - 2.2 * Math.sin(Math.max(0, knee - hip) * 0.6)]; return { h, k, a, toe }; };
   let N = leg(p.hipN, p.kneeN), F = leg(p.hipF, p.kneeF);
-  const drop = gy - 2 - Math.max(N.a[1], F.a[1]) + (p.crouch || 0); pel = [pel[0], pel[1] + drop]; N = leg(p.hipN, p.kneeN); F = leg(p.hipF, p.kneeF);
+  const drop = gy - 2 - Math.max(N.a[1], F.a[1], N.k[1] - 1, F.k[1] - 1) + (p.crouch || 0); pel = [pel[0], pel[1] + drop]; N = leg(p.hipN, p.kneeN); F = leg(p.hipF, p.kneeF);
   const lean = p.lean || 0, chest = [pel[0] + (B.torso + (p.breath || 0)) * Math.sin(lean), pel[1] - (B.torso + (p.breath || 0)) * Math.cos(lean)];
   const neck = [chest[0] + B.neck * Math.sin(lean + (p.head || 0)), chest[1] - B.neck * Math.cos(lean)], hd = [neck[0] + (B.head[1] - 0.5) * Math.sin(lean * 0.6 + (p.head || 0)) + 0.6, neck[1] - (B.head[1] - 0.5)];
   const arm = (sh, el, back) => { const s = [chest[0] + (back ? 1.2 : -1.2), chest[1] + 2.2], e = at(s, B.upper, sh), hnd = at(e, B.fore, sh + el); return { s, e, hnd }; };
@@ -212,10 +212,22 @@ function hurtPose(who, t) { const r = { ...stand(who, 0, true), crouch: 0 };
     { ...r, lean: r.lean - 0.3, head: -0.2, hipN: 0.2, kneeN: 0.62, hipF: -0.55, kneeF: 0.5, shF: -0.5, elF: 1.3, shN: r.shN - 0.5, wAng: r.wAng + 0.4, crouch: 2 },
     { ...r, lean: r.lean + 0.22, head: 0.3, hipN: 0.45, kneeN: 0.75, hipF: -0.4, kneeF: 0.42, shF: 0.5, elF: 1.5, shN: r.shN - 0.15, wAng: r.wAng + 0.15, crouch: 2.5 },
     { ...r, lean: r.lean + 0.1, head: 0.12, crouch: 1 }, r], t); }
-function fallPose(who, t) { const r = stand(who, 0, true), k = ease(t); return { ...r, lean: r.lean - 0.3 * Math.sin(k * Math.PI), hipN: lerp(r.hipN, 0.25, k), kneeN: lerp(r.kneeN, 0.55, k) * (1 - k * 0.6), hipF: lerp(r.hipF, 0.05, k), kneeF: 0.15, shN: lerp(r.shN, -0.9, k), elN: lerp(r.elN, 0.3, k), shF: lerp(r.shF, 0.9, k), elF: 0.4, wAng: lerp(r.wAng, 1.2, k), fall: k, head: -0.2 * k }; }
+// dying. A person is struck, the knees go, they come down onto them, hang there, and pitch over; an ork reels upright,
+// goes over backward all at once, strikes the road hard enough to lift again, and settles.
+function fallPose(who, t) { const r = { ...stand(who, 0, true), crouch: 0, fall: 0 };
+  const hit = { ...r, lean: r.lean - 0.42, head: -0.5, hipN: -0.1, kneeN: 0.3, hipF: -0.6, kneeF: 0.5, shN: r.shN - 0.9, elN: r.elN + 0.3, shF: -0.9, elF: 1.1, wAng: r.wAng + 0.8 };
+  if (who === 'ork') { const down = { ...r, fall: 1, lean: -0.05, head: -0.3, hipN: 0.2, kneeN: 0.35, hipF: 0.0, kneeF: 0.15, shN: -0.25, elN: 0.25, shF: 0.2, elF: 0.3, wAng: 1.1 };
+    return between([r, { ...hit, lean: r.lean - 0.5 }, { ...r, lean: 0.0, head: -0.4, hipN: -0.32, kneeN: 0.2, hipF: -0.72, kneeF: 0.62, shN: 2.2, elN: 0.4, shF: 1.9, elF: 0.5, wAng: 3.6 },
+      { ...r, fall: 0.55, lean: -0.2, head: -0.2, hipN: 0.2, kneeN: 0.4, hipF: -0.4, kneeF: 0.5, shN: 2.0, elN: 0.3, shF: 1.6, elF: 0.4, wAng: 3.0 },
+      { ...down, hipN: 0.95, kneeN: 0.3, hipF: 0.6, kneeF: 0.25, shN: 0.4, shF: 1.6, head: 0.1 }, { ...down, fall: 0.93, hipN: 0.55, kneeN: 0.5, hipF: 0.3, shN: -0.5, head: -0.1 }, down, down], t); }
+  const down = { ...r, fall: 1, lean: -0.05, head: -0.22, hipN: 0.3, kneeN: 0.32, hipF: 0.05, kneeF: 0.2, shN: -0.25, elN: 0.3, shF: 0.25, elF: 0.4, wAng: 1.2 };
+  return between([r, hit, { ...r, lean: -0.1, head: 0.3, hipN: 0.55, kneeN: 1.2, hipF: 0.2, kneeF: 1.3, shN: 0.1, elN: 0.2, shF: -0.2, elF: 0.3, wAng: 1.9 },
+    { ...r, lean: 0.12, head: 0.55, hipN: 0.5, kneeN: 1.95, hipF: 0.25, kneeF: 1.9, shN: 0.05, elN: 0.1, shF: -0.1, elF: 0.15, wAng: 1.6 },
+    { ...r, lean: 0.2, head: 0.7, hipN: 0.5, kneeN: 1.95, hipF: 0.25, kneeF: 1.9, shN: 0.0, elN: 0.05, shF: -0.05, elF: 0.1, wAng: 1.5 },
+    { ...down, fall: 0.5, lean: -0.15, head: 0.2, hipN: 0.45, kneeN: 1.4, hipF: 0.2, kneeF: 1.2, shN: -0.3, shF: 0.3 }, { ...down, kneeN: 0.6 }, down], t); }
 
 // one strip per figure. ANIM gives [first frame, count] for each movement.
-export const ANIM = { idle: [0, 6], ready: [6, 6], walk: [12, 12], attack: [24, 10], hurt: [34, 8], fall: [42, 6] }, FRAMES = 48, SHEET_COLS = 12, SHEET_ROWS = 4;
+export const ANIM = { idle: [0, 6], ready: [6, 6], walk: [12, 12], attack: [24, 10], hurt: [34, 8], fall: [42, 14] }, FRAMES = 56, SHEET_COLS = 14, SHEET_ROWS = 4;
 export function sheet(kind) {
   const isOrk = kind.startsWith('ork'), who = isOrk ? 'ork' : kind, fw = isOrk ? 224 : 192, fh = isOrk ? 200 : 176;
   const c = document.createElement('canvas'); c.width = fw * SHEET_COLS; c.height = fh * SHEET_ROWS; const ctx = c.getContext('2d');
@@ -238,13 +250,41 @@ export function heronPic() {
 }
 
 // ground and stone: small tiles, repeated, kept sharp
-export function tile(kind, size = 64) {
-  const c = document.createElement('canvas'); c.width = c.height = size; const x = c.getContext('2d'); let s = kind.length * 7919 + 13; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
-  const P = { road: ['#4f4d48', '#5d5a54', '#6a665e', '#77736a'], rubble: ['#3b3a37', '#4a4843', '#5a564f', '#69655c'], grit: ['#54565a', '#63666a', '#72767a', '#84888b'], mud: ['#2b2a26', '#35332d', '#3f3c34', '#4a463c'] }[kind];
-  x.fillStyle = P[1]; x.fillRect(0, 0, size, size);
-  if (kind === 'road') { for (let row = 0; row < 8; row++) { let px = (row % 2) * -5; while (px < size) { const w = 7 + Math.floor(r() * 7); x.fillStyle = P[1 + Math.floor(r() * 3)]; x.fillRect(px, row * 8, w, 7); x.fillStyle = P[0]; x.fillRect(px + w, row * 8, 1, 8); px += w + 1; } x.fillStyle = P[0]; x.fillRect(0, row * 8 + 7, size, 1); }
-    x.fillStyle = 'rgba(30,28,25,.35)'; x.fillRect(0, 20, size, 3); x.fillRect(0, 42, size, 3); for (let i = 0; i < 60; i++) { x.fillStyle = 'rgba(160,158,150,.25)'; x.fillRect(Math.floor(r() * size), Math.floor(r() * size), 1 + Math.floor(r() * 2), 1); } }
-  else if (kind === 'grit') { for (let row = 0; row < 6; row++) { let px = (row % 2) * -9; while (px < size) { const w = 14 + Math.floor(r() * 8); x.fillStyle = P[1 + Math.floor(r() * 3)]; x.fillRect(px, row * 11, w, 10); px += w + 1; } x.fillStyle = P[0]; x.fillRect(0, row * 11 + 10, size, 1); } for (let i = 0; i < 90; i++) { x.fillStyle = r() < 0.5 ? P[0] : P[3]; x.fillRect(Math.floor(r() * size), Math.floor(r() * size), 1, 1 + Math.floor(r() * 3)); } }
-  else for (let i = 0; i < 260; i++) { x.fillStyle = P[Math.floor(r() * 4)]; const w = 2 + Math.floor(r() * 6); x.fillRect(Math.floor(r() * size), Math.floor(r() * size), w, 2 + Math.floor(r() * 4)); }
-  return c;
+// Ground and wall textures, at the same fineness as the figures (about 1.5 cm to the pixel on the road). Every stone is
+// laid one at a time: its own colour, a lit top-left edge and a shadowed bottom-right, grain, wear, and now and then a
+// crack; the joints hold dirt, ash and a little moss. All of them wrap, so they tile without a seam.
+export function tile(kind, size) {
+  size = size || { road: 256, rubble: 128, grit: 128, wood: 64, mud: 64 }[kind] || 64;
+  const c = document.createElement('canvas'); c.width = c.height = size; const ctx = c.getContext('2d'), im = ctx.createImageData(size, size), D = im.data; let s = kind.length * 7919 + 13; const r = () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const px = (i, j, col, k = 1) => { i = ((i % size) + size) % size; j = ((j % size) + size) % size; const o = (j * size + i) * 4; D[o] = Math.max(0, Math.min(255, col[0] * k)); D[o + 1] = Math.max(0, Math.min(255, col[1] * k)); D[o + 2] = Math.max(0, Math.min(255, col[2] * k)); D[o + 3] = 255; };
+  const get = (i, j) => { i = ((i % size) + size) % size; j = ((j % size) + size) % size; const o = (j * size + i) * 4; return [D[o], D[o + 1], D[o + 2]]; };
+  const grain = (i, j) => Math.sin(i * 0.9 + j * 1.7) * Math.sin(i * 0.23 - j * 0.31) * 0.5 + (r() - 0.5);
+  const stone = (x0, y0, w, h, base, joint) => { const tint = 0.86 + r() * 0.3, worn = r() < 0.3, chip = r() < 0.25 ? Math.floor(r() * 4) : -1;
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const edge = Math.min(i, j, w - 1 - i, h - 1 - j); let k = tint + grain(x0 + i, y0 + j) * 0.07;
+      if (edge === 0) { px(x0 + i, y0 + j, joint, 0.85 + r() * 0.3); continue; }
+      if (edge === 1) k *= (i === 1 || j === 1) ? 1.16 : 0.8; else if (edge === 2) k *= (i === 2 || j === 2) ? 1.06 : 0.92;
+      if (worn) { const u = (i / w - 0.5), v = (j / h - 0.5); k *= 1.1 - (u * u + v * v) * 0.5; }
+      if (chip >= 0) { const cx = chip & 1 ? w - 2 : 1, cy = chip & 2 ? h - 2 : 1; if (Math.abs(i - cx) + Math.abs(j - cy) < 4 + (r() < 0.3 ? 1 : 0)) k *= 0.62; }
+      px(x0 + i, y0 + j, base, k); }
+    if (r() < 0.16 && w > 8) { let cx = x0 + 2 + r() * (w - 4), cy = y0 + 1; for (; cy < y0 + h - 1; cy++) { cx += r() < 0.5 ? (r() < 0.5 ? -1 : 1) : 0; if (cx > x0 + 1 && cx < x0 + w - 2) { px(Math.round(cx), cy, base, 0.5); px(Math.round(cx) + 1, cy, base, 1.12); } } } };
+  const courses = (rowH, wMin, wMax, pal, joint) => { for (let row = 0; row * rowH < size; row++) { let x = Math.floor(r() * wMax); const start = x; while (x < start + size) { let w = wMin + Math.floor(r() * (wMax - wMin)); if (start + size - (x + w) < wMin) w = start + size - x; stone(x, row * rowH, w, rowH, pal[Math.floor(r() * pal.length)], joint); x += w; } } };
+  const scatter = (n, col, k0, k1, long) => { for (let q = 0; q < n; q++) { const i = Math.floor(r() * size), j = Math.floor(r() * size), L = 1 + Math.floor(r() * long); for (let t = 0; t < L; t++) px(i + t, j, col, k0 + r() * (k1 - k0)); } };
+  if (kind === 'road') { courses(16, 17, 36, [[96, 92, 85], [104, 100, 92], [88, 86, 82], [110, 104, 93], [92, 94, 96], [100, 93, 84]], [40, 37, 33]);
+    for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) { const g = get(i, j); if (g[0] < 52) { const q = r(); if (q < 0.1) px(i, j, [70, 82, 58]); else if (q < 0.22) px(i, j, [150, 146, 138]); } }       // moss and ash in the joints
+    for (let b = 0; b < 14; b++) { const cx = r() * size, cy = r() * size, rad = 10 + r() * 22, dk = r() < 0.6; for (let j = -rad; j <= rad; j++) for (let i = -rad; i <= rad; i++) { const d = Math.hypot(i, j) / rad; if (d < 1 && r() > d * d) { const g = get(Math.round(cx + i), Math.round(cy + j)); px(Math.round(cx + i), Math.round(cy + j), g, dk ? 0.86 : 1.09); } } }   // damp, and dry ash
+    scatter(500, [170, 166, 156], 0.8, 1.0, 2); scatter(380, [40, 38, 35], 0.8, 1.1, 2); }
+  else if (kind === 'grit') { courses(22, 30, 58, [[98, 101, 105], [108, 111, 114], [90, 93, 98], [112, 112, 110], [96, 98, 96]], [46, 47, 50]);
+    for (let q = 0; q < 26; q++) { const i = Math.floor(r() * size), j0 = Math.floor(r() * size), L = 12 + r() * 40; for (let t = 0; t < L; t++) { const g = get(i, j0 + t); px(i, j0 + t, g, 0.8 + t / L * 0.16); if (r() < 0.5) px(i + 1, j0 + t, get(i + 1, j0 + t), 0.9); } }    // rain streaks
+    for (let b = 0; b < 9; b++) { const cx = r() * size, cy = r() * size, rad = 4 + r() * 9; for (let j = -rad; j <= rad; j++) for (let i = -rad; i <= rad; i++) if (Math.hypot(i, j) < rad * (0.6 + r() * 0.5)) px(Math.round(cx + i), Math.round(cy + j), r() < 0.5 ? [118, 122, 96] : [96, 104, 84], 0.9 + r() * 0.2); }                 // lichen
+    scatter(260, [150, 153, 156], 0.85, 1.05, 2); scatter(260, [50, 52, 56], 0.8, 1.1, 1); }
+  else if (kind === 'rubble' || kind === 'mud') { const n = kind === 'mud' ? 30 : 74, pts = []; for (let q = 0; q < n; q++) pts.push([r() * size, r() * size, 0.8 + r() * 0.4, Math.floor(r() * 5)]);
+    const pal = kind === 'mud' ? [[52, 48, 41], [60, 56, 47], [45, 42, 37], [66, 60, 50], [56, 52, 46]] : [[86, 83, 77], [98, 94, 86], [74, 72, 68], [104, 98, 88], [82, 84, 84]];
+    for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) { let d1 = 1e9, d2 = 1e9, b = null, bx = 0, by = 0; for (const p of pts) { let dx = Math.abs(i - p[0]), dy = Math.abs(j - p[1]); const sx = i < p[0] ? -1 : 1, sy = j < p[1] ? -1 : 1; let ddx = dx, ddy = dy; if (dx > size / 2) ddx = dx - size; if (dy > size / 2) ddy = dy - size; const d = Math.hypot(ddx, ddy * 1.25); if (d < d1) { d2 = d1; d1 = d; b = p; bx = ddx * sx; by = ddy * sy; } else if (d < d2) d2 = d; }
+      const gap = d2 - d1; if (gap < 1.6) { px(i, j, [46, 44, 40], 0.8 + r() * 0.4); continue; } const sh = (bx * -0.62 + by * -0.78) / 9; px(i, j, pal[b[3]], b[2] * (1 + Math.max(-0.3, Math.min(0.26, sh))) * (gap < 3.2 ? 0.82 : 1) + grain(i, j) * 0.05); }
+    scatter(kind === 'mud' ? 60 : 180, [150, 146, 138], 0.8, 1, 2); if (kind === 'rubble') for (let q = 0; q < 160; q++) px(Math.floor(r() * size), Math.floor(r() * size), [72, 84, 60], 0.8 + r() * 0.4); }
+  else if (kind === 'wood') { for (let j = 0; j < size; j++) { const plank = Math.floor(j / 16), off = plank * 37; for (let i = 0; i < size; i++) { const jj = j % 16; let k = 0.9 + Math.sin((i + off) * 0.11 + Math.sin((i + off) * 0.031 + jj * 0.5) * 2.2) * 0.1 + (r() - 0.5) * 0.08; if (jj === 0) k = 0.45; else if (jj === 1) k *= 1.14; else if (jj === 15) k *= 0.8; px(i, j, [104, 78, 56], k); } }
+    for (let q = 0; q < 5; q++) { const cx = r() * size, cy = Math.floor(r() * 4) * 16 + 5 + r() * 6; for (let a = 0; a < 6.3; a += 0.2) for (let rr = 1; rr < 4; rr++) px(Math.round(cx + Math.cos(a) * rr * 1.5), Math.round(cy + Math.sin(a) * rr), [104, 78, 56], rr % 2 ? 0.6 : 0.85); px(Math.round(cx), Math.round(cy), [40, 28, 20]); }
+    scatter(40, [30, 22, 16], 0.8, 1.1, 9); }
+  else { for (let j = 0; j < size; j++) for (let i = 0; i < size; i++) px(i, j, [60, 58, 54], 0.85 + r() * 0.3); }
+  ctx.putImageData(im, 0, 0); return c;
 }
