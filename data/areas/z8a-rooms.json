@@ -1,0 +1,1137 @@
+{
+ "zone": "z8a",
+ "plans": [
+  {
+   "id": "port-sable",
+   "name": "Port Sable",
+   "rooms": 8
+  },
+  {
+   "id": "lazaret",
+   "name": "The Lazaret Rocks",
+   "rooms": 4
+  },
+  {
+   "id": "pennick",
+   "name": "Pennick",
+   "rooms": 5
+  },
+  {
+   "id": "wendlemouth",
+   "name": "Wendlemouth",
+   "rooms": 5
+  },
+  {
+   "id": "site-z8a-16",
+   "name": "The Hand-Sign Stones",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8a-17",
+   "name": "The Debt Board",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8a-35",
+   "name": "The Closed Accounts",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8a-37",
+   "name": "The White Pit",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8a-39",
+   "name": "The Compact Stones",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8a-41",
+   "name": "The Refused Camp",
+   "rooms": 3
+  }
+ ],
+ "sheets": [
+  {
+   "id": "port-sable-1",
+   "zone": "z8a",
+   "name": "The Roads",
+   "light": "ships at anchor outside the chain",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the Roads: the wait for the chain",
+    "see the sheet \"Port Sable\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "ships' crews, waiting",
+     "where": "the Roads",
+     "when": "always"
+    }
+   ],
+   "hunts": [],
+   "plan": "port-sable",
+   "planName": "Port Sable",
+   "room": "1",
+   "same_as": "z8a-3"
+  },
+  {
+   "id": "port-sable-2",
+   "zone": "z8a",
+   "name": "The harbour and the Chain Towers",
+   "light": "two towers at the harbour mouth with a chain between them",
+   "sound": "the chain",
+   "smell": "salt",
+   "use": [
+    "the chain",
+    "its winding-house",
+    "see the sheet \"Port Sable\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the winding-house crews",
+     "where": "the winding-house",
+     "when": "not written"
+    }
+   ],
+   "hunts": [],
+   "plan": "port-sable",
+   "planName": "Port Sable",
+   "room": "2",
+   "same_as": "z8a-4"
+  },
+  {
+   "id": "port-sable-3",
+   "zone": "z8a",
+   "name": "The Quays",
+   "light": "warehouses, cranes, lime-sheds and oil-stores along the water",
+   "sound": "a port's noise",
+   "smell": "lime, oil",
+   "use": [
+    "the Quays: anything, for silver",
+    "passage anywhere",
+    "see the sheet \"Port Sable\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hold-goblins, in the drains",
+     "when": "always"
+    },
+    {
+     "what": "the law, for a northerner",
+     "when": "always"
+    }
+   ],
+   "plan": "port-sable",
+   "planName": "Port Sable",
+   "room": "3",
+   "same_as": "z8a-5"
+  },
+  {
+   "id": "port-sable-4",
+   "plan": "port-sable",
+   "planName": "Port Sable",
+   "room": "4",
+   "name": "The Exchange",
+   "zone": "z8a",
+   "light": "a great colonnaded hall",
+   "sound": "a thousand voices at the opening bell",
+   "smell": "as the zone",
+   "use": [
+    "the floor, where everything on the Round is priced",
+    "the north rooms, where a contract is bound"
+   ],
+   "finds": [
+    {
+     "what": "the price of ash-paper: about a hundredth of face",
+     "dc": 10,
+     "how": "ask on the floor"
+    },
+    {
+     "what": "Deeps Company shares",
+     "dc": 12,
+     "how": "ask on the floor"
+    }
+   ],
+   "who": [
+    {
+     "who": "Lucan Daw, factor of Daw and Sturry",
+     "where": "the Exchange",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "port-sable-5",
+   "plan": "port-sable",
+   "planName": "Port Sable",
+   "room": "5",
+   "name": "The Counting-houses",
+   "zone": "z8a",
+   "light": "fortified houses on the crown of the city",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the public floor: a rail",
+    "the private floor, above it",
+    "the strongroom: each house has its own"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "notaries, who keep the bound word",
+     "where": "the counting-houses",
+     "when": "not written"
+    },
+    {
+     "who": "Tamsyn Goss, a notary, about thirty",
+     "where": "Port Sable (which house is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "port-sable-6",
+   "zone": "z8a",
+   "name": "The Bloom Quarter",
+   "light": "a walled district",
+   "sound": "none",
+   "smell": "lime",
+   "use": [
+    "none: walled off and given up to the corpse-caps, which fruit in days in southern warmth",
+    "it is not entered"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the wall's watch",
+     "where": "the wall",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "walking bloom, behind the wall",
+     "when": "not written"
+    }
+   ],
+   "plan": "port-sable",
+   "planName": "Port Sable",
+   "room": "6",
+   "same_as": "z8a-8"
+  },
+  {
+   "id": "port-sable-7",
+   "zone": "z8a",
+   "name": "The Limewalks",
+   "light": "lime-washed huts along the kilns, white with dust",
+   "sound": "kilns; carts",
+   "smell": "lime, kiln smoke",
+   "use": [
+    "the Limewalks: outside the landward wall",
+    "see the sheet \"Port Sable\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Greys",
+     "where": "the Limewalks",
+     "when": "always"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Quiet Hands, for whom half the Limewalks will lie",
+     "when": "not written"
+    }
+   ],
+   "plan": "port-sable",
+   "planName": "Port Sable",
+   "room": "7",
+   "same_as": "z8a-9"
+  },
+  {
+   "id": "port-sable-8",
+   "zone": "z8a",
+   "name": "The Lazaret Rocks",
+   "light": "three humps of black rock in a grey sea, white with birds and lime; round all three, a ring of hulks moored bow to stern, masts cut down, hatches nailed shut, some with painted crosses on their sides",
+   "sound": "birds; the sea",
+   "smell": "lime",
+   "use": [
+    "the Rocks: reached by water",
+    "they have their own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Bryde Hallam, keeper of the Lazaret Rocks",
+     "where": "Keeper's Rock",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "hulk-congers, in the sealed hulks",
+     "when": "always"
+    },
+    {
+     "what": "walking bloom",
+     "when": "not written"
+    },
+    {
+     "what": "hull-seals, on the hulks",
+     "when": "always"
+    }
+   ],
+   "plan": "port-sable",
+   "planName": "Port Sable",
+   "room": "8",
+   "same_as": "z8a-2"
+  },
+  {
+   "id": "lazaret-1",
+   "plan": "lazaret",
+   "planName": "The Lazaret Rocks",
+   "room": "1",
+   "name": "Keeper's Rock",
+   "zone": "z8a",
+   "light": "the largest rock, with a stone house, a kiln and a signal mast",
+   "sound": "as the zone",
+   "smell": "lime, kiln smoke",
+   "use": [
+    "the keeper's house, with a calendar of scratched days on its door",
+    "the lime kiln, which never goes out",
+    "the signal mast",
+    "the anchorage"
+   ],
+   "finds": [
+    {
+     "what": "a clean bill",
+     "dc": 10,
+     "how": "at a price"
+    },
+    {
+     "what": "the keepers' lime",
+     "dc": 10,
+     "how": "ask"
+    }
+   ],
+   "who": [
+    {
+     "who": "Bryde Hallam, keeper of the Lazaret Rocks",
+     "where": "Keeper's Rock",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "lazaret-2",
+   "plan": "lazaret",
+   "planName": "The Lazaret Rocks",
+   "room": "2",
+   "name": "The Ring",
+   "zone": "z8a",
+   "light": "hulks moored bow to stern, numbered in lime",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the gangplanks: the hulks are walked deck to deck",
+    "some are open, some sealed"
+   ],
+   "finds": [
+    {
+     "what": "what the sealed hulks hold (which is not written)",
+     "dc": 15,
+     "how": "open one"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hulk-congers, each holding its one dark space, in the sealed hulks",
+     "when": "always"
+    },
+    {
+     "what": "walking bloom",
+     "when": "not written"
+    },
+    {
+     "what": "hull-seals",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "lazaret-3",
+   "zone": "z8a",
+   "name": "Bone Rock",
+   "light": "Bone Rock: shingle and lime",
+   "sound": "birds; the sea",
+   "smell": "lime",
+   "use": [
+    "none: where the dead of the Forty are limed and buried in the shingle"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking bloom",
+     "when": "not written"
+    }
+   ],
+   "plan": "lazaret",
+   "planName": "The Lazaret Rocks",
+   "room": "3",
+   "same_as": "z8a-30"
+  },
+  {
+   "id": "lazaret-4",
+   "plan": "lazaret",
+   "planName": "The Lazaret Rocks",
+   "room": "4",
+   "name": "The Outer Rock",
+   "zone": "z8a",
+   "light": "a bare rock with a hulk wedged on its reef",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "none: bare, unvisited"
+   ],
+   "finds": [
+    {
+     "what": "a sealed hulk that broke its moorings",
+     "dc": 10,
+     "how": "look at the reef"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "pennick-1",
+   "plan": "pennick",
+   "planName": "Pennick",
+   "room": "1",
+   "name": "The slipways",
+   "zone": "z8a",
+   "light": "five slips, each with a hull on it: a keel and ribs on one, planked to the wale on the next, a finished hull on the last with her cradle greased",
+   "sound": "a shipyard's noise",
+   "smell": "pitch, sawn oak",
+   "use": [
+    "the saw-pits, between the slips: one sawyer above the log and one below",
+    "the steam chests: long boxes over a boiler, where planks are made to bend",
+    "the caulkers' shed: oakum, irons and mallets"
+   ],
+   "finds": [
+    {
+     "what": "ship's timber, caulking and canvas",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "repairs",
+     "dc": 10,
+     "how": "for silver"
+    },
+    {
+     "what": "the Pennick mark, cut in every keel",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "pennick-2",
+   "plan": "pennick",
+   "planName": "Pennick",
+   "room": "2",
+   "name": "The timber ponds",
+   "zone": "z8a",
+   "light": "square ponds of black water with oak logs floating in chained rafts",
+   "sound": "as the zone",
+   "smell": "wet oak",
+   "use": [
+    "the ponds: oak, seasoning in water"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "pennick-3",
+   "plan": "pennick",
+   "planName": "Pennick",
+   "room": "3",
+   "name": "The ropewalk",
+   "zone": "z8a",
+   "light": "a roof on posts a third of a mile long, with rope being walked down it",
+   "sound": "as the zone",
+   "smell": "hot tar",
+   "use": [
+    "the wheel house, at the east end: the great wheel that twists the yarn",
+    "the tar kettle, half way down, where yarn is drawn through hot tar",
+    "the laying end, at the west end, where strands are closed into cable"
+   ],
+   "finds": [
+    {
+     "what": "rope, in every weight from line to cable",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "pennick-4",
+   "plan": "pennick",
+   "planName": "Pennick",
+   "room": "4",
+   "name": "The pitch-houses",
+   "zone": "z8a",
+   "light": "three stone houses with iron doors, set apart from everything that burns",
+   "sound": "as the zone",
+   "smell": "pitch",
+   "use": [
+    "the pitch-houses"
+   ],
+   "finds": [
+    {
+     "what": "pitch, in kettles and in casks",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "sand",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "pennick-5",
+   "plan": "pennick",
+   "planName": "Pennick",
+   "room": "5",
+   "name": "The shipwrights’ guildhall",
+   "zone": "z8a",
+   "light": "a stone hall with a ship's stern window in its gable",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the hall: a long table and the master's chair",
+    "the mould loft: a bare floor chalked with the full-size lines of the next hull",
+    "the mark room: the register, every keel and its mark",
+    "Joran Tey's room: a drawing board by the window",
+    "Joran Tey would like to meet Wat Hebble, and has heard of the Small Mercy"
+   ],
+   "finds": [
+    {
+     "what": "whose keel a mark is",
+     "dc": 12,
+     "how": "read the register of marks"
+    }
+   ],
+   "who": [
+    {
+     "who": "Master Shipwright Joran Tey",
+     "where": "the guildhall",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "wendlemouth-1",
+   "plan": "wendlemouth",
+   "planName": "Wendlemouth",
+   "room": "1",
+   "name": "The barge basin",
+   "zone": "z8a",
+   "light": "a stone-walled basin off the west bank, packed with barges gunwale to gunwale",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the basin: grain barges from the terraces",
+    "passage up the river to Saint-Aumere"
+   ],
+   "finds": [
+    {
+     "what": "passage up the river",
+     "dc": 10,
+     "how": "ask a bargee"
+    }
+   ],
+   "who": [
+    {
+     "who": "bargees from Vauclere",
+     "where": "the basin",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "wendlemouth-2",
+   "plan": "wendlemouth",
+   "planName": "Wendlemouth",
+   "room": "2",
+   "name": "The granaries",
+   "zone": "z8a",
+   "light": "tall gabled houses on stone legs, each with a hoist beam over the water",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the hoist loft, under the gable: the beam, the wheel and the trap",
+    "the bin floors: bins to the rafters, each under seal",
+    "the sack floor, at quay level: scales, sacks and a tally desk"
+   ],
+   "finds": [
+    {
+     "what": "grain, the only coin that matters",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "what comes out of the drains",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "wendlemouth-3",
+   "plan": "wendlemouth",
+   "planName": "Wendlemouth",
+   "room": "3",
+   "name": "The seven-arch bridge",
+   "zone": "z8a",
+   "light": "seven pale arches, the middle one the highest",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the toll-house, at the west end",
+    "the mooring rings in the piers"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "wendlemouth-4",
+   "plan": "wendlemouth",
+   "planName": "Wendlemouth",
+   "room": "4",
+   "name": "The river road",
+   "zone": "z8a",
+   "light": "a paved road on the west bank, the river on one hand",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the road: inland along the Wendle to Saint-Aumere",
+    "the tow-path beside it"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "wains",
+     "where": "the road",
+     "when": "harvest"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "wendlemouth-5",
+   "plan": "wendlemouth",
+   "planName": "Wendlemouth",
+   "room": "5",
+   "name": "The grain exchange",
+   "zone": "z8a",
+   "light": "a hall of pale stone with a great slate board on its front, where the price is written up",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the floor: a ring of benches round a brass bushel measure",
+    "the sample room: grain in numbered bowls, one from each barge",
+    "the reeve's room: a desk, and a window on the river"
+   ],
+   "finds": [
+    {
+     "what": "the price of bread for half the Round",
+     "dc": 10,
+     "how": "read the slate board"
+    }
+   ],
+   "who": [
+    {
+     "who": "Granary-Reeve Bastien Holm, who sets it",
+     "where": "the grain exchange",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-16-1",
+   "plan": "site-z8a-16",
+   "planName": "The Hand-Sign Stones",
+   "room": "1",
+   "name": "The shingle",
+   "zone": "z8a",
+   "light": "a strip of shingle above the tide line",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the ground"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-16-2",
+   "zone": "z8a",
+   "name": "The stones",
+   "light": "a row of small stones on a beach",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the stones: where the Greys bury their own",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "a hand cut on each stone, in hewers' hand, instead of a name",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z8a-16",
+   "planName": "The Hand-Sign Stones",
+   "room": "2",
+   "same_as": "z8a-16"
+  },
+  {
+   "id": "site-z8a-16-3",
+   "plan": "site-z8a-16",
+   "planName": "The Hand-Sign Stones",
+   "room": "3",
+   "name": "The newest",
+   "zone": "z8a",
+   "light": "a stone newer than the rest",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the latest grave: there is always a new one"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-17-1",
+   "zone": "z8a",
+   "name": "The board",
+   "light": "a notice board with people in front of it",
+   "sound": "voices",
+   "smell": "salt",
+   "use": [
+    "the board: the day's price of Orlen's ash-paper, chalked fresh each morning",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the day's price: a hundredth of face in a good week",
+     "dc": 10,
+     "how": "read the board"
+    }
+   ],
+   "who": [
+    {
+     "who": "people, reading the board",
+     "where": "the board",
+     "when": "not written"
+    }
+   ],
+   "hunts": [],
+   "plan": "site-z8a-17",
+   "planName": "The Debt Board",
+   "room": "1",
+   "same_as": "z8a-17"
+  },
+  {
+   "id": "site-z8a-17-2",
+   "plan": "site-z8a-17",
+   "planName": "The Debt Board",
+   "room": "2",
+   "name": "The day’s price",
+   "zone": "z8a",
+   "light": "a chalked figure",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the figure: chalked fresh each morning"
+   ],
+   "finds": [
+    {
+     "what": "the day's price of Orlen's ash-paper: a hundredth of face in a good week",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-17-3",
+   "plan": "site-z8a-17",
+   "planName": "The Debt Board",
+   "room": "3",
+   "name": "The road",
+   "zone": "z8a",
+   "light": "the road going on",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the road: on to the Exchange"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-35-1",
+   "plan": "site-z8a-35",
+   "planName": "The Closed Accounts",
+   "room": "1",
+   "name": "The gate",
+   "zone": "z8a",
+   "light": "an iron gate with a balance cut over it, both pans level",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the gate",
+    "a box for the warden's fee"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Enoder Kitto, warden of the Closed Accounts",
+     "where": "the Closed Accounts",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-35-2",
+   "plan": "site-z8a-35",
+   "planName": "The Closed Accounts",
+   "room": "2",
+   "name": "The ledgers",
+   "zone": "z8a",
+   "light": "hundreds of slabs, each with a name, two columns and a double line under them",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the slabs"
+   ],
+   "finds": [
+    {
+     "what": "that every one balances, and the sums are real: families pay to have them cut true",
+     "dc": 12,
+     "how": "add a slab's columns"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-35-3",
+   "plan": "site-z8a-35",
+   "planName": "The Closed Accounts",
+   "room": "3",
+   "name": "The lower terrace",
+   "zone": "z8a",
+   "light": "a terrace below the wall where the slabs lie face down",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the slabs: debtors",
+    "the warden will turn a stone over for a company that settles the dead man's debt"
+   ],
+   "finds": [
+    {
+     "what": "the columns on a turned slab, with no line drawn under them",
+     "dc": 12,
+     "how": "turn one"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-37-1",
+   "plan": "site-z8a-37",
+   "planName": "The White Pit",
+   "room": "1",
+   "name": "The kiln road",
+   "zone": "z8a",
+   "light": "a rutted white road with a tally-hut at its head",
+   "sound": "carts",
+   "smell": "as the zone",
+   "use": [
+    "the tally-hut"
+   ],
+   "finds": [
+    {
+     "what": "a tally of loads, kept in chalk",
+     "dc": 10,
+     "how": "look in the hut"
+    }
+   ],
+   "who": [
+    {
+     "who": "Clemmow Rosevear, quay overseer",
+     "where": "the White Pit",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-37-2",
+   "plan": "site-z8a-37",
+   "planName": "The White Pit",
+   "room": "2",
+   "name": "The working benches",
+   "zone": "z8a",
+   "light": "three benches of fresh stone, the face drilled and wedged",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the benches"
+   ],
+   "finds": [
+    {
+     "what": "wedges, feathers and sledge-hammers: northern tools, some with Citadel stamps",
+     "dc": 12,
+     "how": "look at the tools"
+    }
+   ],
+   "who": [
+    {
+     "who": "Greys, by the dozen",
+     "where": "the pit",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-37-3",
+   "plan": "site-z8a-37",
+   "planName": "The White Pit",
+   "room": "3",
+   "name": "The old face",
+   "zone": "z8a",
+   "light": "an abandoned face at the pit's far end, out of the overseer's line of sight",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the old face"
+   ],
+   "finds": [
+    {
+     "what": "the hewers' signs for the five Citadels, cut in a row, a full hand high",
+     "dc": 12,
+     "how": "go to the far end"
+    },
+    {
+     "what": "fresh flowers under them",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-39-1",
+   "plan": "site-z8a-39",
+   "planName": "The Compact Stones",
+   "room": "1",
+   "name": "The ditch road",
+   "zone": "z8a",
+   "light": "a grassed ditch with a path in it, straight over the hills",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the ditch road"
+   ],
+   "finds": [
+    {
+     "what": "hoofprints",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "Serjeant Petrok Nance and the Compact patrol",
+     "where": "riding the ditch",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Compact patrol, for anyone crossing the ditch without paper",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "site-z8a-39-2",
+   "plan": "site-z8a-39",
+   "planName": "The Compact Stones",
+   "room": "2",
+   "name": "The pillars",
+   "zone": "z8a",
+   "light": "pillars, each with Port Sable's mark on one face and a neighbour quay's on the other",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the pillars"
+   ],
+   "finds": [
+    {
+     "what": "under each mark, the Compact's year the stone was set: the first year of the count",
+     "dc": 10,
+     "how": "read a pillar"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-39-3",
+   "plan": "site-z8a-39",
+   "planName": "The Compact Stones",
+   "room": "3",
+   "name": "The eleventh mark",
+   "zone": "z8a",
+   "light": "one pillar, with a third mark added on its north face, much newer",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the pillar"
+   ],
+   "finds": [
+    {
+     "what": "that it is the mark of the youngest seat, cut where it has no boundary to mark",
+     "dc": 15,
+     "how": "know the quays' marks"
+    },
+    {
+     "what": "that the older marks beside it have been struck with a hammer",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-41-1",
+   "plan": "site-z8a-41",
+   "planName": "The Refused Camp",
+   "room": "1",
+   "name": "The ditch",
+   "zone": "z8a",
+   "light": "a ditch along the camp's seaward side, dug by the city's order",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the ditch"
+   ],
+   "finds": [
+    {
+     "what": "lime, a hand deep, the length of the ditch",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-41-2",
+   "plan": "site-z8a-41",
+   "planName": "The Refused Camp",
+   "room": "2",
+   "name": "The steps",
+   "zone": "z8a",
+   "light": "level platforms the size of a hut, row above row",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the steps"
+   ],
+   "finds": [
+    {
+     "what": "hearth stones",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "northern things: a stove-leg, a bell-clapper, a boot-last",
+     "dc": 12,
+     "how": "search the platforms"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8a-41-3",
+   "plan": "site-z8a-41",
+   "planName": "The Refused Camp",
+   "room": "3",
+   "name": "The bare patches",
+   "zone": "z8a",
+   "light": "squares where the grass is dead in clean-edged shapes",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the patches: limed graves"
+   ],
+   "finds": [
+    {
+     "what": "hand-signs scratched on pebbles, which the Greys turn face down when a quay patrol passes",
+     "dc": 12,
+     "how": "turn the pebbles"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}

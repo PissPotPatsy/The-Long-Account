@@ -1,0 +1,1150 @@
+{
+ "zone": "z8a",
+ "name": "Z8a · Port Sable and the Sable Shore",
+ "sheets": [
+  {
+   "id": "z8a-1",
+   "zone": "z8a",
+   "n": 1,
+   "name": "The sea: from Wexhaven (S1)",
+   "kind": "Threshold",
+   "cell": [
+    760,
+    10
+   ],
+   "light": "open sea; the Rocks ahead",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the sea leg from Wexhaven (S1) ends here",
+    "any northern hull lies forty days at the Rocks before the chain comes down for it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-2",
+   "zone": "z8a",
+   "n": 2,
+   "name": "The Lazaret Rocks: Keeper's Rock, the Ring",
+   "kind": "Great complex",
+   "cell": [
+    450,
+    100
+   ],
+   "light": "three humps of black rock in a grey sea, white with birds and lime; round all three, a ring of hulks moored bow to stern, masts cut down, hatches nailed shut, some with painted crosses on their sides",
+   "sound": "birds; the sea",
+   "smell": "lime",
+   "use": [
+    "the Rocks: reached by water",
+    "they have their own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Bryde Hallam, keeper of the Lazaret Rocks",
+     "where": "Keeper's Rock",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "hulk-congers, in the sealed hulks",
+     "when": "always"
+    },
+    {
+     "what": "walking bloom",
+     "when": "not written"
+    },
+    {
+     "what": "hull-seals, on the hulks",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8a-3",
+   "zone": "z8a",
+   "n": 3,
+   "name": "The Roads, the outer anchorage",
+   "kind": "Atlas place",
+   "cell": [
+    700,
+    200
+   ],
+   "light": "ships at anchor outside the chain",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the Roads: the wait for the chain",
+    "see the sheet \"Port Sable\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "ships' crews, waiting",
+     "where": "the Roads",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-4",
+   "zone": "z8a",
+   "n": 4,
+   "name": "The Chain Towers and the winding-house",
+   "kind": "Atlas place",
+   "cell": [
+    760,
+    350
+   ],
+   "light": "two towers at the harbour mouth with a chain between them",
+   "sound": "the chain",
+   "smell": "salt",
+   "use": [
+    "the chain",
+    "its winding-house",
+    "see the sheet \"Port Sable\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the winding-house crews",
+     "where": "the winding-house",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-5",
+   "zone": "z8a",
+   "n": 5,
+   "name": "The Quays",
+   "kind": "Atlas place",
+   "cell": [
+    760,
+    540
+   ],
+   "light": "warehouses, cranes, lime-sheds and oil-stores along the water",
+   "sound": "a port's noise",
+   "smell": "lime, oil",
+   "use": [
+    "the Quays: anything, for silver",
+    "passage anywhere",
+    "see the sheet \"Port Sable\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hold-goblins, in the drains",
+     "when": "always"
+    },
+    {
+     "what": "the law, for a northerner",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8a-6",
+   "zone": "z8a",
+   "n": 6,
+   "name": "The Exchange",
+   "kind": "Atlas place",
+   "cell": [
+    780,
+    650
+   ],
+   "light": "a great colonnaded hall",
+   "sound": "a thousand voices at the opening bell",
+   "smell": "lime dust",
+   "use": [
+    "the Exchange: where everything on the Round is priced",
+    "see the sheet \"Port Sable\""
+   ],
+   "finds": [
+    {
+     "what": "the price of ash-paper: about a hundredth of face",
+     "dc": 10,
+     "how": "ask on the floor"
+    },
+    {
+     "what": "Deeps Company shares",
+     "dc": 12,
+     "how": "ask on the floor"
+    }
+   ],
+   "who": [
+    {
+     "who": "Lucan Daw, factor of Daw and Sturry",
+     "where": "the Exchange",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-7",
+   "zone": "z8a",
+   "n": 7,
+   "name": "The Counting-houses on the crown",
+   "kind": "Atlas place",
+   "cell": [
+    800,
+    800
+   ],
+   "light": "fortified houses on the crown of the city",
+   "sound": "wind",
+   "smell": "lime dust",
+   "use": [
+    "the counting-houses: strongrooms, and notaries, who keep the bound word",
+    "see the sheet \"Port Sable\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "notaries",
+     "where": "the counting-houses",
+     "when": "not written"
+    },
+    {
+     "who": "Tamsyn Goss, a notary of Port Sable, about thirty",
+     "where": "Port Sable (which house is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-8",
+   "zone": "z8a",
+   "n": 8,
+   "name": "The Bloom Quarter's wall",
+   "kind": "Atlas place",
+   "cell": [
+    620,
+    640
+   ],
+   "light": "a walled district",
+   "sound": "none",
+   "smell": "lime",
+   "use": [
+    "none: walled off and given up to the corpse-caps, which fruit in days in southern warmth",
+    "it is not entered"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the wall's watch",
+     "where": "the wall",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "walking bloom, behind the wall",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z8a-9",
+   "zone": "z8a",
+   "n": 9,
+   "name": "The Limewalks",
+   "kind": "Atlas place",
+   "cell": [
+    820,
+    1000
+   ],
+   "light": "lime-washed huts along the kilns, white with dust",
+   "sound": "kilns; carts",
+   "smell": "lime, kiln smoke",
+   "use": [
+    "the Limewalks: outside the landward wall",
+    "see the sheet \"Port Sable\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Greys",
+     "where": "the Limewalks",
+     "when": "always"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Quiet Hands, for whom half the Limewalks will lie",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z8a-10",
+   "zone": "z8a",
+   "n": 10,
+   "name": "Dead-carts going out at dawn",
+   "kind": "Wayside",
+   "cell": [
+    810,
+    900
+   ],
+   "light": "carts leaving the Limewalks at first light",
+   "sound": "cart wheels",
+   "smell": "lime",
+   "use": [
+    "the carts: the quays read the lime price as a pulse"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Greys' dead-cart crews",
+     "where": "the carts",
+     "when": "dawn"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-11",
+   "zone": "z8a",
+   "n": 11,
+   "name": "Pennick",
+   "kind": "Atlas place",
+   "cell": [
+    60,
+    520
+   ],
+   "light": "slipways in rows, hulls in every stage of building like the skeletons of whales; shavings blowing through the streets like leaves",
+   "sound": "a shipyard's noise",
+   "smell": "pitch, sawn oak",
+   "use": [
+    "the yards: Pennick has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-12",
+   "zone": "z8a",
+   "n": 12,
+   "name": "A Pennick-marked keel on the shingle",
+   "kind": "Wayside",
+   "cell": [
+    180,
+    540
+   ],
+   "light": "a keel lying on the shingle",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "a Pennick mark cut in the keel",
+     "dc": 10,
+     "how": "look",
+     "note": "every hull on the Shore carries one"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-13",
+   "zone": "z8a",
+   "n": 13,
+   "name": "Hold-goblins out of a drain",
+   "kind": "Hunting ground",
+   "cell": [
+    300,
+    558
+   ],
+   "light": "a drain mouth on the coast road",
+   "sound": "scratching in the drain",
+   "smell": "drain",
+   "use": [
+    "none: light the drain mouth",
+    "they swarm on oil, tallow and food, and run from anything that fights back"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hold-goblins",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8a-14",
+   "zone": "z8a",
+   "n": 14,
+   "name": "A lime-shed for the road's dead",
+   "kind": "Wayside",
+   "cell": [
+    450,
+    560
+   ],
+   "light": "a lime-shed by the coast road",
+   "sound": "the sea",
+   "smell": "lime",
+   "use": [
+    "the shed: every port keeps one for its dead"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-15",
+   "zone": "z8a",
+   "n": 15,
+   "name": "Salt-cod racks",
+   "kind": "Wayside",
+   "cell": [
+    900,
+    570
+   ],
+   "light": "racks of salt cod drying by the road",
+   "sound": "the sea",
+   "smell": "salt cod",
+   "use": [
+    "the racks: the salt that cures them comes from Saltinge"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "fishers",
+     "where": "the racks",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-16",
+   "zone": "z8a",
+   "n": 16,
+   "name": "The Hand-Sign Stones",
+   "kind": "Place",
+   "cell": [
+    1030,
+    578
+   ],
+   "light": "a row of small stones on a beach",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the stones: where the Greys bury their own",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "a hand cut on each stone, in hewers' hand, instead of a name",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-17",
+   "zone": "z8a",
+   "n": 17,
+   "name": "The Debt Board",
+   "kind": "Place",
+   "cell": [
+    1150,
+    570
+   ],
+   "light": "a notice board with people in front of it",
+   "sound": "voices",
+   "smell": "salt",
+   "use": [
+    "the board: the day's price of Orlen's ash-paper, chalked fresh each morning",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the day's price: a hundredth of face in a good week",
+     "dc": 10,
+     "how": "read the board"
+    }
+   ],
+   "who": [
+    {
+     "who": "people, reading the board",
+     "where": "the board",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-18",
+   "zone": "z8a",
+   "n": 18,
+   "name": "A Compact patrol on the coast road",
+   "kind": "Hunting ground",
+   "cell": [
+    1300,
+    560
+   ],
+   "light": "soldiers on the coast road",
+   "sound": "voices",
+   "smell": "salt",
+   "use": [
+    "none: the law is hard on a northerner without a clean bill"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "a Compact patrol",
+     "where": "the coast road",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "a Compact patrol, for a northerner without a clean bill",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z8a-19",
+   "zone": "z8a",
+   "n": 19,
+   "name": "Wendlemouth",
+   "kind": "Atlas place",
+   "cell": [
+    1480,
+    560
+   ],
+   "light": "a broad estuary crowded with barges, granaries along both banks, a bridge of seven arches",
+   "sound": "water; barges",
+   "smell": "bread, when the granary doors stand open at harvest",
+   "use": [
+    "the town: Wendlemouth has its own sheet",
+    "the road to Saint-Aumere leaves inland along the river"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-20",
+   "zone": "z8a",
+   "n": 20,
+   "name": "The river road, grain barges beside it",
+   "kind": "Wayside",
+   "cell": [
+    1500,
+    800
+   ],
+   "light": "the river road, grain barges moving beside it",
+   "sound": "water",
+   "smell": "grain",
+   "use": [
+    "the road"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "bargees from Vauclere",
+     "where": "the barges",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-21",
+   "zone": "z8a",
+   "n": 21,
+   "name": "The river road to Saint-Aumere (S2)",
+   "kind": "Threshold",
+   "cell": [
+    1530,
+    1000
+   ],
+   "light": "where the river road leaves the Shore",
+   "sound": "water",
+   "smell": "grain",
+   "use": [
+    "the threshold: a leg (S2) up the Wendle to Saint-Aumere"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-22",
+   "zone": "z8a",
+   "n": 22,
+   "name": "Hulk-congers in a sealed hulk",
+   "kind": "Hunting ground",
+   "cell": [
+    600,
+    150
+   ],
+   "light": "a hulk in the Ring with its hatches nailed shut",
+   "sound": "none",
+   "smell": "lime",
+   "use": [
+    "none: it holds its one dark space"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a hulk-conger",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8a-23",
+   "zone": "z8a",
+   "n": 23,
+   "name": "A ship waiting for the chain",
+   "kind": "Wayside",
+   "cell": [
+    730,
+    280
+   ],
+   "light": "a ship at anchor, waiting",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "none: the chain comes down for southern hulls only"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "her crew",
+     "where": "the ship",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-24",
+   "zone": "z8a",
+   "n": 24,
+   "name": "The coast road west, a boundary stone of the Compact",
+   "kind": "Wayside",
+   "cell": [
+    600,
+    560
+   ],
+   "light": "a boundary stone of the Compact on the coast road west",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the stone: one port's ground ends and the next begins"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-25",
+   "zone": "z8a",
+   "n": 25,
+   "name": "A dead-cart's limed load waiting for dawn",
+   "kind": "Wayside",
+   "cell": [
+    680,
+    560
+   ],
+   "light": "a dead-cart standing loaded and limed",
+   "sound": "none",
+   "smell": "lime",
+   "use": [
+    "none: it waits for dawn, and nobody is near it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-26",
+   "zone": "z8a",
+   "n": 26,
+   "name": "A Grey's lime-washed hut by the road",
+   "kind": "Wayside",
+   "cell": [
+    1390,
+    560
+   ],
+   "light": "a lime-washed hut by the road east",
+   "sound": "the sea",
+   "smell": "lime",
+   "use": [
+    "the hut: lime white means the Greys"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "a Grey household",
+     "where": "the hut",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-27",
+   "zone": "z8a",
+   "n": 27,
+   "name": "A lime-house where the wall's watch keeps its barrels",
+   "kind": "Wayside",
+   "cell": [
+    690,
+    600
+   ],
+   "light": "a low white house against the Bloom Quarter's wall",
+   "sound": "none",
+   "smell": "lime",
+   "use": [
+    "the house: the wall's watch keep their lime barrels in it"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the wall's watch",
+     "where": "the house",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-28",
+   "zone": "z8a",
+   "n": 28,
+   "name": "The chain rising out of the water at dusk",
+   "kind": "Wayside",
+   "cell": [
+    748,
+    107
+   ],
+   "light": "the harbour chain rising out of the water at dusk, streaming weed",
+   "sound": "the chain",
+   "smell": "weed",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the winding-house crews",
+     "where": "the winding-house",
+     "when": "dusk"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-29",
+   "zone": "z8a",
+   "n": 29,
+   "name": "Ships waiting in the Roads for the chain",
+   "kind": "Wayside",
+   "cell": [
+    760,
+    445
+   ],
+   "light": "ships lying in the Roads, waiting for the chain",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "their crews",
+     "where": "the ships",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-30",
+   "zone": "z8a",
+   "n": 30,
+   "name": "Walking bloom on Bone Rock",
+   "kind": "Hunting ground",
+   "cell": [
+    525,
+    125
+   ],
+   "light": "Bone Rock: shingle and lime",
+   "sound": "birds; the sea",
+   "smell": "lime",
+   "use": [
+    "none: where the dead of the Forty are limed and buried in the shingle"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking bloom",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z8a-31",
+   "zone": "z8a",
+   "n": 31,
+   "name": "A granary on the river bank",
+   "kind": "Wayside",
+   "cell": [
+    1490,
+    680
+   ],
+   "light": "a granary on the river bank at Wendlemouth",
+   "sound": "water",
+   "smell": "grain",
+   "use": [
+    "the granary"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "its keepers",
+     "where": "the granary",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-32",
+   "zone": "z8a",
+   "n": 32,
+   "name": "The Wendle's seven-arch bridge seen behind",
+   "kind": "Wayside",
+   "cell": [
+    1518,
+    900
+   ],
+   "light": "the Wendle's bridge of seven arches, seen behind from the river road",
+   "sound": "water",
+   "smell": "grain",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-33",
+   "zone": "z8a",
+   "n": 33,
+   "name": "A lime-shed for the road's dead",
+   "kind": "Wayside",
+   "cell": [
+    585,
+    1135
+   ],
+   "light": "a lime-washed shed by the inland road, a dead-cart's shafts leaning on it",
+   "sound": "wind",
+   "smell": "lime",
+   "use": [
+    "the shed"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-34",
+   "zone": "z8a",
+   "n": 34,
+   "name": "A debtor's cairn",
+   "kind": "Wayside",
+   "cell": [
+    345,
+    1275
+   ],
+   "light": "a heap of stones by the road",
+   "sound": "wind",
+   "smell": "lime dust",
+   "use": [
+    "the cairn: passers add a stone",
+    "someone died here owing, which the Tally calls the one sin"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-35",
+   "zone": "z8a",
+   "n": 35,
+   "name": "The Closed Accounts",
+   "kind": "Place",
+   "cell": [
+    110,
+    1410
+   ],
+   "light": "a walled hillside of flat pale gravestones, every one ruled and figured like a page from a counting-house book",
+   "sound": "wind",
+   "smell": "lime dust",
+   "use": [
+    "the graveyard: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Enoder Kitto, warden of the Closed Accounts, about sixty",
+     "where": "the Closed Accounts",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-36",
+   "zone": "z8a",
+   "n": 36,
+   "name": "Port Sable's crown seen from the south",
+   "kind": "Wayside",
+   "cell": [
+    995,
+    1205
+   ],
+   "light": "from the inland hills: the counting-houses on the crown, white over the landward wall, and the Limewalks smoking below them",
+   "sound": "wind",
+   "smell": "kiln smoke",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-37",
+   "zone": "z8a",
+   "n": 37,
+   "name": "The White Pit",
+   "kind": "Place",
+   "cell": [
+    1170,
+    1410
+   ],
+   "light": "a white pit in the hills south-east of the city, bright enough to hurt the eye, with carts crawling on its roads",
+   "sound": "carts",
+   "smell": "lime dust",
+   "use": [
+    "the pit: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Clemmow Rosevear, quay overseer, about forty",
+     "where": "the White Pit",
+     "when": "not written"
+    },
+    {
+     "who": "Greys, by the dozen, working the pit",
+     "where": "the pit",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8a-38",
+   "zone": "z8a",
+   "n": 38,
+   "name": "A Grey's hut by a kiln road",
+   "kind": "Wayside",
+   "cell": [
+    705,
+    1205
+   ],
+   "light": "a hut of lime-washed wattle",
+   "sound": "wind",
+   "smell": "lime",
+   "use": [
+    "the hut"
+   ],
+   "finds": [
+    {
+     "what": "a hand-sign cut on its door post, in hewers' hand",
+     "dc": 10,
+     "how": "look at the door post"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-39",
+   "zone": "z8a",
+   "n": 39,
+   "name": "The Compact Stones",
+   "kind": "Place",
+   "cell": [
+    590,
+    1410
+   ],
+   "light": "a line of tall pale pillars crossing the inland hills along a ditch, each with a different mark on its east and west face",
+   "sound": "wind",
+   "smell": "lime dust",
+   "use": [
+    "the line: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Serjeant Petrok Nance, about forty-five, of the Compact patrol",
+     "where": "riding the ditch",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Compact patrol, for anyone crossing the ditch without paper",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z8a-40",
+   "zone": "z8a",
+   "n": 40,
+   "name": "A boundary stone with the Compact's year",
+   "kind": "Wayside",
+   "cell": [
+    325,
+    785
+   ],
+   "light": "a squared stone",
+   "sound": "wind",
+   "smell": "lime dust",
+   "use": [
+    "the stone"
+   ],
+   "finds": [
+    {
+     "what": "a quay's mark, and the Compact's count of years",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-41",
+   "zone": "z8a",
+   "n": 41,
+   "name": "The Refused Camp",
+   "kind": "Place",
+   "cell": [
+    350,
+    1010
+   ],
+   "light": "a slope inland of the coast road cut into hundreds of small level steps, bare, with patches where the grass will not grow",
+   "sound": "wind",
+   "smell": "lime",
+   "use": [
+    "the slope: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8a-42",
+   "zone": "z8a",
+   "n": 42,
+   "name": "Hull-seals on the Lazaret hulks",
+   "kind": "Hunting ground",
+   "cell": [
+    500,
+    140
+   ],
+   "light": "sealed hulks, with seals lying along them as if the ships were rocks",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "none: where the seals have gone, look for the bear"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hull-seals",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8a-43",
+   "zone": "z8a",
+   "n": 43,
+   "name": "The Quiet Hands on the lime road",
+   "kind": "Hunting ground",
+   "cell": [
+    1210,
+    1440
+   ],
+   "light": "the lime road",
+   "sound": "none: nobody says a word",
+   "smell": "lime",
+   "use": [
+    "none: only in hewers' hand",
+    "a company with a hewer in it is treated as kin until it proves otherwise"
+   ],
+   "finds": [
+    {
+     "what": "that they will not rob a dead-cart that is truly carrying the dead",
+     "dc": 15,
+     "how": "watch which carts they leave"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Quiet Hands, about twelve on a job",
+     "where": "the lime road and the pan road",
+     "when": "not written"
+    },
+    {
+     "who": "Marta Lowick, about forty, signed as Two Taps, who leads them",
+     "where": "with the band",
+     "when": "not written"
+    },
+    {
+     "who": "Jem Carraway, about sixty, called Deaf Jem, her second",
+     "where": "with the band",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Quiet Hands, who rob the lime road and the pan road",
+     "when": "not written"
+    }
+   ]
+  }
+ ]
+}

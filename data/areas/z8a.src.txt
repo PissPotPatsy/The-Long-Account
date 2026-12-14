@@ -1,0 +1,44 @@
+# num ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+1 ~ open sea; the Rocks ahead ~ the sea ~ salt ~ the threshold: the sea leg from Wexhaven (S1) ends here; any northern hull lies forty days at the Rocks before the chain comes down for it ~ ~ ~
+2 ~ three humps of black rock in a grey sea, white with birds and lime; round all three, a ring of hulks moored bow to stern, masts cut down, hatches nailed shut, some with painted crosses on their sides ~ birds; the sea ~ lime ~ the Rocks: reached by water; they have their own sheet ~ ~ Bryde Hallam, keeper of the Lazaret Rocks@Keeper's Rock@not written ~ hulk-congers, in the sealed hulks@always; walking bloom@not written; hull-seals, on the hulks@always
+3 ~ ships at anchor outside the chain ~ the sea ~ salt ~ the Roads: the wait for the chain; see the sheet "Port Sable" ~ ~ ships' crews, waiting@the Roads@always ~
+4 ~ two towers at the harbour mouth with a chain between them ~ the chain ~ salt ~ the chain; its winding-house; see the sheet "Port Sable" ~ ~ the winding-house crews@the winding-house@not written ~
+5 ~ warehouses, cranes, lime-sheds and oil-stores along the water ~ a port's noise ~ lime, oil ~ the Quays: anything, for silver; passage anywhere; see the sheet "Port Sable" ~ ~ ~ hold-goblins, in the drains@always; the law, for a northerner@always
+6 ~ a great colonnaded hall ~ a thousand voices at the opening bell ~ lime dust ~ the Exchange: where everything on the Round is priced; see the sheet "Port Sable" ~ the price of ash-paper: about a hundredth of face@10@ask on the floor; Deeps Company shares@12@ask on the floor ~ Lucan Daw, factor of Daw and Sturry@the Exchange@not written ~
+7 ~ fortified houses on the crown of the city ~ wind ~ lime dust ~ the counting-houses: strongrooms, and notaries, who keep the bound word; see the sheet "Port Sable" ~ ~ notaries@the counting-houses@not written; Tamsyn Goss, a notary of Port Sable, about thirty@Port Sable (which house is not written)@not written ~
+8 ~ a walled district ~ none ~ lime ~ none: walled off and given up to the corpse-caps, which fruit in days in southern warmth; it is not entered ~ ~ the wall's watch@the wall@not written ~ walking bloom, behind the wall@not written
+9 ~ lime-washed huts along the kilns, white with dust ~ kilns; carts ~ lime, kiln smoke ~ the Limewalks: outside the landward wall; see the sheet "Port Sable" ~ ~ the Greys@the Limewalks@always ~ the Quiet Hands, for whom half the Limewalks will lie@not written
+10 ~ carts leaving the Limewalks at first light ~ cart wheels ~ lime ~ the carts: the quays read the lime price as a pulse ~ ~ the Greys' dead-cart crews@the carts@dawn ~
+11 ~ slipways in rows, hulls in every stage of building like the skeletons of whales; shavings blowing through the streets like leaves ~ a shipyard's noise ~ pitch, sawn oak ~ the yards: Pennick has its own sheet ~ ~ ~
+12 ~ a keel lying on the shingle ~ the sea ~ salt ~ none ~ a Pennick mark cut in the keel@10@look; every hull on the Shore carries one ~ ~
+13 ~ a drain mouth on the coast road ~ scratching in the drain ~ drain ~ none: light the drain mouth; they swarm on oil, tallow and food, and run from anything that fights back ~ ~ ~ hold-goblins@always
+14 ~ a lime-shed by the coast road ~ the sea ~ lime ~ the shed: every port keeps one for its dead ~ ~ ~
+15 ~ racks of salt cod drying by the road ~ the sea ~ salt cod ~ the racks: the salt that cures them comes from Saltinge ~ ~ fishers@the racks@not written ~
+16 ~ a row of small stones on a beach ~ the sea ~ salt ~ the stones: where the Greys bury their own; it has its own sheet ~ a hand cut on each stone, in hewers' hand, instead of a name@10@look ~ ~
+17 ~ a notice board with people in front of it ~ voices ~ salt ~ the board: the day's price of Orlen's ash-paper, chalked fresh each morning; it has its own sheet ~ the day's price: a hundredth of face in a good week@10@read the board ~ people, reading the board@the board@not written ~
+18 ~ soldiers on the coast road ~ voices ~ salt ~ none: the law is hard on a northerner without a clean bill ~ ~ a Compact patrol@the coast road@not written ~ a Compact patrol, for a northerner without a clean bill@not written
+19 ~ a broad estuary crowded with barges, granaries along both banks, a bridge of seven arches ~ water; barges ~ bread, when the granary doors stand open at harvest ~ the town: Wendlemouth has its own sheet; the road to Saint-Aumere leaves inland along the river ~ ~ ~
+20 ~ the river road, grain barges moving beside it ~ water ~ grain ~ the road ~ ~ bargees from Vauclere@the barges@not written ~
+21 ~ where the river road leaves the Shore ~ water ~ grain ~ the threshold: a leg (S2) up the Wendle to Saint-Aumere ~ ~ ~
+22 ~ a hulk in the Ring with its hatches nailed shut ~ none ~ lime ~ none: it holds its one dark space ~ ~ ~ a hulk-conger@always
+23 ~ a ship at anchor, waiting ~ the sea ~ salt ~ none: the chain comes down for southern hulls only ~ ~ her crew@the ship@always ~
+24 ~ a boundary stone of the Compact on the coast road west ~ the sea ~ salt ~ the stone: one port's ground ends and the next begins ~ ~ ~
+25 ~ a dead-cart standing loaded and limed ~ none ~ lime ~ none: it waits for dawn, and nobody is near it ~ ~ ~
+26 ~ a lime-washed hut by the road east ~ the sea ~ lime ~ the hut: lime white means the Greys ~ ~ a Grey household@the hut@always ~
+27 ~ a low white house against the Bloom Quarter's wall ~ none ~ lime ~ the house: the wall's watch keep their lime barrels in it ~ ~ the wall's watch@the house@not written ~
+28 ~ the harbour chain rising out of the water at dusk, streaming weed ~ the chain ~ weed ~ the view ~ ~ the winding-house crews@the winding-house@dusk ~
+29 ~ ships lying in the Roads, waiting for the chain ~ the sea ~ salt ~ none ~ ~ their crews@the ships@always ~
+30 ~ Bone Rock: shingle and lime ~ birds; the sea ~ lime ~ none: where the dead of the Forty are limed and buried in the shingle ~ ~ ~ walking bloom@not written
+31 ~ a granary on the river bank at Wendlemouth ~ water ~ grain ~ the granary ~ ~ its keepers@the granary@not written ~
+32 ~ the Wendle's bridge of seven arches, seen behind from the river road ~ water ~ grain ~ the view ~ ~ ~
+33 ~ a lime-washed shed by the inland road, a dead-cart's shafts leaning on it ~ wind ~ lime ~ the shed ~ ~ ~
+34 ~ a heap of stones by the road ~ wind ~ lime dust ~ the cairn: passers add a stone; someone died here owing, which the Tally calls the one sin ~ ~ ~
+35 ~ a walled hillside of flat pale gravestones, every one ruled and figured like a page from a counting-house book ~ wind ~ lime dust ~ the graveyard: it has its own sheet ~ ~ Enoder Kitto, warden of the Closed Accounts, about sixty@the Closed Accounts@not written ~
+36 ~ from the inland hills: the counting-houses on the crown, white over the landward wall, and the Limewalks smoking below them ~ wind ~ kiln smoke ~ the view ~ ~ ~
+37 ~ a white pit in the hills south-east of the city, bright enough to hurt the eye, with carts crawling on its roads ~ carts ~ lime dust ~ the pit: it has its own sheet ~ ~ Clemmow Rosevear, quay overseer, about forty@the White Pit@not written; Greys, by the dozen, working the pit@the pit@not written ~
+38 ~ a hut of lime-washed wattle ~ wind ~ lime ~ the hut ~ a hand-sign cut on its door post, in hewers' hand@10@look at the door post ~ ~
+39 ~ a line of tall pale pillars crossing the inland hills along a ditch, each with a different mark on its east and west face ~ wind ~ lime dust ~ the line: it has its own sheet ~ ~ Serjeant Petrok Nance, about forty-five, of the Compact patrol@riding the ditch@not written ~ the Compact patrol, for anyone crossing the ditch without paper@not written
+40 ~ a squared stone ~ wind ~ lime dust ~ the stone ~ a quay's mark, and the Compact's count of years@10@read it ~ ~
+41 ~ a slope inland of the coast road cut into hundreds of small level steps, bare, with patches where the grass will not grow ~ wind ~ lime ~ the slope: it has its own sheet ~ ~ ~
+42 ~ sealed hulks, with seals lying along them as if the ships were rocks ~ the sea ~ salt ~ none: where the seals have gone, look for the bear ~ ~ ~ hull-seals@always
+43 ~ the lime road ~ none: nobody says a word ~ lime ~ none: only in hewers' hand; a company with a hewer in it is treated as kin until it proves otherwise ~ that they will not rob a dead-cart that is truly carrying the dead@15@watch which carts they leave ~ the Quiet Hands, about twelve on a job@the lime road and the pan road@not written; Marta Lowick, about forty, signed as Two Taps, who leads them@with the band@not written; Jem Carraway, about sixty, called Deaf Jem, her second@with the band@not written ~ the Quiet Hands, who rob the lime road and the pan road@not written
