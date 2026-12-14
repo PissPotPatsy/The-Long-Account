@@ -9,6 +9,7 @@ names, kinds, walks and drills are the lore's and the novel's.
 | `kinds.json`, `kinds.md`, from `kinds.src.txt` | D2. A rules block for every kind in the bestiary and every band. | `tools/gen_kinds.js` | 91 kinds (46 that fight), 14 bands |
 | `joint-acts.json`, `joint-acts.md` | D3. The novel's twelve named drills as joint acts. | `tools/gen_rules.js` | 12 |
 | `the-cold-and-the-dark.json`, `.md` | D4. Rest, cold, breath, light, noise and dread. | `tools/gen_rules.js` | |
+| `guests.json`, `guests.md` | Guests who fight beside the party once, not ordered (Lew Ashby so far). New, not ruled on. | by hand | 1 |
 
 ## What these decide (for the owner to rule on)
 

@@ -131,6 +131,11 @@ export class Fight {
     if (target.wind && !target.down && this.events[this.events.length - 1].hit) { /* a hit does not stop the swing */ }
     this.check();
   }
+  // a guest (the party sheet: Lew Ashby in chapter 3, Gil Rudd in 17 ...) is not ordered: he strikes whatever is in
+  // front of him, and an axe or a club reaches only from the front rank (or the line of a wall or a wedge)
+  guestTurn(u) { u.gauge = 0; const A = this.standing(), i = A.indexOf(u), all = this.engagedAll(), t = i === 0 ? this.engaged() : (this.form === 'wall' || this.form === 'wedge') && i < FORMS[this.form].front ? all[i] || all[0] : null;
+    if (!t) { this.emit({ t: 'say', id: u.id, text: u.name + ' holds, the ' + (u.weapon || 'weapon') + ' up.', quiet: true }); u.gauge = 40; return; }
+    this.attack(u, t, { act: 'strike', name: u.blow || 'Strike' }); this.check(); }
   check() {
     if (this.over) return;
     if (this.enemies.every((e) => e.down)) this.finish('won'); else if (this.party.every((u) => u.down)) this.finish('lost');
@@ -146,12 +151,13 @@ export class Fight {
     this.time += dt;
     for (const u of this.units) {
       if (u.down) continue;
-      if (u.gauge < 100) { u.gauge = Math.min(100, u.gauge + u.rate * dt); if (u.cough && u.gauge > 30 && u.gauge < 95 && this.rng() < u.cough * dt) { u.gauge = Math.max(0, u.gauge - 30); this.emit({ t: 'cough', id: u.id, text: 'Merrick coughs, and loses his breath.' }); } }
+      if (u.gauge < 100) { u.gauge = Math.min(100, u.gauge + u.rate * dt); if (u.cough && u.gauge > 30 && u.gauge < 95 && this.rng() < u.cough * dt) { u.gauge = Math.max(0, u.gauge - 30); this.emit({ t: 'cough', id: u.id, text: u.name + ' coughs, and loses his breath.' }); } }
       if (u.gauge >= 100) {
         if (u.side === 'enemy') { this.enemyTurn(u); if (this.over) return null; }
         else if (u.wind) { const t = this.unit(u.wind), eng = this.engaged(), fl = this.flanker(); const tt = t && !t.down && (this.engagedAll().includes(t) || t === eng || t === fl) ? t : (eng || fl); u.wind = null; u.gauge = 0; if (tt) { const hit = this.attack(u, tt, { act: 'swing', name: 'The Long Swing', extra: [2, 6, 0] }); if (hit && tt.shield && !tt.shieldBroken) { tt.shieldBroken = true; this.emit({ t: 'say', id: tt.id, text: 'The shield splits.' }); }
           if (hit && tt.down && this.has(u, 'The follow-through')) { const nx = this.engagedAll().find((e) => !e.down) || this.engaged() || this.flanker(); if (nx) this.attack(u, nx, { act: 'swing', name: 'The follow-through', extra: [2, 6, 0] }); }      // level 5
           this.check(); if (this.over) return null; } }
+        else if (u.auto) { this.guestTurn(u); if (this.over) return null; }      // a guest who fights beside the party acts by himself
         else if (!u.held) { this.waiting = u.id; this.emit({ t: 'ready', id: u.id }); return u.id; }
       }
     }
