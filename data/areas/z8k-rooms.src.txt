@@ -1,0 +1,7 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# An empty sound or smell means "as the zone".
+brineholt 1 = z8k-2
+brineholt 2 ~ a small stone house at the head of the quay ~ ~ ~ the rail, where a captain pays for the licence; the back room, where Wren writes the stories down ~ a licence@10@pay at the rail; his book of the stories he has bought@15@ask Licenser Tobias Wren ~ Licenser Tobias Wren, who sells the licences and buys the stories@the licence-house@not written ~
+brineholt 3 ~ fourteen doors on a steep street, with light and noise from every one ~ taverns ~ drink, smoke ~ a taproom: long tables and a hearth; the snug, where a story is sold and one is told back; the lofts: crew lodging ~ news from the north@10@ask in a taproom ~ Corvin Hale's crew@the taverns@the off-season ~
+brineholt 4 ~ a square keep on a rock above the harbour ~ ~ ~ the hall: bare, with a long table; the guardroom, at the stair head; the lock-up, below the hall; the harbour chain's winch ~ ~ the Compact's garrison@the castle@always ~
+brineholt 5 = z8k-5

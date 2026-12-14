@@ -1,0 +1,7 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# An empty sound or smell means "as the zone".
+saltinge 1 ~ a hump of shingle with a single row of black houses along its crest ~ ~ ~ a raker's house: one room and a loft, stilts by the door; the stilt-maker's: poles, straps and foot-blocks; the weigh-house: a beam scale ~ salt, cheap@10@by trade; stilts@10@at the stilt-maker's ~ the Tally's notary@the weigh-house@not written ~
+saltinge 2 = z8j-4
+saltinge 3 = z8j-2
+saltinge 4 ~ three long sheds on piles, open at the sides, white to the rafters ~ ~ ~ the drying floors: slatted, raked over twice a day; the bagging end: sacks and a scale ~ salt, drying on slats and then bagged@10@by trade ~ ~
+saltinge 5 = z8j-7

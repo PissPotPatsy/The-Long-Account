@@ -1,0 +1,209 @@
+{
+ "zone": "z8m",
+ "name": "Z8m · A Skerry and its try-works",
+ "sheets": [
+  {
+   "id": "z8m-1",
+   "zone": "z8m",
+   "n": 1,
+   "name": "The sea: from the Wrack Shore (S6)",
+   "kind": "Threshold",
+   "cell": [
+    190,
+    374
+   ],
+   "light": "a boat coming in through the boom",
+   "sound": "the sea",
+   "smell": "oil smoke",
+   "use": [
+    "the threshold: from the Wrack Shore (S6)",
+    "the booms have been shut since S.2"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the harbour watch",
+     "where": "the boom",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8m-2",
+   "zone": "z8m",
+   "n": 2,
+   "name": "The harbour and its boom",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    300
+   ],
+   "light": "a stone harbour with a boom across it",
+   "sound": "the sea",
+   "smell": "oil smoke",
+   "use": [
+    "the harbour",
+    "see the sheet \"The Skerries and the Sunk Stair\""
+   ],
+   "finds": [
+    {
+     "what": "wind-knots, which the boat-wives keep",
+     "dc": 12,
+     "how": "ask a boat-wife"
+    }
+   ],
+   "who": [
+    {
+     "who": "Eyvar Holm, a Skerry boat-master, about forty-five",
+     "where": "the Skerries (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8m-3",
+   "zone": "z8m",
+   "n": 3,
+   "name": "Boats drawn up and guarded at night",
+   "kind": "Wayside",
+   "cell": [
+    270,
+    290
+   ],
+   "light": "boats on the shingle, with a watch over them",
+   "sound": "the sea",
+   "smell": "oil smoke",
+   "use": [
+    "none: the boats are guarded at night"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "boat-owners' crews",
+     "where": "the boats",
+     "when": "night"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8m-4",
+   "zone": "z8m",
+   "n": 4,
+   "name": "The try-works",
+   "kind": "Atlas place",
+   "cell": [
+    230,
+    210
+   ],
+   "light": "iron pots over fire, a flensing slip, and a longhouse beside them",
+   "sound": "fire under the pots",
+   "smell": "oil: the smell carries a mile",
+   "use": [
+    "the try-works: oil, the only light",
+    "see the sheet \"The Skerries and the Sunk Stair\""
+   ],
+   "finds": [
+    {
+     "what": "whalebone, sealskin and salt cod",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [
+    {
+     "who": "bond-workers, many of them Orlen's",
+     "where": "the works",
+     "when": "not written"
+    },
+    {
+     "who": "Odd Brekke, a flenser, about thirty",
+     "where": "the Skerries (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8m-5",
+   "zone": "z8m",
+   "n": 5,
+   "name": "The bond-workers' longhouse",
+   "kind": "Wayside",
+   "cell": [
+    130,
+    220
+   ],
+   "light": "one long house beside the works",
+   "sound": "voices",
+   "smell": "oil smoke",
+   "use": [
+    "the longhouse"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "bond-workers, many of them Orlen's",
+     "where": "the longhouse",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8m-6",
+   "zone": "z8m",
+   "n": 6,
+   "name": "A boat-wife's door, wind-knots hung to dry",
+   "kind": "Wayside",
+   "cell": [
+    110,
+    130
+   ],
+   "light": "a house door with knotted cords hung by it",
+   "sound": "wind",
+   "smell": "oil smoke",
+   "use": [
+    "the door: the knots are hung to dry"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "a boat-wife, who keeps the wind-knot",
+     "where": "the house",
+     "when": "not written"
+    },
+    {
+     "who": "Sigrun Ness, a boat-wife of the Skerries, about sixty",
+     "where": "the Skerries (which house is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8m-7",
+   "zone": "z8m",
+   "n": 7,
+   "name": "The beacon",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    80
+   ],
+   "light": "a beacon on the island's highest point",
+   "sound": "wind",
+   "smell": "smoke",
+   "use": [
+    "the beacon: one fire of the Fire Chain",
+    "a dark beacon means sickness ashore",
+    "see the sheet \"The Skerries and the Sunk Stair\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}

@@ -1,0 +1,165 @@
+{
+ "zone": "z8k",
+ "plans": [
+  {
+   "id": "brineholt",
+   "name": "Brineholt",
+   "rooms": 5
+  }
+ ],
+ "sheets": [
+  {
+   "id": "brineholt-1",
+   "zone": "z8k",
+   "name": "The reavers’ quay",
+   "light": "four ships moored stern-to, each with a plate nailed up where her name would be",
+   "sound": "a quay's noise",
+   "smell": "salt, tar",
+   "use": [
+    "the reavers' quay",
+    "see the sheet \"Brineholt\""
+   ],
+   "finds": [
+    {
+     "what": "charts of Orlen's coast, drawn by reavers",
+     "dc": 12,
+     "how": "by trade"
+    },
+    {
+     "what": "casks, sledges, crowbars, and tackle for a load that takes two to carry",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "reavers, fitting out",
+     "where": "the quay",
+     "when": "the thaw"
+    }
+   ],
+   "hunts": [],
+   "plan": "brineholt",
+   "planName": "Brineholt",
+   "room": "1",
+   "same_as": "z8k-2"
+  },
+  {
+   "id": "brineholt-2",
+   "plan": "brineholt",
+   "planName": "Brineholt",
+   "room": "2",
+   "name": "The licence-house",
+   "zone": "z8k",
+   "light": "a small stone house at the head of the quay",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the rail, where a captain pays for the licence",
+    "the back room, where Wren writes the stories down"
+   ],
+   "finds": [
+    {
+     "what": "a licence",
+     "dc": 10,
+     "how": "pay at the rail"
+    },
+    {
+     "what": "his book of the stories he has bought",
+     "dc": 15,
+     "how": "ask Licenser Tobias Wren"
+    }
+   ],
+   "who": [
+    {
+     "who": "Licenser Tobias Wren, who sells the licences and buys the stories",
+     "where": "the licence-house",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "brineholt-3",
+   "plan": "brineholt",
+   "planName": "Brineholt",
+   "room": "3",
+   "name": "The taverns of Plate Street",
+   "zone": "z8k",
+   "light": "fourteen doors on a steep street, with light and noise from every one",
+   "sound": "taverns",
+   "smell": "drink, smoke",
+   "use": [
+    "a taproom: long tables and a hearth",
+    "the snug, where a story is sold and one is told back",
+    "the lofts: crew lodging"
+   ],
+   "finds": [
+    {
+     "what": "news from the north",
+     "dc": 10,
+     "how": "ask in a taproom"
+    }
+   ],
+   "who": [
+    {
+     "who": "Corvin Hale's crew",
+     "where": "the taverns",
+     "when": "the off-season"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "brineholt-4",
+   "plan": "brineholt",
+   "planName": "Brineholt",
+   "room": "4",
+   "name": "The castle",
+   "zone": "z8k",
+   "light": "a square keep on a rock above the harbour",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the hall: bare, with a long table",
+    "the guardroom, at the stair head",
+    "the lock-up, below the hall",
+    "the harbour chain's winch"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Compact's garrison",
+     "where": "the castle",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "brineholt-5",
+   "zone": "z8k",
+   "name": "The stove market",
+   "light": "a paved yard of four rows, with Greystair plates stood on edge in each like headstones",
+   "sound": "voices",
+   "smell": "old soot",
+   "use": [
+    "the stove market",
+    "see the sheet \"Brineholt\""
+   ],
+   "finds": [
+    {
+     "what": "stove plates, never cheap: each one a house",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "brineholt",
+   "planName": "Brineholt",
+   "room": "5",
+   "same_as": "z8k-5"
+  }
+ ]
+}

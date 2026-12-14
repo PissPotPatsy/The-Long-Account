@@ -1,0 +1,131 @@
+{
+ "zone": "z8n",
+ "name": "Z8n · The Sunk Stair",
+ "sheets": [
+  {
+   "id": "z8n-1",
+   "zone": "z8n",
+   "n": 1,
+   "name": "The sea: from the Skerries (S6)",
+   "kind": "Threshold",
+   "cell": [
+    190,
+    374
+   ],
+   "light": "where a boat can be put ashore",
+   "sound": "the sea; birds",
+   "smell": "salt",
+   "use": [
+    "the threshold: from the Skerries (S6)"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8n-2",
+   "zone": "z8n",
+   "n": 2,
+   "name": "Bare rock, white with birds",
+   "kind": "Wayside",
+   "cell": [
+    190,
+    290
+   ],
+   "light": "bare rock, white with birds; nothing grows on it",
+   "sound": "birds",
+   "smell": "salt",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8n-3",
+   "zone": "z8n",
+   "n": 3,
+   "name": "The cave mouth",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    200
+   ],
+   "light": "a cave mouth, reached only at the lowest spring tides",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the cave mouth: the way in",
+    "see the sheet \"The Skerries and the Sunk Stair\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the tide",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8n-4",
+   "zone": "z8n",
+   "n": 4,
+   "name": "A tide-line cut in the rock",
+   "kind": "Wayside",
+   "cell": [
+    270,
+    190
+   ],
+   "light": "marks cut in the rock at the cave mouth",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the marks"
+   ],
+   "finds": [
+    {
+     "what": "that someone has kept count of the lowest tides",
+     "dc": 12,
+     "how": "read the marks"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8n-5",
+   "zone": "z8n",
+   "n": 5,
+   "name": "The Sunk Stair",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    100
+   ],
+   "light": "ledges going down into green water",
+   "sound": "none",
+   "smell": "salt",
+   "use": [
+    "none: the Sunk Stair",
+    "where the ledges go is not written",
+    "see the sheet \"The Skerries and the Sunk Stair\""
+   ],
+   "finds": [
+    {
+     "what": "a fish, on the top ledge",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the tide",
+     "when": "always"
+    }
+   ]
+  }
+ ]
+}

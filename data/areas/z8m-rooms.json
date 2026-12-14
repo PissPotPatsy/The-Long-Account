@@ -1,0 +1,151 @@
+{
+ "zone": "z8m",
+ "plans": [
+  {
+   "id": "skerries",
+   "name": "The Skerries and the Sunk Stair",
+   "rooms": 5
+  }
+ ],
+ "sheets": [
+  {
+   "id": "skerries-1",
+   "zone": "z8m",
+   "name": "The harbour and its boom",
+   "light": "a stone harbour with a boom across it",
+   "sound": "the sea",
+   "smell": "oil smoke",
+   "use": [
+    "the harbour",
+    "see the sheet \"The Skerries and the Sunk Stair\""
+   ],
+   "finds": [
+    {
+     "what": "wind-knots, which the boat-wives keep",
+     "dc": 12,
+     "how": "ask a boat-wife"
+    }
+   ],
+   "who": [
+    {
+     "who": "Eyvar Holm, a Skerry boat-master, about forty-five",
+     "where": "the Skerries (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": [],
+   "plan": "skerries",
+   "planName": "The Skerries and the Sunk Stair",
+   "room": "1",
+   "same_as": "z8m-2"
+  },
+  {
+   "id": "skerries-2",
+   "plan": "skerries",
+   "planName": "The Skerries and the Sunk Stair",
+   "room": "2",
+   "name": "The try-works",
+   "zone": "z8m",
+   "light": "iron pots over fire, a flensing slip, and a longhouse beside them",
+   "sound": "fire under the pots",
+   "smell": "oil: the smell carries a mile",
+   "use": [
+    "the pots: two, over fire",
+    "the flensing slip",
+    "the oil-stores, on the south side",
+    "the bond-workers' longhouse: one long room"
+   ],
+   "finds": [
+    {
+     "what": "oil, the only light",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "whalebone, sealskin and salt cod",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [
+    {
+     "who": "bond-workers, many of them Orlen's",
+     "where": "the longhouse",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "skerries-3",
+   "zone": "z8m",
+   "name": "The beacon",
+   "light": "a beacon on the island's highest point",
+   "sound": "wind",
+   "smell": "smoke",
+   "use": [
+    "the beacon: one fire of the Fire Chain",
+    "a dark beacon means sickness ashore",
+    "see the sheet \"The Skerries and the Sunk Stair\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "skerries",
+   "planName": "The Skerries and the Sunk Stair",
+   "room": "3",
+   "same_as": "z8m-7"
+  },
+  {
+   "id": "skerries-4",
+   "plan": "skerries",
+   "planName": "The Skerries and the Sunk Stair",
+   "room": "4",
+   "name": "The cave mouth",
+   "zone": "z8m",
+   "light": "a cave mouth, reached only at the lowest spring tides",
+   "sound": "the sea",
+   "smell": "as the zone",
+   "use": [
+    "the cave mouth: the way in"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the tide",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "skerries-5",
+   "plan": "skerries",
+   "planName": "The Skerries and the Sunk Stair",
+   "room": "5",
+   "name": "The Sunk Stair",
+   "zone": "z8m",
+   "light": "ledges going down into green water",
+   "sound": "none",
+   "smell": "as the zone",
+   "use": [
+    "none: the Sunk Stair",
+    "where the ledges go is not written"
+   ],
+   "finds": [
+    {
+     "what": "a fish, on the top ledge",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the tide",
+     "when": "always"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,269 @@
+{
+ "zone": "z8j",
+ "name": "Z8j · Saltinge",
+ "sheets": [
+  {
+   "id": "z8j-1",
+   "zone": "z8j",
+   "n": 1,
+   "name": "The sea: the Shore by coaster (S5)",
+   "kind": "Threshold",
+   "cell": [
+    190,
+    10
+   ],
+   "light": "a coaster coming in under the harbour chain",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the Shore by coaster (S5)",
+    "every port keeps a chain, raised for northern hulls since S.6"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the chain's crew",
+     "where": "the chain",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8j-2",
+   "zone": "z8j",
+   "n": 2,
+   "name": "The tide channels",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    90
+   ],
+   "light": "winding creeks of brown water, bare mud at the ebb",
+   "sound": "the tide",
+   "smell": "mud, brine",
+   "use": [
+    "none: the tide",
+    "see the sheet \"Saltinge\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ditch-monitors, in the warm channels, slow until the sun warms them",
+     "when": "summer"
+    },
+    {
+     "what": "the tide",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8j-3",
+   "zone": "z8j",
+   "n": 3,
+   "name": "Ditch-monitors in the warm channels in summer",
+   "kind": "Hunting ground",
+   "cell": [
+    110,
+    110
+   ],
+   "light": "a warm channel across the flats",
+   "sound": "the tide",
+   "smell": "mud",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ditch-monitors, slow until the sun warms them",
+     "when": "summer"
+    }
+   ]
+  },
+  {
+   "id": "z8j-4",
+   "zone": "z8j",
+   "n": 4,
+   "name": "The pans",
+   "kind": "Atlas place",
+   "cell": [
+    270,
+    130
+   ],
+   "light": "ranks of square pans, each at a different depth of brine, with rakers on stilts drawing the crust to the banks",
+   "sound": "rakes on brine",
+   "smell": "brine",
+   "use": [
+    "the pans",
+    "see the sheet \"Saltinge\""
+   ],
+   "finds": [
+    {
+     "what": "salt, in wet heaps",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "rakes and sluice boards",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "rakers, on stilts",
+     "where": "the pans",
+     "when": "not written"
+    },
+    {
+     "who": "Morwen Pascoe, a salt-raker, about twenty-five",
+     "where": "Saltinge (where is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8j-5",
+   "zone": "z8j",
+   "n": 5,
+   "name": "The gravel bank and the town",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    200
+   ],
+   "light": "a hump of shingle with a single row of black houses along its crest",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the gravel bank and the town",
+    "see the sheet \"Saltinge\""
+   ],
+   "finds": [
+    {
+     "what": "salt, cheap",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "stilts",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8j-6",
+   "zone": "z8j",
+   "n": 6,
+   "name": "The salt-sheds",
+   "kind": "Atlas place",
+   "cell": [
+    280,
+    230
+   ],
+   "light": "three long sheds on piles, open at the sides, white to the rafters",
+   "sound": "wind",
+   "smell": "salt",
+   "use": [
+    "the salt-sheds",
+    "see the sheet \"Saltinge\""
+   ],
+   "finds": [
+    {
+     "what": "salt, drying on slats and then bagged",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8j-7",
+   "zone": "z8j",
+   "n": 7,
+   "name": "The heron-hide, a lookout over the flats",
+   "kind": "Atlas place",
+   "cell": [
+    110,
+    260
+   ],
+   "light": "a timber tower on four legs at the edge of the flats, with a thatched box on top",
+   "sound": "wind",
+   "smell": "mud",
+   "use": [
+    "the heron-hide: a lookout over the flats",
+    "a horn, for the tide",
+    "see the sheet \"Saltinge\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "a watcher, who counts the rakers out and counts them back",
+     "where": "the heron-hide",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8j-8",
+   "zone": "z8j",
+   "n": 8,
+   "name": "Stilt-walkers crossing the flats like herons",
+   "kind": "Wayside",
+   "cell": [
+    300,
+    60
+   ],
+   "light": "the open flats; stilt-walkers crossing them like herons",
+   "sound": "the tide",
+   "smell": "mud",
+   "use": [
+    "none: the tide is the danger here"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "salt-rakers, on stilts",
+     "where": "the flats",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the tide",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8j-9",
+   "zone": "z8j",
+   "n": 9,
+   "name": "The coast road: to Marlstow",
+   "kind": "Threshold",
+   "cell": [
+    10,
+    330
+   ],
+   "light": "where the coast road leaves the port",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the coast road to Marlstow"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}
