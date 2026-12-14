@@ -698,7 +698,7 @@ function moreProps(p, s, x, z, has, spot, add, M, named) {
   if (has(/the cleaver: a strip of citadel plate/)) { const [px, pz] = spot(), h0 = h(px, pz); add(B(0.16, 0.025, 0.6), plateM, px, h0 + 0.03, pz, 0.7); add(B(0.08, 0.05, 0.22), clothM, px - 0.3 * Math.sin(0.7), h0 + 0.04, pz - 0.3 * Math.cos(0.7), 0.7); out.push('the ork\'s dropped cleaver'); }
   if (has(/orks crave salt/)) { const [px, pz] = spot(), h0 = h(px, pz); const m = add(new THREE.SphereGeometry(2.6, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), stoneM, px, h0 - 0.2, pz); m.scale.y = 0.4; for (let i = 0; i < 5; i++) add(new THREE.SphereGeometry(0.3, 8, 6), paleM, px - 1 + i * 0.5, h0 + 0.95 - Math.abs(i - 2) * 0.18, pz + 0.5); out.push('the salt-licked stones on the spoil'); }
   if (has(/still roped on, and gone through by goblins/)) { const [px, pz] = spot(), h0 = h(px, pz); const pony = add(new THREE.SphereGeometry(0.6, 10, 6), new THREE.MeshLambertMaterial({ color: 0x5a4636 }), px, h0 + 0.3, pz, 0.5); pony.scale.set(1.9, 0.6, 0.75); add(new THREE.SphereGeometry(0.2, 8, 6), new THREE.MeshLambertMaterial({ color: 0x5a4636 }), px + 1.25 * Math.cos(0.5), h0 + 0.2, pz - 1.25 * Math.sin(0.5)); add(B(0.7, 0.4, 0.55), leatherM, px, h0 + 0.7, pz, 0.5); add(B(0.04, 0.5, 0.7), new THREE.MeshLambertMaterial({ color: 0x8b7a55 }), px, h0 + 0.62, pz, 0.5); for (let i = 0; i < 5; i++) add(B(0.22, 0.08, 0.16), i % 2 ? clothM : leatherM, px - 1 + rnd() * 2, h0 + 0.04, pz + 0.7 + rnd() * 0.8, rnd() * 3); out.push('the dead pony, its load still roped on and gone through'); }
-  if (has(/a cradle, a loom frame, stove plates/)) { const [px, pz] = spot(), h0 = h(px, pz); const m = add(new THREE.SphereGeometry(3, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2), ashHeapM, px, h0 - 0.2, pz); m.scale.y = 0.35; add(B(0.9, 0.35, 0.5), woodM, px - 0.8, h0 + 0.85, pz + 0.6, 0.4); for (const sx of [-0.6, 0.6]) add(B(0.08, 1.4, 0.08), woodM, px + 1 + sx, h0 + 0.9, pz - 0.4); add(B(1.3, 0.08, 0.08), woodM, px + 1, h0 + 1.55, pz - 0.4); for (let i = 0; i < 3; i++) { const pl = add(B(0.7, 0.04, 0.5), ironM, px - 0.3 + i * 0.5, h0 + 0.55, pz - 1.2 + i * 0.2, i); pl.rotation.z = 0.25; } out.push('the Dropping Place\'s heap: a cradle, a loom frame, stove plates'); }
+  // the Dropping Place's heap (a cradle, a loom frame, stove plates) is drawn by its own land, from its plan (buildZ1Site, sitting 82)
   if (has(/turning|the way on|the way south|the road itself/) && !out.length) { const [px, pz] = spot(), h0 = h(px, pz); add(B(0.16, 1.6, 0.16), woodM, px, h0 + 0.8, pz); for (let i = 0; i < 3; i++) add(B(0.18, 0.02, 0.18), dark, px, h0 + 1.1 + i * 0.12, pz + 0.08); out.push('a way-mark, notched'); }
   return out;
 }
@@ -964,7 +964,123 @@ function upLandTint(L, lx, lz, k) { let t = null;
     else if (a.k === 'garden' && L.gorge && a.poly) t = [0.55, 0.95, 0.5]; else if (a.k === 'garden' && a.rect && !(a.rect[1][0] - a.rect[0][0] > 60)) t = [0.62, 0.52, 0.42]; else if (a.k === 'yard' && L.plan === 'split-kiln') t = [1.5, 1.48, 1.4]; else if (a.k === 'yard') t = [0.92, 0.9, 0.88]; }
   if (L.plan === 'split-kiln') { const kl = L.areas.find((a) => a.k === 'room' && a.circle); if (kl && !t) { const d = Math.hypot(lx - kl.circle[0], lz - kl.circle[1]); if (d < 45) { const f = 1 + 0.5 * (1 - d / 45); t = [f, f, f * 0.98]; } } }      // pale with dust for a hundred paces round the working kiln
   if (L.gorge) { const w = polySpanZ(L.gorge.water, lx); if (w && lz >= w[0] - 1 && lz <= w[1] + 1) t = [0.5, 0.62, 0.55]; }
+  if (/^site-z1-/.test(L.plan)) for (const a of L.areas) { if (!inA(a, lx, lz, 0.5)) continue;      // Z1's small sites: the peat cut black, the slag fan grey, the ash pale, the warm strip green (new: every colour)
+    if (a.k === 'cinder') t = [0.3, 0.26, 0.23]; else if (a.k === 'heap' && a.poly) t = [1.3, 1.29, 1.26]; else if (a.k === 'heap' && L.plan === 'site-z1-27') t = [1.2, 1.18, 1.14]; else if (a.k === 'heap') t = [0.55, 0.45, 0.38];
+    else if (a.k === 'garden') t = [0.8, 1.28, 0.72]; else if (a.k === 'rock') t = [0.62, 0.62, 0.64]; else if (a.k === 'pit' && a.poly) t = [1.05, 1.02, 0.96]; else if (a.k === 'deck') t = [0.86, 0.86, 0.88]; else if (a.k === 'ruin') t = [0.88, 0.86, 0.82]; }
   return t ? t.map((c) => 1 + (c - 1) * k) : null; }
+// Z1, the highland edge (M3 part two): the small sites, each drawn from its own sheet (design/floor-plans/data/detail.js) at
+// its place. Everything the sheets give is kept as written; every size, count and colour the sheets do not give is new.
+function buildZ1Site(L, K) {
+  const { box, drywall, blockAt, wallSolid, gapsOn, smokeAt, H, mat, rnd, G, dryM, woodM, dark, iron, turfM, boneM } = K, P = L.plan;
+  const A = (k) => L.areas.filter((a) => a.k === k), M = (t) => L.marks.filter((m) => m.t === t);
+  const lam = (color) => new THREE.MeshLambertMaterial({ color });
+  const rockM = mat(fleck(32, '#2e2c2a', ['#24221f', '#3a3734', '#1c1a18', '#46413c'], 260, 41, 3, 2)), slagM = mat(fleck(32, '#7c7a76', ['#8e8c86', '#6a6864', '#a4a29c', '#5c5a56'], 240, 43, 2, 2));
+  const peatM = mat(fleck(32, '#1e1914', ['#2a221b', '#151210', '#33291f', '#0f0d0b'], 220, 45, 2, 1)), strawM = mat(fleck(32, '#a08a56', ['#b49c62', '#8a7446', '#c2aa70', '#786238'], 260, 47, 3, 1));
+  const ashC = 0x8a8782, clayM = lam(0x8a6e52), clothM = lam(0x5a5048), rust = lam(0x5a3a26);
+  const lump = (x, z, s, m, sink = 0.35) => { const o = new THREE.Mesh(new THREE.DodecahedronGeometry(s, 0), m); o.position.set(x, H(x, z) + s * (1 - sink) * 0.6, z); o.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); o.scale.set(1, 0.55 + rnd() * 0.4, 0.8 + rnd() * 0.4); G.add(o); return o; };
+  const disc = (x, z, r, color, op = 1, lift = 0.03) => { const d = new THREE.Mesh(new THREE.CircleGeometry(r, 22), new THREE.MeshLambertMaterial({ color, transparent: op < 1, opacity: op, depthWrite: op >= 1 })); const nx = (H(x - 1, z) - H(x + 1, z)) / 2, nz = (H(x, z - 1) - H(x, z + 1)) / 2; d.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), new THREE.Vector3(nx, 1, nz).normalize()); d.position.set(x, H(x, z) + lift, z); G.add(d); return d; };      // lying on the slope
+  const bones = (x, z, big = 1, n = 9) => { const y = H(x, z); for (let i = 0; i < n; i++) box((0.35 + rnd() * 0.5) * big, 0.06 * big, 0.07 * big, boneM, x + (rnd() - 0.5) * 1.3 * big, y + 0.04, z + (rnd() - 0.5) * 0.9 * big, rnd() * Math.PI);
+    for (let i = 0; i < 5; i++) { const rb = new THREE.Mesh(new THREE.TorusGeometry(0.28 * big, 0.025 * big, 4, 10, Math.PI * 0.9), boneM); rb.position.set(x + (i - 2) * 0.13 * big, y + 0.06, z); rb.rotation.set(-Math.PI / 2 + 0.3, Math.PI / 2, 0); G.add(rb); }
+    const sk = new THREE.Mesh(new THREE.SphereGeometry(0.13 * big, 8, 6), boneM); sk.scale.set(1, 0.8, big > 1.2 ? 2.4 : 1.2); sk.position.set(x + 0.75 * big, y + 0.1, z + 0.2); G.add(sk); };
+  // the downhill way at a point, from the ground itself
+  const downhill = (x, z) => { const gx = H(x + 2, z) - H(x - 2, z), gz = H(x, z + 2) - H(x, z - 2), l = Math.hypot(gx, gz) || 1; return [-gx / l, -gz / l]; };
+
+  if (P === 'site-z1-4') {      // Marget's peat bank: the cut worked back a turf at a time, the black face a spade deep with its top edge cut square, the hump of turves under sods, the slane standing in the cut
+    const c = A('cinder')[0], [[x0, z0], [x1, z1]] = c.rect, zf = z0 + 1.2;      // the face along the cut's upslope side (new: which side)
+    for (let x = x0; x < x1; x += 1.2) { const y = H(x + 0.6, zf); box(1.22, 0.42, 1.0, peatM, x + 0.6, y + 0.12, zf - 0.5); box(1.22, 0.08, 1.0, turfM, x + 0.6, y + 0.37, zf - 0.5); }      // the face, its top cut square, turf on the uncut moss above
+    for (let i = 0; i < 9; i++) disc(x0 + 3 + rnd() * (x1 - x0 - 6), zf + 1 + rnd() * (z1 - zf - 2), 0.5 + rnd() * 0.9, 0x1a1e20, 0.85, 0.035);      // standing wet in the worked floor
+    for (let i = 0; i < 14; i++) box(0.45, 0.12, 0.28, peatM, x0 + 4 + i * 1.6 + rnd() * 0.4, H(x0 + 4 + i * 1.6, zf + 2.4) + 0.08, zf + 2.4 + rnd() * 0.5, rnd() * 0.3);      // the last turves cut, laid out to dry (new)
+    const h = A('heap')[0]; if (h) { const [hx, hz, hr] = h.circle, y = H(hx, hz), r = Math.max(1.4, hr);      // the stack: turves laid crosswise in courses, under a roof of sods
+      for (let k = 0; k < 5; k++) { const w = r * 2 * (1 - k * 0.15); for (let i = 0; i < 6; i++) box(w / 6 - 0.04, 0.24, 0.42, peatM, hx - w / 2 + (i + 0.5) * w / 6, y + 0.12 + k * 0.25, hz + (k % 2 ? 0.2 : -0.2), k % 2 ? 0 : Math.PI / 2 * 0.05); }
+      for (const s of [-1, 1]) { const rf = box(r * 2.2, 0.16, r * 1.1, turfM, hx, y + 1.25, hz + s * r * 0.42); rf.rotation.x = s * 0.55; } blockAt(hx, hz, r); }
+    const sl = M('stone')[0]; if (sl) { const sx = sl.at[0], sz = Math.min(Math.max(sl.at[1], z0 + 1.6), z1 - 0.6), y = H(sx, sz);      // the slane, standing upright where it was left: its shaft and crutch handle, its winged blade in the face
+      box(0.06, 1.15, 0.06, woodM, sx, y + 0.72, sz); box(0.32, 0.05, 0.05, woodM, sx, y + 1.3, sz); box(0.2, 0.32, 0.02, iron, sx, y + 0.06, sz); box(0.02, 0.32, 0.12, iron, sx + 0.1, y + 0.06, sz + 0.05); L.spots.cut = [sx + 1.5, sz + 1]; } }
+
+  if (P === 'site-z1-8') {      // the Warm Skeps: eight straw domes patched with clay, each on a flat stone on three feet with a house mark cut in it, along the strip where frost never lies
+    for (const m of M('stone')) { const [mx, mz] = m.at, y = H(mx, mz);
+      for (const a of [0.4, 2.5, 4.6]) box(0.1, 0.36, 0.1, dryM, mx + Math.cos(a) * 0.3, y + 0.18, mz + Math.sin(a) * 0.3);
+      box(0.92, 0.12, 0.82, dryM, mx, y + 0.42, mz, rnd() * 0.3); box(0.2, 0.012, 0.035, dark, mx + 0.22, y + 0.485, mz + 0.3, 0.6); box(0.035, 0.012, 0.16, dark, mx + 0.26, y + 0.485, mz + 0.3);      // the house mark (new: its shape)
+      const sk = new THREE.Mesh(new THREE.SphereGeometry(0.4, 14, 9, 0, Math.PI * 2, 0, Math.PI / 2), strawM); sk.scale.set(1, 1.35, 1); sk.position.set(mx, y + 0.48, mz); G.add(sk);
+      for (let k = 1; k < 5; k++) { const t = k / 5, cr = 0.4 * Math.cos(t * Math.PI / 2), ring = new THREE.Mesh(new THREE.TorusGeometry(cr + 0.01, 0.025, 4, 18), strawM); ring.rotation.x = Math.PI / 2; ring.position.set(mx, y + 0.48 + 0.4 * 1.35 * Math.sin(t * Math.PI / 2), mz); G.add(ring); }      // the coils of the straw
+      for (let k = 0; k < 2; k++) { const p = new THREE.Mesh(new THREE.SphereGeometry(0.09, 6, 4), clayM), a = rnd() * 6; p.scale.set(1, 0.6, 0.35); p.position.set(mx + Math.cos(a) * 0.33, y + 0.62 + rnd() * 0.2, mz + Math.sin(a) * 0.33); p.rotation.y = -a; G.add(p); }      // clay patches
+      box(0.14, 0.05, 0.06, dark, mx, y + 0.51, mz + 0.39);      // the door at the foot of the dome
+      for (let k = 0; k < 7; k++) box(0.022, 0.016, 0.022, lam(0x2a2418), mx + (rnd() - 0.5) * 0.9, y + 0.45 + rnd() * 0.7, mz + 0.4 + rnd() * 0.6);      // bees working (new: how many)
+      blockAt(mx, mz, 0.5); } L.spots.skeps = M('stone')[0] ? [M('stone')[0].at[0], M('stone')[0].at[1] + 2.5] : [0, 0]; }
+
+  if (P === 'site-z1-9') {      // the Boiling Stone: nobody built it; a flat slab over a vent, wet and steaming, an iron pot chained to it; the hollow below, its air still, one dead walker
+    const v = M('vent')[0].at, y = H(...v), ang = 0.35; box(3.0, 0.32, 2.1, mat(fleck(32, '#4c4a46', ['#5a5852', '#403e3a', '#36342f', '#64605a'], 220, 49, 3, 2), 1, 1, 0xb8b6b2), v[0], y + 0.12, v[1], ang); blockAt(v[0], v[1], 1.4);      // (new: the slab's size)
+    disc(v[0], v[1], 2.2, 0x2a2826, 0.55, 0.02);      // the ground wet round it
+    for (let k = 0; k < 3; k++) smokeAt(v[0] + (k - 1) * 0.8, v[1] + (rnd() - 0.5) * 0.6, y + 0.2);
+    const w = M('well')[0]; if (w) { const dx = w.at[0] - v[0], dz = w.at[1] - v[1], l = Math.hypot(dx, dz) || 1, px = v[0] + dx / l * 1.05, pz = v[1] + dz / l * 0.75, py = y + 0.28;      // the pot on the slab, on the side of the stone the plan marks, chained to a staple
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.2, 0.34, 12), iron); pot.position.set(px, py + 0.17, pz); G.add(pot); const rim = new THREE.Mesh(new THREE.TorusGeometry(0.26, 0.025, 4, 14), iron); rim.rotation.x = Math.PI / 2; rim.position.set(px, py + 0.34, pz); G.add(rim);
+      const sx = v[0] - dx / l * 0.4, sz = v[1] - dz / l * 0.3; box(0.18, 0.08, 0.05, iron, sx, py + 0.02, sz);
+      for (let k = 0; k < 8; k++) { const t = (k + 0.5) / 8, ln = new THREE.Mesh(new THREE.TorusGeometry(0.045, 0.012, 3, 8), rust); ln.position.set(sx + (px - sx) * t, py + 0.03 + Math.sin(t * Math.PI) * 0.03, sz + (pz - sz) * t); ln.rotation.set(Math.PI / 2 * (k % 2), Math.atan2(px - sx, pz - sz), 0); G.add(ln); } L.spots.pot = [px - dx / l * 0.1 + 1.2, pz + 1.2]; }
+    const h = A('pit')[0]; if (h) { const [hx, hz, hr] = h.circle;      // the hollow: darker ground, and a still sheen of air lying in it that does not move
+      disc(hx, hz, hr, 0x2e3330, 0.35, 0.04); for (let k = 0; k < 7; k++) { const x = hx + (rnd() - 0.5) * hr * 1.1, z = hz + (rnd() - 0.5) * hr * 1.1, sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex(), transparent: true, depthWrite: false, color: 0xc8ccc4, opacity: 0.16 })); sp.position.set(L.at[0] + x, H(x, z) + 0.5, L.at[1] + z); sp.scale.set(5 + rnd() * 3, 1.1, 1); root.add(sp); } }      // low mist lying in it, not lifting (new)
+    const b = M('bones')[0]; if (b) { const [bx, bz] = b.at, by = H(bx, bz); bones(bx, bz, 1, 7); box(0.7, 0.05, 0.5, clothM, bx - 0.2, by + 0.05, bz + 0.1, 0.4); box(0.35, 0.3, 0.22, lam(0x4a3e30), bx + 0.6, by + 0.15, bz - 0.4, 0.8); box(1.4, 0.04, 0.04, woodM, bx - 0.3, by + 0.04, bz - 0.6, 0.2); } }      // the walker: bones in a coat, a pack, a stick (new: what lies with them)
+
+  if (P === 'site-z1-10') {      // the Slag Fall: slag tipped over the rim for two hundred years, a grey fan at the black scarp foot; dark lumps of slag-iron among the grey
+    const r = A('rock')[0], [[x0, z0], [x1, z1]] = r.rect;
+    for (let x = x0 - 6; x < x1 + 6; x += 2.4) { const hh = 8 + rnd() * 4, y = H(x, z0); box(2.5, hh, 2.2 + rnd(), rockM, x, y + hh / 2 - 0.5, z0 - 1.6 - rnd() * 0.8, (rnd() - 0.5) * 0.15); }      // the scarp (new: its height here)
+    wallSolid([x0 - 6, z0 - 0.4], [x1 + 6, z0 - 0.4], 0.6);
+    const fan = A('heap')[0], n = 340, g = new THREE.DodecahedronGeometry(1, 0), im = new THREE.InstancedMesh(g, slagM, n), dk = new THREE.InstancedMesh(g, mat(fleck(16, '#1a1816', ['#2a1e16', '#0e0d0c', '#3a2618'], 60, 51, 2, 1)), 60), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), s3 = new THREE.Vector3(), p3 = new THREE.Vector3();
+    const xs = fan.poly.map((p) => p[0]), zs = fan.poly.map((p) => p[1]); let a = 0, d = 0, tries = 0;
+    while ((a < n || d < 60) && tries++ < 6000) { const x = Math.min(...xs) + rnd() * (Math.max(...xs) - Math.min(...xs)), z = Math.min(...zs) + rnd() * (Math.max(...zs) - Math.min(...zs)); if (!inA(fan, x, z)) continue;
+      const near = Math.max(0, 1 - Math.abs(z - z0) / 30), sz = 0.12 + rnd() * 0.35 + near * rnd() * 0.5, dark2 = rnd() < 0.15; e.set(rnd() * 3, rnd() * 3, rnd() * 3); q.setFromEuler(e); s3.set(sz, sz * (0.5 + rnd() * 0.4), sz * (0.7 + rnd() * 0.5)); p3.set(x, H(x, z) + sz * 0.25, z); m4.compose(p3, q, s3);
+      if (dark2 && d < 60) dk.setMatrixAt(d++, m4); else if (a < n) im.setMatrixAt(a++, m4); }
+    im.count = a; dk.count = d; G.add(im); G.add(dk);
+    for (const m of M('loot')) for (let k = 0; k < 6; k++) lump(m.at[0] + (rnd() - 0.5) * 2.4, m.at[1] + (rnd() - 0.5) * 2.4, 0.18 + rnd() * 0.2, mat(fleck(16, '#1a1816', ['#2a1e16', '#0e0d0c', '#3a2618'], 60, 53, 2, 1)));      // the slag-iron that still takes a fire
+    L.spots.fan = [(x0 + x1) / 2, z1 + 10]; }
+
+  if (P === 'site-z1-18') {      // the Warm Shieling: four low walls of dry field stone, no roof, a door gap; a hearth over the vent crack; a bench along the wall
+    const v = M('vent')[0].at, hw = 2.6, hd = 2.1, [dx, dz] = downhill(v[0], v[1]), side = Math.abs(dx) > Math.abs(dz) ? (dx > 0 ? 'e' : 'w') : (dz > 0 ? 's' : 'n');      // a hut at a hut's size inside the drawn box (new: its size), its door on the downhill side, toward the track
+    const c = [[v[0] - hw, v[1] - hd], [v[0] + hw, v[1] - hd], [v[0] + hw, v[1] + hd], [v[0] - hw, v[1] + hd]], sides = { n: [0, 1], e: [1, 2], s: [2, 3], w: [3, 0] };
+    for (const [k, [i, j]] of Object.entries(sides)) { const a = c[i], b = c[j], Lw = Math.hypot(b[0] - a[0], b[1] - a[1]); drywall(a, b, 1.15, 0.6, k === side ? [[Lw / 2 - 0.5, Lw / 2 + 0.5]] : []); }
+    const fy = H(v[0], v[1]); box(0.16, 0.03, 4.0, dark, v[0], fy + 0.01, v[1], 0.5); for (let k = 0; k < 5; k++) lump(v[0] + Math.cos(k * 1.25) * 0.55, v[1] + Math.sin(k * 1.25) * 0.55, 0.16, dryM); disc(v[0], v[1], 0.42, 0x6a6660, 1, 0.02);      // the crack across the floor, the hearth ring over it, old ash
+    const bd = M('bed')[0], bs = bd && Math.abs(bd.at[0] - v[0]) > Math.abs(bd.at[1] - v[1]) ? (bd.at[0] > v[0] ? 'e' : 'w') : (bd && bd.at[1] > v[1] ? 's' : 'n'), bside = bs === side ? (side === 'e' ? 'w' : 'e') : bs;
+    if (bside === 'e' || bside === 'w') box(0.5, 0.42, hd * 2 - 0.8, dryM, v[0] + (bside === 'e' ? hw - 0.6 : -hw + 0.6), fy + 0.21, v[1]); else box(hw * 2 - 0.8, 0.42, 0.5, dryM, v[0], fy + 0.21, v[1] + (bside === 's' ? hd - 0.6 : -hd + 0.6));
+    L.spots.hut = [v[0] + (side === 'e' ? hw + 1.5 : side === 'w' ? -hw - 1.5 : 0), v[1] + (side === 's' ? hd + 1.5 : side === 'n' ? -hd - 1.5 : 0)]; }
+
+  if (P === 'site-z1-25') {      // the Downhill Den: one low chamber scraped into the side of a spoil gully, its single opening facing downhill; a heap at the back, salt-licked
+    const spoilM = mat(fleck(32, '#6e6a62', ['#7c776e', '#5e5a54', '#8a867c', '#524e48'], 240, 55, 3, 2)), gul = A('pit')[0], ch = A('unknown')[0], [cx, cz] = ch.circle, [dx, dz] = downhill(cx, cz), r = 4.2;
+    if (gul) { const xs = gul.poly.map((p) => p[0]), zs = gul.poly.map((p) => p[1]); for (let i = 0, t = 0; i < 46 && t < 900; t++) { const x = Math.min(...xs) + rnd() * (Math.max(...xs) - Math.min(...xs)), z = Math.min(...zs) + rnd() * (Math.max(...zs) - Math.min(...zs)); if (!inA(gul, x, z) || Math.hypot(x - cx, z - cz) < r + 1) continue; lump(x, z, 0.5 + rnd() * 1.4, spoilM, 0.55); i++; } }      // the gully's old spoil
+    const mound = new THREE.Mesh(new THREE.SphereGeometry(r, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), spoilM); mound.scale.set(1, 0.55, 1); mound.position.set(cx - dx * 0.8, H(cx, cz) - 0.2, cz - dz * 0.8); G.add(mound); blockAt(cx - dx * 0.8, cz - dz * 0.8, r - 0.3);
+    const mx = cx - dx * 0.8 + dx * (r - 0.5), mz = cz - dz * 0.8 + dz * (r - 0.5), my = H(mx, mz), ry = Math.atan2(dx, dz);      // the mouth, low and dark, facing downhill
+    box(1.3, 0.85, 1.2, dark, mx, my + 0.4, mz, ry); for (const s of [-1, 1]) lump(mx + Math.cos(ry) * s * 0.85, mz - Math.sin(ry) * s * 0.85, 0.4, spoilM, 0.3); box(1.8, 0.3, 0.6, spoilM, mx, my + 0.95, mz, ry);
+    const lt = M('loot')[0]; if (lt) for (let k = 0; k < 9; k++) { const o = lump(lt.at[0] + (rnd() - 0.5) * 1.8, lt.at[1] + (rnd() - 0.5) * 1.8, 0.2 + rnd() * 0.25, mat(fleck(16, '#8c8a84', ['#d8d6d0', '#a4a29c', '#e8e6e0'], 70, 57 + k, 2, 2))); }      // what the pack carried and could not use, white where it was licked for the salt
+    const b = M('bones')[0]; if (b) bones(b.at[0], b.at[1], 1, 6); L.spots.mouth = [mx + dx * 2.5, mz + dz * 2.5]; }
+
+  if (P === 'site-z1-27') {      // the Dropping Place: nothing built; things set down at the steepest bend and left, under ash: a cradle and a loom frame; Greystair stove plates; a hewer's lamp, numbered
+    const ashD = (x, z, r) => { disc(x, z, r, ashC, 0.55, 0.03); disc(x + 0.3, z - 0.2, r * 0.6, 0x9c9890, 0.45, 0.035); };
+    const h2 = A('heap').find((a) => a.z === 2), h3 = A('heap').find((a) => a.z === 3);
+    if (h2) { const [hx, hz] = h2.circle, y = H(hx, hz); ashD(hx, hz, 2.4);
+      const cr = new THREE.Group(); cr.position.set(hx - 0.6, y, hz + 0.2); cr.rotation.y = 0.5; G.add(cr); const cw = lam(0x8a8478);      // the cradle, on its rockers, grey with ash
+      for (const [w, h, d, x, yy, z] of [[0.9, 0.04, 0.5, 0, 0.16, 0], [0.9, 0.3, 0.04, 0, 0.3, 0.23], [0.9, 0.3, 0.04, 0, 0.3, -0.23], [0.04, 0.34, 0.5, 0.43, 0.32, 0], [0.04, 0.26, 0.5, -0.43, 0.28, 0]]) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), cw); o.position.set(x, yy, z); cr.add(o); }
+      for (const s of [-1, 1]) { const rk = new THREE.Mesh(new THREE.TorusGeometry(0.5, 0.03, 4, 12, 1.2), cw); rk.rotation.set(0, Math.PI / 2, Math.PI + 0.97); rk.position.set(0, 0.6, s * 0.2); cr.add(rk); }
+      const lm = new THREE.Group(); lm.position.set(hx + 0.9, y, hz - 0.3); lm.rotation.set(-0.35, -0.3, 0); G.add(lm);      // the loom frame, leaned against the cradle's side and fallen back
+      for (const [w, h, d, x, yy] of [[0.08, 1.7, 0.08, -0.7, 0.85], [0.08, 1.7, 0.08, 0.7, 0.85], [1.5, 0.08, 0.08, 0, 1.6], [1.5, 0.08, 0.08, 0, 0.35], [1.5, 0.06, 0.06, 0, 1.0]]) { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), cw); o.position.set(x, yy, 0); lm.add(o); }
+      blockAt(hx, hz, 1.2); }
+    if (h3) { const [hx, hz] = h3.circle, y = H(hx, hz); ashD(hx, hz, 2.2); for (let k = 0; k < 6; k++) { const p = box(0.62, 0.03, 0.48, iron, hx + (rnd() - 0.5) * 2, y + 0.04 + k * 0.005, hz + (rnd() - 0.5) * 1.6, rnd() * 3); p.rotation.z = (rnd() - 0.5) * 0.12; } ashD(hx + 0.4, hz + 0.3, 1.2); }      // the stove plates, flat shapes half under the ash
+    const lp = M('light')[0]; if (lp) { const [lx, lz] = lp.at, y = H(lx, lz); ashD(lx, lz, 0.9); const lb = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.2, 8), iron); lb.position.set(lx, y + 0.12, lz); lb.rotation.z = 1.3; G.add(lb); box(0.06, 0.04, 0.005, lam(0xa88a48), lx + 0.02, y + 0.12, lz + 0.1); }      // the hewer's lamp on its side, its number tag (new: brass)
+    for (const m of M('loot').filter((q) => !h2 || Math.hypot(q.at[0] - h2.circle[0], q.at[1] - h2.circle[1]) > 3)) { const [lx, lz] = m.at, y = H(lx, lz); ashD(lx, lz, 1.4); box(0.5, 0.36, 0.4, clothM, lx, y + 0.18, lz, 0.3); box(0.4, 0.3, 0.4, woodM, lx + 0.7, y + 0.15, lz - 0.3, 0.8); }      // more set down: a bundle, a box (new: what)
+    L.spots.bend = h2 ? [h2.circle[0] + 3, h2.circle[1] + 2] : [0, 0]; }
+
+  if (P === 'site-z1-28') {      // the Ponies' Shelf: a level ledge cut into the hill with rock behind it, iron rings leaded into the rock, pony bones under two of them, a carrier's horn on a nail
+    const d = A('deck')[0], [[x0, z0], [x1, z1]] = d.rect, back = z0 - 0.9;
+    for (let x = x0 - 2; x < x1 + 2; x += 2) { const y = H(x, z0 + 0.5), hh = 3.4 + rnd() * 0.8; box(2.05, hh, 1.6, rockM, x + 1, y + hh / 2 - 0.2, back - 0.8); for (let k = 0; k < 3; k++) box(2.05, 0.03, 0.02, lam(0x46423e), x + 1, y + 0.6 + k * 0.9 + rnd() * 0.3, back + 0.01); }      // the cut back wall, its tool lines (new: its height)
+    wallSolid([x0 - 2, back + 0.2], [x1 + 2, back + 0.2], 0.4);
+    for (const m of M('pillar')) { const [px] = m.at, y = H(px, z0 + 0.5); box(0.16, 0.16, 0.02, lam(0x7a7c80), px, y + 1.05, back + 0.02); const ring = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.022, 5, 12), rust); ring.position.set(px, y + 0.95, back + 0.07); G.add(ring); }
+    for (const m of M('bones')) bones(m.at[0], m.at[1], 1.8, 12);
+    const hn = M('loot')[0]; if (hn) { const hx = hn.at[0], y = H(hx, z0 + 0.5); box(0.03, 0.03, 0.1, iron, hx, y + 1.6, back + 0.05); const horn = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.55, 8), lam(0xb8a888)); horn.position.set(hx + 0.06, y + 1.3, back + 0.1); horn.rotation.z = 2.6; G.add(horn); box(0.01, 0.3, 0.01, lam(0x3a2e22), hx, y + 1.47, back + 0.09); }
+    L.spots.shelf = [(x0 + x1) / 2, (z0 + z1) / 2]; }
+
+  if (P === 'site-z1-39') {      // Wilmot's Fold: a dry-stone ring with one gate, on the high ground; the gatepost cut with notches (a count of days in S.17)
+    const w = L.walls[0], gp = M('pillar')[0], gate = gp ? [{ at: gp.at, w: 2.2 }] : [];      // (new: the gate's width)
+    for (let i = 1; i < w.pts.length; i++) drywall(w.pts[i - 1], w.pts[i], 1.3, 0.7, gapsOn(w.pts[i - 1], w.pts[i], gate, 2.5).map(([p, q]) => [p, q]));
+    if (gp) { const [px, pz] = gp.at, y = H(px, pz), c = L.areas[0].circle, ry = Math.atan2(px - c[0], pz - c[1]); box(0.42, 1.7, 0.38, dryM, px, y + 0.85, pz, ry);
+      for (let k = 0; k < 30; k++) box(0.012, 0.03, 0.12, dark, px + Math.sin(ry) * 0.215 + Math.cos(ry) * ((k % 6) - 2.5) * 0.06, y + 0.5 + Math.floor(k / 6) * 0.2, pz + Math.cos(ry) * 0.215 - Math.sin(ry) * ((k % 6) - 2.5) * 0.06, ry + Math.PI / 2);      // the notches (new: how many are drawn; the sheet gives no count)
+      blockAt(px, pz, 0.3); L.spots.gate = [px + Math.sin(ry) * 2.5, pz + Math.cos(ry) * 2.5]; } }
+}
 function buildUpLand(L, zoneData) {
   const [ox, oz] = L.at, G = new THREE.Group(); G.position.set(ox, 0, oz); root.add(G); L.group = G; L.roofs = [];
   const rnd = makeRng(L.plan.length * 7907 + 29), H = (lx, lz) => height(ox + lx, oz + lz);
@@ -1224,6 +1340,7 @@ function buildUpLand(L, zoneData) {
       const rc = document.createElement('canvas'); rc.width = rc.height = 128; { const c = rc.getContext('2d'); c.fillStyle = '#b8b4ac'; c.fillRect(0, 0, 128, 128); let q = 7; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 900; i++) { const v = 150 + (r() * 70 | 0); c.fillStyle = `rgb(${v},${v - 2},${v - 6})`; c.fillRect(r() * 128, r() * 128, 1 + r() * 3, 1 + r() * 2); } c.strokeStyle = 'rgba(60,58,54,0.5)'; for (let i = 0; i < 7; i++) { c.beginPath(); let x = r() * 128, y = r() * 128; c.moveTo(x, y); for (let k = 0; k < 5; k++) { x += (r() - 0.5) * 30; y += r() * 20; c.lineTo(x, y); } c.stroke(); } }
       const m = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(rc), vertexColors: true })); m.position.set(ox, 0, oz); root.add(m); }
     S.floor = [30, 47]; S.track = S.gate; }
+  if (/^site-z1-/.test(P)) buildZ1Site(L, { box, drywall, blockAt, wallSolid, gapsOn, smokeAt, H, mat, rnd, G, dryM, woodM, dark, iron, turfM, boneM });
   if (P === 'hollowmere-dam') buildDam(L, { box, house, drywall, blockAt, roofOver, ashM, woodM, slateM, dark, iron });
   if (P === 'spiral-fold') {      // one wall wound inward fourteen times over a hillside, a ring to a generation; the inner rings mossed and sunken, the outer sharp
     const w = L.walls[0], room = L.areas.find((a) => a.z === 4), c = mid(room), far = Math.max(...w.pts.map((q) => Math.hypot(q[0] - c[0], q[1] - c[1])));
