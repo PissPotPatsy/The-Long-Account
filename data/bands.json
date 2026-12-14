@@ -1,0 +1,397 @@
+[
+ {
+  "n": 1,
+  "name": "The Charter's Heirs",
+  "zones": [
+   "z1"
+  ],
+  "where": "the highland edge",
+  "members": [
+   {
+    "name": "Josiah Clegg",
+    "text": "called the Charterman, about fifty: narrow, grey, with a clerk's stoop he got from his mother's ledger and a hewer's hands he got from nobody, since he has never been below. Speaks in clauses."
+   },
+   {
+    "name": "Hester Gowt",
+    "text": "his weigher, about thirty: broad, patient, missing two fingers of the left hand to a winding chain. She has been below. She is the one the others follow when it comes to blows."
+   }
+  ],
+  "who": "Hewers' grandchildren who say the Deep Charter gave the Lodge a share of everything carried up past the Charter Stones, and that the share is now theirs. They cannot produce the Charter. Nobody who could contradict them is left on the edge.",
+  "look": "Short coats cut from pit canvas, blacked with slag dust and waxed. Each wears one of the old brass lamp checks on a thong, a hewer's number worn as a badge of descent. They carry pit bars and ore hammers.",
+  "strength": "About fourteen, with two ponies.",
+  "how": "They stand at the fallen fourth post, where the line is easiest to cross, and weigh what a company carries on a steelyard. They take a ninth. They take it politely the first time.",
+  "temperament": "Legal-minded and proud. They believe they are collecting a debt and are offended to be called robbers.",
+  "wants": "To be paid, and to be believed. A written copy of the Charter would end the band or crown it.",
+  "parley": "They can be paid, argued with on points of law, or shown a truer claim. They will not chase a company into the heaps where the pleatbacks graze.",
+  "weak": "None of them can read the old chancery hand.",
+  "unknown": "What the Charter says about the line.",
+  "rules": "Guards led by a bandit captain."
+ },
+ {
+  "n": 2,
+  "name": "The Dumb Company",
+  "zones": [
+   "z2"
+  ],
+  "where": "the Bell Road",
+  "members": [
+   {
+    "name": "Sim Garlick",
+    "text": "about forty: a bell-hanger's son with a neck like a bollard, soft-spoken to the point of whispering. He keeps the tongue of every bell he has cut, and cannot say why."
+   },
+   {
+    "name": "Old Peg Truss",
+    "text": "about sixty: their wedge-setter, deaf in truth, small and bent, who reads lips and the tremble of a beam."
+   }
+  ],
+  "who": "Bronze-strippers. They climb the carrying towers, cut the bells down, break them with wedges and sell the metal by weight at Wexhaven to whoever sails.",
+  "look": "Ears stopped with wax and tow, heads wound in sacking like the wrapped bells of Hob's Height, which is where they learned it. Leather aprons, bell-hangers' tackle, a sledge on runners for the metal.",
+  "strength": "About nine.",
+  "how": "They never ring anything and never shout: they work by touch and tug of rope. A tower they have been in has a clean beam and a floor of bronze filings.",
+  "temperament": "Workmanlike, superstitious, frightened of sound. They will run from a bell rung on purpose.",
+  "wants": "Metal, and to be out of the tower before dark.",
+  "parley": "They trade. They will not be talked out of a bell they have already slung.",
+  "weak": "The clapperhang. They have lost three men to bells they thought were empty, and will pay a company to ring a tower first.",
+  "unknown": "Whether a carrying bell broken for metal still carries when it is cast again.",
+  "rules": "Commoners with tools, led by a thug."
+ },
+ {
+  "n": 3,
+  "name": "The Crooked Line",
+  "zones": [
+   "z4"
+  ],
+  "where": "the Blackfen",
+  "members": [
+   {
+    "name": "Nan Curlew",
+    "text": "about forty-five: tall, hollow-cheeked, a stake-hand's daughter who was never taken on. She can find every true stake in the fen and hates each one."
+   },
+   {
+    "name": "Lob Ferriter",
+    "text": "about twenty-five: her puntsman, wide and slow, who has begun putting stakes back when she is not looking."
+   }
+  ],
+  "who": "Stake-shifters. They pull the new stakes that mark a dry way and set them again a rod to one side, so that a loaded cart goes into the mere, and they salvage it at leisure.",
+  "look": "Peat-brown from boot to hood. They pole flat black punts with no rowlocks, and go barefoot on the boards so as not to be heard. Each carries a stake-maul with the head muffled in eelskin.",
+  "strength": "About eleven, in four punts.",
+  "how": "By night, a week before the carriers are due. They do not kill. The fen does it, and they come after.",
+  "temperament": "Cold, careful, without malice. They think of it as fishing.",
+  "wants": "Cart iron, harness, salt, grain.",
+  "parley": "They deny everything and sell a guide. The guide is honest: a company that pays is led true.",
+  "weak": "They leave the old stakes alone. They say an old stake moved is found back in its hole by morning. Nobody else has reported this.",
+  "unknown": "Whether that is true, and what it would mean for Staking if it is.",
+  "rules": "Scouts, with a spy at their head."
+ },
+ {
+  "n": 4,
+  "name": "The Unhired",
+  "zones": [
+   "z5"
+  ],
+  "where": "the Salt Trace and the Downs",
+  "members": [
+   {
+    "name": "Bram Otley",
+    "text": "about thirty-five: long-jawed, clean-shaven with a knife every morning, a serjeant in all but the paying. He writes the tally sticks himself."
+   },
+   {
+    "name": "Cass Dunnock",
+    "text": "about twenty: the youngest, quick and angry, who wants to take a hold rather than serve one."
+   }
+  ],
+  "who": "Wintermen turned off at the thaw by holds that could not feed them through a summer, who kept their bills and took a mile of the Trace for themselves.",
+  "look": "Quilted jacks stuffed with chaff, a strip of the last hold's colours still sewn on the shoulder with the stitches picked half out. Bills, flails, a few crossbows. Thin, and tidy about it.",
+  "strength": "About sixteen.",
+  "how": "A hurdle across the Trace and a toll in rye. They take the same toll a hold takes, to the handful, and give a tally stick for it that no hold honours.",
+  "temperament": "Soldierly, ashamed, short of temper when called thieves.",
+  "wants": "To be hired. Any hold that took them on would have them back inside the wall by night.",
+  "parley": "They can be paid, fed, or offered work. They will fight a hold's wintermen on sight.",
+  "weak": "They will not burn a granary, whatever it costs them.",
+  "unknown": "Which hold will be the first to need them more than it fears them.",
+  "rules": "Guards, with a veteran leading."
+ },
+ {
+  "n": 5,
+  "name": "The Quay Children",
+  "zones": [
+   "z6"
+  ],
+  "where": "Wexhaven",
+  "members": [
+   {
+    "name": "Siskin",
+    "text": "about fourteen: no other name. Narrow, burned brown by salt wind, with a voice that carries across water. She decides."
+   },
+   {
+    "name": "Pip Stave",
+    "text": "about eleven: the best swimmer, who keeps a tame ribfish shoal fed under one hull so that the band can tell when a conger has moved in."
+   }
+  ],
+  "who": "Orphans of the customs vaults, eight to fifteen years old, who cut the reavers' mooring lines, rob their boats and sink what they cannot carry.",
+  "look": "Sealskin scraps and sailcloth, hair cropped against lice, feet black with harbour tar. Each has a fid or a marlinspike on a lanyard. They swim like the seals they dodge.",
+  "strength": "About twenty. The number is never the same two weeks running.",
+  "how": "Under the black waterfront at slack tide, through the drowned hulls. They know which hulls the hull-seals hold and lead pursuers onto those decks.",
+  "temperament": "Fierce, funny, loyal to each other and to nobody else. They do not trust anyone tall.",
+  "wants": "Food, and the reavers gone.",
+  "parley": "A company that feeds them is shown the harbour's chains for nothing, where the reavers sell a chart. A company that sails with reavers is robbed.",
+  "weak": "They are children.",
+  "unknown": "Who taught them the harbour. They say the old marshal's ghost, and laugh.",
+  "rules": "Commoners in number. They are not there to be fought."
+ },
+ {
+  "n": 6,
+  "name": "The Sledge-men",
+  "zones": [
+   "z7",
+   "z14"
+  ],
+  "where": "the Cold Edge and the Hoar",
+  "members": [
+   {
+    "name": "Jed Ketteridge",
+    "text": "about fifty: frost-scarred across both cheeks, cheerful, a carrier of the upper Bell Road who says he is only saving what would rot."
+   },
+   {
+    "name": "Ansel Froude",
+    "text": "about thirty: his sledge-master, silent, who has started leaving a block of salt at each camp they strip."
+   }
+  ],
+  "who": "Carriers who once traded salt for skins with the ice-walkers and now take the skins without the salt. They strip the bone-camps of hide, sinew and antler.",
+  "look": "Southern wool under northern hides worn wrong side out. Antler toggles they did not carve. Their sledges are slag-iron runners under birch frames, and each carries a firepot of pleatback cinders packed in ash.",
+  "strength": "About eight men and two sledges.",
+  "how": "In the dark of the year, when the Hoarfolk hunters are at the shore. They take from the dead herds first. Lately they have taken from the tents.",
+  "temperament": "Hard, hurried, uneasy. They do not look at the bones.",
+  "wants": "Hides for the holds and antler for the Compact, before the bears come down.",
+  "parley": "They hire guards. They will leave a company alone that leaves them alone.",
+  "weak": "The hoar-bear follows a loaded sledge. They know it, and load anyway.",
+  "unknown": "What the Hoarfolk do about them. Two sledges did not come back last winter and were found set upright in the snow, loaded, with nothing taken.",
+  "rules": "Scouts, with a veteran."
+ },
+ {
+  "n": 7,
+  "name": "The Quiet Hands",
+  "zones": [
+   "z8a"
+  ],
+  "where": "Port Sable",
+  "members": [
+   {
+    "name": "Marta Lowick",
+    "text": "about forty, signed as Two Taps: a kiln-woman, thick-armed, with lime burns up both forearms like pale lace. She has never been heard to raise her voice, because she does not use it."
+   },
+   {
+    "name": "Jem Carraway",
+    "text": "about sixty, called Deaf Jem: an old Greystair hewer who came south in the Chain Years and teaches the hand to the children."
+   }
+  ],
+  "who": "Greys of the Limewalks who rob the lime road and the pan road, and carry what they take out under the dead in the dead-carts, which no quay officer stops.",
+  "look": "Lime-burners' smocks bleached stiff, cloths over the mouth, hands white to the wrist. On a job nobody speaks: every order is given in hewers' hand, and in the dark it is given by touch on the next one's sleeve.",
+  "strength": "About twelve on a job. Half the Limewalks will lie for them.",
+  "how": "Silently. A carter robbed by them reports that nobody said a word, and that he was given back his boots.",
+  "temperament": "Disciplined, bitter, careful of their own. They keep the Keeping's days.",
+  "wants": "Pay chests and food. Some of what they take is ash-paper. What they want with Orlen's dead receipts they do not sign to outsiders.",
+  "parley": "Only in hewers' hand. A company with a hewer in it is treated as kin until it proves otherwise.",
+  "weak": "They will not rob a dead-cart that is truly carrying the dead.",
+  "unknown": "Where the ash-paper goes.",
+  "rules": "Thugs, with a spy leading."
+ },
+ {
+  "n": 8,
+  "name": "The Gleaners",
+  "zones": [
+   "z8b"
+  ],
+  "where": "Vauclere",
+  "members": [
+   {
+    "name": "Jehan Tasse",
+    "text": "about fifty-five: a master presser, bow-legged, with a singer's chest and hands like roots. He blesses each field before the line goes in."
+   },
+   {
+    "name": "Perrine Aubrac",
+    "text": "about thirty: keeps the count of who has eaten, in knots on a vine-tie, and is harder than he is."
+   }
+  ],
+  "who": "Vineyard hands and pressers with no vintage to press, who go through an estate in a night in a Hunger and leave the walls standing. They set aside a tenth of what they take and leave it at the Hunger Field.",
+  "look": "Pressers' wooden clogs, legs stained to the knee with a purple no washing shifts, sacks sewn into their smocks front and back. They carry pruning hooks on poles.",
+  "strength": "About thirty in a Hunger, six between.",
+  "how": "In a line across a field, as they used to pick, at a walk. They take food and seed. They do not take the estate's silver, and they despise those who do.",
+  "temperament": "Orderly, grim, devout in the Vauclere way. They sing while they work, quietly.",
+  "wants": "To eat until the next vintage, if there is one.",
+  "parley": "They can be joined, fed or stood aside for. An estate that opens its gate to them loses a tenth and no more.",
+  "weak": "They will not enter a house with a newborn in it.",
+  "unknown": "Who collects the tenth from the Hunger Field. It is always gone by morning.",
+  "rules": "Commoners in number, with a priest's steadiness in the man who leads them and no spells."
+ },
+ {
+  "n": 9,
+  "name": "The Low Water men",
+  "zones": [
+   "z8c"
+  ],
+  "where": "Sephar",
+  "members": [
+   {
+    "name": "Dehem",
+    "text": "about forty: heavy, slow-blinking, holder of the Third Sluice, who has had himself carried in a chair since his gate first turned a profit."
+   },
+   {
+    "name": "Sorru",
+    "text": "about twenty: his key-bearer, quick, hungry, who opens the gate at night for the poorest fields and marks nothing on the clay."
+   }
+  ],
+  "who": "Sluice-wardens the temples stopped paying, who kept the keys. They hold the gates of the low canals and sell the water by the hour.",
+  "look": "Bare to the waist and greased against the stinkwing, mud to the thigh, a bronze sluice-key the length of a forearm slung on the back. They mark the hours they have sold in wet clay on the gate.",
+  "strength": "About ten to a gate, on four gates.",
+  "how": "A field that does not pay goes dry. A boat that does not pay sits on the mud where the ditch-monitors come.",
+  "temperament": "Lazy, greedy, unafraid of priests. They are afraid of the flood coming back, since it would end them.",
+  "wants": "Grain, oil and deference.",
+  "parley": "Everything is for sale, including each other.",
+  "weak": "The canal-whisker lies under the water-steps where they sit to count.",
+  "unknown": "Whether the temples stopped paying them or were stopped.",
+  "rules": "Bandits with a noble's manners at the top."
+ },
+ {
+  "n": 10,
+  "name": "The Proctors",
+  "zones": [
+   "z8d"
+  ],
+  "where": "Halsing",
+  "members": [
+   {
+    "name": "Proctor Aldis Wenn",
+    "text": "about forty-five: spare, fair, precise, with a ledger hand and a habit of finishing other people's sentences correctly."
+   },
+   {
+    "name": "Kasper Ruhl",
+    "text": "about thirty: his rod-bearer, a hewer's son who took the Company's coat to clear a bond, and eats alone."
+   }
+  ],
+  "who": "The Deeps Company's sworn men, who hunt the Low Lodge. The Lodge is unlawful, and they carry the Company's warrant. Whether the steward approves of how they use it is not recorded.",
+  "look": "Grey broadcloth with salt worked white into every seam, a tally-rod of notched ash as a staff of office, iron-shod and used as a club. Clean hands. They are the only people in the valley who are never dusty.",
+  "strength": "About twenty.",
+  "how": "In pairs, by day, asking who was absent from a shift. At night they watch the roads to the Lodge Stones and count lanterns.",
+  "temperament": "Correct, incurious, patient. They do not hate the hewers. They audit them.",
+  "wants": "Names.",
+  "parley": "They can be lied to, bribed with Company paper, or given a name. Giving one has a price the giver learns later.",
+  "weak": "They will not go down the First Adit, and nobody has asked them why.",
+  "unknown": "How many of them are on the Lodge's roll.",
+  "rules": "Guards, with a spy leading."
+ },
+ {
+  "n": 11,
+  "name": "The False Cradle",
+  "zones": [
+   "z9"
+  ],
+  "where": "the Wrack Shore",
+  "members": [
+   {
+    "name": "Dorcas Scobie",
+    "text": "about seventy: the grandmother, small, weather-black, who decides which nights. She has the only wind-knot in the cove and has never untied it."
+   },
+   {
+    "name": "Davy Scobie",
+    "text": "about twenty-five: her grandson, big, gentle with children, who lights the fire."
+   }
+  ],
+  "who": "One wrecker family, the Scobies, who light a fire in a cradle of their own on a headland that never had one, a mile short of the true chain, so that a boat steering by the fires turns onto the reef.",
+  "look": "Oiled sealskin smocks, hair tarred back, cork floats sewn into the hems. Long boathooks. The women wear ship's brass as jewellery and can name the ship each piece came from.",
+  "strength": "About seventeen, of four generations.",
+  "how": "Only on a thick night, and only when a thaw boat is due. They take the cargo and bury the dead properly, under a borrowed name.",
+  "temperament": "Close, hospitable to a walker, pitiless to a hull. They say they only salvage.",
+  "wants": "To be left their cove.",
+  "parley": "A company on foot is fed and lied to. A company that has seen the false fire is not let leave by the cliff path.",
+  "weak": "The other coves know, and are waiting for a reason.",
+  "unknown": "What they do with the people they take alive off the bond-boats.",
+  "rules": "Bandits. The grandmother is a commoner with one bought wind-knot and no craft of her own."
+ },
+ {
+  "n": 12,
+  "name": "The Oil-men",
+  "zones": [
+   "z9",
+   "z8m"
+  ],
+  "where": "the Wrack Shore and the Skerries",
+  "members": [
+   {
+    "name": "Hroald Skeld",
+    "text": "about fifty: a Skerry boat-owner's younger brother, bald, tallow-pale, a slow talker who has never broken his word and never forgiven anyone who has."
+   },
+   {
+    "name": "Inga",
+    "text": "about thirty-five, called Twice-Bonded: an Orlen woman from the fen who served one bond, signed a second, and walked off it. She catches others so that nobody looks for her."
+   }
+  ],
+  "who": "Bond-catchers. When a bond-worker runs from the Skerries, or signs and does not come to the boat, the boat-owners pay these men in oil to bring them.",
+  "look": "Whale-oiled leather that shines in any light, a coil of tarred line over the shoulder, a bone toggle for every bond brought back, sewn in rows down the coat front like a second set of buttons.",
+  "strength": "About seven, with one six-oared boat.",
+  "how": "They wait at the coves in the thaw and walk the shore between. They do not hurt what they are paid to deliver.",
+  "temperament": "Unhurried, fair by their own lights, deaf to a hard story.",
+  "wants": "Oil, and the bond honoured. A bond bought out in front of them ends the matter.",
+  "parley": "They can be paid the bond's worth, shown a quittance, or fought. They do not take a bribe to look away, and say so with some pride.",
+  "weak": "One of them is running from a bond of her own.",
+  "unknown": "What the Boat-Thing would rule if a catcher's own bond were put before it.",
+  "rules": "Scouts, with a veteran."
+ },
+ {
+  "n": 13,
+  "name": "The Dodgers",
+  "zones": [
+   "z12"
+  ],
+  "where": "the Marrow Passes",
+  "members": [
+   {
+    "name": "Hal Renshaw",
+    "text": "about sixty: lean, one-eyed from a rope's end, with a carter's whistle through a gap in his teeth. He remembers the passes when they were crowded."
+   },
+   {
+    "name": "Mag Tolliver",
+    "text": "about fifty-five: their muleteer, broad, frostbitten short of three toes, who talks to the mules and is curt with everyone else."
+   }
+  ],
+  "who": "The last of the toll-dodgers, who ran loads round the Lower Gate when there was a toll to dodge, and who now rob the few who still cross.",
+  "look": "Carters' frieze coats with the nap worn off, ice-creepers of slag-iron strapped to their boots, faces blacked with soot against snow glare. They lead sure-footed mules with rag-muffled hooves.",
+  "strength": "About nine, and six mules.",
+  "how": "From above, at the narrow places, with a rolled stone first. They know every hole the ork packs do not.",
+  "temperament": "Wry, worn out, older than a band should be. Nobody new has joined in ten years.",
+  "wants": "One good load and a way out of the Marrow, which they have wanted for ten years.",
+  "parley": "They guide for a third of the load. They know which carter built which stone man.",
+  "weak": "They will not go among the Stone Men, any more than the orks will.",
+  "unknown": "Who crossed with a cart in S.29. The Moot of Posts denies anyone did. The Dodgers were paid to see nothing, and say so.",
+  "rules": "Bandits, with a scout's eye in both leaders."
+ },
+ {
+  "n": 14,
+  "name": "The Debt's Hands",
+  "zones": [
+   "z5",
+   "z6"
+  ],
+  "where": "the Downs and Wexhaven's country",
+  "members": [
+   {
+    "name": "Collector Ishar",
+    "text": "about fifty: tall, stooped, a register-priest with a scholar's cough who can light tinder with kindle and has not done so since the Downs, where he saw what the warmth cost him."
+   },
+   {
+    "name": "Tamesh",
+    "text": "about twenty-five, called the Glass-Bearer: he carries a smoked glass in a padded case and takes a sighting of noon on every clear day. He will not say which temple's glass it is."
+   }
+  ],
+  "who": "A company of Sephar's Collectors of the Debt, sent north in L.28, who did not go home. They collect light: lamps, lanterns, lenses, mirrors, window glass, oil. They are not the Embassy of Lamps, and say they have not seen it.",
+  "look": "Whitewashed linen gone grey, wound close from ankle to crown against a cold they were never told of, with only the eyes showing behind slits of smoked glass. Each carries a pole hung with the lamps taken so far, none of them lit. At night they travel dark.",
+  "strength": "About six. They were twenty.",
+  "how": "They come to a door at dusk, state the Debt in careful, bad Orlen, and ask for the house's light. Refused, they take it. They leave the fire.",
+  "temperament": "Courteous, exhausted, certain. They pity the north.",
+  "wants": "To carry enough light south that the sun is repaid. They know how that sounds.",
+  "parley": "They can be argued with. They keep a count, and a company that can show them the count is foolish will be listened to in silence and thanked.",
+  "weak": "A torch. A company with no lantern is no use to them, and a company without one in this country is in more danger from the dark than from them.",
+  "unknown": "Which temple's glass the Glass-Bearer carries.",
+  "rules": "Acolytes with no spells, and a priest whose one small craft is kindle."
+ }
+]

@@ -41,7 +41,8 @@
   "63": "Steam from a crack with no smell of sulphur. A hundred adders in one ball; do not put a hand in a warm hole.",
   "64": "A hollow with no birdsong and bones lying whole. Hold a taper at knee height before you go down, and keep to the high side.",
   "65": "A clacking in the fog above the road. The rams charge from uphill on the blind-horn side: stand with the wall beside you, not behind.",
-  "66": "Shattered bone on the flat rock, and a stove tile among it. A pair is up; climb under the overhang or in twos."
+  "66": "Shattered bone on the flat rock, and a stove tile among it. A pair is up; climb under the overhang or in twos.",
+  "67": "People, not beasts: the Charter's Heirs. Hewers' grandchildren who say the Deep Charter gave the Lodge a share of everything carried up past the Charter Stones, and that the share is now theirs. They cannot produce the Charter. Nobody who could contradict them is left on the edge. They can be paid, argued with on points of law, or shown a truer claim. They will not chase a company into the heaps where the pleatbacks graze. Weak point: None of them can read the old chancery hand."
  },
  "z2": {
   "1": "Coldbarrow's south road, coming down out of the highland edge (Z1). Nobody. Arriving here books the upper road's two days on the Chart.",
@@ -86,7 +87,8 @@
   "76": "The bell thuds like a struck sack and there are bat wings on the belfry floor. Ring from the foot of the tower with a long rope.",
   "77": "A fire that burns blue and gives no heat. Hang a pot-hook chain in the flue, or throw salt on the fire, and sit up with it.",
   "78": "Sheep graze right up to it. The grass below its slits lies flat when it breathes.",
-  "79": "Thirty or so, the fleece hanging in slabs. The Spiral Fold's shepherd calls them the unpaid."
+  "79": "Thirty or so, the fleece hanging in slabs. The Spiral Fold's shepherd calls them the unpaid.",
+  "80": "People, not beasts: the Dumb Company. Bronze-strippers. They climb the carrying towers, cut the bells down, break them with wedges and sell the metal by weight at Wexhaven to whoever sails. They trade. They will not be talked out of a bell they have already slung. Weak point: The clapperhang. They have lost three men to bells they thought were empty, and will pay a company to ring a tower first."
  },
  "z3": {
   "1": "The foot of the Bell Road, where it comes down onto the Watchhouse's ground (from Z2). Nobody. It is the door's first sight of anyone coming from the north.",
@@ -155,7 +157,9 @@
   "41": "A round dew-pond lined with puddled chalk and a seat cut with the words: SHUT THE GATE.",
   "43": "A grange wagon overturned on a staddle stone it was carrying.",
   "45": "A flock on the skyline above the Horse. Shorn, one is a year's felt, if you can hold it.",
-  "46": "One of the old hollows has no hares near it. Test the air before you go down."
+  "46": "One of the old hollows has no hares near it. Test the air before you go down.",
+  "47": "People, not beasts: the Unhired. Wintermen turned off at the thaw by holds that could not feed them through a summer, who kept their bills and took a mile of the Trace for themselves. They can be paid, fed, or offered work. They will fight a hold's wintermen on sight. Weak point: They will not burn a granary, whatever it costs them.",
+  "48": "People, not beasts: the Debt's Hands. A company of Sephar's Collectors of the Debt, sent north in L.28, who did not go home. They collect light: lamps, lanterns, lenses, mirrors, window glass, oil. They are not the Embassy of Lamps, and say they have not seen it. They can be argued with. They keep a count, and a company that can show them the count is foolish will be listened to in silence and thanked. Weak point: A torch. A company with no lantern is no use to them, and a company without one in this country is in more danger from the dark than from them."
  },
  "z4": {
   "1": "Where the Corpseway comes in from the Watchhouse country. Nobody. It is the road west with the dead: twenty-two bench pairs to Saint Orra's Steps (atlas).",
@@ -206,7 +210,8 @@
   "75": "It hangs under the sluice board and takes what breaks the surface. A gaff and a second person land one.",
   "76": "A herd Dunmere claims and nobody can get near. In the rut the bulls hold the bank against anything.",
   "77": "The bell rope swings with no wind. Nobody at Crake Ford has rung it this winter.",
-  "78": "It moves from stack to stack over the roofs in the dark. Dunmere calls it the quiet guest."
+  "78": "It moves from stack to stack over the roofs in the dark. Dunmere calls it the quiet guest.",
+  "79": "People, not beasts: the Crooked Line. Stake-shifters. They pull the new stakes that mark a dry way and set them again a rod to one side, so that a loaded cart goes into the mere, and they salvage it at leisure. They deny everything and sell a guide. The guide is honest: a company that pays is led true. Weak point: They leave the old stakes alone. They say an old stake moved is found back in its hole by morning. Nobody else has reported this."
  },
  "z4b": {
   "1": "Where the quarry branch comes in from Rook's Stair. Nobody. A one-day Chart leg (C3) joins the basin to the Bell Road.",
@@ -269,7 +274,9 @@
   "43": "A reaver caught by the lintel he was prising. His stove-hook is still in the wall.",
   "45": "The drowned hulls' masts stand in the inlet below like a burned wood.",
   "47": "A cough from a dark hold, and decks polished by bellies. Crossing hull to hull at low water is crossing bulls. They fear fire.",
-  "48": "One lived-in house among the gutted ones, and one chimney that draws badly on a still night."
+  "48": "One lived-in house among the gutted ones, and one chimney that draws badly on a still night.",
+  "49": "People, not beasts: the Quay Children. Orphans of the customs vaults, eight to fifteen years old, who cut the reavers' mooring lines, rob their boats and sink what they cannot carry. A company that feeds them is shown the harbour's chains for nothing, where the reavers sell a chart. A company that sails with reavers is robbed. Weak point: They are children.",
+  "50": "People, not beasts: the Debt's Hands. A company of Sephar's Collectors of the Debt, sent north in L.28, who did not go home. They collect light: lamps, lanterns, lenses, mirrors, window glass, oil. They are not the Embassy of Lamps, and say they have not seen it. They can be argued with. They keep a count, and a company that can show them the count is foolish will be listened to in silence and thanked. Weak point: A torch. A company with no lantern is no use to them, and a company without one in this country is in more danger from the dark than from them."
  },
  "z7": {
   "2": "Shaft mouths below the foundry at Hob's Height. Goblins, which came up beside the walled galleries, not through them (atlas).",
@@ -323,7 +330,8 @@
   "76": "A cairn head high with a pole in it and a rag on the pole.",
   "78": "A row of banked fires walking the heaps at night. Goblins follow them for the warmth.",
   "79": "It prefers a bell that still carries, and the Spire has several.",
-  "80": "They drop bone on the landings, and stones on anything holding on."
+  "80": "They drop bone on the landings, and stones on anything holding on.",
+  "81": "People, not beasts: the Sledge-men. Carriers who once traded salt for skins with the ice-walkers and now take the skins without the salt. They strip the bone-camps of hide, sinew and antler. They hire guards. They will leave a company alone that leaves them alone. Weak point: The hoar-bear follows a loaded sledge. They know it, and load anyway."
  },
  "z8a": {
   "1": "Where the sea leg from Wexhaven (S1) ends. Nobody. Any northern hull lies forty days at the Rocks before the chain comes down for it (atlas).",
@@ -351,7 +359,8 @@
   "36": "From the inland hills the counting-houses on the crown show white over the landward wall, and the Limewalks smoke below them.",
   "38": "A hut of lime-washed wattle with a hand-sign cut on its door post in hewers' hand.",
   "40": "A squared stone cut with a quay's mark and the Compact's count of years.",
-  "42": "They lie along the sealed hulks as if the ships were rocks. Where the seals have gone, look for the bear."
+  "42": "They lie along the sealed hulks as if the ships were rocks. Where the seals have gone, look for the bear.",
+  "43": "People, not beasts: the Quiet Hands. Greys of the Limewalks who rob the lime road and the pan road, and carry what they take out under the dead in the dead-carts, which no quay officer stops. Only in hewers' hand. A company with a hewer in it is treated as kin until it proves otherwise. Weak point: They will not rob a dead-cart that is truly carrying the dead."
  },
  "z8b": {
   "1": "Where the river road comes in from Wendlemouth (S2). Nobody.",
@@ -371,7 +380,8 @@
   "25": "A heap of old vine prunings by a hut. Inside: a pruning hook, a flask, a tinderbox.",
   "27": "The tall half-timbered hall of a cloth town shows over the next ridge.",
   "29": "A grain cart on its side with every sack slit and emptied. The Hungers are numbered, and this is not one of them yet.",
-  "31": "A stone bench under a dead vine arbour, cut with four lines in praise of a year's wine."
+  "31": "A stone bench under a dead vine arbour, cut with four lines in praise of a year's wine.",
+  "33": "People, not beasts: the Gleaners. Vineyard hands and pressers with no vintage to press, who go through an estate in a night in a Hunger and leave the walls standing. They set aside a tenth of what they take and leave it at the Hunger Field. They can be joined, fed or stood aside for. An estate that opens its gate to them loses a tenth and no more. Weak point: They will not enter a house with a newborn in it."
  },
  "z8c": {
   "1": "Where the sea leg (S3) ends at the great river. Nobody.",
@@ -396,7 +406,8 @@
   "32": "A standing brick slab painted with the Debt of Light's first line: the sun was robbed.",
   "34": "A pool with no boats on it, and paths as wide as a cart from the water to the fields. Go round.",
   "35": "A lock with no ducks, and washing left on the steps. Draw water from the top step with a pole.",
-  "36": "A hooked track in the sand between the pillars. Walk in the cool and shake out your shoes."
+  "36": "A hooked track in the sand between the pillars. Walk in the cool and shake out your shoes.",
+  "37": "People, not beasts: the Low Water men. Sluice-wardens the temples stopped paying, who kept the keys. They hold the gates of the low canals and sell the water by the hour. Everything is for sale, including each other. Weak point: The canal-whisker lies under the water-steps where they sit to count."
  },
  "z8d": {
   "1": "Where the carting road comes in from Saint-Aumere (S4). Nobody.",
@@ -415,7 +426,8 @@
   "24": "A hand-sign cut small on a rock by the path, in hewers' hand.",
   "26": "A cairn with a niche and a Skerry-oil lamp, dry.",
   "28": "A printed bill on a post: bond terms, keep charged against wages.",
-  "30": "A sledge of pit props left on the hill road."
+  "30": "A sledge of pit props left on the hill road.",
+  "32": "People, not beasts: the Proctors. The Deeps Company's sworn men, who hunt the Low Lodge. The Lodge is unlawful, and they carry the Company's warrant. Whether the steward approves of how they use it is not recorded. They can be lied to, bribed with Company paper, or given a name. Giving one has a price the giver learns later. Weak point: They will not go down the First Adit, and nobody has asked them why."
  },
  "z8e": {
   "1": "Where a coaster comes in under Gannet Quay's harbour chain. The chain's crew. Every port keeps a chain, raised for northern hulls since S.6 (atlas).",
@@ -493,7 +505,9 @@
   "28": "A carved figurehead, salt-bleached, planted upright beside the cliff path.",
   "30": "A boat winch at a cliff top with its rope run out over the edge and cut.",
   "32": "A hollow dug against a bank with white hair in it, from a pack-ice winter.",
-  "34": "Bulls hauled out on the stacked wrecks at low water, between you and the stack."
+  "34": "Bulls hauled out on the stacked wrecks at low water, between you and the stack.",
+  "35": "People, not beasts: the False Cradle. One wrecker family, the Scobies, who light a fire in a cradle of their own on a headland that never had one, a mile short of the true chain, so that a boat steering by the fires turns onto the reef. A company on foot is fed and lied to. A company that has seen the false fire is not let leave by the cliff path. Weak point: The other coves know, and are waiting for a reason.",
+  "36": "People, not beasts: the Oil-men. Bond-catchers. When a bond-worker runs from the Skerries, or signs and does not come to the boat, the boat-owners pay these men in oil to bring them. They can be paid the bond's worth, shown a quittance, or fought. They do not take a bribe to look away, and say so with some pride. Weak point: One of them is running from a bond of her own."
  },
  "z10": {
   "1": "Where the track comes into the valley. Nobody. It is ten or eleven days off the Bell Road (atlas)."
@@ -528,7 +542,8 @@
   "33": "A prospectors' cairn with a pole in it and a rag gone white.",
   "35": "A niche cut in the rock by the road with horseshoes nailed round it.",
   "37": "A pair turning above the switchbacks with something in its feet.",
-  "38": "Where they stand the rock is sound. Stones come down the face with no wind."
+  "38": "Where they stand the rock is sound. Stones come down the face with no wind.",
+  "39": "People, not beasts: the Dodgers. The last of the toll-dodgers, who ran loads round the Lower Gate when there was a toll to dodge, and who now rob the few who still cross. They guide for a third of the load. They know which carter built which stone man. Weak point: They will not go among the Stone Men, any more than the orks will."
  },
  "z13": {
   "1": "Where the pass road comes down under the first dead trees. Nobody.",
@@ -571,6 +586,7 @@
   "22": "A ring of weight-stones where one tent stood, the hearth still black.",
   "24": "Low bare hills to the west with no snow on them.",
   "26": "Under a boulder's lee: a seal-oil lamp, a bag of dried fish, a bone needle-case.",
-  "28": "Cairns no higher than a knee, set on the lake ice itself, marking where it bears."
+  "28": "Cairns no higher than a knee, set on the lake ice itself, marking where it bears.",
+  "30": "People, not beasts: the Sledge-men. Carriers who once traded salt for skins with the ice-walkers and now take the skins without the salt. They strip the bone-camps of hide, sinew and antler. They hire guards. They will leave a company alone that leaves them alone. Weak point: The hoar-bear follows a loaded sledge. They know it, and load anyway."
  }
 }

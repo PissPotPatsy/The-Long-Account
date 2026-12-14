@@ -66,16 +66,21 @@ story where the game needs it; make a new public repo for the game, separate fro
 
 ## What is done (2026-12-13)
 
-- The map: 28 zones, 257 places with floor plans and detail, 894 zone places, 104 hunting grounds. All accepted.
+- The map: 28 zones, 257 places with floor plans and detail, 910 zone places, 120 hunting grounds (page version
+  1797213466-7c02: 257 plans, 290 sheets, 1,901 key entries). All accepted but the 16 newest hunting grounds, whose
+  places are new.
 - 94 kinds of creature with full entries (the reed-jaw included). All accepted.
-- 14 hostile bands and 69 named people, on top of the 169 index entries. All accepted. Not yet on the map.
+- 14 hostile bands and 69 named people. All accepted. **On the map** (A1, 2026-12-13): 16 hunting grounds for the
+  bands on 13 zone sheets, each zone sheet lists its bands and people, and 14 place pages name their keeper. The
+  index `lore/people/README.md` has 246 entries (169, the 8 atlas people it lacked, the 69). As data:
+  `data/people.json`, `data/bands.json`.
 - Five pictures of the look.
 
 ## The work, in order
 
 **A. Finish the map's detail.**
-- A1. Set the 14 bands and 69 people on the zone sheets and the places' pages. Index them, and the 8 atlas people
-  the index lacks, in `lore/people/README.md`.
+- A1. **Done 2026-12-13.** The 14 bands and 69 people are on the zone sheets and the places' pages, and indexed
+  with the 8 atlas people the index lacked.
 - A2. An **area sheet** for each of the 257 places, as data: light, sound and smell; things that can be used
   (doors, levers, bells, hearths, thresholds); what can be found and how hard it is to find; who stands where at
   each time of day; what hunts and when. One zone per batch, in the order of the road below.
@@ -127,3 +132,4 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 ## Sittings
 
 - 2026-12-13: plan written; new repo created (private) and seeded with the lore and the floor plans.
+- 2026-12-13, second sitting: A1 done (people on the map and in the index). Next: A2 for Z3.
