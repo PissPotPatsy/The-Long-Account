@@ -1,0 +1,320 @@
+{
+ "zone": "z10",
+ "name": "Z10, the Hanging Tarns",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-third sitting, from the atlas entry and the zone's accepted sheets. All thaw: the novel does not come here. A small book for a small valley: six places and one man.",
+ "proposed_people": [],
+ "lore": [
+  "Seven tarns stepped down a high valley, each spilling over a stone lip into the next, frozen into a staircase of blue ice for half the year. Each is a different colour: black, slate, green, white, blue, jade, and the last clear as glass. Nobody has explained the colours.",
+  "Prospectors from the Slagcrown worked the valley for a lesser seam in S.-20, damming the lowest tarn to wash ore. In the thaw of S.-14 the dam broke and the lowest tarn rose over the camp in a night. Their names are cut in the valley wall. The camp is still there, ten feet down.",
+  "In hard frost you can lie on the lowest ice and see the camp below: roofs, a sluice box, a wheelbarrow, a lantern still on its hook. In some fishermen's tellings the lantern is still lit.",
+  "Ulric Tibb has lived above the third tarn since S.9 and cuts holes in the ice for char. He lost a brother in the camp before he was born, and has never gone down.",
+  "A Blind Quarry-Troll lies up on the crags in summer: keep still. Harrow eels are in the lower tarns. Old magic: none."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing in the lore ties the valley to the Seal. It is ten or eleven days off the Bell Road and held by nobody.",
+   "from": "new"
+  }
+ ],
+ "people": [
+  {
+   "name": "Ulric Tibb",
+   "who": "Hermit fisher, who has lived above the third tarn since S.9 and cuts holes in the ice for char.",
+   "at": [
+    "z10-6",
+    "hanging-tarns-5"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The upland track",
+   "at": [
+    "z10-1"
+   ],
+   "what": "New placement. Ten or eleven days off the Bell Road."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The memorial wall",
+   "at": [
+    "z10-2",
+    "hanging-tarns-1"
+   ],
+   "what": "New placement. The valley mouth, and the prospectors' names cut on the wall's inner face."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The stair of seven",
+   "at": [
+    "z10-5",
+    "hanging-tarns-2"
+   ],
+   "what": "New placement. Black, slate, green, white, blue, jade, and the last clear as glass. In frost the spill-lips are a stair."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "The hut above the third tarn",
+   "at": [
+    "z10-6",
+    "hanging-tarns-5"
+   ],
+   "what": "New placement. Ulric Tibb, smoked char and ice chisels.",
+   "who": [
+    "Ulric Tibb"
+   ]
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "The lowest ice",
+   "at": [
+    "z10-3",
+    "z10-4",
+    "hanging-tarns-4"
+   ],
+   "what": "New placement. Lying on the ice over the camp: roofs, a sluice box, a wheelbarrow, a lantern on its hook."
+  }
+ ],
+ "choices": [
+  {
+   "title": "The cold dive",
+   "part": "thaw",
+   "at": [
+    "z10-4"
+   ],
+   "sides": [
+    {
+     "choose": "Cut a hole and dive for the strongbox and ledger",
+     "lose": "Warmth, on thin ice, with harrow eels in the lower tarns."
+    },
+    {
+     "choose": "Look, and leave the camp as it is kept",
+     "lose": "The ledger, which records a lesser seam of slag-iron ore still in the valley wall."
+    },
+    {
+     "choose": "Ask Ulric first",
+     "lose": "His answer."
+    }
+   ]
+  },
+  {
+   "title": "Ulric's brother",
+   "part": "thaw",
+   "at": [
+    "z10-6"
+   ],
+   "sides": [
+    {
+     "choose": "Read him the name from the wall",
+     "lose": "Whatever he has kept by never going down."
+    },
+    {
+     "choose": "Tell him only that it is there",
+     "lose": "Nothing."
+    },
+    {
+     "choose": "Say nothing of the wall",
+     "lose": "Nothing."
+    }
+   ]
+  },
+  {
+   "title": "The seam",
+   "part": "thaw",
+   "at": [
+    "z10-2"
+   ],
+   "sides": [
+    {
+     "choose": "Carry word of the seam to the Slagcrown",
+     "lose": "Ulric's valley, when the prospectors come back."
+    },
+    {
+     "choose": "Keep it in the Account and nowhere else",
+     "lose": "Ore the citadels need."
+    },
+    {
+     "choose": "Leave the ledger under the ice",
+     "lose": "Both."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "Raise the ledger",
+   "giver": "the atlas's hook",
+   "need": "Raise the camp's ledger: it records a lesser seam of slag-iron ore still in the valley wall.",
+   "steps": [
+    {
+     "do": "Find the camp from above, in hard frost.",
+     "at": [
+      "hanging-tarns-4"
+     ]
+    },
+    {
+     "do": "Borrow an ice chisel.",
+     "at": [
+      "z10-6"
+     ],
+     "who": [
+      "Ulric Tibb"
+     ]
+    },
+    {
+     "do": "Cut the hole and go down.",
+     "at": [
+      "z10-4"
+     ]
+    }
+   ],
+   "outcome": "The assay kit, slag-iron picks, the strongbox of ore samples and the ledger.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "A name on the wall",
+   "giver": "Ulric Tibb",
+   "need": "Ulric lost a brother in the camp before he was born, and has never gone down to read the name on the wall.",
+   "steps": [
+    {
+     "do": "Hear it from him, if he tells it.",
+     "at": [
+      "hanging-tarns-5"
+     ],
+     "who": [
+      "Ulric Tibb"
+     ]
+    },
+    {
+     "do": "Find the name on the wall's inner face.",
+     "at": [
+      "hanging-tarns-1"
+     ]
+    }
+   ],
+   "outcome": "The name, and the choice of what to do with it.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The lantern",
+   "giver": "nobody: the tellings",
+   "need": "In some fishermen's tellings the lantern on its hook is still lit.",
+   "steps": [
+    {
+     "do": "Lie on the lowest ice after dark.",
+     "at": [
+      "hanging-tarns-4"
+     ]
+    }
+   ],
+   "outcome": "What the company sees is not set. The atlas leaves it a telling, and so does the book.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "Keep still",
+   "giver": "nobody: the crags",
+   "need": "A Blind Quarry-Troll lies up on the crags in summer, among split boulders.",
+   "steps": [
+    {
+     "do": "Cross under the crags without a sound.",
+     "at": [
+      "z10-7",
+      "hanging-tarns-6"
+     ]
+    }
+   ],
+   "outcome": "The far side of the crags.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "The bent gate-screw",
+   "giver": "nobody: the dam",
+   "need": "The broken dam still has sluice timbers and an iron gate-screw, bent.",
+   "steps": [
+    {
+     "do": "Look over the dam.",
+     "at": [
+      "z10-3",
+      "hanging-tarns-3"
+     ]
+    }
+   ],
+   "outcome": "Iron and timber, and how the dam went: the screw is bent, not broken.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "Ulric Tibb",
+   "part": "thaw",
+   "at": [
+    "hanging-tarns-5"
+   ],
+   "how": "What a hermit fisher has.",
+   "stock": [
+    {
+     "what": "Smoked char",
+     "price": "not set"
+    },
+    {
+     "what": "The loan of an ice chisel",
+     "price": "not set"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Ulric Tibb"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "I know what's cut on that wall. I don't need to see it cut.",
+   "when": "at the hut"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "Seven colours",
+   "part": "thaw",
+   "at": [
+    "z10-5"
+   ],
+   "beats": [
+    "A high grey valley.",
+    "Seven terraces of water going down it, no two alike.",
+    "The last one clear as glass."
+   ]
+  },
+  {
+   "title": "Ten feet down",
+   "part": "thaw",
+   "at": [
+    "z10-4"
+   ],
+   "beats": [
+    "Ice, and a face close to it.",
+    "Below: roofs, a sluice box, a wheelbarrow.",
+    "A lantern on its hook."
+   ]
+  }
+ ],
+ "built_from": "z10.src.json"
+}

@@ -1,0 +1,579 @@
+{
+ "zone": "z14",
+ "name": "Z14, the Hoar and the Bald Hills",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-third sitting, from the zone's accepted sheets. All thaw: the novel does not come here. The Hoarfolk share no words with anyone south of the Scald, so nobody in this book speaks for them and they are given no lines. The sea ice further north is not drawn.",
+ "proposed_people": [],
+ "lore": [
+  "The Hoar begins at the Cold Edge, north of the Scald. The Hoarfolk share no words with anyone south of the Scald. What is known of them comes through the ice-walkers' signs.",
+  "At the Hoarfolk cairns, each with a carved antler, skins and seal-oil lamps are traded for salt. The Hoarfolk do not bury their herds.",
+  "The Bald Hills are warm ground. On the hilltop are the great ring and the flat stone, and the smaller rings. Seal fat is left on the stone in the dark of the year.",
+  "Hoar-bears wait on the ice as they wait at seal holes. The counter is fire, and never going out alone. The hoar-bear follows a loaded sledge.",
+  "The Sledge-men, about eight men and two sledges, work a bone-camp. They will leave a company alone that leaves them alone."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing in the lore says the Seal reached the Hoar.",
+   "from": "new"
+  }
+ ],
+ "people": [
+  {
+   "name": "The Net-Mother",
+   "who": "Who heads the family at the Fishing Lake, about fifty. Hoarfolk: she shares no words with the company.",
+   "at": [
+    "z14-29",
+    "site-z14-29-1"
+   ]
+  },
+  {
+   "name": "Jed Ketteridge",
+   "who": "Leader of the Sledge-men, about eight men and two sledges, at a bone-camp.",
+   "at": [
+    "z14-30"
+   ]
+  },
+  {
+   "name": "Ansel Froude",
+   "who": "Second of the Sledge-men.",
+   "at": [
+    "z14-30"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The Cold Edge",
+   "at": [
+    "z14-1",
+    "z14-2"
+   ],
+   "what": "New placement. Off the Scald onto frost. The Hoarfolk cairns, a carved antler on each: skins and seal-oil lamps, traded for salt, with nobody there."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The ice-walkers' line",
+   "at": [
+    "z14-4",
+    "z14-5",
+    "z14-28",
+    "z14-3"
+   ],
+   "what": "New placement. A frozen lake crossed on the line of marks, small cairns showing where the ice bears, and a bear on the ice, waiting as they wait at seal holes."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "A Hoarfolk camp",
+   "at": [
+    "z14-6",
+    "z14-7"
+   ],
+   "what": "New placement. A camp where no word is shared. Trade is by laying salt down and waiting."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "The Bald Hills",
+   "at": [
+    "z14-24",
+    "z14-8",
+    "z14-10"
+   ],
+   "what": "New placement. Hills with no snow on their tops: warm ground, and the smaller rings."
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "The great ring",
+   "at": [
+    "z14-9"
+   ],
+   "what": "New placement. The great ring and the flat stone, where seal fat is left in the dark of the year. The sea ice lies further north, and the book stops here."
+  }
+ ],
+ "choices": [
+  {
+   "title": "The carved antler",
+   "part": "thaw",
+   "at": [
+    "z14-2"
+   ],
+   "sides": [
+    {
+     "choose": "Take the antler from the cairn",
+     "lose": "The ice-walkers will want it back."
+    },
+    {
+     "choose": "Leave it, and leave salt",
+     "lose": "Salt."
+    },
+    {
+     "choose": "Carry it north and give it back at a camp",
+     "lose": "Days on the ice."
+    }
+   ]
+  },
+  {
+   "title": "The bone-camp",
+   "part": "thaw",
+   "at": [
+    "z14-30"
+   ],
+   "sides": [
+    {
+     "choose": "Leave the Sledge-men alone",
+     "lose": "Nothing: they will leave a company alone that leaves them alone."
+    },
+    {
+     "choose": "Tell them whose herd they are loading",
+     "lose": "Their patience."
+    },
+    {
+     "choose": "Stop them",
+     "lose": "Eight men, and the bear that follows a loaded sledge."
+    }
+   ]
+  },
+  {
+   "title": "The flat stone",
+   "part": "thaw",
+   "at": [
+    "z14-9"
+   ],
+   "sides": [
+    {
+     "choose": "Leave seal fat on it, as is done",
+     "lose": "The fat."
+    },
+    {
+     "choose": "Leave nothing",
+     "lose": "Nothing that the lore names."
+    },
+    {
+     "choose": "Sleep in the ring, on warm ground",
+     "lose": "A night there."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "The skull that faces inland",
+   "giver": "nobody: the frames",
+   "need": "The Shore Camp: harpoon shafts lashed in bundles, blubber lamps of soapstone, a drying rack. On the seaward frame one skull is not a seal's: it is a hoar-bear's, and it faces inland.",
+   "steps": [
+    {
+     "do": "Climb the beach ridge.",
+     "at": [
+      "site-z14-15-1"
+     ]
+    },
+    {
+     "do": "Walk the frames.",
+     "at": [
+      "site-z14-15-2"
+     ]
+    },
+    {
+     "do": "Look at the seaward frame.",
+     "at": [
+      "site-z14-15-3"
+     ]
+    }
+   ],
+   "outcome": "What the camp set to watch the land. Why is not said.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "The clear lane",
+   "giver": "nobody: the valley",
+   "need": "The Herd That Lay Down: one antler on the rim for each family that lost its herd here, harness bells of bone on some of the skulls, and a clear lane through the bones: the line the ice-walkers took when they left.",
+   "steps": [
+    {
+     "do": "Count the antlers on the rim.",
+     "at": [
+      "site-z14-18-1"
+     ]
+    },
+    {
+     "do": "Go down among the bones.",
+     "at": [
+      "site-z14-18-2"
+     ]
+    },
+    {
+     "do": "Walk the clear lane.",
+     "at": [
+      "site-z14-18-3"
+     ]
+    }
+   ],
+   "outcome": "That the families walked out through their own dead herd. The Sledge-men are loading bone somewhere near.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The ninth ring",
+   "giver": "nobody: the rings",
+   "need": "The Stone Tents: nine rings on a rise with an old hearth of blackened stones. Frost lies inside these rings as it does outside, and the ninth ring's flat stone frosts like any other.",
+   "steps": [
+    {
+     "do": "Find the old hearth.",
+     "at": [
+      "site-z14-21-1"
+     ]
+    },
+    {
+     "do": "Walk the nine rings.",
+     "at": [
+      "site-z14-21-2"
+     ]
+    },
+    {
+     "do": "Lay a hand on the ninth ring's stone.",
+     "at": [
+      "site-z14-21-3"
+     ]
+    }
+   ],
+   "outcome": "That these rings are not the Bald Hills' rings. Somebody built the likeness on cold ground.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "Laid for reindeer",
+   "giver": "nobody: the train",
+   "need": "The Sledge Train: a lead sledge with tent poles and a rolled cover, bedding and cooking stones, children's sledges nested inside the large ones, and traces laid out for reindeer.",
+   "steps": [
+    {
+     "do": "Look over the lead sledge.",
+     "at": [
+      "site-z14-23-1"
+     ]
+    },
+    {
+     "do": "Walk the train.",
+     "at": [
+      "site-z14-23-2"
+     ]
+    },
+    {
+     "do": "See the traces.",
+     "at": [
+      "site-z14-23-3"
+     ]
+    }
+   ],
+   "outcome": "A whole camp packed and harnessed for a herd that did not come. Touch nothing, or carry word to a camp.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "Only never frosted",
+   "giver": "nobody: the stone",
+   "need": "The Warm Stone: a moss ring where nothing is left, no fat, no antler. The stone is not warm to the hand: it is only never frosted. There is no mark on its north face, cut or painted.",
+   "steps": [
+    {
+     "do": "Cross the moss ring.",
+     "at": [
+      "site-z14-25-1"
+     ]
+    },
+    {
+     "do": "Touch the stone.",
+     "at": [
+      "site-z14-25-2"
+     ]
+    },
+    {
+     "do": "Look at the north face.",
+     "at": [
+      "site-z14-25-3"
+     ]
+    }
+   ],
+   "outcome": "A stone the Hoarfolk leave alone. The book leaves it alone too.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "A figure standing in it",
+   "giver": "nobody: the hut",
+   "need": "The Winter Hut: a pole with a cache of lamp oil gone thick, empty assay bags, and a calendar cut on the door post, with small drawings beside the notches: the hills, a ring, a figure standing in it.",
+   "steps": [
+    {
+     "do": "Find the cache at the pole.",
+     "at": [
+      "site-z14-27-1"
+     ]
+    },
+    {
+     "do": "Search the hut.",
+     "at": [
+      "site-z14-27-2"
+     ]
+    },
+    {
+     "do": "Read the door post.",
+     "at": [
+      "site-z14-27-3"
+     ]
+    }
+   ],
+   "outcome": "A southern prospector wintered here and went up to the rings. The notches stop.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q7",
+   "part": "thaw",
+   "title": "One in ten",
+   "giver": "The Net-Mother",
+   "need": "The Fishing Lake: windbreaks, lines of sinew and bone hooks, char under the ice. On the rack one fish in every ten is hung apart, on the north end: it is not for people.",
+   "steps": [
+    {
+     "do": "Come to the windbreaks with open hands.",
+     "at": [
+      "site-z14-29-1"
+     ],
+     "who": [
+      "The Net-Mother"
+     ]
+    },
+    {
+     "do": "Fish a hole, if one is offered.",
+     "at": [
+      "site-z14-29-2"
+     ]
+    },
+    {
+     "do": "Leave the north end of the rack alone.",
+     "at": [
+      "site-z14-29-3"
+     ]
+    }
+   ],
+   "outcome": "Char, and a family's leave to cross. What the tenth fish is for is not said, and nobody can be asked.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q8",
+   "part": "thaw",
+   "title": "Which way the sign points",
+   "giver": "nobody: the sign",
+   "need": "An ice-walkers' sign: this way, by the ice-walkers' reckoning.",
+   "steps": [
+    {
+     "do": "Read the sign.",
+     "at": [
+      "z14-14"
+     ]
+    },
+    {
+     "do": "Check it against the first.",
+     "at": [
+      "z14-5"
+     ]
+    }
+   ],
+   "outcome": "A bearing across the Hoar, as far as the signs can be read.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q9",
+   "part": "thaw",
+   "title": "The line on one hand",
+   "giver": "nobody: the ice",
+   "need": "A dead fisher by an ice hole, the line still wound on one hand. Along a shore, hoar-bear prints a day old.",
+   "steps": [
+    {
+     "do": "Lime the fisher, or leave them as the Hoarfolk would.",
+     "at": [
+      "z14-17"
+     ]
+    },
+    {
+     "do": "Read the prints.",
+     "at": [
+      "z14-20"
+     ]
+    }
+   ],
+   "outcome": "Lime the dead or meet them. How the Hoarfolk keep their dead is not written.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q10",
+   "part": "thaw",
+   "title": "The broken runner",
+   "giver": "nobody: the sledge",
+   "need": "A sledge with a broken runner; a tent ring of stones with its hearth still black; a cache under a boulder: a seal-oil lamp, a bag of dried fish, a bone needle-case.",
+   "steps": [
+    {
+     "do": "Find the sledge.",
+     "at": [
+      "z14-19"
+     ]
+    },
+    {
+     "do": "Find the ring it came from.",
+     "at": [
+      "z14-22"
+     ]
+    },
+    {
+     "do": "Leave the cache, or take from it and leave salt.",
+     "at": [
+      "z14-26"
+     ]
+    }
+   ],
+   "outcome": "A lamp and food, or a debt of salt.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q11",
+   "part": "thaw",
+   "title": "Carved along its length",
+   "giver": "nobody: the cairn",
+   "need": "A Hoarfolk cairn with an antler carved along its length; herd bones left unburied; the lake seen whole.",
+   "steps": [
+    {
+     "do": "Look at the carving without lifting it.",
+     "at": [
+      "z14-13"
+     ]
+    },
+    {
+     "do": "Pass the herd bones.",
+     "at": [
+      "z14-12"
+     ]
+    },
+    {
+     "do": "See the lake whole.",
+     "at": [
+      "z14-16"
+     ]
+    }
+   ],
+   "outcome": "A carving nobody south of the Scald can read.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The Hoarfolk cairns",
+   "part": "thaw",
+   "at": [
+    "z14-2"
+   ],
+   "how": "Trade with nobody present: lay salt down, take what is left for it.",
+   "stock": [
+    {
+     "what": "Skins",
+     "price": "salt: not set"
+    },
+    {
+     "what": "A seal-oil lamp",
+     "price": "salt: not set"
+    }
+   ]
+  },
+  {
+   "keeper": "A Hoarfolk camp",
+   "part": "thaw",
+   "at": [
+    "z14-6"
+   ],
+   "how": "Skins, traded for salt, without a shared word.",
+   "stock": [
+    {
+     "what": "Skins",
+     "price": "salt: not set"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Jed Ketteridge"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "It's bone. Nobody's using it. Walk on and we've no quarrel.",
+   "when": "at the bone-camp"
+  },
+  {
+   "who": [
+    "Ansel Froude"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Don't stand downwind of the load. It's not us you want to worry about.",
+   "when": "beside a loaded sledge"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The Cold Edge",
+   "part": "thaw",
+   "at": [
+    "z14-1"
+   ],
+   "beats": [
+    "Yellow ground, steaming.",
+    "A line where the steam stops.",
+    "White, to the edge of sight."
+   ]
+  },
+  {
+   "title": "Waiting",
+   "part": "thaw",
+   "at": [
+    "z14-3"
+   ],
+   "beats": [
+    "A frozen lake.",
+    "A dark hole in the ice.",
+    "A white shape beside it that has not moved all day."
+   ]
+  },
+  {
+   "title": "The bald hilltop",
+   "part": "thaw",
+   "at": [
+    "z14-8",
+    "z14-9"
+   ],
+   "beats": [
+    "Snow on every slope.",
+    "A hilltop bare and dark.",
+    "A ring of stones on it, and one flat stone."
+   ]
+  },
+  {
+   "title": "No words",
+   "part": "thaw",
+   "at": [
+    "z14-6"
+   ],
+   "beats": [
+    "A camp of skin tents.",
+    "A bag of salt set down on the snow.",
+    "The company steps back and waits."
+   ]
+  }
+ ]
+}

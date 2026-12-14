@@ -1,0 +1,653 @@
+{
+ "zone": "z12",
+ "name": "Z12, the Marrow Passes",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-third sitting, from the zone's accepted sheets. All thaw: the novel does not come here. The passes are the land road from Orlen to the Weald, and ork ground from Dunmarrow's spur on.",
+ "proposed_people": [],
+ "lore": [
+  "The Marrow road climbs from Dunmarrow's spur through the Lower Gate, a Crown toll-house and wall, up the Climb's switchbacks under cliffs to the Saddle Wall and the Saddle, with Orlen below one side and the Weald below the other, and down the Weald Steps. It is ork ground from the spur on.",
+  "The road is littered with what the carters lost: fallen carts, Weald pitch in sealed barrels, cart iron, a strongbox from S.5. A prospectors' trail goes round the Saddle Wall, marked by cairns and prospect pits, with caches under the cairns; it runs north to the Kettle.",
+  "The Dodgers, about nine with six mules, guide for a third of the load. Weald scouts watch the passes from the eastern ridges. Neither the orks nor the Dodgers will go among the Stone Men.",
+  "Where the ledge-goats stand, the rock is sound. Marrowkites turn over the Climb."
+ ],
+ "after_the_seal": [
+  {
+   "what": "The orks at the Lower Gate are as they were. Nothing in the lore says the Seal moved them.",
+   "from": "new"
+  }
+ ],
+ "people": [
+  {
+   "name": "Dick Sallis",
+   "who": "A carter who still crosses, about sixty.",
+   "at": [
+    "z12-5",
+    "marrow-passes-2"
+   ]
+  },
+  {
+   "name": "Hal Renshaw",
+   "who": "Leader of the Dodgers, about nine and six mules, who guide for a third of the load.",
+   "at": [
+    "z12-39"
+   ]
+  },
+  {
+   "name": "Mag Tolliver",
+   "who": "Second of the Dodgers.",
+   "at": [
+    "z12-39"
+   ]
+  },
+  {
+   "name": "Aldyth Underhay",
+   "who": "A Weald scout at the West Watch, about thirty-five.",
+   "at": [
+    "z12-28",
+    "site-z12-28-2"
+   ]
+  },
+  {
+   "name": "Eadric Brack",
+   "who": "Her second, about nineteen.",
+   "at": [
+    "z12-28",
+    "site-z12-28-2"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The Lower Gate",
+   "at": [
+    "z12-1",
+    "z12-2",
+    "z12-3",
+    "marrow-passes-1"
+   ],
+   "what": "New placement. A Crown toll-house and wall, and an ork pack at it. The company sees the pack before the pack sees it, if it is careful."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The Climb",
+   "at": [
+    "z12-5",
+    "marrow-passes-2",
+    "z12-37",
+    "z12-38"
+   ],
+   "what": "New placement. Switchbacks under cliffs, marrowkites overhead, ledge-goats above: where they stand, the rock is sound. Dick Sallis is on the road with a cart.",
+   "who": [
+    "Dick Sallis"
+   ]
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "Round the Saddle Wall",
+   "at": [
+    "z12-13",
+    "z12-8",
+    "z12-9",
+    "marrow-passes-3"
+   ],
+   "what": "New placement. The road is walled at the Saddle. The way round is the prospectors' trail, by the cairns, or the Dodgers' way, for a third of the load.",
+   "who": [
+    "Hal Renshaw",
+    "Mag Tolliver"
+   ]
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "The Saddle",
+   "at": [
+    "z12-14",
+    "z12-15",
+    "z12-27"
+   ],
+   "what": "New placement. Orlen below one side and the Weald below the other: grey behind, and ahead a forest a third dead and standing."
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "The Weald Steps",
+   "at": [
+    "z12-18",
+    "z12-17",
+    "z12-19",
+    "marrow-passes-4"
+   ],
+   "what": "New placement. Down toward the Weald under the eyes of its scouts, who watch the passes.",
+   "who": [
+    "Aldyth Underhay"
+   ]
+  }
+ ],
+ "choices": [
+  {
+   "title": "A third of the load",
+   "part": "thaw",
+   "at": [
+    "z12-39"
+   ],
+   "sides": [
+    {
+     "choose": "Hire the Dodgers",
+     "lose": "A third of everything carried."
+    },
+    {
+     "choose": "Take the prospectors' trail by the cairns",
+     "lose": "Time, and the risk of the trail."
+    },
+    {
+     "choose": "Try the Lower Gate and the road",
+     "lose": "The ork pack."
+    }
+   ]
+  },
+  {
+   "title": "The strongbox from S.5",
+   "part": "thaw",
+   "at": [
+    "z12-6"
+   ],
+   "sides": [
+    {
+     "choose": "Open it",
+     "lose": "Nothing but the doing. It has lain under its cart since S.5."
+    },
+    {
+     "choose": "Carry it to Dick Sallis, who may know whose it was",
+     "lose": "Its weight, up the Climb."
+    },
+    {
+     "choose": "Leave it",
+     "lose": "Whatever is in it."
+    }
+   ]
+  },
+  {
+   "title": "The scouts' question",
+   "part": "thaw",
+   "at": [
+    "z12-28"
+   ],
+   "sides": [
+    {
+     "choose": "Tell the West Watch what is coming up the road behind",
+     "lose": "Nothing."
+    },
+    {
+     "choose": "Tell them nothing",
+     "lose": "Their leave to go down the Steps."
+    },
+    {
+     "choose": "Tell them about the Dodgers' Hole",
+     "lose": "The Dodgers."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "Twenty-three days",
+   "giver": "nobody: the house",
+   "need": "The Storm House: over its low door the rule, BURN WHAT YOU NEED. LEAVE WHAT YOU CAN. Firewood stacked by the last traveller, a carters' game board scratched on a bench, and on the back wall a row of days, twenty-three.",
+   "steps": [
+    {
+     "do": "Read the rule.",
+     "at": [
+      "site-z12-22-1"
+     ]
+    },
+    {
+     "do": "Burn what you need.",
+     "at": [
+      "site-z12-22-2"
+     ]
+    },
+    {
+     "do": "Count the scratches.",
+     "at": [
+      "site-z12-22-3"
+     ]
+    }
+   ],
+   "outcome": "A safe night, and wood left for the next. Who waited twenty-three days is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "WIDER",
+   "giver": "nobody: the crack",
+   "need": "The Smoking Crack: a bare strip with moss, yellow crystals along the lip as on the Scald, and a depth where a dropped stone is not heard to land. A prospector's stake is cut with a date and one word: WIDER.",
+   "steps": [
+    {
+     "do": "Cross the bare strip.",
+     "at": [
+      "site-z12-25-1"
+     ]
+    },
+    {
+     "do": "Look at the lip.",
+     "at": [
+      "site-z12-25-2"
+     ]
+    },
+    {
+     "do": "Read the stake.",
+     "at": [
+      "site-z12-25-3"
+     ]
+    }
+   ],
+   "outcome": "That it is wider than when the stake was cut. What that means is not said.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The woodpile",
+   "giver": "Aldyth Underhay",
+   "need": "The West Watch: a scouts' cache of dried meat and a horn, a platform with two sleeping hides and a sighting notch, and a woodpile rebuilt many times, its bottom layers rotten.",
+   "steps": [
+    {
+     "do": "Come up the ridge path openly.",
+     "at": [
+      "site-z12-28-1"
+     ]
+    },
+    {
+     "do": "Look through the sighting notch.",
+     "at": [
+      "site-z12-28-2"
+     ],
+     "who": [
+      "Aldyth Underhay",
+      "Eadric Brack"
+     ]
+    },
+    {
+     "do": "See how old the watch is.",
+     "at": [
+      "site-z12-28-3"
+     ]
+    }
+   ],
+   "outcome": "What the Weald watches for from here. The notch looks west, at Orlen.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "None inside",
+   "giver": "nobody: the chapel",
+   "need": "The Carters' Chapel: hundreds of horseshoes on the door, the oldest rusted to rings of stain. Ork sign lies thick up to the sill and there is none inside.",
+   "steps": [
+    {
+     "do": "Pick up the dropped shoe-nail box on the spur path.",
+     "at": [
+      "site-z12-30-1"
+     ]
+    },
+    {
+     "do": "Read the door.",
+     "at": [
+      "site-z12-30-2"
+     ]
+    },
+    {
+     "do": "Cross the sill.",
+     "at": [
+      "site-z12-30-3"
+     ]
+    }
+   ],
+   "outcome": "A kept threshold on the Marrow road. Why the orks stop at it is not said.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "A small crown",
+   "giver": "Hal Renshaw",
+   "need": "The Dodgers' Hole: the scree is a wall, behind it a cave of bales (Weald pitch, charcoal, a crate of Dunmarrow blades in grease), and a tally wall where shares are owed to initials. One set of initials has a small crown beside it: somebody in the toll-house was paid.",
+   "steps": [
+    {
+     "do": "Follow the mule path.",
+     "at": [
+      "site-z12-32-1"
+     ]
+    },
+    {
+     "do": "See the bales.",
+     "at": [
+      "site-z12-32-2"
+     ]
+    },
+    {
+     "do": "Read the tally wall.",
+     "at": [
+      "site-z12-32-3"
+     ]
+    }
+   ],
+   "outcome": "That the Crown's own toll-keeper took a share, once. Whose initials they are is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "The one that faces west",
+   "giver": "nobody: the figures",
+   "need": "The Stone Men: figures of piled stone with a carter's knot of cord under each shoulder stone. Some are small: children's. The last faces the other way from all the rest: west, toward Orlen. Neither the orks nor the Dodgers will go among them.",
+   "steps": [
+    {
+     "do": "Walk the first row.",
+     "at": [
+      "site-z12-34-1"
+     ]
+    },
+    {
+     "do": "Go among the company.",
+     "at": [
+      "site-z12-34-2"
+     ]
+    },
+    {
+     "do": "Stand by the last figure.",
+     "at": [
+      "site-z12-34-3"
+     ]
+    }
+   ],
+   "outcome": "Who raised them, and for whom, is not written. A company that goes among them is not followed.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q7",
+   "part": "thaw",
+   "title": "No pick marks",
+   "giver": "nobody: the basin",
+   "need": "The Second Basin: the twin of the Kettle's, with nothing in it. A notch at the lip is worn as if by long flow, and the surface has no pick marks and no chisel marks.",
+   "steps": [
+    {
+     "do": "Climb to the shelf: a broken dram cup, a gaming die.",
+     "at": [
+      "site-z12-36-1"
+     ]
+    },
+    {
+     "do": "Look at the notch.",
+     "at": [
+      "site-z12-36-2"
+     ]
+    },
+    {
+     "do": "Run a hand over the surface.",
+     "at": [
+      "site-z12-36-3"
+     ]
+    }
+   ],
+   "outcome": "That nobody cut it. The book says no more than the stone does.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q8",
+   "part": "thaw",
+   "title": "The last ledger",
+   "giver": "nobody: the toll-house",
+   "need": "The Lower Gate's toll-house still has its last ledger.",
+   "steps": [
+    {
+     "do": "Get past the pack, or wait it out.",
+     "at": [
+      "z12-3"
+     ]
+    },
+    {
+     "do": "Read the ledger.",
+     "at": [
+      "marrow-passes-1",
+      "z12-2"
+     ]
+    }
+   ],
+   "outcome": "The last cart the Crown tolled on this road, and the date.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q9",
+   "part": "thaw",
+   "title": "Sealed barrels",
+   "giver": "Dick Sallis",
+   "need": "Weald pitch lies in sealed barrels by fallen carts along the road.",
+   "steps": [
+    {
+     "do": "Right a barrel from the cart on the Climb.",
+     "at": [
+      "z12-4"
+     ]
+    },
+    {
+     "do": "Find the others.",
+     "at": [
+      "z12-21",
+      "z12-16"
+     ]
+    },
+    {
+     "do": "Load Dick's cart, or the company's backs.",
+     "at": [
+      "z12-5"
+     ],
+     "who": [
+      "Dick Sallis"
+     ]
+    }
+   ],
+   "outcome": "Pitch, which every hull on the Round wants.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q10",
+   "part": "thaw",
+   "title": "A slate with a bearing",
+   "giver": "nobody: the cairn",
+   "need": "A prospectors' cairn holds a pick-head, a tin of grease and a slate with a bearing. Another cairn carries a pole and a rag.",
+   "steps": [
+    {
+     "do": "Open the cache.",
+     "at": [
+      "z12-20"
+     ]
+    },
+    {
+     "do": "Walk the bearing past the pole and rag.",
+     "at": [
+      "z12-33"
+     ]
+    },
+    {
+     "do": "See where the trail north leaves for the Kettle.",
+     "at": [
+      "z12-12"
+     ]
+    }
+   ],
+   "outcome": "The line of the prospectors' trail north.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q11",
+   "part": "thaw",
+   "title": "Under the overhang",
+   "giver": "nobody: the road",
+   "need": "A dead carter under an overhang: he sat out a storm under the rock, and stayed. Near the road, an ox yoke whose bows were splintered by teeth, and a carter's shrine in a rock niche.",
+   "steps": [
+    {
+     "do": "Lime him.",
+     "at": [
+      "z12-24"
+     ]
+    },
+    {
+     "do": "Leave something at the shrine.",
+     "at": [
+      "z12-35"
+     ]
+    }
+   ],
+   "outcome": "A name for the Carters' Chapel door, if anyone knows it. Lime the dead or meet them.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q12",
+   "part": "thaw",
+   "title": "The miles to the Lower Gate",
+   "giver": "nobody: the milestone",
+   "need": "A milestone on a paved loop gives the miles to the Lower Gate.",
+   "steps": [
+    {
+     "do": "Read it.",
+     "at": [
+      "z12-29"
+     ]
+    }
+   ],
+   "outcome": "How far the company has climbed.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The Dodgers",
+   "part": "thaw",
+   "at": [
+    "z12-39"
+   ],
+   "how": "Guiding, for a third of the load. What is in the Hole is theirs.",
+   "stock": [
+    {
+     "what": "A guide round the Saddle Wall",
+     "price": "a third of the load"
+    },
+    {
+     "what": "Weald pitch, charcoal, Dunmarrow blades in grease",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "Dick Sallis",
+   "part": "thaw",
+   "at": [
+    "marrow-passes-2"
+   ],
+   "how": "New. A carter trades what he carries.",
+   "stock": [
+    {
+     "what": "Carriage over the pass",
+     "price": "not set"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Dick Sallis"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "I've crossed it forty years. It's the same road. There's less on it and more beside it.",
+   "when": "on the Climb"
+  },
+  {
+   "who": [
+    "Hal Renshaw"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "A third. You'll say that's steep. Look up.",
+   "when": "above a narrow place"
+  },
+  {
+   "who": [
+    "Mag Tolliver"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Not that way. Nobody goes that way. Don't ask me, ask the orks, they don't either.",
+   "when": "of the Stone Men"
+  },
+  {
+   "who": [
+    "Aldyth Underhay"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Stand where I can see your hands, and tell me what's behind you on the road.",
+   "when": "at the West Watch"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The toll-house",
+   "part": "thaw",
+   "at": [
+    "z12-2",
+    "z12-3"
+   ],
+   "beats": [
+    "A wall and a toll-house across a mountain road.",
+    "A gate standing open.",
+    "Something big moves in the gateway, and another behind it."
+   ]
+  },
+  {
+   "title": "The Saddle",
+   "part": "thaw",
+   "at": [
+    "z12-14"
+   ],
+   "beats": [
+    "The top of the pass.",
+    "West: grey country under ash.",
+    "East: forest, a third of it standing dead."
+   ]
+  },
+  {
+   "title": "Among the Stone Men",
+   "part": "thaw",
+   "at": [
+    "site-z12-34-2"
+   ],
+   "beats": [
+    "Figures of piled stone on a shelf above the road.",
+    "Some no taller than a child.",
+    "The last one faces the other way."
+   ]
+  },
+  {
+   "title": "Leave what you can",
+   "part": "thaw",
+   "at": [
+    "site-z12-22-1",
+    "site-z12-22-2"
+   ],
+   "beats": [
+    "A low door, and words cut over it.",
+    "Inside, a stack of firewood nobody here cut.",
+    "A row of scratches on the back wall."
+   ]
+  }
+ ]
+}

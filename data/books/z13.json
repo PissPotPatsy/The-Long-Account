@@ -1,0 +1,630 @@
+{
+ "zone": "z13",
+ "name": "Z13, the Weald",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-third sitting, from the zone's accepted sheets. All thaw: the novel does not come here. The lore's Act II side arc is here: cutting a steading's Swathe before the Brand-wind, with no fire allowed. The Grass lies beyond and is not drawn.",
+ "proposed_people": [],
+ "lore": [
+  "East of the Long Marrow a third of the forest is dead and standing, waiting to burn: the Standing Dead, dry fuel, the largest pile on the Round. Then the hard line: grey, then green, and from there on the trees are alive.",
+  "Every steading cuts its Swathe, a year's work, every year. Skip the Swathe and the neighbours burn you out. The Weald watches the west for a fire that has not come.",
+  "Each steading has a name-post in the yard, its faces covered in names, the oldest at the bottom. The Moot-ground keeps a copy of every steading's post, and news of the Grass. At the edge posts the Weald trades with the Grass.",
+  "The Deer Yards still bloom, and the Moot has not agreed what to do about them. The dead-edge wolf follows a company: keep the sick in the middle and the pace steady.",
+  "Timber, pitch and charcoal are what the Weald makes. Weald pitch went west over the passes in barrels."
+ ],
+ "after_the_seal": [
+  {
+   "what": "The fire the Weald watches the west for has still not come.",
+   "from": "lore"
+  }
+ ],
+ "people": [
+  {
+   "name": "Edwin Hearne",
+   "who": "A pitch-boiler who trades at the Trade Stone, about fifty.",
+   "at": [
+    "z13-24",
+    "site-z13-24-2"
+   ]
+  },
+  {
+   "name": "Wynflaed Hurst",
+   "who": "Who cuts the names in the Hollow Oak, about seventy.",
+   "at": [
+    "z13-27",
+    "site-z13-27-3"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The Standing Dead",
+   "at": [
+    "z13-1",
+    "z13-2",
+    "z13-26",
+    "z13-3"
+   ],
+   "what": "New placement. Down the Weald Steps into grey trees, dead and standing. The dead-edge wolf follows: keep the sick in the middle and the pace steady."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "Grey, then green",
+   "at": [
+    "z13-5",
+    "z13-19"
+   ],
+   "what": "New placement. The hard line: one step grey, the next green."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "A steading",
+   "at": [
+    "z13-8",
+    "weald-3",
+    "z13-9"
+   ],
+   "what": "New placement. Timber, pitch and charcoal, and the name-post in the yard, its faces covered in names, oldest at the bottom."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "The Swathe",
+   "at": [
+    "z13-6",
+    "weald-2",
+    "z13-7"
+   ],
+   "what": "The lore's Act II side arc: cutting a steading's Swathe before the Brand-wind, with no fire allowed. A burned-out steading down the track shows what skipping it costs."
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "The Moot-ground",
+   "at": [
+    "z13-12",
+    "weald-4",
+    "z13-13"
+   ],
+   "what": "New placement. A copy of every steading's post, news of the Grass, and steaders watching the west."
+  }
+ ],
+ "choices": [
+  {
+   "title": "Whose Swathe",
+   "part": "thaw",
+   "at": [
+    "z13-6"
+   ],
+   "sides": [
+    {
+     "choose": "Cut the Swathe of the steading that asked",
+     "lose": "Days of the short summer, with axes only."
+    },
+    {
+     "choose": "Cut the gap in the Fire-Break instead",
+     "lose": "The steading that asked, which may be burned out for it."
+    },
+    {
+     "choose": "Cut neither",
+     "lose": "Nothing of the company's. The Brand-wind does not wait."
+    }
+   ]
+  },
+  {
+   "title": "The Deer Yards",
+   "part": "thaw",
+   "at": [
+    "z13-4"
+   ],
+   "sides": [
+    {
+     "choose": "Speak at the Moot for burning them",
+     "lose": "The steadings that hunt there."
+    },
+    {
+     "choose": "Speak for leaving them",
+     "lose": "The steadings downwind."
+    },
+    {
+     "choose": "Say what the north knows of bloom, and let the Moot decide",
+     "lose": "Nothing."
+    }
+   ]
+  },
+  {
+   "title": "The Cut Name",
+   "part": "thaw",
+   "at": [
+    "z13-31"
+   ],
+   "sides": [
+    {
+     "choose": "Ask the one in the hut their name",
+     "lose": "Their welcome."
+    },
+    {
+     "choose": "Do not ask",
+     "lose": "Nothing."
+    },
+    {
+     "choose": "Carry word of them to the Moot",
+     "lose": "Their peace."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "The fallen three",
+   "giver": "nobody: the ring",
+   "need": "The Old Moot: a ring of posts for steadings nobody now living can place, reached by an old track's ruts under the leaves. Three have fallen. They did not rot through: they were cut, and their names have been adzed off, face by face.",
+   "steps": [
+    {
+     "do": "Find the ruts under the birch.",
+     "at": [
+      "site-z13-18-1"
+     ]
+    },
+    {
+     "do": "Walk the ring.",
+     "at": [
+      "site-z13-18-2"
+     ]
+    },
+    {
+     "do": "Turn over the fallen three.",
+     "at": [
+      "site-z13-18-3"
+     ]
+    }
+   ],
+   "outcome": "That three steadings were unmade on purpose. By whom is not written.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "A child's letters",
+   "giver": "nobody: the hall",
+   "need": "The Unclaimed Post: a hall in the dead wood, tools on their pegs, a loom with the cloth still on it. The last name on the post is cut in a child's letters, with a line under it cut by the same hand, as a post-carver does when a steading ends.",
+   "steps": [
+    {
+     "do": "Follow cart ruts as sharp as the day they were made.",
+     "at": [
+      "site-z13-21-1"
+     ]
+    },
+    {
+     "do": "Go into the hall.",
+     "at": [
+      "site-z13-21-2"
+     ]
+    },
+    {
+     "do": "Read the post.",
+     "at": [
+      "site-z13-21-3"
+     ]
+    }
+   ],
+   "outcome": "That a child ended the steading, correctly. Where the child went is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The gap in the line",
+   "giver": "the steaders",
+   "need": "The Fire-Break: an avenue with a steading's mark on every tenth stump, their share of the work. There is a gap, and the steading whose share it was is the one whose hall stands in the dead wood.",
+   "steps": [
+    {
+     "do": "Take up the axes, wedges and drag-chain at the south end.",
+     "at": [
+      "site-z13-29-1"
+     ]
+    },
+    {
+     "do": "Read the marks down the avenue.",
+     "at": [
+      "site-z13-29-2"
+     ]
+    },
+    {
+     "do": "Stand in the gap.",
+     "at": [
+      "site-z13-29-3"
+     ]
+    }
+   ],
+   "outcome": "The gap can be cut. It is a share nobody alive owes.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "The newborn",
+   "giver": "Wynflaed Hurst",
+   "need": "The Hollow Oak: a ring of oaks whose acorns the steadings gather for planting, a tree with a scar the width of a name-post, and in its hollow names cut small, hundreds: not the dead, but the newborn.",
+   "steps": [
+    {
+     "do": "Gather acorns in the ring.",
+     "at": [
+      "site-z13-27-1"
+     ]
+    },
+    {
+     "do": "See the scar.",
+     "at": [
+      "site-z13-27-2"
+     ]
+    },
+    {
+     "do": "Watch her cut a name.",
+     "at": [
+      "site-z13-27-3"
+     ],
+     "who": [
+      "Wynflaed Hurst"
+     ]
+    }
+   ],
+   "outcome": "Acorns for planting, and the Weald's other register.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "Laid out in lots",
+   "giver": "Edwin Hearne",
+   "need": "The Trade Stone: posts each burned with a steading's mark, and on the stone pitch, charcoal and axe-handles laid out in lots.",
+   "steps": [
+    {
+     "do": "Read the marks on the posts.",
+     "at": [
+      "site-z13-24-1"
+     ]
+    },
+    {
+     "do": "Trade at the stone.",
+     "at": [
+      "site-z13-24-2"
+     ],
+     "who": [
+      "Edwin Hearne"
+     ]
+    },
+    {
+     "do": "See who leaves lots on the far side.",
+     "at": [
+      "site-z13-24-3"
+     ]
+    }
+   ],
+   "outcome": "Pitch and charcoal. Who trades from the far side is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "One name",
+   "giver": "one person, who stays unnamed",
+   "need": "The Cut Name: a hut with no post before the door, snares well set, a carver's tools, the best in the Weald, and a block that is a name-post a hand high, with one name on it.",
+   "steps": [
+    {
+     "do": "Come by the hollow, past the snares.",
+     "at": [
+      "site-z13-31-1"
+     ]
+    },
+    {
+     "do": "Sit at the hut.",
+     "at": [
+      "site-z13-31-2"
+     ]
+    },
+    {
+     "do": "Do not pick up the block unless it is offered.",
+     "at": [
+      "site-z13-31-3"
+     ]
+    }
+   ],
+   "outcome": "The one person stays unnamed, in the sheets and in this book.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q7",
+   "part": "thaw",
+   "title": "A few years old",
+   "giver": "nobody: the green",
+   "need": "The Green Tongue: green running into the grey, deer tracks from every side, a spring with cress, and saplings a few years old.",
+   "steps": [
+    {
+     "do": "Cross the grey edge.",
+     "at": [
+      "site-z13-33-1"
+     ]
+    },
+    {
+     "do": "Drink at the spring.",
+     "at": [
+      "site-z13-33-2"
+     ]
+    },
+    {
+     "do": "Count the saplings' years.",
+     "at": [
+      "site-z13-33-3"
+     ]
+    }
+   ],
+   "outcome": "That something is growing back into the Standing Dead. Why here is not said.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q8",
+   "part": "thaw",
+   "title": "Teal in the sockets",
+   "giver": "the steaders",
+   "need": "A deer skull on a branch has teal specks in the eye sockets: bloom, from the Deer Yards. A file of lights walks there.",
+   "steps": [
+    {
+     "do": "Find the skull.",
+     "at": [
+      "z13-32"
+     ]
+    },
+    {
+     "do": "Watch the Deer Yards from upwind.",
+     "at": [
+      "z13-34",
+      "weald-5"
+     ]
+    }
+   ],
+   "outcome": "What the Moot has not agreed on, seen. Fire burns spores.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q9",
+   "part": "thaw",
+   "title": "The wolf's work",
+   "giver": "nobody: the track",
+   "need": "A dead traveller, the wolf's work; a pitch-boiler's sledge whose traces were chewed.",
+   "steps": [
+    {
+     "do": "Lime the traveller.",
+     "at": [
+      "z13-20"
+     ]
+    },
+    {
+     "do": "Bring the sledge's barrels in.",
+     "at": [
+      "z13-22"
+     ]
+    }
+   ],
+   "outcome": "A boiler's barrels returned. The wolf is still following.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q10",
+   "part": "thaw",
+   "title": "The fallen post",
+   "giver": "the nearest steading",
+   "need": "A fallen name-post, a blazed tree with a steading's mark, and a watch-seat in a tree.",
+   "steps": [
+    {
+     "do": "Find whose mark is in the blaze.",
+     "at": [
+      "z13-23"
+     ]
+    },
+    {
+     "do": "Tell them their post is down.",
+     "at": [
+      "z13-28"
+     ]
+    },
+    {
+     "do": "Sit a watch in the seat.",
+     "at": [
+      "z13-30"
+     ]
+    }
+   ],
+   "outcome": "A post set up again by its own people.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q11",
+   "part": "thaw",
+   "title": "Never opened",
+   "giver": "the charcoal-burners",
+   "need": "A charcoal clamp, cold: it burned out and was never opened. Others smoke; pitch-boilers work their kilns.",
+   "steps": [
+    {
+     "do": "Open the cold clamp.",
+     "at": [
+      "z13-17"
+     ]
+    },
+    {
+     "do": "Carry what is in it to the burners.",
+     "at": [
+      "z13-10",
+      "z13-11"
+     ]
+    }
+   ],
+   "outcome": "Charcoal, and whatever else was left in a clamp nobody came back to.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q12",
+   "part": "thaw",
+   "title": "The edge posts",
+   "giver": "the steaders at the edge",
+   "need": "The edge posts are where the Weald trades with the Grass. The Grass lies beyond, and is not drawn.",
+   "steps": [
+    {
+     "do": "Go as far as the posts.",
+     "at": [
+      "z13-14",
+      "weald-6"
+     ]
+    },
+    {
+     "do": "Look out, and come back.",
+     "at": [
+      "z13-15"
+     ]
+    }
+   ],
+   "outcome": "News of the Grass, as the Weald tells it. The book goes no further.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q13",
+   "part": "thaw",
+   "title": "The cache in the stack",
+   "giver": "nobody: the cairn",
+   "need": "A cairn of cut logs with a cache: an axe-head in grease, a bag of salt, fire-fungus. Another name-post stands at a clearing's edge.",
+   "steps": [
+    {
+     "do": "Search the stack.",
+     "at": [
+      "z13-25"
+     ]
+    },
+    {
+     "do": "Read the post at the clearing.",
+     "at": [
+      "z13-16"
+     ]
+    }
+   ],
+   "outcome": "The three things, or the cache left for whoever laid it.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The Trade Stone",
+   "part": "thaw",
+   "at": [
+    "site-z13-24-2"
+   ],
+   "how": "Lots laid out on the stone, taken by leaving a fair lot beside them.",
+   "stock": [
+    {
+     "what": "Weald pitch",
+     "price": "not set"
+    },
+    {
+     "what": "Charcoal",
+     "price": "not set"
+    },
+    {
+     "what": "Axe-handles",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "A steading",
+   "part": "thaw",
+   "at": [
+    "weald-3"
+   ],
+   "how": "Timber, pitch and charcoal, for work on the Swathe.",
+   "stock": [
+    {
+     "what": "Timber",
+     "price": "not set"
+    },
+    {
+     "what": "A night's roof",
+     "price": "a day on the Swathe"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Edwin Hearne"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Lay yours down beside it. If it's fair, take mine. If it isn't, you'll know by morning.",
+   "when": "at the Trade Stone"
+  },
+  {
+   "who": [
+    "Wynflaed Hurst"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "The posts are for when they've gone. Somebody ought to write down that they came.",
+   "when": "in the hollow"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The Standing Dead",
+   "part": "thaw",
+   "at": [
+    "z13-2"
+   ],
+   "beats": [
+    "Grey trunks to every horizon, bark hanging.",
+    "No leaf, no bird.",
+    "A long way back, something keeping pace."
+   ]
+  },
+  {
+   "title": "The hard line",
+   "part": "thaw",
+   "at": [
+    "z13-5"
+   ],
+   "beats": [
+    "Grey.",
+    "One step.",
+    "Green."
+   ]
+  },
+  {
+   "title": "The post",
+   "part": "thaw",
+   "at": [
+    "z13-8"
+   ],
+   "beats": [
+    "A post in a steading's yard, cut on every face.",
+    "The newest names at eye height.",
+    "The oldest at the ground, worn nearly smooth."
+   ]
+  },
+  {
+   "title": "No fire",
+   "part": "thaw",
+   "at": [
+    "z13-6"
+   ],
+   "beats": [
+    "A strip of forest coming down by axe alone.",
+    "Every steader in the line, and the company among them.",
+    "Somebody looks west, at the sky."
+   ]
+  }
+ ],
+ "built_from": "z13.src.json"
+}

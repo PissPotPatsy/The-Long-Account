@@ -1,0 +1,704 @@
+{
+ "zone": "z9",
+ "name": "Z9, the Wrack Shore and Gull's Throat",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-third sitting, from the zone's accepted sheets. All thaw: the novel does not come here. The Wrack Shore is Orlen's own west coast, and the way to the Skerries at the price of a bond.",
+ "proposed_people": [],
+ "lore": [
+  "Orlen's west coast: cliffs streaked white with birds and grey with ash, coves where a boat can land on one tide in three, and a winch for hauling boats in every one. A few dozen wreckers to a cove, in huts roofed with hull planking, who say they only salvage.",
+  "The fire-cradles on the headlands were raised by the Crown's coast-wardens. The oldest are slag-iron and hold a fire through the worst rain.",
+  "People from the fen and the Downs have walked west to the coves to sign an oil-bond: passage to the Skerries, at the price of a bond. The Skerry boat-masters sit in the bond shed on the beach with their ledgers.",
+  "Gull's Throat is the Varrows' cove: a sea cave passable at low water, with the piled wrecks of the stack inside it, and near the stack's bottom the Royal Tern, whose slag-iron galley stove is the most valuable thing on the Wrack Shore, as everybody knows.",
+  "Hoar-bears come ashore in a pack-ice winter. The counter is fire, and never going out alone."
+ ],
+ "after_the_seal": [
+  {
+   "what": "The walkers on the track west still come. The Seal changed nothing a bond is signed for.",
+   "from": "new"
+  }
+ ],
+ "people": [
+  {
+   "name": "Ide Varrow",
+   "who": "The Varrows' matriarch at Gull's Throat, about seventy. She will sell anything out of the huts. She keeps the family's tide book.",
+   "at": [
+    "z9-17",
+    "gulls-throat-2"
+   ]
+  },
+  {
+   "name": "Goody Tace Trew",
+   "who": "Who paints the planks of the Borrowed Names, about seventy-five.",
+   "at": [
+    "z9-27",
+    "site-z9-27-1"
+   ]
+  },
+  {
+   "name": "Sarey Reddle",
+   "who": "From the fen, about twenty, waiting at a cove to sign a bond.",
+   "at": [
+    "z9-10",
+    "wreckers-cove-5"
+   ]
+  },
+  {
+   "name": "Dorcas Scobie",
+   "who": "Leader of the False Cradle: the Scobies, about seventeen, of four generations, who keep a fire on a headland that has no cradle.",
+   "at": [
+    "z9-35"
+   ]
+  },
+  {
+   "name": "Davy Scobie",
+   "who": "Second of the False Cradle.",
+   "at": [
+    "z9-35"
+   ]
+  },
+  {
+   "name": "Hroald Skeld",
+   "who": "Leader of the Oil-men, about seven with one six-oared boat, who wait at a cove. They can be paid the bond's worth, shown a quittance, or fought.",
+   "at": [
+    "z9-36"
+   ]
+  },
+  {
+   "name": "Inga",
+   "who": "Second of the Oil-men.",
+   "at": [
+    "z9-36"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The track west",
+   "at": [
+    "z9-1",
+    "z9-2",
+    "z9-25"
+   ],
+   "what": "New placement. The track from the fen: a walker's pack put down at the side, and further on a walker dead, with a clean shirt in the pack, kept for the signing."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The first sight of the sea",
+   "at": [
+    "z9-3",
+    "z9-6",
+    "z9-23"
+   ],
+   "what": "New placement. The sea, and a fire-cradle on the headland; from the height, the headland fires seen in a line."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The bond shed",
+   "at": [
+    "z9-7",
+    "z9-8",
+    "z9-10",
+    "wreckers-cove-5"
+   ],
+   "what": "New placement. Down the cliff path by its rope to a wreckers' cove. On the beach the Skerry boat-masters sit with their ledgers, and Sarey Reddle from the fen waits to sign.",
+   "who": [
+    "Sarey Reddle"
+   ]
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "Gull's Throat",
+   "at": [
+    "z9-16",
+    "z9-17",
+    "z9-18",
+    "z9-19"
+   ],
+   "what": "New placement. The Varrows' cove: the tide-post, the tide-mouth passable at low water, and the stack of piled wrecks in the cave. Ide Varrow will sell anything, and shows what she chooses.",
+   "who": [
+    "Ide Varrow"
+   ]
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "To the Skerries",
+   "at": [
+    "z9-12"
+   ],
+   "what": "The sea leg to the Skerries, at the price of a bond, or by a boat-master's leave."
+  }
+ ],
+ "choices": [
+  {
+   "title": "Sarey's bond",
+   "part": "thaw",
+   "at": [
+    "z9-10"
+   ],
+   "sides": [
+    {
+     "choose": "Let her sign",
+     "lose": "Seven years of hers, with keep charged against them."
+    },
+    {
+     "choose": "Pay her passage so she need not",
+     "lose": "Silver from the Account."
+    },
+    {
+     "choose": "Talk her into going home",
+     "lose": "Her one way out of the fen, as she sees it."
+    }
+   ]
+  },
+  {
+   "title": "The Royal Tern's stove",
+   "part": "thaw",
+   "at": [
+    "gulls-throat-5"
+   ],
+   "sides": [
+    {
+     "choose": "Buy it from the Varrows",
+     "lose": "More than the company has, most likely. Not set."
+    },
+    {
+     "choose": "Take it out at low water",
+     "lose": "The Varrows, and the tide: the mouth is passable at low water only."
+    },
+    {
+     "choose": "Leave it near the stack's bottom",
+     "lose": "The most valuable thing on the Wrack Shore."
+    }
+   ]
+  },
+  {
+   "title": "The false fire",
+   "part": "thaw",
+   "at": [
+    "z9-35"
+   ],
+   "sides": [
+    {
+     "choose": "Say nothing and walk on",
+     "lose": "The next ship that steers for it."
+    },
+    {
+     "choose": "Tell the other coves, who know and are waiting for a reason",
+     "lose": "The Scobies: about seventeen, of four generations."
+    },
+    {
+     "choose": "Put the fire out",
+     "lose": "A night on that headland, and the Scobies' welcome."
+    }
+   ]
+  },
+  {
+   "title": "The Oil-men",
+   "part": "thaw",
+   "at": [
+    "z9-36"
+   ],
+   "sides": [
+    {
+     "choose": "Pay the bond's worth",
+     "lose": "Silver."
+    },
+    {
+     "choose": "Show a quittance",
+     "lose": "Nothing, if it is good."
+    },
+    {
+     "choose": "Fight them",
+     "lose": "Blood: about seven, with one boat."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "The roster",
+   "giver": "nobody: the station",
+   "need": "The Wardens' Station: a mast-step with a signal lantern's frame, and a watch room with the fire roster, every headland by name and beside each a mark for LIT or DARK. One line has been cut out, and it is one cove's.",
+   "steps": [
+    {
+     "do": "Climb to the mast-step.",
+     "at": [
+      "site-z9-24-1"
+     ]
+    },
+    {
+     "do": "Read the roster.",
+     "at": [
+      "site-z9-24-2"
+     ]
+    },
+    {
+     "do": "Work out whose line was torn.",
+     "at": [
+      "site-z9-24-3"
+     ]
+    }
+   ],
+   "outcome": "Which cove took itself off the wardens' roster. It is the atlas's and the bands' to say why.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "The tenth name",
+   "giver": "Goody Tace Trew",
+   "need": "The Borrowed Names: planks painted with names that repeat. There are nine in all, the names of the cove's own first dead, used in turn. The newest plank carries a tenth, never used before.",
+   "steps": [
+    {
+     "do": "Find the pot of lamp-black at the rib gate.",
+     "at": [
+      "site-z9-27-1"
+     ],
+     "who": [
+      "Goody Tace Trew"
+     ]
+    },
+    {
+     "do": "Read the planks.",
+     "at": [
+      "site-z9-27-2"
+     ]
+    },
+    {
+     "do": "Read the newest.",
+     "at": [
+      "site-z9-27-3"
+     ]
+    }
+   ],
+   "outcome": "Whose the tenth name is, is not set. Goody Trew painted it.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The Cold Cradle",
+   "giver": "nobody: the tower",
+   "need": "A fire-cradle on a ridge whose hand-line pins are every one loose, with wreck timber cut and stacked, dry. The cradle is warm, and the ash in it is days old.",
+   "steps": [
+    {
+     "do": "Cross the ridge without the hand-line.",
+     "at": [
+      "site-z9-29-1"
+     ]
+    },
+    {
+     "do": "See the stacked timber.",
+     "at": [
+      "site-z9-29-2"
+     ]
+    },
+    {
+     "do": "Lay a hand in the cradle.",
+     "at": [
+      "site-z9-29-3"
+     ]
+    }
+   ],
+   "outcome": "That somebody still lights a cradle the roster calls dark. Who is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "The lamp on the table",
+   "giver": "nobody: the huts",
+   "need": "The Fallen Cove: half the huts have gone over the edge. In the whole huts the wind-knots are untied in two, and in the third one knot is still tied. In a halved hut a table stands half over the edge with a lamp on it, which nobody has gone to fetch.",
+   "steps": [
+    {
+     "do": "Pick over the midden: copper nails, a ship's bell with no clapper.",
+     "at": [
+      "site-z9-31-1"
+     ]
+    },
+    {
+     "do": "Find the knot still tied.",
+     "at": [
+      "site-z9-31-2"
+     ]
+    },
+    {
+     "do": "Fetch the lamp, or do not.",
+     "at": [
+      "site-z9-31-3"
+     ]
+    }
+   ],
+   "outcome": "A wind-knot, if it is taken, and a lamp, if anyone goes out for it.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "Forty jars",
+   "giver": "nobody: the mound",
+   "need": "The Oil Cache: old sledge tracks, forty sealed jars of lamp oil packed in straw, and a post with a wind-knot still tied. Whoever hid the oil paid for one breath of wind and left it here, unspent.",
+   "steps": [
+    {
+     "do": "Follow the sledge tracks into the hollow.",
+     "at": [
+      "site-z9-33-1"
+     ]
+    },
+    {
+     "do": "Open the mound.",
+     "at": [
+      "site-z9-33-2"
+     ]
+    },
+    {
+     "do": "Leave the knot, or take it.",
+     "at": [
+      "site-z9-33-3"
+     ]
+    }
+   ],
+   "outcome": "Forty jars of light. Whose they were is not set, and the Oil-men are on this shore.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "What the village does not show",
+   "giver": "nobody: the caves",
+   "need": "The sea caves behind the wreckers' cove are what the village does not show. In the wreck yard there is sometimes a slag-iron fitting off a lost ship.",
+   "steps": [
+    {
+     "do": "Look over the wreck yard: what burns and what sells.",
+     "at": [
+      "wreckers-cove-3",
+      "z9-9"
+     ]
+    },
+    {
+     "do": "Find the way to the caves.",
+     "at": [
+      "wreckers-cove-6",
+      "z9-11"
+     ]
+    }
+   ],
+   "outcome": "What is in the caves is not set, and the book does not show it either.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q7",
+   "part": "thaw",
+   "title": "The roof gallery",
+   "giver": "Ide Varrow",
+   "need": "At Gull's Throat the roof gallery is what the Varrows do not show.",
+   "steps": [
+    {
+     "do": "Read the family's tide book in the huts.",
+     "at": [
+      "gulls-throat-2"
+     ],
+     "who": [
+      "Ide Varrow"
+     ]
+    },
+    {
+     "do": "Go in at low water.",
+     "at": [
+      "gulls-throat-3"
+     ]
+    },
+    {
+     "do": "Look up from the stack.",
+     "at": [
+      "gulls-throat-4",
+      "gulls-throat-6"
+     ]
+    }
+   ],
+   "outcome": "That there is a way along the cave's roof. Where it goes is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q8",
+   "part": "thaw",
+   "title": "The cut rope",
+   "giver": "nobody: the winch",
+   "need": "A winch with no boat. Its rope was run out over the edge and cut.",
+   "steps": [
+    {
+     "do": "Look at the rope's end.",
+     "at": [
+      "z9-30"
+     ]
+    },
+    {
+     "do": "Ask at the nearest cove's winch.",
+     "at": [
+      "z9-13"
+     ]
+    }
+   ],
+   "outcome": "That someone was let down, and the rope cut after. Not set further.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q9",
+   "part": "thaw",
+   "title": "A hoar-bear's scrape",
+   "giver": "the wreckers",
+   "need": "White hair in a hollow, from a pack-ice winter. Hoar-bears come ashore in such winters; the counter is fire, and never going out alone.",
+   "steps": [
+    {
+     "do": "Find the scrape.",
+     "at": [
+      "z9-32"
+     ]
+    },
+    {
+     "do": "Carry word to the huts.",
+     "at": [
+      "z9-8"
+     ]
+    }
+   ],
+   "outcome": "A cove that keeps its fire up. Hull-seals lie in Gull's Throat besides.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q10",
+   "part": "thaw",
+   "title": "Salvage past this point",
+   "giver": "the wreckers",
+   "need": "A wreckers' mark on a boundary rock: salvage past this point is theirs. A ship's figurehead is set up as a post; a midden of wreck timber lies above the tide.",
+   "steps": [
+    {
+     "do": "Read the mark.",
+     "at": [
+      "z9-26"
+     ]
+    },
+    {
+     "do": "Pass the figurehead.",
+     "at": [
+      "z9-28"
+     ]
+    },
+    {
+     "do": "Leave the midden alone, or do not.",
+     "at": [
+      "z9-5"
+     ]
+    }
+   ],
+   "outcome": "The wreckers' law, which is the only law on this shore.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q11",
+   "part": "thaw",
+   "title": "The cache in the cairn",
+   "giver": "nobody: the cairn",
+   "need": "A cairn of wreck timber with a cache: a flask of lamp oil, a fire-steel, a coil of salvage line.",
+   "steps": [
+    {
+     "do": "Search the cairn.",
+     "at": [
+      "z9-22"
+     ]
+    }
+   ],
+   "outcome": "The three things, or the cache left for whoever laid it.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q12",
+   "part": "thaw",
+   "title": "A clean shirt",
+   "giver": "nobody: the track",
+   "need": "A walker dead on the track west, with a clean shirt in the pack, kept for the signing.",
+   "steps": [
+    {
+     "do": "Lime them.",
+     "at": [
+      "z9-25"
+     ]
+    },
+    {
+     "do": "Carry the shirt on to the bond shed, or home.",
+     "at": [
+      "z9-10"
+     ]
+    }
+   ],
+   "outcome": "A name for the boat-masters' ledger that will never be entered. Lime the dead or meet them.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "Ide Varrow",
+   "part": "thaw",
+   "at": [
+    "gulls-throat-2"
+   ],
+   "how": "Wreck salvage of every kind, for salt, silver or anything else.",
+   "stock": [
+    {
+     "what": "Rope, canvas and chain",
+     "price": "not set"
+    },
+    {
+     "what": "Lamp oil",
+     "price": "not set"
+    },
+    {
+     "what": "A ship's bell",
+     "price": "not set"
+    },
+    {
+     "what": "A box of Sable Shore silver marks",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The wreckers' huts",
+   "part": "thaw",
+   "at": [
+    "wreckers-cove-4"
+   ],
+   "how": "What the cove has.",
+   "stock": [
+    {
+     "what": "A wind-knot",
+     "price": "not set"
+    },
+    {
+     "what": "Lamp oil",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The bond shed",
+   "part": "thaw",
+   "at": [
+    "wreckers-cove-5"
+   ],
+   "how": "Passage to the Skerries, at the price of a bond.",
+   "stock": [
+    {
+     "what": "Passage to the Skerries",
+     "price": "a bond: seven years"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Ide Varrow"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Everything in these huts is for sale. What's in the cave is in the cave.",
+   "when": "at the Varrow huts"
+  },
+  {
+   "who": [
+    "Sarey Reddle"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Seven years. I've been hungry longer than that already.",
+   "when": "waiting at the bond shed"
+  },
+  {
+   "who": [
+    "Dorcas Scobie"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Eat. You've come a long way on foot, and there's no harm in a fire.",
+   "when": "on the headland with no cradle"
+  },
+  {
+   "who": [
+    "Hroald Skeld"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "A bond is seven years. Pay its worth, show me it is paid, or stand in the way. I would as soon you paid.",
+   "when": "at the cove"
+  },
+  {
+   "who": [
+    "Goody Tace Trew"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Nine names. We use them in turn. This one I had to think about.",
+   "when": "at the newest plank"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The line of fires",
+   "part": "thaw",
+   "at": [
+    "z9-23"
+   ],
+   "beats": [
+    "Headlands going away south and north.",
+    "A fire on each, in a line.",
+    "One gap."
+   ]
+  },
+  {
+   "title": "The shed on the beach",
+   "part": "thaw",
+   "at": [
+    "wreckers-cove-5"
+   ],
+   "beats": [
+    "A shed above the tide-line.",
+    "Two men with ledgers.",
+    "A girl from the fen with her pack on her knees."
+   ]
+  },
+  {
+   "title": "Low water",
+   "part": "thaw",
+   "at": [
+    "gulls-throat-3",
+    "gulls-throat-4"
+   ],
+   "beats": [
+    "A notched post, and the sea drawing off it.",
+    "A cave mouth opening.",
+    "Inside, hull on hull to the roof."
+   ]
+  },
+  {
+   "title": "A fire with no cradle",
+   "part": "thaw",
+   "at": [
+    "z9-35"
+   ],
+   "beats": [
+    "A headland with no iron on it.",
+    "A fire, well kept.",
+    "Out at sea, a sail altering course."
+   ]
+  }
+ ],
+ "built_from": "z9.src.json"
+}
