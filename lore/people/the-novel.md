@@ -2,7 +2,9 @@
 
 The novel, titled *Held the Gate* (O11; drafted in a Claude Doc, "Ashen Wilds: the novel (the winter of S.30)"), follows the Watch Deserter from the Watchhouse
 door to the Weight Gate. Its proposals N1 to N20 were accepted on 2026-11-19 (ruling O10), so its two leads are canon.
-Everyone else in its cast already has an entry: see `README.md` in this folder.
+Everyone else in its cast already has an entry: see `README.md` in this folder. The first draft was approved on
+2026-12-13 (O29), and the second draft, which is the text of record, the same night (O31). The people, places and
+things the novel added are in [`../held-the-gate.md`](../held-the-gate.md).
 
 ### Rafe Sedley
 *The Watch Deserter · alive at the thaw · about 34*
@@ -11,8 +13,9 @@ Everyone else in its cast already has an entry: see `README.md` in this folder.
 Kemble; drilled on the targe because there was never enough mail. An old spear-thrust under the left arm from S.18
 closed wrong. On the night the tower fell he went down the culvert, and thinks he heard the order, in a squall where
 nothing can be heard (N2). He reaches the Watchhouse about nine weeks late, after Pim Haddow has left the muster book
-there (N3). His issued sword carries a faded glim mark (N5). He closes the winter by writing *Merrick Thwaite, billman.
-Held the gate.* on the line for the dead, and his own name on the line for those who ran (N20).
+there (N3). His issued sword carries a faded glim mark (N5). He closes the winter by writing *Dead: Thwaite, M., billman.
+Held the gate.* on the line for the dead, and his own name on the line for those who ran (N20; as written in the
+novel, O29 to O31).
 **Looks.** Lean, the Watch's grey cloak worn to the weave, a wooden targe on his back, the sword he was issued.
 **Wants.** To be told he was ordered; to keep the road, since he can no longer keep the tower.
 **Voice.** Little. Orders in a level voice. No when he is lying.

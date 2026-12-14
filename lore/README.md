@@ -35,6 +35,16 @@ Accepted by the owner under O20 to O23 (`CANON.md`).
 - [The people additions](people-additions/): 14 hostile bands and 69 named people, accepted by the owner
   (O26, O28). `people/README.md` is unchanged.
 
+## The novel, *Held the Gate* (2026-12-13)
+
+Approved by the owner under O29 to O31 (`CANON.md`): the first draft ("I approve of all"), the audit's five proposals,
+and the second draft with everything it invented ("approve all").
+
+- [What the novel established](held-the-gate.md): every person, place, thing, drill and clue the novel added, and the
+  facts fixed by its cover-to-cover read (Dole's band about forty, Ysolt's wait since she was sixteen, Merrick's bill).
+  The manuscript is in the Claude Doc "Ashen Wilds: the novel (the winter of S.30)", not in this repository.
+- [Its two leads](people/the-novel.md): Rafe Sedley and Merrick Thwaite.
+
 ## Previously preserved
 
 - [Keeping and Merewick](keeping-and-merewick.md): structured consolidation, not a verbatim transcript; its Mara Venn and Harl are the only ones (O11).

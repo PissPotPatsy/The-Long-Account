@@ -427,7 +427,8 @@ weight no pack allows and a noise that carries twice as far. On the way they may
 ### Who they are
 
 Most of those the Watchhouse calls Ashbound are the far-gone sick. A few are bands who **take the name**:
-deserters and raiders in grey rags. This one is about a dozen strong, works in fives and sixes, carries rope,
+deserters and raiders in grey rags. This one is about forty strong at the start of the winter of S.30 (O31; this line said
+"about a dozen" until 2026-12-13), works in fives and sixes, carries rope,
 moves at night and loots. The rags are a uniform and a lie: anyone in grey with a wrapped face looks like the
 sick, nobody goes near the sick, and travellers drop their packs and run. *Wear the rags on the road. Cough
 when they look* (the band's tally).
@@ -494,7 +495,8 @@ not mind. He has started wrapping his face like the others.
 East of the Fen Gate, wintering at **the Drowned Lantern**, a former Causeway inn on the far reach, roofless
 above and dry below. The Cold Passing salt is there, with the Watchhouse's rope and the healer's needles and
 whatever they took from Stakeby's walkers. They raid the far reach and wait for the thaw, and they are
-hungrier than they look: a dozen people eat a cache fast.
+hungrier than they look: forty people eat a cache fast. By the thaw they have buried nine, and twenty-six come back up
+the Causeway to ask (O31).
 
 ### How they come back
 

@@ -53,7 +53,7 @@ story where the game needs it; make a new public repo for the game, separate fro
   owner makes it public in the repo's settings when ready. Commits there carry the account's no-reply address, not
   the owner's own, because the repo is meant to be public.
 
-## The lore's disagreements, decided (2026-12-14)
+## The lore's disagreements, decided (2026-12-14; approved by the owner, O32)
 
 The owner, asked about six places where the lore disagrees with itself: "ill let you decide what to do with the
 disagreements" (2026-12-13, 23:53 Detroit time). These are Claude's decisions under that word. The owner can
@@ -93,13 +93,13 @@ to it; where both can be true at different times, both are kept and the time is 
 | The floor plans | Artifact https://claude.ai/artifact/6LNbcr1u9eQXDyB38uRqnk: 257 plans, 290 sheets, 1,901 key entries |
 | Status of the map pass | Project doc `claude/map-design-status.md` |
 | Creatures, people | Project docs `claude/bestiary-additions*.md`, `claude/bestiary-reed-jaw.md`, `claude/people-additions.md` |
-| The novel and story work | Another session. Project docs `claude/novel-plan.md`, `claude/held-the-gate-rpg-sheet.md`, `claude/novel-inventions-for-ruling.md`, `claude/novel-audit-2026-12-13.md`, `claude/novel-second-draft-guide.md`. Read on 2026-12-13; what they fix is in `docs/STORY-CONSTRAINTS.md`. The second draft is still being written there |
+| The novel and story work | Another session. Project docs `claude/novel-plan.md`, `claude/held-the-gate-rpg-sheet.md`, `claude/novel-inventions-for-ruling.md`, `claude/novel-audit-2026-12-13.md`, `claude/novel-second-draft-guide.md`. The second draft is finished and approved (O29 to O31, 2026-12-13); what it established is `lore/held-the-gate.md`, and what the books must hold to is in `docs/STORY-CONSTRAINTS.md` |
 
 ## What is done (2026-12-13)
 
 - The map: 28 zones, 257 places with floor plans and detail, 910 zone places, 120 hunting grounds (page version
-  1797213466-7c02: 257 plans, 290 sheets, 1,901 key entries). All accepted but the 16 newest hunting grounds, whose
-  places are new.
+  1797213466-7c02: 257 plans, 290 sheets, 1,901 key entries). All accepted (the 16 newest hunting grounds under O32,
+  2026-12-14).
 - 94 kinds of creature with full entries (the reed-jaw included). All accepted.
 - 14 hostile bands and 69 named people. All accepted. **On the map** (A1, 2026-12-13): 16 hunting grounds for the
   bands on 13 zone sheets, each zone sheet lists its bands and people, and 14 place pages name their keeper. The
@@ -107,14 +107,14 @@ to it; where both can be true at different times, both are kept and the time is 
   `data/people.json`, `data/bands.json`.
 - **Area sheets (A2): complete, 2026-12-13.** All 910 zone places and 989 rooms in 228 of 229 plans have a sheet
   (`data/areas/`; the 229th plan is `vault-edge`, which has none by rule). 910 + 989 + its 2 entries = the page's
-  1,901 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. New, not ruled on.
+  1,901 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. Approved (O32, 2026-12-14).
 - **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
   (`data/books/README.md`).
 - **Area books (B): 3 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3 the Watchhouse
   and the Causeway: 16 people, 20 road beats (15 winter, 5 thaw), 4 choices, 17 side quests, 5 shops, 25 lines, 4
   cutscenes. Z4 the Blackfen: 18 people, 6 road beats (1 winter, 5 thaw), 4 choices, 31 side quests, 9 shops, 20
   lines, 4 cutscenes. Z4b the Drowned Measures: 18 people, 4 road beats (all thaw), 4 choices, 21 side quests, 5
-  shops, 19 lines, 4 cutscenes. New, not ruled on.
+  shops, 19 lines, 4 cutscenes. Approved (O32, 2026-12-14).
 - **Compared with the lore, 2026-12-14** (`docs/LORE-COMPARISON.md`; run again with `node tools/check_lore.js`):
   all 1,899 sheets and both books. Eleven corrections on the sheets, three in the books, two rows of the people
   index; six places where the lore disagrees with itself are listed for the owner.
@@ -207,3 +207,12 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   book is all thaw. Twelve of its lines and most of its quests are the lore's own (the Readers, the Cutwarden
   adventure, Valid When Issued, the Rootstone Witness). Three invented details on the Z4b sheets replaced. Next: the
   Z2 book, the Bell Road.
+- 2026-12-14, 00:05, the owner: "update the lore copy. fix the 27 years. I approve of all. finish everything that
+  needs to be done before we actually start working on the game itself". Done first (pull request 35): `lore/`
+  brought up to the first repository's `main` after its pull request 3 (`CANON.md` O29 to O31, the new
+  `lore/held-the-gate.md`, Dole's band about forty in `godot-people.md` and the atlas, `people/the-novel.md`,
+  `README.md`); Merrick's twenty-seven years put back in the Z3 book (the comparison had removed them wrongly);
+  "I approve of all" recorded as O32 (the sheets, the three books, L1 to L9). `docs/STORY-CONSTRAINTS.md` brought up
+  to the rulings. The lore checker gives the same counts as before. Next: the Z2 book, the Bell Road, and on through
+  B, C, D and E.
+

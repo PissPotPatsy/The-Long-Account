@@ -372,7 +372,9 @@ blind, keeps the Register Hall by touch, reading the cut names with his fingers.
 
 ## The Drowned Lantern
 
-*Small complex · a coaching inn on the Causeway's far reach, three storeys and a lantern tower · held by the band who call themselves Ashbound, about a dozen people · danger III ·* *lore, with new details marked*
+*Small complex · a coaching inn on the Causeway's far reach, three storeys and a lantern tower · held by the band who call themselves Ashbound, about forty people at the start of the winter of S.30 and twenty-six by its thaw · danger III ·* *lore, with new details marked*
+
+*The band's size is O31 (2026-12-13), from the novel* Held the Gate*; until then this entry said "about a dozen people".*
 
 **At a glance.** The last coaching inn on the far reach of the Causeway, roofless above and dry below, where the band in grey rags winters and keeps its tally of every share it has ever given out.
 

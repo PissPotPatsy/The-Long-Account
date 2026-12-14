@@ -84,9 +84,17 @@ ending. What it adds, as the party sheet records it, and what the area books use
   third of a fire, no heat-stones, barley on the south bank; the band owing twenty-six measures at one in ten, in
   eels); Rafe's promise to Aud to keep the Quiet; the door, with the mail hanging inside it and Rafe on the bench.
 
-**The second draft's new particulars are listed for the owner's ruling** in the project doc
-`claude/novel-inventions-for-ruling.md`. Until they are ruled on, an area book that uses one marks its source as the
-party sheet or the novel, never as canon.
+**Ruled 2026-12-13 and 2026-12-14.** The owner approved the first draft (O29), the audit's five proposals (O30) and
+the second draft with every new particular and the four points from its cover-to-cover read (O31). The second draft
+is the novel's text of record, and what it established is canon: `lore/held-the-gate.md` lists it. An area book may
+now cite it as canon (O31, or the chapter). Facts fixed by the read that the books must hold to:
+
+- Corwen Dole's band was about forty at the start of the winter and twenty-six at the thaw, having buried nine (O31;
+  this overrides the older "about a dozen").
+- Ysolt has gone to the shaft head at every change of shift since she was sixteen; Aud is about thirty.
+- Merrick Thwaite was twenty-seven years on the wall; his bill kept its hook and lost its spike.
+- The Hang is used twice (chapters 7 and 29); Edda's stake, Merrick's bill and the long shield are under the gate.
+- Old Edrin was a man grown at the Breaking.
 
 ## What this means for the data already made
 
