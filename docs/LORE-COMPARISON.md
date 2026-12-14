@@ -57,8 +57,10 @@ second time.
 
 **In the books**
 
-- Z3: Merrick Thwaite was given "twenty-seven years on the wall". The lore gives no such number. Replaced with his
-  entry's words.
+- Z3: Merrick Thwaite was given "twenty-seven years on the wall". This check took it out because the people file gives
+  no number. **That was wrong, and it was put back on 2026-12-14 at the owner's word ("fix the 27 years")**: the
+  number is in the novel (chapter 22, and its approved inventions, now `lore/held-the-gate.md` section 2, ruled O29).
+  The lore copy here had not yet had the novel's rulings; it has now (`lore/CANON.md` O29 to O31).
 - Z3: Bryce was put on the roof with Dunn and Ansel. The record says only that he dies in the siege. Reworded.
 - Z3 and Z4: four looks and wants made word for word (Joan Tallis, Winna's children, Nan Curlew; Harl's widow's
   "want" was the lore's hook, not a want, and is now given as that).
