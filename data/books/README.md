@@ -50,3 +50,4 @@ check the wording of a find: that is checked by reading the area sheet.
 |---|---|
 | Z3 the Watchhouse and the Causeway | done: 16 people, 20 road beats, 4 choices, 17 quests, 5 shops, 25 lines, 4 cutscenes |
 | Z4 the Blackfen | done: 18 people, 6 road beats (1 winter, 5 thaw), 4 choices, 31 quests, 9 shops, 20 lines, 4 cutscenes |
+| Z4b the Drowned Measures | done: 18 people, 4 road beats (all thaw: the novel does not come here), 4 choices, 21 quests, 5 shops, 19 lines, 4 cutscenes |

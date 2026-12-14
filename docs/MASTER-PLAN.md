@@ -110,10 +110,11 @@ to it; where both can be true at different times, both are kept and the time is 
   1,901 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. New, not ruled on.
 - **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
   (`data/books/README.md`).
-- **Area books (B): 2 of 28**, built by `tools/gen_book.js`. Z3 the Watchhouse and the Causeway: 16 people, 20
-  road beats (15 winter, 5 thaw), 4 choices, 17 side quests, 5 shops, 25 lines, 4 cutscenes. Z4 the Blackfen: 18
-  people, 6 road beats (1 winter, 5 thaw), 4 choices, 31 side quests, 9 shops, 20 lines, 4 cutscenes. New, not
-  ruled on.
+- **Area books (B): 3 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3 the Watchhouse
+  and the Causeway: 16 people, 20 road beats (15 winter, 5 thaw), 4 choices, 17 side quests, 5 shops, 25 lines, 4
+  cutscenes. Z4 the Blackfen: 18 people, 6 road beats (1 winter, 5 thaw), 4 choices, 31 side quests, 9 shops, 20
+  lines, 4 cutscenes. Z4b the Drowned Measures: 18 people, 4 road beats (all thaw), 4 choices, 21 side quests, 5
+  shops, 19 lines, 4 cutscenes. New, not ruled on.
 - **Compared with the lore, 2026-12-14** (`docs/LORE-COMPARISON.md`; run again with `node tools/check_lore.js`):
   all 1,899 sheets and both books. Eleven corrections on the sheets, three in the books, two rows of the people
   index; six places where the lore disagrees with itself are listed for the owner.
@@ -202,3 +203,7 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-14, the owner left the lore's disagreements to Claude ("ill let you decide what to do with the
   disagreements"). Nine decided (L1 to L9, above), applied to the sheets, both books, the people index and one people
   file. Next: the Z4b book, the Measures.
+- 2026-12-14, twenty-eighth sitting: **the Z4b book, the Drowned Measures.** The novel does not come here, so the
+  book is all thaw. Twelve of its lines and most of its quests are the lore's own (the Readers, the Cutwarden
+  adventure, Valid When Issued, the Rootstone Witness). Three invented details on the Z4b sheets replaced. Next: the
+  Z2 book, the Bell Road.

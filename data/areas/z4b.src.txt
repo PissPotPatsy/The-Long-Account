@@ -36,7 +36,7 @@
 35 ~ open on the crest ~ none ~ cut wood, rain water ~ the passage: shared, and keeping it clear is the bank's first rule ~ ~ the bank households@the crest@always ~
 36 ~ a chimney-top standing in the water ~ none ~ marsh ~ a mark: the old village's foundations lie under the water on both sides ~ ~ ~ harrow eels@always
 37 ~ boards and stone at one of the Mouths ~ water turned aside ~ wet timber ~ the patch: it protects one household's room and worsens a neighbour's route ~ whose patch@12@ask next door ~ one household@the patch@day ~
-38 ~ a long shape low in the water ~ none ~ marsh ~ none: watch it before you pass ~ whether it is timber@15@timber turns with the current ~ ~ perhaps a reed-jaw@always
+38 ~ a long shape low in the water ~ none ~ marsh ~ none: watch it before you pass ~ whether it is timber@15@watch whether it drifts; a reed-jaw may lie a week in one place ~ ~ perhaps a reed-jaw@always
 39 ~ reeds hide the walk's edge ~ reed ~ marsh ~ the maintenance walk: there is a gap in it here ~ the gap@15@probe ahead with a pole ~ ~
 40 ~ open at the Cut's tail ~ the river ~ wet stone ~ the fallen retaining stone: good for mending a bank, for whoever can move it (four people, or a sledge) ~ ~ ~
 41 ~ open at a slide ~ none ~ mud ~ the carrying frame: it is somebody's, and the Return Shelf is where it belongs ~ whose mark is on it@12@look at the yoke ~ ~ a reed-jaw@always
@@ -44,7 +44,7 @@
 43 ~ a pole painted in bands ~ water ~ marsh ~ the pole: a Silt Readers' mark, a date cut at the water line ~ the date@10@read ~ ~
 44 ~ open on a bank; the water has come round both ends ~ flies, in the thaw ~ death, wet earth ~ the hurdle, half pegged; the dead man should be named or limed ~ who he was@15@ask on Milebank ~ ~
 45 ~ a square brick pillar alone on the rim ~ wind ~ old brick ~ the pillar: too thick to be a chimney, too short to be a tower; the Silt Readers sight on it ~ what it was for@12@it is one end of the survey ~ ~
-46 ~ straight pale lines under the surface, square to each other for a mile ~ none ~ marsh ~ a look-out over the drowned walls ~ a wall you could walk@12@a line of carp tails ~ ~
+46 ~ straight pale lines under the surface, square to each other for a mile ~ none ~ marsh ~ a look-out over the drowned walls ~ a wall you could walk@12@where the pale line shows nearest the surface at low water ~ ~
 47 ~ three squat brick ovens; square ponds beside them ~ none ~ old soot, clay ~ the ovens: shelter from wind; the wasters: bricks fused into lumps, good for nothing but ballast ~ a sound brick among the wasters@15@sort the heap ~ ~ harrow eels in the clay ponds@always
 48 ~ a squared stone at a wall corner ~ none ~ wet stone ~ the stone: cut with a crown and a number, a measure's corner ~ the number@10@read ~ ~
 49 ~ a square of stone a hand above the water; brick shows under it ~ water round the stone ~ marsh ~ the stone: the other end of the survey ~ that it answers the North Base@15@sight across the basin ~ ~ reed-jaws keep the deep pockets at this end@always
@@ -53,6 +53,6 @@
 52 ~ a post in the water with a rag ~ the rag snapping ~ marsh ~ a sign: a household's mark, and this bank is theirs ~ whose mark@12@ask on the next bank ~ ~
 53 ~ a roofless brick farmhouse on a square island of its own footings ~ water round the footings ~ old brick ~ the house: walls and no roof; the lintel stone, cut with words ~ the words on the lintel@10@read ~ ~ Greymaw on the dry approach@night
 54 ~ open on a bank ~ none ~ cut alder ~ the woodpile: the bank's; the tally chalked on the end log is the account ~ what is owed@12@read the chalk before rain does ~ ~
-55 ~ a brick-faced grave on a bank top with a tall headstone, alone, looking east ~ wind ~ wet brick ~ the grave: kept clean by the Silt Readers ~ what the headstone says@10@read ~ ~
+55 ~ a brick-faced grave on a bank top with a tall headstone, alone, looking east ~ wind ~ wet brick ~ the grave, alone on the bank top; somebody mows the path to it ~ what the headstone says@10@read ~ ~
 56 ~ dark water under the arch ~ a swirl ~ mud ~ none: the Silt Readers mark the pool on the sheet with a single tooth ~ how big it is@15@three people have said three sizes ~ ~ a sluice-pike@always
 57 ~ open; steam off the herd at dawn ~ lowing; goat bells ~ cattle ~ the bank they stand on: give it to them ~ whose goats graze among them@12@ask on Milebank ~ ~ wade-oxen@dawn; a bull in rut charges

@@ -1120,7 +1120,8 @@
     {
      "what": "whether it is timber",
      "dc": 15,
-     "how": "timber turns with the current"
+     "how": "watch whether it drifts",
+     "note": "a reed-jaw may lie a week in one place"
     }
    ],
    "who": [],
@@ -1335,7 +1336,7 @@
     {
      "what": "a wall you could walk",
      "dc": 12,
-     "how": "a line of carp tails"
+     "how": "where the pale line shows nearest the surface at low water"
     }
    ],
    "who": [],
@@ -1588,7 +1589,8 @@
    "sound": "wind",
    "smell": "wet brick",
    "use": [
-    "the grave: kept clean by the Silt Readers"
+    "the grave, alone on the bank top",
+    "somebody mows the path to it"
    ],
    "finds": [
     {

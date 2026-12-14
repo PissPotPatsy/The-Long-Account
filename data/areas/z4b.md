@@ -398,7 +398,7 @@ Built from `z4b.src.txt` by `tools/gen_areas.js`. 57 places. New work, not yet r
 - **Sound:** none
 - **Smell:** marsh
 - **Can be used:** none: watch it before you pass
-- **Can be found:** whether it is timber (DC 15: timber turns with the current)
+- **Can be found:** whether it is timber (DC 15: watch whether it drifts; a reed-jaw may lie a week in one place)
 - **What hunts:** perhaps a reed-jaw (always)
 
 ## 39. A gap in the walk hidden by reeds
@@ -479,7 +479,7 @@ Built from `z4b.src.txt` by `tools/gen_areas.js`. 57 places. New work, not yet r
 - **Sound:** none
 - **Smell:** marsh
 - **Can be used:** a look-out over the drowned walls
-- **Can be found:** a wall you could walk (DC 12: a line of carp tails)
+- **Can be found:** a wall you could walk (DC 12: where the pale line shows nearest the surface at low water)
 
 ## 47. The Culvert Kilns
 
@@ -572,7 +572,7 @@ Built from `z4b.src.txt` by `tools/gen_areas.js`. 57 places. New work, not yet r
 - **Light:** a brick-faced grave on a bank top with a tall headstone, alone, looking east
 - **Sound:** wind
 - **Smell:** wet brick
-- **Can be used:** the grave: kept clean by the Silt Readers
+- **Can be used:** the grave, alone on the bank top; somebody mows the path to it
 - **Can be found:** what the headstone says (DC 10: read)
 
 ## 56. A sluice-pike under the King's Sluice

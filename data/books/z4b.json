@@ -1,0 +1,1236 @@
+{
+ "zone": "z4b",
+ "name": "Z4b, the Drowned Measures",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the twenty-eighth sitting. The novel's road does not enter the Measures: no chapter of Held the Gate is set here. So this book has no winter beats, and everything in it is tagged thaw: it is Part Two's country.",
+ "lore": [
+  "The Drowned Measures are a basin about twenty miles across, two days by bank and boat, reached from the Bell Road's quarry branch past Rook's Stair. It was the Crown's great drainage scheme, the King's Measures: low wet ground walled into measured fields by royal surveyors two centuries ago, drained through cuts, mouths and brick culverts, and let to tenants by the measure. After S.0 nobody kept the sluices. The water came back a field at a time, and the people stayed on what was highest: banks, foundations, old survey posts, roofs.",
+  "Its question is who is entitled to stay dry when protecting one bank sends water toward another. There is no basin-wide master lever.",
+  "The Silt Readers, twelve people at the Dry Table, began when an old crossing mark survived while the bank under it moved, and they started dating their observations. A depth mark without a date is a lie. A reading is not a promise. Immediate warnings are free; detailed readings are sold. Their contradiction is unequal timeliness: paying clients get the freshest readings.",
+  "The Cutwardens do drainage work for hire under Hadrin Mott. Their principle: if everyone needs it open, everyone owes a hand. Their contradiction: necessary maintenance becomes a claim to ownership.",
+  "The households hold the dry ground: the bank households on Milebank, the post households at the Peg Houses, the three plot households in the lower basin, the Low Rack Four below the narrowed channel, and the Pound's goat-keepers on the west edge.",
+  "Old magic here is almost none, by the lore's own ruling: a shift is not a magical relocation, and nobody detects weight by magic. The oldest survey posts were staked by Stakeby's hands in the old way, and they are the ones that never lean.",
+  "Tapping is heard east of the Return Shelf. Drift against submerged stone explains some of it; the rest is untraced, and the Readers record its direction, timing and limits."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing the novel tells changes the Measures. Rafe, Merrick and Edda never came here.",
+   "from": "the novel's chapter list"
+  },
+  {
+   "what": "It is spring: in the Lower Measures the living trees flower over the flood.",
+   "from": "atlas"
+  },
+  {
+   "what": "Edda Wray, a stake-hand of Stakeby, is at the Watchhouse and does not walk. The oldest survey posts here, the ones that never lean, were staked by Stakeby's hands.",
+   "from": "atlas; novel, chapter 27"
+  },
+  {
+   "what": "Mara Venn of Merewick would give a great deal for another parish's book, and the drowned church off Milebank still has its register.",
+   "from": "atlas"
+  }
+ ],
+ "people": [
+  {
+   "name": "Ulla Renn",
+   "who": "Silt Reader who keeps the sheets. She teaches her notation and makes duplicates so the archive can survive her, but withholds current detailed sheets when she believes releasing them would destroy the household's income.",
+   "at": [
+    "dry-table-5"
+   ],
+   "knows": "Every sheet, and which clients and boards received a recommendation."
+  },
+  {
+   "name": "Neris Kett",
+   "who": "Silt Reader who makes the field observations. She records her failed soundings and uncertain references rather than cleaning them out of a report, and gives immediate danger warnings freely. She is not Kett of the Gutter Kin.",
+   "at": [
+    "dry-table-3",
+    "dry-table-2"
+   ]
+  },
+  {
+   "name": "Dain Orrel",
+   "who": "Silt Reader who repairs poles and escorts crossings. He proposes small witnessed household contributions to support public notices, while detailed escorts remain paid; residents fear another tithe.",
+   "at": [
+    "dry-table-3"
+   ],
+   "sells": "An escort across a crossing, on stated terms."
+  },
+  {
+   "name": "Berra Tull",
+   "who": "Bank maintainer of Milebank, who keeps the Red Stitch's inspection history and watches where visitors step before asking their names.",
+   "at": [
+    "z4b-9"
+   ],
+   "looks": "a shortened patched coat and brown kerchief"
+  },
+  {
+   "name": "Orenna Sedge",
+   "who": "Bank keeper at the Peg Houses. She belongs to no faction.",
+   "at": [
+    "peg-houses-3"
+   ],
+   "looks": "broad-handed in an oversized grey coat with shortened sleeves",
+   "wants": "the Readers' notation taught locally so residents can keep their own records"
+  },
+  {
+   "name": "Hadrin Mott",
+   "who": "Cutwarden work caller. He will stop visibly failing work, but too easily treats inability to contribute as refusal. Alarm makes him count unfinished jobs before remembering who cannot do them.",
+   "looks": "broad, weathered, a short peat coat with a pale strap-worn shoulder patch and a folded work list"
+  },
+  {
+   "name": "Sella Vey",
+   "who": "Cutwarden opening keeper. She records previous opening positions, cooperates with Neris, and can close a route against Hadrin's wishes. She will not certify a route she has not observed.",
+   "looks": "lean, cropped hair, dark hood, mostly obsolete keys, wedges and retaining pins"
+  },
+  {
+   "name": "Pellan Rusk",
+   "who": "Household advocate. He notices when detours assume unburdened, able-bodied travellers, and wants basic access guaranteed but lacks the labour to promise it. No link to Dema Rusk.",
+   "looks": "a former carrier with a built-up right boot and a slow, deliberate gait"
+  },
+  {
+   "name": "Esken Vale",
+   "who": "A carrier who has come back without his handcart. No link to Oren Vale or Dren Vale.",
+   "at": [
+    "far-bank-gate-2"
+   ]
+  },
+  {
+   "name": "Mara Holt",
+   "who": "Caller and tally keeper of the Low Rack Four, the salvage partnership below the narrowed channel.",
+   "at": [
+    "z4b-21"
+   ],
+   "looks": "waxed board case, repairs every numeral that smears",
+   "wants": "Bring all four home with enough recovered goods to pay the carriers."
+  },
+  {
+   "name": "Osric Dane",
+   "who": "Hauler of the Low Rack Four. He hides how much his shoulder hurts, but will admit it when asked privately.",
+   "at": [
+    "z4b-21"
+   ],
+   "looks": "patched shoulder harness, checks each load aloud",
+   "wants": "Recover the borrowed frame before anything else."
+  },
+  {
+   "name": "Fenna Wale",
+   "who": "Sorter and cloth repairer of the Low Rack Four. She owns no share of the metal and resents how the tally values it.",
+   "at": [
+    "z4b-21"
+   ],
+   "looks": "hems tucked up, bone needles in a dry tin",
+   "wants": "Save bedding and seed sacks before scrap metal."
+  },
+  {
+   "name": "Tollen Pike",
+   "who": "Runner and landing watcher of the Low Rack Four. He knows the checked foot return, not every bank shortcut.",
+   "at": [
+    "z4b-21"
+   ],
+   "looks": "short coat, spare dry socks wrapped in cloth",
+   "wants": "Be trusted with warning duty rather than always sent for scraps."
+  },
+  {
+   "name": "Hesta and Corren Marr",
+   "who": "Adult siblings at the Reed Yard: a reed-drying lean-to and a sleeping room on a low stone sill. Damp reaches the lowest stored reeds first. Corren distrusts losing access to the yard.",
+   "at": [
+    "z4b-30"
+   ]
+  },
+  {
+   "name": "Elsweth and Jory Pell",
+   "who": "Widow Elsweth Pell and her adult son Jory at the Three Steps. Elsweth cannot manage the muddy approach without help. Jory refuses to leave her alone to join a work gang; this is care work, not laziness.",
+   "at": [
+    "z4b-29"
+   ]
+  },
+  {
+   "name": "Devren, Alis and Noll Hobb",
+   "who": "At the Bent Fence, whose patched fence could block the shared approach if it loosens. They hold the neighbourhood's borrowed carrying frame, and will lend it if its return and present condition are witnessed.",
+   "at": [
+    "z4b-28"
+   ],
+   "wants": "Alis wants a repair crew; Noll wants the household moved before more labor is promised."
+  },
+  {
+   "name": "Seth Tench",
+   "who": "Keeps goats in the Pound with his wife. They did not build it and pay nobody. Placid, evasive about whose the Pound is.",
+   "at": [
+    "site-z4b-51-2"
+   ],
+   "looks": "hairy, mild, goat-smelling, in a coat of felted kid and a hat of plaited reed",
+   "wants": "nobody to ask"
+  },
+  {
+   "name": "Ruth Tench",
+   "who": "His wife. Scrupulous, anxious. She has kept the count the Pound stopped keeping, and will show it to a Silt Reader and to nobody else.",
+   "at": [
+    "site-z4b-51-2"
+   ],
+   "looks": "thin, sharp, a pound-keeper's tally board hung at her belt that she found there and has kept up",
+   "wants": "to know who is owed for thirty years of impounded beasts"
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "Down the quarry branch",
+   "at": [
+    "z4b-1",
+    "z4b-31"
+   ],
+   "what": "New placement. The company comes down the quarry branch from Rook's Stair, a one-day leg on the Chart, and sees the basin's ruled rectangles showing through the water."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The boards at the Dry Table",
+   "at": [
+    "dry-table-6",
+    "dry-table-1"
+   ],
+   "who": [
+    "Ulla Renn"
+   ],
+   "what": "The lore's place, met first. The first board's warnings are free; the second board's services and debts are larger. Clients wait on the steps. A company can buy a reading, or earn one."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "At dusk, a hire",
+   "at": [
+    "z4b-13",
+    "three-plots-1"
+   ],
+   "who": [
+    "Hadrin Mott",
+    "Sella Vey"
+   ],
+   "what": "The lore's own adventure, placed here: at dusk Hadrin hires the party to escort Sella to an orchard drainage opening, witness its condition and return her assessment to Milebank. A real debris obstruction is backing water toward three occupied plots."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "Another parish's book",
+   "at": [
+    "z4b-10"
+   ],
+   "who": [
+    "Mara Venn"
+   ],
+   "what": "The atlas's hook, joined to the Z4 book: the drowned church's register, in a tin box in the vestry, for Mara Venn of Merewick. By boat, at low water, if you dare."
+  }
+ ],
+ "choices": [
+  {
+   "title": "The opening that must stay shut",
+   "part": "thaw",
+   "at": [
+    "three-plots-1",
+    "z4b-21"
+   ],
+   "sides": [
+    {
+     "choose": "Open it now",
+     "lose": "The downstream exposure is unmeasured, and the Low Rack Four never heard the work was coming."
+    },
+    {
+     "choose": "Warn downstream first, or wait for another observation",
+     "lose": "The water keeps backing toward the three plots while you do, and Hadrin's posted promise is broken."
+    }
+   ]
+  },
+  {
+   "title": "The choked Mouth",
+   "part": "thaw",
+   "at": [
+    "z4b-15",
+    "z4b-37"
+   ],
+   "sides": [
+    {
+     "choose": "Clear it",
+     "lose": "The water falls for three households and rises for two others (atlas)."
+    },
+    {
+     "choose": "Leave it",
+     "lose": "The three households stay wet."
+    }
+   ]
+  },
+  {
+   "title": "The Rootstone Witness",
+   "part": "thaw",
+   "at": [
+    "z4b-27"
+   ],
+   "sides": [
+    {
+     "choose": "Document it in place",
+     "lose": "Time, a witness, and a second visit; the bronze stays in the water."
+    },
+    {
+     "choose": "Prise it off",
+     "lose": "Removing an undocumented plate destroys its positional value even if the bronze remains (lore)."
+    }
+   ]
+  },
+  {
+   "title": "Free or fresh",
+   "part": "thaw",
+   "at": [
+    "dry-table-6"
+   ],
+   "sides": [
+    {
+     "choose": "Take the free warning only",
+     "lose": "It says what is immediately lethal, not whether the load will cross."
+    },
+    {
+     "choose": "Pay for a detailed reading",
+     "lose": "The price, and the knowledge that poorer people get the same reading after it has changed."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "Buy a reading, or earn one",
+   "giver": "Ulla Renn",
+   "need": "The atlas's hook: bring a dated observation and see it posted.",
+   "steps": [
+    {
+     "do": "Take a reading at a banded pole: the depth, the date, and how far the water has moved since.",
+     "at": [
+      "z4b-2",
+      "z4b-43"
+     ]
+    },
+    {
+     "do": "Bring it to the Dry Table with its place, time and limits.",
+     "at": [
+      "dry-table-5"
+     ],
+     "who": [
+      "Ulla Renn"
+     ]
+    }
+   ],
+   "outcome": "Posted, it is an observation, not a promise. The playbook's Read the Ground procedure applies (lore).",
+   "reward": "C2: a reading of your own route"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "Valid when issued",
+   "giver": "Esken Vale",
+   "need": "The lore's own quest. Esken came back without his handcart. His notice said foot passage was observed. He went on foot, and he pulled the cart.",
+   "steps": [
+    {
+     "do": "Find Esken at the Return Shelf, some days.",
+     "at": [
+      "far-bank-gate-2"
+     ],
+     "who": [
+      "Esken Vale"
+     ]
+    },
+    {
+     "do": "Inspect the approach from verified ground and recover what can be recovered.",
+     "at": [
+      "z4b-23",
+      "z4b-41"
+     ]
+    },
+    {
+     "do": "Compare the original notice, the work record, the correction's time and a witness to the changed route.",
+     "at": [
+      "dry-table-6"
+     ]
+    },
+    {
+     "do": "Settle it before witnesses.",
+     "at": [
+      "dry-table-3"
+     ],
+     "who": [
+      "Ulla Renn"
+     ]
+    }
+   ],
+   "outcome": "The lore sets the sequence: the notice was honestly limited but easily misunderstood; Esken took a loaded handcart; the Cutwardens altered a nearby opening after the observation; a correction reached Milebank but missed Esken after he changed his route. No fact alone absolves everyone. Recovered goods stay recovered.",
+   "reward": "C3: whatever of the handcart's load comes back to Esken"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The opening that must stay shut",
+   "giver": "Hadrin Mott",
+   "need": "The lore's own adventure. A real obstruction is backing water toward three occupied plots; clearing it may affect the salvagers below. Hadrin posted a promise too early: OPENING CLEARED BEFORE NIGHTFALL. PASSAGE TO FOLLOW.",
+   "steps": [
+    {
+     "do": "Escort Sella Vey to the opening and witness what is found.",
+     "who": [
+      "Sella Vey"
+     ],
+     "at": [
+      "z4b-42"
+     ]
+    },
+    {
+     "do": "Hear the three households: the Reed Yard, the Three Steps, the Bent Fence.",
+     "at": [
+      "z4b-30",
+      "z4b-29",
+      "z4b-28"
+     ],
+     "who": [
+      "Hesta and Corren Marr",
+      "Elsweth and Jory Pell",
+      "Devren, Alis and Noll Hobb"
+     ]
+    },
+    {
+     "do": "Warn the Low Rack Four below the narrowed channel, or do not.",
+     "at": [
+      "z4b-21"
+     ],
+     "who": [
+      "Mara Holt"
+     ]
+    }
+   ],
+   "outcome": "No solution is required to reveal a villain. Whatever is done, Sella turns the premature notice over and writes WORK DELAYED. PEOPLE STILL PRESENT. (lore)",
+   "reward": "C3: recovery labour, salt measures, equipment, or a bounded work exchange, agreed before departure (lore)"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "Work the Stitch",
+   "giver": "Berra Tull",
+   "need": "The atlas's hook: work the Stitch and earn a place. Bank labour is paid in food and a dry bed.",
+   "steps": [
+    {
+     "do": "Read the Stitch's inspection history.",
+     "at": [
+      "z4b-9"
+     ],
+     "who": [
+      "Berra Tull"
+     ]
+    },
+    {
+     "do": "Work the seam. Keep the passage clear while you do.",
+     "at": [
+      "z4b-9",
+      "z4b-35"
+     ]
+    }
+   ],
+   "outcome": "Repairing the seam can actually improve the bank. It does not instantly create enough dry rooms for everyone (lore). Established households can pay in materials; newcomers are usually expected to enter the water.",
+   "reward": "C3: food and a dry bed on Milebank"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "Another parish's book",
+   "giver": "Mara Venn, at Merewick (Z4)",
+   "need": "The atlas's hook: raise the drowned church's register for Mara Venn, who would give a great deal for another parish's book.",
+   "steps": [
+    {
+     "do": "Go out by boat at low water to the church roof a hundred paces off the bank.",
+     "at": [
+      "z4b-10"
+     ]
+    },
+    {
+     "do": "Find the tin box in the vestry. The plate and the bell are there too.",
+     "at": [
+      "z4b-10"
+     ]
+    },
+    {
+     "do": "Carry the register to Merewick's record room.",
+     "at": [
+      "merewick-4"
+     ],
+     "who": [
+      "Mara Venn"
+     ]
+    }
+   ],
+   "outcome": "Whose book it is, Milebank's or Merewick's to keep, is not written. The village rings no bell; the bell stays hung unless somebody decides otherwise.",
+   "reward": "not set: the lore says she would give a great deal"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "Settle the Crooked Pair",
+   "giver": "Orenna Sedge",
+   "need": "Two survey posts once read together; one now leans, so the village's book and the Readers' sheet disagree, and neither side is lying.",
+   "steps": [
+    {
+     "do": "Find which is the King's post: the upright one, staked with the word, which has never moved.",
+     "at": [
+      "peg-houses-2"
+     ]
+    },
+    {
+     "do": "Establish an independent reference and a witnessed copying arrangement.",
+     "at": [
+      "peg-houses-3"
+     ],
+     "who": [
+      "Orenna Sedge"
+     ]
+    },
+    {
+     "do": "Teach Orenna the notation, or bring a Reader who will.",
+     "at": [
+      "dry-table-5"
+     ],
+     "who": [
+      "Ulla Renn"
+     ]
+    }
+   ],
+   "outcome": "Residents are not obliged to join the Silt Readers in exchange for being taught (lore). The local book stays not for sale; copying it is a favour.",
+   "reward": "C2: a copy from the local book"
+  },
+  {
+   "id": "Q7",
+   "part": "thaw",
+   "title": "The survey hut's rods",
+   "giver": "nobody",
+   "need": "A survey hut lies under the water. Surveyors' brass rods are in it, some of them already salvaged by the Peg Houses.",
+   "steps": [
+    {
+     "do": "Dive at low water.",
+     "at": [
+      "z4b-6"
+     ]
+    },
+    {
+     "do": "Ask at the drying screens what the post households would take for one of theirs.",
+     "at": [
+      "peg-houses-4"
+     ]
+    }
+   ],
+   "outcome": "New: the rods raised are the company's; the rods on the screens are the Peg Houses'. A rod is a measuring rod, and what it can be used for is for the things batch (C).",
+   "reward": "C2: a surveyor's brass rod"
+  },
+  {
+   "id": "Q8",
+   "part": "thaw",
+   "title": "The choked Mouth",
+   "giver": "nobody",
+   "need": "The atlas's hook: clear the choked Mouth and lower the water for three households, and raise it for two others.",
+   "steps": [
+    {
+     "do": "Watch a floating stick to see how far the first mouth is useful.",
+     "at": [
+      "three-mouths-1"
+     ]
+    },
+    {
+     "do": "Read the repairs at the third mouth, oldest to newest.",
+     "at": [
+      "three-mouths-3"
+     ]
+    },
+    {
+     "do": "Ask next door whose patch sends the water there. Warn of the tradeoff before work begins.",
+     "at": [
+      "z4b-37"
+     ]
+    }
+   ],
+   "outcome": "The lore's useful conflict: first reinforcing the protected room may permit a limited reopening that benefits both. Each intervention changes one opening, not the whole basin.",
+   "reward": "none"
+  },
+  {
+   "id": "Q9",
+   "part": "thaw",
+   "title": "The King's Sluice",
+   "giver": "nobody",
+   "need": "Tall brick vaults run a mile under the basin to a pumping hall where a great treadwheel stands in black water.",
+   "steps": [
+    {
+     "do": "Wait at low water until the arch's crown shows above the water.",
+     "at": [
+      "z4b-16"
+     ]
+    },
+    {
+     "do": "Go in by boat. The sluice gates are rusted open. Harrow eels are in the vaults, and a sluice-pike in the pool.",
+     "at": [
+      "three-mouths-5"
+     ]
+    },
+    {
+     "do": "Climb to the keeper's room above the waterline.",
+     "at": [
+      "three-mouths-6"
+     ]
+    }
+   ],
+   "outcome": "The water rising while you are inside is the danger (V). Whether the pumping hall is where the tapping comes from is not written.",
+   "reward": "C2: the sluice-keepers' last log, a set of sluice keys, lamp oil in sealed jars, and the King's drainage plan of the whole basin"
+  },
+  {
+   "id": "Q10",
+   "part": "thaw",
+   "title": "What the reed-jaws took",
+   "giver": "Neris Kett",
+   "need": "The atlas's hooks: read the Four Steps for the Readers, and find what the reed-jaws took from the landing.",
+   "steps": [
+    {
+     "do": "Walk the maintenance walk; probe ahead with a pole where the reeds hide a gap.",
+     "at": [
+      "long-cut-2",
+      "z4b-39"
+     ]
+    },
+    {
+     "do": "Read which step the water stands at, after checking the steps' stability.",
+     "at": [
+      "z4b-19"
+     ]
+    },
+    {
+     "do": "Look above the waterline at the slides: a carrying frame, a boot, a drowned pack with its load.",
+     "at": [
+      "z4b-17",
+      "z4b-20"
+     ]
+    }
+   ],
+   "outcome": "The Four Steps are a local station, not a zero level for the basin (lore). What is found at a slide belongs on the Return Shelf.",
+   "reward": "C2: a posted reading"
+  },
+  {
+   "id": "Q11",
+   "part": "thaw",
+   "title": "Return something to its owner",
+   "giver": "nobody",
+   "need": "The Return Shelf holds belongings that are someone's, each with a scrap of cloth giving where it was found. Taking one is theft; returning one is a debt owed to you (atlas).",
+   "steps": [
+    {
+     "do": "Carry the frame from the slide to the Shelf, with where it was found.",
+     "at": [
+      "z4b-41",
+      "far-bank-gate-2"
+     ]
+    },
+    {
+     "do": "Walk the Shelf for something of someone you know.",
+     "at": [
+      "far-bank-gate-2"
+     ]
+    }
+   ],
+   "outcome": "A debt owed to the company, in whatever the owner can give. Two people may claim one tool with different credible evidence (lore); that needs claimants and evidence, not a guess.",
+   "reward": "a debt owed to you"
+  },
+  {
+   "id": "Q12",
+   "part": "thaw",
+   "title": "Trace the tapping",
+   "giver": "the Silt Readers",
+   "need": "Tapping east of the Shelf. Drift explains some of it; the rest is untraced.",
+   "steps": [
+    {
+     "do": "Listen on the drowned approach. Record direction, timing and limits.",
+     "at": [
+      "z4b-25"
+     ]
+    },
+    {
+     "do": "Bring the record to the Dry Table.",
+     "at": [
+      "dry-table-5"
+     ],
+     "who": [
+      "Ulla Renn"
+     ]
+    }
+   ],
+   "outcome": "The record is posted. It establishes neither a new beast nor an explanation of the Hush (lore). The quest does not say what the rest is.",
+   "reward": "none: an entry"
+  },
+  {
+   "id": "Q13",
+   "part": "thaw",
+   "title": "The Rootstone Witness",
+   "giver": "Dain Orrel",
+   "need": "The atlas's hook: settle the socket's reference. A bronze plate on a masonry footing in the Drowned Orchard, cut SET FROM THE STONE, NOT THE POST, then POST MOVED. STONE NOT PROVED, then WITNESSED BY THREE. PAID BY TWO.",
+   "steps": [
+    {
+     "do": "Find the plate in the socket's footing at low water, by a sketch, the socket's line or a witness.",
+     "at": [
+      "z4b-27"
+     ]
+    },
+    {
+     "do": "Document it: place, orientation, inscriptions, damage.",
+     "at": [
+      "z4b-27"
+     ]
+    },
+    {
+     "do": "Compare an independent reference before calling it verified.",
+     "at": [
+      "dry-table-3"
+     ],
+     "who": [
+      "Dain Orrel"
+     ]
+    }
+   ],
+   "outcome": "A verified station supports comparison for orchard forecasts. No map reveal, no guaranteed crossing (lore). Dain can propose a replacement measuring bracket.",
+   "reward": "none: a station"
+  },
+  {
+   "id": "Q14",
+   "part": "thaw",
+   "title": "Graft the living trees",
+   "giver": "the plot households",
+   "need": "The atlas's hook: graft the five living trees somewhere dry. They flower over the flood in spring; the plot households come for apples in autumn.",
+   "steps": [
+    {
+     "do": "Cut scions from the living tops.",
+     "at": [
+      "z4b-27"
+     ]
+    },
+    {
+     "do": "Find somewhere dry enough to keep them.",
+     "at": [
+      "z4b-28"
+     ]
+    }
+   ],
+   "outcome": "Where in the basin is dry enough is not written. Whatever takes is new.",
+   "reward": "C3: applewood; apples, in autumn"
+  },
+  {
+   "id": "Q15",
+   "part": "thaw",
+   "title": "Sight the lines",
+   "giver": "nobody",
+   "need": "An earth mound the King's surveyors raised to sight their lines, with a stone sighting table grooved toward each of the basin's marks.",
+   "steps": [
+    {
+     "do": "Climb the mound at low water and see the field system whole.",
+     "at": [
+      "z4b-4"
+     ]
+    },
+    {
+     "do": "Sight along each groove.",
+     "at": [
+      "site-z4b-4-2"
+     ]
+    }
+   ],
+   "outcome": "A dry camp, and a way to tell a straight line from a moved one. Everything the King's surveyors laid out is straight.",
+   "reward": "none"
+  },
+  {
+   "id": "Q16",
+   "part": "thaw",
+   "title": "From this point, to this point",
+   "giver": "nobody",
+   "need": "A brick pillar on the north-east rim cut FROM THIS POINT; a square of stone in the flooded south-west cut TO THIS POINT; a surveyor's grave between them, its name flaked away.",
+   "steps": [
+    {
+     "do": "Climb the North Base and find the stud on the cap, with a cross cut finer than a hair.",
+     "at": [
+      "site-z4b-45-2",
+      "site-z4b-45-3"
+     ]
+    },
+    {
+     "do": "Go out along the wall-top at low water to the South Base and feel for the words under the water.",
+     "at": [
+      "site-z4b-49-1",
+      "site-z4b-49-3"
+     ]
+    },
+    {
+     "do": "Read the headstone: HIS MAJESTY'S SURVEYOR OF THE MEASURES, a blank, and under it, in another hand, HE WAS OUT BY A FOOT.",
+     "at": [
+      "site-z4b-55-3"
+     ]
+    }
+   ],
+   "outcome": "The two bases answer each other across the basin. Who the surveyor was, and where the foot went wrong, are not written. Somebody mows the path to the grave.",
+   "reward": "none"
+  },
+  {
+   "id": "Q17",
+   "part": "thaw",
+   "title": "The last firing",
+   "giver": "nobody",
+   "need": "Three brick ovens with a last firing stacked and never lit, green bricks by the thousand, and one brick set apart: a crown, a surveyor's initials, and THE LAST.",
+   "steps": [
+    {
+     "do": "Look at the top of the waster heap for the brick set apart.",
+     "at": [
+      "site-z4b-47-3"
+     ]
+    },
+    {
+     "do": "Sort the heap for a sound brick, or fire the kilns.",
+     "at": [
+      "z4b-47",
+      "site-z4b-47-2"
+     ]
+    }
+   ],
+   "outcome": "New: fired, they are brick for mending a bank or a room. What the fuel costs is not set.",
+   "reward": "C3: brick"
+  },
+  {
+   "id": "Q18",
+   "part": "thaw",
+   "title": "The Pound's count",
+   "giver": "Ruth Tench",
+   "need": "She has kept the count the Pound stopped keeping, and will show it to a Silt Reader and to nobody else. She wants to know who is owed for thirty years of impounded beasts.",
+   "steps": [
+    {
+     "do": "Read the tariff board at the gate and the slate in the pinder's hut. The last entry is a plough-ox, S.0.",
+     "at": [
+      "site-z4b-51-1",
+      "site-z4b-51-3"
+     ]
+    },
+    {
+     "do": "Bring a Silt Reader to the Pound.",
+     "at": [
+      "site-z4b-51-2"
+     ],
+     "who": [
+      "Ruth Tench",
+      "Neris Kett"
+     ]
+    }
+   ],
+   "outcome": "The count is shown. Who is owed is not written, and Seth would rather nobody asked.",
+   "reward": "C3: milk, and shelter by the household's leave"
+  },
+  {
+   "id": "Q19",
+   "part": "thaw",
+   "title": "Keep the wall",
+   "giver": "nobody",
+   "need": "A roofless farmhouse on its own footings, its lintel cut with a crown, a measure number and four lines of lease: so many bushels at harvest, and KEEP THE WALL.",
+   "steps": [
+    {
+     "do": "Read the lintel.",
+     "at": [
+      "site-z4b-53-3"
+     ]
+    },
+    {
+     "do": "Look east from the door: the wall is the one that failed.",
+     "at": [
+      "site-z4b-53-3"
+     ]
+    },
+    {
+     "do": "Find the same measure number on a Rent Stone corner.",
+     "at": [
+      "site-z4b-14-3"
+     ]
+    }
+   ],
+   "outcome": "Who let the wall fail is not written. Somebody ate mussels on the platform for a season.",
+   "reward": "C3: a dresser and a cheese press"
+  },
+  {
+   "id": "Q20",
+   "part": "thaw",
+   "title": "The eel pens",
+   "giver": "the bank households",
+   "need": "Plank pens along Milebank's lee side where the bank households keep eels alive until they are wanted. They are counted.",
+   "steps": [
+    {
+     "do": "Read the mark on each gate.",
+     "at": [
+      "z4b-8"
+     ]
+    },
+    {
+     "do": "Use the shared lifting net and hang it back on its hook.",
+     "at": [
+      "site-z4b-8-3"
+     ]
+    }
+   ],
+   "outcome": "New: eels bought from a pen's household are theirs to price. The Watchhouse's debt is paid in eels too (Z3).",
+   "reward": "C3: eels, from a household"
+  },
+  {
+   "id": "Q21",
+   "part": "thaw",
+   "title": "A man on his bank",
+   "giver": "nobody",
+   "need": "A man lying on a bank he was mending, his hurdle half pegged. The water has since come round both ends.",
+   "steps": [
+    {
+     "do": "Ask on Milebank who he was.",
+     "at": [
+      "z4b-44",
+      "z4b-9"
+     ]
+    },
+    {
+     "do": "Name him, or lime him.",
+     "at": [
+      "z4b-44"
+     ]
+    }
+   ],
+   "outcome": "Who he was is for Milebank to say.",
+   "reward": "none"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The Silt Readers",
+   "part": "thaw",
+   "at": [
+    "dry-table-6",
+    "dry-table-5"
+   ],
+   "how": "By the boards outside. Immediate warnings are free. Readings, escorts and copies are sold on named terms: payment, scope, cancellation and any equipment loan (the crossing articles).",
+   "stock": [
+    {
+     "what": "An immediate warning",
+     "price": "free (lore)"
+    },
+    {
+     "what": "A reading",
+     "price": "not set (sold, or free if the danger is immediate)"
+    },
+    {
+     "what": "A cargo-specific survey",
+     "price": "not set"
+    },
+    {
+     "what": "A copy of an old sheet that shows where a road ran",
+     "price": "not set"
+    },
+    {
+     "what": "An escort across a crossing, with Dain Orrel",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The Cutwardens",
+   "part": "thaw",
+   "how": "Drainage work for hire. Terms are agreed before departure.",
+   "stock": [
+    {
+     "what": "Clearing an opening",
+     "price": "not set"
+    },
+    {
+     "what": "Carrying a warning",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The post households",
+   "part": "thaw",
+   "at": [
+    "peg-houses-1",
+    "peg-houses-4"
+   ],
+   "how": "The rooms open to trade by day. The local book is not for sale.",
+   "stock": [
+    {
+     "what": "Fish",
+     "price": "not set"
+    },
+    {
+     "what": "A surveyor's brass rod",
+     "price": "not set: ask what they would take"
+    }
+   ]
+  },
+  {
+   "keeper": "The bank households",
+   "part": "thaw",
+   "at": [
+    "z4b-9"
+   ],
+   "how": "Bank labour is paid in food and a dry bed.",
+   "stock": [
+    {
+     "what": "Food and a dry bed",
+     "price": "bank labour (atlas)"
+    }
+   ]
+  },
+  {
+   "keeper": "Seth Tench",
+   "part": "thaw",
+   "at": [
+    "site-z4b-51-2"
+   ],
+   "how": "By the household's leave.",
+   "stock": [
+    {
+     "what": "Shelter and milk",
+     "price": "by leave"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Ulla Renn"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "A depth mark without a date is a lie.",
+   "when": "the Readers' saying"
+  },
+  {
+   "who": [
+    "Neris Kett"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "A reading is not a promise.",
+   "when": "the Readers' saying"
+  },
+  {
+   "who": [
+    "Hadrin Mott"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "She looks at it. You sign what you saw. Nobody asks you to mend anything.",
+   "when": "the hire, at dusk"
+  },
+  {
+   "who": [
+    "Hadrin Mott"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "If everyone needs it open, everyone owes a hand.",
+   "when": "the Cutwardens' saying"
+  },
+  {
+   "who": [
+    "Sella Vey"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "If it were routine, he would have sent someone who owes him.",
+   "when": "answering Hadrin"
+  },
+  {
+   "who": [
+    "Sella Vey"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "Leave that where it is. It means I've not checked the boards beyond it.",
+   "when": "of the shovel across the path"
+  },
+  {
+   "who": [
+    "Sella Vey"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "Hadrin said witnesses. How many of you can write?",
+   "when": "meeting the party"
+  },
+  {
+   "who": [
+    "Sella Vey"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "What we find. Not what he promised.",
+   "when": "asked what they witness"
+  },
+  {
+   "who": [
+    "Sella Vey"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "We can go look, carry word, or carry bedding. Tell me which you're offering before I put your names down.",
+   "when": "Q3"
+  },
+  {
+   "who": [
+    "Mara Holt"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "Is this a warning, or are you asking us to stop earning?",
+   "when": "first contact"
+  },
+  {
+   "who": [
+    "Esken Vale"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "I went on foot. I pulled the cart. Tell me where your difference begins.",
+   "when": "Q2"
+  },
+  {
+   "who": [
+    "Esken Vale"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "Could have written that before.",
+   "when": "Q2, reading the revised sheet"
+  },
+  {
+   "who": [
+    "Berra Tull"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Mind the red. Now, who are you?",
+   "when": "watching where a visitor steps"
+  },
+  {
+   "who": [
+    "Orenna Sedge"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Teach us the marks and we'll keep our own book. We'll not be anybody's tenants for it.",
+   "when": "Q6"
+  },
+  {
+   "who": [
+    "Dain Orrel"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Party and load. All of it. Then I'll say whether I take you.",
+   "when": "before an escort, as the crossing articles require"
+  },
+  {
+   "who": [
+    "Pellan Rusk"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "That way's fine for someone carrying nothing on two good legs. Who's left?",
+   "when": "hearing a detour"
+  },
+  {
+   "who": [
+    "Ruth Tench"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Not to you. Bring me one of the Readers and I'll open it.",
+   "when": "Q18"
+  },
+  {
+   "who": [
+    "Seth Tench"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Whose? It's a pound. Goats like it.",
+   "when": "asked whose the Pound is"
+  },
+  {
+   "who": [
+    "Tollen Pike"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "I can watch the landing. Let someone else fetch the scraps.",
+   "when": "Q3"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The table at night",
+   "part": "thaw",
+   "at": [
+    "dry-table-3"
+   ],
+   "who": [
+    "Ulla Renn"
+   ],
+   "beats": [
+    "The long stone table, covered in sheets.",
+    "Ulla gathers them into the cupboard under its oilcloth, one stack at a time.",
+    "Dain sets the pole joints by the hearth, away from the records.",
+    "The table is cleared. Bedding is unrolled on it. Dry floor is never unlimited."
+   ]
+  },
+  {
+   "title": "The correction board",
+   "part": "thaw",
+   "at": [
+    "dry-table-6"
+   ],
+   "who": [
+    "Neris Kett"
+   ],
+   "beats": [
+    "A sheet pinned on the third board, crossed through.",
+    "Beside it, in a careful hand: the date, and the reason it no longer holds.",
+    "Neris pins it level with the others.",
+    "Being wrong is posted here as proudly as being right."
+   ]
+  },
+  {
+   "title": "Blossom over the flood",
+   "part": "thaw",
+   "at": [
+    "z4b-27"
+   ],
+   "beats": [
+    "Low water. Ordered stumps show under the surface in rows.",
+    "Five living tops stand out of the water.",
+    "They are in flower.",
+    "A wading bird walks the planting line and does not sink."
+   ]
+  },
+  {
+   "title": "The old notice",
+   "part": "thaw",
+   "at": [
+    "dry-table-3"
+   ],
+   "who": [
+    "Esken Vale",
+    "Ulla Renn"
+   ],
+   "beats": [
+    "Esken reads the revised sheet: Loaded handcart.",
+    "He says it could have been written before.",
+    "Ulla says yes.",
+    "She leaves the old notice on the table."
+   ]
+  }
+ ],
+ "proposed_people": [],
+ "built_from": "z4b.src.json"
+}
