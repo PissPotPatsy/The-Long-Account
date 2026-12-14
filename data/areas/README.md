@@ -37,8 +37,13 @@ Times: `dawn`, `day`, `dusk`, `night`, `always`, or a season.
 night no light but what a company carries, and the red of the underburn in the east. Wind in the reeds, water
 against the Causeway's bank, herons. Peat smoke, wet reed and marsh.
 
+**Z4, the Blackfen.** Grey reeds to the horizon and flat water throwing back a grey sky; fog at dawn and dusk; the
+Candle of Saint Orra's Steps in the west every night, and Garran's Lantern in Dunmere's gate. Reed, water, herons,
+a mill wheel near Merewick. Marsh, wet reed, peat smoke where anyone lives.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
 |---|---|---|
 | Z3 | 67 of 67 | 94 of 94, in 13 plans: `z3-rooms.json` (20 of them are the same place as one on the zone sheet and point to it). Low Harrow's and the Burning Bank's rooms lie beyond the zone's edge and are done here with their plans |
+| Z4 | 79 of 79 | Not yet |
