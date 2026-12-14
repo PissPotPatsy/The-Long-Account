@@ -277,3 +277,11 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   has lived on warm beds; the forty-one went down to where the grain is. Next: K2, the floor plans; then Z8b.
 - 2026-12-14, 01:34, the owner: the calendar and the faiths copied in from the first repository (`lore/the-calendar.md`,
   `lore/the-faiths.md`, `data/almanac.json`), approved as O36. Lore only; nothing in the game changed.
+- 2026-12-14, 01:25, the owner: "lets work on the causeway with the walking party and one fight so that we can settle what
+  the game is going to look like". **F1 and F2, first draft, in `game/`** (on Fable 5.2): the Old Causeway in three.js
+  with no build step (the library is in `game/vendor/`), every figure and texture drawn in code (`game/js/art.js`), the
+  meres as true mirrors, depth of field, bloom and ashfall (`post.js`, `world.js`); Rafe, Merrick and Edda walk in file;
+  one fight on the field against three of the pack under `game/js/fight.js` (d20 against Armour Class, gauges by
+  Dexterity, the passage rule, the party sheet's acts, the Hang) with its numbers in `data/slice/causeway-fight.json`.
+  `node tools/play_fight.js` plays it 400 times: 394 won, none stuck. A test, not chapter 7's staging; the look waits on
+  the owner. K2 (Kell Tor's floor plans) and Z8b were put off for it and come next.
