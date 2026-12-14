@@ -1,0 +1,7 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# An empty sound or smell means "as the zone".
+marlstow 1 ~ two rows of tall houses along the ridge with their backs to the lower town, and a quay at the west end ~ ~ ~ a merchant's house: a shop on the street and a parlour behind, its downhill windows shuttered for good; the upper quay: one crane, one warehouse, the port's chain ~ ~ a Tally notary@the upper town@not written ~
+marlstow 2 = z8i-5
+marlstow 3 ~ streets of houses falling to a harbour of sunk boats; pale caps in the doorways; teal in every window at night ~ none ~ still air ~ the market square: stalls still set out; the warehouses, along the lower harbour, their doors chained from outside; the houses: tables laid, beds made, a quarter left in an afternoon ~ everything its people left when the wall went up: a whole quarter's goods@12@search the houses ~ ~ walking blooms@always; still air, which keeps a spore cloud hanging@always
+marlstow 4 ~ a low stone house built against the wall, white to the eaves ~ ~ lime ~ the barrel room: lime, kept dry; the watch room: a brazier and a bench ~ the watch's lime, in barrels@10@look ~ Wallwarden Pieter Lusk@the watch room, which is his@not written ~
+marlstow 5 = z8i-2

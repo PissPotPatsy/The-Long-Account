@@ -1,0 +1,7 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# An empty sound or smell means "as the zone".
+gannet-quay 1 ~ a small square of calm water inside the hook, the short chain across its mouth ~ ~ ~ the chain lodge: a hut on the wall's end where the harbourmaster's men keep the winch and watch the mouth; egg-boats and cod smacks, moored bow-on ~ a cresset kept lit at the drain mouth, against hold-goblins@10@look ~ the harbourmaster's men@the chain lodge@not written ~ hold-goblins, in the drain@always
+gannet-quay 2 = z8e-6
+gannet-quay 3 ~ five racks of split cod under nets, white with salt and stiff as boards ~ ~ salt cod ~ the splitting tables, at the quay end, where the catch is headed, split and salted; the salt store: a stone hut with a tarred door, the only locked door on the quay besides the counting-house ~ salt fish@10@by trade; salt, in barrels@10@by trade ~ ~
+gannet-quay 4 ~ a stone house of two rooms and a loft, with an iron-shuttered window ~ ~ ~ the public room: a rail, a scale for down, and a slate with the day's price of eggs; the strongroom: a chest bolted to the rock, and the port's seat in the Compact on paper; the notary's loft, where the Tally's notary keeps the port's contracts ~ the day's price of eggs@10@read the slate; the port's ledgers, mostly of eggs and down@12@ask at the rail ~ the Tally's notary@the notary's loft@not written ~
+gannet-quay 5 = z8e-7

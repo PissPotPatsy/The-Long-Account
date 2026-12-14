@@ -1,0 +1,290 @@
+{
+ "zone": "z8g",
+ "name": "Z8g · Corvane",
+ "sheets": [
+  {
+   "id": "z8g-1",
+   "zone": "z8g",
+   "n": 1,
+   "name": "The sea: the Shore by coaster (S5)",
+   "kind": "Threshold",
+   "cell": [
+    190,
+    10
+   ],
+   "light": "a coaster coming in under the harbour chain",
+   "sound": "the sea",
+   "smell": "salt, oil",
+   "use": [
+    "the threshold: the Shore by coaster (S5)",
+    "every port keeps a chain, raised for northern hulls since S.6"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the chain's crew",
+     "where": "the chain",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8g-2",
+   "zone": "z8g",
+   "n": 2,
+   "name": "The barrel quay",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    80
+   ],
+   "light": "a long timber quay stacked three high with barrels, each branded with its yard and its grade",
+   "sound": "the sea",
+   "smell": "oil",
+   "use": [
+    "the barrel quay",
+    "a cooper's shed at the west end",
+    "see the sheet \"Corvane\""
+   ],
+   "finds": [
+    {
+     "what": "lamp oil, by the barrel",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "lit cressets at the drain mouths",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hold-goblins, which swarm on oil and tallow",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8g-3",
+   "zone": "z8g",
+   "n": 3,
+   "name": "Hold-goblins out of a drain",
+   "kind": "Hunting ground",
+   "cell": [
+    270,
+    90
+   ],
+   "light": "a drain mouth on the quay",
+   "sound": "scratching in the drain",
+   "smell": "drain, oil",
+   "use": [
+    "none: light the drain mouth",
+    "they swarm on oil, tallow and food and run from anything that fights back"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hold-goblins",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8g-4",
+   "zone": "z8g",
+   "n": 4,
+   "name": "The try-yards",
+   "kind": "Atlas place",
+   "cell": [
+    100,
+    130
+   ],
+   "light": "four black sheds side by side, open to the water, with fire showing under the pots",
+   "sound": "fire under the pots",
+   "smell": "boiling oil",
+   "use": [
+    "the try-yards",
+    "sand buckets at every post, and a fire bell",
+    "see the sheet \"Corvane\""
+   ],
+   "finds": [
+    {
+     "what": "tallow",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "seal-skin and whalebone, stacked outside",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "flensers",
+     "where": "the sheds",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "fire in the try-yards",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8g-5",
+   "zone": "z8g",
+   "n": 5,
+   "name": "The oil exchange",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    170
+   ],
+   "light": "a square hall of pale stone with tall windows and a row of glass flasks standing in each, so the oil can be judged against the light",
+   "sound": "voices",
+   "smell": "oil",
+   "use": [
+    "the oil exchange",
+    "see the sheet \"Corvane\""
+   ],
+   "finds": [
+    {
+     "what": "the day's price",
+     "dc": 10,
+     "how": "ask on the floor"
+    },
+    {
+     "what": "Factor Helis Stroud's ledgers of Skerry oil bought, and sold on at three times",
+     "dc": 15,
+     "how": "they are kept inside"
+    }
+   ],
+   "who": [
+    {
+     "who": "Factor Helis Stroud",
+     "where": "the oil exchange",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8g-6",
+   "zone": "z8g",
+   "n": 6,
+   "name": "The chandlers' street",
+   "kind": "Atlas place",
+   "cell": [
+    280,
+    190
+   ],
+   "light": "a narrow street of shop fronts, each with a brass measure over the door and a lamp burning in the window by day",
+   "sound": "voices",
+   "smell": "lamp oil",
+   "use": [
+    "the chandlers' shops",
+    "see the sheet \"Corvane\""
+   ],
+   "finds": [
+    {
+     "what": "lamp oil, counted in nights",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "wicks, lamps and tallow dips",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [
+    {
+     "who": "chandlers",
+     "where": "the shops",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8g-7",
+   "zone": "z8g",
+   "n": 7,
+   "name": "The rendering pits behind the town",
+   "kind": "Atlas place",
+   "cell": [
+    110,
+    260
+   ],
+   "light": "three round pits behind the town, crusted over, with a plank road to each",
+   "sound": "none",
+   "smell": "rot",
+   "use": [
+    "the rendering pits: scrap and bone, left to rot down for the last of the oil",
+    "see the sheet \"Corvane\""
+   ],
+   "finds": [
+    {
+     "what": "the cheapest grade of oil, skimmed off",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8g-8",
+   "zone": "z8g",
+   "n": 8,
+   "name": "Every window lit with cheap oil",
+   "kind": "Wayside",
+   "cell": [
+    200,
+    280
+   ],
+   "light": "a street of lit windows; at night the brightest town on the Round",
+   "sound": "voices",
+   "smell": "lamp oil",
+   "use": [
+    "the street: every window lit with cheap oil"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Corvane's people",
+     "where": "the street",
+     "when": "night"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8g-9",
+   "zone": "z8g",
+   "n": 9,
+   "name": "The coast road: to Lisk",
+   "kind": "Threshold",
+   "cell": [
+    374,
+    300
+   ],
+   "light": "where the coast road leaves the port",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the coast road to Lisk"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}

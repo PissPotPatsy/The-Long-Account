@@ -1,0 +1,278 @@
+{
+ "zone": "z8h",
+ "name": "Z8h · Lisk",
+ "sheets": [
+  {
+   "id": "z8h-1",
+   "zone": "z8h",
+   "n": 1,
+   "name": "The sea: the Shore by coaster (S5)",
+   "kind": "Threshold",
+   "cell": [
+    190,
+    10
+   ],
+   "light": "a coaster coming in under the harbour chain",
+   "sound": "the sea",
+   "smell": "salt, lime",
+   "use": [
+    "the threshold: the Shore by coaster (S5)",
+    "every port keeps a chain, raised for northern hulls since S.6"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the chain's crew",
+     "where": "the chain",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8h-2",
+   "zone": "z8h",
+   "n": 2,
+   "name": "The pans",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    90
+   ],
+   "light": "square ponds in ranks, each a different grey as it dries, with white heaps at the corners",
+   "sound": "the sea",
+   "smell": "brine",
+   "use": [
+    "the pans",
+    "see the sheet \"Lisk\""
+   ],
+   "finds": [
+    {
+     "what": "salt",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "wooden rakes and sluice boards",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "Greys, working barefoot in the brine",
+     "where": "the pans",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8h-3",
+   "zone": "z8h",
+   "n": 3,
+   "name": "Hold-goblins out of a drain",
+   "kind": "Hunting ground",
+   "cell": [
+    110,
+    110
+   ],
+   "light": "a drain mouth on the quay",
+   "sound": "scratching in the drain",
+   "smell": "drain",
+   "use": [
+    "none: light the drain mouth",
+    "they swarm on oil, tallow and food and run from anything that fights back"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hold-goblins",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8h-4",
+   "zone": "z8h",
+   "n": 4,
+   "name": "The counting-house on the only hill",
+   "kind": "Atlas place",
+   "cell": [
+    190,
+    180
+   ],
+   "light": "a square stone house on the only hill, washed down every morning, so that it is the one building in Lisk that is not white",
+   "sound": "wind",
+   "smell": "lime",
+   "use": [
+    "the counting-house",
+    "see the sheet \"Lisk\""
+   ],
+   "finds": [
+    {
+     "what": "the lime price, which the quays read as a pulse",
+     "dc": 10,
+     "how": "read the board"
+    },
+    {
+     "what": "the salt tally",
+     "dc": 12,
+     "how": "ask inside"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8h-5",
+   "zone": "z8h",
+   "n": 5,
+   "name": "The kilns",
+   "kind": "Atlas place",
+   "cell": [
+    130,
+    270
+   ],
+   "light": "five stone kilns in a bank, smoking at the top, with a draw-arch at the foot of each",
+   "sound": "kilns",
+   "smell": "lime, kiln smoke",
+   "use": [
+    "the kilns",
+    "a water butt for burns",
+    "see the sheet \"Lisk\""
+   ],
+   "finds": [
+    {
+     "what": "lime",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "barrows and long iron rakes",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the kilns: burns",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z8h-6",
+   "zone": "z8h",
+   "n": 6,
+   "name": "The Lisk Limewalks",
+   "kind": "Atlas place",
+   "cell": [
+    270,
+    250
+   ],
+   "light": "rows of low white huts along the kilns, their thatch grey with dust",
+   "sound": "none: the Greys speak hewers' hand among themselves",
+   "smell": "lime",
+   "use": [
+    "the huts",
+    "see the sheet \"Lisk\""
+   ],
+   "finds": [
+    {
+     "what": "Annis's list, which may hold a name someone in the fen is waiting for",
+     "dc": 15,
+     "how": "ask Mother Annis Quill"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Greys",
+     "where": "the Limewalks",
+     "when": "always"
+    },
+    {
+     "who": "Mother Annis Quill",
+     "where": "her hut, at the end of the last row",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8h-7",
+   "zone": "z8h",
+   "n": 7,
+   "name": "The dead-cart yard",
+   "kind": "Atlas place",
+   "cell": [
+    300,
+    170
+   ],
+   "light": "a walled yard with hand-carts tipped on their shafts and a row of lime barrels",
+   "sound": "none",
+   "smell": "lime",
+   "use": [
+    "the dead-carts, which go out at dawn",
+    "see the sheet \"Lisk\""
+   ],
+   "finds": [
+    {
+     "what": "lime, shovels and sacking",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z8h-8",
+   "zone": "z8h",
+   "n": 8,
+   "name": "A burial of the Greys, sung in hewers' hand",
+   "kind": "Wayside",
+   "cell": [
+    320,
+    320
+   ],
+   "light": "a burial at the edge of the Limewalks",
+   "sound": "none: it is sung in hewers' hand, silently",
+   "smell": "lime",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Greys, singing in hewers' hand",
+     "where": "the burial",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z8h-9",
+   "zone": "z8h",
+   "n": 9,
+   "name": "The coast road: to Pennick",
+   "kind": "Threshold",
+   "cell": [
+    374,
+    100
+   ],
+   "light": "where the coast road leaves the port",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the threshold: the coast road to Pennick"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}

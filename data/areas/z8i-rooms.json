@@ -1,0 +1,156 @@
+{
+ "zone": "z8i",
+ "plans": [
+  {
+   "id": "marlstow",
+   "name": "Marlstow",
+   "rooms": 5
+  }
+ ],
+ "sheets": [
+  {
+   "id": "marlstow-1",
+   "plan": "marlstow",
+   "planName": "Marlstow",
+   "room": "1",
+   "name": "The upper town",
+   "zone": "z8i",
+   "light": "two rows of tall houses along the ridge with their backs to the lower town, and a quay at the west end",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "a merchant's house: a shop on the street and a parlour behind, its downhill windows shuttered for good",
+    "the upper quay: one crane, one warehouse, the port's chain"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "a Tally notary",
+     "where": "the upper town",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "marlstow-2",
+   "zone": "z8i",
+   "name": "The wall",
+   "light": "a wall twice a man's height, white on one side and bare on the other, with a walk along the top; it has no gate",
+   "sound": "wind",
+   "smell": "lime",
+   "use": [
+    "the walk along the top",
+    "see the sheet \"Marlstow\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the wall's watch, with torches",
+     "where": "the wall",
+     "when": "not written"
+    }
+   ],
+   "hunts": [],
+   "plan": "marlstow",
+   "planName": "Marlstow",
+   "room": "2",
+   "same_as": "z8i-5"
+  },
+  {
+   "id": "marlstow-3",
+   "plan": "marlstow",
+   "planName": "Marlstow",
+   "room": "3",
+   "name": "The lower town",
+   "zone": "z8i",
+   "light": "streets of houses falling to a harbour of sunk boats; pale caps in the doorways; teal in every window at night",
+   "sound": "none",
+   "smell": "still air",
+   "use": [
+    "the market square: stalls still set out",
+    "the warehouses, along the lower harbour, their doors chained from outside",
+    "the houses: tables laid, beds made, a quarter left in an afternoon"
+   ],
+   "finds": [
+    {
+     "what": "everything its people left when the wall went up: a whole quarter's goods",
+     "dc": 12,
+     "how": "search the houses"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking blooms",
+     "when": "always"
+    },
+    {
+     "what": "still air, which keeps a spore cloud hanging",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "marlstow-4",
+   "plan": "marlstow",
+   "planName": "Marlstow",
+   "room": "4",
+   "name": "The lime-house",
+   "zone": "z8i",
+   "light": "a low stone house built against the wall, white to the eaves",
+   "sound": "as the zone",
+   "smell": "lime",
+   "use": [
+    "the barrel room: lime, kept dry",
+    "the watch room: a brazier and a bench"
+   ],
+   "finds": [
+    {
+     "what": "the watch's lime, in barrels",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "Wallwarden Pieter Lusk",
+     "where": "the watch room, which is his",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "marlstow-5",
+   "zone": "z8i",
+   "name": "The fishermen’s steps",
+   "light": "a stair cut down the cliff at the west end, outside the wall, to the lower harbour",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the steps: wet, with an old hand-rope",
+    "a way in",
+    "see the sheet \"Marlstow\""
+   ],
+   "finds": [
+    {
+     "what": "the lower quay at the foot, and the first of the caps",
+     "dc": 10,
+     "how": "look down"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking blooms, below",
+     "when": "not written"
+    }
+   ],
+   "plan": "marlstow",
+   "planName": "Marlstow",
+   "room": "5",
+   "same_as": "z8i-2"
+  }
+ ]
+}
