@@ -110,11 +110,11 @@ to it; where both can be true at different times, both are kept and the time is 
   1,901 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. Approved (O32, 2026-12-14).
 - **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
   (`data/books/README.md`).
-- **Area books (B): 3 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3 the Watchhouse
-  and the Causeway: 16 people, 20 road beats (15 winter, 5 thaw), 4 choices, 17 side quests, 5 shops, 25 lines, 4
-  cutscenes. Z4 the Blackfen: 18 people, 6 road beats (1 winter, 5 thaw), 4 choices, 31 side quests, 9 shops, 20
-  lines, 4 cutscenes. Z4b the Drowned Measures: 18 people, 4 road beats (all thaw), 4 choices, 21 side quests, 5
-  shops, 19 lines, 4 cutscenes. Approved (O32, 2026-12-14).
+- **Area books (B): 4 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
+  20 road beats, 17 side quests. Z4: 18 people, 6 road beats, 31 side quests. Z4b: 18 people, 4 road beats (all
+  thaw), 21 side quests. Z2 the Bell Road: 37 people, 14 road beats (9 winter: chapters 10 to 16, 22 and 23; 5
+  thaw), 5 choices, 33 side quests, 10 shops, 18 lines, 4 cutscenes. Full counts in `data/books/README.md`. New, not
+  ruled on.
 - **Compared with the lore, 2026-12-14** (`docs/LORE-COMPARISON.md`; run again with `node tools/check_lore.js`):
   all 1,899 sheets and both books. Eleven corrections on the sheets, three in the books, two rows of the people
   index; six places where the lore disagrees with itself are listed for the owner.
@@ -215,4 +215,8 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   "I approve of all" recorded as O32 (the sheets, the three books, L1 to L9). `docs/STORY-CONSTRAINTS.md` brought up
   to the rulings. The lore checker gives the same counts as before. Next: the Z2 book, the Bell Road, and on through
   B, C, D and E.
-
+- 2026-12-14, twenty-ninth sitting: **the Z2 book, the Bell Road** (chapters 10 to 16, 22 and 23). Six people the
+  novel and atlas name but the index lacks are carried in the book as `proposed_people` (the Askes, Madge Furlow,
+  Jude Marle, Aldith, Harne, Dack). Merrick's "twenty-seven years on the wall" restored to the Z3 book: it is the
+  novel's, approved. The owner (00:06): "proceed with everything from B to G"; the Hugging Face connector shows
+  connected but does not work for him; try the Adobe connector at G. Next: the Z1 book, the highland edge.
