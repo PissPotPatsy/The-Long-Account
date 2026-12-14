@@ -1,0 +1,887 @@
+{
+ "zone": "z8b",
+ "plans": [
+  {
+   "id": "saint-aumere",
+   "name": "Saint-Aumere",
+   "rooms": 7
+  },
+  {
+   "id": "site-z8b-4",
+   "name": "The Pressers’ Shrine",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8b-13",
+   "name": "The Petitioners’ Steps",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8b-18",
+   "name": "The Last Vintage",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8b-21",
+   "name": "The Hunger Field",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8b-24",
+   "name": "The Burned Mill",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8b-26",
+   "name": "The First Terrace",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8b-28",
+   "name": "The Dovecote",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8b-30",
+   "name": "The Exiles' Ground",
+   "rooms": 3
+  },
+  {
+   "id": "site-z8b-32",
+   "name": "The Hidden Clos",
+   "rooms": 3
+  }
+ ],
+ "sheets": [
+  {
+   "id": "saint-aumere-1",
+   "zone": "z8b",
+   "name": "The river town",
+   "light": "cloth halls and granaries along the river",
+   "sound": "the river",
+   "smell": "river mud",
+   "use": [
+    "the river town",
+    "see the sheet \"Saint-Aumere\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "guards",
+     "where": "the granaries",
+     "when": "not written"
+    }
+   ],
+   "hunts": [],
+   "plan": "saint-aumere",
+   "planName": "Saint-Aumere",
+   "room": "1",
+   "same_as": "z8b-6"
+  },
+  {
+   "id": "saint-aumere-2",
+   "zone": "z8b",
+   "name": "The Queen's Granary",
+   "light": "a granary under guard",
+   "sound": "the river",
+   "smell": "grain",
+   "use": [
+    "the Queen's Granary: the Queen's grain",
+    "see the sheet \"Saint-Aumere\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "guards",
+     "where": "the granary",
+     "when": "not written"
+    }
+   ],
+   "hunts": [],
+   "plan": "saint-aumere",
+   "planName": "Saint-Aumere",
+   "room": "2",
+   "same_as": "z8b-7"
+  },
+  {
+   "id": "saint-aumere-3",
+   "plan": "saint-aumere",
+   "planName": "Saint-Aumere",
+   "room": "3",
+   "name": "The palace",
+   "zone": "z8b",
+   "light": "a palace on the hill",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the palace"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Queen Ysabeau, Queen of Vauclere",
+     "where": "the palace",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the court",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "saint-aumere-4",
+   "plan": "saint-aumere",
+   "planName": "Saint-Aumere",
+   "room": "4",
+   "name": "The Orlen Court",
+   "zone": "z8b",
+   "light": "a wing hung with Orlen's banners",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the throne room, north: a throne nobody else sits in",
+    "the chancery, south: issuing paper under his seal"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Osbert, called the Fifth",
+     "where": "the Orlen Court",
+     "when": "not written"
+    },
+    {
+     "who": "Master Geoffrey Oake, clerk of the chancery, about sixty",
+     "where": "Saint-Aumere (the chancery is here)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "saint-aumere-5",
+   "plan": "saint-aumere",
+   "planName": "Saint-Aumere",
+   "room": "5",
+   "name": "The Priory of the Keeping in Exile",
+   "zone": "z8b",
+   "light": "a priory",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the register hall, north: every name the fen ever wrote down, filed in a foreign city",
+    "the south range: the Keeping in Exile's own rooms"
+   ],
+   "finds": [
+    {
+     "what": "a name in Orlen's registers",
+     "dc": 12,
+     "how": "ask in the register hall"
+    }
+   ],
+   "who": [
+    {
+     "who": "Prior Lambert Strand",
+     "where": "the Priory",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "saint-aumere-6",
+   "plan": "saint-aumere",
+   "planName": "Saint-Aumere",
+   "room": "6",
+   "name": "The treasury vaults",
+   "zone": "z8b",
+   "light": "not seen: vaults under the palace",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "none: where the treasury ships' cargo went",
+    "nobody will say what remains"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "saint-aumere-7",
+   "plan": "saint-aumere",
+   "planName": "Saint-Aumere",
+   "room": "7",
+   "name": "The guest-house",
+   "zone": "z8b",
+   "light": "a guest-house",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the hall, west",
+    "the sleeping rooms, east: a wintering roof, and a debt for it"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Dame Oriane Vasse, keeper of the guest-house",
+     "where": "the guest-house",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-4-1",
+   "zone": "z8b",
+   "name": "The shrine",
+   "light": "a small shrine in a terrace wall",
+   "sound": "wind",
+   "smell": "rye",
+   "use": [
+    "the shrine: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that its offerings have changed from grapes to ears of rye",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z8b-4",
+   "planName": "The Pressers’ Shrine",
+   "room": "1",
+   "same_as": "z8b-4"
+  },
+  {
+   "id": "site-z8b-4-2",
+   "plan": "site-z8b-4",
+   "planName": "The Pressers’ Shrine",
+   "room": "2",
+   "name": "The saint",
+   "zone": "z8b",
+   "light": "a saint with a pruning knife",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the vine-dressers' saint"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-4-3",
+   "plan": "site-z8b-4",
+   "planName": "The Pressers’ Shrine",
+   "room": "3",
+   "name": "The offerings",
+   "zone": "z8b",
+   "light": "a shelf of offerings",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the shelf"
+   ],
+   "finds": [
+    {
+     "what": "ears of rye, where grapes were left",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-13-1",
+   "zone": "z8b",
+   "name": "The steps",
+   "light": "a wide stair with people sitting on it in order",
+   "sound": "voices",
+   "smell": "rye",
+   "use": [
+    "the steps: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Orlen's refugees, numbered by the day they came",
+     "where": "the steps",
+     "when": "not written"
+    }
+   ],
+   "hunts": [],
+   "plan": "site-z8b-13",
+   "planName": "The Petitioners’ Steps",
+   "room": "1",
+   "same_as": "z8b-13"
+  },
+  {
+   "id": "site-z8b-13-2",
+   "plan": "site-z8b-13",
+   "planName": "The Petitioners’ Steps",
+   "room": "2",
+   "name": "The numbered places",
+   "zone": "z8b",
+   "light": "people waiting, each in a numbered place",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the places: numbered by the day they came"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Orlen's refugees",
+     "where": "the numbered places",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-13-3",
+   "plan": "site-z8b-13",
+   "planName": "The Petitioners’ Steps",
+   "room": "3",
+   "name": "The seal door",
+   "zone": "z8b",
+   "light": "a door at the top",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the seal door: where a paper is sealed under Osbert's seal, when it is"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-18-1",
+   "plan": "site-z8b-18",
+   "planName": "The Last Vintage",
+   "room": "1",
+   "name": "The dead rows",
+   "zone": "z8b",
+   "light": "vine stocks in rows up the slope, black and brittle",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the rows"
+   ],
+   "finds": [
+    {
+     "what": "a vine-dresser's knife in a stump",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-18-2",
+   "plan": "site-z8b-18",
+   "planName": "The Last Vintage",
+   "room": "2",
+   "name": "The door",
+   "zone": "z8b",
+   "light": "an oak door with S.1 chalked on it and a bar across",
+   "sound": "as the zone",
+   "smell": "wine",
+   "use": [
+    "the door",
+    "the bar"
+   ],
+   "finds": [
+    {
+     "what": "a vaulted cellar behind it, and the smell of wine",
+     "dc": 10,
+     "how": "lift the bar"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-18-3",
+   "plan": "site-z8b-18",
+   "planName": "The Last Vintage",
+   "room": "3",
+   "name": "The third tier",
+   "zone": "z8b",
+   "light": "dark: the top tier, nine barrels set apart, each with a cloth over the bung",
+   "sound": "none",
+   "smell": "wine",
+   "use": [
+    "the nine barrels"
+   ],
+   "finds": [
+    {
+     "what": "that the cloths are fresh: somebody tends these nine, tops them up, and has told no one",
+     "dc": 12,
+     "how": "look at the cloths"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-21-1",
+   "plan": "site-z8b-21",
+   "planName": "The Hunger Field",
+   "room": "1",
+   "name": "The field gate",
+   "zone": "z8b",
+   "light": "a gate off its hinges, propped open",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the gate"
+   ],
+   "finds": [
+    {
+     "what": "a notice board with the notice torn off",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-21-2",
+   "plan": "site-z8b-21",
+   "planName": "The Hunger Field",
+   "room": "2",
+   "name": "The mound",
+   "zone": "z8b",
+   "light": "a hundred paces of mound, waist high",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the mound"
+   ],
+   "finds": [
+    {
+     "what": "rye ears laid along it, some this year's",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-21-3",
+   "plan": "site-z8b-21",
+   "planName": "The Hunger Field",
+   "room": "3",
+   "name": "The far end",
+   "zone": "z8b",
+   "light": "the far end, where the mound is fresh",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "that it has been lengthened since the Third Hunger",
+     "dc": 12,
+     "how": "look at the earth",
+     "note": "nobody in the valley will say for whom"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-24-1",
+   "plan": "site-z8b-24",
+   "planName": "The Burned Mill",
+   "room": "1",
+   "name": "The leat",
+   "zone": "z8b",
+   "light": "a stone-lined leat, dry, with its sluice board gone",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the leat"
+   ],
+   "finds": [
+    {
+     "what": "a miller's eel-trap",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-24-2",
+   "plan": "site-z8b-24",
+   "planName": "The Burned Mill",
+   "room": "2",
+   "name": "The mill floor",
+   "zone": "z8b",
+   "light": "stone walls to the first floor, the fulling stocks standing in a row",
+   "sound": "as the zone",
+   "smell": "char",
+   "use": [
+    "the fulling stocks"
+   ],
+   "finds": [
+    {
+     "what": "fuller's earth, in a bin",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a bolt of cloth burned to a crust",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-24-3",
+   "plan": "site-z8b-24",
+   "planName": "The Burned Mill",
+   "room": "3",
+   "name": "The wheel pit",
+   "zone": "z8b",
+   "light": "the wheel on its side in the pit, half under water",
+   "sound": "the stream",
+   "smell": "as the zone",
+   "use": [
+    "the wheel pit"
+   ],
+   "finds": [
+    {
+     "what": "a strongbox wedged under the wheel, door open, empty",
+     "dc": 12,
+     "how": "look under the wheel"
+    },
+    {
+     "what": "that it was opened with its own key",
+     "dc": 15,
+     "how": "look at the lock"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-26-1",
+   "plan": "site-z8b-26",
+   "planName": "The First Terrace",
+   "room": "1",
+   "name": "The foot path",
+   "zone": "z8b",
+   "light": "a path along the wall's foot, worn into a trench",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the path"
+   ],
+   "finds": [
+    {
+     "what": "wine-cups, broken, hundreds, trodden into the path",
+     "dc": 10,
+     "how": "look down"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-26-2",
+   "plan": "site-z8b-26",
+   "planName": "The First Terrace",
+   "room": "2",
+   "name": "The wall",
+   "zone": "z8b",
+   "light": "nine courses of great blocks, the joints too tight for a knife",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the wall"
+   ],
+   "finds": [
+    {
+     "what": "builders' marks on some blocks: a few strokes each, in no script the court uses",
+     "dc": 12,
+     "how": "look along the courses"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-26-3",
+   "plan": "site-z8b-26",
+   "planName": "The First Terrace",
+   "room": "3",
+   "name": "The corner block",
+   "zone": "z8b",
+   "light": "the corner block, cut with a shallow basin",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the basin: the first pressing of each year was poured here, until S.2"
+   ],
+   "finds": [
+    {
+     "what": "that it is stained dark red to a depth no washing would reach",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-28-1",
+   "plan": "site-z8b-28",
+   "planName": "The Dovecote",
+   "room": "1",
+   "name": "The footings",
+   "zone": "z8b",
+   "light": "burned footings of a house and barns, nettle-grown",
+   "sound": "as the zone",
+   "smell": "nettles",
+   "use": [
+    "the footings"
+   ],
+   "finds": [
+    {
+     "what": "a hearth-back cast with a coat of arms, cracked",
+     "dc": 12,
+     "how": "search the footings"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-28-2",
+   "plan": "site-z8b-28",
+   "planName": "The Dovecote",
+   "room": "2",
+   "name": "The tower",
+   "zone": "z8b",
+   "light": "a doorless round tower, the potence ladder still turning on its post",
+   "sound": "doves",
+   "smell": "as the zone",
+   "use": [
+    "the potence ladder"
+   ],
+   "finds": [
+    {
+     "what": "doves, by the hundred",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "eggs",
+     "dc": 10,
+     "how": "climb the ladder"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-28-3",
+   "plan": "site-z8b-28",
+   "planName": "The Dovecote",
+   "room": "3",
+   "name": "The cap",
+   "zone": "z8b",
+   "light": "at the top of the ladder, under the tiles, a plank floor",
+   "sound": "doves",
+   "smell": "as the zone",
+   "use": [
+    "the plank floor"
+   ],
+   "finds": [
+    {
+     "what": "a bed, a jug and a child's slate",
+     "dc": 12,
+     "how": "climb to the cap"
+    },
+    {
+     "what": "that somebody hid here during the burning, long enough to practise their letters",
+     "dc": 12,
+     "how": "read the slate"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-30-1",
+   "plan": "site-z8b-30",
+   "planName": "The Exiles' Ground",
+   "room": "1",
+   "name": "The gate",
+   "zone": "z8b",
+   "light": "an iron gate with a bell-pull and no bell",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the gate"
+   ],
+   "finds": [
+    {
+     "what": "that the bell was taken down",
+     "dc": 10,
+     "how": "look",
+     "note": "nobody at the Priory will say when"
+    }
+   ],
+   "who": [
+    {
+     "who": "Brother Osmund Lyle, keeper of the ground",
+     "where": "the Exiles' Ground",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-30-2",
+   "plan": "site-z8b-30",
+   "planName": "The Exiles' Ground",
+   "room": "2",
+   "name": "The rows",
+   "zone": "z8b",
+   "light": "forty or fifty slabs, each with a name and an Orlen office: chamberlain, almoner, master of the King's ships",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the rows"
+   ],
+   "finds": [
+    {
+     "what": "that the dates run from S.3 on",
+     "dc": 10,
+     "how": "read the slabs"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-30-3",
+   "plan": "site-z8b-30",
+   "planName": "The Exiles' Ground",
+   "room": "3",
+   "name": "The slab with no date",
+   "zone": "z8b",
+   "light": "one slab in the first row, cut with a name and three offices and no year of death",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the slab"
+   ],
+   "finds": [
+    {
+     "what": "that the grass over it has never been lifted",
+     "dc": 12,
+     "how": "look at the turf"
+    },
+    {
+     "what": "that the name is of a man still seen at the Orlen Court",
+     "dc": 15,
+     "how": "know the Court"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-32-1",
+   "plan": "site-z8b-32",
+   "planName": "The Hidden Clos",
+   "room": "1",
+   "name": "The quarry mouth",
+   "zone": "z8b",
+   "light": "a cart track into a quarry, blocked with brush",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the track"
+   ],
+   "finds": [
+    {
+     "what": "fresh footprints, one person's",
+     "dc": 12,
+     "how": "look at the ground"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-32-2",
+   "plan": "site-z8b-32",
+   "planName": "The Hidden Clos",
+   "room": "2",
+   "name": "The clos",
+   "zone": "z8b",
+   "light": "six rows of vines on stakes inside a high wall, every leaf whole",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the rows"
+   ],
+   "finds": [
+    {
+     "what": "grapes, small and sour",
+     "dc": 10,
+     "how": "in the season"
+    }
+   ],
+   "who": [
+    {
+     "who": "Mathurin, the old vine-dresser",
+     "where": "the Hidden Clos",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z8b-32-3",
+   "plan": "site-z8b-32",
+   "planName": "The Hidden Clos",
+   "room": "3",
+   "name": "The well",
+   "zone": "z8b",
+   "light": "a stone well in the corner, with a windlass",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the well: ordinary cold water"
+   ],
+   "finds": [
+    {
+     "what": "that the quarry walls hold the day's heat and keep the frost off the rows, which may be all the secret there is",
+     "dc": 12,
+     "how": "feel the walls at dusk"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}
