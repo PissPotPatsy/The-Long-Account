@@ -402,4 +402,6 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   and stock pictures would break O22. Canva's credits are spent and Hugging Face's image tools do not answer. No
   creature pictures were made. The way left open is the game's own painter (`game/js/art.js`), one creature at a
   time. The game page was published with the book (version 1797236854-41b3).
+- 2026-12-14, 03:28, the owner: "I approve of all" (O38). Approved: the books Z8d to Z8n, seven atlas people now in
+  the index, the formations. Not covered, since he had not yet been told of them: the last six books, C and D.
 
