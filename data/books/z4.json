@@ -1,0 +1,1591 @@
+{
+ "zone": "z4",
+ "name": "Z4, the Blackfen: the drowned middle, west and south",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's, the atlas's or the novel's. Written 2026-12-14 at the twenty-seventh sitting. The novel's road enters this zone once (chapter 19, on the dry ways); the rest of the Blackfen is side country in the winter and open country in the thaw.",
+ "lore": [
+  "Most of the Blackfen is not crossed on foot. The Corpseway is a raised track with a pair of stone benches every mile, twenty-two pairs from the Watchhouse country to Saint Orra's Steps; the dead are named at every bench they rest on. Reedwake is reached by punt only. The dry ways can be walked only with a stake-hand and only at low water. Merewick, the Nine Stakes and Dunmere are joined by kept roads at the fen's rising edge.",
+  "Saint Orra's Steps is a black rock in the west with a stair of eleven turns, a hospice, a Register Hall that holds the only complete record of the west fen's dead, and a lamp, the Candle, lit every night with the fen's offered oil. Five old women and men, the Keepers, stayed when the priests went south. A walled-up Lower Door has the threshold-words cut round its frame, renewed each spring with salt and a speaking. It is not opened.",
+  "Reedwake is a drowned town of mooring posts in rows, each cut with a family mark: the only surviving record of its households. Its barges split in the freeze of S.4. A loaf is still left, sometimes, on the bread posts.",
+  "Merewick is a working village: a mill whose wheel still turns, a patched bridge that is the miller's duty, reed plots in strips, and a chapel whose register the village cut apart with sewing shears so that each family could keep its own rights. Mara Venn, once the chapel cleaner, is its copyist. Copies record who presented them and who witnessed.",
+  "The Nine Stakes is the peat country: nine boundary stakes, of which two lean and are soft at the waterline; a bargain stone worn into two hollows where hands go. A bargain made with both hands on it holds in the south fen.",
+  "Dunmere is a walled town on a mound in the mere, governed by twelve householders, the Wardmote, under the Conditions cut in its gate arch: residence, a useful trade, provisions brought, current registration. Garran's Lantern has burned in the gate every night since the first autumn, for the ones not yet come.",
+  "Stakeby, the stake-hands' hamlet, broke up in the autumn of S.29 when the Watch's salt stopped. A stake driven without the word goes down in a season; each dead stake-hand has one driven so, on purpose.",
+  "Money is salt here as everywhere. Claims on carts and loads are nailed to the Claim Post; a claim on turf is chalked on the top sod and argued at the bargain stone."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Stakeby is still empty. Edda Wray, one of its stake-hands, is at the Watchhouse and does not walk.",
+   "from": "lore; novel, chapter 27"
+  },
+  {
+   "what": "Forty orks crossed the Causeway in a Dead Calm, going south. Where they are in the south fen is not written.",
+   "from": "novel, chapter 20; an open thread"
+  },
+  {
+   "what": "Three letters and four painted elevations got out across the dry ways. Perrin Holt took a spear through the thigh there.",
+   "from": "novel, chapter 19"
+  },
+  {
+   "what": "Odo Starke of the Nine Stakes has been dead since the autumn of S.29. His brother Dowsett does not know.",
+   "from": "lore (people)"
+  },
+  {
+   "what": "The walking bloom on the water path had red thread at her cuff. It was never confirmed as Cress's mother, and Merewick's register still buries an unnamed woman with red thread beside a sluice.",
+   "from": "novel, N16; lore"
+  },
+  {
+   "what": "It is spring: the season in which the threshold-words round the Lower Door at Saint Orra's Steps are renewed with salt and a speaking.",
+   "from": "atlas"
+  },
+  {
+   "what": "The Watchhouse has a third of a fire, no heat-stones and barley on the south bank. What it needs from the south fen (seed, flour, turf) is for the story batch to set.",
+   "from": "party sheet, second draft; new"
+  }
+ ],
+ "people": [
+  {
+   "name": "Hilde Brennock",
+   "who": "Mother Hilde, leader of the Keepers of the Steps: one of five old women and men who stayed when the priests went south and elected themselves. She has named more dead than anyone alive, and renews the threshold at the Steps.",
+   "at": [
+    "saint-orras-steps-5",
+    "saint-orras-steps-7"
+   ],
+   "looks": "Very old, very straight, a rope girdle with a knot for every hundred names.",
+   "wants": "The threshold renewed by someone who will outlive her.",
+   "knows": "The threshold-words."
+  },
+  {
+   "name": "Brother Bede",
+   "who": "Keeper of the Register Hall, blind. He reads the cut names of the dead with his fingertips. Bring him a name and he will cut it.",
+   "at": [
+    "saint-orras-steps-9"
+   ],
+   "looks": "Milk-white eyes, fingertips worn smooth, a habit dusted with stone.",
+   "knows": "Every name on the west fen's walls, including some that should not be there."
+  },
+  {
+   "name": "Avice Stoke",
+   "who": "Thirty, a penitent of the Corpseway: one of those who believe survivors were left behind to repay a debt, who carry the sick to the Steps and keep the warnings cut on the benches. Gentle, tireless, a little frightening. Met at a resting bench beside a stretcher whose other bearer went ahead and did not come back.",
+   "at": [
+    "z4-7"
+   ],
+   "thaw": "A companion of the thaw (the lore's Act II). She binds with the company's rags, strangers included, and leaves if the company turns away anyone who asks for help."
+  },
+  {
+   "name": "Mara Venn",
+   "who": "Copyist of Merewick. The chapel cleaner for nineteen years, who took the register out from under the priest's desk when he fled. She was accused of appointing herself priest. She can read a hand and date an ink.",
+   "at": [
+    "merewick-4"
+   ],
+   "looks": "Ink in the creases of her palms, a cleaner's apron she still wears, spectacles bought with salt.",
+   "wants": "Every line read in context.",
+   "sells": "Copies, with their presenters and witnesses. She charges in salt for paper."
+  },
+  {
+   "name": "Eda",
+   "who": "The orphan who keeps her reed grant in two copies: the curling original and Mara's copy. She dries the pages when Mara copies. She is not Edda Wray.",
+   "at": [
+    "z4-50"
+   ],
+   "looks": "Grown now; reed-cuts on her hands; the crock on a shelf above her bed.",
+   "knows": "The boundary, from a missing post to a bent willow."
+  },
+  {
+   "name": "The miller of Merewick and his son",
+   "who": "The miller held the diversion grant with its duties: keep the bridge, let the water pass downstream. A collector marked him with a hooked stroke that means interested witness; rumour made it liar. The lore leaves it open whether the old miller still lives; his son does.",
+   "at": [
+    "merewick-3",
+    "merewick-1"
+   ],
+   "sells": "Flour, by measures levelled on an open table so that anyone can watch."
+  },
+  {
+   "name": "Harl of Merewick, his widow and daughter",
+   "who": "Soldiers took Harl's cart north with his son; neither returned, and no discharge was recorded. Harl is dead. His widow's cart claim was deferred, not discharged, and the deferral was written.",
+   "at": [
+    "merewick-5"
+   ],
+   "wants": "A living witness to the requisition, which would settle the claim."
+  },
+  {
+   "name": "Sib Arden",
+   "who": "Of the reed hamlets beyond Merewick. She says she came back from silence, the third stage of ash-lung. The answer stays uncertain: a misjudged sickness, a starving woman who was never sick, a true recovery nobody can repeat, or a story told to get back inside a door.",
+   "at": [
+    "z4-20"
+   ],
+   "looks": "A woman of about forty who speaks very softly, as if she is still not sure her voice is hers.",
+   "knows": "She carries Hawise Scarth's note about her, folded small."
+  },
+  {
+   "name": "Hawise Scarth",
+   "who": "Fen healer of the meres north of Merewick, dead about S.15. She kept a book of her own, and in it wrote the name of one of the two people the warning book says came back from silence. Someone still ties a bone needle to the reed that marks her path.",
+   "at": [
+    "z4-18",
+    "z4-17"
+   ]
+  },
+  {
+   "name": "Dowsett Starke",
+   "who": "He keeps the bargain stone at the Nine Stakes and the count of whose turn it is. He is Odo Starke's brother, and does not know Odo is dead.",
+   "at": [
+    "nine-stakes-5"
+   ]
+  },
+  {
+   "name": "Mattock",
+   "who": "The oldest cutter of the Nine Stakes. He remembers the last re-driving of the stakes and knows which family each stake bounds.",
+   "at": [
+    "nine-stakes-4"
+   ]
+  },
+  {
+   "name": "Aldous Penk",
+   "who": "Reeve of Dunmere and chair of the Wardmote, the twelve householders who govern by the Conditions. He believes, with reason, that the Conditions saved the town. He decides each winter who eats.",
+   "at": [
+    "dunmere-8"
+   ],
+   "looks": "A heavy chain of office, a ledger under his arm, a bad hip he will not mention.",
+   "wants": "The town fed through one more winter."
+  },
+  {
+   "name": "Ysolde Vey",
+   "who": "Gate-reeve of Dunmere. She reads the Conditions at the gate and keeps Garran's Lantern lit. She has turned away more people than anyone alive.",
+   "at": [
+    "dunmere-2",
+    "z4-55"
+   ],
+   "looks": "A lantern on a pole, a cloak against the mere wind, her grandfather's name scratched on the lantern's frame.",
+   "knows": "The gate tally."
+  },
+  {
+   "name": "Hulda, Ware and Agna Haskett",
+   "who": "Smiths of the Nailhouse. Hulda, the eldest, will not sell a spear-head to anyone she has not fed first. Ware, her son, works the treadle and keeps the count in the nail-loft. Agna goes out on the carts to the White Trees.",
+   "at": [
+    "nailhouse-3",
+    "nailhouse-4",
+    "nailhouse-7"
+   ],
+   "sells": "Nails by the hundred, rims and spear-heads, made from the fen's scrap."
+  },
+  {
+   "name": "Stakeby's stake-hands",
+   "who": "Four generations paid by the Crown, and after S.3 by the Watch's salt, to drive and keep the oak stakes. They know the word that tells a stake-road from a drowned one. Scattered since the autumn of S.29: in the empty houses at Stakeby, on the dry ways, at the Watchhouse door asking for nothing.",
+   "at": [
+    "stakeby-3"
+   ],
+   "looks": "Thick shoulders from the beetle; shins scarred by the stakes' iron caps."
+  },
+  {
+   "name": "Bet Oxlade",
+   "who": "About fifty, puntwoman of the mere ways. Blunt, exact, proud of never having lost a fare. She reads the mere-striders for the set of the water, carries a party to the Drowned Fair and the Black Oaks, and will not go near a moved stake.",
+   "looks": "Square, red-armed, in a man's eelskin jerkin, with a pole twice her height notched at every depth she has ever sounded.",
+   "wants": "An apprentice who can count.",
+   "sells": "A fare by punt."
+  },
+  {
+   "name": "Nan Curlew",
+   "who": "About forty-five, leader of the Crooked Line, the stake-shifters. A stake-hand's daughter who was never taken on. She can find every true stake in the fen and hates each one.",
+   "at": [
+    "z4-79"
+   ],
+   "looks": "Tall, hollow-cheeked, peat-brown from boot to hood.",
+   "sells": "A guide. The guide is honest: a company that pays is led true."
+  },
+  {
+   "name": "Lob Ferriter",
+   "who": "About twenty-five, Nan Curlew's puntsman, wide and slow, who has begun putting stakes back when she is not looking.",
+   "at": [
+    "z4-79"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "W19",
+   "part": "winter",
+   "title": "The letters",
+   "at": [
+    "z4-37",
+    "z4-39"
+   ],
+   "who": [
+    "Rauth Kell",
+    "Perrin Holt",
+    "Edda Wray"
+   ],
+   "what": "Rauth Kell and two hired road hands come after the letters on the dry ways. The party fights on ground Edda knows. (Novel, chapter 19. The novel's white stake and its bend are not yet a place on the sheet; they are set here at the first junction as a proposal.)",
+   "party": "Rafe, Merrick, Edda, Perrin",
+   "tell": "A short flat spear cast to stop the carrier, not to kill.",
+   "counter": "Fight on ground Edda knows; let the bog take the pursuit.",
+   "cost": "A spear through Perrin's thigh.",
+   "finds": "Three letters and four painted elevations get out."
+  },
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "West with the names",
+   "at": [
+    "z4-1",
+    "saint-orras-steps-9"
+   ],
+   "who": [
+    "Margery Reeve",
+    "Brother Bede"
+   ],
+   "what": "New. The house writes down its dead. Margery gives the company the winter's names to carry down the Corpseway to the Register Hall, where Brother Bede cuts them."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The revised register",
+   "at": [
+    "merewick-4"
+   ],
+   "who": [
+    "Mara Venn"
+   ],
+   "what": "The lore's own quest (II.l). A flood-damaged Causeway parish register from the Watchhouse's salvage lists households admitted in S.3 and later struck through as departed; an older sheet records the same households as refused. Mara Venn can read the hand and date the ink."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "What went south",
+   "at": [
+    "dunmere-2",
+    "nine-stakes-6"
+   ],
+   "who": [
+    "Ysolde Vey"
+   ],
+   "what": "New. The company asks at the kept roads what crossed the Causeway in the Dead Calm. What the south fen answers is not written: this beat is a question, and the story batch must answer it without opening the door on what the orks fled."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "A hand for the stakes",
+   "at": [
+    "stakeby-4",
+    "z4-58"
+   ],
+   "who": [
+    "Edda Wray",
+    "Stakeby's stake-hands"
+   ],
+   "what": "New. Edda will tell the way and will not walk it. The dry ways can be kept again only if a stake-hand comes back to Stakeby (lore)."
+  },
+  {
+   "id": "T5",
+   "part": "thaw",
+   "title": "Seed",
+   "at": [
+    "dunmere-11",
+    "dunmere-8"
+   ],
+   "who": [
+    "Aldous Penk"
+   ],
+   "what": "New. The house has barley on the south bank and little else. Dunmere's Granary Vault holds seed grain and is opened for those the town judges worth it."
+  }
+ ],
+ "choices": [
+  {
+   "title": "The white-stake bend",
+   "part": "winter",
+   "at": [
+    "z4-39"
+   ],
+   "sides": [
+    {
+     "choose": "Drop the point and hurry Rauth Kell onto the bend",
+     "lose": "A man goes into the bog by a trick, and it is the party's doing.",
+     "book": true
+    },
+    {
+     "choose": "Fight him fair",
+     "lose": "Open ground, against a door fighter with a spear, with a wounded carrier behind."
+    }
+   ]
+  },
+  {
+   "title": "What to tell Cress",
+   "part": "both",
+   "at": [
+    "merewick-7"
+   ],
+   "sides": [
+    {
+     "choose": "Tell her what the register says",
+     "lose": "Nothing says it is the same woman, and what she fears is being told wrong."
+    },
+    {
+     "choose": "Tell her nothing",
+     "lose": "She goes on asking every newcomer."
+    }
+   ]
+  },
+  {
+   "title": "The two sheets",
+   "part": "thaw",
+   "at": [
+    "merewick-4"
+   ],
+   "sides": [
+    {
+     "choose": "Copy both pages into the warning book",
+     "lose": "The Watchhouse's own past becomes part of every argument about the door."
+    },
+    {
+     "choose": "Burn them",
+     "lose": "The only proof that the account was revised."
+    },
+    {
+     "choose": "Find the families' descendants (two at Merewick, one at the Nine Stakes)",
+     "lose": "The choice passes to people with a grievance and no page."
+    }
+   ]
+  },
+  {
+   "title": "Saint Leof's doors",
+   "part": "both",
+   "at": [
+    "corpseway-8"
+   ],
+   "sides": [
+    {
+     "choose": "Draw the nails",
+     "lose": "Tools and noise, with Crake Ford's forty people behind their own shut doors, and a nave untouched since S.2 is touched."
+    },
+    {
+     "choose": "Leave them nailed",
+     "lose": "The curate's book of the names in order stays where nobody can read it."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "The other end",
+   "giver": "Avice Stoke",
+   "need": "A stretcher at a bench, and one bearer. The other went ahead and did not come back.",
+   "steps": [
+    {
+     "do": "Talk to the traveller on the bench and learn how many days she has waited.",
+     "at": [
+      "z4-7"
+     ],
+     "who": [
+      "Avice Stoke"
+     ]
+    },
+    {
+     "do": "Take the other end to the Foot Gate. Greymaw follow stretchers.",
+     "at": [
+      "z4-6",
+      "saint-orras-steps-2"
+     ]
+    }
+   ],
+   "outcome": "Carried to the Steps, she says the debt is yours now and comes to see it paid (lore). The atlas's line for this bench is that what a company tells the traveller decides whether they go on or go home; making the traveller Avice is the lore's, and joining the two is new.",
+   "reward": "none: a companion"
+  },
+  {
+   "id": "Q2",
+   "part": "both",
+   "title": "Red thread: the sluice burial",
+   "giver": "Cress, at the Watchhouse (Z3, Q3)",
+   "need": "Merewick's register buries an unnamed woman beside a sluice, red thread at her cuff, with a smaller child.",
+   "steps": [
+    {
+     "do": "Ask the gravedigger for the wrapper for that place and year.",
+     "at": [
+      "merewick-7"
+     ]
+    },
+    {
+     "do": "Have Mara Venn read the entry in its context, and match the thread.",
+     "at": [
+      "merewick-4"
+     ],
+     "who": [
+      "Mara Venn"
+     ]
+    }
+   ],
+   "outcome": "Nothing says it is the same woman. In the novel the walking bloom on the water path has red thread at her cuff, and that is never confirmed either. The choice is what to tell Cress.",
+   "reward": "none"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The revised register",
+   "giver": "Margery Reeve",
+   "need": "Two sheets that disagree about whom the Watchhouse let in.",
+   "steps": [
+    {
+     "do": "Bring both sheets to the record room. Mara charges in salt for paper.",
+     "at": [
+      "merewick-4"
+     ],
+     "who": [
+      "Mara Venn"
+     ]
+    },
+    {
+     "do": "Hear the hand and the date read aloud, with a presenter and a witness.",
+     "at": [
+      "merewick-4"
+     ]
+    }
+   ],
+   "outcome": "The register proves the account was revised. It does not say who revised it. (The lore's own quest, II.l.)",
+   "reward": "C2: a fair copy, witnessed"
+  },
+  {
+   "id": "Q4",
+   "part": "both",
+   "title": "The cart that went north",
+   "giver": "Harl of Merewick, his widow and daughter",
+   "need": "The collector asked for a living direct witness or a receipt for the cart requisition. None survived. The claim is deferred, not discharged.",
+   "steps": [
+    {
+     "do": "Hear the deferral read, as it was written.",
+     "at": [
+      "merewick-4"
+     ],
+     "who": [
+      "Mara Venn"
+     ]
+    },
+    {
+     "do": "Find the hidden box in the keeper's hearth at the road station: a road-book of every traveller to S.2.",
+     "at": [
+      "z4-33"
+     ]
+    }
+   ],
+   "outcome": "Whether the road-book shows the cart, and whether a book is a witness, are both new and for the owner to rule on. The lore says only that a living witness would settle it.",
+   "reward": "none: a line in the copy, under the heading for witnesses"
+  },
+  {
+   "id": "Q5",
+   "part": "both",
+   "title": "The miller's duty",
+   "giver": "The miller of Merewick and his son",
+   "need": "The bridge's supports shift every winter, and mending it is the miller's duty.",
+   "steps": [
+    {
+     "do": "See which boards are this year's.",
+     "at": [
+      "merewick-1"
+     ]
+    },
+    {
+     "do": "Clear what is blocking the cut, which is the start of every quarrel.",
+     "at": [
+      "merewick-2"
+     ]
+    }
+   ],
+   "outcome": "A bridge works. The mark on the shutter stays, with its context.",
+   "reward": "C3: flour, by the open measure"
+  },
+  {
+   "id": "Q6",
+   "part": "both",
+   "title": "From a missing post to a bent willow",
+   "giver": "Eda",
+   "need": "A collector has begun considering her grant's yield (lore).",
+   "steps": [
+    {
+     "do": "Walk the boundary with her: find the bent willow first.",
+     "at": [
+      "z4-50"
+     ],
+     "who": [
+      "Eda"
+     ]
+    },
+    {
+     "do": "Stand as witness when the grant is read from both copies.",
+     "at": [
+      "merewick-4"
+     ]
+    }
+   ],
+   "outcome": "A right recognised is not immunity from assessment (lore). A witness is one more name under the heading.",
+   "reward": "none"
+  },
+  {
+   "id": "Q7",
+   "part": "both",
+   "title": "The healer's path",
+   "giver": "nobody",
+   "need": "A bone needle is tied to a reed where a path leaves the channel. Hawise Scarth died about S.15, and someone still ties the needle on.",
+   "steps": [
+    {
+     "do": "Follow the path to the hut on the meres.",
+     "at": [
+      "z4-17",
+      "z4-18"
+     ]
+    },
+    {
+     "do": "Go to the end of the hamlets' track. They do not come out to meet you.",
+     "at": [
+      "z4-20"
+     ],
+     "who": [
+      "Sib Arden"
+     ]
+    }
+   ],
+   "outcome": "Hawise's book is the only other record of the two who came back from silence. The atlas says where the book is now is not written; the people file says it is in her hut. That disagreement is left for the owner, and this quest does not place the book. Sib Arden carries Hawise's note about her. What to write in the warning book is the company's to decide.",
+   "reward": "none: an entry"
+  },
+  {
+   "id": "Q8",
+   "part": "both",
+   "title": "Bring him a name",
+   "giver": "Brother Bede",
+   "need": "The Register Hall is the only complete record of the west fen's dead.",
+   "steps": [
+    {
+     "do": "Bring a name: from the Weeping Bench, the Roll Stone, the house's own dead.",
+     "at": [
+      "saint-orras-steps-9"
+     ],
+     "who": [
+      "Brother Bede"
+     ]
+    },
+    {
+     "do": "Find a family's name among the niches.",
+     "at": [
+      "saint-orras-steps-8"
+     ]
+    }
+   ],
+   "outcome": "He cuts it. He knows some names on the walls that should not be there, and which they are is not written.",
+   "reward": "none: a name cut"
+  },
+  {
+   "id": "Q9",
+   "part": "thaw",
+   "title": "The spring renewing",
+   "giver": "Hilde Brennock",
+   "need": "The words round the Lower Door are renewed each spring with salt and a speaking. She wants it done by someone who will outlive her.",
+   "steps": [
+    {
+     "do": "Bring salt up the Pilgrim Stair.",
+     "at": [
+      "saint-orras-steps-4"
+     ]
+    },
+    {
+     "do": "Read the words round the frame. Feel the cold through the mortar.",
+     "at": [
+      "saint-orras-steps-10"
+     ],
+     "who": [
+      "Hilde Brennock"
+     ]
+    }
+   ],
+   "outcome": "Whether a company member may learn the speaking, and what it costs in warmth, are new. Whether the threshold holds if nobody renews it is the lore's own open question and is not answered here. The door is not opened.",
+   "reward": "none"
+  },
+  {
+   "id": "Q10",
+   "part": "both",
+   "title": "The corpse-lift",
+   "giver": "a Keeper of the Steps",
+   "need": "The stretcher lift has been broken since S.9. Mending it opens the shortcut.",
+   "steps": [
+    {
+     "do": "Learn what the mending needs.",
+     "at": [
+      "saint-orras-steps-3"
+     ]
+    },
+    {
+     "do": "Cut a rod fit for a pole at the Withy Beds, and count the penitents' sign on the stools.",
+     "at": [
+      "site-z4-10-2",
+      "site-z4-10-3"
+     ]
+    }
+   ],
+   "outcome": "What the mending needs beyond that is for the things batch (C) to set.",
+   "reward": "the shortcut"
+  },
+  {
+   "id": "Q11",
+   "part": "both",
+   "title": "Oil for the Candle",
+   "giver": "a Keeper of the Steps",
+   "need": "The lamp is lit every night with the fen's offered oil.",
+   "steps": [
+    {
+     "do": "See how much oil is left.",
+     "at": [
+      "saint-orras-steps-7"
+     ]
+    },
+    {
+     "do": "Offer oil. Saint Ebbe's oil store holds lamp oil (Z3).",
+     "at": [
+      "corpseway-7",
+      "saint-orras-steps-7"
+     ]
+    }
+   ],
+   "outcome": "A light at the top of the rock for one more night. A bed in the hospice is by the Keepers' leave.",
+   "reward": "C2: herbs from the garth; Staunch, if a Keeper will teach it"
+  },
+  {
+   "id": "Q12",
+   "part": "both",
+   "title": "Odo's turn",
+   "giver": "nobody",
+   "need": "Dowsett Starke keeps the count of whose turn it is, and his brother's turn keeps coming round.",
+   "steps": [
+    {
+     "do": "Tell him at the bargain stone, or do not. Odo died in the autumn of S.29 at the Spore Hollow.",
+     "at": [
+      "nine-stakes-5"
+     ],
+     "who": [
+      "Dowsett Starke"
+     ]
+    }
+   ],
+   "outcome": "Told, he knows. Not told, he goes on counting his brother in.",
+   "reward": "none"
+  },
+  {
+   "id": "Q13",
+   "part": "both",
+   "title": "Two stakes that lean",
+   "giver": "Mattock",
+   "need": "Two of the nine stakes are soft at the waterline, and their fresh rope lashings will not hold. Only a stake-hand can re-drive them (lore).",
+   "steps": [
+    {
+     "do": "See the lashings and the family marks.",
+     "at": [
+      "nine-stakes-1"
+     ]
+    },
+    {
+     "do": "Hear from Mattock which family each stake bounds.",
+     "at": [
+      "nine-stakes-4"
+     ],
+     "who": [
+      "Mattock"
+     ]
+    },
+    {
+     "do": "In the winter Edda is a stake-hand and is in the party. In the thaw a stake-hand must be found and brought.",
+     "at": [
+      "nine-stakes-1"
+     ]
+    }
+   ],
+   "outcome": "Driven with the word, a boundary holds. Driven without it, it goes down in a season.",
+   "reward": "C3: turves, a rank of the racks"
+  },
+  {
+   "id": "Q14",
+   "part": "thaw",
+   "title": "Smoke at Stakeby",
+   "giver": "Edda Wray, at the Watchhouse",
+   "need": "Six houses on piles, a driving frame, seasoned oak lying in water, and nobody to give the word.",
+   "steps": [
+    {
+     "do": "Find a stake-hand: at the Watchhouse door asking for nothing, or on the dry ways.",
+     "who": [
+      "Stakeby's stake-hands"
+     ]
+    },
+    {
+     "do": "Bring them to the driving frame.",
+     "at": [
+      "stakeby-4"
+     ]
+    },
+    {
+     "do": "See the burial stakes going down beyond the ring.",
+     "at": [
+      "z4-44"
+     ]
+    }
+   ],
+   "outcome": "Bring one back to Stakeby and the dry ways can be kept again (lore).",
+   "reward": "the dry ways, kept"
+  },
+  {
+   "id": "Q15",
+   "part": "both",
+   "title": "The Conditions",
+   "giver": "Ysolde Vey",
+   "need": "The Conditions are cut in the arch and read aloud to everyone who asks to come in: residence, a useful trade, provisions brought, current registration.",
+   "steps": [
+    {
+     "do": "Cross the Mere Causeway in single file and ask.",
+     "at": [
+      "dunmere-2"
+     ],
+     "who": [
+      "Ysolde Vey"
+     ]
+    },
+    {
+     "do": "Inside: the market square, the last smithy, the Moot Hall.",
+     "at": [
+      "dunmere-7",
+      "dunmere-8"
+     ]
+    }
+   ],
+   "outcome": "Which Condition a travelling company can meet is new and for the owner to rule on. The Pit Ward is shut and stays shut.",
+   "reward": "entry"
+  },
+  {
+   "id": "Q16",
+   "part": "both",
+   "title": "Boots at the charcoal path",
+   "giver": "Ysolde Vey",
+   "need": "What Garran Vey wanted to go back for (lore): his son Oren, missing on the charcoal path.",
+   "steps": [
+    {
+     "do": "Pass the Greymaw in the carr.",
+     "at": [
+      "z4-35"
+     ]
+    },
+    {
+     "do": "Find the pair of boots standing at the end of the path. They may be Oren's (atlas). Whose they are is not written.",
+     "at": [
+      "z4-57"
+     ]
+    },
+    {
+     "do": "Say at the gate what was seen, and only that.",
+     "at": [
+      "dunmere-2"
+     ],
+     "who": [
+      "Ysolde Vey"
+     ]
+    }
+   ],
+   "outcome": "The lantern is lit for the ones not yet come. This quest does not say who the boots belonged to.",
+   "reward": "none"
+  },
+  {
+   "id": "Q17",
+   "part": "both",
+   "title": "What the Fold left",
+   "giver": "nobody",
+   "need": "Three farmhouses, shut and not locked. Taking from them is taking from people who are alive at Dunmere.",
+   "steps": [
+    {
+     "do": "Find the wedding blanket and Mera Vey's brass hen-bell.",
+     "at": [
+      "z4-36"
+     ]
+    },
+    {
+     "do": "Carry them to Dunmere, or keep them.",
+     "at": [
+      "dunmere-2"
+     ]
+    }
+   ],
+   "outcome": "Kept, they are goods. Carried, they are somebody's. Rafe has promised to wrap any bell he keeps (party sheet).",
+   "reward": "C2: the hen-bell, or none"
+  },
+  {
+   "id": "Q18",
+   "part": "both",
+   "title": "A letter to the Downs",
+   "giver": "nobody",
+   "need": "In the keeper's hearth at the road station: Tavin's Crown seal, his road-book, and a letter to a daughter in the Downs.",
+   "steps": [
+    {
+     "do": "Search the hearth.",
+     "at": [
+      "z4-33"
+     ]
+    },
+    {
+     "do": "See the well rope, new again. Nobody is ever seen.",
+     "at": [
+      "z4-56"
+     ]
+    },
+    {
+     "do": "Take the letter south by the road to the Downs (Z5).",
+     "at": [
+      "z4-34"
+     ]
+    }
+   ],
+   "outcome": "Who replaces the rope is not written. The letter's end is in the Downs' book.",
+   "reward": "none"
+  },
+  {
+   "id": "Q19",
+   "part": "both",
+   "title": "Fed first",
+   "giver": "Hulda, Ware and Agna Haskett",
+   "need": "Hulda will not sell a spear-head to anyone she has not fed first. The family keeps a ledger of who was fed.",
+   "steps": [
+    {
+     "do": "Bring scrap to the beam scale: bent nails, hinge plates, chain links, by weight.",
+     "at": [
+      "nailhouse-2"
+     ]
+    },
+    {
+     "do": "Eat at Hulda's table.",
+     "at": [
+      "nailhouse-7"
+     ]
+    },
+    {
+     "do": "Buy by the hundred from Ware's count.",
+     "at": [
+      "nailhouse-4"
+     ]
+    }
+   ],
+   "outcome": "A name in the ledger of who was fed. The cut sounding line on the bank of the deepest pit is not explained.",
+   "reward": "C3: nails by the hundred; a spear-head"
+  },
+  {
+   "id": "Q20",
+   "part": "both",
+   "title": "A post out of its row",
+   "giver": "nobody",
+   "need": "A mooring post is adrift in the reed with a family mark cut in it. Reedwake's posts are the record of its households.",
+   "steps": [
+    {
+     "do": "Tow the post down the reed channel.",
+     "at": [
+      "z4-47"
+     ]
+    },
+    {
+     "do": "Match its mark against the Rows.",
+     "at": [
+      "reedwake-2"
+     ]
+    },
+    {
+     "do": "Leave a loaf on the bread posts, or take one.",
+     "at": [
+      "reedwake-6"
+     ]
+    }
+   ],
+   "outcome": "A household is back in the record. Who leaves the loaves is not written.",
+   "reward": "none"
+  },
+  {
+   "id": "Q21",
+   "part": "both",
+   "title": "The Penitents' Lime Cache",
+   "giver": "nobody",
+   "need": "A stone box under one bench, where the penitents leave lime for the next carrier and the next carrier leaves what they can.",
+   "steps": [
+    {
+     "do": "Find the lid under the bench.",
+     "at": [
+      "site-z4-5-1"
+     ]
+    },
+    {
+     "do": "Take what the carrying needs. Leave what can be spared.",
+     "at": [
+      "site-z4-5-3"
+     ]
+    }
+   ],
+   "outcome": "What is left is there for the next carrier.",
+   "reward": "C3: lime"
+  },
+  {
+   "id": "Q22",
+   "part": "both",
+   "title": "Whose trap",
+   "giver": "nobody",
+   "need": "Withy traps hang from stakes along the reed channel, each tied with a hamlet's colour of rag, and emptied at dawn.",
+   "steps": [
+    {
+     "do": "Read the rag before lifting a trap.",
+     "at": [
+      "site-z4-15-3"
+     ]
+    },
+    {
+     "do": "Take a full trap, or leave it.",
+     "at": [
+      "site-z4-15-2"
+     ]
+    }
+   ],
+   "outcome": "The channel is the hamlets' larder and their road, and the harrow eels are in both.",
+   "reward": "C3: eels, or none"
+  },
+  {
+   "id": "Q23",
+   "part": "both",
+   "title": "The flour on the road",
+   "giver": "nobody",
+   "need": "A Merewick flour cart is down on its axle with one wheel off. The carter has gone back for help. What becomes of the load will be written down in Merewick.",
+   "steps": [
+    {
+     "do": "Find the cart.",
+     "at": [
+      "z4-22"
+     ]
+    },
+    {
+     "do": "Read the newest claim on the Claim Post, and the old one under the others.",
+     "at": [
+      "site-z4-21-3",
+      "site-z4-21-2"
+     ]
+    },
+    {
+     "do": "Guard the load, nail a claim over it, or take it.",
+     "at": [
+      "z4-22"
+     ]
+    }
+   ],
+   "outcome": "Measured flour is somebody's, and Merewick writes everything down.",
+   "reward": "C3: flour, or a witness's name"
+  },
+  {
+   "id": "Q24",
+   "part": "both",
+   "title": "Heron Holm",
+   "giver": "nobody",
+   "need": "A drowned farm at the first junction of the dry ways, its roof a rookery, every bird facing the way someone comes.",
+   "steps": [
+    {
+     "do": "See that they have all turned to face you.",
+     "at": [
+      "z4-38"
+     ]
+    },
+    {
+     "do": "Choose a line at the junction, with a stake-hand.",
+     "at": [
+      "site-z4-38-3"
+     ]
+    }
+   ],
+   "outcome": "A heron calls others, so what one has seen the whole fen soon knows.",
+   "reward": "none"
+  },
+  {
+   "id": "Q25",
+   "part": "both",
+   "title": "The Old Timbers",
+   "giver": "nobody",
+   "need": "Black planks in the bed of a dried pool, each pinned with crossed pegs, running straight from one reed wall to the other.",
+   "steps": [
+    {
+     "do": "Walk the planks. They bear weight.",
+     "at": [
+      "site-z4-64-2"
+     ]
+    },
+    {
+     "do": "See where they step into the water on purpose. Nobody has followed it.",
+     "at": [
+      "site-z4-64-3"
+     ]
+    }
+   ],
+   "outcome": "A wooden bowl, whole, pressed flat between two planks. Whether this is the Trackway's road is not written.",
+   "reward": "C2: the bowl"
+  },
+  {
+   "id": "Q26",
+   "part": "both",
+   "title": "The fair that was never held",
+   "giver": "Bet Oxlade",
+   "need": "A roof on posts in a knee-deep mere, and the steward's chest bolted to a post with its lid open.",
+   "steps": [
+    {
+     "do": "Take Bet's punt, or wade.",
+     "at": [
+      "z4-66"
+     ],
+     "who": [
+      "Bet Oxlade"
+     ]
+    },
+    {
+     "do": "Read the book of stallage. Its last page lists the stalls for a fair that was never held.",
+     "at": [
+      "site-z4-66-3"
+     ]
+    },
+    {
+     "do": "Find the pedlar's box sunk by one post.",
+     "at": [
+      "site-z4-66-1"
+     ]
+    }
+   ],
+   "outcome": "A dry place to sleep at the south end of the hall, and the names of the people who meant to come.",
+   "reward": "C2: the fair's weigh-beam; needles, thimbles, a mirror"
+  },
+  {
+   "id": "Q27",
+   "part": "both",
+   "title": "The Black Oaks",
+   "giver": "Bet Oxlade",
+   "need": "At low water, hundreds of black stumps stand out of the mere in no order. One was felled, not broken.",
+   "steps": [
+    {
+     "do": "Go out along the causey of logs.",
+     "at": [
+      "site-z4-68-1"
+     ]
+    },
+    {
+     "do": "Look at the cut stump: clean, made with a narrow blade by many small strokes.",
+     "at": [
+      "site-z4-68-3"
+     ]
+    }
+   ],
+   "outcome": "Who cut it, and with what, is not written.",
+   "reward": "C3: bog-oak; a drag-chain and a pair of timber dogs"
+  },
+  {
+   "id": "Q28",
+   "part": "both",
+   "title": "The Old Corpseway",
+   "giver": "nobody",
+   "need": "Pairs of stone benches stand in open water in a line, with no road between them. One pair has one bench.",
+   "steps": [
+    {
+     "do": "Steer by the line.",
+     "at": [
+      "site-z4-70-2"
+     ]
+    },
+    {
+     "do": "See where the missing bench stood. It was lifted and taken.",
+     "at": [
+      "site-z4-70-3"
+     ]
+    }
+   ],
+   "outcome": "Where it was taken is not written.",
+   "reward": "none"
+  },
+  {
+   "id": "Q29",
+   "part": "both",
+   "title": "The Prentice Stakes",
+   "giver": "nobody",
+   "need": "Rows of stake-heads in open bog. In each row the first stake stands and the later ones have gone down.",
+   "steps": [
+    {
+     "do": "Feel the hand's notch on each standing stake.",
+     "at": [
+      "site-z4-72-2"
+     ]
+    },
+    {
+     "do": "Find the newest row, a season old. The first of its stakes has no notch.",
+     "at": [
+      "site-z4-72-3"
+     ]
+    },
+    {
+     "do": "Lift the mallet. It is too heavy for one person.",
+     "at": [
+      "site-z4-72-1"
+     ]
+    }
+   ],
+   "outcome": "Somebody drove a row here within the year, and it is not written who.",
+   "reward": "C2: the beetle-headed mallet"
+  },
+  {
+   "id": "Q30",
+   "part": "both",
+   "title": "The Fog-Bell",
+   "giver": "nobody",
+   "need": "A plain Watch bell under a little lead roof, cracked a hand's length up the lip. Its rope is new, and somebody replaces it.",
+   "steps": [
+    {
+     "do": "See how new the rope is.",
+     "at": [
+      "site-z4-74-2"
+     ]
+    },
+    {
+     "do": "Listen before answering a bell in fog: a true fog-bell rings in threes.",
+     "at": [
+      "z4-74"
+     ]
+    }
+   ],
+   "outcome": "Who replaces the rope is not written. Rafe has promised to keep the Quiet on the road.",
+   "reward": "none"
+  },
+  {
+   "id": "Q31",
+   "part": "both",
+   "title": "A rod to one side",
+   "giver": "Nan Curlew",
+   "need": "The Crooked Line pull the new stakes that mark a dry way and set them a rod to one side. They deny everything and sell a guide.",
+   "steps": [
+    {
+     "do": "Find the stake with a rag on it, where a crossing has moved.",
+     "at": [
+      "z4-62"
+     ]
+    },
+    {
+     "do": "Pay for the guide and be led true, or watch for the punts by night.",
+     "at": [
+      "z4-79"
+     ],
+     "who": [
+      "Nan Curlew"
+     ]
+    },
+    {
+     "do": "See who is putting stakes back.",
+     "at": [
+      "z4-79"
+     ],
+     "who": [
+      "Lob Ferriter"
+     ]
+    }
+   ],
+   "outcome": "They do not kill; the fen does it, and they come after. They leave the old stakes alone, and say an old stake moved is found back in its hole by morning. Nobody else has reported this.",
+   "reward": "C3: a true line; or cart iron, harness, salt and grain that were somebody's"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The miller of Merewick and his son",
+   "part": "both",
+   "at": [
+    "merewick-3"
+   ],
+   "how": "By the miller's measures, levelled and announced on an open table for anyone to check.",
+   "stock": [
+    {
+     "what": "Flour",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "Mara Venn",
+   "part": "both",
+   "at": [
+    "merewick-4"
+   ],
+   "how": "In the record room. A copy records who presented it and who witnessed.",
+   "stock": [
+    {
+     "what": "A copy",
+     "price": "salt, for the paper (lore); the amount is not set"
+    },
+    {
+     "what": "A reading of a hand and the date of an ink",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "Merewick's households",
+   "part": "both",
+   "at": [
+    "merewick-5"
+   ],
+   "how": "The higher houses open their doors to trade by day.",
+   "stock": [
+    {
+     "what": "What a household can spare",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The cutters of the Nine Stakes",
+   "part": "both",
+   "at": [
+    "nine-stakes-3",
+    "nine-stakes-5"
+   ],
+   "how": "The racks are counted. A bargain is made with both hands on the stone.",
+   "stock": [
+    {
+     "what": "Peat turves",
+     "price": "not set"
+    },
+    {
+     "what": "Bog-oak",
+     "price": "not set"
+    },
+    {
+     "what": "A roof in the cutters' row",
+     "price": "by a cutter's leave"
+    }
+   ]
+  },
+  {
+   "keeper": "Hulda, Ware and Agna Haskett",
+   "part": "both",
+   "at": [
+    "nailhouse-2",
+    "nailhouse-4"
+   ],
+   "how": "Scrap is traded by weight on the beam scale. Every nail is counted and tallied by the hundred. Hulda feeds a buyer before she sells a spear-head.",
+   "stock": [
+    {
+     "what": "Nails, by the hundred, in tarred bags",
+     "price": "not set"
+    },
+    {
+     "what": "Rims",
+     "price": "not set"
+    },
+    {
+     "what": "Spear-heads",
+     "price": "not set; only to someone Hulda has fed"
+    },
+    {
+     "what": "Bent nails, which people buy to leave at roadside shrines",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "Dunmere's market",
+   "part": "both",
+   "at": [
+    "dunmere-7"
+   ],
+   "how": "Weekly, inside the inner wall, for those the gate lets in.",
+   "stock": [
+    {
+     "what": "Ironwork from the last smithy",
+     "price": "not set"
+    },
+    {
+     "what": "A night in the inn yard",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The Keepers of the Steps",
+   "part": "both",
+   "at": [
+    "saint-orras-steps-5"
+   ],
+   "how": "Nothing is sold. A bed is by the Keepers' leave, and oil may be offered.",
+   "stock": [
+    {
+     "what": "A bed in the hospice",
+     "price": "by leave"
+    },
+    {
+     "what": "Herbs from the garth",
+     "price": "by leave"
+    }
+   ]
+  },
+  {
+   "keeper": "Bet Oxlade",
+   "part": "both",
+   "how": "By the fare, on the mere ways. Where she moors is not given.",
+   "stock": [
+    {
+     "what": "A punt to the Drowned Fair or the Black Oaks",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "Nan Curlew",
+   "part": "both",
+   "at": [
+    "z4-79"
+   ],
+   "how": "She denies everything and sells a guide.",
+   "stock": [
+    {
+     "what": "A guide across a dry way",
+     "price": "not set"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Stakeby's stake-hands"
+   ],
+   "part": "winter",
+   "source": "novel",
+   "say": "We set out four. They let two of us go.",
+   "when": "at the Watchhouse door"
+  },
+  {
+   "who": [
+    "Avice Stoke"
+   ],
+   "part": "thaw",
+   "source": "lore",
+   "say": "The debt is yours now.",
+   "when": "at the Foot Gate, when the stretcher is set down"
+  },
+  {
+   "who": [
+    "Avice Stoke"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Take the other end. You needn't speak.",
+   "when": "Q1"
+  },
+  {
+   "who": [
+    "Brother Bede"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Say it slowly. I cut what I hear.",
+   "when": "taking a name"
+  },
+  {
+   "who": [
+    "Hilde Brennock"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Salt and a speaking, every spring. I have done it more times than you have years.",
+   "when": "Q9"
+  },
+  {
+   "who": [
+    "Mara Venn"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Not that line alone. Read me the one above it.",
+   "when": "at the copies"
+  },
+  {
+   "who": [
+    "Mara Venn"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Who presents it? Who witnesses? Then I'll write.",
+   "when": "taking a copy"
+  },
+  {
+   "who": [
+    "Eda"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Find the willow first. The post's gone; it's been gone since before me.",
+   "when": "Q6"
+  },
+  {
+   "who": [
+    "The miller of Merewick and his son"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Level. Look at it. Level.",
+   "when": "at the open table"
+  },
+  {
+   "who": [
+    "Sib Arden"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "I was silent. Then I wasn't. I can't tell you more than that and be honest.",
+   "when": "Q7, very softly"
+  },
+  {
+   "who": [
+    "Dowsett Starke"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Both hands on it. Now say what you'll do.",
+   "when": "at the bargain stone"
+  },
+  {
+   "who": [
+    "Dowsett Starke"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "It's Odo's turn next. He'll be back for it.",
+   "when": "Q12"
+  },
+  {
+   "who": [
+    "Mattock"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "I saw them driven. There was a word said. I was too far off to hear it.",
+   "when": "Q13"
+  },
+  {
+   "who": [
+    "Ysolde Vey"
+   ],
+   "part": "both",
+   "source": "atlas",
+   "say": "Residence. A useful trade. Provisions brought. Current registration.",
+   "when": "reading the Conditions at the gate"
+  },
+  {
+   "who": [
+    "Aldous Penk"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "The Conditions kept this town alive. Tell me which one you'd have had me strike.",
+   "when": "in the Moot Hall"
+  },
+  {
+   "who": [
+    "Hulda, Ware and Agna Haskett"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Sit. Eat. Then we'll talk about iron.",
+   "when": "Hulda, Q19"
+  },
+  {
+   "who": [
+    "Bet Oxlade"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Never lost a fare. Sit where I put you.",
+   "when": "taking a party aboard"
+  },
+  {
+   "who": [
+    "Bet Oxlade"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "That stake's been shifted. I'll not go by it. Count for me: how many heads do you see?",
+   "when": "at a moved stake"
+  },
+  {
+   "who": [
+    "Nan Curlew"
+   ],
+   "part": "both",
+   "source": "new",
+   "say": "Stakes move. It's a fen. You'll want a guide.",
+   "when": "Q31"
+  },
+  {
+   "who": [
+    "Edda Wray"
+   ],
+   "part": "winter",
+   "source": "new",
+   "say": "Keep to my heel. Past the white stake you go where I go or you go under.",
+   "when": "W19"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The Candle",
+   "part": "both",
+   "at": [
+    "saint-orras-steps-4",
+    "saint-orras-steps-7"
+   ],
+   "who": [
+    "Hilde Brennock"
+   ],
+   "beats": [
+    "Dusk. A very old woman on the stair, a staff in one hand, a can of oil in the other.",
+    "Eleven turns. She stops at the third and drinks from the spring behind the wall.",
+    "At the top she fills the lamp from what the fen has offered.",
+    "From miles off: a black tooth on the horizon, and one yellow point at its top."
+   ]
+  },
+  {
+   "title": "The Conditions",
+   "part": "both",
+   "at": [
+    "dunmere-2"
+   ],
+   "who": [
+    "Ysolde Vey"
+   ],
+   "beats": [
+    "The Mere Causeway, single file, grey water on both sides.",
+    "A lantern on a pole in the gate arch, a name scratched on its frame.",
+    "She reads the four Conditions aloud from the stone, as to everyone who asks.",
+    "She waits. The lantern does not move."
+   ]
+  },
+  {
+   "title": "The open measure",
+   "part": "both",
+   "at": [
+    "merewick-3"
+   ],
+   "who": [
+    "The miller of Merewick and his son"
+   ],
+   "beats": [
+    "A shutter with a pale patch of thin wood where something was shaved off.",
+    "Inside, the measures on an open table.",
+    "He fills one, draws the stick across, and says the amount aloud.",
+    "A neighbour watches every grain, and then stops watching."
+   ]
+  },
+  {
+   "title": "The burial stakes",
+   "part": "both",
+   "at": [
+    "z4-44"
+   ],
+   "beats": [
+    "A row of stake-heads beyond the ring, each at a different height.",
+    "The nearest stands a forearm out of the water. The furthest is a ring on the surface.",
+    "Each was driven without the word, on purpose, so that it would go down.",
+    "Nobody is here to drive the next."
+   ]
+  }
+ ],
+ "built_from": "z4.src.json"
+}

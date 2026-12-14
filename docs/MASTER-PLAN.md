@@ -79,9 +79,10 @@ story where the game needs it; make a new public repo for the game, separate fro
   1,901 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. New, not ruled on.
 - **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
   (`data/books/README.md`).
-- **Area books (B): 1 of 28.** Z3 the Watchhouse and the Causeway (`data/books/z3.*`, built by
-  `tools/gen_book.js`): 16 people, 20 road beats (15 winter, 5 thaw), 4 choices, 17 side quests, 5 shops, 25 lines,
-  4 cutscenes. New, not ruled on.
+- **Area books (B): 2 of 28**, built by `tools/gen_book.js`. Z3 the Watchhouse and the Causeway: 16 people, 20
+  road beats (15 winter, 5 thaw), 4 choices, 17 side quests, 5 shops, 25 lines, 4 cutscenes. Z4 the Blackfen: 18
+  people, 6 road beats (1 winter, 5 thaw), 4 choices, 31 side quests, 9 shops, 20 lines, 4 cutscenes. New, not
+  ruled on.
 - Five pictures of the look.
 
 ## The work, in order
@@ -159,3 +160,7 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   first area book, Z3 the Watchhouse and the Causeway: 16 people, 20 road beats (15 winter, 5 thaw), 4 choices, 17
   side quests, 5 shops, 25 lines, 4 cutscenes.** Story constraints brought up to the finished second draft. Next: the
   Z4 book, the Blackfen.
+- 2026-12-14, twenty-seventh sitting: **the Z4 book, the Blackfen.** The novel's road enters the zone once
+  (chapter 19, the dry ways); the rest is side country in the winter and the thaw's open ground. Ten quests are the
+  lore's own hooks. For the owner: the atlas says where Hawise Scarth's book is now is not written, and the people
+  file puts it in her hut. Next: the Z4b book, the Measures.
