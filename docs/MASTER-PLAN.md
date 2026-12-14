@@ -173,7 +173,7 @@ shut. Taken before Z8b, because the owner asked for it.
   honey, tar-toad milk, smoked edge-goose, candle-petrel).
 - C4. The crafts, as the game's "spells".
 
-**D. Rules.** D1 classes and backgrounds. D2 a stat block for each of the 94 kinds and the 14 bands. D3 joint acts.
+**D. Rules. Done 2026-12-14** (`data/rules/README.md`). D1 classes and backgrounds. D2 a stat block for each of the 94 kinds and the 14 bands. D3 joint acts.
 D4 rest, cold, light and dread.
 
 **E. Story.** The game plays both stories in order (owner, 2026-12-13): Part One is the winter of S.30, the novel's
@@ -377,4 +377,11 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   money rates (a night is 3 measures, a mark is 10), the price rule, bell-bronze and the southern metals, garments
   without Armour Class, every working's cost. Corrected: the Old Crafts (Holding, Carrying, Staking, thresholds) are
   rules of places, not party crafts, because the atlas says nobody alive can make them. Next: D, rules.
+- 2026-12-14, forty-fifth sitting: **D, rules, all four parts.** D1 five ways of fighting and the lore's sixteen
+  walks, levels 1 to 5, every kit checked against the catalogue (`tools/gen_rules.js`). D2 a rules block for 91
+  kinds (46 that fight; the rest are signs and hazards) and the 14 bands (`tools/gen_kinds.js`); what the orks fled
+  has none. D3 the novel's twelve drills as joint acts. D4 rest, cold, breath, light, noise and dread. Decided, for
+  ruling: walks stand on ways, since the lore says no classes and the owner asked for the open rules; the troll does
+  not regenerate; the Unnamed's touch takes warmth. Creature numbers are from memory of the SRD 5.1, unchecked.
+  Balance is untried. Next: E, the story gathered act by act.
 

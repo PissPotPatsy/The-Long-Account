@@ -1,0 +1,92 @@
+# name | tier | open-rules footing | size | how it differs (new) | counter (the lore's)
+Goblin|I alone, II in a group|Goblin|Small|It has no weapon of its own: it bites and jabs with stolen scrap for 1d4+2. It throws stones from 15 to 35 feet when it is retreating. It never speaks.|Light, and anything that fights back.
+Hold-goblin|I alone, II in a group|Goblin|Small|As the goblin, paler. It swarms on oil, tallow and food.|Light the drain mouth. Starve the nest of oil.
+Ork|III|Orc|Medium|Its cleaver and shield are stolen human gear. It holds walls and choke points in silence, and it craves salt.|Salt can lure a pack off a road for a while, never pay it.
+Blackfen Ogre|IV|Ogre|Large|Sight poor, smell acute: advantage on tests to find by smell, disadvantage by sight beyond 30 feet.|Do not be big meat near its feeding ground.
+Blind Quarry-Troll|IV|Troll|Large|Blind. It finds by sound within 60 feet and cannot find what has neither moved nor made a noise. It does not knit its wounds: the open rules' regeneration is taken out. Its crust gives resistance to slashing.|Keep still.
+The Roofed Mile animal|III|Brown bear|Large|It climbs at its walking speed. Thrown lime blinds it for a minute.|Lime.
+Greymaw|II, III as a pack|Wolf|Medium|A wild dog. Smell acute.|A fire, a wall at your back, and no running.
+Dead-edge wolf|II|Wolf|Medium|Alone and starved: 8 hit points. It follows a coughing traveller for days and waits.|Keep the sick in the middle and the pace steady.
+Peat-boar|II|Boar|Medium|As the open rules' boar, with the charge.|A lugged spear stops a charge.
+Gallows Heron|I|Hawk|Small|It does not fight. Its call is heard a mile off and brings what hunts by sound.|Do not be seen by it.
+Harrow eel|II in water|Giant rat|Small|It swims at 40 feet and cannot leave water. Its bite holds: the bitten is grappled (escape DC 11).|Keep hands and feet out of the mere. Bait lines.
+Hulk-conger|III|Giant constrictor snake|Huge|It swims at 30 feet and holds one dark space. It strikes whatever enters and does not follow it out.|Bait it out with meat on a line, or wait for low tide.
+Bloodwick|I, II in numbers|Stirge|Tiny|It swims and does not fly. In numbers, use the swarm of insects.|A tar-toad in the punt. Salt.
+Ash-rat|I|Rat|Tiny|In a store, use the swarm of rats. It eats stores, not people.|Cats, iron bins and hung stores.
+Rustling|I|none|Tiny|It does not fight. Iron left a night in a pile with rustlings takes one step of wear.|Cinder-ants. Dry storage, tallow and wood ash.
+Ash-moth|I|none|Tiny|It does not fight. A cloud of them at a flame halves the light's reach.|A mothowl. A shuttered lantern.
+The Ashbound|II|Bandit|Medium|People, spore-sick. They have morale, names and dependants like any people.|They can be talked to. Sometimes.
+Corpse-cap|I, II if breathed|none|Small|A growth, not a creature. Disturbed, it throws a spore cloud 10 feet across: a Constitution save (DC 12) or choking (see the cold and breath rules).|Lime the dead. Fire. Wind.
+Walking bloom|II, worse in still air|Zombie|Medium|A body, walking, not a creature of any craft. It does not know it is hurt (the zombie's fortitude). When it falls it bursts as a corpse-cap cloud.|Fire, wind, distance.
+The Unnamed|not ranked|Shadow|Medium|It is not fought. Its touch is cold, not dark: the damage is cold and the one touched loses a hit die, not Strength. It stands until its name is said or a wind comes.|The naming, or a wind.
+Reed-jaw|II, III at a landing|Crocodile|Large|A lizard that lies in the reeds with its mouth open and is taken for reeds. It does not chase. It is slowest at dawn and after a frost: its speed is then 5 feet.|Slap the water with the flat of a pole before stepping down.
+The Follower|not ranked|Giant shark|Huge|It is never fought and never seen whole. Its block is used only for a hand at the rail in a calm.|Do not give the sea your dead. Keep hands inboard.
+Hoar-bear|III|Polar bear|Large|It waits at a door as it waits at a seal hole. It follows a loaded sledge.|Fire, and never going out alone.
+Ditch-monitor|II|Giant lizard|Medium|Its speed is halved until the sun has warmed it.|Move at dawn.
+Pleatback|II (IV if it falls on you)|Giant goat|Large|It carries live cinders: whoever touches it or hits it with a hand weapon from 5 feet takes 1d4 fire damage. If it falls on someone from above, 4d10 bludgeoning.|Give it the slope. Never stand below one.
+Fluecowl|III indoors|Darkmantle|Small|It comes down a chimney and caps the hearth: the fire goes out and the room fills with smoke (the suffocation rules after a minute).|A pot-hook chain in the flue. A shuttered stove. Salt on the fire.
+Sinkbreath|III in a hollow|Shrieker|Medium|It does not move or shriek. The air in its hollow is too heavy to breathe: anyone sitting or lying there begins to suffocate. It cannot climb.|Keep to the high side. Wind, or a fire lit on the rim.
+Clapperhang|II (III on a stair)|Mimic|Medium|Half the mimic's hit points. It looks like a bell's clapper and drops on whoever rings from close by.|Ring from the bottom of the tower with a long rope.
+Teal-gut|I|Goat|Medium|Blind and harmless. Its meat is poison and its dung seeds the caps.|Leave it. Do not eat it.
+Bedfellow|I (II to the weak)|Lizard|Tiny|It does not fight. A sleeper it lies with gets no hit dice back from that rest; one already exhausted takes another level.|Shake the bedroll. Sleep by the fire.
+Slabfleece|II|Giant goat|Medium|The felted fleece gives Armour Class 14 and will not burn. One eye is grown over: attacks from that side have advantage.|Stand with a wall or a drop at your side, not your back.
+Stove-cat|I, friend|Cat|Tiny|It does not fight for anyone. It leaves a house before a fluecowl comes.|None needed.
+Wade-ox|II (III in rut)|Draft horse|Large|It gores as the horse kicks. In rut it charges as the open rules' boar does.|Give them the bank.
+Roundwalker|I, friend|Pony|Medium|Blind. It stops for bad air.|None needed.
+Weir-otter|I|Giant weasel|Small|It swims at 40 feet. It kills harrow eels and robs traps.|Guard the traps.
+Barrow-hare|I|none|Small|It does not fight. Speed 50 feet.|None needed.
+Ledge-goat|I (II below one)|Goat|Medium|It kicks stones down: 1d6 bludgeoning to a climber below, Dexterity save DC 10 for none.|Do not climb under one.
+Eave-bat|I, friend|Bat|Tiny|It does not fight.|None needed.
+Hull-seal|II on the hulls|Black bear|Medium|It swims at 40 feet and does not climb. It bites and slams.|Leave it its deck.
+Lath-deer|I|Deer|Medium|Starved. It licks salt from sleepers' hands.|None needed.
+Pool-holder|III|Rhinoceros|Large|River cattle holding the last deep pools.|Find other water.
+Bone-fox|I, friend|Jackal|Small|It does not fight. One that looks behind it is warning you.|None needed.
+The Grey Run|I|Swarm of rats|Medium|Voles. It eats stores and standing crops, not people.|Nothing stops it. Move the stores.
+Stack-crane|I|none|Small|A sign: a crane on a chimney means a roof a year cold.|None needed.
+Lych-rook|I|Raven|Tiny|A sign: it walks behind the carried dead, and Greymaw walk behind the rooks.|Carry the dead covered.
+Floe-tern|I|none|Tiny|A sign: terns in the sky mean ice inside a day.|None needed.
+Mothowl|I, friend|Owl|Tiny|It does not fight. A torch by a perched mothowl does not gutter in ashfall.|None needed.
+False-bell|I (II in fog)|none|Tiny|A sign that lies: its call is taken for a fog-bell. It calls in twos.|Count the strokes.
+Ventlark|I, friend|none|Tiny|A sign: it falls silent when the air is wrong.|None needed.
+Marrowkite|II on a climb|Blood hawk|Small|It drops a stone on a climber: 2d6 bludgeoning, Dexterity save DC 12 for half. Then it waits.|Climb under an overhang or in pairs.
+Discbird|I|Vulture|Medium|Sephar's carrion bird. It does not attack the living.|None needed.
+The Tithe|I|Swarm of ravens|Medium|It eats rye, not people.|Nets save a terrace.
+Deadwood drummer|I, friend|none|Tiny|A sign. The Moot forbids killing one.|None needed.
+Edge-goose|I|none|Small|It does not fight. It will not graze near a Sink.|None needed.
+Candle-petrel|I|none|Tiny|It does not fight.|None needed.
+Slagskink|I, friend|Lizard|Tiny|A sign: a row on a wall means a live flue behind it.|None needed.
+Vent-adder|II|Poisonous snake|Tiny|A wintering knot of a hundred is the swarm of poisonous snakes.|Do not put a hand in a warm crack.
+Tar-toad|I, friend|Frog|Tiny|It does not fight. It eats bloodwicks.|None needed.
+Flood-back|I|Giant crab|Medium|It has no claws and no attack: only the shell's Armour Class.|None needed.
+Dune-thread|II|Poisonous snake|Tiny|A finger-thin viper.|Boots, and a stick ahead of you in the fields.
+Pan-terrapin|I|none|Tiny|It does not fight.|None needed.
+Barrow-snake|I, friend|none|Tiny|A sign: where it lies the Unnamed are not.|None needed.
+Thawfrog|I|Frog|Tiny|It does not fight.|None needed.
+Clamp-newt|I|Lizard|Tiny|Its skin blisters the mouth of anything that eats one.|Do not eat it.
+Sluice-pike|II at the water's edge|Reef shark|Small|Half the shark's hit points. It strikes only what breaks the surface in front of it.|Do not wash or draw water at a sluice.
+Glass-pike|I|Quipper|Tiny|It does not attack people.|None needed.
+Ribfish|I|none|Tiny|A sign: where they will not go, the hulk-conger is.|None needed.
+Warmshoal|I|none|Tiny|A sign: it packs under a slag-iron stove.|None needed.
+Chainsucker|I|none|Tiny|A sign: it leaves a chain the night before it parts.|None needed.
+Mudsleeper|I|none|Tiny|It does not fight.|None needed.
+Canal-whisker|II at the steps|Giant toad|Large|It swims at 40 feet and does not leave the water. It lies open-mouthed under the water-steps and swallows as the toad does.|Probe the steps with a pole.
+The Wendle run|I|none|Tiny|It stopped coming in the Sour Years.|None needed.
+Furrow-carp|I|none|Small|A sign: a line of tails is a wall you can walk.|None needed.
+Blindling|I, friend|none|Tiny|A sign: it scatters at a footfall. The listeners' alarm.|None needed.
+Glimfly|I|none|Tiny|A sign: it comes only to cold light, and hangs where you stood.|Do not raise cold light where you mean to hide.
+Lychfly|I|none|Tiny|A sign: the fly of the unburied.|None needed.
+Fogmidge|I|none|Tiny|A camp among them gets no hit dice back from a short rest.|Peat smoke, tar-toad milk and wind.
+Stove-cricket|I, friend|none|Tiny|A sign: it sings only on warm iron.|None needed.
+Bell-wasp|I (II on a ladder)|Swarm of insects|Medium|Wasps. Stung on a ladder, a Dexterity save (DC 10) or fall.|Smoke the bell first.
+Teal-weevil|I|none|Tiny|A jar of them gives dim light for 5 feet, and is a jar of what eats corpse-caps.|Keep the jar shut.
+Felt-louse|I|none|Tiny|A week of it: no hit dice back from short rests until the bedding is smoked and the coat boiled.|Smoke the bedding. Boil the coat.
+Mere-strider|I|none|Tiny|A sign the stake-hands read for the set of the water.|None needed.
+Stinkwing|I (II to the weak)|none|Tiny|The canal sweats: a Constitution save (DC 11) after a night among them, or poisoned for a day.|Sleep on the roof, in a wind.
+Tinderbore|I|none|Tiny|It does not fight. Wood it has worked takes fire from a spark.|The deadwood drummer.
+Black-honey bee|I, friend|Swarm of insects|Medium|Only if the hive is robbed.|Smoke.
+Ash-spinner|I|none|Tiny|A sign: its ash-filled web tells how long a door has been shut.|None needed.
+Moth-hawk|I, friend|none|Tiny|It thins the moths at dusk.|None needed.
+Stoveworm|I|none|Tiny|It bores toward warmth: a stove-ship rots from the stove outward.|Pitch, and a look under the galley every thaw.
+Cinder-ant|I|none|Tiny|Its bite burns for a day: 1 fire damage and disadvantage on tests with that hand.|A shovel, not a hand.
+Barrow-blue|I|none|Tiny|A butterfly. It does nothing.|None needed.
+Rime-flea|I|none|Tiny|A sign: it blackens rotten snow that will not bear a sledge.|None needed.
