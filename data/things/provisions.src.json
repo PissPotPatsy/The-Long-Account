@@ -1,0 +1,77 @@
+{
+ "status": "New work, not ruled on. Each line that the bestiary or the lore gives is marked with where it stands. Rules are in the terms of D4 (rest, cold, light and dread) and the open rules' rations.",
+ "food": [
+  {"name": "Salt Ration", "from": "salt", "stands_on": "lore: one measure sewn into oiled cloth", "feeds": "It is money first. Eaten, it salts a day's meat for one.", "keeps": "for years, dry and away from iron"},
+  {"name": "Salt pork", "beast": "Peat-boar", "stands_on": "bestiary: pork keeps through the winter in salt", "feeds": "one person, one day", "keeps": "a winter"},
+  {"name": "Smoked eel", "beast": "Harrow eels", "stands_on": "bestiary: eels are good food, smoked", "feeds": "one person, one day", "keeps": "a month"},
+  {"name": "Sluice-pike, split", "beast": "Sluice-pike", "stands_on": "bestiary: it feeds a house for two days", "feeds": "six people, one day", "keeps": "two days fresh"},
+  {"name": "Glass-pike, fried whole", "beast": "Glass-pike", "stands_on": "bestiary: good eating, fried whole", "feeds": "one person, one meal", "keeps": "a day"},
+  {"name": "Chainsuckers, scraped", "beast": "Chainsucker", "stands_on": "bestiary: chain-gangs scrape them off at dusk and eat them", "feeds": "one person, one meal", "keeps": "not at all"},
+  {"name": "Barrow-hare", "beast": "Barrow-hare", "stands_on": "bestiary: wintermen eat them; shepherds do not", "feeds": "two people, one day", "keeps": "three days hung", "note": "Eating one in front of a shepherd of the Downs costs their good word."},
+  {"name": "Smoked edge-goose", "beast": "Edge-goose", "stands_on": "bestiary: the only meat in the north since the herds died", "feeds": "three people, one day", "keeps": "a month"},
+  {"name": "Tithe pie", "beast": "The Tithe", "stands_on": "bestiary: peasants eat them, forty to a pie", "feeds": "four people, one day", "keeps": "three days"},
+  {"name": "Flood-back", "beast": "Flood-back", "stands_on": "bestiary: they are eaten, and the backs roof huts", "feeds": "eight people, one day", "keeps": "a year, buried alive"},
+  {"name": "Smoked char", "from": "char, under the ice of the tarns and the Hoar's lakes", "stands_on": "atlas: char from Ulric, smoked", "feeds": "one person, one day", "keeps": "a month"},
+  {"name": "Dried fish", "from": "the Hoar", "stands_on": "sheet: a bag of dried fish in a cache", "feeds": "one person, one day", "keeps": "a winter"},
+  {"name": "Dried meat", "from": "the Weald", "stands_on": "sheet: a scouts' cache: dried meat, a horn", "feeds": "one person, one day", "keeps": "a winter"},
+  {"name": "Seal fat", "beast": "Hull-seal", "stands_on": "atlas: seal fat, left on the stone in the dark of the year", "feeds": "one person, one day, and warms: counts as a fire for one short rest", "keeps": "a winter in the cold"},
+  {"name": "Rye bread", "from": "the Downs' rye, Merewick's flour", "stands_on": "lore: each grange-hold sows rye in the thaw mud; sheet: flour from Merewick, in crocks", "feeds": "one person, one day", "keeps": "four days"},
+  {"name": "Oatcake", "from": "the highland edge", "stands_on": "sheet: a heel of oatcake gone hard", "feeds": "one person, half a day", "keeps": "a month, hard"},
+  {"name": "Watercress", "from": "the Kettle's outflow, the Green Tongue's spring", "stands_on": "atlas: watercress in the outflow in midwinter", "feeds": "nobody alone. Eaten with a day's food it counts as fresh food.", "keeps": "a day"},
+  {"name": "Gannet eggs", "from": "Gannet Quay", "stands_on": "sheet: the port's ledgers, mostly of eggs and down", "feeds": "one person, one meal", "keeps": "two weeks"},
+  {"name": "Black honey", "beast": "Black-honey bee", "stands_on": "bestiary: black, thin; the Weald's best trade good after pitch", "feeds": "nobody alone. It is physic first.", "keeps": "for years"}
+ ],
+ "never_eat": [
+  {"name": "Teal-gut meat", "beast": "Teal-gut", "stands_on": "bestiary: its meat is poison", "does": "Poisoned (the open rules' condition) until the next long rest."},
+  {"name": "Clamp-newt", "beast": "Clamp-newt", "stands_on": "bestiary: the skin blisters the mouth of anything that eats one", "does": "Cannot speak clearly for a day: no working can be spoken."},
+  {"name": "Sack of Rotten Grain", "from": "relief grain from before the Flight", "stands_on": "lore: worthless as food", "does": "Nothing good. It draws goblins."},
+  {"name": "Anything from a Deer Yard", "from": "the Weald", "stands_on": "lore: those hollows still bloom", "does": "The caps. Lime, fire, or leave it."}
+ ],
+ "drink": [
+  {"name": "Skin of Boiled Water", "stands_on": "lore: made at the fire only once the cooking pot is home", "does": "Ends choking at once."},
+  {"name": "Rye small beer", "stands_on": "new", "does": "Safe to drink where the water is not. A day's drink for one."},
+  {"name": "Old Vauclere wine", "stands_on": "lore: the vines soured in S.2 and never recovered. Every bottle is older than that.", "does": "A gift that opens a door in the south. Not a drink for the road."},
+  {"name": "A prospector's dram", "stands_on": "sheet: a broken dram cup at the Second Basin; the spirit itself is new", "does": "Feels warm and is not: no warmth is gained, and the next test against cold is at disadvantage."}
+ ],
+ "physic": [
+  {"name": "Clean Rag Bandage", "stands_on": "lore", "does": "Stabilises a downed person (the open rules' healer's kit, one use)."},
+  {"name": "Black-honey dressing", "beast": "Black-honey bee", "stands_on": "bestiary: black honey keeps a wound clean", "does": "A wound dressed with it stays clean: hit dice spent at the next rest each give one more hit point."},
+  {"name": "Tar-toad milk", "beast": "Tar-toad", "stands_on": "bestiary: the milk numbs a wound and stops a dog eating it twice", "does": "Numbs: for an hour the wounded person ignores the first level of exhaustion from pain or cold. It does not heal."},
+  {"name": "Midge smear", "beast": "Tar-toad", "stands_on": "bestiary: peat smoke, tar-toad milk and wind keep fogmidges off", "does": "No fogmidges for a night."},
+  {"name": "Peat smoke", "beast": "Felt-louse", "stands_on": "bestiary: smoke the bedding, boil the coat", "does": "Clears felt-lice from a bedroll, and keeps fogmidges off a camp."},
+  {"name": "Sack of Lime", "stands_on": "lore: lime the dead or meet them", "does": "On a body: it never blooms. Thrown into a spore cloud: halves what is left of it."},
+  {"name": "Wet-Cloth Mask", "stands_on": "lore, proposed there", "does": "Halves the choke while it stays wet."},
+  {"name": "Salt on the fire", "beast": "Fluecowl", "stands_on": "bestiary: throw salt on the fire and it withdraws, fast", "does": "One measure drives a fluecowl back up the flue."},
+  {"name": "A shovel of cinder-ant nest", "beast": "Cinder-ant", "stands_on": "bestiary: they eat rustling eggs, so smiths bring a shovel of nest to the scrap pile", "does": "A scrap pile so treated breeds no rustlings for a season. The bite burns for a day."}
+ ],
+ "kept_beasts": [
+  {"name": "A tar-toad in the punt", "beast": "Tar-toad", "stands_on": "bestiary: it eats bloodwicks, so cutters carry one in the punt", "does": "No bloodwicks on that punt's crew."},
+  {"name": "A stove-cat", "beast": "Stove-cat", "stands_on": "bestiary: a cat that leaves a house at dusk is worth following out", "does": "Keeps ash-rats from stores. Leaves before a fluecowl comes."},
+  {"name": "A mothowl's perch", "beast": "Mothowl", "stands_on": "bestiary: one owl keeps a torch alight in an ashfall", "does": "A torch by a perched owl does not gutter in ashfall."},
+  {"name": "A roof with eave-bats", "beast": "Eave-bat", "stands_on": "bestiary: a roof with bats has no clapperhang and no gallery-crawler", "does": "A sign, not a tool: the roof is safe."}
+ ],
+ "recipes": [
+  {"makes": "Fire-Rag", "from": ["Clean Rag Bandage", "Flask of Lamp Oil"], "at": "a fire", "stands_on": "lore"},
+  {"makes": "Skin of Boiled Water", "from": ["water", "Cast-Iron Cooking Pot (not used up)"], "at": "a fire", "stands_on": "lore"},
+  {"makes": "Wet-Cloth Mask", "from": ["Clean Rag Bandage", "water"], "at": "anywhere", "stands_on": "lore"},
+  {"makes": "Pitch Torch", "from": ["Bog-Pine Splints", "Weald pitch or bog-pine pitch", "a rag"], "at": "a fire", "stands_on": "lore: pitch and torches are still made in the Blackfen"},
+  {"makes": "Salt pork", "from": ["a peat-boar", "four Salt Rations"], "at": "a kept threshold, over a week", "stands_on": "bestiary; the four measures are new"},
+  {"makes": "Smoked eel", "from": ["harrow eels", "a peat fire"], "at": "a fire, overnight", "stands_on": "bestiary"},
+  {"makes": "Smoked char", "from": ["char", "a fire"], "at": "a fire, overnight", "stands_on": "atlas"},
+  {"makes": "Smoked edge-goose", "from": ["an edge-goose", "a fire"], "at": "a fire, overnight", "stands_on": "bestiary; the smoking is the plan's own line"},
+  {"makes": "Tithe pie", "from": ["forty of the Tithe", "rye flour"], "at": "a hearth with an oven", "stands_on": "bestiary"},
+  {"makes": "Rye bread", "from": ["rye flour", "water", "salt"], "at": "a hearth with an oven", "stands_on": "lore"},
+  {"makes": "Petrel lamp", "from": ["a dried candle-petrel", "a wick"], "at": "anywhere", "stands_on": "bestiary: dried, with a wick drawn through it, one burns an hour. It is the bonded's lamp."},
+  {"makes": "Black-honey dressing", "from": ["Clean Rag Bandage", "Black honey"], "at": "anywhere", "stands_on": "bestiary"},
+  {"makes": "Midge smear", "from": ["Tar-toad milk", "tallow"], "at": "anywhere", "stands_on": "bestiary"},
+  {"makes": "A limed grave", "from": ["Sack of Lime", "a name in the book"], "at": "the body", "stands_on": "lore: a burial, limed, is 3 measures: lime, labour and a name in the book"},
+  {"makes": "A quieted hauberk", "from": ["Bell-Tongue Felt", "a mail hauberk or splinted greaves"], "at": "anywhere, in the pack", "stands_on": "lore, proposed there"},
+  {"makes": "A mended coat", "from": ["Steel Needle and Thread (not used up)", "Clean Rag Bandage"], "at": "a fire", "stands_on": "lore, proposed there"},
+  {"makes": "A sharpened edge", "from": ["Whetstone (not used up)"], "at": "anywhere", "stands_on": "lore, proposed there: never above nine parts in ten of new"},
+  {"makes": "A mended breach", "from": ["Coil of Rope", "Seasoned Timber"], "at": "the breach", "stands_on": "lore, proposed there"},
+  {"makes": "A punt's skin", "from": ["a wade-ox hide", "pitch"], "at": "a kept threshold, over three days", "stands_on": "bestiary: their hides make the best punts' skins"},
+  {"makes": "A hut roof", "from": ["flood-back backs"], "at": "Sephar", "stands_on": "bestiary"},
+  {"makes": "A year's felt", "from": ["a shorn slabfleece"], "at": "a kept threshold", "stands_on": "bestiary: shorn, a slabfleece is a year's felt. The fleece will not burn."},
+  {"makes": "A renewed mark", "from": ["a marked slag-iron blade", "a hearth fire", "someone who knows its word"], "at": "a hearth", "stands_on": "lore"}
+ ]
+}

@@ -163,7 +163,7 @@ in the game. Work out the library and the deep levels (and the rest the old plan
 the granaries, the pump houses, the beacon tower) as a written design and floor plans, keeping the three shut doors
 shut. Taken before Z8b, because the owner asked for it.
 
-**C. Things.**
+**C. Things. Done 2026-12-14** (`data/things/README.md`): 1,542 catalogue things, 155 named, 58 provisions and 22 recipes, 8 workings, 5 marks. All new, not ruled on.
 - C1. A catalogue built by rule from the world's own materials and makers (slag-iron, Black Seam iron, bell-bronze,
   peat-oak, lime, salt, felted wool, eelskin, sealskin, hide) on the open rules' weapon and armour tables:
   weapons, armour, shields, clothes for every part of the body, rings and neckwear, tools, lights. Aim: 1,500 or
@@ -368,4 +368,13 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   the Kettle (nobody, 4 quests). No new names. Kept shut or unset: what is in the sea caves and the roof gallery; whose
   the tenth Borrowed Name is; who raised the Stone Men; whether the Kettle's basin and its twin were cut; what the tenth
   fish is for; the lantern under the ice. All new, not ruled on. Next: C, things.
+- 2026-12-14, forty-fourth sitting: **C, things, all four parts.** C1 the catalogue, 1,542 things by rule
+  (`tools/gen_things.js`): 37 weapon rows, 13 armour rows, 36 garments, 8 rings and neckwear and 73 gear and tool rows,
+  each made by those of 14 makers who could make it; 110 marked slag-iron blades; the lore's 31 things at the lore's
+  prices. Weapon and armour rows checked against web copies of the SRD 5.1. C2 155 named things, each a find on an
+  accepted sheet (`tools/gen_named.js`). C3 food, drink, physic, kept beasts and 22 recipes, every beast checked
+  against the bestiary. C4 the eight workings and five marks in turns, feet and hit dice. New and for ruling: the
+  money rates (a night is 3 measures, a mark is 10), the price rule, bell-bronze and the southern metals, garments
+  without Armour Class, every working's cost. Corrected: the Old Crafts (Holding, Carrying, Staking, thresholds) are
+  rules of places, not party crafts, because the atlas says nobody alive can make them. Next: D, rules.
 
