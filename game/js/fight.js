@@ -33,9 +33,15 @@ export class Fight {
   setForm(f) { if (!FORMS[f] || f === this.form) return false; this.form = f; if (f === 'wall') for (const e of this.enemies) if (!e.down && e.flank === 1) { e.flank = 0; this.emit({ t: 'say', id: e.id, text: 'It finds no way round the wall, and comes back to the file.' }); } return true; }
   flanker() { return this.enemies.find((u) => !u.down && u.flank >= 2); }
   has(u, gain) { return !!(u && u.gains && u.gains.includes(gain)); }          // a gain of level 4 or 5 (data/rules/levels.json, each_their_own)
+  // sides (new, sitting 71/72): only where a fight's data or a foe asks for them, so a fight without them plays as it
+  // always has. Standing abreast (the Wall, the Wedge's shoulders) puts a man at a foe's side; in the File and the Ring
+  // the front meets it head-on. A foe with one eye grown over (the slabfleece's old rams, the bestiary) is struck with
+  // advantage from that side (kinds.json).
+  sideOf(u) { const A = this.standing(), i = A.indexOf(u); if (this.form === 'wall') return i === 0 ? 'left' : i === 1 ? 'right' : 'rear'; if (this.form === 'wedge') return i === 0 ? 'front' : i === 1 ? 'left' : 'right'; return i === 0 ? 'front' : 'rear'; }
   acOf(u, ignoreShield) { let a = u.ac; if (u.shield && !u.shieldBroken && !u.shieldDown && !ignoreShield) a += u.shield; if (u.guard) a += 2; return a; }
   attack(from, to, o = {}) {
     let adv = !!o.adv || to.prone || to.counted; const dis = !!o.dis;
+    if (to.blind && from.side === 'party' && this.sideOf(from) === to.blind) { adv = true; if (!this.blindSaid) { this.blindSaid = true; this.emit({ t: 'say', id: from.id, text: from.name + ' comes at it on its blind side.' }); } }
     let dis2 = dis; if (from.limeEyes) { dis2 = true; from.limeEyes = false; }
     let r = this.d(20); if (adv && !dis2) r = Math.max(r, this.d(20)); if (dis2 && !adv) r = Math.min(r, this.d(20));
     const crit = r === 20, total = r + from.atk + (o.plus || 0), ac = this.acOf(to, o.ignoreShield);
@@ -82,6 +88,7 @@ export class Fight {
   act(id, actId, targetId) {
     const u = this.unit(id), t = targetId ? this.unit(targetId) : null; if (!u || u.down || u.gauge < 100) return false;
     this.waiting = null; u.guard = false; u.braced = false; u.held = false; const spend = () => { u.gauge = 0; };
+    if (u.prone) { u.prone = false; this.emit({ t: 'say', id, text: u.name + ' gets up.' }); }      // knocked flat (the charge): up again as they act
     if (actId.startsWith('form:')) { const k = actId.slice(5); if (!this.setForm(k)) return false; u.gauge = 0; this.emit({ t: 'form', id, form: k, text: u.name + ' calls ' + FORMS[k].name + '.' }); return true; }
     const point = this.form === 'wedge' && u === this.front() && this.standing().length > 1;                              // the shoulders Help the point
     if (actId === 'lime') { if (!t || (this.data.lime || 0) <= 0) return false; this.data.lime--; this.emit({ t: 'lime', id, to: t.id, left: this.data.lime, text: u.name + ' splits a sack of lime across it.' });
@@ -128,6 +135,15 @@ export class Fight {
       // a call-out (new): the rearmost of those behind the front who is not winding up a blow sees it go and shouts. The front is busy with what is in front of him. Nobody free, a squall or a miasma: nobody calls it, and Edda's Call is the remedy. A thing called out is not a surprise when it arrives.
       const rear = this.standing().slice(1).filter((u) => !u.wind).slice(-1)[0]; if (rear && !this.called && !this.data.deaf && !this.data.blind) { this.called = true; this.emit({ t: 'callout', id: rear.id, about: e.id, seen: true }); } else if (!this.called) this.emit({ t: 'callout', id: null, about: e.id, seen: false }); } else { e.surprise = !this.called; this.emit({ t: 'flank', id: e.id, step: 2, text: e.surprise ? 'It is behind the rear rank.' : 'It comes round, and is met.' }); } return; }
     let target, o = { act: e.slashed ? 'chop' : 'slash', name: e.blow || (e.slashed ? 'Chop' : 'Slash'), dmg: e.slashed ? e.chop : e.dmg };   // a beast's blow keeps its own name
+    // the charge (SRD 5.1 Giant goat: a run and a ram, 2d4 more and a DC 13 Strength save or prone). The bestiary: a
+    // ram charges a walker from above and behind. With a wall or a drop at the company's side it cannot come at their
+    // backs, and meets the front, seen; with none it takes the rear rank with advantage (new). Strength is unwritten for
+    // the three: +2 (new).
+    if (e.charge && !e.charged) { e.charged = true; const A0 = this.standing(), walled = !!(this.data.sides && this.data.sides.wall), tgt = walled ? A0[0] : A0[A0.length - 1]; if (!tgt) return;
+      this.emit({ t: 'say', id: e.id, text: walled ? 'It comes at the front, head down: the wall at their side leaves it no other way.' : 'It comes from behind, head down, at the rear rank.' });
+      const hit = this.attack(e, tgt, { act: 'charge', name: 'The charge', adv: !walled, dmg: e.dmg, extra: [2, 4, 0] });
+      if (hit && !tgt.down) { const sv = this.d(20) + 2; if (sv < 13) { tgt.prone = true; tgt.gauge = Math.floor(tgt.gauge / 2); this.emit({ t: 'say', id: tgt.id, text: tgt.name + ' is knocked flat.' }); } }
+      this.check(); return; }
     const A = this.standing(), all = this.engagedAll();
     if (e.flank >= 2) { const guarded = this.form === 'wedge' || this.form === 'ring';                                  // the shoulders of a wedge and the back of a ring are watching
       target = this.form === 'ring' && A.length > 1 ? A[1] : A[A.length - 1]; o.adv = e.surprise && !guarded; e.surprise = false; }

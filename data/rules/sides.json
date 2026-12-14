@@ -1,0 +1,20 @@
+{
+ "made": "by hand, sitting 72",
+ "status": "New, for the owner's ruling, except lines marked as the bestiary's, kinds.json's or the open rules'. A fight whose data and foes name no sides plays exactly as before (play_fight.js 300 file: 296).",
+ "where_each_stands": {
+  "says": "Standing abreast puts a man at a foe's side. In the Wall the first stands at its left and the second at its right; in the Wedge the point is in front and the shoulders at its left and right; in the File and the Ring the front meets it head-on and the rest are behind.",
+  "code": "Fight.sideOf in game/js/fight.js"
+ },
+ "blind_side": {
+  "from": "kinds.json (Slabfleece): one eye is grown over; attacks from that side have advantage. The bestiary: on the old rams one horn has closed over an eye.",
+  "rule": "A foe with a blind side is struck with advantage by whoever stands on that side. The old ram's is its right (which side is new). Its counter line in the fight says so.",
+  "played": "Called the Wall in the fight: Merrick, at the ram's right, came at it on its blind side."
+ },
+ "charge": {
+  "from": "The open rules (SRD 5.1 Giant goat): a run and a ram, 2d4 more, and a DC 13 Strength save or knocked prone. The bestiary: a ram charges a walker from above and behind, on the blind-horn side; stand with a wall or a drop at your side, not your back.",
+  "rule": "A charging beast's first blow is the charge. With a wall or a drop at the company's side it cannot come at their backs: it meets the front, seen. With none, it takes the rear rank with advantage (new). The three's Strength is unwritten: +2 to the save (new). Knocked flat, a hero gets up as they next act.",
+  "wall_or_drop": "Something solid within a pace and a half of the lead (a drystone wall, a building), or ground falling away more than a metre and a half within three paces (new).",
+  "played": "By a Bell Road wall: the ram came at Rafe in front and missed. In the open: it came at Edda from behind, hit, and knocked her flat."
+ },
+ "not_done": "The sinkbreath burned off from its rim. No sheet or kit gives the company fuel to lay a fire there, and the hollow's own sheet says only to stay out of it, so it waits for wood the lore puts in the company's hands."
+}
