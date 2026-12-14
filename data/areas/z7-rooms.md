@@ -1,6 +1,6 @@
 # Area sheets: the rooms of The Citadels and the north's own plans
 
-Built from `z7-rooms.src.txt` by `tools/gen_areas.js z7 rooms`. 69 rooms in 7 plans. New work, not yet ruled on.
+Built from `z7-rooms.src.txt` by `tools/gen_areas.js z7 rooms`. 132 rooms in 25 plans. New work, not yet ruled on.
 
 ## The Slagcrown
 
@@ -562,3 +562,564 @@ The same place as `z7-24` on the zone sheet.
 - **Sound:** none
 - **Smell:** not written
 - **Can be used:** none: the atlas stops here, and nothing beyond the breach is set down
+
+## The Scald crossing
+
+### 1. The Scarp Foot
+
+The same place as `z7-31` on the zone sheet.
+
+- **Light:** the foot of the black scarp
+- **Sound:** wind
+- **Smell:** brimstone, cold stone
+- **Can be used:** the start of the Cairn Line; see the sheet "The Scald crossing"
+
+### 2. The Cairn Line
+
+The same place as `z7-33` on the zone sheet.
+
+- **Light:** cairns in a line across the plain, many fallen
+- **Sound:** none
+- **Smell:** brimstone
+- **Can be used:** the line: the old prospectors' track, and the only way north across the Scald; safe only where the cairns still stand
+- **Can be found:** the next standing cairn (DC 12: look for it before leaving the last)
+
+### 3. The Sinks
+
+The same place as `z7-36` on the zone sheet.
+
+- **Light:** hollows of still air
+- **Sound:** none
+- **Smell:** none
+- **Can be used:** none: dead ground; cold light only; see the sheet "The Scald crossing"
+- **Can be found:** birds, lying dead at the bottom (DC 10: look before going down)
+- **What hunts:** still air (always)
+
+### 4. The Glass Field
+
+The same place as `z7-35` on the zone sheet.
+
+- **Light:** ground that has run and cooled into sheets of black glass
+- **Sound:** none
+- **Smell:** brimstone
+- **Can be used:** none: edges that cut boots; see the sheet "The Scald crossing"
+
+### 5. The Cold Edge
+
+- **Light:** where the venting stops and the snow begins
+- **Sound:** wind off the ice
+- **Smell:** cold
+- **Can be used:** the Edge: the Hoar lies beyond; the Cold Edge has its own sheet
+- **What hunts:** hoar-bears (always)
+
+## The Hoar and the Bald Hills rings
+
+### 1. The bald hilltop
+
+- **Light:** a bald hilltop, green with moss in midwinter
+- **Sound:** wind
+- **Smell:** wet moss
+- **Can be used:** the hilltop: warm ground
+
+### 2. The great ring and the flat stone
+
+The same place as `z7-39` on the zone sheet.
+
+- **Light:** the largest ring, with a flat stone at its centre that is never frosted
+- **Sound:** wind
+- **Smell:** cold
+- **Can be used:** the flat stone; see the sheet "The Hoar and the Bald Hills rings"
+- **Can be found:** seal fat, left on the stone in the dark of the year (DC 10: look; the Hoarfolk will not say why)
+
+### 3. A Hoarfolk camp
+
+- **Light:** hide tents set round the bones of herds
+- **Sound:** a camp's noise; no word a southerner knows
+- **Smell:** hide, smoke
+- **Can be used:** the camp: skins, traded for salt; the Hoarfolk share no words with anyone south of the Scald
+- **Can be found:** skins (DC 10: by trade, for salt)
+- **Who:** the Hoarfolk, the camp (not written)
+
+## The Ringing Field
+
+### 1. The founders’ track
+
+- **Light:** two grooves in the turf coming down from the gate
+- **Sound:** wind over the slope
+- **Smell:** wet turf
+- **Can be used:** the track: the way the bells came down
+- **Can be found:** rollers, rotted (DC 10: look in the grooves); a sledge with one runner (DC 10: look)
+
+### 2. The failures
+
+- **Light:** bells on their sides, mouths to the wind
+- **Sound:** wind in the bells' mouths
+- **Smell:** wet bronze
+- **Can be used:** the failures: bell-metal
+- **Can be found:** bell-metal: bronze, heavy, valuable in the south (DC 10: look; it is heavy)
+
+### 3. The waiting bells
+
+- **Light:** six bells standing in a row, sound, their tongues wrapped in cloth
+- **Sound:** none: the tongues are wrapped
+- **Smell:** wet bronze, wet cloth
+- **Can be used:** the waiting bells: sound, and wrapped
+- **Can be found:** a small carrying bell, light enough to carry (DC 12: among the six; Wat Corley will not let you take it without a quarrel)
+
+### 4. The testing frame
+
+- **Light:** an oak gallows with a beam hung to swing against a bell
+- **Sound:** the beam creaking, in wind
+- **Smell:** old oak
+- **Can be used:** the testing frame; the striking beam
+- **Can be found:** that the beam's end is furred with bronze (DC 10: look at the end)
+
+### 5. The founders’ shed
+
+- **Light:** four walls and no roof
+- **Sound:** wind
+- **Smell:** old sand
+- **Can be used:** the shed: out of the wind
+- **Can be found:** mould boxes (DC 10: look); a pile of tin ingots (DC 12: search the shed)
+
+## The Iron Stair
+
+### 1. The Foot
+
+- **Light:** a stone gatehouse against the cliff foot, and a fan of spilled ore beside it
+- **Sound:** wind on the iron, above
+- **Smell:** rust, goblin
+- **Can be used:** the gatehouse; the spill-heap
+- **Can be found:** goblin sign (DC 12: look round the spill-heap)
+- **What hunts:** goblins (always)
+
+### 2. The lower flights
+
+- **Light:** sound plate; lamps on the landings
+- **Sound:** the plate ringing underfoot
+- **Smell:** rust
+- **Can be used:** the lower flights: sound; the lamps on the landings
+- **Can be found:** a lamp (DC 10: on a landing)
+- **What hunts:** marrowkites, which drop bone on the landings (always)
+
+### 3. The broken landing
+
+- **Light:** brackets with nothing on them, and a rope bridge sagging across the gap
+- **Sound:** wind in the ropes
+- **Smell:** rust, old rope
+- **Can be used:** the rope bridge: strung in S.0, and rotten
+- **Can be found:** how rotten the bridge is (DC 12: test it before trusting it)
+- **What hunts:** marrowkites, which drop stones on anything holding on (always)
+
+### 4. The marked landings
+
+- **Light:** ledges under a roof of rock that should have fallen
+- **Sound:** wind
+- **Smell:** cold stone
+- **Can be used:** the marked landings: the Holding marks, under a roof that should have fallen
+- **Can be found:** the Holding marks (DC 12: look at the rock above); slag-iron plates, treasure in the south if you can carry one (DC 10: look)
+
+### 5. The fallen landing
+
+- **Light:** ten metres of nothing, with the chute running past it
+- **Sound:** scratching in the chute
+- **Smell:** rust, goblin
+- **Can be used:** the chute, running past the gap
+- **What hunts:** goblins, in the chute (always)
+
+### 6. The Head
+
+- **Light:** a ledge at the rim with a stone winch-house; from here, the whole uplands to the fen
+- **Sound:** wind on the iron
+- **Smell:** rust
+- **Can be used:** the winch-house
+- **Can be found:** the winch-house's tools (DC 10: look); a coil of chain (DC 10: look)
+- **What hunts:** marrowkites (always)
+
+## The Cold Edge
+
+### 1. The Cairn Line’s end
+
+- **Light:** the last cairn of the prospectors' line, fallen on one side
+- **Sound:** wind off the ice
+- **Smell:** wet moss
+- **Can be used:** the cairn: the end of the Cairn Line
+- **Can be found:** a tin with a paper in it: a name and a date (DC 12: search the fallen side)
+
+### 2. The moss
+
+- **Light:** deep green moss, steaming
+- **Sound:** none
+- **Smell:** wet moss
+- **Can be used:** the moss: warmth
+- **Can be found:** reindeer droppings, years old (DC 10: look in the moss)
+
+### 3. The ice wall
+
+- **Light:** a face of ice running east and west out of sight
+- **Sound:** wind off the ice
+- **Smell:** cold
+- **Can be used:** none: nothing can be taken from it but cold
+- **What hunts:** hoar-bears, off the ice (always)
+
+### 4. The frozen herd
+
+- **Light:** a hundred reindeer in the ice
+- **Sound:** wind off the ice
+- **Smell:** cold
+- **Can be used:** the herd's edge
+- **Can be found:** reindeer horn and hide (DC 12: from the herd's edge)
+- **What hunts:** hoar-bears (always)
+
+### 5. The Hoarfolk cairns
+
+- **Light:** cairns in a line, an antler on each, each carved differently
+- **Sound:** wind
+- **Smell:** cold stone
+- **Can be used:** the cairns: where the ice-walkers trade skins and seal-oil lamps for salt
+- **Can be found:** a Hoarfolk carved antler, which the ice-walkers will want back (DC 10: on a cairn); skins and seal-oil lamps (DC 10: by trade, for salt)
+
+## The Breathing Holes
+
+### 1. The row
+
+The same place as `z7-8` on the zone sheet.
+
+- **Light:** a line of low stone caps, steaming faintly in cold air
+- **Sound:** a slow breath out of each cap; the road below, with an ear to one
+- **Smell:** warm air, goblin
+- **Can be used:** the caps: warm air; it has its own sheet
+- **Can be found:** what is moving on the road below (DC 12: put an ear to a cap)
+- **What hunts:** goblins, which use the shafts (always)
+
+### 2. The caps
+
+- **Light:** a slot in each cap
+- **Sound:** a slow breath of air
+- **Smell:** warm air
+- **Can be used:** the caps: warm air, in a slow breath
+
+### 3. The listening hole
+
+- **Light:** one cap, worn smooth round its slot
+- **Sound:** the Hewers' Road below, with an ear to the slot
+- **Smell:** warm air, goblin
+- **Can be used:** the listening hole
+- **Can be found:** what is on the road below (DC 12: put an ear to the slot)
+- **What hunts:** goblins, which use the shafts (always)
+
+## The Lodge Cairn
+
+### 1. The cairn
+
+The same place as `z7-17` on the zone sheet.
+
+- **Light:** a cairn larger than a house, with a dressed face
+- **Sound:** wind
+- **Smell:** wet stone
+- **Can be used:** the cairn: where hewers on the surface could stand over their own hall; it has its own sheet
+- **Can be found:** five stones in its face, cut with the Lodges' signs (a pick, a lamp, a pair of hands) (DC 10: read the face)
+
+### 2. The five stones
+
+- **Light:** five stones in the cairn's face
+- **Sound:** wind
+- **Smell:** wet stone
+- **Can be used:** the five stones
+- **Can be found:** the Lodges' signs: a pick, a lamp, a pair of hands (DC 10: read the face)
+
+### 3. The standing place
+
+- **Light:** a flat place before the cairn
+- **Sound:** wind
+- **Smell:** wet stone
+- **Can be used:** the standing place: where hewers stood over their own hall
+
+## The Ice-walkers’ Camp
+
+### 1. The ring of stones
+
+The same place as `z7-32` on the zone sheet.
+
+- **Light:** a stone ring and a cairn with a carved antler on it
+- **Sound:** wind
+- **Smell:** ash
+- **Can be used:** the ring: where ice-walkers coming south stop; it has its own sheet
+- **Can be found:** the signs they draw in the ash for anyone who will read them (DC 12: read the ash)
+
+### 2. The antler cairn
+
+- **Light:** a cairn with a carved antler on top
+- **Sound:** wind
+- **Smell:** ash
+- **Can be used:** the cairn
+- **Can be found:** the carved antler (DC 10: look)
+
+### 3. The signs in the ash
+
+- **Light:** lines drawn in the ash
+- **Sound:** none
+- **Smell:** ash
+- **Can be used:** the ash
+- **Can be found:** the signs, for anyone who will read them (DC 12: read the ash)
+
+## The Prospectors’ Shelter
+
+### 1. The shelter
+
+The same place as `z7-34` on the zone sheet.
+
+- **Light:** a low stone hut beside a line of cairns
+- **Sound:** none
+- **Smell:** cold stone
+- **Can be used:** the shelter: a roof on the Cairn Line; no flame, because a flame on the Scald kills; it has its own sheet
+- **Can be found:** a cold-light mark cut in the lintel (DC 10: look at the lintel)
+
+### 2. The lintel
+
+- **Light:** a mark cut in the lintel
+- **Sound:** none
+- **Smell:** cold stone
+- **Can be used:** the lintel
+- **Can be found:** the cold-light mark (DC 10: look)
+
+### 3. The Cairn Line
+
+- **Light:** cairns, going on both ways
+- **Sound:** none
+- **Smell:** brimstone
+- **Can be used:** the Cairn Line: the safe line
+
+## The Green Hollow
+
+### 1. The frost ring
+
+- **Light:** a hand-wide band of hoar frost circling the hollow, where warm meets cold
+- **Sound:** none
+- **Smell:** wet moss
+- **Can be used:** the frost ring
+- **Can be found:** antler tines pushed upright into the frost, a few dozen, grey with age (DC 10: look along the ring)
+
+### 2. The moss
+
+- **Light:** moss thick enough to lie on, cropped short in the past and now grown long
+- **Sound:** none
+- **Smell:** wet moss
+- **Can be used:** the moss: a bed
+- **Can be found:** reindeer droppings thirty years old, dry as chaff (DC 12: under the moss)
+
+### 3. The seep
+
+- **Light:** a basin of fitted stones a stride across
+- **Sound:** water
+- **Smell:** iron
+- **Can be used:** the seep: warm water, tasting of iron; a tin cup chained to a stone
+- **Can be found:** that southern prospectors drank here too (DC 10: the cup)
+
+## The Drift Wall
+
+### 1. The wide mouth
+
+- **Light:** two rows of stones a bowshot apart, each stone no bigger than a man can roll
+- **Sound:** wind
+- **Smell:** cold
+- **Can be used:** the wide mouth
+- **Can be found:** a herder's antler-handled switch (DC 12: search the stones)
+
+### 2. The walls
+
+- **Light:** a mile of knee-high wall, straight, the gaps stopped with turf
+- **Sound:** wind
+- **Smell:** cold
+- **Can be used:** the walls
+- **Can be found:** tufts of reindeer hair in the stones (DC 10: look)
+
+### 3. The pen
+
+- **Light:** a round pen of boulders chest high, with one gap
+- **Sound:** wind
+- **Smell:** old bone
+- **Can be used:** the pen: its floor is bone, a hand deep
+- **Can be found:** that the last herd driven in was never let out (DC 12: the depth of the bone; whether by choice is not known)
+
+## The Leaving Ground
+
+### 1. The outer rings
+
+- **Light:** tent rings with their hearths swept and the weights set back in place
+- **Sound:** wind
+- **Smell:** frozen hide
+- **Can be used:** the outer rings: a stack under a hide in each
+- **Can be found:** sledges (DC 10: under the hides); cooking stones (DC 10: under the hides); sewn bags of dried fish, gone to dust (DC 10: under the hides)
+
+### 2. The middle rings
+
+- **Light:** larger rings, the stacks higher
+- **Sound:** wind
+- **Smell:** frozen hide
+- **Can be used:** the middle rings
+- **Can be found:** carved antler (DC 10: under the hides); harness set with seal teeth (DC 10: under the hides); a drum (DC 10: under the hides)
+
+### 3. The ring with no stack
+
+- **Light:** one ring, empty; fresh ash in its hearth
+- **Sound:** wind
+- **Smell:** fresh ash
+- **Can be used:** the hearth
+- **Can be found:** that somebody came back, took what was theirs, lit one fire, and left again by the same line (DC 12: the ash, and the line of their going)
+
+## The Last Cairn
+
+### 1. The approach
+
+- **Light:** a line of small cairns leading in, each within sight of the next
+- **Sound:** wind
+- **Smell:** cold stone
+- **Can be used:** the approach
+- **Can be found:** a walking pole stuck upright in a cairn, where one survives (DC 10: look)
+
+### 2. The cairn
+
+- **Light:** a tower of fitted stones, too well built to be hurried work
+- **Sound:** wind
+- **Smell:** cold stone
+- **Can be used:** the cache in its foot
+- **Can be found:** lamp oil in a sealed can (DC 12: in the foot of the cairn); hard bread (DC 12: in the foot of the cairn); a coil of line (DC 12: in the foot of the cairn)
+
+### 3. The slate
+
+- **Light:** a slate under a lead flap, scratched with names in two columns
+- **Sound:** wind
+- **Smell:** cold stone
+- **Can be used:** the slate: OUT and BACK
+- **Can be found:** that the OUT column is three times the length of the other (DC 10: read it); that the last name in it is not a Citadel name (DC 12: read it, knowing Citadel names)
+
+## The Assayers' Hut
+
+### 1. The iron door
+
+- **Light:** a plate door on strap hinges, shut with a bar
+- **Sound:** wind
+- **Smell:** cold iron
+- **Can be used:** the door; the bar, which is on the outside
+- **Can be found:** that whoever left meant to keep something out, not in (DC 12: look at which side the bar is on)
+
+### 2. The room
+
+- **Light:** a bench, a furnace, shelves of crucibles and sample trays numbered in chalk
+- **Sound:** none
+- **Smell:** cold soot
+- **Can be used:** the bench; the furnace
+- **Can be found:** scales in a glass case (DC 10: look); ore samples by the hundred (DC 10: look)
+
+### 3. The stamp box
+
+- **Light:** a locked box bolted under the bench
+- **Sound:** none
+- **Smell:** cold iron
+- **Can be used:** the stamp box: locked
+- **Can be found:** Kell Tor's grading stamps, if they are still in it (DC 15: open the box; with them any bar of iron on the Round could be stamped first grade)
+
+## The Brimstone Diggings
+
+### 1. The sledge stand
+
+- **Light:** a levelled stand with a broken sledge and a stack of empty panniers
+- **Sound:** wind
+- **Smell:** brimstone
+- **Can be used:** the sledge stand
+- **Can be found:** panniers, sound (DC 10: look)
+
+### 2. The spoil heaps
+
+- **Light:** yellow heaps as high as a man, crusted hard
+- **Sound:** wind
+- **Smell:** brimstone
+- **Can be used:** the spoil heaps
+- **Can be found:** brimstone, pure enough to burn blue (DC 10: break the crust)
+
+### 3. The deep pit
+
+- **Light:** dark below the lip: one pit goes down four ladders and is hooped with iron all the way
+- **Sound:** none
+- **Smell:** brimstone
+- **Can be used:** the ladders
+- **Can be found:** a floor of black glass at the bottom, as in the Glass Field, which the diggers did not try to break (DC 12: climb down)
+
+## The Proving Posts
+
+### 1. The masters' bench
+
+- **Light:** a stone bench with a rack behind it for blades awaiting trial
+- **Sound:** wind
+- **Smell:** old wood
+- **Can be used:** the bench; the rack, which is empty
+- **Can be found:** a whetstone, worn to a saddle (DC 10: look)
+
+### 2. The posts
+
+- **Light:** twelve posts, each scarred with hundreds of test cuts at shoulder height
+- **Sound:** wind
+- **Smell:** old wood
+- **Can be used:** the posts
+- **Can be found:** a small punch-mark beside each cut: passed (DC 12: look beside the cuts)
+
+### 3. The seventh post
+
+- **Light:** the seventh post, cut clean through in one stroke at the height of a neck
+- **Sound:** wind
+- **Smell:** old wood
+- **Can be used:** the seventh post
+- **Can be found:** that the cut face is as smooth as planed wood (DC 10: look); that there is no punch-mark beside it (DC 12: look for one)
+
+## Hob's Seat
+
+### 1. The cut step
+
+- **Light:** nine steps cut in the knoll, worn hollow
+- **Sound:** wind
+- **Smell:** cold stone
+- **Can be used:** the steps
+- **Can be found:** sprue and casting scrap pressed into the cracks, bronze gone green (DC 12: look in the cracks)
+
+### 2. The seat
+
+- **Light:** a stone chair that fits a sitting man, polished by use
+- **Sound:** sit in it, and the wind off the Scald hums in the hollow behind the head
+- **Smell:** cold stone
+- **Can be used:** the seat
+- **Can be found:** the hum (DC 10: sit)
+
+### 3. The niche
+
+- **Light:** a niche under the seat, closed with a slate
+- **Sound:** none
+- **Smell:** cold bronze
+- **Can be used:** the niche
+- **Can be found:** small bells, each no bigger than a thumb, one for every master founder (DC 12: lift the slate); that the row is not full (DC 10: look)
+
+## The Refused Shaft
+
+### 1. The frame
+
+- **Light:** two legs of a winding-frame standing, the other two lying beside them still in their slings
+- **Sound:** wind in the frame
+- **Smell:** rust
+- **Can be used:** the frame
+- **Can be found:** a winding drum with no rope (DC 10: look)
+
+### 2. The spoil
+
+- **Light:** a heap no bigger than a cottage
+- **Sound:** wind
+- **Smell:** wet rock
+- **Can be used:** the spoil: the shaft did not go far
+- **Can be found:** ordinary rock, and no ore (DC 10: turn the heap over)
+
+### 3. The cap
+
+- **Light:** a slab a hand thick lying over the collar, with a mark cut across the join
+- **Sound:** wind
+- **Smell:** cold stone
+- **Can be used:** the cap: a slab over the collar
+- **Can be found:** the Lodge masters' own signs round the mark, and three words: NOT THIS ONE (DC 10: read the slab; what they met is not said)

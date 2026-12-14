@@ -35,6 +35,96 @@
    "id": "black-seam",
    "name": "The Eleventh Gallery and the Black Seam drift",
    "rooms": 8
+  },
+  {
+   "id": "scald",
+   "name": "The Scald crossing",
+   "rooms": 5
+  },
+  {
+   "id": "bald-hills",
+   "name": "The Hoar and the Bald Hills rings",
+   "rooms": 3
+  },
+  {
+   "id": "ringing-field",
+   "name": "The Ringing Field",
+   "rooms": 5
+  },
+  {
+   "id": "iron-stair",
+   "name": "The Iron Stair",
+   "rooms": 6
+  },
+  {
+   "id": "cold-edge",
+   "name": "The Cold Edge",
+   "rooms": 5
+  },
+  {
+   "id": "site-z7-8",
+   "name": "The Breathing Holes",
+   "rooms": 3
+  },
+  {
+   "id": "site-z7-17",
+   "name": "The Lodge Cairn",
+   "rooms": 3
+  },
+  {
+   "id": "site-z7-32",
+   "name": "The Ice-walkers’ Camp",
+   "rooms": 3
+  },
+  {
+   "id": "site-z7-34",
+   "name": "The Prospectors’ Shelter",
+   "rooms": 3
+  },
+  {
+   "id": "site-z7-58",
+   "name": "The Green Hollow",
+   "rooms": 3
+  },
+  {
+   "id": "site-z7-61",
+   "name": "The Drift Wall",
+   "rooms": 3
+  },
+  {
+   "id": "site-z7-63",
+   "name": "The Leaving Ground",
+   "rooms": 3
+  },
+  {
+   "id": "site-z7-65",
+   "name": "The Last Cairn",
+   "rooms": 3
+  },
+  {
+   "id": "site-z7-67",
+   "name": "The Assayers' Hut",
+   "rooms": 3
+  },
+  {
+   "id": "site-z7-70",
+   "name": "The Brimstone Diggings",
+   "rooms": 3
+  },
+  {
+   "id": "site-z7-73",
+   "name": "The Proving Posts",
+   "rooms": 3
+  },
+  {
+   "id": "site-z7-75",
+   "name": "Hob's Seat",
+   "rooms": 3
+  },
+  {
+   "id": "site-z7-77",
+   "name": "The Refused Shaft",
+   "rooms": 3
   }
  ],
  "sheets": [
@@ -1673,6 +1763,1572 @@
     "none: the atlas stops here, and nothing beyond the breach is set down"
    ],
    "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "scald-1",
+   "zone": "z7",
+   "name": "The Scarp Foot",
+   "light": "the foot of the black scarp",
+   "sound": "wind",
+   "smell": "brimstone, cold stone",
+   "use": [
+    "the start of the Cairn Line",
+    "see the sheet \"The Scald crossing\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "scald",
+   "planName": "The Scald crossing",
+   "room": "1",
+   "same_as": "z7-31"
+  },
+  {
+   "id": "scald-2",
+   "zone": "z7",
+   "name": "The Cairn Line",
+   "light": "cairns in a line across the plain, many fallen",
+   "sound": "none",
+   "smell": "brimstone",
+   "use": [
+    "the line: the old prospectors' track, and the only way north across the Scald",
+    "safe only where the cairns still stand"
+   ],
+   "finds": [
+    {
+     "what": "the next standing cairn",
+     "dc": 12,
+     "how": "look for it before leaving the last"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "scald",
+   "planName": "The Scald crossing",
+   "room": "2",
+   "same_as": "z7-33"
+  },
+  {
+   "id": "scald-3",
+   "zone": "z7",
+   "name": "The Sinks",
+   "light": "hollows of still air",
+   "sound": "none",
+   "smell": "none",
+   "use": [
+    "none: dead ground",
+    "cold light only",
+    "see the sheet \"The Scald crossing\""
+   ],
+   "finds": [
+    {
+     "what": "birds, lying dead at the bottom",
+     "dc": 10,
+     "how": "look before going down"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "still air",
+     "when": "always"
+    }
+   ],
+   "plan": "scald",
+   "planName": "The Scald crossing",
+   "room": "3",
+   "same_as": "z7-36"
+  },
+  {
+   "id": "scald-4",
+   "zone": "z7",
+   "name": "The Glass Field",
+   "light": "ground that has run and cooled into sheets of black glass",
+   "sound": "none",
+   "smell": "brimstone",
+   "use": [
+    "none: edges that cut boots",
+    "see the sheet \"The Scald crossing\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "scald",
+   "planName": "The Scald crossing",
+   "room": "4",
+   "same_as": "z7-35"
+  },
+  {
+   "id": "scald-5",
+   "plan": "scald",
+   "planName": "The Scald crossing",
+   "room": "5",
+   "name": "The Cold Edge",
+   "zone": "z7",
+   "light": "where the venting stops and the snow begins",
+   "sound": "wind off the ice",
+   "smell": "cold",
+   "use": [
+    "the Edge: the Hoar lies beyond",
+    "the Cold Edge has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hoar-bears",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "bald-hills-1",
+   "plan": "bald-hills",
+   "planName": "The Hoar and the Bald Hills rings",
+   "room": "1",
+   "name": "The bald hilltop",
+   "zone": "z7",
+   "light": "a bald hilltop, green with moss in midwinter",
+   "sound": "wind",
+   "smell": "wet moss",
+   "use": [
+    "the hilltop: warm ground"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "bald-hills-2",
+   "zone": "z7",
+   "name": "The great ring and the flat stone",
+   "light": "the largest ring, with a flat stone at its centre that is never frosted",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the flat stone",
+    "see the sheet \"The Hoar and the Bald Hills rings\""
+   ],
+   "finds": [
+    {
+     "what": "seal fat, left on the stone in the dark of the year",
+     "dc": 10,
+     "how": "look",
+     "note": "the Hoarfolk will not say why"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "bald-hills",
+   "planName": "The Hoar and the Bald Hills rings",
+   "room": "2",
+   "same_as": "z7-39"
+  },
+  {
+   "id": "bald-hills-3",
+   "plan": "bald-hills",
+   "planName": "The Hoar and the Bald Hills rings",
+   "room": "3",
+   "name": "A Hoarfolk camp",
+   "zone": "z7",
+   "light": "hide tents set round the bones of herds",
+   "sound": "a camp's noise; no word a southerner knows",
+   "smell": "hide, smoke",
+   "use": [
+    "the camp: skins, traded for salt",
+    "the Hoarfolk share no words with anyone south of the Scald"
+   ],
+   "finds": [
+    {
+     "what": "skins",
+     "dc": 10,
+     "how": "by trade, for salt"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Hoarfolk",
+     "where": "the camp",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "ringing-field-1",
+   "plan": "ringing-field",
+   "planName": "The Ringing Field",
+   "room": "1",
+   "name": "The founders’ track",
+   "zone": "z7",
+   "light": "two grooves in the turf coming down from the gate",
+   "sound": "wind over the slope",
+   "smell": "wet turf",
+   "use": [
+    "the track: the way the bells came down"
+   ],
+   "finds": [
+    {
+     "what": "rollers, rotted",
+     "dc": 10,
+     "how": "look in the grooves"
+    },
+    {
+     "what": "a sledge with one runner",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "ringing-field-2",
+   "plan": "ringing-field",
+   "planName": "The Ringing Field",
+   "room": "2",
+   "name": "The failures",
+   "zone": "z7",
+   "light": "bells on their sides, mouths to the wind",
+   "sound": "wind in the bells' mouths",
+   "smell": "wet bronze",
+   "use": [
+    "the failures: bell-metal"
+   ],
+   "finds": [
+    {
+     "what": "bell-metal: bronze, heavy, valuable in the south",
+     "dc": 10,
+     "how": "look",
+     "note": "it is heavy"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "ringing-field-3",
+   "plan": "ringing-field",
+   "planName": "The Ringing Field",
+   "room": "3",
+   "name": "The waiting bells",
+   "zone": "z7",
+   "light": "six bells standing in a row, sound, their tongues wrapped in cloth",
+   "sound": "none: the tongues are wrapped",
+   "smell": "wet bronze, wet cloth",
+   "use": [
+    "the waiting bells: sound, and wrapped"
+   ],
+   "finds": [
+    {
+     "what": "a small carrying bell, light enough to carry",
+     "dc": 12,
+     "how": "among the six",
+     "note": "Wat Corley will not let you take it without a quarrel"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "ringing-field-4",
+   "plan": "ringing-field",
+   "planName": "The Ringing Field",
+   "room": "4",
+   "name": "The testing frame",
+   "zone": "z7",
+   "light": "an oak gallows with a beam hung to swing against a bell",
+   "sound": "the beam creaking, in wind",
+   "smell": "old oak",
+   "use": [
+    "the testing frame",
+    "the striking beam"
+   ],
+   "finds": [
+    {
+     "what": "that the beam's end is furred with bronze",
+     "dc": 10,
+     "how": "look at the end"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "ringing-field-5",
+   "plan": "ringing-field",
+   "planName": "The Ringing Field",
+   "room": "5",
+   "name": "The founders’ shed",
+   "zone": "z7",
+   "light": "four walls and no roof",
+   "sound": "wind",
+   "smell": "old sand",
+   "use": [
+    "the shed: out of the wind"
+   ],
+   "finds": [
+    {
+     "what": "mould boxes",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a pile of tin ingots",
+     "dc": 12,
+     "how": "search the shed"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "iron-stair-1",
+   "plan": "iron-stair",
+   "planName": "The Iron Stair",
+   "room": "1",
+   "name": "The Foot",
+   "zone": "z7",
+   "light": "a stone gatehouse against the cliff foot, and a fan of spilled ore beside it",
+   "sound": "wind on the iron, above",
+   "smell": "rust, goblin",
+   "use": [
+    "the gatehouse",
+    "the spill-heap"
+   ],
+   "finds": [
+    {
+     "what": "goblin sign",
+     "dc": 12,
+     "how": "look round the spill-heap"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "iron-stair-2",
+   "plan": "iron-stair",
+   "planName": "The Iron Stair",
+   "room": "2",
+   "name": "The lower flights",
+   "zone": "z7",
+   "light": "sound plate; lamps on the landings",
+   "sound": "the plate ringing underfoot",
+   "smell": "rust",
+   "use": [
+    "the lower flights: sound",
+    "the lamps on the landings"
+   ],
+   "finds": [
+    {
+     "what": "a lamp",
+     "dc": 10,
+     "how": "on a landing"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "marrowkites, which drop bone on the landings",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "iron-stair-3",
+   "plan": "iron-stair",
+   "planName": "The Iron Stair",
+   "room": "3",
+   "name": "The broken landing",
+   "zone": "z7",
+   "light": "brackets with nothing on them, and a rope bridge sagging across the gap",
+   "sound": "wind in the ropes",
+   "smell": "rust, old rope",
+   "use": [
+    "the rope bridge: strung in S.0, and rotten"
+   ],
+   "finds": [
+    {
+     "what": "how rotten the bridge is",
+     "dc": 12,
+     "how": "test it before trusting it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "marrowkites, which drop stones on anything holding on",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "iron-stair-4",
+   "plan": "iron-stair",
+   "planName": "The Iron Stair",
+   "room": "4",
+   "name": "The marked landings",
+   "zone": "z7",
+   "light": "ledges under a roof of rock that should have fallen",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the marked landings: the Holding marks, under a roof that should have fallen"
+   ],
+   "finds": [
+    {
+     "what": "the Holding marks",
+     "dc": 12,
+     "how": "look at the rock above"
+    },
+    {
+     "what": "slag-iron plates, treasure in the south if you can carry one",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "iron-stair-5",
+   "plan": "iron-stair",
+   "planName": "The Iron Stair",
+   "room": "5",
+   "name": "The fallen landing",
+   "zone": "z7",
+   "light": "ten metres of nothing, with the chute running past it",
+   "sound": "scratching in the chute",
+   "smell": "rust, goblin",
+   "use": [
+    "the chute, running past the gap"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins, in the chute",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "iron-stair-6",
+   "plan": "iron-stair",
+   "planName": "The Iron Stair",
+   "room": "6",
+   "name": "The Head",
+   "zone": "z7",
+   "light": "a ledge at the rim with a stone winch-house; from here, the whole uplands to the fen",
+   "sound": "wind on the iron",
+   "smell": "rust",
+   "use": [
+    "the winch-house"
+   ],
+   "finds": [
+    {
+     "what": "the winch-house's tools",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a coil of chain",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "marrowkites",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "cold-edge-1",
+   "plan": "cold-edge",
+   "planName": "The Cold Edge",
+   "room": "1",
+   "name": "The Cairn Line’s end",
+   "zone": "z7",
+   "light": "the last cairn of the prospectors' line, fallen on one side",
+   "sound": "wind off the ice",
+   "smell": "wet moss",
+   "use": [
+    "the cairn: the end of the Cairn Line"
+   ],
+   "finds": [
+    {
+     "what": "a tin with a paper in it: a name and a date",
+     "dc": 12,
+     "how": "search the fallen side"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "cold-edge-2",
+   "plan": "cold-edge",
+   "planName": "The Cold Edge",
+   "room": "2",
+   "name": "The moss",
+   "zone": "z7",
+   "light": "deep green moss, steaming",
+   "sound": "none",
+   "smell": "wet moss",
+   "use": [
+    "the moss: warmth"
+   ],
+   "finds": [
+    {
+     "what": "reindeer droppings, years old",
+     "dc": 10,
+     "how": "look in the moss"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "cold-edge-3",
+   "plan": "cold-edge",
+   "planName": "The Cold Edge",
+   "room": "3",
+   "name": "The ice wall",
+   "zone": "z7",
+   "light": "a face of ice running east and west out of sight",
+   "sound": "wind off the ice",
+   "smell": "cold",
+   "use": [
+    "none: nothing can be taken from it but cold"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hoar-bears, off the ice",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "cold-edge-4",
+   "plan": "cold-edge",
+   "planName": "The Cold Edge",
+   "room": "4",
+   "name": "The frozen herd",
+   "zone": "z7",
+   "light": "a hundred reindeer in the ice",
+   "sound": "wind off the ice",
+   "smell": "cold",
+   "use": [
+    "the herd's edge"
+   ],
+   "finds": [
+    {
+     "what": "reindeer horn and hide",
+     "dc": 12,
+     "how": "from the herd's edge"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hoar-bears",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "cold-edge-5",
+   "plan": "cold-edge",
+   "planName": "The Cold Edge",
+   "room": "5",
+   "name": "The Hoarfolk cairns",
+   "zone": "z7",
+   "light": "cairns in a line, an antler on each, each carved differently",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the cairns: where the ice-walkers trade skins and seal-oil lamps for salt"
+   ],
+   "finds": [
+    {
+     "what": "a Hoarfolk carved antler, which the ice-walkers will want back",
+     "dc": 10,
+     "how": "on a cairn"
+    },
+    {
+     "what": "skins and seal-oil lamps",
+     "dc": 10,
+     "how": "by trade, for salt"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-8-1",
+   "zone": "z7",
+   "name": "The row",
+   "light": "a line of low stone caps, steaming faintly in cold air",
+   "sound": "a slow breath out of each cap; the road below, with an ear to one",
+   "smell": "warm air, goblin",
+   "use": [
+    "the caps: warm air",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "what is moving on the road below",
+     "dc": 12,
+     "how": "put an ear to a cap"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins, which use the shafts",
+     "when": "always"
+    }
+   ],
+   "plan": "site-z7-8",
+   "planName": "The Breathing Holes",
+   "room": "1",
+   "same_as": "z7-8"
+  },
+  {
+   "id": "site-z7-8-2",
+   "plan": "site-z7-8",
+   "planName": "The Breathing Holes",
+   "room": "2",
+   "name": "The caps",
+   "zone": "z7",
+   "light": "a slot in each cap",
+   "sound": "a slow breath of air",
+   "smell": "warm air",
+   "use": [
+    "the caps: warm air, in a slow breath"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-8-3",
+   "plan": "site-z7-8",
+   "planName": "The Breathing Holes",
+   "room": "3",
+   "name": "The listening hole",
+   "zone": "z7",
+   "light": "one cap, worn smooth round its slot",
+   "sound": "the Hewers' Road below, with an ear to the slot",
+   "smell": "warm air, goblin",
+   "use": [
+    "the listening hole"
+   ],
+   "finds": [
+    {
+     "what": "what is on the road below",
+     "dc": 12,
+     "how": "put an ear to the slot"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins, which use the shafts",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z7-17-1",
+   "zone": "z7",
+   "name": "The cairn",
+   "light": "a cairn larger than a house, with a dressed face",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the cairn: where hewers on the surface could stand over their own hall",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "five stones in its face, cut with the Lodges' signs (a pick, a lamp, a pair of hands)",
+     "dc": 10,
+     "how": "read the face"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z7-17",
+   "planName": "The Lodge Cairn",
+   "room": "1",
+   "same_as": "z7-17"
+  },
+  {
+   "id": "site-z7-17-2",
+   "plan": "site-z7-17",
+   "planName": "The Lodge Cairn",
+   "room": "2",
+   "name": "The five stones",
+   "zone": "z7",
+   "light": "five stones in the cairn's face",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the five stones"
+   ],
+   "finds": [
+    {
+     "what": "the Lodges' signs: a pick, a lamp, a pair of hands",
+     "dc": 10,
+     "how": "read the face"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-17-3",
+   "plan": "site-z7-17",
+   "planName": "The Lodge Cairn",
+   "room": "3",
+   "name": "The standing place",
+   "zone": "z7",
+   "light": "a flat place before the cairn",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the standing place: where hewers stood over their own hall"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-32-1",
+   "zone": "z7",
+   "name": "The ring of stones",
+   "light": "a stone ring and a cairn with a carved antler on it",
+   "sound": "wind",
+   "smell": "ash",
+   "use": [
+    "the ring: where ice-walkers coming south stop",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the signs they draw in the ash for anyone who will read them",
+     "dc": 12,
+     "how": "read the ash"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z7-32",
+   "planName": "The Ice-walkers’ Camp",
+   "room": "1",
+   "same_as": "z7-32"
+  },
+  {
+   "id": "site-z7-32-2",
+   "plan": "site-z7-32",
+   "planName": "The Ice-walkers’ Camp",
+   "room": "2",
+   "name": "The antler cairn",
+   "zone": "z7",
+   "light": "a cairn with a carved antler on top",
+   "sound": "wind",
+   "smell": "ash",
+   "use": [
+    "the cairn"
+   ],
+   "finds": [
+    {
+     "what": "the carved antler",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-32-3",
+   "plan": "site-z7-32",
+   "planName": "The Ice-walkers’ Camp",
+   "room": "3",
+   "name": "The signs in the ash",
+   "zone": "z7",
+   "light": "lines drawn in the ash",
+   "sound": "none",
+   "smell": "ash",
+   "use": [
+    "the ash"
+   ],
+   "finds": [
+    {
+     "what": "the signs, for anyone who will read them",
+     "dc": 12,
+     "how": "read the ash"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-34-1",
+   "zone": "z7",
+   "name": "The shelter",
+   "light": "a low stone hut beside a line of cairns",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "the shelter: a roof on the Cairn Line",
+    "no flame, because a flame on the Scald kills",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "a cold-light mark cut in the lintel",
+     "dc": 10,
+     "how": "look at the lintel"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z7-34",
+   "planName": "The Prospectors’ Shelter",
+   "room": "1",
+   "same_as": "z7-34"
+  },
+  {
+   "id": "site-z7-34-2",
+   "plan": "site-z7-34",
+   "planName": "The Prospectors’ Shelter",
+   "room": "2",
+   "name": "The lintel",
+   "zone": "z7",
+   "light": "a mark cut in the lintel",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "the lintel"
+   ],
+   "finds": [
+    {
+     "what": "the cold-light mark",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-34-3",
+   "plan": "site-z7-34",
+   "planName": "The Prospectors’ Shelter",
+   "room": "3",
+   "name": "The Cairn Line",
+   "zone": "z7",
+   "light": "cairns, going on both ways",
+   "sound": "none",
+   "smell": "brimstone",
+   "use": [
+    "the Cairn Line: the safe line"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-58-1",
+   "plan": "site-z7-58",
+   "planName": "The Green Hollow",
+   "room": "1",
+   "name": "The frost ring",
+   "zone": "z7",
+   "light": "a hand-wide band of hoar frost circling the hollow, where warm meets cold",
+   "sound": "none",
+   "smell": "wet moss",
+   "use": [
+    "the frost ring"
+   ],
+   "finds": [
+    {
+     "what": "antler tines pushed upright into the frost, a few dozen, grey with age",
+     "dc": 10,
+     "how": "look along the ring"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-58-2",
+   "plan": "site-z7-58",
+   "planName": "The Green Hollow",
+   "room": "2",
+   "name": "The moss",
+   "zone": "z7",
+   "light": "moss thick enough to lie on, cropped short in the past and now grown long",
+   "sound": "none",
+   "smell": "wet moss",
+   "use": [
+    "the moss: a bed"
+   ],
+   "finds": [
+    {
+     "what": "reindeer droppings thirty years old, dry as chaff",
+     "dc": 12,
+     "how": "under the moss"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-58-3",
+   "plan": "site-z7-58",
+   "planName": "The Green Hollow",
+   "room": "3",
+   "name": "The seep",
+   "zone": "z7",
+   "light": "a basin of fitted stones a stride across",
+   "sound": "water",
+   "smell": "iron",
+   "use": [
+    "the seep: warm water, tasting of iron",
+    "a tin cup chained to a stone"
+   ],
+   "finds": [
+    {
+     "what": "that southern prospectors drank here too",
+     "dc": 10,
+     "how": "the cup"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-61-1",
+   "plan": "site-z7-61",
+   "planName": "The Drift Wall",
+   "room": "1",
+   "name": "The wide mouth",
+   "zone": "z7",
+   "light": "two rows of stones a bowshot apart, each stone no bigger than a man can roll",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the wide mouth"
+   ],
+   "finds": [
+    {
+     "what": "a herder's antler-handled switch",
+     "dc": 12,
+     "how": "search the stones"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-61-2",
+   "plan": "site-z7-61",
+   "planName": "The Drift Wall",
+   "room": "2",
+   "name": "The walls",
+   "zone": "z7",
+   "light": "a mile of knee-high wall, straight, the gaps stopped with turf",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the walls"
+   ],
+   "finds": [
+    {
+     "what": "tufts of reindeer hair in the stones",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-61-3",
+   "plan": "site-z7-61",
+   "planName": "The Drift Wall",
+   "room": "3",
+   "name": "The pen",
+   "zone": "z7",
+   "light": "a round pen of boulders chest high, with one gap",
+   "sound": "wind",
+   "smell": "old bone",
+   "use": [
+    "the pen: its floor is bone, a hand deep"
+   ],
+   "finds": [
+    {
+     "what": "that the last herd driven in was never let out",
+     "dc": 12,
+     "how": "the depth of the bone",
+     "note": "whether by choice is not known"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-63-1",
+   "plan": "site-z7-63",
+   "planName": "The Leaving Ground",
+   "room": "1",
+   "name": "The outer rings",
+   "zone": "z7",
+   "light": "tent rings with their hearths swept and the weights set back in place",
+   "sound": "wind",
+   "smell": "frozen hide",
+   "use": [
+    "the outer rings: a stack under a hide in each"
+   ],
+   "finds": [
+    {
+     "what": "sledges",
+     "dc": 10,
+     "how": "under the hides"
+    },
+    {
+     "what": "cooking stones",
+     "dc": 10,
+     "how": "under the hides"
+    },
+    {
+     "what": "sewn bags of dried fish, gone to dust",
+     "dc": 10,
+     "how": "under the hides"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-63-2",
+   "plan": "site-z7-63",
+   "planName": "The Leaving Ground",
+   "room": "2",
+   "name": "The middle rings",
+   "zone": "z7",
+   "light": "larger rings, the stacks higher",
+   "sound": "wind",
+   "smell": "frozen hide",
+   "use": [
+    "the middle rings"
+   ],
+   "finds": [
+    {
+     "what": "carved antler",
+     "dc": 10,
+     "how": "under the hides"
+    },
+    {
+     "what": "harness set with seal teeth",
+     "dc": 10,
+     "how": "under the hides"
+    },
+    {
+     "what": "a drum",
+     "dc": 10,
+     "how": "under the hides"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-63-3",
+   "plan": "site-z7-63",
+   "planName": "The Leaving Ground",
+   "room": "3",
+   "name": "The ring with no stack",
+   "zone": "z7",
+   "light": "one ring, empty; fresh ash in its hearth",
+   "sound": "wind",
+   "smell": "fresh ash",
+   "use": [
+    "the hearth"
+   ],
+   "finds": [
+    {
+     "what": "that somebody came back, took what was theirs, lit one fire, and left again by the same line",
+     "dc": 12,
+     "how": "the ash, and the line of their going"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-65-1",
+   "plan": "site-z7-65",
+   "planName": "The Last Cairn",
+   "room": "1",
+   "name": "The approach",
+   "zone": "z7",
+   "light": "a line of small cairns leading in, each within sight of the next",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the approach"
+   ],
+   "finds": [
+    {
+     "what": "a walking pole stuck upright in a cairn, where one survives",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-65-2",
+   "plan": "site-z7-65",
+   "planName": "The Last Cairn",
+   "room": "2",
+   "name": "The cairn",
+   "zone": "z7",
+   "light": "a tower of fitted stones, too well built to be hurried work",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the cache in its foot"
+   ],
+   "finds": [
+    {
+     "what": "lamp oil in a sealed can",
+     "dc": 12,
+     "how": "in the foot of the cairn"
+    },
+    {
+     "what": "hard bread",
+     "dc": 12,
+     "how": "in the foot of the cairn"
+    },
+    {
+     "what": "a coil of line",
+     "dc": 12,
+     "how": "in the foot of the cairn"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-65-3",
+   "plan": "site-z7-65",
+   "planName": "The Last Cairn",
+   "room": "3",
+   "name": "The slate",
+   "zone": "z7",
+   "light": "a slate under a lead flap, scratched with names in two columns",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the slate: OUT and BACK"
+   ],
+   "finds": [
+    {
+     "what": "that the OUT column is three times the length of the other",
+     "dc": 10,
+     "how": "read it"
+    },
+    {
+     "what": "that the last name in it is not a Citadel name",
+     "dc": 12,
+     "how": "read it, knowing Citadel names"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-67-1",
+   "plan": "site-z7-67",
+   "planName": "The Assayers' Hut",
+   "room": "1",
+   "name": "The iron door",
+   "zone": "z7",
+   "light": "a plate door on strap hinges, shut with a bar",
+   "sound": "wind",
+   "smell": "cold iron",
+   "use": [
+    "the door",
+    "the bar, which is on the outside"
+   ],
+   "finds": [
+    {
+     "what": "that whoever left meant to keep something out, not in",
+     "dc": 12,
+     "how": "look at which side the bar is on"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-67-2",
+   "plan": "site-z7-67",
+   "planName": "The Assayers' Hut",
+   "room": "2",
+   "name": "The room",
+   "zone": "z7",
+   "light": "a bench, a furnace, shelves of crucibles and sample trays numbered in chalk",
+   "sound": "none",
+   "smell": "cold soot",
+   "use": [
+    "the bench",
+    "the furnace"
+   ],
+   "finds": [
+    {
+     "what": "scales in a glass case",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "ore samples by the hundred",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-67-3",
+   "plan": "site-z7-67",
+   "planName": "The Assayers' Hut",
+   "room": "3",
+   "name": "The stamp box",
+   "zone": "z7",
+   "light": "a locked box bolted under the bench",
+   "sound": "none",
+   "smell": "cold iron",
+   "use": [
+    "the stamp box: locked"
+   ],
+   "finds": [
+    {
+     "what": "Kell Tor's grading stamps, if they are still in it",
+     "dc": 15,
+     "how": "open the box",
+     "note": "with them any bar of iron on the Round could be stamped first grade"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-70-1",
+   "plan": "site-z7-70",
+   "planName": "The Brimstone Diggings",
+   "room": "1",
+   "name": "The sledge stand",
+   "zone": "z7",
+   "light": "a levelled stand with a broken sledge and a stack of empty panniers",
+   "sound": "wind",
+   "smell": "brimstone",
+   "use": [
+    "the sledge stand"
+   ],
+   "finds": [
+    {
+     "what": "panniers, sound",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-70-2",
+   "plan": "site-z7-70",
+   "planName": "The Brimstone Diggings",
+   "room": "2",
+   "name": "The spoil heaps",
+   "zone": "z7",
+   "light": "yellow heaps as high as a man, crusted hard",
+   "sound": "wind",
+   "smell": "brimstone",
+   "use": [
+    "the spoil heaps"
+   ],
+   "finds": [
+    {
+     "what": "brimstone, pure enough to burn blue",
+     "dc": 10,
+     "how": "break the crust"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-70-3",
+   "plan": "site-z7-70",
+   "planName": "The Brimstone Diggings",
+   "room": "3",
+   "name": "The deep pit",
+   "zone": "z7",
+   "light": "dark below the lip: one pit goes down four ladders and is hooped with iron all the way",
+   "sound": "none",
+   "smell": "brimstone",
+   "use": [
+    "the ladders"
+   ],
+   "finds": [
+    {
+     "what": "a floor of black glass at the bottom, as in the Glass Field, which the diggers did not try to break",
+     "dc": 12,
+     "how": "climb down"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-73-1",
+   "plan": "site-z7-73",
+   "planName": "The Proving Posts",
+   "room": "1",
+   "name": "The masters' bench",
+   "zone": "z7",
+   "light": "a stone bench with a rack behind it for blades awaiting trial",
+   "sound": "wind",
+   "smell": "old wood",
+   "use": [
+    "the bench",
+    "the rack, which is empty"
+   ],
+   "finds": [
+    {
+     "what": "a whetstone, worn to a saddle",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-73-2",
+   "plan": "site-z7-73",
+   "planName": "The Proving Posts",
+   "room": "2",
+   "name": "The posts",
+   "zone": "z7",
+   "light": "twelve posts, each scarred with hundreds of test cuts at shoulder height",
+   "sound": "wind",
+   "smell": "old wood",
+   "use": [
+    "the posts"
+   ],
+   "finds": [
+    {
+     "what": "a small punch-mark beside each cut: passed",
+     "dc": 12,
+     "how": "look beside the cuts"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-73-3",
+   "plan": "site-z7-73",
+   "planName": "The Proving Posts",
+   "room": "3",
+   "name": "The seventh post",
+   "zone": "z7",
+   "light": "the seventh post, cut clean through in one stroke at the height of a neck",
+   "sound": "wind",
+   "smell": "old wood",
+   "use": [
+    "the seventh post"
+   ],
+   "finds": [
+    {
+     "what": "that the cut face is as smooth as planed wood",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "that there is no punch-mark beside it",
+     "dc": 12,
+     "how": "look for one"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-75-1",
+   "plan": "site-z7-75",
+   "planName": "Hob's Seat",
+   "room": "1",
+   "name": "The cut step",
+   "zone": "z7",
+   "light": "nine steps cut in the knoll, worn hollow",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the steps"
+   ],
+   "finds": [
+    {
+     "what": "sprue and casting scrap pressed into the cracks, bronze gone green",
+     "dc": 12,
+     "how": "look in the cracks"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-75-2",
+   "plan": "site-z7-75",
+   "planName": "Hob's Seat",
+   "room": "2",
+   "name": "The seat",
+   "zone": "z7",
+   "light": "a stone chair that fits a sitting man, polished by use",
+   "sound": "sit in it, and the wind off the Scald hums in the hollow behind the head",
+   "smell": "cold stone",
+   "use": [
+    "the seat"
+   ],
+   "finds": [
+    {
+     "what": "the hum",
+     "dc": 10,
+     "how": "sit"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-75-3",
+   "plan": "site-z7-75",
+   "planName": "Hob's Seat",
+   "room": "3",
+   "name": "The niche",
+   "zone": "z7",
+   "light": "a niche under the seat, closed with a slate",
+   "sound": "none",
+   "smell": "cold bronze",
+   "use": [
+    "the niche"
+   ],
+   "finds": [
+    {
+     "what": "small bells, each no bigger than a thumb, one for every master founder",
+     "dc": 12,
+     "how": "lift the slate"
+    },
+    {
+     "what": "that the row is not full",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-77-1",
+   "plan": "site-z7-77",
+   "planName": "The Refused Shaft",
+   "room": "1",
+   "name": "The frame",
+   "zone": "z7",
+   "light": "two legs of a winding-frame standing, the other two lying beside them still in their slings",
+   "sound": "wind in the frame",
+   "smell": "rust",
+   "use": [
+    "the frame"
+   ],
+   "finds": [
+    {
+     "what": "a winding drum with no rope",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-77-2",
+   "plan": "site-z7-77",
+   "planName": "The Refused Shaft",
+   "room": "2",
+   "name": "The spoil",
+   "zone": "z7",
+   "light": "a heap no bigger than a cottage",
+   "sound": "wind",
+   "smell": "wet rock",
+   "use": [
+    "the spoil: the shaft did not go far"
+   ],
+   "finds": [
+    {
+     "what": "ordinary rock, and no ore",
+     "dc": 10,
+     "how": "turn the heap over"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z7-77-3",
+   "plan": "site-z7-77",
+   "planName": "The Refused Shaft",
+   "room": "3",
+   "name": "The cap",
+   "zone": "z7",
+   "light": "a slab a hand thick lying over the collar, with a mark cut across the join",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the cap: a slab over the collar"
+   ],
+   "finds": [
+    {
+     "what": "the Lodge masters' own signs round the mark, and three words: NOT THIS ONE",
+     "dc": 10,
+     "how": "read the slab",
+     "note": "what they met is not said"
+    }
+   ],
    "who": [],
    "hunts": []
   }
