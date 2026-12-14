@@ -1,0 +1,1667 @@
+{
+ "zone": "z4b",
+ "name": "Z4b · The Drowned Measures",
+ "sheets": [
+  {
+   "id": "z4b-1",
+   "zone": "z4b",
+   "n": 1,
+   "name": "The quarry approach: from Rook's Stair (C3)",
+   "kind": "Threshold",
+   "cell": [
+    10,
+    200
+   ],
+   "light": "open; the basin lies ahead and below",
+   "sound": "wind off the water",
+   "smell": "quarry dust giving way to marsh",
+   "use": [
+    "the quarry branch from Rook's Stair, a one-day leg on the Chart"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw on the dry ground",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4b-2",
+   "zone": "z4b",
+   "n": 2,
+   "name": "A banded pole: a depth mark with a date",
+   "kind": "Wayside",
+   "cell": [
+    170,
+    222
+   ],
+   "light": "a banded pole standing in flat water",
+   "sound": "water on the pole",
+   "smell": "marsh",
+   "use": [
+    "the pole: a Silt Reader's depth mark and date",
+    "a reading is not a promise"
+   ],
+   "finds": [
+    {
+     "what": "the depth and the date",
+     "dc": 10,
+     "how": "read the bands"
+    },
+    {
+     "what": "how far the water has moved since",
+     "dc": 12,
+     "how": "the wet line against the mark"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-3",
+   "zone": "z4b",
+   "n": 3,
+   "name": "The Dry Table",
+   "kind": "Atlas place",
+   "cell": [
+    330,
+    250
+   ],
+   "light": "a square stone house on a raised plinth with wide steps",
+   "sound": "talk at the boards",
+   "smell": "ink, wet wool",
+   "use": [
+    "the boards by the door",
+    "the banded poles racked along the wall",
+    "see its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "today's sheet",
+     "dc": 10,
+     "how": "the boards"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Silt Readers",
+     "where": "the Dry Table",
+     "when": "day"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "see its own sheet"
+    }
+   ]
+  },
+  {
+   "id": "z4b-4",
+   "zone": "z4b",
+   "n": 4,
+   "name": "The Surveyors' Mound",
+   "kind": "Place",
+   "cell": [
+    470,
+    330
+   ],
+   "light": "open on the mound; at low water the whole field system shows from the top",
+   "sound": "wind",
+   "smell": "turf",
+   "use": [
+    "the stone sighting table on top: the lines can be sighted from it"
+   ],
+   "finds": [
+    {
+     "what": "the field system, whole",
+     "dc": 12,
+     "how": "at low water only"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-5",
+   "zone": "z4b",
+   "n": 5,
+   "name": "The Peg Houses and the Crooked Pair",
+   "kind": "Atlas place",
+   "cell": [
+    600,
+    420
+   ],
+   "light": "patched rooftops on stone stumps, linked by plank walks",
+   "sound": "planks; voices over water",
+   "smell": "fish, wood smoke, wet laundry",
+   "use": [
+    "the plank walks",
+    "see its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the post households",
+     "where": "the Peg Houses",
+     "when": "always"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "see its own sheet"
+    }
+   ]
+  },
+  {
+   "id": "z4b-6",
+   "zone": "z4b",
+   "n": 6,
+   "name": "The drowned survey hut",
+   "kind": "Atlas place",
+   "cell": [
+    640,
+    470
+   ],
+   "light": "a dark square under the water",
+   "sound": "none",
+   "smell": "marsh",
+   "use": [
+    "the hut: under water, reached by diving"
+   ],
+   "finds": [
+    {
+     "what": "surveyors' brass rods, some already salvaged by the Peg Houses",
+     "dc": 15,
+     "how": "dive at low water"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4b-7",
+   "zone": "z4b",
+   "n": 7,
+   "name": "Milebank, the north end",
+   "kind": "Atlas place",
+   "cell": [
+    520,
+    480
+   ],
+   "light": "open on the crest",
+   "sound": "water on both sides",
+   "smell": "marsh",
+   "use": [
+    "the bank's north end: the way on to the Peg Houses"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-8",
+   "zone": "z4b",
+   "n": 8,
+   "name": "The Eel Garths",
+   "kind": "Place",
+   "cell": [
+    512,
+    620
+   ],
+   "light": "plank pens in the bank's lee; dark water inside",
+   "sound": "eels turning",
+   "smell": "eel",
+   "use": [
+    "the plank pens: the bank households keep eels alive here until they are wanted",
+    "they are counted"
+   ],
+   "finds": [
+    {
+     "what": "whose pen is whose",
+     "dc": 12,
+     "how": "a mark on each gate"
+    }
+   ],
+   "who": [
+    {
+     "who": "the bank households",
+     "where": "the pens",
+     "when": "dawn"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "weir-otters",
+     "when": "dawn"
+    }
+   ]
+  },
+  {
+   "id": "z4b-9",
+   "zone": "z4b",
+   "n": 9,
+   "name": "The Red Stitch",
+   "kind": "Atlas place",
+   "cell": [
+    505,
+    800
+   ],
+   "light": "a mile of crest crowded with low houses; halfway, a dark seam and red cloths",
+   "sound": "work on the seam; the cloths snapping",
+   "smell": "wet earth, smoke",
+   "use": [
+    "the Stitch: bank labour is paid in food and a dry bed",
+    "its inspection history is kept"
+   ],
+   "finds": [
+    {
+     "what": "the Stitch's inspection history",
+     "dc": 12,
+     "how": "ask its keeper"
+    }
+   ],
+   "who": [
+    {
+     "who": "Berra Tull, who keeps the Stitch's inspection history",
+     "where": "the Red Stitch",
+     "when": "day"
+    },
+    {
+     "who": "the bank households",
+     "where": "the crest",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4b-10",
+   "zone": "z4b",
+   "n": 10,
+   "name": "The drowned church, a hundred paces off the bank",
+   "kind": "Atlas place",
+   "cell": [
+    620,
+    820
+   ],
+   "light": "a church roof ridge a hundred paces off the bank",
+   "sound": "none: the village rings no bell",
+   "smell": "marsh",
+   "use": [
+    "the church: by boat, at low water, if you dare"
+   ],
+   "finds": [
+    {
+     "what": "its plate",
+     "dc": 15,
+     "how": "inside, by boat"
+    },
+    {
+     "what": "its register in a tin box in the vestry",
+     "dc": 15,
+     "how": "the vestry"
+    },
+    {
+     "what": "its bell, still hung",
+     "dc": 10,
+     "how": "look up from the boat"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4b-11",
+   "zone": "z4b",
+   "n": 11,
+   "name": "Harrow eels in the drowned houses",
+   "kind": "Hunting ground",
+   "cell": [
+    500,
+    1000
+   ],
+   "light": "roofs and walls under the water on either hand",
+   "sound": "none",
+   "smell": "rot",
+   "use": [
+    "none: do not wade off the bank"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels in the drowned houses",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4b-12",
+   "zone": "z4b",
+   "n": 12,
+   "name": "A woodpile with a bank-labour tally",
+   "kind": "Wayside",
+   "cell": [
+    500,
+    1150
+   ],
+   "light": "open on the bank",
+   "sound": "none",
+   "smell": "cut wood",
+   "use": [
+    "the woodpile: it is the bank's",
+    "the tally beside it is the account of bank labour"
+   ],
+   "finds": [
+    {
+     "what": "what the tally says is owed",
+     "dc": 12,
+     "how": "count the cuts"
+    }
+   ],
+   "who": [
+    {
+     "who": "the bank households",
+     "where": "the bank",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4b-13",
+   "zone": "z4b",
+   "n": 13,
+   "name": "Milebank, the south end and its waiting ground",
+   "kind": "Atlas place",
+   "cell": [
+    510,
+    1290
+   ],
+   "light": "open; the bank's south end",
+   "sound": "people waiting",
+   "smell": "wet wool",
+   "use": [
+    "the waiting ground: where a company waits for water, a boat or a reading"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-14",
+   "zone": "z4b",
+   "n": 14,
+   "name": "The Rent Stones",
+   "kind": "Place",
+   "cell": [
+    750,
+    500
+   ],
+   "light": "wall-tops in the water; each corner stone is cut",
+   "sound": "water over stone",
+   "smell": "marsh",
+   "use": [
+    "the wall-tops: a way, at low water",
+    "the corner stones: each cut with a measure number and the crown over a rod"
+   ],
+   "finds": [
+    {
+     "what": "a measure's number",
+     "dc": 10,
+     "how": "read the corner stone"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-15",
+   "zone": "z4b",
+   "n": 15,
+   "name": "The Three Mouths",
+   "kind": "Atlas place",
+   "cell": [
+    900,
+    600
+   ],
+   "light": "three black arches in a wall of broken masonry",
+   "sound": "water sliding into one; debris knocking in another",
+   "smell": "wet stone",
+   "use": [
+    "the Three Mouths",
+    "see its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "which mouth is open today",
+     "dc": 12,
+     "how": "watch the water"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "see its own sheet"
+    }
+   ]
+  },
+  {
+   "id": "z4b-16",
+   "zone": "z4b",
+   "n": 16,
+   "name": "The King's Sluice: in under the basin",
+   "kind": "Threshold",
+   "cell": [
+    940,
+    570
+   ],
+   "light": "dark under the arch",
+   "sound": "water, close overhead",
+   "smell": "wet stone",
+   "use": [
+    "the open mouth: at low water, the way in under the basin to the King's Sluice, by boat"
+   ],
+   "finds": [
+    {
+     "what": "whether the water is low enough",
+     "dc": 12,
+     "how": "the arch's crown against the water"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a sluice-pike in the pool",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4b-17",
+   "zone": "z4b",
+   "n": 17,
+   "name": "A collapse of the Long Cut's wall",
+   "kind": "Atlas place",
+   "cell": [
+    1000,
+    700
+   ],
+   "light": "open; retaining wall fallen into the channel",
+   "sound": "water through rubble",
+   "smell": "wet stone",
+   "use": [
+    "the fallen stone: good for a bank"
+   ],
+   "finds": [
+    {
+     "what": "what a reed-jaw has left at its slide: a carrying frame, a boot, a drowned pack with its load",
+     "dc": 12,
+     "how": "above the waterline"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "reed-jaws",
+     "when": "always",
+     "note": "slowest at dawn and after frost"
+    }
+   ]
+  },
+  {
+   "id": "z4b-18",
+   "zone": "z4b",
+   "n": 18,
+   "name": "Reed-jaws in a deep pocket",
+   "kind": "Hunting ground",
+   "cell": [
+    1080,
+    840
+   ],
+   "light": "a deep pocket; the water is dark and the reeds stand close",
+   "sound": "none",
+   "smell": "marsh",
+   "use": [
+    "none: go round, or cut the reeds back three paces before you stand here"
+   ],
+   "finds": [
+    {
+     "what": "a head-and-ridge shape that could be timber",
+     "dc": 15,
+     "how": "watch it for a quarter hour"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "reed-jaws",
+     "when": "always",
+     "note": "one sideways snap from the reeds, then the water"
+    }
+   ]
+  },
+  {
+   "id": "z4b-19",
+   "zone": "z4b",
+   "n": 19,
+   "name": "The Four Steps",
+   "kind": "Atlas place",
+   "cell": [
+    1180,
+    980
+   ],
+   "light": "four broad stone steps going down into the water",
+   "sound": "water on the steps",
+   "smell": "wet stone",
+   "use": [
+    "the steps: a local reading station",
+    "the water's height is read by the step"
+   ],
+   "finds": [
+    {
+     "what": "which step the water stands at",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-20",
+   "zone": "z4b",
+   "n": 20,
+   "name": "A reed-jaw slide: a boot above the waterline",
+   "kind": "Wayside",
+   "cell": [
+    1250,
+    1080
+   ],
+   "light": "a smooth trough in the mud of the bank",
+   "sound": "none",
+   "smell": "mud, old meat",
+   "use": [
+    "none: a slide is a reed-jaw's road and its larder"
+   ],
+   "finds": [
+    {
+     "what": "a boot above the waterline",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "how fresh the slide is",
+     "dc": 12,
+     "how": "wet or dry mud"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a reed-jaw",
+     "when": "always",
+     "note": "it comes back to what it has stored"
+    }
+   ]
+  },
+  {
+   "id": "z4b-21",
+   "zone": "z4b",
+   "n": 21,
+   "name": "The narrowed channel and the Low Rack Four",
+   "kind": "Atlas place",
+   "cell": [
+    1330,
+    1200
+   ],
+   "light": "a channel narrowed by repairs",
+   "sound": "water forced through",
+   "smell": "wet timber",
+   "use": [
+    "the narrowed channel",
+    "the partnership below it salvages, and deals"
+   ],
+   "finds": [
+    {
+     "what": "what they have raised this week",
+     "dc": 12,
+     "how": "ask"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Low Rack Four: Mara Holt, Osric Dane, Fenna Wale and Tollen Pike",
+     "where": "below the narrowed channel",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4b-22",
+   "zone": "z4b",
+   "n": 22,
+   "name": "The Long Cut's tail, at the river",
+   "kind": "Threshold",
+   "cell": [
+    1450,
+    1350
+   ],
+   "light": "open; the Cut meets the river",
+   "sound": "the river",
+   "smell": "river mud",
+   "use": [
+    "the way out of the basin by water"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-23",
+   "zone": "z4b",
+   "n": 23,
+   "name": "A drowned hedge line, its top a path at low water",
+   "kind": "Wayside",
+   "cell": [
+    1300,
+    920
+   ],
+   "light": "a line just under the surface; a path at low water",
+   "sound": "water over twigs",
+   "smell": "marsh",
+   "use": [
+    "the hedge top: a way the Readers' sheets mark open only some weeks of the year"
+   ],
+   "finds": [
+    {
+     "what": "whether it is open this week",
+     "dc": 10,
+     "how": "the Dry Table's sheet"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-24",
+   "zone": "z4b",
+   "n": 24,
+   "name": "Far Bank Gate and the Return Shelf",
+   "kind": "Atlas place",
+   "cell": [
+    1400,
+    900
+   ],
+   "light": "two tall stone piers with nothing between them; a long roofed platform beside",
+   "sound": "things hung on the shelf, knocking",
+   "smell": "wet leather",
+   "use": [
+    "the Return Shelf: shoes, straps and tools are hung here to be claimed",
+    "see its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "something of yours, or of someone you know",
+     "dc": 12,
+     "how": "walk the shelf"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "see its own sheet"
+    }
+   ]
+  },
+  {
+   "id": "z4b-25",
+   "zone": "z4b",
+   "n": 25,
+   "name": "The drowned approach, where the tapping is heard",
+   "kind": "Wayside",
+   "cell": [
+    1520,
+    880
+   ],
+   "light": "open water over a drowned approach",
+   "sound": "tapping; drift against submerged stone explains some of it",
+   "smell": "marsh",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "where the tapping comes from",
+     "dc": 18,
+     "how": "some of it is drift on stone",
+     "note": "the rest is not written"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-26",
+   "zone": "z4b",
+   "n": 26,
+   "name": "Reed-jaws near the landing",
+   "kind": "Hunting ground",
+   "cell": [
+    1100,
+    1150
+   ],
+   "light": "deep water beside a landing",
+   "sound": "none",
+   "smell": "marsh",
+   "use": [
+    "the landing: slap the water with the flat of a pole before stepping down, and do not stand still"
+   ],
+   "finds": [
+    {
+     "what": "stubble that is the wrong colour",
+     "dc": 15,
+     "how": "look along the reeds"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "reed-jaws",
+     "when": "always",
+     "note": "landings are where people stand still"
+    }
+   ]
+  },
+  {
+   "id": "z4b-27",
+   "zone": "z4b",
+   "n": 27,
+   "name": "The Drowned Orchard and its five living trees",
+   "kind": "Atlas place",
+   "cell": [
+    1000,
+    1250
+   ],
+   "light": "ordered stumps under the water; a few living tops above it",
+   "sound": "leaves, on the five",
+   "smell": "apples in autumn",
+   "use": [
+    "the five living trees: apples in autumn",
+    "applewood"
+   ],
+   "finds": [
+    {
+     "what": "a surveyors' brass datum plate in the socket's footing",
+     "dc": 15,
+     "how": "feel under the water"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-28",
+   "zone": "z4b",
+   "n": 28,
+   "name": "The Bent Fence",
+   "kind": "Atlas place",
+   "cell": [
+    850,
+    1300
+   ],
+   "light": "patch beds behind a patched fence",
+   "sound": "a hoe",
+   "smell": "turned earth",
+   "use": [
+    "the fence",
+    "the neighbourhood's borrowed carrying frame, which is lent and must come back"
+   ],
+   "finds": [
+    {
+     "what": "the carrying frame",
+     "dc": 10,
+     "how": "ask"
+    }
+   ],
+   "who": [
+    {
+     "who": "Devren and Alis Hobb, and Alis's father Noll",
+     "where": "the Bent Fence",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4b-29",
+   "zone": "z4b",
+   "n": 29,
+   "name": "The Three Steps",
+   "kind": "Atlas place",
+   "cell": [
+    760,
+    1300
+   ],
+   "light": "three masonry steps up to a cramped dwelling; a detached shed",
+   "sound": "water at the lowest step",
+   "smell": "damp",
+   "use": [
+    "the steps",
+    "the shed"
+   ],
+   "finds": [
+    {
+     "what": "a heavy provision chest, set lower than the water will stay",
+     "dc": 12,
+     "how": "look at the tide line"
+    }
+   ],
+   "who": [
+    {
+     "who": "Widow Elsweth Pell and her son Jory",
+     "where": "the Three Steps",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4b-30",
+   "zone": "z4b",
+   "n": 30,
+   "name": "The Reed Yard",
+   "kind": "Atlas place",
+   "cell": [
+    620,
+    1300
+   ],
+   "light": "a fenced yard with bundled matting across it",
+   "sound": "reed being bundled",
+   "smell": "cut reed",
+   "use": [
+    "the yard",
+    "the lean-to",
+    "reed bundles and matting, for trade"
+   ],
+   "finds": [
+    {
+     "what": "reed bundles",
+     "dc": 10,
+     "how": "the yard"
+    }
+   ],
+   "who": [
+    {
+     "who": "Hesta and Corren Marr",
+     "where": "the Reed Yard",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4b-31",
+   "zone": "z4b",
+   "n": 31,
+   "name": "The basin's ruled rectangles showing through the water",
+   "kind": "Wayside",
+   "cell": [
+    90,
+    212
+   ],
+   "light": "at low water the old fields show through the surface in ruled rectangles, like a ledger",
+   "sound": "wind",
+   "smell": "marsh",
+   "use": [
+    "a look-out: the basin's whole plan"
+   ],
+   "finds": [
+    {
+     "what": "the ruled rectangles",
+     "dc": 10,
+     "how": "at low water"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-32",
+   "zone": "z4b",
+   "n": 32,
+   "name": "Greymaw on the dry approach",
+   "kind": "Hunting ground",
+   "cell": [
+    250,
+    236
+   ],
+   "light": "open on dry ground",
+   "sound": "none",
+   "smell": "wet dog",
+   "use": [
+    "none: they wait where walkers must pass"
+   ],
+   "finds": [
+    {
+     "what": "where they lie",
+     "dc": 12,
+     "how": "the lee side of the track"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4b-33",
+   "zone": "z4b",
+   "n": 33,
+   "name": "A drowned hedge top in a straight line",
+   "kind": "Wayside",
+   "cell": [
+    400,
+    290
+   ],
+   "light": "a straight line across the water",
+   "sound": "none",
+   "smell": "marsh",
+   "use": [
+    "a mark to steer by: everything the King's surveyors laid out is straight"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-34",
+   "zone": "z4b",
+   "n": 34,
+   "name": "Fish and laundry on drying screens",
+   "kind": "Wayside",
+   "cell": [
+    535,
+    375
+   ],
+   "light": "low screens against the sky",
+   "sound": "laundry in the wind",
+   "smell": "drying fish",
+   "use": [
+    "the screens: the post households' fish and laundry",
+    "not to be touched"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the post households",
+     "where": "the screens",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4b-35",
+   "zone": "z4b",
+   "n": 35,
+   "name": "Rain-barrels and woodpiles kept off the passage",
+   "kind": "Wayside",
+   "cell": [
+    508,
+    710
+   ],
+   "light": "open on the crest",
+   "sound": "none",
+   "smell": "cut wood, rain water",
+   "use": [
+    "the passage: shared, and keeping it clear is the bank's first rule"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the bank households",
+     "where": "the crest",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4b-36",
+   "zone": "z4b",
+   "n": 36,
+   "name": "A chimney-top of the old village in the water",
+   "kind": "Wayside",
+   "cell": [
+    502,
+    900
+   ],
+   "light": "a chimney-top standing in the water",
+   "sound": "none",
+   "smell": "marsh",
+   "use": [
+    "a mark: the old village's foundations lie under the water on both sides"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4b-37",
+   "zone": "z4b",
+   "n": 37,
+   "name": "A household's patch that sends the water next door",
+   "kind": "Wayside",
+   "cell": [
+    825,
+    550
+   ],
+   "light": "boards and stone at one of the Mouths",
+   "sound": "water turned aside",
+   "smell": "wet timber",
+   "use": [
+    "the patch: it protects one household's room and worsens a neighbour's route"
+   ],
+   "finds": [
+    {
+     "what": "whose patch",
+     "dc": 12,
+     "how": "ask next door"
+    }
+   ],
+   "who": [
+    {
+     "who": "one household",
+     "where": "the patch",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4b-38",
+   "zone": "z4b",
+   "n": 38,
+   "name": "A reed-jaw shape that could be floating timber",
+   "kind": "Wayside",
+   "cell": [
+    1040,
+    770
+   ],
+   "light": "a long shape low in the water",
+   "sound": "none",
+   "smell": "marsh",
+   "use": [
+    "none: watch it before you pass"
+   ],
+   "finds": [
+    {
+     "what": "whether it is timber",
+     "dc": 15,
+     "how": "timber turns with the current"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "perhaps a reed-jaw",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4b-39",
+   "zone": "z4b",
+   "n": 39,
+   "name": "A gap in the walk hidden by reeds",
+   "kind": "Wayside",
+   "cell": [
+    1130,
+    910
+   ],
+   "light": "reeds hide the walk's edge",
+   "sound": "reed",
+   "smell": "marsh",
+   "use": [
+    "the maintenance walk: there is a gap in it here"
+   ],
+   "finds": [
+    {
+     "what": "the gap",
+     "dc": 15,
+     "how": "probe ahead with a pole"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-40",
+   "zone": "z4b",
+   "n": 40,
+   "name": "Stone from a collapse, good for a bank",
+   "kind": "Wayside",
+   "cell": [
+    1390,
+    1275
+   ],
+   "light": "open at the Cut's tail",
+   "sound": "the river",
+   "smell": "wet stone",
+   "use": [
+    "the fallen retaining stone: good for mending a bank, for whoever can move it (four people, or a sledge)"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-41",
+   "zone": "z4b",
+   "n": 41,
+   "name": "A carrying frame left at a slide",
+   "kind": "Wayside",
+   "cell": [
+    1140,
+    1065
+   ],
+   "light": "open at a slide",
+   "sound": "none",
+   "smell": "mud",
+   "use": [
+    "the carrying frame: it is somebody's, and the Return Shelf is where it belongs"
+   ],
+   "finds": [
+    {
+     "what": "whose mark is on it",
+     "dc": 12,
+     "how": "look at the yoke"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a reed-jaw",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4b-42",
+   "zone": "z4b",
+   "n": 42,
+   "name": "The debris backing water toward the three plots",
+   "kind": "Wayside",
+   "cell": [
+    925,
+    1275
+   ],
+   "light": "a raft of debris lodged in a channel",
+   "sound": "water backing up",
+   "smell": "rot",
+   "use": [
+    "the debris: clearing it takes more hands than the three households have"
+   ],
+   "finds": [
+    {
+     "what": "how many hands",
+     "dc": 12,
+     "how": "more than the three households have",
+     "note": "no number is written"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-43",
+   "zone": "z4b",
+   "n": 43,
+   "name": "A banded pole with a date",
+   "kind": "Wayside",
+   "cell": [
+    1095,
+    415
+   ],
+   "light": "a pole painted in bands",
+   "sound": "water",
+   "smell": "marsh",
+   "use": [
+    "the pole: a Silt Readers' mark, a date cut at the water line"
+   ],
+   "finds": [
+    {
+     "what": "the date",
+     "dc": 10,
+     "how": "read"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-44",
+   "zone": "z4b",
+   "n": 44,
+   "name": "A dead bank-mender",
+   "kind": "Wayside",
+   "cell": [
+    1255,
+    265
+   ],
+   "light": "open on a bank; the water has come round both ends",
+   "sound": "flies, in the thaw",
+   "smell": "death, wet earth",
+   "use": [
+    "the hurdle, half pegged",
+    "the dead man should be named or limed"
+   ],
+   "finds": [
+    {
+     "what": "who he was",
+     "dc": 15,
+     "how": "ask on Milebank"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-45",
+   "zone": "z4b",
+   "n": 45,
+   "name": "The North Base",
+   "kind": "Place",
+   "cell": [
+    1410,
+    110
+   ],
+   "light": "a square brick pillar alone on the rim",
+   "sound": "wind",
+   "smell": "old brick",
+   "use": [
+    "the pillar: too thick to be a chimney, too short to be a tower",
+    "the Silt Readers sight on it"
+   ],
+   "finds": [
+    {
+     "what": "what it was for",
+     "dc": 12,
+     "how": "it is one end of the survey"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-46",
+   "zone": "z4b",
+   "n": 46,
+   "name": "The ruled fields seen through the water",
+   "kind": "Wayside",
+   "cell": [
+    1190,
+    110
+   ],
+   "light": "straight pale lines under the surface, square to each other for a mile",
+   "sound": "none",
+   "smell": "marsh",
+   "use": [
+    "a look-out over the drowned walls"
+   ],
+   "finds": [
+    {
+     "what": "a wall you could walk",
+     "dc": 12,
+     "how": "a line of carp tails"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-47",
+   "zone": "z4b",
+   "n": 47,
+   "name": "The Culvert Kilns",
+   "kind": "Place",
+   "cell": [
+    970,
+    110
+   ],
+   "light": "three squat brick ovens; square ponds beside them",
+   "sound": "none",
+   "smell": "old soot, clay",
+   "use": [
+    "the ovens: shelter from wind",
+    "the wasters: bricks fused into lumps, good for nothing but ballast"
+   ],
+   "finds": [
+    {
+     "what": "a sound brick among the wasters",
+     "dc": 15,
+     "how": "sort the heap"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels in the clay ponds",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4b-48",
+   "zone": "z4b",
+   "n": 48,
+   "name": "A boundary stone with a measure number",
+   "kind": "Wayside",
+   "cell": [
+    310,
+    1350
+   ],
+   "light": "a squared stone at a wall corner",
+   "sound": "none",
+   "smell": "wet stone",
+   "use": [
+    "the stone: cut with a crown and a number, a measure's corner"
+   ],
+   "finds": [
+    {
+     "what": "the number",
+     "dc": 10,
+     "how": "read"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-49",
+   "zone": "z4b",
+   "n": 49,
+   "name": "The South Base",
+   "kind": "Place",
+   "cell": [
+    110,
+    1410
+   ],
+   "light": "a square of stone a hand above the water; brick shows under it",
+   "sound": "water round the stone",
+   "smell": "marsh",
+   "use": [
+    "the stone: the other end of the survey"
+   ],
+   "finds": [
+    {
+     "what": "that it answers the North Base",
+     "dc": 15,
+     "how": "sight across the basin"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "reed-jaws keep the deep pockets at this end",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4b-50",
+   "zone": "z4b",
+   "n": 50,
+   "name": "A punt staved on a wall-top",
+   "kind": "Wayside",
+   "cell": [
+    310,
+    680
+   ],
+   "light": "a punt lying across a drowned wall",
+   "sound": "none",
+   "smell": "wet wood",
+   "use": [
+    "the punt: its bottom is out",
+    "its pole and thwart are sound"
+   ],
+   "finds": [
+    {
+     "what": "why it was left",
+     "dc": 10,
+     "how": "the wall-top stove it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-51",
+   "zone": "z4b",
+   "n": 51,
+   "name": "The Pound",
+   "kind": "Place",
+   "cell": [
+    110,
+    650
+   ],
+   "light": "a round stone pen on a bank; its gate hung with a chain",
+   "sound": "goats",
+   "smell": "goat",
+   "use": [
+    "the pen: shelter, milk and a look at the Pound's book, by the household's leave"
+   ],
+   "finds": [
+    {
+     "what": "the Pound's book",
+     "dc": 12,
+     "how": "ask"
+    }
+   ],
+   "who": [
+    {
+     "who": "Seth and Ruth Tench",
+     "where": "the Pound",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z4b-52",
+   "zone": "z4b",
+   "n": 52,
+   "name": "A household's mark on a post",
+   "kind": "Wayside",
+   "cell": [
+    1375,
+    705
+   ],
+   "light": "a post in the water with a rag",
+   "sound": "the rag snapping",
+   "smell": "marsh",
+   "use": [
+    "a sign: a household's mark, and this bank is theirs"
+   ],
+   "finds": [
+    {
+     "what": "whose mark",
+     "dc": 12,
+     "how": "ask on the next bank"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-53",
+   "zone": "z4b",
+   "n": 53,
+   "name": "The Let Farm",
+   "kind": "Place",
+   "cell": [
+    1350,
+    510
+   ],
+   "light": "a roofless brick farmhouse on a square island of its own footings",
+   "sound": "water round the footings",
+   "smell": "old brick",
+   "use": [
+    "the house: walls and no roof",
+    "the lintel stone, cut with words"
+   ],
+   "finds": [
+    {
+     "what": "the words on the lintel",
+     "dc": 10,
+     "how": "read"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw on the dry approach",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "z4b-54",
+   "zone": "z4b",
+   "n": 54,
+   "name": "A woodpile with a tally",
+   "kind": "Wayside",
+   "cell": [
+    110,
+    1220
+   ],
+   "light": "open on a bank",
+   "sound": "none",
+   "smell": "cut alder",
+   "use": [
+    "the woodpile: the bank's",
+    "the tally chalked on the end log is the account"
+   ],
+   "finds": [
+    {
+     "what": "what is owed",
+     "dc": 12,
+     "how": "read the chalk before rain does"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-55",
+   "zone": "z4b",
+   "n": 55,
+   "name": "The Surveyor's Grave",
+   "kind": "Place",
+   "cell": [
+    110,
+    1030
+   ],
+   "light": "a brick-faced grave on a bank top with a tall headstone, alone, looking east",
+   "sound": "wind",
+   "smell": "wet brick",
+   "use": [
+    "the grave: kept clean by the Silt Readers"
+   ],
+   "finds": [
+    {
+     "what": "what the headstone says",
+     "dc": 10,
+     "how": "read"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z4b-56",
+   "zone": "z4b",
+   "n": 56,
+   "name": "A sluice-pike under the King's Sluice",
+   "kind": "Hunting ground",
+   "cell": [
+    975,
+    545
+   ],
+   "light": "dark water under the arch",
+   "sound": "a swirl",
+   "smell": "mud",
+   "use": [
+    "none: the Silt Readers mark the pool on the sheet with a single tooth"
+   ],
+   "finds": [
+    {
+     "what": "how big it is",
+     "dc": 15,
+     "how": "three people have said three sizes"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a sluice-pike",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z4b-57",
+   "zone": "z4b",
+   "n": 57,
+   "name": "Wade-oxen on Milebank",
+   "kind": "Hunting ground",
+   "cell": [
+    470,
+    560
+   ],
+   "light": "open; steam off the herd at dawn",
+   "sound": "lowing; goat bells",
+   "smell": "cattle",
+   "use": [
+    "the bank they stand on: give it to them"
+   ],
+   "finds": [
+    {
+     "what": "whose goats graze among them",
+     "dc": 12,
+     "how": "ask on Milebank"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "wade-oxen",
+     "when": "dawn",
+     "note": "a bull in rut charges"
+    }
+   ]
+  }
+ ]
+}
