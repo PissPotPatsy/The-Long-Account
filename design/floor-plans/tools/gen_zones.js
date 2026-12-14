@@ -1,5 +1,5 @@
 // Turns docs/worldbuilding/atlas/10-zones.md (the repo's zone tables) into zone sheets for the floor plans page.
-// Usage: node gen_zones.js <path to 10-zones.md>[,<tools/zones-extra.md>[,<tools/zones-more.md>[,<tools/zones-beasts.md>]]] [entries.json] > data/zones.js
+// Usage: node gen_zones.js <path to 10-zones.md>[,<tools/zones-extra.md>[,<tools/zones-more.md>[,<tools/zones-beasts.md>[,<tools/zones-people.md>]]]] [entries.json] > data/zones.js
 // entries.json (optional) holds written entries for the smaller spots: { "z1": { "3": "text", ... }, ... }
 const fs = require('fs');
 const md = process.argv[2].split(',').map((f) => fs.readFileSync(f, 'utf8')).join('\n'); // one file, or several joined by commas (the repo's table, then tools/zones-extra.md)
