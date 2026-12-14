@@ -53,6 +53,7 @@ export async function openBook(ctx) {
       const nm = (things.namedAt.get(id) || []).find((n) => f.what.toLowerCase().includes(n.the_sheet_says.toLowerCase()) || n.the_sheet_says.toLowerCase().includes(f.what.toLowerCase().slice(0, 18)));
       state.found.push({ place: id, name: nm ? nm.name : f.what[0].toUpperCase() + f.what.slice(1), says: nm ? `${s.name}: ${f.what}.` : `Found at ${s.name}.`, rule: nm ? nm.rule : '' });
       ctx.say(`Found: ${f.what}. (${r.die} + ${ctx.mod || 2} against ${r.dc})`);
+      if (ctx.found) ctx.found(f, id);
     } else ctx.say(`Nothing, where there might have been something. (${r.die} + ${ctx.mod || 2} against ${r.dc})`);
     if (!root.hidden) draw();
     return { ...r, what: f.what };
