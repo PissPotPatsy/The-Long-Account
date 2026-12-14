@@ -1,0 +1,458 @@
+{
+ "zone": "z8e",
+ "name": "Z8e, Gannet Quay",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-first sitting. The novel does not come here, so the book is all thaw. Gannet Quay is a side landing of the Round: the atlas's hook is the night quay, a way round the Forty.",
+ "proposed_people": [],
+ "lore": [
+  "A harbour cut into the foot of a seabird cliff, 150 miles west of Port Sable, the Shore's last port, where a hundred thousand gannets nest above the roofs and the town lives on eggs, feathers and salt fish: the poorest seat in the Compact. About 900 people.",
+  "White cliffs gone whiter with birds; a harbour wall like a hook; houses stacked up the cliff on ledges, joined by ladders; nets everywhere. Its counting-house is the smallest on the Shore.",
+  "Every port keeps a chain, raised for northern hulls since S.6, and any northern hull lies forty days at the Lazaret Rocks. Quay talk says Harbourmaster Ruan Pellow lets northern hulls water at the night quay, a ledge round the headland, for a fee. The Compact would hang him for it.",
+  "Greys came west because Gannet Quay asks fewer questions."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing of the novel's winter reaches Gannet Quay.",
+   "from": "new"
+  },
+  {
+   "what": "A northern hull that waters here has not lain the Forty, and carries no clean bill to any other port.",
+   "from": "new"
+  }
+ ],
+ "people": [
+  {
+   "name": "Ruan Pellow, Harbourmaster",
+   "who": "Harbourmaster of Gannet Quay. Quay talk says he lets northern hulls water at the night quay, for a fee. The Compact would hang him for it. His men watch who lands and take the fee.",
+   "at": [
+    "z8e-5",
+    "gannet-quay-4"
+   ]
+  },
+  {
+   "name": "Elowen Kerris",
+   "who": "An egger, about nineteen. Reckless, merry, quiet about the night quay. From the cliff she sees every hull that comes in after dark.",
+   "at": [
+    "z8e-6",
+    "gannet-quay-2"
+   ],
+   "looks": "Rope-burned palms, a canvas harness she sleeps in, a skirt kilted up over breeches, guano to the knee.",
+   "wants": "enough to buy her brother out of a bond"
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The short chain",
+   "at": [
+    "z8e-1",
+    "z8e-2",
+    "z8e-3"
+   ],
+   "what": "New placement. The Shore by coaster, or the company's own hull standing off: a harbour wall like a hook, a short chain, and the harbourmaster's men on the quay, who watch who lands and take the fee."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The smallest counting-house",
+   "at": [
+    "z8e-5",
+    "gannet-quay-4"
+   ],
+   "who": [
+    "Ruan Pellow, Harbourmaster"
+   ],
+   "what": "New placement. A rail, a scale for down, and a slate with the day's price of eggs. Ruan Pellow names his fee without naming what it is for."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The night quay",
+   "at": [
+    "z8e-7",
+    "gannet-quay-5"
+   ],
+   "what": "The atlas's hook: a way round the Forty. A ledge round the headland, a spring led along the cliff, and a mooring ring newer than the rock it is set in. Fresh water for northern hulls that cannot lie forty days."
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "Every bird at once",
+   "at": [
+    "z8e-6",
+    "gannet-quay-2"
+   ],
+   "who": [
+    "Elowen Kerris"
+   ],
+   "what": "The atlas's wonder: the cliff at dawn when every bird lifts at once. Elowen Kerris is on the ropes above, and has seen what came in after dark."
+  }
+ ],
+ "choices": [
+  {
+   "title": "Water at the night quay",
+   "part": "thaw",
+   "at": [
+    "z8e-7"
+   ],
+   "sides": [
+    {
+     "choose": "Pay Ruan's fee and water by night",
+     "lose": "The fee, and the Forty's clean bill: the hull has not lain its days."
+    },
+    {
+     "choose": "Lie the Forty at the Lazaret Rocks instead",
+     "lose": "A third of the summer."
+    },
+    {
+     "choose": "Water without paying",
+     "lose": "The harbourmaster's men, from then on."
+    }
+   ]
+  },
+  {
+   "title": "What the Compact would pay to know",
+   "part": "thaw",
+   "at": [
+    "z8e-5"
+   ],
+   "sides": [
+    {
+     "choose": "Keep Ruan's secret",
+     "lose": "Nothing. The night quay stays open to the next northern hull."
+    },
+    {
+     "choose": "Sell it to the Compact",
+     "lose": "Ruan's neck, and the only way round the Forty."
+    }
+   ]
+  },
+  {
+   "title": "Elowen's brother",
+   "part": "thaw",
+   "at": [
+    "z8e-6"
+   ],
+   "sides": [
+    {
+     "choose": "Give her enough to buy his bond out",
+     "lose": "Silver from the company's own."
+    },
+    {
+     "choose": "Buy what she has seen from the cliff",
+     "lose": "Less silver, and her good opinion."
+    },
+    {
+     "choose": "Neither",
+     "lose": "What she saw come in after dark."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "Which pegs are sound",
+   "giver": "Elowen Kerris",
+   "need": "The egging ladders up the cliff: eggers on ropes with baskets on their backs. The cliffs are the port's worst danger.",
+   "steps": [
+    {
+     "do": "Go up the ladders with her.",
+     "at": [
+      "gannet-quay-2"
+     ],
+     "who": [
+      "Elowen Kerris"
+     ]
+    },
+    {
+     "do": "Learn which pegs are sound.",
+     "at": [
+      "z8e-6"
+     ]
+    }
+   ],
+   "outcome": "Eggs and down, and a way up the cliff that does not pass the harbourmaster's men.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "A ring newer than the rock",
+   "giver": "nobody: the ledge",
+   "need": "The night quay has a mooring ring newer than the rock it is set in.",
+   "steps": [
+    {
+     "do": "Go round the headland by the ledge.",
+     "at": [
+      "gannet-quay-5"
+     ]
+    },
+    {
+     "do": "Look at the ring.",
+     "at": [
+      "z8e-7"
+     ]
+    }
+   ],
+   "outcome": "That the night quay was made for this trade, and not long ago. Who set the ring is not written.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The fee-book",
+   "giver": "Ruan Pellow, Harbourmaster",
+   "need": "The counting-house holds the port's ledgers, mostly of eggs and down, and Harbourmaster Ruan Pellow's fee-book.",
+   "steps": [
+    {
+     "do": "Stand at the rail in the public room.",
+     "at": [
+      "gannet-quay-4"
+     ],
+     "who": [
+      "Ruan Pellow, Harbourmaster"
+     ]
+    },
+    {
+     "do": "See which book he writes the fee in.",
+     "at": [
+      "z8e-5"
+     ]
+    }
+   ],
+   "outcome": "That the night quay's fees are entered somewhere. Reading the book is a matter for the strongroom, and for the harbourmaster's men.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "The cresset at the drain",
+   "giver": "the harbourmaster's men",
+   "need": "A cresset is kept lit at the drain mouth, against hold-goblins. Goblins crossed the sea in bilges, as rats do.",
+   "steps": [
+    {
+     "do": "Find the cresset at the drain mouth.",
+     "at": [
+      "gannet-quay-1"
+     ]
+    },
+    {
+     "do": "Keep it fed for a night.",
+     "at": [
+      "z8e-2"
+     ]
+    }
+   ],
+   "outcome": "A night's goodwill from the chain lodge. What comes up a drain when the light goes out is the bestiary's.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "Salt for the voyage",
+   "giver": "the splitters",
+   "need": "The fish-flakes: racks of salt cod, splitting tables at the quay end, and a salt store.",
+   "steps": [
+    {
+     "do": "Work a tide at the splitting tables.",
+     "at": [
+      "gannet-quay-3"
+     ]
+    },
+    {
+     "do": "Be paid in fish.",
+     "at": [
+      "z8e-4"
+     ]
+    }
+   ],
+   "outcome": "Salt fish and salt, in barrels: stores for the next leg.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "Fewer questions",
+   "giver": "the Greys of Gannet Quay",
+   "need": "Greys came west because Gannet Quay asks fewer questions. Hewers' hand went south with refugee hewers, and the Greys use it as a language the quays cannot overhear.",
+   "steps": [
+    {
+     "do": "Find them among the nets.",
+     "at": [
+      "z8e-8"
+     ]
+    },
+    {
+     "do": "Be answered in hewers' hand, if anyone in the company has it.",
+     "at": [
+      "z8e-8"
+     ]
+    }
+   ],
+   "outcome": "Word of the Limewalks, and of who else has come west. Not set further.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q7",
+   "part": "thaw",
+   "title": "The coast road",
+   "giver": "nobody: the road",
+   "need": "The coast road runs on to Kestle Head, where the Compact's chain-smiths forge the harbour chains for every port on the Shore.",
+   "steps": [
+    {
+     "do": "Take the road out of the town.",
+     "at": [
+      "z8e-9"
+     ]
+    }
+   ],
+   "outcome": "The way to Kestle Head by land, for a company whose hull is not welcome there.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The counting-house",
+   "part": "thaw",
+   "at": [
+    "gannet-quay-4"
+   ],
+   "how": "Eggs and down at the day's price on the slate, in silver marks.",
+   "stock": [
+    {
+     "what": "Gannet eggs, by the basket",
+     "price": "the day's price; not set"
+    },
+    {
+     "what": "Down, by weight on the scale",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The fish-flakes",
+   "part": "thaw",
+   "at": [
+    "gannet-quay-3"
+   ],
+   "how": "Salt fish, for silver or for a tide's work.",
+   "stock": [
+    {
+     "what": "Salt cod",
+     "price": "not set"
+    },
+    {
+     "what": "Salt, in barrels",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "Ruan Pellow",
+   "part": "thaw",
+   "at": [
+    "z8e-5"
+   ],
+   "how": "Quay talk says: water at the night quay, for a fee.",
+   "stock": [
+    {
+     "what": "Fresh water at the night quay",
+     "price": "a fee; not set"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Ruan Pellow, Harbourmaster"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "There's a harbour fee and there's a fee. You'll want to pay the second one after dark.",
+   "when": "at the rail"
+  },
+  {
+   "who": [
+    "Ruan Pellow, Harbourmaster"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Nine hundred people, eggs and feathers. Nobody comes this far west to look at my book.",
+   "when": "asked about the Compact"
+  },
+  {
+   "who": [
+    "Elowen Kerris"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "That peg, not that one. That one's for people I don't like.",
+   "when": "on the ladders"
+  },
+  {
+   "who": [
+    "Elowen Kerris"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "I see every hull that comes in after dark. I don't see them for nothing.",
+   "when": "asked about the night quay"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The last port",
+   "part": "thaw",
+   "at": [
+    "z8e-1",
+    "z8e-2"
+   ],
+   "beats": [
+    "White cliffs gone whiter with birds.",
+    "A harbour wall like a hook, and a short chain.",
+    "Houses stacked up the cliff on ledges, joined by ladders.",
+    "Nets on every wall."
+   ]
+  },
+  {
+   "title": "The slate",
+   "part": "thaw",
+   "at": [
+    "gannet-quay-4"
+   ],
+   "beats": [
+    "A rail, a scale for down.",
+    "A slate with the day's price of eggs.",
+    "The harbourmaster writes a second figure on nothing at all, and says it aloud."
+   ]
+  },
+  {
+   "title": "After dark",
+   "part": "thaw",
+   "at": [
+    "gannet-quay-5"
+   ],
+   "beats": [
+    "A ledge round the headland.",
+    "A spring out of the cliff, led along it.",
+    "A mooring ring, newer than the rock.",
+    "A hull that should be lying forty days somewhere else."
+   ]
+  },
+  {
+   "title": "Every bird at once",
+   "part": "thaw",
+   "at": [
+    "z8e-6"
+   ],
+   "beats": [
+    "Dawn on the cliff. Eggers on ropes with baskets on their backs.",
+    "A hundred thousand gannets above the roofs.",
+    "Every bird lifts at once."
+   ]
+  }
+ ]
+}
