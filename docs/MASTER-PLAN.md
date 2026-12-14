@@ -62,7 +62,7 @@ story where the game needs it; make a new public repo for the game, separate fro
 | The floor plans | Artifact https://claude.ai/artifact/6LNbcr1u9eQXDyB38uRqnk: 257 plans, 290 sheets, 1,901 key entries |
 | Status of the map pass | Project doc `claude/map-design-status.md` |
 | Creatures, people | Project docs `claude/bestiary-additions*.md`, `claude/bestiary-reed-jaw.md`, `claude/people-additions.md` |
-| The novel and story work | Another session. Project docs `claude/novel-plan.md` and the old repo's `docs/`. **Read before writing any main-story beat** |
+| The novel and story work | Another session. Project docs `claude/novel-plan.md`, `claude/held-the-gate-rpg-sheet.md` and `claude/novel-inventions-for-ruling.md` (the last two appeared on 2026-12-13 and have not been read here yet), and the old repo's `docs/`. **Read before writing any main-story beat** |
 
 ## What is done (2026-12-13)
 
@@ -78,9 +78,9 @@ story where the game needs it; make a new public repo for the game, separate fro
   to use, 48 lines of what hunts) and **94 of 94 rooms in Z3's 13 plans** (`data/areas/z3-rooms.json`: 133 things
   to find, 172 to use). **79 of 79 places on the Z4 zone sheet** (`data/areas/z4.json`) and **83 of 83 rooms in
   Z4's 18 plans** (`data/areas/z4-rooms.json`). **57 of 57 places on the Z4b zone sheet** (`data/areas/z4b.json`) and **59 of 59 rooms
-  in Z4b's 16 plans** (`data/areas/z4b-rooms.json`). **80 of 80 places on the Z2 zone sheet** (`data/areas/z2.json`) and the first half of
-  Z2's rooms, **88 in 21 plans** (`data/areas/z2-rooms.json`). New, not ruled on. In all: 283 zone places and 324
-  rooms; the second half of Z2's rooms (six large plans) and 24 zones to go.
+  in Z4b's 16 plans** (`data/areas/z4b-rooms.json`). **80 of 80 places on the Z2 zone sheet** (`data/areas/z2.json`) and **133 of 133 rooms
+  in Z2's 27 plans** (`data/areas/z2-rooms.json`). New, not ruled on. In all: 283 zone places and 369 rooms of 4
+  zones; 24 zones to go.
 - Five pictures of the look.
 
 ## The work, in order
@@ -92,7 +92,7 @@ story where the game needs it; make a new public repo for the game, separate fro
   (doors, levers, bells, hearths, thresholds); what can be found and how hard it is to find; who stands where at
   each time of day; what hunts and when. One zone per batch, in the order of the road below. Each zone is two
   batches: the places on its zone sheet, then the numbered rooms of its own plans (`data/areas/<zone>-rooms`).
-  The format is in `data/areas/README.md`. **Z3, Z4 and Z4b done (zone sheets and rooms). Z2: zone sheet and half the rooms done; six large plans next.**
+  The format is in `data/areas/README.md`. **Z3, Z4, Z4b and Z2 done (zone sheets and rooms). Z1 next.**
 
 **B. An area book for each of the 28 zones**: its lore in one page; its characters; its part of the main road; side
 quests (at least one for each named place); shops with stock and prices; every person's lines; cutscenes as numbered
@@ -135,7 +135,8 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - Make `PissPotPatsy/The-Long-Account` public, when ready.
 - Picture-making: the Canva credits are spent, and the Hugging Face connector reports its image tools switched off
   in its own settings on huggingface.co. Claude cannot change either.
-- Where the other session's story work is kept, if it is not in the project docs or the old repo.
+- The other session's story work now shows in the project docs (`claude/held-the-gate-rpg-sheet.md`,
+  `claude/novel-inventions-for-ruling.md`). Say if there is more elsewhere.
 - The old repo's published page and `playtest` tag (see the status note).
 
 ## Sittings
@@ -150,3 +151,4 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-13, eighth sitting: A2 for the 59 rooms of Z4b's 16 plans done. Next: Z2's zone sheet, then its rooms.
 - 2026-12-13, ninth sitting: A2 for Z2's zone sheet done (80 sheets). Next: the rooms of Z2's plans (a large set: split in two if over 90), then Z1.
 - 2026-12-13, tenth sitting: A2 for 88 rooms in 21 of Z2's plans done. Next: Z2's six large plans (same src file), then Z1.
+- 2026-12-13, eleventh sitting: A2 for the 45 rooms of Z2's six large plans done (Z2 complete). Next: Z1's zone sheet.
