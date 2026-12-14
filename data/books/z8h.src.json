@@ -1,0 +1,349 @@
+{
+ "zone": "z8h",
+ "name": "Z8h, Lisk",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-second sitting. All thaw. Lisk is a side landing of the Round: the atlas's hooks are Annis's list, to be carried north, and the lime price, which the quays read as a pulse.",
+ "proposed_people": [
+  {
+   "name": "Annis Quill",
+   "from": "atlas, 8-the-wider-round.md (Lisk): Mother Annis Quill, an old Grey, new; not in the people index"
+  }
+ ],
+ "lore": [
+  "A port of salt-pans and lime kilns, 55 miles west of Port Sable, worked almost entirely by the Greys, with its own Limewalks, smaller and worse than Port Sable's. About 1,500 people, half of them Greys.",
+  "White everything: salt-pans in square ranks along the shore, kilns smoking behind the town, huts of lime-washed wattle along the kilns.",
+  "The Greys are Orlen's refugees and their children. They speak hewers' hand among themselves and still keep the Keeping. Lime the dead or meet them is law on every coast, and the dead-carts go out at dawn.",
+  "Mother Annis Quill, an old Grey, keeps a list of every northerner who died in Lisk."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing of the novel's winter reaches Lisk, except that anyone from the fen may find a name they know on Annis's list.",
+   "from": "new"
+  }
+ ],
+ "people": [
+  {
+   "name": "Annis Quill",
+   "who": "Mother Annis Quill, an old Grey who keeps a list of every northerner who died in Lisk. She keeps it dry in a lime barrel.",
+   "at": [
+    "z8h-6",
+    "lisk-3"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "White everything",
+   "at": [
+    "z8h-1",
+    "z8h-2",
+    "z8h-5"
+   ],
+   "what": "New placement. Salt-pans in square ranks, Greys working barefoot in the brine, kilns smoking behind the town."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The Lisk Limewalks",
+   "at": [
+    "z8h-6",
+    "lisk-3"
+   ],
+   "what": "New placement. Huts of lime-washed wattle along the kilns. Mother Annis takes her list out of its barrel for anyone who comes from the north.",
+   "who": [
+    "Annis Quill"
+   ]
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "Sung in hewers' hand",
+   "at": [
+    "z8h-8",
+    "z8h-7"
+   ],
+   "what": "The atlas's wonder: the Greys singing in hewers' hand, silently, at a burial. The dead-carts went out at dawn."
+  }
+ ],
+ "choices": [
+  {
+   "title": "Annis's list",
+   "part": "thaw",
+   "at": [
+    "lisk-3"
+   ],
+   "sides": [
+    {
+     "choose": "Carry the list north",
+     "lose": "Room in the Account's barrels, and the telling of each name at the other end."
+    },
+    {
+     "choose": "Copy the names the company knows",
+     "lose": "A day, and the rest of the list."
+    },
+    {
+     "choose": "Leave it where it is kept",
+     "lose": "Nothing. It stays dry in its barrel."
+    }
+   ]
+  },
+  {
+   "title": "A name on the list",
+   "part": "thaw",
+   "at": [
+    "z8h-6"
+   ],
+   "sides": [
+    {
+     "choose": "Read it for a name someone in the fen is waiting for",
+     "lose": "Not knowing."
+    },
+    {
+     "choose": "Do not look",
+     "lose": "Knowing."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "Every northerner who died in Lisk",
+   "giver": "Annis Quill",
+   "need": "Annis's list, kept dry in a lime barrel, may hold a name someone in the fen is waiting for.",
+   "steps": [
+    {
+     "do": "Find her among the huts.",
+     "at": [
+      "lisk-3"
+     ],
+     "who": [
+      "Annis Quill"
+     ]
+    },
+    {
+     "do": "Hear the list read.",
+     "at": [
+      "z8h-6"
+     ]
+    }
+   ],
+   "outcome": "The atlas's hook: carry Annis's list north. Whose names are on it is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "The pulse",
+   "giver": "nobody: the counting-house",
+   "need": "The counting-house on the only hill posts the lime price, which the quays read as a pulse: lime the dead or meet them.",
+   "steps": [
+    {
+     "do": "Climb the hill.",
+     "at": [
+      "z8h-4"
+     ]
+    },
+    {
+     "do": "Read the lime price and the salt tally.",
+     "at": [
+      "lisk-5"
+     ]
+    }
+   ],
+   "outcome": "How many are dying on the Shore this season, as a price.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "Out at dawn",
+   "giver": "the dead-cart crews",
+   "need": "The dead-carts go out at dawn, with lime, shovels and sacking.",
+   "steps": [
+    {
+     "do": "Go out with a cart.",
+     "at": [
+      "lisk-4",
+      "z8h-7"
+     ]
+    }
+   ],
+   "outcome": "A day's work nobody else in Lisk will do, and the Greys' regard.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "Barefoot in the brine",
+   "giver": "the Greys at the pans",
+   "need": "Greys work the pans barefoot, with wooden rakes and sluice boards.",
+   "steps": [
+    {
+     "do": "Rake a pan.",
+     "at": [
+      "lisk-1",
+      "z8h-2"
+     ]
+    }
+   ],
+   "outcome": "Salt, which is money in the fen.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "A water butt for burns",
+   "giver": "the kiln crews",
+   "need": "The kilns: lime, barrows and long iron rakes, and a water butt for burns.",
+   "steps": [
+    {
+     "do": "Draw a kiln with the crew.",
+     "at": [
+      "lisk-2",
+      "z8h-5"
+     ]
+    }
+   ],
+   "outcome": "Lime by the barrel, for the dead between here and home.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "Light the drain",
+   "giver": "the Greys",
+   "need": "Hold-goblins come out of a drain; they run from anything that burns.",
+   "steps": [
+    {
+     "do": "Light the drain mouth.",
+     "at": [
+      "z8h-3"
+     ]
+    }
+   ],
+   "outcome": "The huts' food kept for a night.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q7",
+   "part": "thaw",
+   "title": "The coast road",
+   "giver": "nobody: the road",
+   "need": "The coast road runs on to Pennick.",
+   "steps": [
+    {
+     "do": "Take the road east.",
+     "at": [
+      "z8h-9"
+     ]
+    }
+   ],
+   "outcome": "The way to Pennick by land.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The pans",
+   "part": "thaw",
+   "at": [
+    "lisk-1"
+   ],
+   "how": "Salt, for silver or for work.",
+   "stock": [
+    {
+     "what": "Salt",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The kilns",
+   "part": "thaw",
+   "at": [
+    "lisk-2"
+   ],
+   "how": "Lime by the barrel, at the price on the hill.",
+   "stock": [
+    {
+     "what": "Lime, by the barrel",
+     "price": "the day's price; not set"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Annis Quill"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "You're from up there. Sit. I'll read slowly, and you stop me when you have to.",
+   "when": "taking the list from its barrel"
+  },
+  {
+   "who": [
+    "Annis Quill"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Somebody should know where they are. I'm the somebody, until someone younger is.",
+   "when": "of the list"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "White",
+   "part": "thaw",
+   "at": [
+    "z8h-1",
+    "z8h-2"
+   ],
+   "beats": [
+    "Salt-pans in square ranks along the shore.",
+    "Kilns smoking behind the town.",
+    "Figures barefoot in the brine."
+   ]
+  },
+  {
+   "title": "The list",
+   "part": "thaw",
+   "at": [
+    "lisk-3"
+   ],
+   "beats": [
+    "A lime barrel in a wattle hut.",
+    "An old woman lifts out a roll, dry as the day it was written.",
+    "She reads."
+   ]
+  },
+  {
+   "title": "Silently",
+   "part": "thaw",
+   "at": [
+    "z8h-8"
+   ],
+   "beats": [
+    "A burial at the edge of the Limewalks.",
+    "The Greys' hands moving together.",
+    "A song nobody on the quays can hear."
+   ]
+  },
+  {
+   "title": "The price on the hill",
+   "part": "thaw",
+   "at": [
+    "z8h-4"
+   ],
+   "beats": [
+    "The only hill in Lisk, and a slate on a door.",
+    "The lime price, chalked.",
+    "A quay clerk copies it and goes down fast."
+   ]
+  }
+ ]
+}

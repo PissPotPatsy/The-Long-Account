@@ -1,0 +1,367 @@
+{
+ "zone": "z8g",
+ "name": "Z8g, Corvane",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-second sitting. All thaw. Corvane is a side landing of the Round: the atlas's hook is fuel for the voyage, at a price, or an oil-barge to borrow.",
+ "proposed_people": [
+  {
+   "name": "Helis Stroud",
+   "from": "atlas, 8-the-wider-round.md (Corvane): Factor of the oil exchange, new; not in the people index"
+  }
+ ],
+ "lore": [
+  "The oil port, 85 miles west of Port Sable: rendering yards for fish and seal oil, and the lamp-oil trade that once went north, smelling of it for a mile out to sea. About 2,000 people.",
+  "Black try-pot sheds along the shore, a harbour full of oil-barges, every wall stained amber. Lamp oil is counted in nights. At night every window is lit with cheap oil: the brightest town on the Round.",
+  "Factor Helis Stroud of the oil exchange buys Skerry oil and sells it on at three times. The Skerries hold the world's lamp oil behind shut harbours.",
+  "Fire is the danger here, worst in the try-yards: sand buckets at every post, and a fire bell."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing of the novel's winter reaches Corvane.",
+   "from": "new"
+  }
+ ],
+ "people": [
+  {
+   "name": "Helis Stroud",
+   "who": "Factor of the oil exchange, who buys Skerry oil and sells it on at three times.",
+   "at": [
+    "z8g-5",
+    "corvane-3"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "A mile out to sea",
+   "at": [
+    "z8g-1",
+    "z8g-2"
+   ],
+   "what": "New placement. The smell first, then black try-pot sheds along the shore and a harbour full of oil-barges."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The day's price",
+   "at": [
+    "z8g-5",
+    "corvane-3"
+   ],
+   "what": "The atlas's hook: fuel for the voyage, at a price. The Factor's ledgers show Skerry oil bought, and sold on at three times.",
+   "who": [
+    "Helis Stroud"
+   ]
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The brightest town on the Round",
+   "at": [
+    "z8g-8",
+    "z8g-6"
+   ],
+   "what": "The atlas's wonder: Corvane at night, every window lit with cheap oil."
+  }
+ ],
+ "choices": [
+  {
+   "title": "Fuel for the voyage",
+   "part": "thaw",
+   "at": [
+    "corvane-3"
+   ],
+   "sides": [
+    {
+     "choose": "Buy lamp oil at the Factor's price",
+     "lose": "Silver, at three times what the Skerries were paid."
+    },
+    {
+     "choose": "Borrow an oil-barge",
+     "lose": "A debt to the exchange, or the law of the port if it is not asked for."
+    },
+    {
+     "choose": "Skim the cheapest grade at the rendering pits",
+     "lose": "A day, and the smell."
+    }
+   ]
+  },
+  {
+   "title": "Three times",
+   "part": "thaw",
+   "at": [
+    "z8g-5"
+   ],
+   "sides": [
+    {
+     "choose": "Tell the Skerry boat-masters what their oil sells for",
+     "lose": "The Factor's goodwill."
+    },
+    {
+     "choose": "Say nothing",
+     "lose": "Nothing."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "The Skerry accounts",
+   "giver": "Helis Stroud",
+   "need": "The oil exchange keeps the Skerry accounts: oil bought, and sold on at three times.",
+   "steps": [
+    {
+     "do": "See the day's price.",
+     "at": [
+      "corvane-3"
+     ],
+     "who": [
+      "Helis Stroud"
+     ]
+    },
+    {
+     "do": "Read the accounts, if he lets you.",
+     "at": [
+      "z8g-5"
+     ]
+    }
+   ],
+   "outcome": "What a night of lamp oil costs at each end of the trade.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "Sand at every post",
+   "giver": "the flensers",
+   "need": "The try-yards: tallow, seal-skin and whalebone, and fire the worst danger on the Shore.",
+   "steps": [
+    {
+     "do": "Carry sand buckets through a boiling.",
+     "at": [
+      "corvane-1"
+     ]
+    },
+    {
+     "do": "Stand by the fire bell.",
+     "at": [
+      "z8g-4"
+     ]
+    }
+   ],
+   "outcome": "Tallow, and the flensers' word at the barrel quay.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "Counted in nights",
+   "giver": "the chandlers",
+   "need": "The chandlers' street sells lamp oil counted in nights, wicks, lamps and tallow dips.",
+   "steps": [
+    {
+     "do": "Fit out the company's lamps.",
+     "at": [
+      "corvane-5",
+      "z8g-6"
+     ]
+    }
+   ],
+   "outcome": "Lamps filled for the next leg.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "The last of the oil",
+   "giver": "nobody: the pits",
+   "need": "The rendering pits behind the town: scrap and bone, left to rot down for the last of the oil.",
+   "steps": [
+    {
+     "do": "Skim the cheapest grade.",
+     "at": [
+      "corvane-4",
+      "z8g-7"
+     ]
+    }
+   ],
+   "outcome": "Oil that smokes, for nothing but the work.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "Light the drain",
+   "giver": "the coopers",
+   "need": "Hold-goblins come out of a drain and swarm on oil, tallow and food. Cressets are kept lit at the drain mouths.",
+   "steps": [
+    {
+     "do": "Find the dark drain.",
+     "at": [
+      "z8g-3"
+     ]
+    },
+    {
+     "do": "Relight its cresset.",
+     "at": [
+      "corvane-2",
+      "z8g-2"
+     ]
+    }
+   ],
+   "outcome": "The barrel quay kept for a night.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "The coast road",
+   "giver": "nobody: the road",
+   "need": "The coast road runs on to Lisk.",
+   "steps": [
+    {
+     "do": "Take the road east.",
+     "at": [
+      "z8g-9"
+     ]
+    }
+   ],
+   "outcome": "The way to Lisk by land.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The oil exchange",
+   "part": "thaw",
+   "at": [
+    "corvane-3"
+   ],
+   "how": "Lamp oil by the barrel, for silver, at the day's price.",
+   "stock": [
+    {
+     "what": "Lamp oil, by the barrel",
+     "price": "the day's price; not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The chandlers' street",
+   "part": "thaw",
+   "at": [
+    "corvane-5"
+   ],
+   "how": "Lamp oil counted in nights.",
+   "stock": [
+    {
+     "what": "Lamp oil, by the night",
+     "price": "not set"
+    },
+    {
+     "what": "Wicks and lamps",
+     "price": "not set"
+    },
+    {
+     "what": "Tallow dips",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The try-yards",
+   "part": "thaw",
+   "at": [
+    "corvane-1"
+   ],
+   "how": "What is stacked outside.",
+   "stock": [
+    {
+     "what": "Seal-skin",
+     "price": "not set"
+    },
+    {
+     "what": "Whalebone",
+     "price": "not set"
+    },
+    {
+     "what": "Tallow",
+     "price": "not set"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Helis Stroud"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "I buy at one and sell at three. The two in the middle are the sea, the barrels and me.",
+   "when": "at the exchange"
+  },
+  {
+   "who": [
+    "Helis Stroud"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "A barge? Borrowed things come back, in Corvane, or their price does.",
+   "when": "asked for an oil-barge"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The oil port",
+   "part": "thaw",
+   "at": [
+    "z8g-1"
+   ],
+   "beats": [
+    "Black try-pot sheds along the shore.",
+    "A harbour full of oil-barges.",
+    "Every wall stained amber."
+   ]
+  },
+  {
+   "title": "Every window",
+   "part": "thaw",
+   "at": [
+    "z8g-8"
+   ],
+   "beats": [
+    "Night.",
+    "Every window in the town lit with cheap oil.",
+    "From the sea it looks like a city."
+   ]
+  },
+  {
+   "title": "The fire bell",
+   "part": "thaw",
+   "at": [
+    "corvane-1"
+   ],
+   "beats": [
+    "A try-pot boiling over.",
+    "Sand buckets from every post.",
+    "Nobody runs; everybody moves."
+   ]
+  },
+  {
+   "title": "At three times",
+   "part": "thaw",
+   "at": [
+    "corvane-3"
+   ],
+   "beats": [
+    "A slate with the day's price.",
+    "A ledger with two columns.",
+    "The Factor closes it without hurry."
+   ]
+  }
+ ],
+ "built_from": "z8g.src.json"
+}

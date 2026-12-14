@@ -1,0 +1,413 @@
+{
+ "zone": "z8k",
+ "name": "Z8k, Brineholt",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-second sitting. All thaw. A side landing of the Round: the atlas's hook is to sell a story of the north in Plate Street and hear one back.",
+ "proposed_people": [
+  {
+   "name": "Tobias Wren",
+   "from": "atlas, 8-the-wider-round.md (Brineholt): Licenser, new; not in the people index"
+  }
+ ],
+ "lore": [
+  "A fortress harbour, 120 miles east of Port Sable, where the plate-reavers fit out each thaw and sail north under licence. Its taverns are the only place on the Shore where anyone talks about Orlen as a place rather than a debt. About 1,400 people.",
+  "A walled harbour with a castle on a rock, reaver ships with northern stove-plates nailed to their sterns as trophies.",
+  "The stove market sells Greystair plates in rows, each one a house. No slag-iron has left Orlen since the Citadels fell, so stoves are treasure. Plates are never cheap.",
+  "Licenser Tobias Wren sells the licences and buys the stories. Corvin Hale's crew is here in the off-season."
+ ],
+ "after_the_seal": [
+  {
+   "what": "A reaver the company spared at Wexhaven may be met again here.",
+   "from": "lore"
+  },
+  {
+   "what": "A company that has been north of Wexhaven is worth more in Plate Street than its cargo.",
+   "from": "new"
+  }
+ ],
+ "people": [
+  {
+   "name": "Tobias Wren",
+   "who": "Licenser of Brineholt, who sells the licences and buys the stories. He keeps a book of the stories he has bought.",
+   "at": [
+    "z8k-4",
+    "brineholt-2"
+   ]
+  },
+  {
+   "name": "Corvin Hale",
+   "who": "A plate-reaver whose crew is in Brineholt in the off-season. The company met his reavers at Wexhaven.",
+   "at": [
+    "z8k-6",
+    "brineholt-3"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "Plates on the sterns",
+   "at": [
+    "z8k-1",
+    "z8k-2",
+    "z8k-3"
+   ],
+   "what": "New placement. A walled harbour with a castle on a rock, and reaver ships with northern stove-plates nailed to their sterns. The reavers are licensed, and dangerous on their own quay."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "Each one a house",
+   "at": [
+    "z8k-5",
+    "brineholt-5"
+   ],
+   "what": "The atlas's wonder: the stove market, Greystair plates in rows, each one a house."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "Plate Street",
+   "at": [
+    "z8k-6",
+    "brineholt-3"
+   ],
+   "what": "The atlas's hook: sell a story of the north in Plate Street and hear one back. The only talk on the Shore of Orlen as a place.",
+   "who": [
+    "Corvin Hale"
+   ]
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "The licence-house",
+   "at": [
+    "z8k-4",
+    "brineholt-2"
+   ],
+   "what": "New placement. Tobias Wren offers silver for what the company has seen, and writes as it talks.",
+   "who": [
+    "Tobias Wren"
+   ]
+  }
+ ],
+ "choices": [
+  {
+   "title": "A story of the north",
+   "part": "thaw",
+   "at": [
+    "brineholt-3"
+   ],
+   "sides": [
+    {
+     "choose": "Tell it true",
+     "lose": "What the reavers will do with a true account of where the stoves are."
+    },
+    {
+     "choose": "Tell it false",
+     "lose": "Nothing, unless a reaver sails on it and comes back."
+    },
+    {
+     "choose": "Tell nothing, and listen",
+     "lose": "The story the company would have heard back."
+    }
+   ]
+  },
+  {
+   "title": "Wren's book",
+   "part": "thaw",
+   "at": [
+    "brineholt-2"
+   ],
+   "sides": [
+    {
+     "choose": "Sell him the story",
+     "lose": "The story: it is his, in his book, to sell on with the next licence."
+    },
+    {
+     "choose": "Refuse",
+     "lose": "His silver."
+    },
+    {
+     "choose": "Ask to read the book instead",
+     "lose": "Not set. He buys stories; he has not said he lends them."
+    }
+   ]
+  },
+  {
+   "title": "A plate in the market",
+   "part": "thaw",
+   "at": [
+    "brineholt-5"
+   ],
+   "sides": [
+    {
+     "choose": "Buy one back",
+     "lose": "Silver, never a little."
+    },
+    {
+     "choose": "Name the house it came from, aloud",
+     "lose": "The market's welcome."
+    },
+    {
+     "choose": "Walk past",
+     "lose": "Nothing."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "Charts drawn by reavers",
+   "giver": "the reavers on the quay",
+   "need": "The reavers' quay has charts of Orlen's coast, drawn by reavers, and tackle for a load that takes two to carry.",
+   "steps": [
+    {
+     "do": "Look over a fitting-out.",
+     "at": [
+      "brineholt-1",
+      "z8k-2"
+     ]
+    },
+    {
+     "do": "Get sight of a chart.",
+     "at": [
+      "z8k-3"
+     ]
+    }
+   ],
+   "outcome": "How the south draws the north's coast, and where it thinks the stoves still are.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "News from the north",
+   "giver": "Corvin Hale",
+   "need": "The taverns of Plate Street have news from the north.",
+   "steps": [
+    {
+     "do": "Drink where Hale's crew drinks.",
+     "at": [
+      "brineholt-3"
+     ],
+     "who": [
+      "Corvin Hale"
+     ]
+    },
+    {
+     "do": "Hear what they brought back this year.",
+     "at": [
+      "z8k-6"
+     ]
+    }
+   ],
+   "outcome": "News from the north, as reavers tell it.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The stories he has bought",
+   "giver": "Tobias Wren",
+   "need": "The Licenser keeps a book of the stories he has bought.",
+   "steps": [
+    {
+     "do": "Sit across from him.",
+     "at": [
+      "brineholt-2"
+     ],
+     "who": [
+      "Tobias Wren"
+     ]
+    }
+   ],
+   "outcome": "A licence, or a place in his book. What else is in the book is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "The winch",
+   "giver": "the Compact's garrison",
+   "need": "The castle on its rock holds the harbour chain's winch and the Compact's garrison.",
+   "steps": [
+    {
+     "do": "See the castle from the quay.",
+     "at": [
+      "brineholt-4",
+      "z8k-7"
+     ]
+    }
+   ],
+   "outcome": "Who raises the chain here, and for whom.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "Light the drain",
+   "giver": "the tavern keepers",
+   "need": "Hold-goblins come out of a drain and swarm on oil, tallow and food.",
+   "steps": [
+    {
+     "do": "Light the drain mouth.",
+     "at": [
+      "z8k-8"
+     ]
+    }
+   ],
+   "outcome": "A cellar kept, and a night's board.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "The coast road",
+   "giver": "nobody: the road",
+   "need": "The coast road runs on to Saltinge.",
+   "steps": [
+    {
+     "do": "Take the road.",
+     "at": [
+      "z8k-9"
+     ]
+    }
+   ],
+   "outcome": "The way to Saltinge by land.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The stove market",
+   "part": "thaw",
+   "at": [
+    "brineholt-5"
+   ],
+   "how": "Stove plates, for silver: never cheap.",
+   "stock": [
+    {
+     "what": "A Greystair stove plate",
+     "price": "never cheap; not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The licence-house",
+   "part": "thaw",
+   "at": [
+    "brineholt-2"
+   ],
+   "how": "Licences sold, stories bought.",
+   "stock": [
+    {
+     "what": "A reaver's licence",
+     "price": "not set"
+    },
+    {
+     "what": "A story of the north",
+     "price": "he pays; not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The reavers' quay",
+   "part": "thaw",
+   "at": [
+    "brineholt-1"
+   ],
+   "how": "Fitting-out.",
+   "stock": [
+    {
+     "what": "Casks, sledges and crowbars",
+     "price": "not set"
+    },
+    {
+     "what": "A reaver's chart of Orlen's coast",
+     "price": "not set"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Tobias Wren"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Start anywhere. I'll pay for the true parts, and I'll know them.",
+   "when": "at the licence-house"
+  },
+  {
+   "who": [
+    "Tobias Wren"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "A licence is a page. A story is where to go with it.",
+   "when": "of his book"
+  },
+  {
+   "who": [
+    "Corvin Hale"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "You were there. Sit down. I've questions I'd not ask sober.",
+   "when": "in Plate Street"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "Trophies",
+   "part": "thaw",
+   "at": [
+    "z8k-2"
+   ],
+   "beats": [
+    "A castle on a rock above a walled harbour.",
+    "Reaver ships along the quay.",
+    "On each stern, a northern stove-plate, nailed."
+   ]
+  },
+  {
+   "title": "Each one a house",
+   "part": "thaw",
+   "at": [
+    "brineholt-5"
+   ],
+   "beats": [
+    "Plates in rows on trestles.",
+    "A founder's mark on every one.",
+    "A buyer turns one over without reading it."
+   ]
+  },
+  {
+   "title": "As a place",
+   "part": "thaw",
+   "at": [
+    "brineholt-3"
+   ],
+   "beats": [
+    "A tavern in Plate Street.",
+    "Somebody says the name of a northern town, and somebody else has been there.",
+    "Nowhere else on the Shore."
+   ]
+  },
+  {
+   "title": "He writes",
+   "part": "thaw",
+   "at": [
+    "brineholt-2"
+   ],
+   "beats": [
+    "A clerk's room. A book.",
+    "The Licenser dips his pen before the company has begun."
+   ]
+  }
+ ]
+}

@@ -1,0 +1,171 @@
+{
+ "zone": "z8n",
+ "name": "Z8n, the Sunk Stair",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-second sitting. All thaw. Nobody lives here and the book moves nobody in. Where the ledges go is not written, and the book does not say.",
+ "proposed_people": [],
+ "lore": [
+  "Bare rock in the sea beyond the Skerries, white with birds, with a cave mouth as the way in.",
+  "Inside is the Sunk Stair. Where the ledges go is not written.",
+  "A tide-line is cut in the rock: someone has kept count of the lowest tides. There is a fish on the top ledge."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing of the novel's winter reaches the Sunk Stair.",
+   "from": "new"
+  }
+ ],
+ "people": [],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "Out from the Skerries",
+   "at": [
+    "z8n-1",
+    "z8n-2"
+   ],
+   "what": "New placement. A rock white with birds, and no landing but the cave."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The cave mouth",
+   "at": [
+    "z8n-3",
+    "skerries-4"
+   ],
+   "what": "New placement. The way in, at the right state of the tide."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The top ledge",
+   "at": [
+    "z8n-5",
+    "skerries-5"
+   ],
+   "what": "The Sunk Stair. A fish lies on the top ledge. Where the ledges go is not written, and the company goes no further than it can see."
+  }
+ ],
+ "choices": [
+  {
+   "title": "The fish on the top ledge",
+   "part": "thaw",
+   "at": [
+    "skerries-5"
+   ],
+   "sides": [
+    {
+     "choose": "Leave it",
+     "lose": "Nothing."
+    },
+    {
+     "choose": "Take it",
+     "lose": "Not set. Somebody, or something, put it there."
+    },
+    {
+     "choose": "Leave something beside it",
+     "lose": "Whatever is left."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "The lowest tides",
+   "giver": "nobody: the rock",
+   "need": "A tide-line is cut in the rock: someone has kept count of the lowest tides.",
+   "steps": [
+    {
+     "do": "Find the marks.",
+     "at": [
+      "z8n-4"
+     ]
+    },
+    {
+     "do": "Wait for a low tide and see how much of the stair it shows.",
+     "at": [
+      "z8n-5"
+     ]
+    }
+   ],
+   "outcome": "That somebody has waited here, tide after tide, for the water to go low enough. Who is not written.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "The way in",
+   "giver": "nobody: the cave",
+   "need": "The cave mouth is the way in.",
+   "steps": [
+    {
+     "do": "Bring the boat to the cave mouth.",
+     "at": [
+      "z8n-3"
+     ]
+    },
+    {
+     "do": "Stand on the top ledge.",
+     "at": [
+      "skerries-5"
+     ]
+    }
+   ],
+   "outcome": "The top of the Sunk Stair, seen. Nothing below it is described.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [],
+ "lines": [],
+ "cutscenes": [
+  {
+   "title": "White with birds",
+   "part": "thaw",
+   "at": [
+    "z8n-2"
+   ],
+   "beats": [
+    "Bare rock in an empty sea.",
+    "White with birds.",
+    "No beach, no landing."
+   ]
+  },
+  {
+   "title": "The cave",
+   "part": "thaw",
+   "at": [
+    "z8n-3"
+   ],
+   "beats": [
+    "A cave mouth at the waterline.",
+    "The swell goes in, and comes out slower."
+   ]
+  },
+  {
+   "title": "The top ledge",
+   "part": "thaw",
+   "at": [
+    "skerries-5"
+   ],
+   "beats": [
+    "A ledge of stone under the water's lip.",
+    "Another below it, and another, going down into green.",
+    "A fish lying on the top one, whole."
+   ]
+  },
+  {
+   "title": "The count",
+   "part": "thaw",
+   "at": [
+    "z8n-4"
+   ],
+   "beats": [
+    "Marks cut in the rock, one under another.",
+    "The lowest is fresh."
+   ]
+  }
+ ]
+}
