@@ -35,9 +35,9 @@ class Fig {
     let col = fr(this.ready ? 'ready' : 'idle', (this.t * 0.45) % 1);
     if (moving) col = fr('walk', (this.dist / (this.kind.startsWith('ork') ? 1.75 : 1.55)) % 1);
     if (this.act) { this.actT -= dt; const k = Math.min(0.999, 1 - this.actT / this.actD); if (this.act === 'attack') col = fr('attack', k); if (this.act === 'wind') col = ANIM.attack[0] + 2; if (this.act === 'hurt') col = fr('hurt', k); if (this.actT <= 0 && this.act !== 'wind') this.act = null; }
-    if (this.down) { this.downT += dt; col = fr('fall', Math.min(0.999, this.downT / 0.7)); } else this.downT = 0;
+    if (this.down) { this.downT += dt; col = fr('fall', Math.min(0.999, this.downT / (this.kind.startsWith('ork') ? 1.15 : 1.5))); } else this.downT = 0;
     this.tex.offset.set((col % SHEET_COLS) / SHEET_COLS, 1 - (Math.floor(col / SHEET_COLS) + 1) / SHEET_ROWS);
-    this.mesh.position.copy(this.pos).add(this.off); this.mesh.scale.x = this.face; this.shadow.position.set(this.pos.x + this.off.x, 0.03, this.pos.z + 0.08); this.shadow.scale.x = this.down ? 1.9 : 1;
+    this.mesh.position.copy(this.pos).add(this.off); this.mesh.scale.x = this.face; this.shadow.position.set(this.pos.x + this.off.x, 0.03, this.pos.z + 0.08); this.shadow.scale.x = this.down ? 1 + 0.9 * Math.min(1, this.downT / 1.1) : 1;
     this.flash = Math.max(0, this.flash - dt * 4); this.mesh.material.emissive.setRGB(this.flash, this.flash * 0.25, this.flash * 0.15);
   }
 }
@@ -103,7 +103,7 @@ orders.addEventListener('click', (e) => { const b = e.target.closest('button'); 
 function take() { while (fight.events.length) queue.push(fight.events.shift()); }
 function layout() {
   const fx = fight.fx, alive = fight.party.filter((u) => !u.down); alive.forEach((u, i) => { figs[u.id].home = 1; if (figs[u.id].charge) return; figs[u.id].to = new THREE.Vector3(fx - i * 1.55, 0, i === 1 ? -0.35 : i === 2 ? 0.3 : 0); });
-  let q = 0; for (const e of fight.enemies) { if (e.down) continue; const f = figs[e.id]; if (f.charge) { if (!e.flank) q++; continue; } if (e.flank === 1) f.to = new THREE.Vector3(fx - 0.6, 0, -2.7); else if (e.flank >= 2) { f.to = new THREE.Vector3(fx - (alive.length - 1) * 1.55 - 2.1, 0, -0.4); f.home = 1; } else { f.to = new THREE.Vector3(fx + 2.15 + q * 1.9, 0, q ? (q % 2 ? -0.5 : 0.4) : 0); q++; } }
+  let q = 0; for (const e of fight.enemies) { if (e.down) continue; const f = figs[e.id]; if (f.charge) { if (!e.flank) q++; continue; } if (e.flank === 1) f.to = new THREE.Vector3(fx - 0.6, 0, -2.7); else if (e.flank >= 2) { f.to = new THREE.Vector3(fx - (alive.length - 1) * 1.55 - 2.1, 0, -0.4); f.home = 1; } else { const dead = fight.enemies.filter((x) => x.down && !x.flank).length; f.to = new THREE.Vector3(fx + 2.15 + q * 1.9 - dead * 0.25, 0, (q ? (q % 2 ? -0.5 : 0.4) : 0) + dead * 0.85); q++; } }
 }
 function floater(id, text, cls) { const d = document.createElement('div'); d.className = 'fl ' + (cls || ''); d.textContent = text; d.dataset.id = id; d.dataset.t0 = tNow; marks.append(d); }
 function playEvent(e) {
@@ -117,7 +117,7 @@ function playEvent(e) {
     if (far) after(wait + 0.9, () => { a.charge = false; a.speed = sp; if (fight) layout(); });
     after(wait + 0.38, () => { if (e.hit) { struck(a, b, e.dmg, e.crit); floater(e.to, String(e.dmg), e.crit ? 'crit' : ''); if (fight.unit(e.to).side === 'party') hurtFx = 1; } else floater(e.to, 'miss', 'miss'); });
     say(`${fight.unit(e.from).name}: ${e.name}. ${e.roll}${e.adv ? ' (the better of two)' : ''} and ${e.total - e.roll} is ${e.total} against ${e.ac}: ${e.crit ? 'a killing stroke, ' : ''}${e.hit ? e.dmg + ' blood.' : 'turned.'}`, fight.unit(e.from).side); }
-  else if (e.t === 'down') { figs[e.id].down = true; figs[e.id].act = null; after(0.55, () => pool(figs[e.id])); say(fight.unit(e.id).name + ' is down.', 'down'); busy = 0.5; }
+  else if (e.t === 'down') { figs[e.id].down = true; figs[e.id].act = null; { const f = figs[e.id], ork = f.kind.startsWith('ork'); spray(new THREE.Vector3(f.pos.x, 1.2, f.pos.z), new THREE.Vector3(-f.face, 0, 0), 26, ork, 0.8); after(ork ? 0.62 : 1.2, () => { shake = Math.max(shake, ork ? 0.6 : 0.25); spray(new THREE.Vector3(f.pos.x - f.face * 0.7, 0.25, f.pos.z), new THREE.Vector3(-f.face, 0, 0), 14, ork, 0.5); }); after(ork ? 0.9 : 1.5, () => pool(f)); } say(fight.unit(e.id).name + ' is down.', 'down'); busy = 0.9; }
   else if (e.t === 'stake') { const b = figs[e.to]; struck(party.edda, b, e.dmg, false); floater(e.to, String(e.dmg)); say(`It runs onto Edda's stake: ${e.dmg} blood.`, 'party'); busy = 0.6; }
   else if (e.t === 'wind') { figs[e.id].play('wind', 99); say(e.text, 'party'); }
   else if (e.t === 'intent') { floater(e.id, e.text, 'intent'); busy = 0.05; }

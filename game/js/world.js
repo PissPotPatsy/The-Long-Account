@@ -20,13 +20,13 @@ export function buildWorld(root) {
   const pass = new THREE.Mesh(new THREE.BoxGeometry(13, 2.6, 4), lam('road', 3.2, 1, 0xd8d2c6)); pass.position.set(-3, -1.3, ROAD_HALF + 1.9); root.add(pass);
   const passSl = new THREE.Mesh(new THREE.PlaneGeometry(13, 3.4), lam('rubble', 3.2, 1, 0xfff6ea)); passSl.rotation.x = -Math.PI / 2 + 0.62; passSl.position.set(-3, -1.0, ROAD_HALF + 5.2); root.add(passSl);
   // fence stumps along both edges
-  const stumpM = new THREE.MeshLambertMaterial({ color: 0x1c1a19 }), stumpG = new THREE.BoxGeometry(0.22, 1, 0.22);
+  const stumpM = lam('wood', 0.25, 1, 0x3a3838), stumpG = new THREE.BoxGeometry(0.22, 1, 0.22);
   for (let x = -62; x < WALL_X - 1; x += 2.6 + r() * 1.5) for (const s of [-1, 1]) { if (r() < 0.3 || (s > 0 && x > -10 && x < 4)) continue; const h = 0.5 + r() * 0.9, m = new THREE.Mesh(stumpG, stumpM); m.scale.y = h; m.position.set(x + r(), h / 2 - 0.05, s * (ROAD_HALF - 0.12)); m.rotation.z = (r() - 0.5) * 0.4; m.rotation.x = (r() - 0.5) * 0.3; root.add(m); }
   // leaning mile markers
   const grit = lam('grit', 0.5, 1);
   for (const [x, lean] of [[-34, 0.16], [-12.5, -0.2], [11, 0.24]]) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.5, 0.32), grit); m.position.set(x, 0.66, -ROAD_HALF + 0.35); m.rotation.z = lean; m.rotation.x = -0.08; root.add(m); const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.275, 0.275, 0.32, 10, 1, false, 0, Math.PI), grit); cap.rotation.x = Math.PI / 2; cap.position.set(0, 0.75, 0); m.add(cap); }
   // the cart at the passing place, where its oxen were left
-  const wood = new THREE.MeshLambertMaterial({ color: 0x4a3526 }), dark = new THREE.MeshLambertMaterial({ color: 0x2a1f18 });
+  const wood = lam('wood', 1, 0.5, 0xb09880), dark = lam('wood', 1, 1, 0x6a5a50);
   const cart = new THREE.Group(); cart.position.set(-4, 0, 5.1); cart.rotation.y = 0.35;
   const bed = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.18, 1.4), wood); bed.position.y = 0.85; cart.add(bed);
   for (const z of [-0.7, 0.7]) { const side = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.5, 0.08), wood); side.position.set(0, 1.15, z); cart.add(side); const wh = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.62, 0.12, 14), dark); wh.rotation.x = Math.PI / 2; wh.position.set(-0.3, 0.62, z * 1.18); cart.add(wh); }
@@ -117,7 +117,7 @@ function buildDebris(root) {
   for (let i = 0; i < 260; i++) st(anyX(), edgeZ() * (r() < 0.8 ? 1 : 0.4), 0.05 + r() * r() * 0.2);
   for (let i = 0; i < 110; i++) st(WALL_X - 1.1 - r() * r() * 8, (r() - 0.5) * 2 * (R2 - 0.2), 0.06 + r() * r() * 0.3);
   const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.6, 0.8), new THREE.MeshLambertMaterial({ color: 0xffffff }), stones.length), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), col = new THREE.Color();
-  stones.forEach(([x, z, s], i) => { E.set((r() - 0.5) * 0.7, r() * 6.3, (r() - 0.5) * 0.7); Q.setFromEuler(E); M.compose(new THREE.Vector3(x, s * 0.22, z), Q, new THREE.Vector3(s * (1 + r()), s, s * (0.8 + r() * 0.6))); im.setMatrixAt(i, M); const g = 0.26 + r() * 0.2; col.setRGB(g * 1.04, g, g * 0.93); im.setColorAt(i, col); }); root.add(im);
+  stones.forEach(([x, z, s], i) => { E.set((r() - 0.5) * 0.7, r() * 6.3, (r() - 0.5) * 0.7); Q.setFromEuler(E); M.compose(new THREE.Vector3(x, s * 0.22, z), Q, new THREE.Vector3(s * (1 + r()), s, s * (0.8 + r() * 0.6))); im.setMatrixAt(i, M); const g = 0.2 + r() * 0.16; col.setRGB(g * 1.06, g, g * 0.9); im.setColorAt(i, col); }); root.add(im);
   // the old fence where it fell: black rails rotting along the edges
   const rails = []; for (let x = X0 + 3; x < X1; x += 6 + r() * 9) rails.push([x, (r() < 0.5 ? -1 : 1) * (R2 - 0.35 - r() * 0.5), 1.1 + r() * 1.3, (r() - 0.5) * 0.7]);
   const rm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.09, 0.11), new THREE.MeshLambertMaterial({ color: 0x1f1b18 }), rails.length);

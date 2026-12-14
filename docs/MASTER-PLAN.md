@@ -303,3 +303,8 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   leaves: ash drifts in the lee of stumps and markers, dead reed off the fen, loose stone shed from the bank and
   thick by the wall, two wheel tracks with mud and standing water, moss and sedge at the edges, fallen fence rails,
   cart chaff at the passing place. New, unruled: gnawed bones before the pack's wall.
+- 2026-12-14, 02:05, the owner: work on the death animations, then better textures. Deaths are 14 frames: a person
+  is struck, the knees go, they kneel, hang, and pitch over; an ork reels upright, goes over backward, strikes the
+  road and lifts again before it settles; blood at the blow and where the body lands. Road, bank, wall stone and
+  wood are redrawn stone by stone at the figures' fineness (lit and shadowed edges, grain, wear, cracks, moss and
+  ash in the joints).
