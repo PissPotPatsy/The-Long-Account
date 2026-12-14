@@ -1,0 +1,35 @@
+# num ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+1 ~ where the pass road comes down under the first dead trees ~ none ~ dry wood ~ the threshold: the Weald Steps, from the Marrow Passes ~ ~ ~
+2 ~ grey barkless trunks with nothing growing under them ~ none: footsteps carry a mile ~ dry wood ~ the Standing Dead: dry fuel, the largest pile on the Round; see the sheet "The Weald and the Moot-ground" ~ dry fuel@10@pick it up ~ ~ the dead-edge wolf@always
+3 ~ the track through the dead trees ~ none ~ dry wood ~ none: keep the sick in the middle and the pace steady ~ the wolf, following@12@look back along the track ~ ~ a dead-edge wolf, which follows a coughing traveller for days and waits@always
+4 ~ hollows where whole herds died together ~ none ~ still air ~ none: they still bloom; see the sheet "The Weald and the Moot-ground" ~ ~ ~ bloom@always; a teal-gut file@night
+5 ~ the edge of the dead wood: grey, then green ~ wind in leaves ~ leaf-mould ~ the hard line: from here on the trees are alive ~ ~ ~
+6 ~ a firebreak cut along the dead edge ~ axes, in the season ~ cut wood ~ the Swathe: a year's work, every year; see the sheet "The Weald and the Moot-ground" ~ ~ ~
+7 ~ a burned longhouse in a clearing ~ wind in leaves ~ char ~ none: skip the Swathe and the neighbours burn you out ~ ~ ~
+8 ~ a palisade round a longhouse, kilns and clamps ~ a steading's noise ~ pitch, charcoal smoke ~ the steading; see the sheet "The Weald and the Moot-ground" ~ timber, pitch and charcoal@10@by trade; the name-post in the yard, its faces covered in names, oldest at the bottom@10@read it ~ steaders@the steading@always ~
+9 ~ a carved oak trunk at a clearing's edge, names on every face ~ wind in leaves ~ leaf-mould ~ the name-post ~ the names, the oldest at the bottom@10@read it ~ ~
+10 ~ a clearing of smoking clamps ~ wind in leaves ~ charcoal smoke ~ the clamps ~ ~ charcoal-burners@the clamps@not written ~
+11 ~ kilns beside the track ~ wind in leaves ~ pitch ~ the kilns: Weald pitch went west over the passes in barrels ~ ~ pitch-boilers@the kilns@not written ~
+12 ~ a clearing crowded with carved posts ~ voices, when the Moot meets ~ leaf-mould ~ the Moot-ground; see the sheet "The Weald and the Moot-ground" ~ a copy of every steading's post@10@look; news of the Grass@12@ask at the Moot ~ ~
+13 ~ a steading's lookout ~ wind in leaves ~ leaf-mould ~ the lookout: the Weald watches the west for a fire that has not come ~ ~ steaders, watching the west@the lookout@not written ~
+14 ~ posts on the far eastern side ~ wind in grass ~ grass ~ the edge posts: trade with the Grass; see the sheet "The Weald and the Moot-ground" ~ ~ ~
+15 ~ where the trees end ~ wind in grass ~ grass ~ the threshold: the Grass lies beyond, and is not drawn ~ ~ ~
+16 ~ a carved oak trunk covered in names ~ wind in leaves ~ leaf-mould ~ the name-post ~ the names, the oldest at the bottom@10@read it ~ ~
+17 ~ a turf-covered clamp, cold ~ wind in leaves ~ old charcoal ~ the clamp: it burned out and was never opened ~ ~ ~
+18 ~ a ring of great carved posts in young birch wood, mossed to the top, with saplings growing between them ~ wind in leaves ~ moss ~ the ring: it has its own sheet ~ ~ ~
+19 ~ a rise from which the forest shows grey on one side and green on the other, the edge as straight as a cut ~ wind ~ dry wood ~ the view ~ ~ ~
+20 ~ a traveller lying at the side of a track ~ none ~ dry wood ~ none: the wolf's work ~ ~ ~ a dead-edge wolf@always
+21 ~ a fallen-in log hall among barkless dead trees, with a carved post standing straight in front of it ~ none ~ dry wood ~ the post: it has its own sheet ~ ~ ~
+22 ~ a sledge of sealed pitch barrels left on a track ~ wind in leaves ~ pitch ~ the barrels ~ that the traces were chewed@10@look at the traces ~ ~
+23 ~ an oak blazed at head height ~ wind in leaves ~ leaf-mould ~ the blaze ~ a steading's sign, cut in the blaze@10@look ~ ~
+24 ~ a flat stone on a mound where the trees stop and the grass begins, with a ring of plain posts round it ~ wind in grass ~ grass ~ the stone: it has its own sheet ~ ~ Edwin Hearne, a pitch-boiler who trades here, about fifty@the Trade Stone@trade days ~
+25 ~ cordwood stacked square ~ wind in leaves ~ cut wood ~ the cache in the stack ~ an axe-head in grease@12@inside the stack; a bag of salt@12@inside the stack; fire-fungus@12@inside the stack ~ ~
+26 ~ grey barkless trunks in every direction and nothing under them ~ none: footsteps carry a mile ~ dry wood ~ none ~ ~ ~ the dead-edge wolf@always
+27 ~ an oak the width of a house in the deep south-east of the wood, with an opening in its trunk like a door ~ wind in leaves ~ leaf-mould ~ the oak: it has its own sheet ~ ~ Wynflaed Hurst, who cuts the names, about seventy@the Hollow Oak@not written ~
+28 ~ a post lying in the leaf-mould, its names face down ~ wind in leaves ~ leaf-mould ~ the post ~ the names@12@turn the post ~ ~
+29 ~ a straight bare avenue of stumps cut through the dead forest as far as can be seen each way ~ none ~ dry wood ~ the avenue: it has its own sheet ~ ~ ~
+30 ~ a plank seat high in a pine, facing west ~ wind in leaves ~ pine ~ the watch-seat ~ ~ ~
+31 ~ a small sound hut hidden in a hollow, with smoke some days, and no post before its door ~ wind in leaves ~ smoke ~ the hut: it has its own sheet ~ that there is no post before the door@10@look ~ one person, who stays unnamed@the hut@some days ~
+32 ~ a stag's skull hung at a track fork ~ wind in leaves ~ leaf-mould ~ none ~ teal specks in the eye sockets: bloom, from the Deer Yards@10@look closely ~ ~ bloom@always
+33 ~ a patch of green leaves deep inside the dead third, seen from a long way off because nothing else there has a colour ~ water ~ green leaves ~ the green: it has its own sheet ~ ~ ~
+34 ~ a line of pale lights at knee height ~ none ~ still air ~ none: the Moot has not agreed what to do about them ~ the file of lights@10@look after dark ~ ~ a teal-gut file, which clears a hollow in three nights and seeds two more@night

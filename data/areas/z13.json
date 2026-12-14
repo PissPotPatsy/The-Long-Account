@@ -1,0 +1,871 @@
+{
+ "zone": "z13",
+ "name": "Z13 · The Weald",
+ "sheets": [
+  {
+   "id": "z13-1",
+   "zone": "z13",
+   "n": 1,
+   "name": "The Weald Steps: from the Marrow Passes (Z12)",
+   "kind": "Threshold",
+   "cell": [
+    10,
+    760
+   ],
+   "light": "where the pass road comes down under the first dead trees",
+   "sound": "none",
+   "smell": "dry wood",
+   "use": [
+    "the threshold: the Weald Steps, from the Marrow Passes"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-2",
+   "zone": "z13",
+   "n": 2,
+   "name": "The Standing Dead",
+   "kind": "Atlas place",
+   "cell": [
+    160,
+    760
+   ],
+   "light": "grey barkless trunks with nothing growing under them",
+   "sound": "none: footsteps carry a mile",
+   "smell": "dry wood",
+   "use": [
+    "the Standing Dead: dry fuel, the largest pile on the Round",
+    "see the sheet \"The Weald and the Moot-ground\""
+   ],
+   "finds": [
+    {
+     "what": "dry fuel",
+     "dc": 10,
+     "how": "pick it up"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the dead-edge wolf",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z13-3",
+   "zone": "z13",
+   "n": 3,
+   "name": "The dead-edge wolf, following",
+   "kind": "Hunting ground",
+   "cell": [
+    300,
+    740
+   ],
+   "light": "the track through the dead trees",
+   "sound": "none",
+   "smell": "dry wood",
+   "use": [
+    "none: keep the sick in the middle and the pace steady"
+   ],
+   "finds": [
+    {
+     "what": "the wolf, following",
+     "dc": 12,
+     "how": "look back along the track"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a dead-edge wolf, which follows a coughing traveller for days and waits",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z13-4",
+   "zone": "z13",
+   "n": 4,
+   "name": "The Deer Yards",
+   "kind": "Atlas place",
+   "cell": [
+    330,
+    900
+   ],
+   "light": "hollows where whole herds died together",
+   "sound": "none",
+   "smell": "still air",
+   "use": [
+    "none: they still bloom",
+    "see the sheet \"The Weald and the Moot-ground\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "bloom",
+     "when": "always"
+    },
+    {
+     "what": "a teal-gut file",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "z13-5",
+   "zone": "z13",
+   "n": 5,
+   "name": "The hard line: grey, then green",
+   "kind": "Wayside",
+   "cell": [
+    440,
+    760
+   ],
+   "light": "the edge of the dead wood: grey, then green",
+   "sound": "wind in leaves",
+   "smell": "leaf-mould",
+   "use": [
+    "the hard line: from here on the trees are alive"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-6",
+   "zone": "z13",
+   "n": 6,
+   "name": "The Swathe",
+   "kind": "Atlas place",
+   "cell": [
+    560,
+    760
+   ],
+   "light": "a firebreak cut along the dead edge",
+   "sound": "axes, in the season",
+   "smell": "cut wood",
+   "use": [
+    "the Swathe: a year's work, every year",
+    "see the sheet \"The Weald and the Moot-ground\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-7",
+   "zone": "z13",
+   "n": 7,
+   "name": "A steading burned out",
+   "kind": "Wayside",
+   "cell": [
+    640,
+    610
+   ],
+   "light": "a burned longhouse in a clearing",
+   "sound": "wind in leaves",
+   "smell": "char",
+   "use": [
+    "none: skip the Swathe and the neighbours burn you out"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-8",
+   "zone": "z13",
+   "n": 8,
+   "name": "A steading",
+   "kind": "Atlas place",
+   "cell": [
+    700,
+    730
+   ],
+   "light": "a palisade round a longhouse, kilns and clamps",
+   "sound": "a steading's noise",
+   "smell": "pitch, charcoal smoke",
+   "use": [
+    "the steading",
+    "see the sheet \"The Weald and the Moot-ground\""
+   ],
+   "finds": [
+    {
+     "what": "timber, pitch and charcoal",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "the name-post in the yard, its faces covered in names, oldest at the bottom",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [
+    {
+     "who": "steaders",
+     "where": "the steading",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z13-9",
+   "zone": "z13",
+   "n": 9,
+   "name": "A name-post at a clearing's edge",
+   "kind": "Wayside",
+   "cell": [
+    840,
+    700
+   ],
+   "light": "a carved oak trunk at a clearing's edge, names on every face",
+   "sound": "wind in leaves",
+   "smell": "leaf-mould",
+   "use": [
+    "the name-post"
+   ],
+   "finds": [
+    {
+     "what": "the names, the oldest at the bottom",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-10",
+   "zone": "z13",
+   "n": 10,
+   "name": "Smoke from charcoal clamps",
+   "kind": "Wayside",
+   "cell": [
+    980,
+    740
+   ],
+   "light": "a clearing of smoking clamps",
+   "sound": "wind in leaves",
+   "smell": "charcoal smoke",
+   "use": [
+    "the clamps"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "charcoal-burners",
+     "where": "the clamps",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z13-11",
+   "zone": "z13",
+   "n": 11,
+   "name": "Pitch-boilers at their kilns",
+   "kind": "Wayside",
+   "cell": [
+    1100,
+    790
+   ],
+   "light": "kilns beside the track",
+   "sound": "wind in leaves",
+   "smell": "pitch",
+   "use": [
+    "the kilns: Weald pitch went west over the passes in barrels"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "pitch-boilers",
+     "where": "the kilns",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z13-12",
+   "zone": "z13",
+   "n": 12,
+   "name": "The Moot-ground",
+   "kind": "Atlas place",
+   "cell": [
+    1220,
+    730
+   ],
+   "light": "a clearing crowded with carved posts",
+   "sound": "voices, when the Moot meets",
+   "smell": "leaf-mould",
+   "use": [
+    "the Moot-ground",
+    "see the sheet \"The Weald and the Moot-ground\""
+   ],
+   "finds": [
+    {
+     "what": "a copy of every steading's post",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "news of the Grass",
+     "dc": 12,
+     "how": "ask at the Moot"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-13",
+   "zone": "z13",
+   "n": 13,
+   "name": "Steaders watching the west",
+   "kind": "Wayside",
+   "cell": [
+    1330,
+    740
+   ],
+   "light": "a steading's lookout",
+   "sound": "wind in leaves",
+   "smell": "leaf-mould",
+   "use": [
+    "the lookout: the Weald watches the west for a fire that has not come"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "steaders, watching the west",
+     "where": "the lookout",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z13-14",
+   "zone": "z13",
+   "n": 14,
+   "name": "The edge posts",
+   "kind": "Atlas place",
+   "cell": [
+    1440,
+    760
+   ],
+   "light": "posts on the far eastern side",
+   "sound": "wind in grass",
+   "smell": "grass",
+   "use": [
+    "the edge posts: trade with the Grass",
+    "see the sheet \"The Weald and the Moot-ground\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-15",
+   "zone": "z13",
+   "n": 15,
+   "name": "The Grass beyond: off this plan",
+   "kind": "Threshold",
+   "cell": [
+    1526,
+    760
+   ],
+   "light": "where the trees end",
+   "sound": "wind in grass",
+   "smell": "grass",
+   "use": [
+    "the threshold: the Grass lies beyond, and is not drawn"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-16",
+   "zone": "z13",
+   "n": 16,
+   "name": "A name-post at a clearing's edge",
+   "kind": "Wayside",
+   "cell": [
+    730,
+    955
+   ],
+   "light": "a carved oak trunk covered in names",
+   "sound": "wind in leaves",
+   "smell": "leaf-mould",
+   "use": [
+    "the name-post"
+   ],
+   "finds": [
+    {
+     "what": "the names, the oldest at the bottom",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-17",
+   "zone": "z13",
+   "n": 17,
+   "name": "A charcoal clamp, cold",
+   "kind": "Wayside",
+   "cell": [
+    760,
+    1185
+   ],
+   "light": "a turf-covered clamp, cold",
+   "sound": "wind in leaves",
+   "smell": "old charcoal",
+   "use": [
+    "the clamp: it burned out and was never opened"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-18",
+   "zone": "z13",
+   "n": 18,
+   "name": "The Old Moot",
+   "kind": "Place",
+   "cell": [
+    790,
+    1410
+   ],
+   "light": "a ring of great carved posts in young birch wood, mossed to the top, with saplings growing between them",
+   "sound": "wind in leaves",
+   "smell": "moss",
+   "use": [
+    "the ring: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-19",
+   "zone": "z13",
+   "n": 19,
+   "name": "The hard line seen along its length",
+   "kind": "Wayside",
+   "cell": [
+    145,
+    545
+   ],
+   "light": "a rise from which the forest shows grey on one side and green on the other, the edge as straight as a cut",
+   "sound": "wind",
+   "smell": "dry wood",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-20",
+   "zone": "z13",
+   "n": 20,
+   "name": "A dead traveller, the wolf's work",
+   "kind": "Wayside",
+   "cell": [
+    125,
+    325
+   ],
+   "light": "a traveller lying at the side of a track",
+   "sound": "none",
+   "smell": "dry wood",
+   "use": [
+    "none: the wolf's work"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a dead-edge wolf",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z13-21",
+   "zone": "z13",
+   "n": 21,
+   "name": "The Unclaimed Post",
+   "kind": "Place",
+   "cell": [
+    110,
+    110
+   ],
+   "light": "a fallen-in log hall among barkless dead trees, with a carved post standing straight in front of it",
+   "sound": "none",
+   "smell": "dry wood",
+   "use": [
+    "the post: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-22",
+   "zone": "z13",
+   "n": 22,
+   "name": "A pitch-boiler's sledge",
+   "kind": "Wayside",
+   "cell": [
+    1355,
+    530
+   ],
+   "light": "a sledge of sealed pitch barrels left on a track",
+   "sound": "wind in leaves",
+   "smell": "pitch",
+   "use": [
+    "the barrels"
+   ],
+   "finds": [
+    {
+     "what": "that the traces were chewed",
+     "dc": 10,
+     "how": "look at the traces"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-23",
+   "zone": "z13",
+   "n": 23,
+   "name": "A blazed tree with a steading's mark",
+   "kind": "Wayside",
+   "cell": [
+    1385,
+    320
+   ],
+   "light": "an oak blazed at head height",
+   "sound": "wind in leaves",
+   "smell": "leaf-mould",
+   "use": [
+    "the blaze"
+   ],
+   "finds": [
+    {
+     "what": "a steading's sign, cut in the blaze",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-24",
+   "zone": "z13",
+   "n": 24,
+   "name": "The Trade Stone",
+   "kind": "Place",
+   "cell": [
+    1410,
+    110
+   ],
+   "light": "a flat stone on a mound where the trees stop and the grass begins, with a ring of plain posts round it",
+   "sound": "wind in grass",
+   "smell": "grass",
+   "use": [
+    "the stone: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Edwin Hearne, a pitch-boiler who trades here, about fifty",
+     "where": "the Trade Stone",
+     "when": "trade days"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z13-25",
+   "zone": "z13",
+   "n": 25,
+   "name": "A cairn of cut logs with a cache",
+   "kind": "Wayside",
+   "cell": [
+    995,
+    1405
+   ],
+   "light": "cordwood stacked square",
+   "sound": "wind in leaves",
+   "smell": "cut wood",
+   "use": [
+    "the cache in the stack"
+   ],
+   "finds": [
+    {
+     "what": "an axe-head in grease",
+     "dc": 12,
+     "how": "inside the stack"
+    },
+    {
+     "what": "a bag of salt",
+     "dc": 12,
+     "how": "inside the stack"
+    },
+    {
+     "what": "fire-fungus",
+     "dc": 12,
+     "how": "inside the stack"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-26",
+   "zone": "z13",
+   "n": 26,
+   "name": "The Standing Dead seen from inside",
+   "kind": "Wayside",
+   "cell": [
+    1205,
+    1395
+   ],
+   "light": "grey barkless trunks in every direction and nothing under them",
+   "sound": "none: footsteps carry a mile",
+   "smell": "dry wood",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the dead-edge wolf",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z13-27",
+   "zone": "z13",
+   "n": 27,
+   "name": "The Hollow Oak",
+   "kind": "Place",
+   "cell": [
+    1410,
+    1390
+   ],
+   "light": "an oak the width of a house in the deep south-east of the wood, with an opening in its trunk like a door",
+   "sound": "wind in leaves",
+   "smell": "leaf-mould",
+   "use": [
+    "the oak: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Wynflaed Hurst, who cuts the names, about seventy",
+     "where": "the Hollow Oak",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z13-28",
+   "zone": "z13",
+   "n": 28,
+   "name": "A fallen name-post",
+   "kind": "Wayside",
+   "cell": [
+    220,
+    1155
+   ],
+   "light": "a post lying in the leaf-mould, its names face down",
+   "sound": "wind in leaves",
+   "smell": "leaf-mould",
+   "use": [
+    "the post"
+   ],
+   "finds": [
+    {
+     "what": "the names",
+     "dc": 12,
+     "how": "turn the post"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-29",
+   "zone": "z13",
+   "n": 29,
+   "name": "The Fire-Break",
+   "kind": "Place",
+   "cell": [
+    110,
+    1410
+   ],
+   "light": "a straight bare avenue of stumps cut through the dead forest as far as can be seen each way",
+   "sound": "none",
+   "smell": "dry wood",
+   "use": [
+    "the avenue: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-30",
+   "zone": "z13",
+   "n": 30,
+   "name": "A steaders' watch-seat in a tree",
+   "kind": "Wayside",
+   "cell": [
+    745,
+    360
+   ],
+   "light": "a plank seat high in a pine, facing west",
+   "sound": "wind in leaves",
+   "smell": "pine",
+   "use": [
+    "the watch-seat"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-31",
+   "zone": "z13",
+   "n": 31,
+   "name": "The Cut Name",
+   "kind": "Place",
+   "cell": [
+    850,
+    110
+   ],
+   "light": "a small sound hut hidden in a hollow, with smoke some days, and no post before its door",
+   "sound": "wind in leaves",
+   "smell": "smoke",
+   "use": [
+    "the hut: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that there is no post before the door",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "one person, who stays unnamed",
+     "where": "the hut",
+     "when": "some days"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z13-32",
+   "zone": "z13",
+   "n": 32,
+   "name": "A deer skull on a branch",
+   "kind": "Wayside",
+   "cell": [
+    290,
+    180
+   ],
+   "light": "a stag's skull hung at a track fork",
+   "sound": "wind in leaves",
+   "smell": "leaf-mould",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "teal specks in the eye sockets: bloom, from the Deer Yards",
+     "dc": 10,
+     "how": "look closely"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "bloom",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z13-33",
+   "zone": "z13",
+   "n": 33,
+   "name": "The Green Tongue",
+   "kind": "Place",
+   "cell": [
+    470,
+    250
+   ],
+   "light": "a patch of green leaves deep inside the dead third, seen from a long way off because nothing else there has a colour",
+   "sound": "water",
+   "smell": "green leaves",
+   "use": [
+    "the green: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z13-34",
+   "zone": "z13",
+   "n": 34,
+   "name": "A teal-gut file in the Deer Yards",
+   "kind": "Hunting ground",
+   "cell": [
+    370,
+    940
+   ],
+   "light": "a line of pale lights at knee height",
+   "sound": "none",
+   "smell": "still air",
+   "use": [
+    "none: the Moot has not agreed what to do about them"
+   ],
+   "finds": [
+    {
+     "what": "the file of lights",
+     "dc": 10,
+     "how": "look after dark"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a teal-gut file, which clears a hollow in three nights and seeds two more",
+     "when": "night"
+    }
+   ]
+  }
+ ]
+}

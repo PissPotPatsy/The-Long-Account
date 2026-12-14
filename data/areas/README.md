@@ -110,6 +110,11 @@ planking; a cave stacked with wrecks to its roof. Wind and the sea. Salt, wet ti
 the way, held without a sound; cairns marking the trail round; from the Saddle, Orlen below one side and the Weald
 below the other. Wind, and stones coming down a face with no wind. Cold stone, rust, pitch from the sealed barrels.
 
+**Z13, the Weald.** A dead third of grey barkless trunks with nothing under them, where footsteps carry a mile;
+then a hard line, and living forest: clearings, palisaded steadings, carved name-posts, smoking clamps and kilns;
+at the far side, posts and grass. Silence in the dead wood, wind in leaves beyond it. Dry wood; pitch and charcoal
+smoke; leaf-mould.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
@@ -138,3 +143,4 @@ below the other. Wind, and stones coming down a face with no wind. Cold stone, r
 | Z8n The Sunk Stair | 5 of 5 | its two rooms are in `z8m-rooms.json`; where the ledges go is not written |
 | Z9 | 36 of 36 | 27 of 27, in 7 plans: `z9-rooms.json` (7 point to the zone sheet). What the coves do not show stays unshown |
 | Z12 | 39 of 39 | 25 of 25, in 8 plans: `z12-rooms.json` (4 point to the zone sheet) |
+| Z13 | 34 of 34 | 27 of 27, in 8 plans: `z13-rooms.json` (4 point to the zone sheet). The Grass is not drawn; what is left on the Trade Stone's far side is not drawn |
