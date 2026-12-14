@@ -2231,7 +2231,8 @@
    "sound": "the bell, if the wind moves it; false-bells answer in twos",
    "smell": "wet lead",
    "use": [
-    "the bell: it can be rung, in threes, and will carry over the reeds"
+    "the bell: a plain Watch bell, not a carrying bell",
+    "it can be rung, in threes, and cracked as it is gives two notes at once"
    ],
    "finds": [
     {
