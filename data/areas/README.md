@@ -102,6 +102,10 @@ close, strangely painted hulls, booths and red brick; a market's noise. A Skerry
 pots over fire, a beacon on the height; oil smoke that carries a mile. The Sunk Stair: bare rock white with birds,
 a cave mouth at the lowest spring tides, ledges going down into green water.
 
+**Z9, the Wrack Shore and Gull's Throat.** Cliffs two hundred feet above the sea, streaked white with birds and
+grey with ash; iron fire-baskets on the headlands, a line of red points at night; stone huts roofed with hull
+planking; a cave stacked with wrecks to its roof. Wind and the sea. Salt, wet timber, lamp oil.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
@@ -128,3 +132,4 @@ a cave mouth at the lowest spring tides, ledges going down into green water.
 | Z8l Seaverne | 9 of 9 | 5 of 5, in 1 plan (2 point to the zone sheet) |
 | Z8m A Skerry and its try-works | 7 of 7 | 5 of 5, in 1 plan, `skerries`, shared with Z8n (2 point to the zone sheet) |
 | Z8n The Sunk Stair | 5 of 5 | its two rooms are in `z8m-rooms.json`; where the ledges go is not written |
+| Z9 | 36 of 36 | 27 of 27, in 7 plans: `z9-rooms.json` (7 point to the zone sheet). What the coves do not show stays unshown |

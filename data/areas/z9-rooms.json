@@ -1,0 +1,737 @@
+{
+ "zone": "z9",
+ "plans": [
+  {
+   "id": "wreckers-cove",
+   "name": "A wreckers' cove on the Wrack Shore",
+   "rooms": 6
+  },
+  {
+   "id": "gulls-throat",
+   "name": "Gull’s Throat",
+   "rooms": 6
+  },
+  {
+   "id": "site-z9-24",
+   "name": "The Wardens' Station",
+   "rooms": 3
+  },
+  {
+   "id": "site-z9-27",
+   "name": "The Borrowed Names",
+   "rooms": 3
+  },
+  {
+   "id": "site-z9-29",
+   "name": "The Cold Cradle",
+   "rooms": 3
+  },
+  {
+   "id": "site-z9-31",
+   "name": "The Fallen Cove",
+   "rooms": 3
+  },
+  {
+   "id": "site-z9-33",
+   "name": "The Oil Cache",
+   "rooms": 3
+  }
+ ],
+ "sheets": [
+  {
+   "id": "wreckers-cove-1",
+   "zone": "z9",
+   "name": "The cliff path",
+   "light": "a path down the cliff",
+   "sound": "the sea",
+   "smell": "salt",
+   "use": [
+    "the path",
+    "a rope, on the bad stretch",
+    "see the sheet \"A wreckers' cove on the Wrack Shore\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the cliffs",
+     "when": "always"
+    }
+   ],
+   "plan": "wreckers-cove",
+   "planName": "A wreckers' cove on the Wrack Shore",
+   "room": "1",
+   "same_as": "z9-7"
+  },
+  {
+   "id": "wreckers-cove-2",
+   "zone": "z9",
+   "name": "The headland fire-cradle",
+   "light": "an iron basket on a stone tower",
+   "sound": "wind",
+   "smell": "ash",
+   "use": [
+    "the fire-cradle: the oldest are slag-iron and hold a fire through the worst rain",
+    "see the sheet \"A wreckers' cove on the Wrack Shore\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "wreckers-cove",
+   "planName": "A wreckers' cove on the Wrack Shore",
+   "room": "2",
+   "same_as": "z9-6"
+  },
+  {
+   "id": "wreckers-cove-3",
+   "zone": "z9",
+   "name": "The wreck yard",
+   "light": "timber and salvage sorted in heaps",
+   "sound": "the sea",
+   "smell": "wet timber",
+   "use": [
+    "the wreck yard",
+    "see the sheet \"A wreckers' cove on the Wrack Shore\""
+   ],
+   "finds": [
+    {
+     "what": "wreck salvage: what burns and what sells",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "a slag-iron fitting off a lost ship, sometimes",
+     "dc": 15,
+     "how": "search the heaps"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "wreckers-cove",
+   "planName": "A wreckers' cove on the Wrack Shore",
+   "room": "3",
+   "same_as": "z9-9"
+  },
+  {
+   "id": "wreckers-cove-4",
+   "plan": "wreckers-cove",
+   "planName": "A wreckers' cove on the Wrack Shore",
+   "room": "4",
+   "name": "The huts",
+   "zone": "z9",
+   "light": "stone huts roofed with hull planking",
+   "sound": "as the zone",
+   "smell": "lamp oil, smoke",
+   "use": [
+    "the huts: wind-knots hang in every one"
+   ],
+   "finds": [
+    {
+     "what": "wind-knots",
+     "dc": 12,
+     "how": "ask in a hut"
+    },
+    {
+     "what": "lamp oil",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [
+    {
+     "who": "a few dozen wreckers",
+     "where": "the huts",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "wreckers-cove-5",
+   "plan": "wreckers-cove",
+   "planName": "A wreckers' cove on the Wrack Shore",
+   "room": "5",
+   "name": "The bond shed",
+   "zone": "z9",
+   "light": "a shed on the beach",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the bond shed: passage to the Skerries, at the price of a bond"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Skerry boat-masters, sitting with their ledgers",
+     "where": "the bond shed",
+     "when": "each thaw"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "wreckers-cove-6",
+   "zone": "z9",
+   "name": "The sea caves",
+   "light": "sea caves behind the cove",
+   "sound": "the sea",
+   "smell": "weed",
+   "use": [
+    "none: what the village does not show",
+    "see the sheet \"A wreckers' cove on the Wrack Shore\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "wreckers-cove",
+   "planName": "A wreckers' cove on the Wrack Shore",
+   "room": "6",
+   "same_as": "z9-11"
+  },
+  {
+   "id": "gulls-throat-1",
+   "zone": "z9",
+   "name": "The cliff path",
+   "light": "a path a boot wide down a two-hundred-foot cliff",
+   "sound": "the sea",
+   "smell": "tar",
+   "use": [
+    "the path",
+    "a rope handrail, tarred",
+    "see the sheet \"Gull's Throat\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the cliffs",
+     "when": "always"
+    }
+   ],
+   "plan": "gulls-throat",
+   "planName": "Gull’s Throat",
+   "room": "1",
+   "same_as": "z9-16"
+  },
+  {
+   "id": "gulls-throat-2",
+   "plan": "gulls-throat",
+   "planName": "Gull’s Throat",
+   "room": "2",
+   "name": "The Varrow huts",
+   "zone": "z9",
+   "light": "three huts under one long roof of hull planking, a wind-knot hung on each door",
+   "sound": "as the zone",
+   "smell": "lamp oil, smoke",
+   "use": [
+    "Ide Varrow's hut: a galley stove, a table made from a hatch cover, the family's tide book",
+    "the grandsons' hut: bunks from four different ships",
+    "the sale hut: what the Varrows show"
+   ],
+   "finds": [
+    {
+     "what": "wreck salvage of every kind: rope, canvas, chain, lamp oil, a ship's bell, a box of Sable Shore silver marks",
+     "dc": 10,
+     "how": "in the sale hut"
+    },
+    {
+     "what": "the family's tide book",
+     "dc": 15,
+     "how": "ask Ide Varrow"
+    }
+   ],
+   "who": [
+    {
+     "who": "Ide Varrow, the family's matriarch, about seventy, who will sell anything but the galley",
+     "where": "her hut",
+     "when": "not written"
+    },
+    {
+     "who": "her grandsons, who would sell the galley",
+     "where": "the grandsons' hut",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "gulls-throat-3",
+   "zone": "z9",
+   "name": "The tide-mouth",
+   "light": "an arch awash, then for an hour a strip of weed and sand",
+   "sound": "the tide",
+   "smell": "weed",
+   "use": [
+    "the tide-mouth: passable at low water",
+    "see the sheet \"Gull's Throat\""
+   ],
+   "finds": [
+    {
+     "what": "the tide-post, notched",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the tide in the cave",
+     "when": "always"
+    }
+   ],
+   "plan": "gulls-throat",
+   "planName": "Gull’s Throat",
+   "room": "3",
+   "same_as": "z9-18"
+  },
+  {
+   "id": "gulls-throat-4",
+   "plan": "gulls-throat",
+   "planName": "Gull’s Throat",
+   "room": "4",
+   "name": "The stack",
+   "zone": "z9",
+   "light": "dark: hull on hull, to the roof",
+   "sound": "the sea in the cave",
+   "smell": "wet timber",
+   "use": [
+    "the stack: climbed by rope and plank",
+    "the Varrows have salvaged it for four generations"
+   ],
+   "finds": [
+    {
+     "what": "everything that ever went into the cave",
+     "dc": 12,
+     "how": "climb and search"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hull-seals, hauled out on the stacked wrecks",
+     "when": "low water"
+    }
+   ]
+  },
+  {
+   "id": "gulls-throat-5",
+   "plan": "gulls-throat",
+   "planName": "Gull’s Throat",
+   "room": "5",
+   "name": "The Royal Tern",
+   "zone": "z9",
+   "light": "dark: a carved stern, a hand above the water at the lowest tide",
+   "sound": "the sea in the cave",
+   "smell": "weed",
+   "use": [
+    "the Royal Tern, near the stack's bottom"
+   ],
+   "finds": [
+    {
+     "what": "her slag-iron galley stove, the most valuable thing on the Wrack Shore, as everybody knows",
+     "dc": 15,
+     "how": "reach it, and lift it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the tide in the cave",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "gulls-throat-6",
+   "zone": "z9",
+   "name": "The roof gallery",
+   "light": "a ledge under the cave roof, reached by one ladder",
+   "sound": "the sea in the cave",
+   "smell": "wet timber",
+   "use": [
+    "none: what the Varrows do not show",
+    "see the sheet \"Gull's Throat\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [],
+   "plan": "gulls-throat",
+   "planName": "Gull’s Throat",
+   "room": "6",
+   "same_as": "z9-20"
+  },
+  {
+   "id": "site-z9-24-1",
+   "plan": "site-z9-24",
+   "planName": "The Wardens' Station",
+   "room": "1",
+   "name": "The mast-step",
+   "zone": "z9",
+   "light": "a stone socket a hand wide, with iron stays set round it",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the mast-step"
+   ],
+   "finds": [
+    {
+     "what": "a signal lantern's frame, its glass gone",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z9-24-2",
+   "plan": "site-z9-24",
+   "planName": "The Wardens' Station",
+   "room": "2",
+   "name": "The watch room",
+   "zone": "z9",
+   "light": "a room with a hearth, bunks for four, and a wall limewashed and painted with a table",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the hearth",
+    "the bunks"
+   ],
+   "finds": [
+    {
+     "what": "the fire roster: every headland by name, and beside each a mark for LIT or DARK",
+     "dc": 10,
+     "how": "read the wall"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z9-24-3",
+   "plan": "site-z9-24",
+   "planName": "The Wardens' Station",
+   "room": "3",
+   "name": "The torn line",
+   "zone": "z9",
+   "light": "a strip of the painted plaster cut away with a knife, the width of one line",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the wall"
+   ],
+   "finds": [
+    {
+     "what": "that the line cut out is one cove's",
+     "dc": 12,
+     "how": "count the headlands against the roster",
+     "note": "both neighbouring coves say it was the other's"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z9-27-1",
+   "plan": "site-z9-27",
+   "planName": "The Borrowed Names",
+   "room": "1",
+   "name": "The rib gate",
+   "zone": "z9",
+   "light": "two whale ribs set as an arch",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the rib gate"
+   ],
+   "finds": [
+    {
+     "what": "a pot of lamp-black and a brush, on a hook",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "Goody Tace Trew, who paints the planks",
+     "where": "the Borrowed Names",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z9-27-2",
+   "plan": "site-z9-27",
+   "planName": "The Borrowed Names",
+   "room": "2",
+   "name": "The planks",
+   "zone": "z9",
+   "light": "sixty or more planks in rows, each with a name",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the planks"
+   ],
+   "finds": [
+    {
+     "what": "that the names repeat: there are nine in all, the names of the cove's own first dead, used in turn",
+     "dc": 12,
+     "how": "read the rows"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z9-27-3",
+   "plan": "site-z9-27",
+   "planName": "The Borrowed Names",
+   "room": "3",
+   "name": "The newest plank",
+   "zone": "z9",
+   "light": "one plank, fresh, its paint still sharp",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the newest plank"
+   ],
+   "finds": [
+    {
+     "what": "a tenth name, one never used before",
+     "dc": 12,
+     "how": "read it against the nine",
+     "note": "the woman who paints them will not say where she had it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z9-29-1",
+   "plan": "site-z9-29",
+   "planName": "The Cold Cradle",
+   "room": "1",
+   "name": "The ridge",
+   "zone": "z9",
+   "light": "a ridge a stride wide with a drop on both sides, and a rope's rotted stumps",
+   "sound": "wind; the sea",
+   "smell": "as the zone",
+   "use": [
+    "the ridge: the only way out"
+   ],
+   "finds": [
+    {
+     "what": "iron pins for a hand-line, every one loose",
+     "dc": 10,
+     "how": "try them"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the cliffs",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z9-29-2",
+   "plan": "site-z9-29",
+   "planName": "The Cold Cradle",
+   "room": "2",
+   "name": "The tower",
+   "zone": "z9",
+   "light": "a round stub of mortared stone, with rungs",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the rungs",
+    "the fuel store in its foot"
+   ],
+   "finds": [
+    {
+     "what": "wreck timber, cut and stacked, dry",
+     "dc": 10,
+     "how": "look in the foot"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z9-29-3",
+   "plan": "site-z9-29",
+   "planName": "The Cold Cradle",
+   "room": "3",
+   "name": "The cradle",
+   "zone": "z9",
+   "light": "a basket of black iron a stride across",
+   "sound": "as the zone",
+   "smell": "ash",
+   "use": [
+    "the cradle"
+   ],
+   "finds": [
+    {
+     "what": "that it is warm, and the ash in it is days old",
+     "dc": 10,
+     "how": "put a hand to it",
+     "note": "no cove claims to tend it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z9-31-1",
+   "plan": "site-z9-31",
+   "planName": "The Fallen Cove",
+   "room": "1",
+   "name": "The midden",
+   "zone": "z9",
+   "light": "a heap of wreck timber, sorted and never burned",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the midden"
+   ],
+   "finds": [
+    {
+     "what": "copper nails, by the handful",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a ship's bell with no clapper",
+     "dc": 12,
+     "how": "search the heap"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z9-31-2",
+   "plan": "site-z9-31",
+   "planName": "The Fallen Cove",
+   "room": "2",
+   "name": "The whole huts",
+   "zone": "z9",
+   "light": "three huts with their doors shut",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the huts",
+    "the wind-knots still hanging inside"
+   ],
+   "finds": [
+    {
+     "what": "that the wind-knots are untied in two huts, and in the third one knot is still tied",
+     "dc": 12,
+     "how": "open the doors"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z9-31-3",
+   "plan": "site-z9-31",
+   "planName": "The Fallen Cove",
+   "room": "3",
+   "name": "The halved huts",
+   "zone": "z9",
+   "light": "four huts open to the air on the seaward side, their floors ending at the drop",
+   "sound": "wind; the sea",
+   "smell": "as the zone",
+   "use": [
+    "none: the floors end at the drop"
+   ],
+   "finds": [
+    {
+     "what": "a table standing half over the edge, with a lamp on it, which nobody has gone to fetch",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the cliffs",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z9-33-1",
+   "plan": "site-z9-33",
+   "planName": "The Oil Cache",
+   "room": "1",
+   "name": "The hollow",
+   "zone": "z9",
+   "light": "a fold in the moor, out of sight of the cliff path",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the hollow"
+   ],
+   "finds": [
+    {
+     "what": "sledge tracks, old",
+     "dc": 12,
+     "how": "look at the turf"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z9-33-2",
+   "plan": "site-z9-33",
+   "planName": "The Oil Cache",
+   "room": "2",
+   "name": "The mound",
+   "zone": "z9",
+   "light": "a turf hump over a slab with an iron ring",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the slab",
+    "the ring"
+   ],
+   "finds": [
+    {
+     "what": "forty sealed jars of lamp oil, packed in straw",
+     "dc": 12,
+     "how": "lift the slab"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z9-33-3",
+   "plan": "site-z9-33",
+   "planName": "The Oil Cache",
+   "room": "3",
+   "name": "The post",
+   "zone": "z9",
+   "light": "a post with a wind-knot tied to it, out in the weather",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the post"
+   ],
+   "finds": [
+    {
+     "what": "that the knot is still tied: whoever hid the oil paid for one breath of wind and left it here, unspent",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}
