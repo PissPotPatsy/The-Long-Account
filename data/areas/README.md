@@ -77,6 +77,11 @@ dead-carts at dawn. Lime everywhere; pitch and sawn oak at Pennick; bread at Wen
 presses; a royal city on its hill above the river with the palace at the top; cloth halls and guarded granaries
 along the water. The river, wind on the terraces, a crowd at a granary gate. Rye where there was must.
 
+**Z8c, Sephar and the Garden of Hours.** A brown river a mile wide between two green strips, and sand beyond;
+whitewashed mud-brick under a red sun; stepped temples with smoked-glass sighting-houses on their roofs and bronze
+sun-discs on posts; canals lying low, locks dry, mud cracked. Still at noon, with the people indoors. Canal mud,
+stinking where the flood has failed; dust.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
@@ -91,3 +96,4 @@ along the water. The river, wind on the terraces, a crowd at a granary gate. Rye
 | Z6 | 50 of 50 | 44 of 44, in 10 plans: `z6-rooms.json` (12 point to the zone sheet). The typical grange-hold plan is here, because Z6's sheet points to it |
 | Z8a | 43 of 43 | 40 of 40, in 10 plans: `z8a-rooms.json` (9 point to the zone sheet). The Bloom Quarter is not entered |
 | Z8b | 33 of 33 | 34 of 34, in 10 plans: `z8b-rooms.json` (4 point to the zone sheet). The treasury vaults are not seen |
+| Z8c | 37 of 37 | 31 of 31, in 10 plans: `z8c-rooms.json` (3 point to the zone sheet). The oldest temple's walled passage is not opened |

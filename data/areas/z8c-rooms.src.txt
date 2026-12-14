@@ -1,0 +1,34 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# plan room = z8c-N   means: the same place as that one on the zone sheet
+# An empty sound or smell means "as the zone".
+sephar 1 ~ a walled garden of sundials and shadow-courts, at the Throne's seat ~ ~ ~ the Guest's room: his chair; the south room, behind it ~ ~ the Guest, who lives here as surety for the Debt of Light@the Garden of Hours@always ~
+sephar 2 = z8c-12
+sephar 3 ~ dark: a crypt where the temple's brick meets grey fitted stone ~ none ~ ~ none: the crypt goes to its walled passage and no further ~ the join, where brick meets grey fitted stone@10@look ~ ~
+sephar 4 ~ dark: a walled-up passage with a sun-disc pressed into the mortar ~ none ~ ~ none: walled by Sepharine masons, and not opened ~ the sun-disc pressed into the mortar@10@look ~ ~
+site-z8c-6 1 ~ a low canal, between Qesh and Marrah ~ ~ ~ none ~ ~ ~ ditch-monitors@dawn
+site-z8c-6 2 = z8c-6
+site-z8c-6 3 ~ a temple at each end ~ ~ ~ the two ends: Qesh at one, Marrah at the other ~ ~ ~
+site-z8c-11 1 = z8c-11
+site-z8c-11 2 ~ six mooring rings ~ ~ ~ the rings: one for each ship of the Embassy of Lamps, which sailed north in S.9 ~ ~ ~
+site-z8c-11 3 ~ a lamp-bracket beside each ring ~ ~ ~ the brackets: lamps are still lit on them on that day each year ~ ~ ~
+site-z8c-18 1 ~ one whitewashed room with a book-rest ~ ~ ~ the gauge-house; the book-rest ~ the flood book, in a hand that changes every generation@12@ask the gauge-keeper ~ Ibbet, gauge-keeper, about fifty@the Flood Stair@not written ~
+site-z8c-18 2 ~ ninety steps round four walls, each with its high-water line and year ~ ~ ~ the stair ~ that above a certain step the lines are near the top, and below it every line is lower than the one before@12@read the lines going down ~ ~
+site-z8c-18 3 ~ the lowest step, under a hand of water ~ ~ ~ the bottom step ~ a line cut on it for a year that has not come yet, lower than any@15@feel under the water; nobody admits to cutting it ~ ~
+site-z8c-21 1 ~ a slope of sand up to the second step ~ ~ ~ the dune ~ potsherds@10@look ~ ~
+site-z8c-21 2 ~ three steps clear of the sand, a doorway on the third ~ ~ ~ the doorway ~ a chamber with its walls painted in columns of noon readings, year after year@10@go in ~ ~
+site-z8c-21 3 ~ the last wall, where the readings stop partway down ~ ~ ~ the last column ~ that they stop generations before the Dim@15@read the years; that in the final years written the figures were already falling@15@read the figures ~ ~
+site-z8c-24 1 ~ a gate of palm planks, sealed with a temple seal in clay ~ ~ ~ the gate: sealed ~ that the seal is whole@10@look ~ ~
+site-z8c-24 2 ~ a round pit a disc's width across, with the mould still in it ~ ~ ~ the pit ~ that the mould is for a disc larger than any on a roof@12@measure it by eye ~ ~
+site-z8c-24 3 ~ a disc twice a man's height, lying face down ~ ~ ~ the disc: its face cannot be seen without turning it; the foundrymen sealed the yard the day they cast it, and the temples have never sent for it ~ ~ ~
+site-z8c-27 1 ~ a paved road along the bank from the Embassy Quay ~ ~ ~ the road ~ offerings of oil, in sealed jars@10@look ~ ~
+site-z8c-27 2 ~ six slipways, their timbers greased as if a hull were due ~ ~ ~ the slips ~ a ship's name on a board at each@10@read the boards ~ ~
+site-z8c-27 3 ~ five lamps burning; the sixth post has a lamp that is trimmed, filled and never lit ~ ~ ~ the sixth lamp: the tender will not say why ~ that the sixth ship's board has been turned to face the wall@12@look behind the post ~ Halu, lamp-tender, about thirty@the Six Slips@not written ~
+site-z8c-29 1 ~ a pillar a man's height, with a pavement of nine slabs ~ ~ ~ the first pillar ~ noon lines scratched on the slabs, one for each season@10@look ~ ~
+site-z8c-29 2 ~ nine pillars, each taller than the last ~ ~ ~ the line: their noon shadows should touch the same scratched line on the same day, and they did ~ ~ ~ dune-threads, between the pillars@not written
+site-z8c-29 3 ~ on every pavement, a second set of lines beside the old, sharper ~ ~ ~ the newest scratches ~ that the shadows fall short of the old lines now@12@come at noon; that somebody has been marking by how much, each year since S.1@15@count the new lines ~ ~
+site-z8c-31 1 ~ a canal bed of cracked mud between brick banks ~ ~ ~ the canal bed ~ a barge pole@10@look; footprints, baked hard@12@look at the mud ~ ~
+site-z8c-31 2 ~ forty feet of hull, sound, its steering oar shipped ~ ~ ~ the barge ~ crates of smoked glass in sheets, packed in chaff@10@look in the hold ~ ~
+site-z8c-31 3 ~ one crate, marked for Marrah with Qesh's seal over it ~ ~ ~ the last crate ~ glass smoked far darker than the rest@12@open the crate; that a reading taken through it would come out as the old registers say it should@15@know the registers; which temple ordered it is not said ~ ~
+site-z8c-33 1 ~ a parapet round the tank, with a gate at the stair ~ ~ ~ the gate; a rack of long hooked poles ~ ~ ~
+site-z8c-33 2 ~ green water with ledges at three heights ~ ~ green water ~ none ~ ~ ~ ditch-monitors on every ledge, the largest as long as a boat@always
+site-z8c-33 3 ~ a platform over the deep end, with a ring set in it ~ ~ green water ~ the platform; the ring ~ that the ring is worn bright on one side, as by a rope let down often: the temple fed them@12@look at the ring; why a house of the Day keeps beasts of the ditch is not explained ~ ~ ditch-monitors@always

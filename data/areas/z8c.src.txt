@@ -1,0 +1,38 @@
+# num ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+1 ~ where the sea meets the great river ~ the river ~ river mud ~ the threshold: the sea leg (S3) ends here ~ ~ ~
+2 ~ a landing at the river's mouth, a bronze sun-disc on its post ~ the river ~ river mud ~ the landing; the disc is the first sign of whose country this is ~ ~ temple servants@the landing@not written ~
+3 ~ a canal lying low ~ none ~ stinking mud ~ none: the flood has failed ~ ~ ~
+4 ~ the canal banks at first light ~ none ~ canal mud ~ the banks: move at dawn, before the sun warms them ~ ~ ~ ditch-monitors, slow until the sun warms them@day
+5 ~ a stepped temple with a smoked-glass sighting-house on its roof ~ none ~ dust ~ the temple at Qesh; its sighting-house ~ its register of noon light, measured through smoked glass on every clear day since S.1@12@ask a register-priest; that the register shows slow brightening since S.24@15@read the register ~ Yaresh, a register-priest of Qesh, about forty@the temple at Qesh@not written ~ temple law, for a northerner carrying cold light@always
+6 ~ an empty path beside a low canal ~ none ~ canal mud ~ the path: the canal bank between Qesh and Marrah; it has its own sheet ~ ~ ~ ditch-monitors@dawn
+7 ~ a stepped temple, like Qesh's ~ none ~ dust ~ the temple at Marrah; its sighting-house ~ its register of noon light, which shows no brightening@15@read the register ~ Oshet, a register-priest of Marrah, about sixty@the temple at Marrah@not written ~ temple law, for a northerner carrying cold light@always
+8 ~ a smoked-glass sighting-house on a temple roof ~ none ~ dust ~ the sighting-house: every temple roof has one ~ ~ a priest@the sighting-house@noon ~
+9 ~ a mud-brick house with a ditch-monitor lying in its doorway ~ none ~ canal mud ~ none ~ ~ ~ one ditch-monitor, which has lost its fear of the living@always
+10 ~ a walled garden of sundials and shadow-courts ~ none ~ dust ~ the Garden of Hours; see the sheet "Sephar's temples and the Garden of Hours" ~ ~ the Guest, who lives here as surety for the Debt of Light@the Garden of Hours@always ~
+11 ~ an empty quay, swept ~ the river ~ river mud ~ the quay: six mooring rings, each with a lamp-bracket; it has its own sheet ~ ~ ~
+12 ~ a sanctuary on a mound, under a bronze sun-disc ~ none ~ dust ~ the sanctuary; a smoked-glass sighting-house on its roof; see the sheet "Sephar's temples and the Garden of Hours" ~ ~ ~ temple law, for a northerner carrying cold light@always
+13 ~ a whitewashed mud-brick street at noon, under a red sun ~ none ~ dust ~ the street ~ ~ its people, indoors@the houses@noon ~
+14 ~ a sighting-house on another roof ~ none ~ dust ~ the sighting-house ~ ~ a priest@the sighting-house@not written ~
+15 ~ a canal lock standing dry, its mud cracked ~ none ~ dry mud ~ none ~ ~ ~
+16 ~ a brick lock with its gates open and its floor cracked mud ~ none ~ dry mud ~ none ~ ~ ~
+17 ~ a post with a small bronze disc nailed to it, facing noon ~ none ~ dust ~ the post ~ ~ ~
+18 ~ a square pit at the edge of the fields with a stair going down round its walls into shadow, and a little white house beside it ~ none ~ dust ~ the stair: it has its own sheet ~ ~ Ibbet, gauge-keeper of the Flood Stair, about fifty@the Flood Stair@not written ~
+19 ~ a smooth groove in a canal bank ~ none ~ canal mud ~ none: where a ditch-monitor goes in and out ~ the slide@12@look along the bank ~ ~ a ditch-monitor@not written
+20 ~ the brown river, a mile wide between its two green strips, and beyond them the sand ~ wind ~ dust ~ the view ~ ~ ~
+21 ~ the top of a stepped temple standing out of the dunes west of the river, with a square socket on its roof and no disc ~ wind ~ dust ~ the temple: it has its own sheet ~ ~ ~
+22 ~ a lifting wheel in a dry cut, its pots hanging over mud ~ none ~ dry mud ~ none ~ ~ ~
+23 ~ a carrier sitting under his frame in what shade there was ~ none ~ dust ~ none: he is dead ~ the smoked glass in his frame, which is whole@10@look ~ ~
+24 ~ a walled yard on the north-west bank, with a pit in the middle and a great bronze disc lying face down beside it ~ none ~ dust ~ the yard: it has its own sheet ~ ~ ~
+25 ~ a mud-brick wayside shrine ~ none ~ dust ~ the shrine ~ flood lines scratched on its wall year by year, each lower than the last@10@look ~ ~
+26 ~ a stack of sun-dried brick ~ none ~ dust ~ the cache in the stack ~ a water-skin@12@inside the stack; dates, gone hard@12@inside the stack; a strip of smoked glass@12@inside the stack ~ ~
+27 ~ six empty slipways in a row on the bank below the city, with a bronze lamp on a post at the head of each ~ the river ~ lamp oil ~ the slips: it has its own sheet ~ ~ Halu, lamp-tender of the Six Slips, about thirty@the Six Slips@not written ~
+28 ~ a stepped temple showing over the palms, its sighting-house on the roof ~ none ~ dust ~ the view ~ ~ ~
+29 ~ a line of rough red pillars in the sand west of Qesh, each throwing its shadow onto a strip of paving scratched with lines ~ wind ~ dust ~ the pillars: it has its own sheet ~ ~ ~ dune-threads, between the pillars@not written
+30 ~ a reed boat lying in a field, a long walk from any water ~ none ~ dry mud ~ none ~ ~ ~
+31 ~ a long barge sitting upright on cracked mud in a canal with no water in it, a day east of Marrah ~ none ~ dry mud ~ the barge: it has its own sheet ~ ~ ~
+32 ~ a standing brick slab, painted ~ none ~ dust ~ the stele ~ the Debt of Light's first line: the sun was robbed@10@read it ~ ~
+33 ~ a great brick tank sunk in the ground south of the oldest temple, with broad shapes lying still along its ledges ~ none ~ green water ~ the pit: it has its own sheet ~ ~ ~ ditch-monitors, on the ledges@always
+34 ~ a pool with no boats on it, and paths as wide as a cart from the water to the fields ~ none ~ river mud ~ none: go round ~ the paths from the water to the fields@12@look before coming close ~ ~ pool-holders, in the last deep pool@always
+35 ~ a lock with no ducks, and washing left on the steps ~ none ~ canal mud ~ the water-steps: draw water from the top step, with a pole ~ that there are no ducks, and the washing was left@12@look ~ ~ a canal-whisker, under the water-steps@always
+36 ~ a hooked track in the sand between the pillars ~ wind ~ dust ~ none: walk in the cool, and shake out your shoes ~ the hooked track@12@look at the sand ~ ~ dune-threads@not written
+37 ~ the Third Sluice; men sitting on the water-steps ~ none ~ canal mud ~ none: they sell the water by the hour; everything is for sale, including each other ~ that a canal-whisker lies under the water-steps where they sit to count@15@look at the water under the steps ~ the Low Water men, about ten to a gate, on four gates@the Third Sluice@not written; Dehem, who leads them@with the band@not written; Sorru, second in the Low Water men@with the band@not written ~ the Low Water men, who hold the gates of the low canals@not written
