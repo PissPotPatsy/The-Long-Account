@@ -110,12 +110,13 @@ to it; where both can be true at different times, both are kept and the time is 
   1,901 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. Approved (O32, 2026-12-14).
 - **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
   (`data/books/README.md`).
-- **Area books (B): 6 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
+- **Area books (B): 7 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
   20 road beats, 17 side quests. Z4: 18 people, 6 road beats, 31 side quests. Z4b: 18 people, 4 road beats (all
   thaw), 21 side quests. Z2 the Bell Road: 37 people, 14 road beats (9 winter: chapters 10 to 16, 22 and 23; 5
   thaw), 5 choices, 33 side quests, 10 shops, 18 lines, 4 cutscenes. Z1 the highland edge: 6 people, 9 road beats (2
   winter: chapters 23 and 25; 7 thaw: the game's own prologue on the ledge, from the lore), 18 side quests. Z7 the
-  Citadels: 12 people, 9 road beats (5 winter: chapters 24 and 26 to 29; 4 thaw), 4 choices, 23 side quests. Full counts in `data/books/README.md`. New, not
+  Citadels: 12 people, 9 road beats (5 winter: chapters 24 and 26 to 29; 4 thaw), 4 choices, 23 side quests. Z5 the Salt Trace and the Downs:
+  9 people, 5 road beats (1 winter: chapter 21, Pim at the White Trees; 4 thaw), 4 choices, 20 side quests. Full counts in `data/books/README.md`. New, not
   ruled on.
 - **Compared with the lore, 2026-12-14** (`docs/LORE-COMPARISON.md`; run again with `node tools/check_lore.js`):
   all 1,899 sheets and both books. Eleven corrections on the sheets, three in the books, two rows of the people
@@ -229,3 +230,6 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-14, thirty-first sitting: **the Z7 book, the Citadels.** The novel's last road (24, 26 to 29) checked
   line by line against the party sheet and the novel record; the thaw keeps the gate shut and goes nowhere below it.
   Next: the Z5 book, the Salt Trace and the Downs.
+- 2026-12-14, thirty-second sitting: **the Z5 book, the Salt Trace and the Downs.** Chapter 21 (Pim at the White
+  Trees) is here, the White Trees being a room of the Salt Trace's plan; the thaw runs south between toll-posts, with
+  the atlas's hooks (the name-stones, the fifth king, the levy rolls) as quests and choices. Next: the Z6 book, Wexhaven.
