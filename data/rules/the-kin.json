@@ -1,0 +1,36 @@
+{
+ "beat": "W13",
+ "title": "The Kin",
+ "place": "halwen-house-15 (the glasshouse range)",
+ "from": [
+  "data/books/z2.json road W13",
+  "lore/held-the-gate.md (13)",
+  "lore/CANON.md O42",
+  "data/areas/z2-rooms.json halwen-house-15",
+  "lore/gutter-kin.md"
+ ],
+ "rule": {
+  "tell_at_m": 10,
+  "read_within_m": 6,
+  "edge_local_x": 80.6,
+  "terms": "Goods down where we can see them. The way out stays clear. Nobody comes over the trench. Say it back. Twice.",
+  "charging_hand": "Kett",
+  "let_it_come": {
+   "advantage": true,
+   "attack": 5,
+   "damage": "2d8+3",
+   "kett_guard": 11
+  }
+ },
+ "saved": {
+  "spent": [
+   "Jude Marle",
+   "Rafe's welcome above the yard"
+  ],
+  "finds": [
+   "the Kin agree to go if all six go"
+  ]
+ },
+ "new": "Everything under rule is new.",
+ "page": "the-kin.md"
+}
