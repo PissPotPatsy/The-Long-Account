@@ -1,0 +1,2943 @@
+{
+ "zone": "z3",
+ "plans": [
+  {
+   "id": "watchhouse",
+   "name": "The Wayfarer's Watchhouse and its ground",
+   "rooms": 13
+  },
+  {
+   "id": "moss-hythe",
+   "name": "Moss Hythe",
+   "rooms": 5
+  },
+  {
+   "id": "bellwether-yard",
+   "name": "Bellwether Yard",
+   "rooms": 7
+  },
+  {
+   "id": "corpseway",
+   "name": "The Corpseway, Saint Ebbe's and Saint Leof's",
+   "rooms": 9
+  },
+  {
+   "id": "causeway",
+   "name": "The Old Causeway and the Causeway tower",
+   "rooms": 9
+  },
+  {
+   "id": "low-harrow",
+   "name": "Low Harrow and the dry ways",
+   "rooms": 14
+  },
+  {
+   "id": "drowned-lantern",
+   "name": "The Drowned Lantern",
+   "rooms": 7
+  },
+  {
+   "id": "brackenreach",
+   "name": "Brackenreach",
+   "rooms": 9
+  },
+  {
+   "id": "burning-bank",
+   "name": "The Burning Bank",
+   "rooms": 9
+  },
+  {
+   "id": "site-z3-58",
+   "name": "The Causeway Pit",
+   "rooms": 3
+  },
+  {
+   "id": "site-z3-60",
+   "name": "The Seed Clamp",
+   "rooms": 3
+  },
+  {
+   "id": "site-z3-62",
+   "name": "The Grievance Stones",
+   "rooms": 3
+  },
+  {
+   "id": "site-z3-64",
+   "name": "The Sunk Farm",
+   "rooms": 3
+  }
+ ],
+ "sheets": [
+  {
+   "id": "watchhouse-1",
+   "zone": "z3",
+   "name": "The gallows stump and the hard standing",
+   "light": "open, in full view of the door",
+   "sound": "the door-warden's voice carries here",
+   "smell": "rammed stone, wood smoke",
+   "use": [
+    "the hard standing: where a company waits to be seen",
+    "nothing else"
+   ],
+   "finds": [
+    {
+     "what": "that the stump is sawn, not broken",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "Gil Rudd watches it from the door",
+     "where": "the door",
+     "when": "always"
+    }
+   ],
+   "hunts": [],
+   "plan": "watchhouse",
+   "planName": "The Wayfarer's Watchhouse and its ground",
+   "room": "1",
+   "same_as": "z3-7"
+  },
+  {
+   "id": "watchhouse-2",
+   "zone": "z3",
+   "name": "The Outside Fire",
+   "light": "the fire's own light at night; a dark ring by day",
+   "sound": "coughing; low talk; the fire",
+   "smell": "peat smoke, sickness, wet wool",
+   "use": [
+    "the fire: a short rest outside the wall",
+    "the low box: the doorstep due is paid here"
+   ],
+   "finds": [
+    {
+     "what": "the doorstep due, one rag and one stick",
+     "dc": 10,
+     "how": "the low box"
+    }
+   ],
+   "who": [
+    {
+     "who": "the coughers the house will not have inside",
+     "where": "the hollows round the ring",
+     "when": "always"
+    }
+   ],
+   "hunts": [],
+   "plan": "watchhouse",
+   "planName": "The Wayfarer's Watchhouse and its ground",
+   "room": "2",
+   "same_as": "z3-10"
+  },
+  {
+   "id": "watchhouse-3",
+   "plan": "watchhouse",
+   "planName": "The Wayfarer's Watchhouse and its ground",
+   "room": "3",
+   "name": "The yard",
+   "zone": "z3",
+   "light": "open; trodden ash throws the light back grey",
+   "sound": "talk at the barter board; the door-warden's challenge",
+   "smell": "peat smoke, wet ash",
+   "use": [
+    "the nail shrine: take a nail and you owe one",
+    "the chalked barter board: offers are written and answered here",
+    "the ash-post: notched every spring at the deepest drift",
+    "the fallen door, face-down by the step: nobody moves it"
+   ],
+   "finds": [
+    {
+     "what": "this year's notch against the others",
+     "dc": 10,
+     "how": "read the post"
+    },
+    {
+     "what": "what is asked for most on the board",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [
+    {
+     "who": "Gil Rudd",
+     "where": "the door",
+     "when": "always"
+    },
+    {
+     "who": "whoever is trading",
+     "where": "the board",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "watchhouse-4",
+   "plan": "watchhouse",
+   "planName": "The Wayfarer's Watchhouse and its ground",
+   "room": "4",
+   "name": "The doorway and the Counting Passage",
+   "zone": "z3",
+   "light": "dark; one lintel's width of daylight behind you",
+   "sound": "your own steps; the house going quiet to listen",
+   "smell": "cold stone, tallow",
+   "use": [
+    "the gap, 1.35 m wide: one at a time, and nothing wide comes through",
+    "the passage: you are counted in it"
+   ],
+   "finds": [
+    {
+     "what": "the cut on the inside jamb: 1.35. DO NOT WIDEN. THE CROWN DID NOT",
+     "dc": 10,
+     "how": "read under the lintel"
+    },
+    {
+     "what": "the clerk's hatch, low in the south wall, bricked up",
+     "dc": 12,
+     "how": "feel the wall"
+    },
+    {
+     "what": "the scars at blade height on both sides",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "Gil Rudd",
+     "where": "the doorway",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "watchhouse-5",
+   "plan": "watchhouse",
+   "planName": "The Wayfarer's Watchhouse and its ground",
+   "room": "5",
+   "name": "The hall",
+   "zone": "z3",
+   "light": "lit from the east wall and the hearth; dim at the west end; at night the hearth only",
+   "sound": "forty people breathing; the fire; a child; rain on plank",
+   "smell": "peat smoke, wet wool, tallow",
+   "use": [
+    "the hearth on its plinth: a kept fire, a long rest inside the wall",
+    "the warning book: read it or add to it, through its keeper",
+    "the muster book",
+    "the hall post"
+   ],
+   "finds": [
+    {
+     "what": "the warning book's last entry",
+     "dc": 10,
+     "how": "ask its keeper"
+    },
+    {
+     "what": "the drain cover in front of the hearth",
+     "dc": 12,
+     "how": "look down"
+    }
+   ],
+   "who": [
+    {
+     "who": "Margery Reeve, who keeps the warning book",
+     "where": "the hall",
+     "when": "always"
+    },
+    {
+     "who": "Joan Tallis, who keeps the stores",
+     "where": "her salt",
+     "when": "day"
+    },
+    {
+     "who": "Ottor Blewitt",
+     "where": "the hearth",
+     "when": "always"
+    },
+    {
+     "who": "Edda Wray",
+     "where": "the hall post",
+     "when": "always"
+    },
+    {
+     "who": "Cress",
+     "where": "the hall",
+     "when": "day"
+    },
+    {
+     "who": "Winna",
+     "where": "her pot",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "watchhouse-6",
+   "plan": "watchhouse",
+   "planName": "The Wayfarer's Watchhouse and its ground",
+   "room": "6",
+   "name": "The drain",
+   "zone": "z3",
+   "light": "a square of dark; a crawl wide",
+   "sound": "water; scratching, far in",
+   "smell": "drain, wet stone, goblin",
+   "use": [
+    "the iron cover: lift it (two people)",
+    "the culvert: a crawl, and the goblins' road into the house",
+    "salt across its mouth holds when the ward has been spoken over it"
+   ],
+   "finds": [
+    {
+     "what": "whether the salt line is whole",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "fresh scratches inside the mouth",
+     "dc": 12,
+     "how": "a light held low"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins",
+     "when": "night",
+     "note": "when the salt is broken"
+    }
+   ]
+  },
+  {
+   "id": "watchhouse-7",
+   "zone": "z3",
+   "name": "The Naming Stone",
+   "light": "open",
+   "sound": "wind; a scratch of iron on stone when someone adds a name",
+   "smell": "wet stone",
+   "use": [
+    "the stone: a name may be cut or read",
+    "this is where the house learns who you are"
+   ],
+   "finds": [
+    {
+     "what": "a name you know among the many hands",
+     "dc": 15,
+     "how": "read the whole top"
+    }
+   ],
+   "who": [
+    {
+     "who": "travellers, one at a time",
+     "where": "the stone",
+     "when": "day"
+    }
+   ],
+   "hunts": [],
+   "plan": "watchhouse",
+   "planName": "The Wayfarer's Watchhouse and its ground",
+   "room": "7",
+   "same_as": "z3-14"
+  },
+  {
+   "id": "watchhouse-8",
+   "zone": "z3",
+   "name": "The Drowned Graves",
+   "light": "a sheet of still water throwing back the sky; at night, only the stones",
+   "sound": "water; nothing from the three figures",
+   "smell": "standing water, marsh rot",
+   "use": [
+    "the stones: most have no names",
+    "the naming is done here, aloud"
+   ],
+   "finds": [
+    {
+     "what": "which stones bear a name",
+     "dc": 12,
+     "how": "wade and feel the faces"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the Unnamed, three",
+     "when": "always",
+     "note": "the rule for them is the Watchhouse's to teach"
+    }
+   ],
+   "plan": "watchhouse",
+   "planName": "The Wayfarer's Watchhouse and its ground",
+   "room": "8",
+   "same_as": "z3-15"
+  },
+  {
+   "id": "watchhouse-9",
+   "zone": "z3",
+   "name": "Withy Bottom (the Spore Hollow)",
+   "light": "sheltered and still; pale at dusk from the growth",
+   "sound": "none: no birds, no insects",
+   "smell": "clean water over something sweet and wrong",
+   "use": [
+    "the pool: the only clean water",
+    "the lime pit: lime for the dead",
+    "the cart: do not touch"
+   ],
+   "finds": [
+    {
+     "what": "that the pool is clean",
+     "dc": 10,
+     "how": "taste"
+    },
+    {
+     "what": "the wind's set before going down",
+     "dc": 12,
+     "how": "still air is the danger"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "walking blooms, which come and stand",
+     "when": "always",
+     "note": "worst in still air"
+    }
+   ],
+   "plan": "watchhouse",
+   "planName": "The Wayfarer's Watchhouse and its ground",
+   "room": "9",
+   "same_as": "z3-13"
+  },
+  {
+   "id": "watchhouse-10",
+   "zone": "z3",
+   "name": "The Long Stable",
+   "light": "fog most days; the piers show two at a time",
+   "sound": "dripping; something heavy shifting far down the row",
+   "smell": "wet horse-stone, old bone",
+   "use": [
+    "the piers: cover, each a pace wide",
+    "the names: readable by touch"
+   ],
+   "finds": [
+    {
+     "what": "the Gnawed Bone Heap and Gale's kettle hat",
+     "dc": 10,
+     "how": "follow the smell"
+    },
+    {
+     "what": "a horse's name on each pier",
+     "dc": 10,
+     "how": "read"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the Blackfen Ogre",
+     "when": "always"
+    }
+   ],
+   "plan": "watchhouse",
+   "planName": "The Wayfarer's Watchhouse and its ground",
+   "room": "10",
+   "same_as": "z3-8"
+  },
+  {
+   "id": "watchhouse-11",
+   "zone": "z3",
+   "name": "The Causeway Delph",
+   "light": "open; the water is black at any hour",
+   "sound": "nothing, which is the point; a dropped stone carries",
+   "smell": "cold water, lime",
+   "use": [
+    "the stepped sides: a way down, slick (Dexterity 12)",
+    "the squared stone: cover"
+   ],
+   "finds": [
+    {
+     "what": "squared stone left where it was cut",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "that the spoil heap moves",
+     "dc": 15,
+     "how": "watch it for a slow count of sixty"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the blind quarry-troll",
+     "when": "always",
+     "note": "it hunts by sound: keep still"
+    }
+   ],
+   "plan": "watchhouse",
+   "planName": "The Wayfarer's Watchhouse and its ground",
+   "room": "11",
+   "same_as": "z3-9"
+  },
+  {
+   "id": "watchhouse-12",
+   "zone": "z3",
+   "name": "The Roofed Gallery",
+   "light": "dim under the plank roof even at noon",
+   "sound": "the roof ticking; a scrape, low down",
+   "smell": "dry dust, old wood",
+   "use": [
+    "the posts: the only dry standing in the yard in sleet"
+   ],
+   "finds": [
+    {
+     "what": "scratches low on the posts",
+     "dc": 12,
+     "how": "crouch"
+    },
+    {
+     "what": "how fresh they are",
+     "dc": 15,
+     "how": "pale wood in the cuts"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the gallery-crawler",
+     "when": "it has been seen here",
+     "note": "when is not written"
+    }
+   ],
+   "plan": "watchhouse",
+   "planName": "The Wayfarer's Watchhouse and its ground",
+   "room": "12",
+   "same_as": "z3-12"
+  },
+  {
+   "id": "watchhouse-13",
+   "zone": "z3",
+   "name": "The East Choke Point",
+   "light": "open on the road; the gap is in the rubble's shadow",
+   "sound": "rubble shifting; breath, if you are close",
+   "smell": "wet ash, rust, ork",
+   "use": [
+    "the gap on the north-east side: one at a time",
+    "the rubble: can be climbed (Athletics 15), loudly"
+   ],
+   "finds": [
+    {
+     "what": "the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron",
+     "dc": 10,
+     "how": "it is in plain sight, and it is bait"
+    },
+    {
+     "what": "a second way round",
+     "dc": 20,
+     "how": "see Edda's way"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the ork pack and its old grey-jawed leader",
+     "when": "always",
+     "note": "they hold the gap in silence"
+    }
+   ],
+   "plan": "watchhouse",
+   "planName": "The Wayfarer's Watchhouse and its ground",
+   "room": "13",
+   "same_as": "z3-22"
+  },
+  {
+   "id": "moss-hythe-1",
+   "plan": "moss-hythe",
+   "planName": "Moss Hythe",
+   "room": "1",
+   "name": "The track up from the Watchhouse",
+   "zone": "z3",
+   "light": "open; the high fen under a wide sky",
+   "sound": "wind; a slane, ahead",
+   "smell": "peat",
+   "use": [
+    "the track: firm if you keep to the ruts"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "moss-hythe-2",
+   "plan": "moss-hythe",
+   "planName": "Moss Hythe",
+   "room": "2",
+   "name": "The cut banks",
+   "zone": "z3",
+   "light": "black faces that drink the light",
+   "sound": "water running in the cuts",
+   "smell": "cut peat, sharp and sweet",
+   "use": [
+    "the cut faces: steps, and shelter from wind",
+    "bog-oak: black trunks, hard as iron, a day's work to free one",
+    "the old stacks gone grey: dry fuel"
+   ],
+   "finds": [
+    {
+     "what": "bog-oak in the face",
+     "dc": 12,
+     "how": "a straight black line in the stripes"
+    }
+   ],
+   "who": [
+    {
+     "who": "Brede",
+     "where": "the faces",
+     "when": "day"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "peat-boar on the wet ground below",
+     "when": "dawn, dusk"
+    }
+   ]
+  },
+  {
+   "id": "moss-hythe-3",
+   "plan": "moss-hythe",
+   "planName": "Moss Hythe",
+   "room": "3",
+   "name": "The hut and the last stack",
+   "zone": "z3",
+   "light": "the hut's fire; smoke in the roof",
+   "sound": "the fire; a slane being whetted",
+   "smell": "peat smoke",
+   "use": [
+    "the turf hut: a fire and a roof, by Brede's leave",
+    "the last stack: 23 kg to a carry",
+    "Brede's spare slane"
+   ],
+   "finds": [
+    {
+     "what": "how much of the last stack is left",
+     "dc": 10,
+     "how": "it is the size of a cottage"
+    }
+   ],
+   "who": [
+    {
+     "who": "Brede",
+     "where": "the hut",
+     "when": "night"
+    },
+    {
+     "who": "the stack",
+     "where": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "moss-hythe-4",
+   "plan": "moss-hythe",
+   "planName": "Moss Hythe",
+   "room": "4",
+   "name": "The sink",
+   "zone": "z3",
+   "light": "open; the moss shines green-gold",
+   "sound": "none",
+   "smell": "sweet rot",
+   "use": [
+    "none: the skin will not bear",
+    "the slane standing in it is Amis's"
+   ],
+   "finds": [
+    {
+     "what": "that the slane stands in a sink",
+     "dc": 12,
+     "how": "the moss round it is unbroken and too green"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the sink itself",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "moss-hythe-5",
+   "plan": "moss-hythe",
+   "planName": "Moss Hythe",
+   "room": "5",
+   "name": "The cutters’ cairn",
+   "zone": "z3",
+   "light": "open",
+   "sound": "wind",
+   "smell": "wet stone, cut turf",
+   "use": [
+    "the cairn: a turf is left here for what lives in the water",
+    "it does nothing, and the cutters do it"
+   ],
+   "finds": [
+    {
+     "what": "the newest turf",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "bellwether-yard-1",
+   "plan": "bellwether-yard",
+   "planName": "Bellwether Yard",
+   "room": "1",
+   "name": "The drove",
+   "zone": "z3",
+   "light": "walled and shadowed, running straight to the east",
+   "sound": "wind in the wall; sheep-bells in summer",
+   "smell": "sheep, nettles",
+   "use": [
+    "the walls, a flock apart: a way in out of sight",
+    "the sheep-creeps through the wall foot: a child or a dog goes through",
+    "the stone trough: water"
+   ],
+   "finds": [
+    {
+     "what": "whether the trough is kept clear",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "drovers",
+     "where": "the drove",
+     "when": "summer"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "dusk"
+    }
+   ]
+  },
+  {
+   "id": "bellwether-yard-2",
+   "plan": "bellwether-yard",
+   "planName": "Bellwether Yard",
+   "room": "2",
+   "name": "The great ring",
+   "zone": "z3",
+   "light": "open",
+   "sound": "wind in the nettles",
+   "smell": "old dung, nettles",
+   "use": [
+    "the twelve wedge-shaped pens: most have lost their hurdles",
+    "the walls are cover"
+   ],
+   "finds": [
+    {
+     "what": "a ram's skull on a gatepost",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "bellwether-yard-3",
+   "plan": "bellwether-yard",
+   "planName": "Bellwether Yard",
+   "room": "3",
+   "name": "The sale pens",
+   "zone": "z3",
+   "light": "open; tighter walls",
+   "sound": "a hurdle knocking",
+   "smell": "dung, lanolin",
+   "use": [
+    "the sale pens: each gatepost is cut with a number",
+    "hurdles, shears, a drovers' tally-stick"
+   ],
+   "finds": [
+    {
+     "what": "hurdles and shears",
+     "dc": 10,
+     "how": "the pens"
+    },
+    {
+     "what": "a drovers' tally-stick",
+     "dc": 12,
+     "how": "wedged in a wall"
+    }
+   ],
+   "who": [
+    {
+     "who": "Garth Collier and Tam",
+     "where": "the pens",
+     "when": "summer"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "bellwether-yard-4",
+   "plan": "bellwether-yard",
+   "planName": "Bellwether Yard",
+   "room": "4",
+   "name": "The bell post",
+   "zone": "z3",
+   "light": "open; the post is silver against the sky",
+   "sound": "the iron yoke creaking",
+   "smell": "short turf",
+   "use": [
+    "the bell post: where the wether bell hung, and where buyers stood",
+    "a wether bell can be bought when a drover will part with one, which is rare and costly"
+   ],
+   "finds": [
+    {
+     "what": "the worn ground where buyers stood",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "Garth Collier",
+     "where": "the post",
+     "when": "summer"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "bellwether-yard-5",
+   "plan": "bellwether-yard",
+   "planName": "Bellwether Yard",
+   "room": "5",
+   "name": "The drovers’ hall",
+   "zone": "z3",
+   "light": "thatch at one end, sky at the other; the hearth lights the roofed end",
+   "sound": "rain on thatch; wind through fallen rafters",
+   "smell": "wood smoke, dog, salt",
+   "use": [
+    "the roofed end: a hearth, three benches, a kist of salt",
+    "the open end: fallen rafters, firewood"
+   ],
+   "finds": [
+    {
+     "what": "the dog names carved in the benches",
+     "dc": 10,
+     "how": "read"
+    },
+    {
+     "what": "the kist of salt",
+     "dc": 10,
+     "how": "the roofed end"
+    }
+   ],
+   "who": [
+    {
+     "who": "Garth Collier and Tam",
+     "where": "the roofed end",
+     "when": "summer nights"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "bellwether-yard-6",
+   "plan": "bellwether-yard",
+   "planName": "Bellwether Yard",
+   "room": "6",
+   "name": "The wash",
+   "zone": "z3",
+   "light": "open; the tank is green",
+   "sound": "water dripping down the steps",
+   "smell": "standing water",
+   "use": [
+    "the stone tank: steps down one side",
+    "the washing pole"
+   ],
+   "finds": [
+    {
+     "what": "newts",
+     "dc": 10,
+     "how": "look in the water"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "bellwether-yard-7",
+   "plan": "bellwether-yard",
+   "planName": "Bellwether Yard",
+   "room": "7",
+   "name": "The strays’ fold",
+   "zone": "z3",
+   "light": "open; the first reeds stand at the pen's edge",
+   "sound": "reeds",
+   "smell": "marsh, something dead",
+   "use": [
+    "the small pen where the turf gives out"
+   ],
+   "finds": [
+    {
+     "what": "goblin sign: gnawed hurdle, small footprints",
+     "dc": 12,
+     "how": "look low"
+    },
+    {
+     "what": "whatever strayed in",
+     "dc": 12,
+     "how": "search the pen"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "corpseway-1",
+   "zone": "z3",
+   "name": "The parish end",
+   "light": "open; the embankment runs out of sight into fog",
+   "sound": "wind in the north fen",
+   "smell": "wet earth",
+   "use": [
+    "the stone cross: the parish end",
+    "the embankment: the one firm way north"
+   ],
+   "finds": [
+    {
+     "what": "the first bench pair, a hundred paces on",
+     "dc": 10,
+     "how": "walk"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw follow anything carried",
+     "when": "always"
+    }
+   ],
+   "plan": "corpseway",
+   "planName": "The Corpseway, Saint Ebbe's and Saint Leof's",
+   "room": "1",
+   "same_as": "z3-18"
+  },
+  {
+   "id": "corpseway-2",
+   "plan": "corpseway",
+   "planName": "The Corpseway, Saint Ebbe's and Saint Leof's",
+   "room": "2",
+   "name": "The bench line",
+   "zone": "z3",
+   "light": "open; a bench pair shows a mile off",
+   "sound": "wind; your own bearers",
+   "smell": "wet stone, lime",
+   "use": [
+    "the benches, a mile apart: a load is set down here",
+    "the halfway shelter: bier-poles"
+   ],
+   "finds": [
+    {
+     "what": "names and warnings cut in the benches",
+     "dc": 10,
+     "how": "read"
+    },
+    {
+     "what": "a broken handcart",
+     "dc": 10,
+     "how": "by a bench"
+    },
+    {
+     "what": "an account left beside a body",
+     "dc": 12,
+     "how": "under a stone"
+    },
+    {
+     "what": "a Clean Rag and a lamp",
+     "dc": 12,
+     "how": "a bench's lee"
+    },
+    {
+     "what": "lime, sometimes, left for the next",
+     "dc": 10,
+     "how": "on a bench"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw follow anything carried",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "corpseway-3",
+   "plan": "corpseway",
+   "planName": "The Corpseway, Saint Ebbe's and Saint Leof's",
+   "room": "3",
+   "name": "The Weeping Bench",
+   "zone": "z3",
+   "light": "open",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the Weeping Bench, the longest of all: the names of the people the penitents could not carry are cut here"
+   ],
+   "finds": [
+    {
+     "what": "a name you know",
+     "dc": 15,
+     "how": "read the whole bench"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "dusk, night"
+    }
+   ]
+  },
+  {
+   "id": "corpseway-4",
+   "plan": "corpseway",
+   "planName": "The Corpseway, Saint Ebbe's and Saint Leof's",
+   "room": "4",
+   "name": "The last mile",
+   "zone": "z3",
+   "light": "open; the Candle shows ahead",
+   "sound": "wind; water either side",
+   "smell": "marsh",
+   "use": [
+    "the raised bank, straight to the rock"
+   ],
+   "finds": [
+    {
+     "what": "the Candle, ahead",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "dusk, night"
+    }
+   ]
+  },
+  {
+   "id": "corpseway-5",
+   "plan": "corpseway",
+   "planName": "The Corpseway, Saint Ebbe's and Saint Leof's",
+   "room": "5",
+   "name": "Saint Orra's Foot Gate",
+   "zone": "z3",
+   "light": "dark in the foot of the rock",
+   "sound": "water; a gate's iron",
+   "smell": "wet rock",
+   "use": [
+    "the gatehouse: see Saint Orra's Steps (Z4)"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "corpseway-6",
+   "zone": "z3",
+   "name": "Saint Ebbe's nave",
+   "light": "a plain nave lit by the door and whatever torch you bring",
+   "sound": "swept silence",
+   "smell": "pitch, tallow, cold stone",
+   "use": [
+    "the nave, swept, the altar bare",
+    "chapel pitch and tallow torches may be taken, and are meant to be replaced",
+    "whether its threshold still holds is for its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "chapel pitch and tallow torches",
+     "dc": 10,
+     "how": "by the door"
+    },
+    {
+     "what": "the targe over the door",
+     "dc": 10,
+     "how": "look up"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "corpseway",
+   "planName": "The Corpseway, Saint Ebbe's and Saint Leof's",
+   "room": "6",
+   "same_as": "z3-33"
+  },
+  {
+   "id": "corpseway-7",
+   "plan": "corpseway",
+   "planName": "The Corpseway, Saint Ebbe's and Saint Leof's",
+   "room": "7",
+   "name": "The vestry and its press",
+   "zone": "z3",
+   "light": "dark; a small room",
+   "sound": "none",
+   "smell": "ink, old paper, lamp oil",
+   "use": [
+    "the vestry press: the fair copies are in it",
+    "the oil store beyond: lamp oil"
+   ],
+   "finds": [
+    {
+     "what": "the fair copies",
+     "dc": 10,
+     "how": "the press"
+    },
+    {
+     "what": "Lamp Oil",
+     "dc": 10,
+     "how": "the oil store"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "corpseway-8",
+   "plan": "corpseway",
+   "planName": "The Corpseway, Saint Ebbe's and Saint Leof's",
+   "room": "8",
+   "name": "Saint Leof's chapel",
+   "zone": "z3",
+   "light": "grey light through shuttered windows; black in the nave",
+   "sound": "the doors' nails ticking in the wind",
+   "smell": "old cloth, damp, wine gone sour",
+   "use": [
+    "the doors, nailed shut from the outside: opening them is a choice (tools, noise)",
+    "the nave: untouched since S.2"
+   ],
+   "finds": [
+    {
+     "what": "the dead's belongings piled in the nave",
+     "dc": 10,
+     "how": "once inside"
+    },
+    {
+     "what": "a curate's book of the names in order",
+     "dc": 12,
+     "how": "on the pile"
+    },
+    {
+     "what": "blankets and a cask of altar wine",
+     "dc": 10,
+     "how": "the nave"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "what the graveyard holds is on its own sheet"
+    }
+   ]
+  },
+  {
+   "id": "corpseway-9",
+   "plan": "corpseway",
+   "planName": "The Corpseway, Saint Ebbe's and Saint Leof's",
+   "room": "9",
+   "name": "Crake Ford",
+   "zone": "z3",
+   "light": "open on the rise; every door is shut",
+   "sound": "none: no dog, no smoke",
+   "smell": "cold ash",
+   "use": [
+    "the ford-stone in the shallows: a flat-topped boulder worn by hands",
+    "the doors: shut"
+   ],
+   "finds": [
+    {
+     "what": "the wear of hands on the ford-stone",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "whether any house is lived in",
+     "dc": 15,
+     "how": "no smoke, no path"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "causeway-1",
+   "zone": "z3",
+   "name": "The East Choke Point",
+   "light": "open on the road; the gap is in the rubble's shadow",
+   "sound": "rubble shifting; breath, if you are close",
+   "smell": "wet ash, rust, ork",
+   "use": [
+    "the gap on the north-east side: one at a time",
+    "the rubble: can be climbed (Athletics 15), loudly"
+   ],
+   "finds": [
+    {
+     "what": "the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron",
+     "dc": 10,
+     "how": "it is in plain sight, and it is bait"
+    },
+    {
+     "what": "a second way round",
+     "dc": 20,
+     "how": "see Edda's way"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the ork pack and its old grey-jawed leader",
+     "when": "always",
+     "note": "they hold the gap in silence"
+    }
+   ],
+   "plan": "causeway",
+   "planName": "The Old Causeway and the Causeway tower",
+   "room": "1",
+   "same_as": "z3-22"
+  },
+  {
+   "id": "causeway-2",
+   "zone": "z3",
+   "name": "The tower yard",
+   "light": "walled; the tower's shadow lies across the yard after noon",
+   "sound": "wind in the fallen top; no bell",
+   "smell": "wet stone, old fire",
+   "use": [
+    "the walled yard: the first good stone",
+    "the bell, on its side, its tongue gone"
+   ],
+   "finds": [
+    {
+     "what": "the bell's missing tongue",
+     "dc": 10,
+     "how": "look inside it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "see its own sheet"
+    }
+   ],
+   "plan": "causeway",
+   "planName": "The Old Causeway and the Causeway tower",
+   "room": "2",
+   "same_as": "z3-24"
+  },
+  {
+   "id": "causeway-3",
+   "plan": "causeway",
+   "planName": "The Old Causeway and the Causeway tower",
+   "room": "3",
+   "name": "The tower",
+   "zone": "z3",
+   "light": "dark on three floors; the top one is open to the sky",
+   "sound": "wind in the open floor; no bell",
+   "smell": "old fire, salt, the dead",
+   "use": [
+    "the door: stopped with stone",
+    "the floors: four, by ladder",
+    "the bell-loft",
+    "see the plan's rooms for each floor"
+   ],
+   "finds": [
+    {
+     "what": "the Watch's dead",
+     "dc": 10,
+     "how": "the guardroom"
+    },
+    {
+     "what": "the tower roster",
+     "dc": 12,
+     "how": "search the floors"
+    },
+    {
+     "what": "twenty-six years of salt",
+     "dc": 10,
+     "how": "the upper floors"
+    },
+    {
+     "what": "the watch-board in Pim's hand",
+     "dc": 12,
+     "how": "read it"
+    },
+    {
+     "what": "the bell's tongue, hidden in the bell-loft, wrapped",
+     "dc": 15,
+     "how": "search the loft"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "causeway-4",
+   "plan": "causeway",
+   "planName": "The Old Causeway and the Causeway tower",
+   "room": "4",
+   "name": "The culvert",
+   "zone": "z3",
+   "light": "black; water half way up the low arch",
+   "sound": "water; your own breath",
+   "smell": "wet stone",
+   "use": [
+    "the stair in the wall's thickness, from the guardroom floor down to the arch on the fen side: the one shortcut, and a wet one"
+   ],
+   "finds": [
+    {
+     "what": "the stair's head in the guardroom floor",
+     "dc": 15,
+     "how": "search the floor"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels at the arch",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "causeway-5",
+   "plan": "causeway",
+   "planName": "The Old Causeway and the Causeway tower",
+   "room": "5",
+   "name": "The long straight",
+   "zone": "z3",
+   "light": "open; nowhere to stand out of sight",
+   "sound": "wind; water on both sides",
+   "smell": "marsh",
+   "use": [
+    "the leaning numbered markers, one a mile",
+    "the passing places: the only room to turn or stand"
+   ],
+   "finds": [
+    {
+     "what": "which marker you are at",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw at the passing places",
+     "when": "always"
+    },
+    {
+     "what": "Gallows herons",
+     "when": "day"
+    }
+   ]
+  },
+  {
+   "id": "causeway-6",
+   "zone": "z3",
+   "name": "The Leaning Team",
+   "light": "open",
+   "sound": "harness iron knocking when the water moves",
+   "smell": "rust, old bone",
+   "use": [
+    "the wagon: cover",
+    "the harness: good iron, under the skeletons"
+   ],
+   "finds": [
+    {
+     "what": "harness iron",
+     "dc": 12,
+     "how": "work it free"
+    },
+    {
+     "what": "the water's height by what it hides",
+     "dc": 10,
+     "how": "the harness goes first"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "night"
+    }
+   ],
+   "plan": "causeway",
+   "planName": "The Old Causeway and the Causeway tower",
+   "room": "6",
+   "same_as": "z3-30"
+  },
+  {
+   "id": "causeway-7",
+   "zone": "z3",
+   "name": "The toll house",
+   "light": "dark under the toll bar; one hearth",
+   "sound": "the bar's chain; scratching in the walls",
+   "smell": "soot, goblin",
+   "use": [
+    "the toll bar: lift it or go under",
+    "the toll table",
+    "the hearth: somebody must sit up with it"
+   ],
+   "finds": [
+    {
+     "what": "the goblin nest",
+     "dc": 12,
+     "how": "follow the scratching"
+    },
+    {
+     "what": "why the fire is watched",
+     "dc": 15,
+     "how": "look up the flue"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins from the nest",
+     "when": "night"
+    },
+    {
+     "what": "a fluecowl in the flue",
+     "when": "when the fire is left"
+    }
+   ],
+   "plan": "causeway",
+   "planName": "The Old Causeway and the Causeway tower",
+   "room": "7",
+   "same_as": "z3-36"
+  },
+  {
+   "id": "causeway-8",
+   "zone": "z3",
+   "name": "The drowned inns",
+   "light": "the signs stand against the sky; black inside the upper floors",
+   "sound": "water slapping in the rooms below; a sign's chain",
+   "smell": "wet plaster, rot",
+   "use": [
+    "the upper floors: reached from the road by a plank, dry enough to sleep in",
+    "the rooms below are flooded"
+   ],
+   "finds": [
+    {
+     "what": "what was left on the upper floor",
+     "dc": 15,
+     "how": "search room by room"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels in the flooded rooms",
+     "when": "always"
+    }
+   ],
+   "plan": "causeway",
+   "planName": "The Old Causeway and the Causeway tower",
+   "room": "8",
+   "same_as": "z3-29"
+  },
+  {
+   "id": "causeway-9",
+   "plan": "causeway",
+   "planName": "The Old Causeway and the Causeway tower",
+   "room": "9",
+   "name": "The east end",
+   "zone": "z3",
+   "light": "open; firm ground at last",
+   "sound": "tannery noise, faint",
+   "smell": "tan-bark on the wind",
+   "use": [
+    "the bank coming down onto firm ground",
+    "the road branching south is the Salt Trace"
+   ],
+   "finds": [
+    {
+     "what": "Brackenreach ahead",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "low-harrow-1",
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "1",
+   "name": "The embankment",
+   "zone": "z3",
+   "light": "open; the first roofs show ahead over the water",
+   "sound": "water against the bank",
+   "smell": "marsh",
+   "use": [
+    "the old flood bank: the last dry ground, and the last place to leave what you cannot carry over roofs"
+   ],
+   "finds": [
+    {
+     "what": "where the roof road begins",
+     "dc": 10,
+     "how": "a plank laid to the first ridge"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "low-harrow-2",
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "2",
+   "name": "The roof road",
+   "zone": "z3",
+   "light": "open, on the ridges; the water below is brown",
+   "sound": "planks flexing; herons shifting",
+   "smell": "wet thatch, eel bait",
+   "use": [
+    "the planks, ridge to ridge and sill to sill: one at a time (Dexterity 10, 15 in rain)",
+    "the eel lines baited along the roofs: somebody's"
+   ],
+   "finds": [
+    {
+     "what": "which planks are sound",
+     "dc": 12,
+     "how": "the grey ones are old"
+    },
+    {
+     "what": "whose the eel lines are",
+     "dc": 15,
+     "how": "the knots"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Gallows herons on the ridges",
+     "when": "day"
+    }
+   ]
+  },
+  {
+   "id": "low-harrow-3",
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "3",
+   "name": "The stone mouth",
+   "zone": "z3",
+   "light": "open water under the rope; the carved face is in shadow after noon",
+   "sound": "the rope creaking",
+   "smell": "wet stone",
+   "use": [
+    "the rope through the stone mouth and across open water: a crossing, hand over hand (Athletics 12)",
+    "the guildhall's upper floor"
+   ],
+   "finds": [
+    {
+     "what": "upper-floor salvage",
+     "dc": 12,
+     "how": "search the guildhall"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels below",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "low-harrow-4",
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "4",
+   "name": "The market cross",
+   "zone": "z3",
+   "light": "the cross stands out of the drowned square",
+   "sound": "the boat knocking on the cross",
+   "smell": "marsh",
+   "use": [
+    "the boat, always bailed: it can be taken, and nobody has seen its owner"
+   ],
+   "finds": [
+    {
+     "what": "that it was bailed today",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "who bails it",
+     "dc": 20,
+     "how": "nobody has seen"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "low-harrow-5",
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "5",
+   "name": "The drowned lanes",
+   "zone": "z3",
+   "light": "clear enough at noon to see the lanes under the water",
+   "sound": "water in the rooms",
+   "smell": "marsh, rot",
+   "use": [
+    "the drowned lanes: wading, chest-deep",
+    "doors, window-boxes, a handcart in a lane"
+   ],
+   "finds": [
+    {
+     "what": "what the handcart carried",
+     "dc": 15,
+     "how": "wade to it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels in every flooded room",
+     "when": "always"
+    },
+    {
+     "what": "bloodwicks in the warm shallows",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "low-harrow-6",
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "6",
+   "name": "The chapel tower",
+   "zone": "z3",
+   "light": "the belfry stands out of the water; green light in the flooded chamber",
+   "sound": "water moving the bell, never ringing it",
+   "smell": "wet bronze",
+   "use": [
+    "the bell, hanging in the flooded upper chamber: it can be reached by swimming"
+   ],
+   "finds": [
+    {
+     "what": "whether the bell still has its tongue",
+     "dc": 15,
+     "how": "dive"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "low-harrow-7",
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "7",
+   "name": "The sluice-house",
+   "zone": "z3",
+   "light": "black water on the cellar steps",
+   "sound": "water through the broken gate",
+   "smell": "eel, old bone",
+   "use": [
+    "the cellar steps: do not go down",
+    "the broken gate"
+   ],
+   "finds": [
+    {
+     "what": "bones on the cellar steps",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels, their lair",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "low-harrow-8",
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "8",
+   "name": "The last roofs",
+   "zone": "z3",
+   "light": "open; the chimneys carry what was saved",
+   "sound": "slates ticking; a barrel dripping",
+   "smell": "wet soot",
+   "use": [
+    "a door laid flat for a floor: the one level place to sleep",
+    "the rain-barrel: clean water"
+   ],
+   "finds": [
+    {
+     "what": "a cradle lashed to a chimney",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a name chalked on slates",
+     "dc": 12,
+     "how": "read it before the rain does"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "low-harrow-9",
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "9",
+   "name": "The drowned end",
+   "zone": "z3",
+   "light": "clear water over a lane",
+   "sound": "none",
+   "smell": "cold water",
+   "use": [
+    "none: the cart stands in the lane with the ox upright in the traces, kept by the cold"
+   ],
+   "finds": [
+    {
+     "what": "what the cart carried",
+     "dc": 15,
+     "how": "wade, in cold that costs warmth"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "low-harrow-d1",
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "d1",
+   "name": "The stake-heads",
+   "zone": "z3",
+   "light": "open; a grey post-head a hand above the water",
+   "sound": "water round the post",
+   "smell": "marsh",
+   "use": [
+    "the stake-head: its notches say how deep, which way, how old",
+    "they are read by touch"
+   ],
+   "finds": [
+    {
+     "what": "the notches' meaning",
+     "dc": 15,
+     "how": "only with a stake-hand's teaching"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "low-harrow-d2",
+   "zone": "z3",
+   "name": "The junctions",
+   "light": "open; the rings show from above only",
+   "sound": "water, close on every side",
+   "smell": "marsh",
+   "use": [
+    "the few paces of ground that hold: the only rest on the dry ways"
+   ],
+   "finds": [
+    {
+     "what": "where two lines meet",
+     "dc": 12,
+     "how": "count the rings"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ],
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "d2",
+   "same_as": "z3-27"
+  },
+  {
+   "id": "low-harrow-d3",
+   "zone": "z3",
+   "name": "The Cold Passing",
+   "light": "open",
+   "sound": "a cart's canvas snapping",
+   "smell": "salt, rot",
+   "use": [
+    "the passing place: room to turn",
+    "the cart: cover, and a load"
+   ],
+   "finds": [
+    {
+     "what": "the Watch's salt, if the band has left any",
+     "dc": 12,
+     "how": "under the cart's bed"
+    },
+    {
+     "what": "where the oxen were left yoked",
+     "dc": 10,
+     "how": "the yoke"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "dusk, night"
+    }
+   ],
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "d3",
+   "same_as": "z3-25"
+  },
+  {
+   "id": "low-harrow-d4",
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "d4",
+   "name": "Stakeby",
+   "zone": "z3",
+   "light": "flat water; grey houses on piles inside a ring of black stake-heads",
+   "sound": "water under the houses",
+   "smell": "marsh, wood smoke",
+   "use": [
+    "the ring of stake-heads",
+    "see the Stakeby sheet (Z4)"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "low-harrow-d5",
+   "zone": "z3",
+   "name": "The way round the ork wall",
+   "light": "open; the stake-heads show only at low water",
+   "sound": "water moving round the stakes",
+   "smell": "marsh",
+   "use": [
+    "the line of stake-heads: a way round the ork wall, at low water, single file"
+   ],
+   "finds": [
+    {
+     "what": "the line itself",
+     "dc": 15,
+     "how": "low water only"
+    },
+    {
+     "what": "Edda's notch on the heads",
+     "dc": 12,
+     "how": "feel the top"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels in the deep either side",
+     "when": "always"
+    }
+   ],
+   "plan": "low-harrow",
+   "planName": "Low Harrow and the dry ways",
+   "room": "d5",
+   "same_as": "z3-23"
+  },
+  {
+   "id": "drowned-lantern-1",
+   "plan": "drowned-lantern",
+   "planName": "The Drowned Lantern",
+   "room": "1",
+   "name": "The landing",
+   "zone": "z3",
+   "light": "open; the spur ends in water",
+   "sound": "the boat knocking",
+   "smell": "tar, fish",
+   "use": [
+    "the landing",
+    "the band's boat"
+   ],
+   "finds": [
+    {
+     "what": "whether the boat is in",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [
+    {
+     "who": "the band's lookout",
+     "where": "the landing",
+     "when": "when they are home"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "drowned-lantern-2",
+   "plan": "drowned-lantern",
+   "planName": "The Drowned Lantern",
+   "room": "2",
+   "name": "The yard and the stables",
+   "zone": "z3",
+   "light": "roofless; open to the sky",
+   "sound": "rain on cobbles",
+   "smell": "wet straw, old horse",
+   "use": [
+    "the roofless yard and stables",
+    "the band's hand-carts"
+   ],
+   "finds": [
+    {
+     "what": "how many hand-carts are in",
+     "dc": 10,
+     "how": "count"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "drowned-lantern-3",
+   "plan": "drowned-lantern",
+   "planName": "The Drowned Lantern",
+   "room": "3",
+   "name": "The taproom",
+   "zone": "z3",
+   "light": "low and roofed; one fire, and the wall of notches behind the bar",
+   "sound": "the band at its food; a knife on wood",
+   "smell": "wood smoke, wet wool, stew",
+   "use": [
+    "the bar",
+    "the tally wall: every share the band has given is a notch, and a company's share would be one more"
+   ],
+   "finds": [
+    {
+     "what": "the tally wall's count",
+     "dc": 15,
+     "how": "thousands",
+     "note": "ask instead"
+    }
+   ],
+   "who": [
+    {
+     "who": "Corwen Dole, who measures by tally",
+     "where": "the bar",
+     "when": "when the band is home"
+    },
+    {
+     "who": "Osgar, Wynn Carrow, Cuddy and Col Wray",
+     "where": "the room",
+     "when": "when the band is home"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "drowned-lantern-4",
+   "plan": "drowned-lantern",
+   "planName": "The Drowned Lantern",
+   "room": "4",
+   "name": "The upper floors",
+   "zone": "z3",
+   "light": "open to the sky",
+   "sound": "rain; a lookout's cough",
+   "smell": "wet plaster",
+   "use": [
+    "the rooms open to the sky: lookouts stand here, in the rain"
+   ],
+   "finds": [
+    {
+     "what": "what a lookout can see",
+     "dc": 10,
+     "how": "the Causeway both ways"
+    }
+   ],
+   "who": [
+    {
+     "who": "the band's lookouts",
+     "where": "the upper floors",
+     "when": "when the band is home"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "drowned-lantern-5",
+   "plan": "drowned-lantern",
+   "planName": "The Drowned Lantern",
+   "room": "5",
+   "name": "The lantern tower",
+   "zone": "z3",
+   "light": "the glazed room at the top catches what light there is",
+   "sound": "wind on the glass",
+   "smell": "cold oil, dust",
+   "use": [
+    "the spiral stair",
+    "the lamp-room and its glass: the lamp can be lit, and will be seen from the toll house to Brackenreach"
+   ],
+   "finds": [
+    {
+     "what": "whether the glass is whole",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "drowned-lantern-6",
+   "plan": "drowned-lantern",
+   "planName": "The Drowned Lantern",
+   "room": "6",
+   "name": "The dry cellars",
+   "zone": "z3",
+   "light": "dark; four stone-vaulted bays",
+   "sound": "water somewhere below",
+   "smell": "salt, rope, dry stone",
+   "use": [
+    "the dry cellars: the band's store"
+   ],
+   "finds": [
+    {
+     "what": "the Watch's salt, what is left of it",
+     "dc": 10,
+     "how": "the first bay"
+    },
+    {
+     "what": "the Watchhouse's rope and needles",
+     "dc": 12,
+     "how": "the bays"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "drowned-lantern-7",
+   "plan": "drowned-lantern",
+   "planName": "The Drowned Lantern",
+   "room": "7",
+   "name": "The brew-cellar",
+   "zone": "z3",
+   "light": "black water, waist-deep",
+   "sound": "a drip; something turning in the water",
+   "smell": "old ale, eel",
+   "use": [
+    "the steps down: do not wade"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "brackenreach-1",
+   "plan": "brackenreach",
+   "planName": "Brackenreach",
+   "room": "1",
+   "name": "The Causeway's end",
+   "zone": "z3",
+   "light": "open; the river terrace below",
+   "sound": "the weir's roar, far off",
+   "smell": "tan-bark, river",
+   "use": [
+    "the old toll post, empty"
+   ],
+   "finds": [
+    {
+     "what": "which roofs are lived under",
+     "dc": 10,
+     "how": "count the smokes"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "brackenreach-2",
+   "plan": "brackenreach",
+   "planName": "Brackenreach",
+   "room": "2",
+   "name": "The Upper Row",
+   "zone": "z3",
+   "light": "shopfronts blocked dark; lamps on the first floor at night",
+   "sound": "about ninety people living over a street",
+   "smell": "smoke, cooking, tan-bark",
+   "use": [
+    "the ladders to the first floor: the town's doors, drawn up at night",
+    "the blocked shopfronts: doors, carts and bridge planking"
+   ],
+   "finds": [
+    {
+     "what": "tools and cart parts",
+     "dc": 12,
+     "how": "ask, and pay"
+    }
+   ],
+   "who": [
+    {
+     "who": "the town's people, about ninety",
+     "where": "the first floors",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "brackenreach-3",
+   "plan": "brackenreach",
+   "planName": "Brackenreach",
+   "room": "3",
+   "name": "The livestock square",
+   "zone": "z3",
+   "light": "open; a swept square",
+   "sound": "a broom, some mornings",
+   "smell": "swept stone",
+   "use": [
+    "the market cross",
+    "the empty pens",
+    "the locked well: its key is somebody's"
+   ],
+   "finds": [
+    {
+     "what": "who sweeps the cross",
+     "dc": 15,
+     "how": "watch at dawn"
+    },
+    {
+     "what": "who holds the well's key",
+     "dc": 15,
+     "how": "ask"
+    }
+   ],
+   "who": [
+    {
+     "who": "Piers Ferrant, who sells ladder passage and salvage rights",
+     "where": "the square",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "brackenreach-4",
+   "plan": "brackenreach",
+   "planName": "Brackenreach",
+   "room": "4",
+   "name": "The Lower Market",
+   "zone": "z3",
+   "light": "roofless stores standing in water",
+   "sound": "water; a floor letting go",
+   "smell": "wet rot",
+   "use": [
+    "the roofless stores: salvage, on floors that give way (Dexterity 13)"
+   ],
+   "finds": [
+    {
+     "what": "salvage",
+     "dc": 12,
+     "how": "search"
+    },
+    {
+     "what": "which floors hold",
+     "dc": 15,
+     "how": "test each"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "brackenreach-5",
+   "plan": "brackenreach",
+   "planName": "Brackenreach",
+   "room": "5",
+   "name": "The tannery quarter",
+   "zone": "z3",
+   "light": "open pits; a dark drying loft; chimneys",
+   "sound": "wind in the loft's slats",
+   "smell": "the pits still stink after thirty years",
+   "use": [
+    "the pits",
+    "the drying loft",
+    "the chimneys"
+   ],
+   "finds": [
+    {
+     "what": "tannery lime, enough to cure a hundred hides, which the town keeps secret",
+     "dc": 18,
+     "how": "the loft's far end, behind hides"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "brackenreach-6",
+   "plan": "brackenreach",
+   "planName": "Brackenreach",
+   "room": "6",
+   "name": "The wheelwright's yard",
+   "zone": "z3",
+   "light": "dim under a failing roof",
+   "sound": "the roof creaking",
+   "smell": "seasoned oak",
+   "use": [
+    "the stacked timber: the best seasoned in the fen",
+    "the roof: it will come down on whoever takes it"
+   ],
+   "finds": [
+    {
+     "what": "how the roof is failing",
+     "dc": 12,
+     "how": "look up before you pull"
+    },
+    {
+     "what": "a safe order to draw the timber",
+     "dc": 18,
+     "how": "prop first"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "brackenreach-7",
+   "plan": "brackenreach",
+   "planName": "Brackenreach",
+   "room": "7",
+   "name": "The bridge",
+   "zone": "z3",
+   "light": "open; fast water between five stone piers",
+   "sound": "the river",
+   "smell": "river",
+   "use": [
+    "the one rope joining the piers: a crossing, pier to pier (Athletics 13)",
+    "it is Piers Ferrant's passage to sell"
+   ],
+   "finds": [
+    {
+     "what": "the rope's wear",
+     "dc": 12,
+     "how": "look at the knots"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "brackenreach-8",
+   "plan": "brackenreach",
+   "planName": "Brackenreach",
+   "room": "8",
+   "name": "The Far Bank",
+   "zone": "z3",
+   "light": "workshops open on the water; one very long shed, dark inside",
+   "sound": "water under the floors; something moving in the shed",
+   "smell": "tar, hemp, wet dog",
+   "use": [
+    "the workshops",
+    "the ropewalk and its cable, worth more than anything in the town"
+   ],
+   "finds": [
+    {
+     "what": "the ropewalk's cable",
+     "dc": 10,
+     "how": "the long shed"
+    },
+    {
+     "what": "that the shed is a den",
+     "dc": 12,
+     "how": "tracks at the door"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw, denning in the ropewalk",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "brackenreach-9",
+   "plan": "brackenreach",
+   "planName": "Brackenreach",
+   "room": "9",
+   "name": "The weir",
+   "zone": "z3",
+   "light": "open; white water",
+   "sound": "a roar that covers every other sound",
+   "smell": "spray",
+   "use": [
+    "none: the broken weir takes what falls in"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "burning-bank-1",
+   "zone": "z3",
+   "name": "The cutters' banks",
+   "light": "black faces in daylight; the pit glows at night",
+   "sound": "slanes; the pit's draught",
+   "smell": "peat smoke, thick",
+   "use": [
+    "the peat faces and stacks",
+    "the cutters' huts",
+    "the ladders down the smoking pit"
+   ],
+   "finds": [
+    {
+     "what": "peat-bricks for fuel",
+     "dc": 10,
+     "how": "the stacks"
+    },
+    {
+     "what": "cutters' tools with iron beetles in them",
+     "dc": 12,
+     "how": "the huts"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Bank folk",
+     "where": "the faces by day, the huts at night",
+     "when": "always"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "Gallows herons at the fire-well",
+     "when": "day"
+    },
+    {
+     "what": "rustlings in the tools",
+     "when": "always"
+    }
+   ],
+   "plan": "burning-bank",
+   "planName": "The Burning Bank",
+   "room": "1",
+   "same_as": "z3-48"
+  },
+  {
+   "id": "burning-bank-2",
+   "plan": "burning-bank",
+   "planName": "The Burning Bank",
+   "room": "2",
+   "name": "The Ash Halls",
+   "zone": "z3",
+   "light": "grey light let down through root-mat roofs",
+   "sound": "ash settling; squeaking",
+   "smell": "cold ash",
+   "use": [
+    "the cold halls: floors of soft ash that take a footprint and keep it"
+   ],
+   "finds": [
+    {
+     "what": "tracks in the ash",
+     "dc": 10,
+     "how": "read them"
+    },
+    {
+     "what": "where the ork pack dens in winter",
+     "dc": 12,
+     "how": "the north halls"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ash-rats, in swarms",
+     "when": "always"
+    },
+    {
+     "what": "an ork pack",
+     "when": "winter, until thaw"
+    }
+   ]
+  },
+  {
+   "id": "burning-bank-3",
+   "plan": "burning-bank",
+   "planName": "The Burning Bank",
+   "room": "3",
+   "name": "The Warm Rows",
+   "zone": "z3",
+   "light": "a glow in each floor; reed hung in every doorway",
+   "sound": "coughing; low talk",
+   "smell": "warm peat, sickness",
+   "use": [
+    "the low doorways: warm shelter for a winter, by the Bank folk's leave"
+   ],
+   "finds": [
+    {
+     "what": "peat-bricks and bog-oak carvings",
+     "dc": 10,
+     "how": "offered in trade"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Bank folk, about thirty, most of them coughing",
+     "where": "the Warm Rows",
+     "when": "always"
+    },
+    {
+     "who": "Ada Wellock, who leads them",
+     "where": "the Rows",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "burning-bank-4",
+   "plan": "burning-bank",
+   "planName": "The Burning Bank",
+   "room": "4",
+   "name": "The Black Wood",
+   "zone": "z3",
+   "light": "dark; the trunks stand floor to roof like the pillars of a hall",
+   "sound": "none",
+   "smell": "old wood, peat",
+   "use": [
+    "the black oak trunks: bog-oak, hard as iron",
+    "cover, and the way on"
+   ],
+   "finds": [
+    {
+     "what": "a trunk that has been worked",
+     "dc": 12,
+     "how": "tool marks"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "burning-bank-5",
+   "plan": "burning-bank",
+   "planName": "The Burning Bank",
+   "room": "5",
+   "name": "The Sleepers",
+   "zone": "z3",
+   "light": "dark; whatever light you bring shows brown faces in the walls",
+   "sound": "none",
+   "smell": "peat",
+   "use": [
+    "the Sleepers: brown faces and folded hands in the peat walls, perfect to the eyelashes",
+    "their ornaments, which the Bank folk forbid anyone to take"
+   ],
+   "finds": [
+    {
+     "what": "a small bronze bell, in one pair of hands",
+     "dc": 12,
+     "how": "look at the hands"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "burning-bank-6",
+   "plan": "burning-bank",
+   "planName": "The Burning Bank",
+   "room": "6",
+   "name": "The Red Seam",
+   "zone": "z3",
+   "light": "red and orange from the walls",
+   "sound": "the floor cracking",
+   "smell": "scorched peat",
+   "use": [
+    "none: heat like an open oven, and nothing that can be carried out"
+   ],
+   "finds": [
+    {
+     "what": "how far in a body can stand",
+     "dc": 12,
+     "how": "not far, and not long"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the heat itself",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "burning-bank-7",
+   "plan": "burning-bank",
+   "planName": "The Burning Bank",
+   "room": "7",
+   "name": "The Steam Hollows",
+   "zone": "z3",
+   "light": "a hole of sky; steam",
+   "sound": "roaring steam",
+   "smell": "sulphur and wet peat",
+   "use": [
+    "the hot black pools",
+    "the fallen fire-well: it drops straight back to the Warm Rows"
+   ],
+   "finds": [
+    {
+     "what": "the fallen fire-well",
+     "dc": 12,
+     "how": "follow the draught"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "scalding",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "burning-bank-8",
+   "plan": "burning-bank",
+   "planName": "The Burning Bank",
+   "room": "8",
+   "name": "The Trackway",
+   "zone": "z3",
+   "light": "dark; the road goes down into it",
+   "sound": "planks answering underfoot",
+   "smell": "old oak, cold",
+   "use": [
+    "the road of split oak planks on the old bog: still sound, and older than the Sleepers"
+   ],
+   "finds": [
+    {
+     "what": "how old the planks are",
+     "dc": 15,
+     "how": "older than the Sleepers",
+     "note": "no more is written"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "burning-bank-9",
+   "plan": "burning-bank",
+   "planName": "The Burning Bank",
+   "room": "9",
+   "name": "The Bell Pool",
+   "zone": "z3",
+   "light": "black; a round chamber",
+   "sound": "water; on still nights, the Bank folk say, a bell from under it",
+   "smell": "cold water",
+   "use": [
+    "the black pool: the planks run down into it, and this is as far as anyone has followed the Trackway"
+   ],
+   "finds": [
+    {
+     "what": "whether the road goes on under the water",
+     "dc": 20,
+     "how": "nobody knows"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-58-1",
+   "plan": "site-z3-58",
+   "planName": "The Causeway Pit",
+   "room": "1",
+   "name": "The cart ramp",
+   "zone": "z3",
+   "light": "open; the ramp runs down into shadow",
+   "sound": "a heron's step above",
+   "smell": "wet rubble",
+   "use": [
+    "the cart ramp, rutted to the axle",
+    "the stone-sledge with iron runners: it can be drawn by four"
+   ],
+   "finds": [
+    {
+     "what": "the stone-sledge",
+     "dc": 10,
+     "how": "the ramp's foot"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Gallows herons on the top step",
+     "when": "day"
+    }
+   ]
+  },
+  {
+   "id": "site-z3-58-2",
+   "plan": "site-z3-58",
+   "planName": "The Causeway Pit",
+   "room": "2",
+   "name": "The water",
+   "zone": "z3",
+   "light": "black water to the third step, still enough to show the sky",
+   "sound": "none",
+   "smell": "cold water",
+   "use": [
+    "the steps under water"
+   ],
+   "finds": [
+    {
+     "what": "a crane's iron hook on the second step under water",
+     "dc": 15,
+     "how": "feel for it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z3-58-3",
+   "plan": "site-z3-58",
+   "planName": "The Causeway Pit",
+   "room": "3",
+   "name": "The unfinished markers",
+   "zone": "z3",
+   "light": "open",
+   "sound": "wind",
+   "smell": "cut stone",
+   "use": [
+    "the seven mile-markers, roughed out, each with its number half cut"
+   ],
+   "finds": [
+    {
+     "what": "that the numbers run past the Causeway's last marker",
+     "dc": 12,
+     "how": "read them against the last stone on the road"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-60-1",
+   "plan": "site-z3-60",
+   "planName": "The Seed Clamp",
+   "room": "1",
+   "name": "The field",
+   "zone": "z3",
+   "light": "open; rush over old plough ridges",
+   "sound": "wind in rush",
+   "smell": "dry grass",
+   "use": [
+    "the field: the ridges still show the plough's line"
+   ],
+   "finds": [
+    {
+     "what": "a plough-share rusted to lace",
+     "dc": 12,
+     "how": "a ridge's end"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-60-2",
+   "plan": "site-z3-60",
+   "planName": "The Seed Clamp",
+   "room": "2",
+   "name": "The clamp",
+   "zone": "z3",
+   "light": "open; the hump is clay-pale",
+   "sound": "none",
+   "smell": "dry clay",
+   "use": [
+    "the clamp: thirty paces, shoulder high, sealed",
+    "to open it is to spend it"
+   ],
+   "finds": [
+    {
+     "what": "sacked rye and barley, if the seal has held",
+     "dc": 10,
+     "how": "only by breaking the clay"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-60-3",
+   "plan": "site-z3-60",
+   "planName": "The Seed Clamp",
+   "room": "3",
+   "name": "The end stake",
+   "zone": "z3",
+   "light": "open",
+   "sound": "the board ticking on its nails",
+   "smell": "old oak",
+   "use": [
+    "the end stake and its board"
+   ],
+   "finds": [
+    {
+     "what": "the board: SEED OF THIS PARISH. NOT FOOD",
+     "dc": 10,
+     "how": "read"
+    },
+    {
+     "what": "under it, in another hand, a tally of nine names, each struck through",
+     "dc": 10,
+     "how": "read"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-62-1",
+   "plan": "site-z3-62",
+   "planName": "The Grievance Stones",
+   "room": "1",
+   "name": "The first stone",
+   "zone": "z3",
+   "light": "open",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the first stone: a few dozen cuts, weathered almost flat"
+   ],
+   "finds": [
+    {
+     "what": "the oldest cuts",
+     "dc": 15,
+     "how": "feel for them"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-62-2",
+   "plan": "site-z3-62",
+   "planName": "The Grievance Stones",
+   "room": "2",
+   "name": "The row",
+   "zone": "z3",
+   "light": "open",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the row of fourteen stones, each newer and fuller than the last"
+   ],
+   "finds": [
+    {
+     "what": "one cut for every cart that paid, as the cutters say",
+     "dc": 10,
+     "how": "ask a cutter"
+    }
+   ],
+   "who": [
+    {
+     "who": "Moss Hythe's cutters",
+     "where": "passing",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-62-3",
+   "plan": "site-z3-62",
+   "planName": "The Grievance Stones",
+   "room": "3",
+   "name": "The last stone",
+   "zone": "z3",
+   "light": "open",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the last stone: one face of tallies, one face clean with a single deep cut across it"
+   ],
+   "finds": [
+    {
+     "what": "that the deep cut was made in S.29, the autumn the Causeway tower fell",
+     "dc": 15,
+     "how": "ask a cutter"
+    },
+    {
+     "what": "that nobody has added one since",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-64-1",
+   "plan": "site-z3-64",
+   "planName": "The Sunk Farm",
+   "room": "1",
+   "name": "The smoking yard",
+   "zone": "z3",
+   "light": "a yard a storey below the fields; smoke",
+   "sound": "ticking underground",
+   "smell": "burning peat",
+   "use": [
+    "the bank of fallen topsoil: the way down",
+    "the warm ground: dry, and it will not bear everywhere"
+   ],
+   "finds": [
+    {
+     "what": "a cart sunk to its bed",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ash-rats",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z3-64-2",
+   "plan": "site-z3-64",
+   "planName": "The Sunk Farm",
+   "room": "2",
+   "name": "The upper floor",
+   "zone": "z3",
+   "light": "dim; yellowed plaster",
+   "sound": "a clock that does not go; squeaking below",
+   "smell": "scorched plaster, old linen",
+   "use": [
+    "the windows: the way in",
+    "the bedrooms: dry and warm underfoot, a place to sleep if the floor is tested"
+   ],
+   "finds": [
+    {
+     "what": "beds, a press of linen gone brown, a clock",
+     "dc": 10,
+     "how": "the rooms"
+    },
+    {
+     "what": "whether the floor holds",
+     "dc": 15,
+     "how": "test each board"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ash-rats",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "site-z3-64-3",
+   "plan": "site-z3-64",
+   "planName": "The Sunk Farm",
+   "room": "3",
+   "name": "The stair down",
+   "zone": "z3",
+   "light": "dark; the walls are hot to the hand",
+   "sound": "none from below",
+   "smell": "bad air",
+   "use": [
+    "the stair down: the air is bad, and nobody who went down to look has said more than that the kitchen is as it was left"
+   ],
+   "finds": [
+    {
+     "what": "how bad the air is",
+     "dc": 12,
+     "how": "a flame held low"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the air itself",
+     "when": "always"
+    }
+   ]
+  }
+ ]
+}

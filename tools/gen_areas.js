@@ -22,3 +22,27 @@ for(const s of out){md+='\n## '+s.n+'. '+s.name+'\n\n*'+s.kind+(s.cell?', cell '
   if(s.who.length)md+='- **Who:** '+s.who.map(x=>x.who+(x.where?', '+x.where:'')+(x.when?' ('+x.when+')':'')+(x.note?'; '+x.note:'')).join('; ')+'\n';if(s.hunts.length)md+='- **What hunts:** '+s.hunts.map(x=>x.what+(x.when?' ('+x.when+')':'')+(x.note?'; '+x.note:'')).join('; ')+'\n';}
 fs.writeFileSync(path.join(R,'data/areas',zid+'.md'),md);
 console.log(zid,'sheets',out.length,'of',z.key.length,'| finds',out.reduce((t,s)=>t+s.finds.length,0),'| usable',out.reduce((t,s)=>t+s.use.length,0),'| who',out.reduce((t,s)=>t+s.who.length,0),'| hunts',out.reduce((t,s)=>t+s.hunts.length,0));
+
+// ---- rooms mode: node tools/gen_areas.js z3 rooms   (reads <zone>-rooms.src.txt, plans loaded from every data file)
+if(process.argv[3]==='rooms'){
+  const w2={PLANS:[]};w2.window=w2;const c2=vm.createContext(w2);const dir=path.join(R,'design/floor-plans/data');
+  const order=fs.readFileSync(path.join(R,'design/floor-plans/index.html'),'utf8').match(/data\/[\w-]+\.js/g);
+  for(const f of order)vm.runInContext(fs.readFileSync(path.join(R,'design/floor-plans',f),'utf8'),c2);
+  const base=JSON.parse(fs.readFileSync(path.join(R,'data/areas',zid+'.json'),'utf8')).sheets;const rooms=[];const seenR=new Set();const plans=[];
+  for(const line of fs.readFileSync(path.join(R,'data/areas',zid+'-rooms.src.txt'),'utf8').split('\n')){if(!line.trim()||line[0]==='#')continue;
+    const m=/^(\S+) (\S+) (=|~) ?(.*)$/.exec(line);if(!m)throw new Error('line '+line.slice(0,40));const p=w2.PLANS.find(q=>q.id===m[1]);if(!p)throw new Error('no plan '+m[1]);if(!plans.includes(p))plans.push(p);
+    const k=p.key.find(e=>String(e.z)===m[2]);if(!k)throw new Error('no room '+m[1]+' '+m[2]);const id=m[1]+'-'+m[2];if(seenR.has(id))throw new Error('twice '+id);seenR.add(id);
+    let s;if(m[3]==='='){const b=base.find(x=>x.id===m[4].trim());if(!b)throw new Error('no base '+m[4]);s=Object.assign({},b,{id,plan:p.id,planName:p.name,room:m[2],name:k.n,same_as:b.id});delete s.n;delete s.cell;delete s.kind;}
+    else{const f=m[4].split(/\s*~\s*/).map(x=>x.trim());if(f.length!==7)throw new Error('fields '+f.length+': '+id);
+      s={id,plan:p.id,planName:p.name,room:m[2],name:k.n,zone:zid,light:f[0],sound:f[1]||'as the zone',smell:f[2]||'as the zone',use:f[3]?f[3].split(';').map(x=>x.trim()).filter(Boolean):[],finds:list(f[4],['what','dc','how']),who:list(f[5],['who','where','when']),hunts:list(f[6],['what','when'])};
+      for(const x of s.finds)if(!Number.isInteger(x.dc)||x.dc<5||x.dc>25)throw new Error('dc '+id);}
+    rooms.push(s);}
+  const miss=plans.flatMap(p=>p.key.filter(e=>!seenR.has(p.id+'-'+e.z)).map(e=>p.id+'-'+e.z));if(miss.length)throw new Error('no sheet for '+miss);
+  fs.writeFileSync(path.join(R,'data/areas',zid+'-rooms.json'),JSON.stringify({zone:zid,plans:plans.map(p=>({id:p.id,name:p.name,rooms:p.key.length})),sheets:rooms},null,1));
+  let md='# Area sheets: the rooms of '+z.name.replace(/^Z\w+ · /,'')+"'s own plans\n\nBuilt from `"+zid+'-rooms.src.txt` by `tools/gen_areas.js '+zid+' rooms`. '+rooms.length+' rooms in '+plans.length+' plans. New work, not yet ruled on.\n';let cur='';
+  for(const s of rooms){if(s.planName!==cur){cur=s.planName;md+='\n## '+cur+'\n';}md+='\n### '+s.room+'. '+s.name+(s.same_as?'\n\nThe same place as `'+s.same_as+'` on the zone sheet.\n':'\n')+'\n- **Light:** '+s.light+'\n- **Sound:** '+s.sound+'\n- **Smell:** '+s.smell+'\n';
+    if(s.use.length)md+='- **Can be used:** '+s.use.join('; ')+'\n';if(s.finds.length)md+='- **Can be found:** '+s.finds.map(x=>x.what+' (DC '+x.dc+(x.how?': '+x.how:'')+(x.note?'; '+x.note:'')+')').join('; ')+'\n';
+    if(s.who.length)md+='- **Who:** '+s.who.map(x=>x.who+(x.where?', '+x.where:'')+(x.when?' ('+x.when+')':'')+(x.note?'; '+x.note:'')).join('; ')+'\n';if(s.hunts.length)md+='- **What hunts:** '+s.hunts.map(x=>x.what+(x.when?' ('+x.when+')':'')+(x.note?'; '+x.note:'')).join('; ')+'\n';}
+  fs.writeFileSync(path.join(R,'data/areas',zid+'-rooms.md'),md);
+  console.log(zid,'rooms',rooms.length,'in',plans.length,'plans | same as zone',rooms.filter(r=>r.same_as).length,'| finds',rooms.reduce((t,s)=>t+s.finds.length,0),'| usable',rooms.reduce((t,s)=>t+s.use.length,0),'| who',rooms.reduce((t,s)=>t+s.who.length,0),'| hunts',rooms.reduce((t,s)=>t+s.hunts.length,0));
+}

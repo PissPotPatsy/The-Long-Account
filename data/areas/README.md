@@ -14,6 +14,7 @@ Where a sheet would have had to invent a fact the lore does not give, it says th
 |---|---|
 | `<zone>.src.txt` | The source: one line a place, fields split by `~`. Edit this |
 | `<zone>.json` | Built by `node tools/gen_areas.js <zone>`. Do not edit |
+| `<zone>-rooms.src.txt`, `.json`, `.md` | The numbered rooms of the zone's own plans, built by `node tools/gen_areas.js <zone> rooms`. A line `plan n = z3-7` means the room is the same place as that one on the zone sheet |
 | `<zone>.md` | Built with it, to read |
 
 ## A sheet
@@ -40,4 +41,4 @@ against the Causeway's bank, herons. Peat smoke, wet reed and marsh.
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
 |---|---|---|
-| Z3 | 67 of 67 | Not yet: the Watchhouse and its ground, Moss Hythe, Bellwether Yard, the Corpseway and its chapels, the Old Causeway and its tower, Low Harrow and the dry ways, the Drowned Lantern, Brackenreach, the Burning Bank, and the four new sites |
+| Z3 | 67 of 67 | 94 of 94, in 13 plans: `z3-rooms.json` (20 of them are the same place as one on the zone sheet and point to it). Low Harrow's and the Burning Bank's rooms lie beyond the zone's edge and are done here with their plans |

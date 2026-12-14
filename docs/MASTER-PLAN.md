@@ -59,7 +59,7 @@ story where the game needs it; make a new public repo for the game, separate fro
 |---|---|
 | The new game's repo | `PissPotPatsy/The-Long-Account`: `lore/` (copied from the old repo's `docs/worldbuilding/`), `design/floor-plans/` (the page's files), `data/` (items, quests, dialogue, as JSON), `game/` (the game), `docs/` (this plan) |
 | The old repo (lore's first home, the earlier browser game) | `PissPotPatsy/Ashen-Wilds`, private. Pull requests 1 and 2 merged 2026-12-13 |
-| The floor plans | Artifact https://claude.ai/artifact/6LNbcr1u9eQXDyB38uRqnk: 257 plans, 290 sheets, 1,885 key entries |
+| The floor plans | Artifact https://claude.ai/artifact/6LNbcr1u9eQXDyB38uRqnk: 257 plans, 290 sheets, 1,901 key entries |
 | Status of the map pass | Project doc `claude/map-design-status.md` |
 | Creatures, people | Project docs `claude/bestiary-additions*.md`, `claude/bestiary-reed-jaw.md`, `claude/people-additions.md` |
 | The novel and story work | Another session. Project docs `claude/novel-plan.md` and the old repo's `docs/`. **Read before writing any main-story beat** |
@@ -75,7 +75,8 @@ story where the game needs it; make a new public repo for the game, separate fro
   index `lore/people/README.md` has 246 entries (169, the 8 atlas people it lacked, the 69). As data:
   `data/people.json`, `data/bands.json`.
 - Area sheets (A2): **67 of 67 places on the Z3 zone sheet** (`data/areas/z3.json`: 78 things to find, 113 things
-  to use, 48 lines of what hunts). New, not ruled on. The rooms of Z3's own plans are not done.
+  to use, 48 lines of what hunts) and **94 of 94 rooms in Z3's 13 plans** (`data/areas/z3-rooms.json`: 133 things
+  to find, 172 to use). New, not ruled on. 27 zones to go.
 - Five pictures of the look.
 
 ## The work, in order
@@ -87,7 +88,7 @@ story where the game needs it; make a new public repo for the game, separate fro
   (doors, levers, bells, hearths, thresholds); what can be found and how hard it is to find; who stands where at
   each time of day; what hunts and when. One zone per batch, in the order of the road below. Each zone is two
   batches: the places on its zone sheet, then the numbered rooms of its own plans (`data/areas/<zone>-rooms`).
-  The format is in `data/areas/README.md`. **Z3: zone sheet done; rooms next.**
+  The format is in `data/areas/README.md`. **Z3 done (zone sheet and rooms). Z4 next.**
 
 **B. An area book for each of the 28 zones**: its lore in one page; its characters; its part of the main road; side
 quests (at least one for each named place); shops with stock and prices; every person's lines; cutscenes as numbered
@@ -138,3 +139,4 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-13: plan written; new repo created (private) and seeded with the lore and the floor plans.
 - 2026-12-13, second sitting: A1 done (people on the map and in the index). Next: A2 for Z3.
 - 2026-12-13, third sitting: A2 for Z3's zone sheet done (67 sheets). Next: A2 for the rooms of Z3's plans, then Z4.
+- 2026-12-13, fourth sitting: A2 for the 94 rooms of Z3's 13 plans done. Next: A2 for Z4's zone sheet, then its rooms.
