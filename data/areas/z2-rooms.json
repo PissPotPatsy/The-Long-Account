@@ -105,6 +105,36 @@
    "id": "site-z2-75",
    "name": "The Stray Mark",
    "rooms": 3
+  },
+  {
+   "id": "bell-road",
+   "name": "The Bell Road and its carrying line",
+   "rooms": 1
+  },
+  {
+   "id": "halwen-house",
+   "name": "Halwen House",
+   "rooms": 16
+  },
+  {
+   "id": "charcoal-lodge",
+   "name": "The Old Charcoal Lodge",
+   "rooms": 4
+  },
+  {
+   "id": "bell-tender",
+   "name": "The Bell-Tender's House",
+   "rooms": 6
+  },
+  {
+   "id": "rooks-stair",
+   "name": "Rook's Stair",
+   "rooms": 12
+  },
+  {
+   "id": "bent-span",
+   "name": "The Bent Span",
+   "rooms": 6
   }
  ],
  "sheets": [
@@ -2313,6 +2343,1090 @@
    "planName": "The Stray Mark",
    "room": "3",
    "same_as": "z2-75"
+  },
+  {
+   "id": "bell-road--",
+   "plan": "bell-road",
+   "planName": "The Bell Road and its carrying line",
+   "room": "-",
+   "name": "The road",
+   "zone": "z2",
+   "light": "a pale road and a line of towers",
+   "sound": "wind; a cart, rarely",
+   "smell": "wet stone",
+   "use": [
+    "the road: nine days from the highland edge to the fen",
+    "the towers, eight miles apart"
+   ],
+   "finds": [
+    {
+     "what": "who is on the road today",
+     "dc": 12,
+     "how": "watch from a rise"
+    }
+   ],
+   "who": [
+    {
+     "who": "carriers paying the Roofed Mile detour",
+     "where": "the road",
+     "when": "day"
+    },
+    {
+     "who": "the Grey Lash, who move people for a price",
+     "where": "the road",
+     "when": "day"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "Greymaw in the wooded cuts",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "halwen-house-1",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "1",
+   "name": "The carriage drive",
+   "zone": "z2",
+   "light": "a tunnel of split pollard trunks",
+   "sound": "dead wood ticking",
+   "smell": "old leaf",
+   "use": [
+    "the carriage drive: a long approach in view of the house"
+   ],
+   "finds": [
+    {
+     "what": "whether you are being watched from the house",
+     "dc": 12,
+     "how": "a shutter that moves"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-2",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "2",
+   "name": "The servants' path",
+   "zone": "z2",
+   "light": "a short worn path",
+   "sound": "none",
+   "smell": "turned earth",
+   "use": [
+    "the servants' path: the gardeners' way in"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-3",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "3",
+   "name": "The approach court and entrance hall",
+   "zone": "z2",
+   "light": "a court, and a hall with a floor of inlaid stone; grey light from above",
+   "sound": "boots on stone",
+   "smell": "damp plaster",
+   "use": [
+    "the hall: the Remnant holds it",
+    "the inlaid estate map in the floor"
+   ],
+   "finds": [
+    {
+     "what": "the estate map, showing rooms that no longer exist",
+     "dc": 12,
+     "how": "read the floor"
+    }
+   ],
+   "who": [
+    {
+     "who": "Serjeant Oren Vale and four retainers",
+     "where": "the hall",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-4",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "4",
+   "name": "The drawing room and dining room",
+   "zone": "z2",
+   "light": "two tall rooms; the table in the second is still laid",
+   "sound": "none",
+   "smell": "dust, damp",
+   "use": [
+    "the dining table: plates left, silver gone"
+   ],
+   "finds": [
+    {
+     "what": "that the silver was taken and the plates left",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-5",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "5",
+   "name": "The family passage and the upper stair",
+   "zone": "z2",
+   "light": "a narrow passage behind the family rooms; a stair",
+   "sound": "a board, somewhere above",
+   "smell": "dust",
+   "use": [
+    "the family passage and the upper stair: the way up"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-6",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "6",
+   "name": "The upper floor",
+   "zone": "z2",
+   "light": "rooms open to the sky in places",
+   "sound": "wind in the rooms",
+   "smell": "wet plaster",
+   "use": [
+    "the upper floor: floors that will not bear weight (Dexterity 13, or test each)"
+   ],
+   "finds": [
+    {
+     "what": "which floors hold",
+     "dc": 15,
+     "how": "test each board"
+    }
+   ],
+   "who": [
+    {
+     "who": "Sabeth Rill, with her notes",
+     "where": "one bedroom",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-7",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "7",
+   "name": "The Chapel of the Kept Hand",
+   "zone": "z2",
+   "light": "a narrow chapel; over its door, a carved hand closed round a flame, the fingers polished by touching",
+   "sound": "none",
+   "smell": "cold stone, wax",
+   "use": [
+    "the chapel: seats for nine"
+   ],
+   "finds": [
+    {
+     "what": "the polish on the carved fingers",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-8",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "8",
+   "name": "The records tower",
+   "zone": "z2",
+   "light": "a narrow tower with an enclosed stair",
+   "sound": "your own steps",
+   "smell": "old paper",
+   "use": [
+    "the records tower: the stair, with one broken tread near the top"
+   ],
+   "finds": [
+    {
+     "what": "wage accounts and boundary sketches",
+     "dc": 12,
+     "how": "the tower rooms"
+    },
+    {
+     "what": "the broken tread",
+     "dc": 12,
+     "how": "before you put weight on it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-9",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "9",
+   "name": "The service door",
+   "zone": "z2",
+   "light": "a narrow door",
+   "sound": "none",
+   "smell": "damp",
+   "use": [
+    "the service door: the only way between the house's two halves"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-10",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "10",
+   "name": "Kitchen, pantry, scullery and garden office",
+   "zone": "z2",
+   "light": "six low rooms in two rows",
+   "sound": "work; low talk",
+   "smell": "cooking, earth",
+   "use": [
+    "the kitchen rooms: the Garden Hands hold them",
+    "the seed room is reached from here"
+   ],
+   "finds": [
+    {
+     "what": "the garden plans, a fused mass of paper behind a swollen door",
+     "dc": 15,
+     "how": "force the door, carefully"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Garden Hands, under Dema Rusk",
+     "where": "the kitchen rooms",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-11",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "11",
+   "name": "The servants' stair, laundry and service yard",
+   "zone": "z2",
+   "light": "a yard downhill of the kitchen",
+   "sound": "water in a channel",
+   "smell": "wet stone, soap long gone",
+   "use": [
+    "the laundry yard: the water inspection point"
+   ],
+   "finds": [
+    {
+     "what": "the water's state today",
+     "dc": 10,
+     "how": "the inspection point"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-12",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "12",
+   "name": "The service passage",
+   "zone": "z2",
+   "light": "a low passage under the yard beside a channel",
+   "sound": "water running",
+   "smell": "wet brick",
+   "use": [
+    "the service passage: the feeder channel runs beside it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-13",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "13",
+   "name": "The cistern vault",
+   "zone": "z2",
+   "light": "a brick vault the size of a chapel over still black water",
+   "sound": "a drip",
+   "smell": "cold water",
+   "use": [
+    "the cistern vault"
+   ],
+   "finds": [
+    {
+     "what": "old coins on the floor",
+     "dc": 12,
+     "how": "a light held low"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-14",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "14",
+   "name": "The lower culvert",
+   "zone": "z2",
+   "light": "a culvert a metre wide; dark",
+   "sound": "scratching, far in",
+   "smell": "wet brick, goblin",
+   "use": [
+    "the culvert: a crawl"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins, a nest at its end",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "halwen-house-15",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "15",
+   "name": "The glasshouse range",
+   "zone": "z2",
+   "light": "low walls and iron uprights; glass in the soil",
+   "sound": "glass underfoot",
+   "smell": "rust, wet earth",
+   "use": [
+    "the glasshouse range: the maintenance trench is wired at ankle and throat height"
+   ],
+   "finds": [
+    {
+     "what": "the wires",
+     "dc": 15,
+     "how": "look before every step"
+    },
+    {
+     "what": "glasshouse fittings, many already stolen",
+     "dc": 12,
+     "how": "search the frames"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Gutter Kin",
+     "where": "their sleeping benches",
+     "when": "night"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "halwen-house-16",
+   "plan": "halwen-house",
+   "planName": "Halwen House",
+   "room": "16",
+   "name": "The room nobody claims",
+   "zone": "z2",
+   "light": "a small room off the family passage, unlocked",
+   "sound": "not written",
+   "smell": "not written",
+   "use": [
+    "none: the atlas leaves its contents to the owner, and nothing is set down here"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "charcoal-lodge-1",
+   "plan": "charcoal-lodge",
+   "planName": "The Old Charcoal Lodge",
+   "room": "1",
+   "name": "The lower track",
+   "zone": "z2",
+   "light": "a track through close white trunks",
+   "sound": "pads in leaf litter",
+   "smell": "birch",
+   "use": [
+    "the lower track"
+   ],
+   "finds": [
+    {
+     "what": "birch-bark tinder",
+     "dc": 10,
+     "how": "everywhere"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "charcoal-lodge-2",
+   "plan": "charcoal-lodge",
+   "planName": "The Old Charcoal Lodge",
+   "room": "2",
+   "name": "The burning floors",
+   "zone": "z2",
+   "light": "rings of black earth where the clamps stood",
+   "sound": "none",
+   "smell": "old charcoal",
+   "use": [
+    "the burning floors: a turf lies at each floor's edge"
+   ],
+   "finds": [
+    {
+     "what": "a burner's long-handled rake and turf spade",
+     "dc": 10,
+     "how": "by a floor"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "charcoal-lodge-3",
+   "plan": "charcoal-lodge",
+   "planName": "The Old Charcoal Lodge",
+   "room": "3",
+   "name": "The lodge",
+   "zone": "z2",
+   "light": "a low stone lodge, half its turf roof fallen",
+   "sound": "low talk, if they are here",
+   "smell": "smoke, damp turf",
+   "use": [
+    "the lodge: half a roof"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Gutter Kin, five of the six",
+     "where": "the lodge",
+     "when": "after the move"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "charcoal-lodge-4",
+   "plan": "charcoal-lodge",
+   "planName": "The Old Charcoal Lodge",
+   "room": "4",
+   "name": "The dry bay and the spring",
+   "zone": "z2",
+   "light": "a dry bay; a spring close by",
+   "sound": "the spring",
+   "smell": "charcoal, clean water",
+   "use": [
+    "the dry bay: a cache",
+    "the spring: water"
+   ],
+   "finds": [
+    {
+     "what": "dry charcoal, enough to fire a forge for a week",
+     "dc": 12,
+     "how": "the cache"
+    },
+    {
+     "what": "a sealed jar of tallow",
+     "dc": 12,
+     "how": "the cache"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "bell-tender-1",
+   "plan": "bell-tender",
+   "planName": "The Bell-Tender's House",
+   "room": "1",
+   "name": "The collapsed chapel",
+   "zone": "z2",
+   "light": "a heap of fallen stone and the stump of a tower",
+   "sound": "wind in the rubble",
+   "smell": "wet stone",
+   "use": [
+    "the fall: it can be dug, with labour"
+   ],
+   "finds": [
+    {
+     "what": "the chapel's altar plate, a silver cup and paten",
+     "dc": 18,
+     "how": "under the fall, if anyone digs"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "bell-tender-2",
+   "plan": "bell-tender",
+   "planName": "The Bell-Tender's House",
+   "room": "2",
+   "name": "The bell frame",
+   "zone": "z2",
+   "light": "a bronze bell in a timber frame, its tongue bound in felt",
+   "sound": "none: the tongue is bound",
+   "smell": "bronze, felt",
+   "use": [
+    "the bell: a Hob's Height bell, one of the line's"
+   ],
+   "finds": [
+    {
+     "what": "Bell-Tongue Felt",
+     "dc": 10,
+     "how": "on the tongue"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "bell-tender-3",
+   "plan": "bell-tender",
+   "planName": "The Bell-Tender's House",
+   "room": "3",
+   "name": "The warm room",
+   "zone": "z2",
+   "light": "a small room with a fire",
+   "sound": "the fire",
+   "smell": "wood smoke",
+   "use": [
+    "the warm room: a fire, by Old Edrin's leave"
+   ],
+   "finds": [
+    {
+     "what": "his father's stroke-book",
+     "dc": 12,
+     "how": "ask him"
+    }
+   ],
+   "who": [
+    {
+     "who": "Old Edrin, the bell-tender",
+     "where": "the warm room",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "bell-tender-4",
+   "plan": "bell-tender",
+   "planName": "The Bell-Tender's House",
+   "room": "4",
+   "name": "The outer workroom",
+   "zone": "z2",
+   "light": "a cold room with a bench",
+   "sound": "wind at the door",
+   "smell": "cold stone",
+   "use": [
+    "the outer workroom: shelter, with your own fuel"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "bell-tender-5",
+   "plan": "bell-tender",
+   "planName": "The Bell-Tender's House",
+   "room": "5",
+   "name": "The roof drain",
+   "zone": "z2",
+   "light": "open on the roof",
+   "sound": "water, when it runs",
+   "smell": "wet slate",
+   "use": [
+    "the roof drain: it blocks, and somebody has to clear it"
+   ],
+   "finds": [
+    {
+     "what": "whether it is blocked",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "bell-tender-6",
+   "plan": "bell-tender",
+   "planName": "The Bell-Tender's House",
+   "room": "6",
+   "name": "The sheep-track detour",
+   "zone": "z2",
+   "light": "a sheep-track over the hill",
+   "sound": "wind",
+   "smell": "heather",
+   "use": [
+    "the sheep-track detour: the way round the Roofed Mile"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "Greymaw",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "rooks-stair-A",
+   "plan": "rooks-stair",
+   "planName": "Rook's Stair",
+   "room": "A",
+   "name": "The upper gate",
+   "zone": "z2",
+   "light": "a gate with a work shelter beside it",
+   "sound": "a call from the benches",
+   "smell": "stone dust",
+   "use": [
+    "the upper gate: dressed stone and iron fittings are traded here",
+    "route knowledge and inspection marks are sold"
+   ],
+   "finds": [
+    {
+     "what": "what an inspection mark costs today",
+     "dc": 10,
+     "how": "ask at the shelter"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Benchwardens",
+     "where": "the shelter",
+     "when": "when they are trading"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "rooks-stair-B",
+   "plan": "rooks-stair",
+   "planName": "Rook's Stair",
+   "room": "B",
+   "name": "The service cut",
+   "zone": "z2",
+   "light": "a passage 1.35 m wide cut through the rock",
+   "sound": "your own steps",
+   "smell": "wet rock",
+   "use": [
+    "the service cut: one at a time",
+    "a broken ladder overlooks the sump"
+   ],
+   "finds": [
+    {
+     "what": "that the ladder is broken",
+     "dc": 10,
+     "how": "look before you trust it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "rooks-stair-C",
+   "plan": "rooks-stair",
+   "planName": "Rook's Stair",
+   "room": "C",
+   "name": "The middle bench",
+   "zone": "z2",
+   "light": "a terrace of roofs against the face, with a cracked outer edge",
+   "sound": "work; children; a tally called",
+   "smell": "smoke, stone dust",
+   "use": [
+    "the middle bench: the inspection board, a rope anchor, a spring",
+    "keep off the cracked outer edge"
+   ],
+   "finds": [
+    {
+     "what": "the inspection board",
+     "dc": 10,
+     "how": "read it"
+    },
+    {
+     "what": "the crack's line",
+     "dc": 12,
+     "how": "look along the edge"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Benchwardens, eighteen cutters, haulers, dependants and tally hands",
+     "where": "the middle bench",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "rooks-stair-D",
+   "plan": "rooks-stair",
+   "planName": "Rook's Stair",
+   "room": "D",
+   "name": "The scree ramp",
+   "zone": "z2",
+   "light": "a slope of loose stone, open to view",
+   "sound": "stones running",
+   "smell": "dust",
+   "use": [
+    "the scree ramp: bad footing (Dexterity 13), and noisy"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the blind quarry-troll hears it",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "rooks-stair-E",
+   "plan": "rooks-stair",
+   "planName": "Rook's Stair",
+   "room": "E",
+   "name": "The winch",
+   "zone": "z2",
+   "light": "a winch with a frayed carrier hanging over a marked lane",
+   "sound": "the rope creaking",
+   "smell": "grease, hemp",
+   "use": [
+    "the winch and its carrier"
+   ],
+   "finds": [
+    {
+     "what": "how frayed the carrier is",
+     "dc": 12,
+     "how": "look at the rope where it runs over the drum"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "rooks-stair-F",
+   "plan": "rooks-stair",
+   "planName": "Rook's Stair",
+   "room": "F",
+   "name": "The flooded sump",
+   "zone": "z2",
+   "light": "cold black water with a shallow margin round it",
+   "sound": "a drip",
+   "smell": "cold water",
+   "use": [
+    "the flooded sump: the shallow margin can be walked"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "rooks-stair-G",
+   "plan": "rooks-stair",
+   "planName": "Rook's Stair",
+   "room": "G",
+   "name": "The working floor",
+   "zone": "z2",
+   "light": "pillars of uncut stone and spoil heaps; a fractured overhang marked over one side",
+   "sound": "none: keep it so",
+   "smell": "stone dust",
+   "use": [
+    "the working floor: dressed stone",
+    "stay out from under the marked overhang"
+   ],
+   "finds": [
+    {
+     "what": "the mark on the overhang",
+     "dc": 10,
+     "how": "look up"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the blind quarry-troll, on its ground",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "rooks-stair-H",
+   "plan": "rooks-stair",
+   "planName": "Rook's Stair",
+   "room": "H",
+   "name": "The lower adit",
+   "zone": "z2",
+   "light": "a gallery mouth broad enough for the troll, bending out of sight",
+   "sound": "none",
+   "smell": "cold air",
+   "use": [
+    "the lower adit: the way to the old galleries"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the blind quarry-troll",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "rooks-stair-I",
+   "plan": "rooks-stair",
+   "planName": "Rook's Stair",
+   "room": "I",
+   "name": "The troll shelf",
+   "zone": "z2",
+   "light": "a shelf of rock",
+   "sound": "slow breath, if you are close enough to hear it",
+   "smell": "stone dust, lime",
+   "use": [
+    "none: the troll rests here"
+   ],
+   "finds": [
+    {
+     "what": "that the outcrop on the shelf is not an outcrop",
+     "dc": 15,
+     "how": "watch it"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the blind quarry-troll, at rest",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "rooks-stair-J",
+   "plan": "rooks-stair",
+   "planName": "Rook's Stair",
+   "room": "J",
+   "name": "The lower shelter",
+   "zone": "z2",
+   "light": "a shelter at the pit's bottom",
+   "sound": "a drip",
+   "smell": "wet rock",
+   "use": [
+    "the lower shelter: the way out"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "rooks-stair-S",
+   "plan": "rooks-stair",
+   "planName": "Rook's Stair",
+   "room": "S",
+   "name": "The Hanging Shed",
+   "zone": "z2",
+   "light": "a shed on beams over the drop; its ropes go down into the fog",
+   "sound": "a rope under load, some days",
+   "smell": "hemp, wet timber",
+   "use": [
+    "the Hanging Shed: the ropes go down from here"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Brida Coyle",
+     "where": "the shed",
+     "when": "if she is still working her rope"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "rooks-stair--",
+   "plan": "rooks-stair",
+   "planName": "Rook's Stair",
+   "room": "-",
+   "name": "The old galleries",
+   "zone": "z2",
+   "light": "dark galleries; marks on the lintels",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "the old galleries: nobody goes far in"
+   ],
+   "finds": [
+    {
+     "what": "Holding marks on the lintels",
+     "dc": 12,
+     "how": "a light held up"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "bent-span-1",
+   "plan": "bent-span",
+   "planName": "The Bent Span",
+   "room": "1",
+   "name": "The south approach",
+   "zone": "z2",
+   "light": "the road coming up to the bridge",
+   "sound": "water far below",
+   "smell": "wet stone, a warmth from the gorge",
+   "use": [
+    "the south approach: a place to wait"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "bent-span-2",
+   "plan": "bent-span",
+   "planName": "The Bent Span",
+   "room": "2",
+   "name": "The bridge shelter and its winch",
+   "zone": "z2",
+   "light": "a stone shelter with a winch",
+   "sound": "the winch; a household",
+   "smell": "smoke, tarred rope",
+   "use": [
+    "the winch: hauling rope, for a price or by theft"
+   ],
+   "finds": [
+    {
+     "what": "what the household asks for a crossing",
+     "dc": 10,
+     "how": "ask"
+    }
+   ],
+   "who": [
+    {
+     "who": "Royce and Ivett Aske, their son Arn and his wife Gilda",
+     "where": "the shelter",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "bent-span-3",
+   "plan": "bent-span",
+   "planName": "The Bent Span",
+   "room": "3",
+   "name": "The timbered lane over the settled arch",
+   "zone": "z2",
+   "light": "timbers laid in a lane over the sagging arch",
+   "sound": "timbers answering underfoot",
+   "smell": "wet oak",
+   "use": [
+    "the timbered lane: room for a handcart and no more"
+   ],
+   "finds": [
+    {
+     "what": "which timbers are sound",
+     "dc": 12,
+     "how": "look at each before you load it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "bent-span-4",
+   "plan": "bent-span",
+   "planName": "The Bent Span",
+   "room": "4",
+   "name": "The low-water way",
+   "zone": "z2",
+   "light": "under the bridge; green light off the gorge walls",
+   "sound": "water close by",
+   "smell": "moss, warm water",
+   "use": [
+    "the low-water way: a crossing out of the household's sight, at low water only"
+   ],
+   "finds": [
+    {
+     "what": "whether the water is low enough",
+     "dc": 12,
+     "how": "look at the stones"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "bent-span-5",
+   "plan": "bent-span",
+   "planName": "The Bent Span",
+   "room": "5",
+   "name": "The warm gorge",
+   "zone": "z2",
+   "light": "green walls of moss and fern, and steam on the water",
+   "sound": "small birds; water",
+   "smell": "wet moss, warm air",
+   "use": [
+    "the warm gorge: fern and watercress in midwinter"
+   ],
+   "finds": [
+    {
+     "what": "fern and watercress",
+     "dc": 10,
+     "how": "gather"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "bent-span-6",
+   "plan": "bent-span",
+   "planName": "The Bent Span",
+   "room": "6",
+   "name": "The fallen tree and the moving bank",
+   "zone": "z2",
+   "light": "a fallen tree against a pier, catching what comes down",
+   "sound": "water through branches",
+   "smell": "wet wood",
+   "use": [
+    "the fallen tree and the moving bank: footing shifts"
+   ],
+   "finds": [
+    {
+     "what": "driftwood: a cart wheel, a coffin lid, a Watch targe with a name burned in it",
+     "dc": 12,
+     "how": "search the catch"
+    }
+   ],
+   "who": [],
+   "hunts": []
   }
  ]
 }

@@ -1,6 +1,6 @@
 # Area sheets: the rooms of The Bell Road country's own plans
 
-Built from `z2-rooms.src.txt` by `tools/gen_areas.js z2 rooms`. 88 rooms in 21 plans. New work, not yet ruled on.
+Built from `z2-rooms.src.txt` by `tools/gen_areas.js z2 rooms`. 133 rooms in 27 plans. New work, not yet ruled on.
 
 ## Saint Vey's Fold
 
@@ -803,3 +803,379 @@ The same place as `z2-75` on the zone sheet.
 - **Smell:** clean water
 - **Can be used:** the spring: drovers watered here; the stone, with one mark on it
 - **Can be found:** the mark (DC 10: look); that it is the mark on the centre stone of the Spiral Fold, cut with a different tool (DC 15: only if you have seen the Fold's)
+
+## The Bell Road and its carrying line
+
+### -. The road
+
+- **Light:** a pale road and a line of towers
+- **Sound:** wind; a cart, rarely
+- **Smell:** wet stone
+- **Can be used:** the road: nine days from the highland edge to the fen; the towers, eight miles apart
+- **Can be found:** who is on the road today (DC 12: watch from a rise)
+- **Who:** carriers paying the Roofed Mile detour, the road (day); the Grey Lash, who move people for a price, the road (day)
+- **What hunts:** Greymaw in the wooded cuts (always)
+
+## Halwen House
+
+### 1. The carriage drive
+
+- **Light:** a tunnel of split pollard trunks
+- **Sound:** dead wood ticking
+- **Smell:** old leaf
+- **Can be used:** the carriage drive: a long approach in view of the house
+- **Can be found:** whether you are being watched from the house (DC 12: a shutter that moves)
+
+### 2. The servants' path
+
+- **Light:** a short worn path
+- **Sound:** none
+- **Smell:** turned earth
+- **Can be used:** the servants' path: the gardeners' way in
+
+### 3. The approach court and entrance hall
+
+- **Light:** a court, and a hall with a floor of inlaid stone; grey light from above
+- **Sound:** boots on stone
+- **Smell:** damp plaster
+- **Can be used:** the hall: the Remnant holds it; the inlaid estate map in the floor
+- **Can be found:** the estate map, showing rooms that no longer exist (DC 12: read the floor)
+- **Who:** Serjeant Oren Vale and four retainers, the hall (always)
+
+### 4. The drawing room and dining room
+
+- **Light:** two tall rooms; the table in the second is still laid
+- **Sound:** none
+- **Smell:** dust, damp
+- **Can be used:** the dining table: plates left, silver gone
+- **Can be found:** that the silver was taken and the plates left (DC 10: look)
+
+### 5. The family passage and the upper stair
+
+- **Light:** a narrow passage behind the family rooms; a stair
+- **Sound:** a board, somewhere above
+- **Smell:** dust
+- **Can be used:** the family passage and the upper stair: the way up
+
+### 6. The upper floor
+
+- **Light:** rooms open to the sky in places
+- **Sound:** wind in the rooms
+- **Smell:** wet plaster
+- **Can be used:** the upper floor: floors that will not bear weight (Dexterity 13, or test each)
+- **Can be found:** which floors hold (DC 15: test each board)
+- **Who:** Sabeth Rill, with her notes, one bedroom (always)
+
+### 7. The Chapel of the Kept Hand
+
+- **Light:** a narrow chapel; over its door, a carved hand closed round a flame, the fingers polished by touching
+- **Sound:** none
+- **Smell:** cold stone, wax
+- **Can be used:** the chapel: seats for nine
+- **Can be found:** the polish on the carved fingers (DC 10: look)
+
+### 8. The records tower
+
+- **Light:** a narrow tower with an enclosed stair
+- **Sound:** your own steps
+- **Smell:** old paper
+- **Can be used:** the records tower: the stair, with one broken tread near the top
+- **Can be found:** wage accounts and boundary sketches (DC 12: the tower rooms); the broken tread (DC 12: before you put weight on it)
+
+### 9. The service door
+
+- **Light:** a narrow door
+- **Sound:** none
+- **Smell:** damp
+- **Can be used:** the service door: the only way between the house's two halves
+
+### 10. Kitchen, pantry, scullery and garden office
+
+- **Light:** six low rooms in two rows
+- **Sound:** work; low talk
+- **Smell:** cooking, earth
+- **Can be used:** the kitchen rooms: the Garden Hands hold them; the seed room is reached from here
+- **Can be found:** the garden plans, a fused mass of paper behind a swollen door (DC 15: force the door, carefully)
+- **Who:** the Garden Hands, under Dema Rusk, the kitchen rooms (always)
+
+### 11. The servants' stair, laundry and service yard
+
+- **Light:** a yard downhill of the kitchen
+- **Sound:** water in a channel
+- **Smell:** wet stone, soap long gone
+- **Can be used:** the laundry yard: the water inspection point
+- **Can be found:** the water's state today (DC 10: the inspection point)
+
+### 12. The service passage
+
+- **Light:** a low passage under the yard beside a channel
+- **Sound:** water running
+- **Smell:** wet brick
+- **Can be used:** the service passage: the feeder channel runs beside it
+
+### 13. The cistern vault
+
+- **Light:** a brick vault the size of a chapel over still black water
+- **Sound:** a drip
+- **Smell:** cold water
+- **Can be used:** the cistern vault
+- **Can be found:** old coins on the floor (DC 12: a light held low)
+
+### 14. The lower culvert
+
+- **Light:** a culvert a metre wide; dark
+- **Sound:** scratching, far in
+- **Smell:** wet brick, goblin
+- **Can be used:** the culvert: a crawl
+- **What hunts:** goblins, a nest at its end (always)
+
+### 15. The glasshouse range
+
+- **Light:** low walls and iron uprights; glass in the soil
+- **Sound:** glass underfoot
+- **Smell:** rust, wet earth
+- **Can be used:** the glasshouse range: the maintenance trench is wired at ankle and throat height
+- **Can be found:** the wires (DC 15: look before every step); glasshouse fittings, many already stolen (DC 12: search the frames)
+- **Who:** the Gutter Kin, their sleeping benches (night)
+
+### 16. The room nobody claims
+
+- **Light:** a small room off the family passage, unlocked
+- **Sound:** not written
+- **Smell:** not written
+- **Can be used:** none: the atlas leaves its contents to the owner, and nothing is set down here
+
+## The Old Charcoal Lodge
+
+### 1. The lower track
+
+- **Light:** a track through close white trunks
+- **Sound:** pads in leaf litter
+- **Smell:** birch
+- **Can be used:** the lower track
+- **Can be found:** birch-bark tinder (DC 10: everywhere)
+- **What hunts:** Greymaw (always)
+
+### 2. The burning floors
+
+- **Light:** rings of black earth where the clamps stood
+- **Sound:** none
+- **Smell:** old charcoal
+- **Can be used:** the burning floors: a turf lies at each floor's edge
+- **Can be found:** a burner's long-handled rake and turf spade (DC 10: by a floor)
+
+### 3. The lodge
+
+- **Light:** a low stone lodge, half its turf roof fallen
+- **Sound:** low talk, if they are here
+- **Smell:** smoke, damp turf
+- **Can be used:** the lodge: half a roof
+- **Who:** the Gutter Kin, five of the six, the lodge (after the move)
+
+### 4. The dry bay and the spring
+
+- **Light:** a dry bay; a spring close by
+- **Sound:** the spring
+- **Smell:** charcoal, clean water
+- **Can be used:** the dry bay: a cache; the spring: water
+- **Can be found:** dry charcoal, enough to fire a forge for a week (DC 12: the cache); a sealed jar of tallow (DC 12: the cache)
+
+## The Bell-Tender's House
+
+### 1. The collapsed chapel
+
+- **Light:** a heap of fallen stone and the stump of a tower
+- **Sound:** wind in the rubble
+- **Smell:** wet stone
+- **Can be used:** the fall: it can be dug, with labour
+- **Can be found:** the chapel's altar plate, a silver cup and paten (DC 18: under the fall, if anyone digs)
+
+### 2. The bell frame
+
+- **Light:** a bronze bell in a timber frame, its tongue bound in felt
+- **Sound:** none: the tongue is bound
+- **Smell:** bronze, felt
+- **Can be used:** the bell: a Hob's Height bell, one of the line's
+- **Can be found:** Bell-Tongue Felt (DC 10: on the tongue)
+
+### 3. The warm room
+
+- **Light:** a small room with a fire
+- **Sound:** the fire
+- **Smell:** wood smoke
+- **Can be used:** the warm room: a fire, by Old Edrin's leave
+- **Can be found:** his father's stroke-book (DC 12: ask him)
+- **Who:** Old Edrin, the bell-tender, the warm room (always)
+
+### 4. The outer workroom
+
+- **Light:** a cold room with a bench
+- **Sound:** wind at the door
+- **Smell:** cold stone
+- **Can be used:** the outer workroom: shelter, with your own fuel
+
+### 5. The roof drain
+
+- **Light:** open on the roof
+- **Sound:** water, when it runs
+- **Smell:** wet slate
+- **Can be used:** the roof drain: it blocks, and somebody has to clear it
+- **Can be found:** whether it is blocked (DC 10: look)
+
+### 6. The sheep-track detour
+
+- **Light:** a sheep-track over the hill
+- **Sound:** wind
+- **Smell:** heather
+- **Can be used:** the sheep-track detour: the way round the Roofed Mile
+- **What hunts:** Greymaw (always)
+
+## Rook's Stair
+
+### A. The upper gate
+
+- **Light:** a gate with a work shelter beside it
+- **Sound:** a call from the benches
+- **Smell:** stone dust
+- **Can be used:** the upper gate: dressed stone and iron fittings are traded here; route knowledge and inspection marks are sold
+- **Can be found:** what an inspection mark costs today (DC 10: ask at the shelter)
+- **Who:** the Benchwardens, the shelter (when they are trading)
+
+### B. The service cut
+
+- **Light:** a passage 1.35 m wide cut through the rock
+- **Sound:** your own steps
+- **Smell:** wet rock
+- **Can be used:** the service cut: one at a time; a broken ladder overlooks the sump
+- **Can be found:** that the ladder is broken (DC 10: look before you trust it)
+
+### C. The middle bench
+
+- **Light:** a terrace of roofs against the face, with a cracked outer edge
+- **Sound:** work; children; a tally called
+- **Smell:** smoke, stone dust
+- **Can be used:** the middle bench: the inspection board, a rope anchor, a spring; keep off the cracked outer edge
+- **Can be found:** the inspection board (DC 10: read it); the crack's line (DC 12: look along the edge)
+- **Who:** the Benchwardens, eighteen cutters, haulers, dependants and tally hands, the middle bench (always)
+
+### D. The scree ramp
+
+- **Light:** a slope of loose stone, open to view
+- **Sound:** stones running
+- **Smell:** dust
+- **Can be used:** the scree ramp: bad footing (Dexterity 13), and noisy
+- **What hunts:** the blind quarry-troll hears it (always)
+
+### E. The winch
+
+- **Light:** a winch with a frayed carrier hanging over a marked lane
+- **Sound:** the rope creaking
+- **Smell:** grease, hemp
+- **Can be used:** the winch and its carrier
+- **Can be found:** how frayed the carrier is (DC 12: look at the rope where it runs over the drum)
+
+### F. The flooded sump
+
+- **Light:** cold black water with a shallow margin round it
+- **Sound:** a drip
+- **Smell:** cold water
+- **Can be used:** the flooded sump: the shallow margin can be walked
+
+### G. The working floor
+
+- **Light:** pillars of uncut stone and spoil heaps; a fractured overhang marked over one side
+- **Sound:** none: keep it so
+- **Smell:** stone dust
+- **Can be used:** the working floor: dressed stone; stay out from under the marked overhang
+- **Can be found:** the mark on the overhang (DC 10: look up)
+- **What hunts:** the blind quarry-troll, on its ground (always)
+
+### H. The lower adit
+
+- **Light:** a gallery mouth broad enough for the troll, bending out of sight
+- **Sound:** none
+- **Smell:** cold air
+- **Can be used:** the lower adit: the way to the old galleries
+- **What hunts:** the blind quarry-troll (always)
+
+### I. The troll shelf
+
+- **Light:** a shelf of rock
+- **Sound:** slow breath, if you are close enough to hear it
+- **Smell:** stone dust, lime
+- **Can be used:** none: the troll rests here
+- **Can be found:** that the outcrop on the shelf is not an outcrop (DC 15: watch it)
+- **What hunts:** the blind quarry-troll, at rest (always)
+
+### J. The lower shelter
+
+- **Light:** a shelter at the pit's bottom
+- **Sound:** a drip
+- **Smell:** wet rock
+- **Can be used:** the lower shelter: the way out
+
+### S. The Hanging Shed
+
+- **Light:** a shed on beams over the drop; its ropes go down into the fog
+- **Sound:** a rope under load, some days
+- **Smell:** hemp, wet timber
+- **Can be used:** the Hanging Shed: the ropes go down from here
+- **Who:** Brida Coyle, the shed (if she is still working her rope)
+
+### -. The old galleries
+
+- **Light:** dark galleries; marks on the lintels
+- **Sound:** none
+- **Smell:** cold stone
+- **Can be used:** the old galleries: nobody goes far in
+- **Can be found:** Holding marks on the lintels (DC 12: a light held up)
+
+## The Bent Span
+
+### 1. The south approach
+
+- **Light:** the road coming up to the bridge
+- **Sound:** water far below
+- **Smell:** wet stone, a warmth from the gorge
+- **Can be used:** the south approach: a place to wait
+
+### 2. The bridge shelter and its winch
+
+- **Light:** a stone shelter with a winch
+- **Sound:** the winch; a household
+- **Smell:** smoke, tarred rope
+- **Can be used:** the winch: hauling rope, for a price or by theft
+- **Can be found:** what the household asks for a crossing (DC 10: ask)
+- **Who:** Royce and Ivett Aske, their son Arn and his wife Gilda, the shelter (always)
+
+### 3. The timbered lane over the settled arch
+
+- **Light:** timbers laid in a lane over the sagging arch
+- **Sound:** timbers answering underfoot
+- **Smell:** wet oak
+- **Can be used:** the timbered lane: room for a handcart and no more
+- **Can be found:** which timbers are sound (DC 12: look at each before you load it)
+
+### 4. The low-water way
+
+- **Light:** under the bridge; green light off the gorge walls
+- **Sound:** water close by
+- **Smell:** moss, warm water
+- **Can be used:** the low-water way: a crossing out of the household's sight, at low water only
+- **Can be found:** whether the water is low enough (DC 12: look at the stones)
+
+### 5. The warm gorge
+
+- **Light:** green walls of moss and fern, and steam on the water
+- **Sound:** small birds; water
+- **Smell:** wet moss, warm air
+- **Can be used:** the warm gorge: fern and watercress in midwinter
+- **Can be found:** fern and watercress (DC 10: gather)
+
+### 6. The fallen tree and the moving bank
+
+- **Light:** a fallen tree against a pier, catching what comes down
+- **Sound:** water through branches
+- **Smell:** wet wood
+- **Can be used:** the fallen tree and the moving bank: footing shifts
+- **Can be found:** driftwood: a cart wheel, a coffin lid, a Watch targe with a name burned in it (DC 12: search the catch)
