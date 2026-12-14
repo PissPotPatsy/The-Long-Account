@@ -90,7 +90,7 @@ to it; where both can be true at different times, both are kept and the time is 
 |---|---|
 | The new game's repo | `PissPotPatsy/The-Long-Account`: `lore/` (copied from the old repo's `docs/worldbuilding/`), `design/floor-plans/` (the page's files), `data/` (items, quests, dialogue, as JSON), `game/` (the game), `docs/` (this plan) |
 | The old repo (lore's first home, the earlier browser game) | `PissPotPatsy/Ashen-Wilds`, private. Pull requests 1 and 2 merged 2026-12-13 |
-| The floor plans | Artifact https://claude.ai/artifact/6LNbcr1u9eQXDyB38uRqnk: 257 plans, 290 sheets, 1,902 key entries |
+| The floor plans | Artifact https://claude.ai/artifact/6LNbcr1u9eQXDyB38uRqnk: 257 plans, 294 sheets, 1,917 key entries |
 | Status of the map pass | Project doc `claude/map-design-status.md` |
 | Creatures, people | Project docs `claude/bestiary-additions*.md`, `claude/bestiary-reed-jaw.md`, `claude/people-additions.md` |
 | The novel and story work | Another session. Project docs `claude/novel-plan.md`, `claude/held-the-gate-rpg-sheet.md`, `claude/novel-inventions-for-ruling.md`, `claude/novel-audit-2026-12-13.md`, `claude/novel-second-draft-guide.md`. The second draft is finished and approved (O29 to O31, 2026-12-13); what it established is `lore/held-the-gate.md`, and what the books must hold to is in `docs/STORY-CONSTRAINTS.md` |
@@ -105,9 +105,9 @@ to it; where both can be true at different times, both are kept and the time is 
   bands on 13 zone sheets, each zone sheet lists its bands and people, and 14 place pages name their keeper. The
   index `lore/people/README.md` has 246 entries (169, the 8 atlas people it lacked, the 69). As data:
   `data/people.json`, `data/bands.json`.
-- **Area sheets (A2): complete, 2026-12-13.** All 911 zone places and 989 rooms in 228 of 229 plans have a sheet
-  (`data/areas/`; the 229th plan is `vault-edge`, which has none by rule). 911 + 989 + its 2 entries = the page's
-  1,902 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. Approved (O32, 2026-12-14).
+- **Area sheets (A2): complete, 2026-12-13.** All 911 zone places and 1,004 rooms in 228 of 229 plans have a sheet
+  (`data/areas/`; the 229th plan is `vault-edge`, which has none by rule). 911 + 1,004 + its 2 entries = the page's
+  1,917 key entries. The table of zones and what was kept shut is in `data/areas/README.md`. Approved (O32, 2026-12-14).
 - **Story constraints read and written down** (`docs/STORY-CONSTRAINTS.md`), and the area book format set
   (`data/books/README.md`).
 - **Area books (B): 9 of 28**, built by `tools/gen_book.js` and checked by `tools/check_lore.js`. Z3: 16 people,
@@ -308,3 +308,9 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   road and lifts again before it settles; blood at the blow and where the body lands. Road, bank, wall stone and
   wood are redrawn stone by stone at the figures' fineness (lit and shadowed edges, grain, wear, cracks, moss and
   ash in the joints).
+- 2026-12-14, thirty-seventh sitting (K2): Kell Tor's floor plans, from the approved design (O34, O35). Four new
+  sheets in `design/floor-plans/data/kelltor.js`: the upper house, the Marne library, the pump shaft in section and
+  level eight with the head of the Ninth Stair; the keepers' door added to Sheet 1; fifteen key entries and fifteen
+  room sheets (in `z1-rooms`, where Kell Tor's rooms already were). Page: 257 plans, 294 sheets, 1,917 key entries, no
+  page errors. Where each room sits inside the walls is new drawing. Nothing past the three walls is drawn.
+  Next: the Z8b book.

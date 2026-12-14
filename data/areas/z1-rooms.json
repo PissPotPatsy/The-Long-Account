@@ -14,7 +14,7 @@
   {
    "id": "kell-tor",
    "name": "Kell Tor and its black tarn",
-   "rooms": 2
+   "rooms": 17
   },
   {
    "id": "site-z1-4",
@@ -415,15 +415,447 @@
    "sound": "none",
    "smell": "cold stone",
    "use": [
-    "none: Kell Tor never opened its gates, and its inside is not set down here"
+    "the gate: mortared shut from the inside in the autumn of S.1",
+    "the game opens it only after the main ending (O34)"
    ],
    "finds": [
     {
-     "what": "what the old plans name behind the wall: the assay house, the granaries, the pump houses, the beacon tower, the Marne library",
+     "what": "the keepers' door, a low iron door at the wall's foot on the tarn side",
      "dc": 15,
-     "how": "from the old plans only"
+     "how": "by the miners' path down the face"
     }
    ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-3",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "3",
+   "name": "The gate, from the inside",
+   "zone": "z1",
+   "light": "grey daylight over the wall",
+   "sound": "none",
+   "smell": "old mortar",
+   "use": [
+    "the back of the gate: the house made itself the thing that is walled in"
+   ],
+   "finds": [
+    {
+     "what": "two hundred and twelve hands pressed in the mortar",
+     "dc": 5,
+     "how": "plain to see"
+    },
+    {
+     "what": "the banner, folded on a bench under them",
+     "dc": 5,
+     "how": "plain to see"
+    }
+   ],
+   "who": [
+    {
+     "who": "Emmot Holl",
+     "where": "at the keepers' door",
+     "when": "by night, when bread is left on the step"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-4",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "4",
+   "name": "The assay house",
+   "zone": "z1",
+   "light": "dim, one high slit",
+   "sound": "the balance ticks when the floor is crossed",
+   "smell": "iron and old flour",
+   "use": [
+    "the assay house: it weighed every bar, and after S.1 it weighed bread"
+   ],
+   "finds": [
+    {
+     "what": "the seed chest, sealed, 'Seed. Not ours. For whoever opens the gate.'",
+     "dc": 5,
+     "how": "plain to see"
+    },
+    {
+     "what": "the ration board, most of its pegs drawn",
+     "dc": 10,
+     "how": "by counting the pegs"
+    },
+    {
+     "what": "the master weights in their case",
+     "dc": 5,
+     "how": "plain to see"
+    }
+   ],
+   "who": [
+    {
+     "who": "Godith Marne",
+     "where": "at the balance",
+     "when": "at the weighing of the day's bread"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-5",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "5",
+   "name": "The granaries",
+   "zone": "z1",
+   "light": "dark; the doors stand open",
+   "sound": "none",
+   "smell": "chaff and cold stone",
+   "use": [
+    "the granaries: fourteen bays in two rows, every one swept bare"
+   ],
+   "finds": [
+    {
+     "what": "fourteen tallies, all 'Out. To the tenth.'",
+     "dc": 5,
+     "how": "on every door"
+    },
+    {
+     "what": "sack-barrows with wheels worn flat on one side",
+     "dc": 10,
+     "how": "in the last bay"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-6",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "6",
+   "name": "The warm beds",
+   "zone": "z1",
+   "light": "open to the Dim; steam",
+   "sound": "water in stone channels",
+   "smell": "wet black soil",
+   "use": [
+    "the warm beds: barley, beans and kale, thin and pale, all the house has eaten since S.1"
+   ],
+   "finds": [
+    {
+     "what": "the blighted terraces of S.17 and the scorch on the wall-walk above",
+     "dc": 10,
+     "how": "by walking the terraces"
+    }
+   ],
+   "who": [
+    {
+     "who": "Emmot Holl",
+     "where": "on the two terraces still dug",
+     "when": "by day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-7",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "7",
+   "name": "The Wheel Hall",
+   "zone": "z1",
+   "light": "steam, and grey light from the wheel-heads",
+   "sound": "one wheel turning, chain and water; before a Draw the pipes sound one low note",
+   "smell": "hot iron and wet rope",
+   "use": [
+    "the Wheel Hall: three treadwheels over the pump shaft",
+    "the sluice lever lets down the Reserve"
+   ],
+   "finds": [
+    {
+     "what": "boots in rows by the wheels, many more pairs than there are keepers",
+     "dc": 5,
+     "how": "plain to see"
+    },
+    {
+     "what": "the sluice lever, which one person can throw",
+     "dc": 10,
+     "how": "by following the water"
+    }
+   ],
+   "who": [
+    {
+     "who": "Emmot Holl",
+     "where": "on the one wheel that still turns",
+     "when": "at the Lift"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-8",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "8",
+   "name": "The beacon tower",
+   "zone": "z1",
+   "light": "open sky",
+   "sound": "wind",
+   "smell": "cold ash, long washed out",
+   "use": [
+    "the beacon tower: cold since the fourth night"
+   ],
+   "finds": [
+    {
+     "what": "the tower's log and its last three entries",
+     "dc": 5,
+     "how": "on its shelf"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-9",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "9",
+   "name": "The Marne library",
+   "zone": "z1",
+   "light": "daylight through the house's only glass",
+   "sound": "none",
+   "smell": "paper, wax and dry stone",
+   "use": [
+    "the Marne library: the record of every walled gallery, kept three ways"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Godith Marne",
+     "where": "at the clerk's desk",
+     "when": "at each reading of the Staff, to enter it"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-10",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "10",
+   "name": "The wall books",
+   "zone": "z1",
+   "light": "window light",
+   "sound": "none",
+   "smell": "leather and paper",
+   "use": [
+    "the wall books: one for each walled gallery, three for Kell Tor and two for Hob's Height"
+   ],
+   "finds": [
+    {
+     "what": "the surveyors' standing rule, 'Do not sound the wall.'",
+     "dc": 5,
+     "how": "on the first leaf of every book"
+    },
+    {
+     "what": "'Found walled. The Lodge says: ours, and before your charter. Reason not given.'",
+     "dc": 10,
+     "how": "by reading"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-11",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "11",
+   "name": "The Hanging Walls",
+   "zone": "z1",
+   "light": "window light through hanging cloth",
+   "sound": "cloth moving",
+   "smell": "rubbing-wax",
+   "use": [
+    "the Hanging Walls: rubbings the full size of each wall, generation behind generation"
+   ],
+   "finds": [
+    {
+     "what": "two hundred years of one wall, laid over each other against the windows",
+     "dc": 15,
+     "how": "by reading them against the light"
+    },
+    {
+     "what": "three rods that hang empty",
+     "dc": 10,
+     "how": "by counting the rods"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-12",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "12",
+   "name": "The plan chest",
+   "zone": "z1",
+   "light": "window light",
+   "sound": "none",
+   "smell": "paper",
+   "use": [
+    "the plan chest: every level of Kell Tor drawn to the span"
+   ],
+   "finds": [
+    {
+     "what": "every drawing of the tenth level stops at three walls, each drawn as a flat hand",
+     "dc": 10,
+     "how": "by opening the lowest drawer"
+    },
+    {
+     "what": "the dry stope beside the walls, marked with the grain",
+     "dc": 15,
+     "how": "on the same drawings"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-13",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "13",
+   "name": "The clerk’s desk",
+   "zone": "z1",
+   "light": "the best light in the house",
+   "sound": "none",
+   "smell": "ink and lead",
+   "use": [
+    "the clerk's desk: the house roll, the letter-book and the last record"
+   ],
+   "finds": [
+    {
+     "what": "the house roll, forty-one names stamped first grade",
+     "dc": 5,
+     "how": "on the desk"
+    },
+    {
+     "what": "Wymark Ley's last record",
+     "dc": 5,
+     "how": "on the desk"
+    },
+    {
+     "what": "three sealed rolls, 'Not to be hung. Not to be burned.'",
+     "dc": 15,
+     "how": "in the rack under the desk"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-14",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "14",
+   "name": "Levels one to seven",
+   "zone": "z1",
+   "light": "none; lamps only",
+   "sound": "the pumps, far off",
+   "smell": "warm dry stone",
+   "use": [
+    "levels one to seven: worked out, dry, warm and empty, the timber long since burned"
+   ],
+   "finds": [
+    {
+     "what": "tally numbers on the walls",
+     "dc": 10,
+     "how": "by lamp"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-15",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "15",
+   "name": "Level eight and the Lodges’ station",
+   "zone": "z1",
+   "light": "cold light, in the station only",
+   "sound": "water moving at the far end",
+   "smell": "lime and damp",
+   "use": [
+    "level eight, the last dry level, and the Lodges' Kell Tor station of the Hewers' Road"
+   ],
+   "finds": [
+    {
+     "what": "a pointing trowel and a tub of lime gone hard",
+     "dc": 10,
+     "how": "on a bench in the station"
+    },
+    {
+     "what": "the door the Marnes did not know was a door until S.1",
+     "dc": 15,
+     "how": "from the drift side"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-16",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "16",
+   "name": "The Ninth Stair",
+   "zone": "z1",
+   "light": "none; lamps only",
+   "sound": "none: the water is perfectly still",
+   "smell": "warm water and iron",
+   "use": [
+    "the Ninth Stair: as far down as anyone goes",
+    "the Staff is read here"
+   ],
+   "finds": [
+    {
+     "what": "the five orders, cut above the last dry step",
+     "dc": 5,
+     "how": "by lamp"
+    },
+    {
+     "what": "the Staff, cut in spans and fingers, the water at the Mark",
+     "dc": 5,
+     "how": "plain to see"
+    }
+   ],
+   "who": [
+    {
+     "who": "Godith Marne",
+     "where": "on the last dry step",
+     "when": "at each reading of the Staff"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "kell-tor-17",
+   "plan": "kell-tor",
+   "planName": "Kell Tor and its black tarn",
+   "room": "17",
+   "name": "The Drowned Levels",
+   "zone": "z1",
+   "light": "not seen",
+   "sound": "not known",
+   "smell": "not known",
+   "use": [
+    "none: the Drowned Levels are under the water and are known only from the plan chest"
+   ],
+   "finds": [],
    "who": [],
    "hunts": []
   },

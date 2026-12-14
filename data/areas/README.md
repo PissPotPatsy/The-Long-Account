@@ -139,8 +139,8 @@ steaming water; bare cracked ground that shimmers. Water, and otherwise nothing.
 | Z4 | 79 of 79 | 94 of 94, in 20 plans (the lost towns' index sheet and the Nailhouse added at the twenty-fourth sitting): `z4-rooms.json` (11 point to the zone sheet). The Corpseway's and Low Harrow's rooms are in `z3-rooms.json` with their plans. The Lower Ossuary of Saint Orra's Steps is kept shut: its sheet says only what the plan says |
 | Z4b | 57 of 57 | 60 of 60, in 17 plans (the basin's index sheet added at the twenty-fourth sitting): `z4b-rooms.json` (15 point to the zone sheet) |
 | Z2 | 80 of 80 | 133 of 133, in 27 plans: `z2-rooms.json` (21 point to the zone sheet). Halwen House's room nobody claims is kept shut |
-| Z1 | 67 of 67 | 58 of 58, in 16 plans: `z1-rooms.json` (23 point to the zone sheet). Kell Tor's inside is kept shut |
-| Z7 | 81 of 81 | 132 of 132, in 25 plans: `z7-rooms.json` (11 point to the zone sheet). `vault-edge` has no sheets, by rule; the walled galleries and Kell Tor's inside are kept shut |
+| Z1 | 67 of 67 | 73 of 73, in 16 plans: `z1-rooms.json` (23 point to the zone sheet). Kell Tor's inside is set down from the approved design (O35, fifteen rooms added at the thirty-seventh sitting); what is behind its three walls is kept shut |
+| Z7 | 81 of 81 | 132 of 132, in 25 plans: `z7-rooms.json` (11 point to the zone sheet). `vault-edge` has no sheets, by rule; the walled galleries are kept shut |
 | Z5 | 48 of 48 | 66 of 66, in 14 plans: `z5-rooms.json` (4 point to the zone sheet). The Salt Trace's fen stretch is here, because Z5's sheet points to it |
 | Z6 | 50 of 50 | 44 of 44, in 10 plans: `z6-rooms.json` (12 point to the zone sheet). The typical grange-hold plan is here, because Z6's sheet points to it |
 | Z8a | 43 of 43 | 43 of 43, in 11 plans (the Slate Sea added at the twenty-fourth sitting): `z8a-rooms.json` (9 point to the zone sheet). The Bloom Quarter is not entered |
@@ -164,5 +164,5 @@ steaming water; bare cracked ground that shimmers. Water, and otherwise nothing.
 | Z10 | 7 of 7 | 6 of 6, in 1 plan (4 point to the zone sheet) |
 | Z11 | 6 of 6 | 5 of 5, in 1 plan (all point to the zone sheet) |
 
-**All 28 zones are done: 911 zone places and 989 rooms in 228 plans.** The one plan without sheets is `vault-edge`,
-by rule. 911 + 989 + its 2 entries = the 1,902 key entries of the floor plans page.
+**All 28 zones are done: 911 zone places and 1,004 rooms in 228 plans.** The one plan without sheets is `vault-edge`,
+by rule. 911 + 1,004 + its 2 entries = the 1,917 key entries of the floor plans page.
