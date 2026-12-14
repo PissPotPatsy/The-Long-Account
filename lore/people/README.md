@@ -20,7 +20,7 @@ Older full entries stay where they were written, and the table points to them.
 **Settled (O11):** the Merewick Mara Venn and Harl are the only ones; the lost faction bible's road carrier and
 toll-keeper are retired with it.
 
-**246 entries** (169 as compiled on 2026-11-19; 8 atlas people the index lacked and the 69 people of the additions, accepted under O28, added 2026-12-13). A row may name a household or a group.
+**269 entries** (169 as compiled on 2026-11-19; 8 atlas people the index lacked and the 69 people of the additions, accepted under O28, added 2026-12-13; 23 people of the novel *Held the Gate*, canon under O29 to O31, added 2026-12-14). A row may name a household or a group.
 
 | Name | Who | Where | State | Full entry |
 |---|---|---|---|---|
@@ -28,6 +28,8 @@ toll-keeper are retired with it.
 | Ada Wellock | Leader of the Bank folk | The Burning Bank | Alive | [`the-fen.md`](the-fen.md) |
 | Adam Haddon | Slag-Lord of Hob's Height | Hob's Height | Led his people out, S.1 | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
 | Agnes Kemble | Serjeant of the Causeway tower | The Causeway tower | Unknown since S.29 | [`the-watchhouse.md`](the-watchhouse.md) |
+| Alban Reek | A name in the Slagcrown's Seam Roll | The Slagcrown | Did not answer | [`../held-the-gate.md`](../held-the-gate.md) |
+| Aldith | Mason who speaks for the Fold's people | Saint Vey's Fold | Alive | [`../held-the-gate.md`](../held-the-gate.md) |
 | Aldo Flitch and Smut | Companion and his old dog (Act II) | The Bell Road | Alive | [`godot-people.md` §4](../godot-people.md) |
 | Aldous Penk | Reeve, chair of the Wardmote | Dunmere | Alive | [`the-fen.md`](the-fen.md) |
 | Aldric III | King, S.-44 to S.-15 |  | Dead | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
@@ -38,9 +40,11 @@ toll-keeper are retired with it.
 | Amis Brough | Eldest of the Moss Hythe cutters | Moss Hythe | Dead, S.24 | [`the-fen.md`](the-fen.md) |
 | Ancel Brode | Hewers' Lodge spokesman who refused the ground | The Slagcrown | Dead | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
 | Annet | Traveller who sent the Roofed Mile warning board | The Roofed Mile | Unknown | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
+| Ansel and Dunn | Men of the Watchhouse | The Watchhouse | Died on the roof in the siege (the novel, chapter 22) | [`../held-the-gate.md`](../held-the-gate.md) |
 | Ansel Froude | Second of the Sledge-men | The Cold Edge and the Hoar | Alive | [`people-additions`](../people-additions/README.md) |
 | Anselm Crewe, Father | Priest of Saint Ebbe's who left | Unknown | Unknown | [`the-fen.md`](the-fen.md) |
 | Ansgar Voll | A master cutter of the Deeps | Halsing | Alive | [`people-additions`](../people-additions/README.md) |
+| Arn Aske | Royce and Ivett Aske's grown son | The Bent Span | Alive | [`../held-the-gate.md`](../held-the-gate.md) |
 | Aud | A listener; leads them, so far as anyone does | The Low Galleries, Greystair | Alive | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
 | Aveline Croft | The last shepherd | The Spiral Fold | Alive | [`9-the-wilds-between.md`](../atlas/9-the-wilds-between.md) |
 | Avice Stoke | Corpseway penitent, companion (Act II) | The Corpseway | Alive | [`godot-people.md` §4](../godot-people.md) |
@@ -57,6 +61,7 @@ toll-keeper are retired with it.
 | Brother Bede | Keeper of the Register Hall, blind | Saint Orra's Steps | Alive | [`the-fen.md`](the-fen.md) |
 | Brother Coll Hathe | Recovery claimant for the southern Keeping | Saint Vey's Fold | Alive | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
 | Brother Osmund Lyle | Lay brother of the Priory, keeper of the Exiles' Ground | The Exiles' Ground | Alive | [`people-additions`](../people-additions/README.md) |
+| Bryce | A Coldbarrow refugee, a smith, and his wife | The Watchhouse | Bryce died in the siege (the novel, chapter 22) | [`../held-the-gate.md`](../held-the-gate.md) |
 | Bryde Hallam | Keeper of the Lazaret Rocks | The Lazaret Rocks | Alive | [`the-round.md`](the-round.md) |
 | Cass Dunnock | Second of the Unhired | The Salt Trace and the Downs | Alive | [`people-additions`](../people-additions/README.md) |
 | Cerrin Vane | Slag-Lord of the Slagcrown; ordered the Breaking | The Slagcrown | Not recorded | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
@@ -69,6 +74,7 @@ toll-keeper are retired with it.
 | Cress | The rag-girl | The Watchhouse | Alive | [`the-watchhouse.md`](the-watchhouse.md) |
 | Cuddy | The band's knot-tier | The Drowned Lantern | Alive | [`godot-people.md` §3](../godot-people.md) |
 | Dace Ormer | Eel-boy, companion (Act I) | The Watchhouse ground | Alive | [`godot-people.md` §4](../godot-people.md) |
+| Dack | One of Brother Coll Hathe's hired escorts | Saint Vey's Fold | Alive, his arm hurt (the novel, chapter 16) | [`../held-the-gate.md`](../held-the-gate.md) |
 | Dain Orrel | Silt Reader: poles and crossings | The Dry Table | Alive | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
 | Dame Oriane Vasse | Keeper of the guest-house at Saint-Aumere | Saint-Aumere | Alive | [`people-additions`](../people-additions/README.md) |
 | Davy Scobie | Second of the False Cradle | The Wrack Shore | Alive | [`people-additions`](../people-additions/README.md) |
@@ -89,6 +95,7 @@ toll-keeper are retired with it.
 | Edda Vennick | Sounding hand | Rook's Stair | Alive | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
 | Edda Wray | Stake-hand, tied to the hall post | The Watchhouse | Alive | [`godot-people.md` §1](../godot-people.md) |
 | Edith Brode | Spokeswoman of the Low Lodge | Halsing | Alive | [`the-round.md`](the-round.md) |
+| Edric Voss | Breaker on the Slagcrown's wall crew, tag 412; father of Ysolt and Ham | The Slagcrown | Did not answer (the Seam Roll) | [`../held-the-gate.md`](../held-the-gate.md) |
 | Edwin Hearne | A pitch-boiler who trades at the Trade Stone | The Trade Stone | Alive | [`people-additions`](../people-additions/README.md) |
 | Edwy Pole and his widow | Stone carrier, dead beyond the fifth pier; his widow | The Roofed Mile, Rook's Stair | He is dead; she is alive | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
 | Elowen Kerris | An egger of Gannet Quay | Gannet Quay | Alive | [`people-additions`](../people-additions/README.md) |
@@ -108,6 +115,7 @@ toll-keeper are retired with it.
 | Garth Collier | Drover | Bellwether Yard (summer) | Alive | [`the-fen.md`](the-fen.md) |
 | Gideon Pask | Captain of Whitlow Grange's wintermen | Whitlow Grange | Alive | [`people-additions`](../people-additions/README.md) |
 | Gil Rudd | Door-warden | The Watchhouse | Dies in the novel | [`the-watchhouse.md`](the-watchhouse.md) |
+| Gilda Aske | Arn Aske's wife, of the Bent Span household | The Bent Span | Alive | [`../held-the-gate.md`](../held-the-gate.md) |
 | Gise Marrable | Lamp-woman, companion (Act III) | The highlands | Alive | [`godot-people.md` §4](../godot-people.md) |
 | Godric II | The Chartering King |  | Dead, S.-181 | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
 | Goody Tace Trew | Who paints the planks of the Borrowed Names | The Borrowed Names | Alive | [`people-additions`](../people-additions/README.md) |
@@ -116,10 +124,12 @@ toll-keeper are retired with it.
 | Hadrin Mott | Cutwarden work caller | The Drowned Measures | Alive | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
 | Hal Renshaw | Leader of the Dodgers | The Marrow Passes | Alive | [`people-additions`](../people-additions/README.md) |
 | Halu | Lamp-tender of the Six Slips | The Six Slips | Alive | [`people-additions`](../people-additions/README.md) |
+| Ham Voss | Edric Voss's son | The Slagcrown | Not recorded | [`../held-the-gate.md`](../held-the-gate.md) |
 | Hamelin Lynde | Slagcrown under-priest who rang the bell | The Slagcrown | Not recorded | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
 | Hamon Strand | Abbot who blessed the descent | The Slagcrown | Not recorded | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
 | Hanna Teague | Ned Coppin's widow | Brackenreach | Alive | [`the-fen.md`](the-fen.md) |
 | Harl of Merewick, his widow and daughter | Lost cart and son; a deferred claim | Merewick | He is dead; they are alive | [`the-fen.md`](the-fen.md) |
+| Harne | One of Brother Coll Hathe's hired escorts | Saint Vey's Fold | Died in the novel (chapter 16) | [`../held-the-gate.md`](../held-the-gate.md) |
 | Hawise Scarth | Old healer of the meres | North of Merewick | Dead | [`the-fen.md`](the-fen.md) |
 | Hedd Renn | The man who repaired the wheel | Dunmere | Alive | [`dunmere-first-arrivals.md`](../dunmere-first-arrivals.md) |
 | Hesh Split-Lip | Leader of the Gutter Kin | Halwen House | Alive | [`gutter-kin-members.md`](../gutter-kin-members.md) |
@@ -128,14 +138,17 @@ toll-keeper are retired with it.
 | Hester Gowt | Second of the Charter's Heirs | The highland edge | Alive | [`people-additions`](../people-additions/README.md) |
 | Hilde Brennock, Mother | Leader of the Keepers of the Steps | Saint Orra's Steps | Alive | [`the-fen.md`](the-fen.md) |
 | Hildy Coyle | Fen healer | The Spore Hollow | Dead, autumn S.29 | [`the-watchhouse.md`](the-watchhouse.md) |
+| Hob Carr | Head of a Watchhouse household on the lending night | The Watchhouse | Alive | [`../held-the-gate.md`](../held-the-gate.md) |
 | Hroald Skeld | Leader of the Oil-men | The Wrack Shore and the Skerries | Alive | [`people-additions`](../people-additions/README.md) |
 | Hugh Ardern | Harbour-marshal who fired the harbour | Wexhaven | Not recorded after S.3 | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
+| Hugh Sallow, Joss Penhale and Wilf Darrow | Names in the Slagcrown's Seam Roll | The Slagcrown | Did not answer | [`../held-the-gate.md`](../held-the-gate.md) |
 | Hulda, Ware and Agna Haskett | Smiths | The Nailhouse | Alive | [`the-fen.md`](the-fen.md) |
 | Ibbet | Gauge-keeper of the Flood Stair | The Flood Stair | Alive | [`people-additions`](../people-additions/README.md) |
 | Ide Varrow | The family's matriarch | Gull's Throat | Alive | [`9-the-wilds-between.md`](../atlas/9-the-wilds-between.md) |
 | Ines Corrant | Steward of the Deeps Company | Halsing | Alive | [`the-round.md`](the-round.md) |
 | Inga | Second of the Oil-men | The Wrack Shore and the Skerries | Alive | [`people-additions`](../people-additions/README.md) |
 | Iss | The cutter who insists a debt must end | Halwen House | Alive | [`gutter-kin-members.md`](../gutter-kin-members.md) |
+| Ivett Aske | Royce Aske's wife, of the Bent Span household | The Bent Span | Alive | [`../held-the-gate.md`](../held-the-gate.md) |
 | Ivo Pargeter | Lime-man, companion (Act II) | The Bell Road | Alive | [`godot-people.md` §4](../godot-people.md) |
 | Jago Trevose | Chain-smith of Kestle Head | Kestle Head | Alive | [`people-additions`](../people-additions/README.md) |
 | Jed Ketteridge | Leader of the Sledge-men | The Cold Edge and the Hoar | Alive | [`people-additions`](../people-additions/README.md) |
@@ -148,6 +161,7 @@ toll-keeper are retired with it.
 | Josiah Clegg | Leader of the Charter's Heirs | The highland edge | Alive | [`people-additions`](../people-additions/README.md) |
 | Joss Sefton | Carter | The Causeway | Missing, S.29 | [`the-watchhouse.md`](the-watchhouse.md) |
 | Jost Brenner | The Company's watchman at the Assay Heap | The Assay Heap | Alive | [`people-additions`](../people-additions/README.md) |
+| Jude Marle | A road hand Oren Vale hired by the week | Halwen House | Died in the novel (chapter 13) | [`../held-the-gate.md`](../held-the-gate.md) |
 | Kasper Ruhl | Second of the Proctors | Halsing | Alive | [`people-additions`](../people-additions/README.md) |
 | Kett | The scout already leaving | Halwen House | Alive | [`gutter-kin-members.md`](../gutter-kin-members.md) |
 | Kit Ewell | Slagcrown lamp-boy, witness | The fen | Lived to old age | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
@@ -159,6 +173,7 @@ toll-keeper are retired with it.
 | Lucan Daw | Factor of Daw and Sturry | Port Sable | Alive | [`the-round.md`](the-round.md) |
 | Luke Hesketh | The younger son | Hollowmere Dam | Alive | [`people-additions`](../people-additions/README.md) |
 | Mab | The Fen Healer's daughter |  | Died at four days, S.15 | [`the-fen.md`](the-fen.md) |
+| Madge Furlow and the Furlow households | The lime-burning households | The Split Kiln | Alive | [`../held-the-gate.md`](../held-the-gate.md) |
 | Maelin Voss | Named only | The Drowned Measures |  | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
 | Mag Tolliver | Second of the Dodgers | The Marrow Passes | Alive | [`people-additions`](../people-additions/README.md) |
 | Mara Holt, Osric Dane, Fenna Wale, Tollen Pike | The Low Rack Four | The Drowned Measures | Alive | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
@@ -181,6 +196,7 @@ toll-keeper are retired with it.
 | Mun Addy | Fowler of the Cold Edge | The Cold Edge | Alive | [`people-additions`](../people-additions/README.md) |
 | Nan Curlew | Leader of the Crooked Line | The Blackfen | Alive | [`people-additions`](../people-additions/README.md) |
 | Ned Coppin | Carrying partner, drowned | The Salt Trace | Dead, S.27 | [`the-fen.md`](the-fen.md) |
+| Ned Parr | A Cinder Factors carrier | The Bell Road and the fen | Alive | [`../held-the-gate.md`](../held-the-gate.md) |
 | Nella Senn | Twelve | Dunmere | Alive | [`dunmere-first-arrivals.md`](../dunmere-first-arrivals.md) |
 | Nera Halwen | Keeper of seed | The Last Gardens | Alive | [`the-last-gardens.md`](../the-last-gardens.md) |
 | Neris Kett | Silt Reader: field observations | The Dry Table | Alive | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
@@ -188,8 +204,10 @@ toll-keeper are retired with it.
 | Noll Fen | Young repair hand of the Garden Hands | Halwen House | Alive | [`garden-hands.md`](../garden-hands.md) |
 | Odd Brekke | A flenser | The Skerries | Alive | [`people-additions`](../people-additions/README.md) |
 | Odo Starke | Peat-cutter of the Nine Stakes | The Spore Hollow | Dead, autumn S.29 | [`the-watchhouse.md`](the-watchhouse.md) |
+| Old Annis | Drew the sun with a face on the tally-room plaster | The Watchhouse | Dead | [`../held-the-gate.md`](../held-the-gate.md) |
 | Old Edrin | Bell-tender | The Bell-Tender's House | Alive | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
 | Old Peg Truss | Second of the Dumb Company | The Bell Road | Alive | [`people-additions`](../people-additions/README.md) |
+| Oram, the widow | Speaks for Coldbarrow's storehouse remnant, the last five | Coldbarrow | Alive | [`../held-the-gate.md`](../held-the-gate.md) |
 | Oren Vale, Serjeant | Leader of the Halwen Remnant | Halwen House | Alive | [`halwen-remnant.md`](../halwen-remnant.md) |
 | Oren Vey | Garran's son, missing on the charcoal path | Alder Fold | Missing | [`dunmere-first-arrivals.md`](../dunmere-first-arrivals.md) |
 | Orenna Sedge | Bank keeper | The Drowned Measures | Alive | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
@@ -214,6 +232,7 @@ toll-keeper are retired with it.
 | Rauth Kell | Halwen Remnant retainer | Halwen House | Alive | [`halwen-remnant.md`](../halwen-remnant.md) |
 | Reuben Hesketh | Elder son of the dam-warden at Hollowmere | Hollowmere Dam | Alive | [`people-additions`](../people-additions/README.md) |
 | Rohese Tarrant | Slag-Lord of Greystair | Greystair | Last seen S.2 | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
+| Royce Aske | Keeps the Bent Span, with his household | The Bent Span | Alive | [`../held-the-gate.md`](../held-the-gate.md) |
 | Ruan Pellow, Harbourmaster | Harbourmaster | Gannet Quay | Alive | [`8-the-wider-round.md`](../atlas/8-the-wider-round.md) |
 | Rusk Senn | The reluctant arrival | Dunmere | Alive | [`dunmere-first-arrivals.md`](../dunmere-first-arrivals.md) |
 | Ruth Tench | His wife | The Pound | Alive | [`people-additions`](../people-additions/README.md) |
@@ -221,12 +240,14 @@ toll-keeper are retired with it.
 | Sabra Finch | Prospector on the Cold Edge | The Cold Edge | Alive | [`people-additions`](../people-additions/README.md) |
 | Saint Edras of the Kept Hand | A local saint | Halwen House chapel | Long dead | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
 | Sarey Reddle | From the fen, waiting at a cove to sign | A cove on the Wrack Shore | Alive | [`people-additions`](../people-additions/README.md) |
+| Sayer, the widow | Head of a Watchhouse household on the lending night | The Watchhouse | Alive | [`../held-the-gate.md`](../held-the-gate.md) |
 | Sella Morn | Keeper of the water | The Last Gardens | Alive | [`the-last-gardens.md`](../the-last-gardens.md) |
 | Sella Vey | Cutwarden opening keeper | The Drowned Measures | Alive | [`the-bell-road-and-the-measures.md`](the-bell-road-and-the-measures.md) |
 | Sere | The elder who fears becoming an object | Halwen House | Dies in the novel | [`gutter-kin-members.md`](../gutter-kin-members.md) |
 | Serjeant Petrok Nance | Of the Compact patrol that rides the ditch at the Compact Stones | The Compact Stones | Alive | [`people-additions`](../people-additions/README.md) |
 | Seth Tench | Who keeps goats in the Pound | The Pound | Alive | [`people-additions`](../people-additions/README.md) |
 | Sib Arden | Says she came back from silence | The reed hamlets beyond Merewick | Alive | [`the-fen.md`](the-fen.md) |
+| Sibby Reek | Widow of Alban Reek, a name in the Seam Roll | The Slagcrown | Not recorded | [`../held-the-gate.md`](../held-the-gate.md) |
 | Sigrun Ness | A boat-wife of the Skerries | The Skerries | Alive | [`people-additions`](../people-additions/README.md) |
 | Sim Garlick | Leader of the Dumb Company | The Bell Road | Alive | [`people-additions`](../people-additions/README.md) |
 | Siskin | Leader of the Quay Children | Wexhaven | Alive | [`people-additions`](../people-additions/README.md) |
@@ -238,6 +259,7 @@ toll-keeper are retired with it.
 | Tamesh | Second of the Debt's Hands | The Downs and Wexhaven's country | Alive | [`people-additions`](../people-additions/README.md) |
 | Tamsin Gale | Watch at the gap | The Long Stable | Dead, S.29 | [`the-watchhouse.md`](the-watchhouse.md) |
 | Tamsyn Goss | A notary of Port Sable | Port Sable | Alive | [`people-additions`](../people-additions/README.md) |
+| Tansy | A Coldbarrow refugee who coughs | The Watchhouse | Alive, coughing | [`../held-the-gate.md`](../held-the-gate.md) |
 | Tern Roke | Rigger of the Grey Lash | The Bell Road | Alive | [`grey-lash.md`](../grey-lash.md) |
 | The eight background survivors | The player's backgrounds, never named | The Watchhouse | Alive | [`godot-people.md` §2](../godot-people.md) |
 | The Fallow household and Widow Pruett | On the parish register leaf | The Causeway | Unknown | [`the-watchhouse.md`](the-watchhouse.md) |
@@ -270,3 +292,4 @@ toll-keeper are retired with it.
 | Ysabeau, Queen | Queen of Vauclere | Saint-Aumere | Alive | [`the-round.md`](the-round.md) |
 | Ysmay Marne | Slag-Lord of Kell Tor | Kell Tor | Behind its gate since S.1 | [`the-citadels-and-the-kingdom.md`](the-citadels-and-the-kingdom.md) |
 | Ysolde Vey | Gate-reeve | Dunmere | Alive | [`the-fen.md`](the-fen.md) |
+| Ysolt Voss | Edric Voss's daughter, Aud's mother; goes to the shaft head at every change of shift since she was sixteen | Under the hill, the listeners' Quiet | Alive (O31) | [`../held-the-gate.md`](../held-the-gate.md) |
