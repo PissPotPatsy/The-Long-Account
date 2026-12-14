@@ -76,8 +76,9 @@ story where the game needs it; make a new public repo for the game, separate fro
   `data/people.json`, `data/bands.json`.
 - Area sheets (A2): **67 of 67 places on the Z3 zone sheet** (`data/areas/z3.json`: 78 things to find, 113 things
   to use, 48 lines of what hunts) and **94 of 94 rooms in Z3's 13 plans** (`data/areas/z3-rooms.json`: 133 things
-  to find, 172 to use). **79 of 79 places on the Z4 zone sheet** (`data/areas/z4.json`). New, not ruled on.
-  Z4's rooms and 26 zones to go.
+  to find, 172 to use). **79 of 79 places on the Z4 zone sheet** (`data/areas/z4.json`) and **83 of 83 rooms in
+  Z4's 18 plans** (`data/areas/z4-rooms.json`). New, not ruled on. In all: 146 zone places and 177 rooms of 2 zones;
+  26 zones to go.
 - Five pictures of the look.
 
 ## The work, in order
@@ -89,7 +90,7 @@ story where the game needs it; make a new public repo for the game, separate fro
   (doors, levers, bells, hearths, thresholds); what can be found and how hard it is to find; who stands where at
   each time of day; what hunts and when. One zone per batch, in the order of the road below. Each zone is two
   batches: the places on its zone sheet, then the numbered rooms of its own plans (`data/areas/<zone>-rooms`).
-  The format is in `data/areas/README.md`. **Z3 done (zone sheet and rooms). Z4: zone sheet done; rooms next.**
+  The format is in `data/areas/README.md`. **Z3 and Z4 done (zone sheets and rooms). Z4b next.**
 
 **B. An area book for each of the 28 zones**: its lore in one page; its characters; its part of the main road; side
 quests (at least one for each named place); shops with stock and prices; every person's lines; cutscenes as numbered
@@ -142,3 +143,4 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-13, third sitting: A2 for Z3's zone sheet done (67 sheets). Next: A2 for the rooms of Z3's plans, then Z4.
 - 2026-12-13, fourth sitting: A2 for the 94 rooms of Z3's 13 plans done. Next: A2 for Z4's zone sheet, then its rooms.
 - 2026-12-13, fifth sitting: A2 for Z4's zone sheet done (79 sheets). Next: the rooms of Z4's plans, then Z4b.
+- 2026-12-13, sixth sitting: A2 for the 83 rooms of Z4's 18 plans done. Next: Z4b's zone sheet, then its rooms.
