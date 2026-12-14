@@ -409,16 +409,69 @@ function trollHurt(t) { const r = trollStand(0, true);
 function trollFall(t) { const r = trollStand(0, true), down = { ...r, lean: 1.52, crouch: 9, hN: 1.1, kN: 1.3, hF: 0.9, kF: 1.4, sN: 1.45, eN: -0.1, sF: 1.3, eF: -0.1, head: -0.4, ear: 0, breath: 0, jaw: 0.3 };
   return between([r, { ...r, dx: -2, lean: 0.65, head: 0.9, jaw: 1, ear: 1.5, sN: 1.6, sF: 1.2 }, { ...r, lean: 1.2, crouch: 4, hN: 0.6, kN: 1.1, hF: 0.5, kF: 1.2, sN: 0.7, sF: 0.6, head: 0.1 }, { ...down, crouch: 6, lean: 1.4 }, down, down], t); }      // it goes down onto its fists, then onto its face, and does not move
 
+// The Roofed Mile animal, the gallery-crawler (lore/bestiary.md: unidentified, witnessed once). About 2.0 to 2.4 m
+// long and 0.9 to 1.1 m at the shoulder; pale and nearly hairless; forelegs too heavy for the rest of it, thick through
+// the joints; hindquarters crouched low; a head that turns toward you without the body turning; clicking claws; a wet
+// nose. Drawn in the game's own hand from those words alone: a long low pale thing, all its weight in the front.
+const CRW = { skin: ramp('#a3907f', 0.03), skinD: ramp('#7f6e62'), joint: ramp('#957f70'), claw: ramp('#2c2724'), gum: ramp('#7a4a48'), nose: ['#0c0b0c', '#161416', '#262226', '#4a4448', '#d8d4dc'], hair: '#6e665e', vein: '#8e7f86' };
+function crawlerFig(p) {
+  const W = 96, H = 88, g = new Fine(W, H), gy = H - 5, cx = 46 + (p.dx || 0), cr = p.crouch || 0, bob = p.bob || 0;
+  const S0 = [cx + 10, gy - 30 + cr + bob - (p.rear || 0) * 18], Hp0 = [cx - 20, gy - 13 + cr * 0.5 + bob];
+  const fore = (S, a, b) => { const e = at(S, 15, a), w = at(e, 27, a - b), paw = at(w, 4, a - b + 1.35); return { S, e, w, paw }; };      // the upper arm rises, so the elbow stands above the back; the forearm, long and heavy, comes down to the ground
+  const hind = (Hp, a, b) => { const k = at(Hp, 7, a + 1.2 + b * 0.3), h = at(k, 7, a - 0.9 - b * 0.5), paw = [h[0] + 3, h[1] + 0.8]; return { Hp, k, h, paw }; };      // folded low under it
+  let FN = fore(S0, p.aF, p.bF), FF = fore(S0, p.aFf, p.bFf), HN = hind(Hp0, p.aH, p.bH), HF = hind(Hp0, p.aHf, p.bHf);
+  const low = Math.max(HN.paw[1], HF.paw[1], ...(p.rear ? [] : [FN.paw[1], FF.paw[1]])), drop = (gy - 1) - low;
+  const sh = (q) => [q[0], q[1] + drop], S = sh(S0), Hp = sh(Hp0); FN = fore(S, p.aF, p.bF); FF = fore(S, p.aFf, p.bFf); HN = hind(Hp, p.aH, p.bH); HF = hind(Hp, p.aHf, p.bHf);
+  const C = CRW.skin, Cd = darker(CRW.skinD), Cdd = darker(darker(CRW.skinD));
+  const legF = (L, r, near) => { g.cap(L.S[0], L.S[1] + 3, 5.8, L.e[0], L.e[1], 4.4, r); g.ell(L.e[0], L.e[1], 5.0, 4.6, near ? CRW.joint : r);      // the shoulder and a swollen elbow
+    g.cap(L.e[0], L.e[1], 4.6, L.w[0], L.w[1], 3.6, r); g.ell(L.w[0], L.w[1], 3.9, 3.4, near ? CRW.joint : r); g.ell(L.paw[0], L.paw[1] - 0.6, 3.8, 1.9, r);      // the wrist as thick as the forearm; a broad flat foot
+    for (let i = 0; i < 4; i++) { const cx0 = L.paw[0] + 1.4 + i * 0.9, cy0 = L.paw[1] - 1 + i * 0.25; g.cap(cx0, cy0, 0.55, cx0 + 2.6, cy0 + 1.1 - (p.claw || 0) * 0.8, 0.25, CRW.claw); } };      // the claws, long and dark; they click on stone
+  const legH = (L, r) => { g.cap(L.Hp[0], L.Hp[1], 5.8, L.k[0], L.k[1], 3.0, r); g.cap(L.k[0], L.k[1], 2.4, L.h[0], L.h[1], 1.8, r); g.ell(L.paw[0] - 0.8, L.paw[1] - 0.6, 2.6, 1.3, r); for (let i = 0; i < 3; i++) g.ink(L.paw[0] + 1.4, L.paw[1] - 1.2 + i * 0.5, CRW.claw[1]); };
+  legH(HF, Cdd); legF(FF, Cdd, false);
+  // the body: deep and heavy over the shoulders, falling away to narrow low haunches; the spine showing; a short bare tail
+  g.cap(Hp[0] + 1, Hp[1] - 1, 6.0, S[0] - 2, S[1] + 1, 10.5, C); g.ell(S[0] - 2.5, S[1] + 3 + (p.breath || 0) * 0.4, 10.5, 10, C); g.ell(Hp[0] + 1, Hp[1], 6.2, 6.0, C);
+  g.cap(Hp[0] - 5, Hp[1] - 1, 1.6, Hp[0] - 11, Hp[1] + 3 + (p.tail || 0) * 2, 0.7, Cd);
+  for (let i = 0; i < 8; i++) { const t = i / 7, x = Hp[0] + 1 + (S[0] - 4 - Hp[0] - 1) * t, y = Hp[1] - 5.6 + (S[1] - 9.6 - (Hp[1] - 5.6)) * t; g.dot(x, y, C[4]); g.dot(x + 0.5, y + 0.6, C[1]); }      // the knuckles of the spine under the bare hide
+  for (let i = 0; i < 5; i++) g.hair(S[0] - 9 + i * 2.2, S[1] + 2, S[0] - 9.6 + i * 2.2, S[1] + 9, C[1]);      // ribs
+  for (let i = 0; i < 6; i++) g.hair(S[0] - 6 + i * 3, S[1] - 6 + (i % 2), S[0] - 4.2 + i * 3, S[1] - 2 + (i % 3), CRW.vein);      // veins showing through pale skin
+  legH(HN, C); legF(FN, C, true);
+  // the head: it turns toward what it hears without the body turning; a broad flat skull, a blunt muzzle, a wet nose
+  const lk = p.look || 0, neck = [S[0] + 6, S[1] + 2], Hc = [S[0] + 17 + (p.reach || 0) * 3 - lk * 2, S[1] + 7 + (p.head || 0) * 6 - (p.rear || 0) * 2];      // low, slung out ahead of the forelegs
+  g.cap(neck[0] - 2, neck[1] + 1, 7, Hc[0] - 1, Hc[1], 5, C);
+  g.ell(Hc[0], Hc[1], 6.8 - lk * 0.8, 3.5, C); g.cap(Hc[0] - 4, Hc[1] - 2.6, 1.6, Hc[0] + 4, Hc[1] - 3.2, 1.2, CRW.skinD);      // a long flat skull, a ridge over it
+  const jaw = p.jaw || 0, mx = Hc[0] + 9 - lk * 3, my = Hc[1] + 1.6;
+  g.cap(Hc[0] + 1, Hc[1] + 0.5, 3.2, mx, my, 2.0 + lk * 0.4, C);
+  if (jaw > 0.05) { g.cap(Hc[0] + 1, Hc[1] + 3, 2.4, mx - 0.6, my + 2.4 + jaw * 3, 1.6, CRW.skinD); g.cap(Hc[0] + 2, Hc[1] + 2.6, 1.6, mx - 1.2, my + 1.6 + jaw * 2, 1.0, CRW.gum); for (let i = 0; i < 4; i++) g.dot(Hc[0] + 2.4 + i * 1.1 * (1 - lk * 0.4), my + 1.0 + jaw * (0.6 + i * 0.35), R.tooth[3]); }
+  g.ell(mx + 0.8, my - 0.4, 1.4, 1.2, CRW.nose); g.dot(mx + 1.2, my - 1.0, '#f2f0f6');      // the wet nose, a point of light on it
+  for (const ex of lk > 0.5 ? [Hc[0] + 2.6, Hc[0] + 0.4] : [Hc[0] + 3.0]) { g.ell(ex, Hc[1] - 1.2, 0.8, 0.6, ['#0d0c0c', '#141313', '#201e1d', '#3a3532', '#55504a']); g.dot(ex + 0.4, Hc[1] - 1.9, '#c9c0a8'); }      // small eyes; turned toward you, both show
+  g.hair(Hc[0] - 3, Hc[1] - 3.6, Hc[0] + 3.4, Hc[1] - 3.2, C[1]);
+  // a few coarse hairs, and nothing else: it is nearly hairless
+  let q = 29; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 24; i++) { const t = r(), x = Hp[0] + (S[0] - Hp[0]) * t, y = Hp[1] - 4 + (S[1] - 6 - Hp[1] + 4) * t + r() * 9; g.hair(x, y, x - 0.6, y - 1.4, CRW.hair); }
+  if (p.lime) for (let i = 0; i < 30; i++) g.dot(Hc[0] - 4 + r() * 12, Hc[1] - 5 + r() * 9, r() < 0.6 ? '#ecebe6' : '#d6d4cc');      // lime on its face
+  return g;
+}
+const CRB = { aF: 2.6, bF: 2.65, aFf: 2.45, bFf: 2.5, aH: 0, bH: 0, aHf: 0.15, bHf: 0, crouch: 0, bob: 0, dx: 0, head: 0, look: 0, jaw: 0, reach: 0, rear: 0, claw: 0, tail: 0, breath: 0, lime: 0 };
+function crawlerStand(t, ready) { const b = Math.sin(t * Math.PI * 2), turn = Math.max(0, Math.sin(t * Math.PI * 2 + 0.6)); return { ...CRB, breath: b, bob: b * 0.3, crouch: ready ? 3.5 : 1.5, look: ready ? 1 : turn > 0.7 ? 1 : 0, head: ready ? 0.3 : 0.1, claw: ready ? Math.max(0, Math.sin(t * Math.PI * 8)) : 0, jaw: ready ? 0.15 : 0 }; }      // still, the head comes round to you and the body does not
+function crawlerWalk(t) { const L = (ph) => { const a = (t + ph) * Math.PI * 2; return [0.42 * Math.sin(a), Math.max(0, Math.cos(a)) * 0.9]; }; const [aH, bH] = L(0), [aF, bF] = L(0.5), [aHf, bHf] = L(0.5), [aFf, bFf] = L(0);
+  return { ...CRB, aF: 2.6 + aF * 0.6, bF: 2.65 + aF * 0.4 - bF * 0.5, aFf: 2.45 + aFf * 0.6, bFf: 2.5 + aFf * 0.4 - bFf * 0.5, aH, bH, aHf, bHf, bob: -Math.abs(Math.sin(t * Math.PI * 2)) * 0.8, crouch: 3, look: 1, head: 0.25, claw: Math.max(0, Math.sin(t * Math.PI * 4)) }; }      // a slow sidelong walk, low, the head on you all the way
+function crawlerAttack(t) { const r = crawlerStand(0, true);
+  return between([r, { ...r, crouch: 6, aF: 2.0, bF: 2.6, aH: 0.3, bH: 0.3, look: 0, head: 0.4 }, { ...r, dx: 5, rear: 0.8, aF: 2.95, bF: 1.9, aFf: 2.8, bFf: 1.8, reach: 1, jaw: 1, look: 0, claw: 1, head: -0.2 }, { ...r, dx: 8, rear: 0.2, aF: 2.3, bF: 2.0, aFf: 2.1, bFf: 2.0, reach: 1.2, jaw: 0.6, look: 0, head: 0.3 }, { ...r, dx: 6, crouch: 4, aF: 2.2, bF: 2.3, jaw: 0.3, look: 0.5 }, r], t); }      // it rears a little, brings the heavy forelegs down, and bites
+function crawlerHurt(t) { const r = crawlerStand(0, true);
+  return between([r, { ...r, dx: -4, crouch: 5, head: -0.5, jaw: 0.9, look: 0, aF: 2.6, bF: 2.9, tail: 1 }, { ...r, dx: -2.5, crouch: 4, head: 0.2, look: 1 }, { ...r, dx: -1 }, r], t); }
+function crawlerFall(t) { const r = crawlerStand(0, true), down = { ...r, crouch: 10, aF: 2.9, bF: 4.2, aFf: 2.7, bFf: 4.0, aH: 1.2, aHf: 1.0, head: 0.9, jaw: 0.25, look: 0, breath: 0, claw: 0, tail: 0.5 };
+  return between([r, { ...r, dx: -3, head: -0.6, jaw: 1, look: 0, rear: 0.3 }, { ...r, crouch: 8, aF: 2.4, bF: 3.2, aH: 0.7, bH: 1.0, head: 0.5, jaw: 0.4, look: 0 }, { ...down, crouch: 10 }, down, down], t); }
+
 
 // one strip per figure. ANIM gives [first frame, count] for each movement.
 export const ANIM = { idle: [0, 16], ready: [16, 16], walk: [32, 22], attack: [54, 20], hurt: [74, 18], fall: [92, 24] }, FRAMES = 116, SHEET_COLS = 16, SHEET_ROWS = 8;
 export function sheet(kind) {
-  const isDog = kind === 'greymaw', isTroll = kind === 'troll', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind === 'lew-bare' ? 'lew' : kind; BARE = kind === 'lew-bare'; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = isTroll ? 256 : isOrk ? 224 : 192, fh = isTroll ? 208 : isOrk ? 200 : 176;
+  const isDog = kind === 'greymaw', isTroll = kind === 'troll', isCrw = kind === 'crawler', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind === 'lew-bare' ? 'lew' : kind; BARE = kind === 'lew-bare'; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = isTroll ? 256 : isOrk ? 224 : 192, fh = isTroll ? 208 : isOrk ? 200 : 176;
   const c = document.createElement('canvas'); c.width = fw * SHEET_COLS; c.height = fh * SHEET_ROWS; const ctx = c.getContext('2d');
-  const draw = (p) => isTroll ? trollFig(p) : isDog ? dogFig(p) : isGob ? goblinFig(p) : isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
+  const draw = (p) => isCrw ? crawlerFig(p) : isTroll ? trollFig(p) : isDog ? dogFig(p) : isGob ? goblinFig(p) : isOrk ? orkFig(kind === 'ork-shield' ? 'shield' : kind === 'ork-bare' ? 'bare' : 'cleaver', p) : person(who, p);
   const put = (i, p) => { const g = draw(p); g.softOutline(); g.blit(ctx, (i % SHEET_COLS) * fw, Math.floor(i / SHEET_COLS) * fh); };
   for (const [name, [s, n]] of Object.entries(ANIM)) for (let i = 0; i < n; i++) { const t = name === 'idle' || name === 'ready' || name === 'walk' ? i / n : i / (n - 1);
-    put(s + i, isTroll ? (name === 'idle' ? trollStand(t, false) : name === 'ready' ? trollStand(t, true) : name === 'walk' ? trollWalk(t) : name === 'attack' ? trollAttack(t) : name === 'hurt' ? trollHurt(t) : trollFall(t)) : isDog ? (name === 'idle' ? dogStand(t, false) : name === 'ready' ? dogStand(t, true) : name === 'walk' ? dogWalk(t) : name === 'attack' ? dogAttack(t) : name === 'hurt' ? dogHurt(t) : dogFall(t)) : name === 'idle' ? stand(who, t, false) : name === 'ready' ? stand(who, t, true) : name === 'walk' ? walkPose(who, t) : name === 'attack' ? attackPose(who, t) : name === 'hurt' ? hurtPose(who, t) : fallPose(who, t)); }
+    put(s + i, isCrw ? (name === 'idle' ? crawlerStand(t, false) : name === 'ready' ? crawlerStand(t, true) : name === 'walk' ? crawlerWalk(t) : name === 'attack' ? crawlerAttack(t) : name === 'hurt' ? crawlerHurt(t) : crawlerFall(t)) : isTroll ? (name === 'idle' ? trollStand(t, false) : name === 'ready' ? trollStand(t, true) : name === 'walk' ? trollWalk(t) : name === 'attack' ? trollAttack(t) : name === 'hurt' ? trollHurt(t) : trollFall(t)) : isDog ? (name === 'idle' ? dogStand(t, false) : name === 'ready' ? dogStand(t, true) : name === 'walk' ? dogWalk(t) : name === 'attack' ? dogAttack(t) : name === 'hurt' ? dogHurt(t) : dogFall(t)) : name === 'idle' ? stand(who, t, false) : name === 'ready' ? stand(who, t, true) : name === 'walk' ? walkPose(who, t) : name === 'attack' ? attackPose(who, t) : name === 'hurt' ? hurtPose(who, t) : fallPose(who, t)); }
   FOLK = null; BARE = false; return { canvas: c, fw, fh, n: FRAMES };
 }
 

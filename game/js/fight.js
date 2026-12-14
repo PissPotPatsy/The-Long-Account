@@ -36,7 +36,8 @@ export class Fight {
   acOf(u, ignoreShield) { let a = u.ac; if (u.shield && !u.shieldBroken && !u.shieldDown && !ignoreShield) a += u.shield; if (u.guard) a += 2; return a; }
   attack(from, to, o = {}) {
     let adv = !!o.adv || to.prone || to.counted; const dis = !!o.dis;
-    let r = this.d(20); if (adv && !dis) r = Math.max(r, this.d(20)); if (dis && !adv) r = Math.min(r, this.d(20));
+    let dis2 = dis; if (from.limeEyes) { dis2 = true; from.limeEyes = false; }
+    let r = this.d(20); if (adv && !dis2) r = Math.max(r, this.d(20)); if (dis2 && !adv) r = Math.min(r, this.d(20));
     const crit = r === 20, total = r + from.atk + (o.plus || 0), ac = this.acOf(to, o.ignoreShield);
     const hit = r !== 1 && (crit || total >= ac); let dmg = 0;
     if (hit) { dmg = this.roll(o.dmg || from.dmg, crit) + (o.extra ? this.roll(o.extra, crit) : 0); to.hp = Math.max(0, to.hp - dmg); }
@@ -70,6 +71,10 @@ export class Fight {
     const j = this.data.joint; if (j && j.needs.every((n) => { const p = this.unit(n); return !p.down && p.gauge >= 100 && !p.wind; })) {
       const t = foes.filter((e) => reach(e) && e.shield && !e.shieldBroken); out.push({ ...j, joint: true, targets: t.map((e) => e.id), why: t.length ? '' : 'No shield in reach to hang on.' });
     }
+    // what the bestiary says drives a kind off (its counter): lime thrown, if the company carries it; a light held at it, by the one who carries the lamp
+    const limed = foes.filter((e) => (e.fears || []).includes('lime')), lit = foes.filter((e) => (e.fears || []).includes('light') && !e.heldOff);
+    if (limed.length) out.push({ id: 'lime', name: 'Throw lime', says: 'Split a sack across it. It burns the thrower too.', targets: (this.data.lime || 0) > 0 ? limed.map((e) => e.id) : [], why: (this.data.lime || 0) > 0 ? '' : 'No lime carried.' });
+    if (lit.length && id === 'edda') out.push({ id: 'light', name: 'The lamp at it', says: 'Hold the light toward it. It will not come at a flame.', targets: lit.map((e) => e.id), why: '' });
     for (const k in FORMS) if (k !== this.form) out.push({ id: 'form:' + k, name: 'Call ' + FORMS[k].name, says: FORMS[k].says, form: true, targets: [null], why: '' });
     out.push({ id: 'hold', name: 'Hold', says: 'Wait, ready, for the others.', targets: [null], why: '' });
     return out;
@@ -79,6 +84,10 @@ export class Fight {
     this.waiting = null; u.guard = false; u.braced = false; u.held = false; const spend = () => { u.gauge = 0; };
     if (actId.startsWith('form:')) { const k = actId.slice(5); if (!this.setForm(k)) return false; u.gauge = 0; this.emit({ t: 'form', id, form: k, text: u.name + ' calls ' + FORMS[k].name + '.' }); return true; }
     const point = this.form === 'wedge' && u === this.front() && this.standing().length > 1;                              // the shoulders Help the point
+    if (actId === 'lime') { if (!t || (this.data.lime || 0) <= 0) return false; this.data.lime--; this.emit({ t: 'lime', id, to: t.id, left: this.data.lime, text: u.name + ' splits a sack of lime across it.' });
+      u.limeEyes = true; spend(); this.emit({ t: 'say', id, text: 'The lime takes ' + u.name + ' in the eyes too.' });      // "It burns eyes and throats, the thrower's too" (items-and-texts): the thrower's next blow is at a disadvantage (new)
+      t.down = true; t.fled = true; t.gauge = 0; this.emit({ t: 'flee', id: t.id, limed: true, text: 'Blinded, it backs off coughing, rubbing its muzzle on the paving, and goes home.' }); this.check(); return true; }
+    if (actId === 'light') { if (!t) return false; t.heldOff = 2; this.emit({ t: 'say', id, text: u.name + ' holds the lamp toward it. It cries out and gives ground.' }); spend(); return true; }
     if (actId === 'hold') { u.held = true; this.emit({ t: 'say', id, text: u.name + ' holds, ready.' }); return true; }
     if (actId === 'thrust') { const o = { act: 'thrust', name: 'Thrust', adv: point, plus: this.data.passage && this.form === 'file' ? 2 : 0, extra: this.data.passage && this.form === 'file' ? [1, 4, 0] : null }; this.attack(u, t, o);
       if (this.has(u, 'Two thrusts')) { const t2 = !t.down ? t : this.engaged(); if (t2 && !t2.down) this.attack(u, t2, { ...o, name: 'The second thrust' }); }      // Two thrusts (level 5)
@@ -114,6 +123,7 @@ export class Fight {
   enemyTurn(e) {
     e.gauge = 0; if (e.shieldDown) e.shieldDown--; if (e.pinned) { e.pinned = false; this.emit({ t: 'say', id: e.id, text: 'It tears itself off the stake.' }); return; }      // Driven home: it loses this turn
     if (e.prone) { e.prone = false; this.emit({ t: 'say', id: e.id, text: 'It gets its feet under it.' }); return; }
+    if (e.heldOff) { e.heldOff--; this.emit({ t: 'say', id: e.id, text: 'It will not come at the lamp. It sidles along the piers, out of the light.' }); return; }      // held off by a light (the bestiary): it loses its turns while the lamp is on it
     if (e.flank >= 0 && e.flank < 2 && this.form !== 'wall') { e.flank++; if (e.flank === 1) { this.emit({ t: 'flank', id: e.id, step: 1, text: 'The shield ork leaves the file and goes wide, north.' });
       // a call-out (new): the rearmost of those behind the front who is not winding up a blow sees it go and shouts. The front is busy with what is in front of him. Nobody free, a squall or a miasma: nobody calls it, and Edda's Call is the remedy. A thing called out is not a surprise when it arrives.
       const rear = this.standing().slice(1).filter((u) => !u.wind).slice(-1)[0]; if (rear && !this.called && !this.data.deaf && !this.data.blind) { this.called = true; this.emit({ t: 'callout', id: rear.id, about: e.id, seen: true }); } else if (!this.called) this.emit({ t: 'callout', id: null, about: e.id, seen: false }); } else { e.surprise = !this.called; this.emit({ t: 'flank', id: e.id, step: 2, text: e.surprise ? 'It is behind the rear rank.' : 'It comes round, and is met.' }); } return; }
