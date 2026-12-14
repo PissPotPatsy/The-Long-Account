@@ -81,8 +81,9 @@ story where the game needs it; make a new public repo for the game, separate fro
   in Z4b's 16 plans** (`data/areas/z4b-rooms.json`). **80 of 80 places on the Z2 zone sheet** (`data/areas/z2.json`) and **133 of 133 rooms
   in Z2's 27 plans** (`data/areas/z2-rooms.json`). **67 of 67 places on the Z1 zone sheet** (`data/areas/z1.json`) and **58 of 58 rooms
   in Z1's 16 plans** (`data/areas/z1-rooms.json`). **81 of 81 places on the Z7 zone sheet** (`data/areas/z7.json`) and **132 of 132 rooms in
-  Z7's 25 plans** (`data/areas/z7-rooms.json`; the Vault edge has no sheets, by rule). New, not ruled on. In all:
-  431 zone places and 559 rooms of 6 zones; 22 zones to go.
+  Z7's 25 plans** (`data/areas/z7-rooms.json`; the Vault edge has no sheets, by rule). **48 of 48 places on the Z5 zone sheet**
+  (`data/areas/z5.json`). New, not ruled on. In all: 479 zone places of 7 zones and 559 rooms of 6; Z5's rooms and
+  21 zones to go.
 - Five pictures of the look.
 
 ## The work, in order
@@ -94,7 +95,7 @@ story where the game needs it; make a new public repo for the game, separate fro
   (doors, levers, bells, hearths, thresholds); what can be found and how hard it is to find; who stands where at
   each time of day; what hunts and when. One zone per batch, in the order of the road below. Each zone is two
   batches: the places on its zone sheet, then the numbered rooms of its own plans (`data/areas/<zone>-rooms`).
-  The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2, Z1 and Z7 done (zone sheets and rooms). Z5 next.**
+  The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2, Z1 and Z7 done (zone sheets and rooms). Z5: zone sheet done; rooms next.**
 
 **B. An area book for each of the 28 zones**: its lore in one page; its characters; its part of the main road; side
 quests (at least one for each named place); shops with stock and prices; every person's lines; cutscenes as numbered
@@ -134,9 +135,10 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 
 ## Waiting on the owner
 
-- Make `PissPotPatsy/The-Long-Account` public, when ready.
-- Picture-making: the Canva credits are spent, and the Hugging Face connector reports its image tools switched off
-  in its own settings on huggingface.co. Claude cannot change either.
+- Make `PissPotPatsy/The-Long-Account` public (the owner, 2026-12-13: "I will make the repo public later").
+- Picture-making: the Canva credits are spent. The Hugging Face connector from Claude's directory runs with its
+  Spaces tools off ("gradio=none"); the owner has been told how to add it as a custom connector
+  (`https://huggingface.co/mcp?login`) and add an image Space at huggingface.co/settings/mcp.
 - The other session's story work now shows in the project docs (`claude/held-the-gate-rpg-sheet.md`,
   `claude/novel-inventions-for-ruling.md`). Say if there is more elsewhere.
 - The old repo's published page and `playtest` tag (see the status note).
@@ -159,3 +161,4 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-13, fourteenth sitting: A2 for Z7's zone sheet done (81 sheets). Next: Z7's rooms in two batches (the Citadels and the Deep, then the wilds and small sites), then Z5.
 - 2026-12-13, fifteenth sitting: A2 for 69 rooms of the four Citadels and the Deep done. Next: Z7's wilds and small sites (same src file), then Z5.
 - 2026-12-13, sixteenth sitting: A2 for the other 63 rooms of Z7 done (Z7 complete: 132 rooms in 25 plans). Next: Z5's zone sheet.
+- 2026-12-13, seventeenth sitting: A2 for Z5's zone sheet done (48 sheets). The owner on the old kinds' looks: "yes the look is good" (the goblin, ork, ogre and troll stand as they are). Next: Z5's rooms, then Z6.

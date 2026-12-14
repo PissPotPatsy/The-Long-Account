@@ -1,0 +1,1270 @@
+{
+ "zone": "z5",
+ "name": "Z5 · The Salt Trace and the Downs",
+ "sheets": [
+  {
+   "id": "z5-1",
+   "zone": "z5",
+   "n": 1,
+   "name": "The southern reach: from the Chart (C1)",
+   "kind": "Threshold",
+   "cell": [
+    1300,
+    10
+   ],
+   "light": "where the Salt Trace comes out of the fen onto chalk",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the threshold: the fen stretch behind is a Chart leg (C1)"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-2",
+   "zone": "z5",
+   "n": 2,
+   "name": "The Trace leaves the fen: the last stake-marked post",
+   "kind": "Atlas place",
+   "cell": [
+    1280,
+    80
+   ],
+   "light": "the Trace leaving the fen",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the last stake-marked post",
+    "ahead, the Downs and the sea roads",
+    "see the sheet \"The Salt Trace and the White Trees\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-3",
+   "zone": "z5",
+   "n": 3,
+   "name": "Cleeve Grange and its toll-post",
+   "kind": "Place",
+   "cell": [
+    1240,
+    180
+   ],
+   "light": "a walled farm on a rise, the first on the Trace",
+   "sound": "a chain across the road; voices at the wall",
+   "smell": "straw, smoke",
+   "use": [
+    "the toll-post: the first chain on the Trace",
+    "the steward asks the fen's news before the toll, and what a company says here is carried south ahead of it",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "a steward, wintermen and tenants",
+     "where": "the hold",
+     "when": "always"
+    },
+    {
+     "who": "fen people, waiting",
+     "where": "the Gate Camp against the wall",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z5-4",
+   "zone": "z5",
+   "n": 4,
+   "name": "The Gate Camp",
+   "kind": "Place",
+   "cell": [
+    1200,
+    280
+   ],
+   "light": "a row of low humps along the foot of a white wall",
+   "sound": "voices",
+   "smell": "sod, smoke",
+   "use": [
+    "the shelters, of hurdle and sod",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "fen people, waiting to be let in to work for a share",
+     "where": "the shelters",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z5-5",
+   "zone": "z5",
+   "n": 5,
+   "name": "Greymaw on the loads",
+   "kind": "Hunting ground",
+   "cell": [
+    1150,
+    400
+   ],
+   "light": "open down beside the Trace",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "the greymaw, before they close",
+     "dc": 12,
+     "how": "watch behind the load"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "greymaw, following loads",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z5-6",
+   "zone": "z5",
+   "n": 6,
+   "name": "Sallow Grange and its toll-post",
+   "kind": "Place",
+   "cell": [
+    1100,
+    500
+   ],
+   "light": "a walled farm on a rise, with a board on its barn",
+   "sound": "a chain across the road; voices",
+   "smell": "straw, smoke",
+   "use": [
+    "the toll-post",
+    "the tithe barn, whose doors are blessed every spring",
+    "Tavin's road joins the Trace here",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the board on the barn, which says its doors are blessed every spring",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [
+    {
+     "who": "a steward, wintermen and tenants",
+     "where": "the hold",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z5-7",
+   "zone": "z5",
+   "n": 7,
+   "name": "A staddle stone fallen in the road",
+   "kind": "Wayside",
+   "cell": [
+    1080,
+    575
+   ],
+   "light": "a staddle stone lying in the road",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the stone: a granary stands on stones like it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-8",
+   "zone": "z5",
+   "n": 8,
+   "name": "Hollow Grange",
+   "kind": "Place",
+   "cell": [
+    1050,
+    700
+   ],
+   "light": "a breached wall, an empty granary on its staddle stones, a chain lying in the road",
+   "sound": "wind in the breach",
+   "smell": "old straw",
+   "use": [
+    "the chain: it lies in the road for anyone to step over",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the march-lord's chair, still at the head of the hall table",
+     "dc": 10,
+     "how": "look in the hall"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-9",
+   "zone": "z5",
+   "n": 9,
+   "name": "Wintermen at a toll chain",
+   "kind": "Hunting ground",
+   "cell": [
+    1020,
+    800
+   ],
+   "light": "a chain across the Trace",
+   "sound": "the chain; voices",
+   "smell": "wet chalk",
+   "use": [
+    "the chain: the toll",
+    "they can be talked to"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "wintermen: hired guards paid in grain, many of them deserters",
+     "where": "the chain",
+     "when": "always"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "wintermen, at the chain",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z5-10",
+   "zone": "z5",
+   "n": 10,
+   "name": "Brockhold and its toll-post",
+   "kind": "Place",
+   "cell": [
+    980,
+    900
+   ],
+   "light": "a walled farm on a rise",
+   "sound": "a chain across the road; voices",
+   "smell": "straw, smoke",
+   "use": [
+    "the toll-post",
+    "it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "two of its wintermen, in Watch cloaks",
+     "dc": 10,
+     "how": "look at the chain"
+    }
+   ],
+   "who": [
+    {
+     "who": "a steward, wintermen and tenants",
+     "where": "the hold",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z5-11",
+   "zone": "z5",
+   "n": 11,
+   "name": "The next hold's watch tower seen from this one",
+   "kind": "Wayside",
+   "cell": [
+    960,
+    1000
+   ],
+   "light": "a rise from which the next hold's watch tower shows",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the view: each tower can see the next, so news outruns a walker"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-12",
+   "zone": "z5",
+   "n": 12,
+   "name": "The Chalk Well",
+   "kind": "Place",
+   "cell": [
+    935,
+    1110
+   ],
+   "light": "a well-head with one lid and two locks",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the well: deep, cut through the chalk",
+    "a rope each and two locks, for two holds that do not speak",
+    "the lid opens only when both holds send a key, or when somebody breaks it",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-13",
+   "zone": "z5",
+   "n": 13,
+   "name": "Whitlow's Trace gate and toll-house",
+   "kind": "Atlas place",
+   "cell": [
+    900,
+    1260
+   ],
+   "light": "a gate of iron-bound oak with a toll-house built into the wall beside it",
+   "sound": "the chain",
+   "smell": "smoke",
+   "use": [
+    "the toll chain and its lock",
+    "see the sheet \"Whitlow Grange\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-14",
+   "zone": "z5",
+   "n": 14,
+   "name": "Whitlow Grange",
+   "kind": "Great complex",
+   "cell": [
+    820,
+    1300
+   ],
+   "light": "a barn roof like a hill of thatch, its doors big enough for a laden wagon; a wall higher than a man can reach, whitened every spring",
+   "sound": "a walled town's noise",
+   "smell": "straw, smoke",
+   "use": [
+    "the gate: a walled town for four hundred",
+    "Whitlow Grange has its own sheets"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Ambrose Fell, steward",
+     "where": "Whitlow Grange",
+     "when": "not written"
+    },
+    {
+     "who": "Gideon Pask, captain of its wintermen",
+     "where": "Whitlow Grange",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z5-15",
+   "zone": "z5",
+   "n": 15,
+   "name": "A grange's mile ends at a chain",
+   "kind": "Wayside",
+   "cell": [
+    880,
+    1410
+   ],
+   "light": "a chain across the road where one hold's mile ends",
+   "sound": "the chain",
+   "smell": "wet chalk",
+   "use": [
+    "the chain: every hold takes a toll on its mile"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "wintermen",
+     "where": "the chain",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z5-16",
+   "zone": "z5",
+   "n": 16,
+   "name": "The Salt Trace on to Wexhaven (C2)",
+   "kind": "Threshold",
+   "cell": [
+    860,
+    1530
+   ],
+   "light": "where the Trace runs on south",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the threshold: a Chart leg (C2) to Wexhaven"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-17",
+   "zone": "z5",
+   "n": 17,
+   "name": "Tavin's road: from Z4 (C4)",
+   "kind": "Threshold",
+   "cell": [
+    300,
+    10
+   ],
+   "light": "where Tavin's road comes in from the fen",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the threshold: a Chart leg (C4)"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-18",
+   "zone": "z5",
+   "n": 18,
+   "name": "A Crown milestone on the Downs road",
+   "kind": "Wayside",
+   "cell": [
+    350,
+    100
+   ],
+   "light": "a Crown milestone on the Downs road",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the milestone: the Crown measured this road",
+    "nobody has kept it since S.2"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-19",
+   "zone": "z5",
+   "n": 19,
+   "name": "Greymaw on the Downs road",
+   "kind": "Hunting ground",
+   "cell": [
+    400,
+    200
+   ],
+   "light": "open country on the Downs road",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "greymaw",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z5-20",
+   "zone": "z5",
+   "n": 20,
+   "name": "A dew-pond on the open down",
+   "kind": "Wayside",
+   "cell": [
+    475,
+    300
+   ],
+   "light": "a dew-pond on the open down",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the pond: water, on downs that are chalk and dry"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-21",
+   "zone": "z5",
+   "n": 21,
+   "name": "Where the ridge track leaves the road",
+   "kind": "Wayside",
+   "cell": [
+    550,
+    400
+   ],
+   "light": "where the ridge track leaves the road for the high Downs",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the ridge track: to the White Horse and the Kings' Barrows"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-22",
+   "zone": "z5",
+   "n": 22,
+   "name": "A winterman's lookout post",
+   "kind": "Wayside",
+   "cell": [
+    625,
+    475
+   ],
+   "light": "a post on a rise",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the lookout"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "one winterman, on watch",
+     "where": "the post",
+     "when": "day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z5-23",
+   "zone": "z5",
+   "n": 23,
+   "name": "Rye strips sown in the thaw mud",
+   "kind": "Wayside",
+   "cell": [
+    800,
+    590
+   ],
+   "light": "strips of rye sown in the thaw mud of an outer field",
+   "sound": "voices",
+   "smell": "wet earth",
+   "use": [
+    "the strips"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "tenants, working for a share",
+     "where": "the strips",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z5-24",
+   "zone": "z5",
+   "n": 24,
+   "name": "Greymaw in the outer field",
+   "kind": "Hunting ground",
+   "cell": [
+    940,
+    610
+   ],
+   "light": "an outer field beyond a hold's wall",
+   "sound": "wind",
+   "smell": "wet earth",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "greymaw, which come in from the open country",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z5-25",
+   "zone": "z5",
+   "n": 25,
+   "name": "The White Horse of the Downs",
+   "kind": "Atlas place",
+   "cell": [
+    450,
+    500
+   ],
+   "light": "a horse a quarter of a mile long cut into the turf of the highest down, down to the white chalk",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the Horse: nobody knows who cut it or when",
+    "the holds keep it scoured every spring, each its own stretch, though they agree on nothing else"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-26",
+   "zone": "z5",
+   "n": 26,
+   "name": "The scouring: each hold's own stretch of the horse",
+   "kind": "Wayside",
+   "cell": [
+    330,
+    600
+   ],
+   "light": "a stretch of the White Horse's outline, cut clean to the chalk",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the stretch: every hold scours its own each spring"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "people of the holds, scouring",
+     "where": "each hold's own stretch",
+     "when": "spring"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z5-27",
+   "zone": "z5",
+   "n": 27,
+   "name": "The Kings' Barrows, the first four",
+   "kind": "Atlas place",
+   "cell": [
+    250,
+    750
+   ],
+   "light": "green humps in a line along the ridge, white chalk showing where the turf has slipped",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the barrows: nine in a line",
+    "the Kings' Barrows have their own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that the fifth door is broken, and the chalk round it trodden in a ring",
+     "dc": 12,
+     "how": "look along the line"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-28",
+   "zone": "z5",
+   "n": 28,
+   "name": "The fifth barrow: the Unnamed",
+   "kind": "Hunting ground",
+   "cell": [
+    240,
+    850
+   ],
+   "light": "the fifth barrow, its door broken",
+   "sound": "none",
+   "smell": "wet chalk",
+   "use": [
+    "none: the Unnamed walk here, since the name-stones were taken"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the Unnamed",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z5-29",
+   "zone": "z5",
+   "n": 29,
+   "name": "The robbers' camp",
+   "kind": "Atlas place",
+   "cell": [
+    290,
+    870
+   ],
+   "light": "a hollow below the fifth barrow with a ring of fire-blackened stones",
+   "sound": "wind",
+   "smell": "old ash",
+   "use": [
+    "the fire ring",
+    "see the sheet \"The Kings' Barrows\""
+   ],
+   "finds": [
+    {
+     "what": "a grange's dated receipt that names who bought the stones",
+     "dc": 12,
+     "how": "search the camp"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-30",
+   "zone": "z5",
+   "n": 30,
+   "name": "The warden's cottage at the ridge's end",
+   "kind": "Atlas place",
+   "cell": [
+    260,
+    1000
+   ],
+   "light": "a flint cottage with a turf roof at the ridge's end",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the cottage",
+    "see the sheet \"The Kings' Barrows\""
+   ],
+   "finds": [
+    {
+     "what": "Garrick Hollin's lantern",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "his staff",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a list of the nine names in his hand",
+     "dc": 12,
+     "how": "search the cottage"
+    }
+   ],
+   "who": [
+    {
+     "who": "Garrick Hollin, the last warden, about seventy",
+     "where": "the cottage",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z5-31",
+   "zone": "z5",
+   "n": 31,
+   "name": "The ferry path from Crake Ford (C5)",
+   "kind": "Threshold",
+   "cell": [
+    1230,
+    60
+   ],
+   "light": "where the ferry path comes in from Crake Ford",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the threshold: a Chart leg (C5)"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-32",
+   "zone": "z5",
+   "n": 32,
+   "name": "A winterman's grave by the road, his arms taken",
+   "kind": "Wayside",
+   "cell": [
+    712,
+    532
+   ],
+   "light": "a grave by the road",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the grave: a winterman lies in it, and his arms were taken before he was buried"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-33",
+   "zone": "z5",
+   "n": 33,
+   "name": "White chalk where the turf has slipped",
+   "kind": "Wayside",
+   "cell": [
+    390,
+    550
+   ],
+   "light": "white chalk showing where the turf has slipped on a barrow's side",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-34",
+   "zone": "z5",
+   "n": 34,
+   "name": "The nine barrows in a line seen from the track",
+   "kind": "Wayside",
+   "cell": [
+    290,
+    675
+   ],
+   "light": "nine long green mounds in a line along the ridge, seen from the track",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the view: the Kings' Barrows"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-35",
+   "zone": "z5",
+   "n": 35,
+   "name": "A cairn of flints with a cache under it",
+   "kind": "Wayside",
+   "cell": [
+    1145,
+    1410
+   ],
+   "light": "a shepherd's cairn of field flints",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the cache under the cairn"
+   ],
+   "finds": [
+    {
+     "what": "a sheep-bell",
+     "dc": 12,
+     "how": "under the cairn"
+    },
+    {
+     "what": "a twist of dried herb gone to dust",
+     "dc": 12,
+     "how": "under the cairn"
+    },
+    {
+     "what": "a bone whistle",
+     "dc": 12,
+     "how": "under the cairn"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-36",
+   "zone": "z5",
+   "n": 36,
+   "name": "The March Beacon",
+   "kind": "Place",
+   "cell": [
+    1410,
+    1410
+   ],
+   "light": "a round flint tower on the last high down before the coast country, with a rusted iron basket on its head",
+   "sound": "wind",
+   "smell": "rust",
+   "use": [
+    "the beacon: laid ready since S.3",
+    "the steward's order was to light it when the King came back",
+    "it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-37",
+   "zone": "z5",
+   "n": 37,
+   "name": "A winterman's grave by a track",
+   "kind": "Wayside",
+   "cell": [
+    185,
+    1205
+   ],
+   "light": "a grave with a spear-shaft for a marker and a hold's colour tied to it",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the grave"
+   ],
+   "finds": [
+    {
+     "what": "which hold's colour it is",
+     "dc": 12,
+     "how": "know the holds' colours"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-38",
+   "zone": "z5",
+   "n": 38,
+   "name": "The Flint Pits",
+   "kind": "Place",
+   "cell": [
+    110,
+    1410
+   ],
+   "light": "a field of saucer-shaped hollows on the south-west down, dozens of them, each with a rim of grassed spoil",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the pits: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a sinkbreath, in one hollow",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z5-39",
+   "zone": "z5",
+   "n": 39,
+   "name": "The White Horse seen far off",
+   "kind": "Wayside",
+   "cell": [
+    1215,
+    885
+   ],
+   "light": "a rise from which the Horse shows whole on the highest down, small and white as a chalk mark on a slate",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the view"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-40",
+   "zone": "z5",
+   "n": 40,
+   "name": "Fallow Street",
+   "kind": "Place",
+   "cell": [
+    1410,
+    970
+   ],
+   "light": "a village street in a fold of the eastern downs, every roof fallen in and every door standing shut",
+   "sound": "wind",
+   "smell": "old thatch",
+   "use": [
+    "the street: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-41",
+   "zone": "z5",
+   "n": 41,
+   "name": "A dew-pond with a stone seat",
+   "kind": "Wayside",
+   "cell": [
+    655,
+    205
+   ],
+   "light": "a round dew-pond lined with puddled chalk, and a stone seat",
+   "sound": "wind",
+   "smell": "wet chalk",
+   "use": [
+    "the pond: water",
+    "the seat"
+   ],
+   "finds": [
+    {
+     "what": "the words cut in the seat: SHUT THE GATE",
+     "dc": 10,
+     "how": "read it"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-42",
+   "zone": "z5",
+   "n": 42,
+   "name": "The Grey Figure",
+   "kind": "Place",
+   "cell": [
+    830,
+    110
+   ],
+   "light": "the north down: in low light or light snow a shape a furlong long shows in the turf; in flat light there is nothing there at all",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the figure: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "the shape",
+     "dc": 15,
+     "how": "come in low light or light snow"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-43",
+   "zone": "z5",
+   "n": 43,
+   "name": "A wagon with a staddle stone through its bed",
+   "kind": "Wayside",
+   "cell": [
+    290,
+    1400
+   ],
+   "light": "a grange wagon overturned on a staddle stone it was carrying",
+   "sound": "wind",
+   "smell": "wet wood",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "the staddle stone, through the wagon's bed",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-44",
+   "zone": "z5",
+   "n": 44,
+   "name": "The Stone Flock",
+   "kind": "Place",
+   "cell": [
+    470,
+    1390
+   ],
+   "light": "a valley floor scattered with grey boulders that from the ridge look exactly like a flock lying down",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the valley: it has its own sheet"
+   ],
+   "finds": [
+    {
+     "what": "that the flock is stone",
+     "dc": 10,
+     "how": "go down from the ridge"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z5-45",
+   "zone": "z5",
+   "n": 45,
+   "name": "Slabfleece on the far down",
+   "kind": "Hunting ground",
+   "cell": [
+    380,
+    430
+   ],
+   "light": "a flock on the skyline above the Horse",
+   "sound": "wind",
+   "smell": "wet turf",
+   "use": [
+    "the flock: shorn, one is a year's felt, if you can hold it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "slabfleece",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z5-46",
+   "zone": "z5",
+   "n": 46,
+   "name": "A sinkbreath in a flint pit",
+   "kind": "Hunting ground",
+   "cell": [
+    150,
+    1370
+   ],
+   "light": "old hollows; one has no hares near it",
+   "sound": "none",
+   "smell": "none",
+   "use": [
+    "none: test the air before you go down"
+   ],
+   "finds": [
+    {
+     "what": "which hollow has no hares near it",
+     "dc": 12,
+     "how": "watch the hares"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a sinkbreath",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z5-47",
+   "zone": "z5",
+   "n": 47,
+   "name": "The Unhired, camped in a chalk pit off the Trace",
+   "kind": "Hunting ground",
+   "cell": [
+    1450,
+    1000
+   ],
+   "light": "a chalk pit off the Trace",
+   "sound": "voices",
+   "smell": "smoke",
+   "use": [
+    "none: they can be paid, fed, or offered work",
+    "they will fight a hold's wintermen on sight"
+   ],
+   "finds": [
+    {
+     "what": "that they will not burn a granary, whatever it costs them",
+     "dc": 15,
+     "how": "talk to them"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Unhired, about sixteen",
+     "where": "the chalk pit",
+     "when": "not written"
+    },
+    {
+     "who": "Bram Otley, who leads them",
+     "where": "the chalk pit",
+     "when": "not written"
+    },
+    {
+     "who": "Cass Dunnock, his second",
+     "where": "the chalk pit",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Unhired, at a hurdle across the Trace, for a toll in rye",
+     "when": "not written"
+    }
+   ]
+  },
+  {
+   "id": "z5-48",
+   "zone": "z5",
+   "n": 48,
+   "name": "The Debt's Hands, travelling dark",
+   "kind": "Hunting ground",
+   "cell": [
+    870,
+    140
+   ],
+   "light": "the north down; a company travelling dark",
+   "sound": "none",
+   "smell": "none",
+   "use": [
+    "none: they can be argued with",
+    "they keep a count"
+   ],
+   "finds": [
+    {
+     "what": "the company, which shows no light",
+     "dc": 15,
+     "how": "look for movement, not for a lamp"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Debt's Hands, about six",
+     "where": "travelling",
+     "when": "not written"
+    },
+    {
+     "who": "Collector Ishar, who leads them",
+     "where": "with the company",
+     "when": "not written"
+    },
+    {
+     "who": "Tamesh, called the Glass-Bearer, his second",
+     "where": "with the company",
+     "when": "not written"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Debt's Hands, who collect light: lamps, lanterns, lenses, mirrors, window glass, oil",
+     "when": "not written"
+    },
+    {
+     "what": "the dark, for a company with no lantern",
+     "when": "night"
+    }
+   ]
+  }
+ ]
+}
