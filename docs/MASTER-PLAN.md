@@ -446,4 +446,14 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   from Withy Bottom into its room and found the way back out; a fight played with ten blows shown. Plain: highland
   and ice ground is the paving tile tinted, which is wrong for open hills; travel is one place at a time with no
   days, food or weather. Next: check the creature and gear numbers against the SRD 5.1.
+- 2026-12-14, 03:58, the owner: "take care of what's still thin. each area should be fully rendered do not skimp on
+  details. everything needs to flow smoothly from one place to another as well. travel should be exactly that travel
+  with roads and paths between areas. build and design the game like we are operating a AAA game company." He gave a
+  Pixel Engine address and a key. **`docs/PRODUCTION.md` written: the standard from here.** The plates of sittings
+  48 to 51 are scaffolding; the game is one continuous country per zone, built from the zone sheets' own roads,
+  tracks and positions (`design/floor-plans/data/zones.js` holds them: routes, zones, ground, one cell to the
+  metre), with interiors entered through their doors and nothing undrawn. First milestone: Z3 as one walkable
+  country. The Pixel Engine key was tried once on the service's free balance check and refused ("Invalid or
+  inactive API key"); it is not stored anywhere. The numbers check (creature and gear rows against the SRD 5.1) is
+  put behind M1.
 
