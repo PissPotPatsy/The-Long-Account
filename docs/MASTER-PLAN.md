@@ -299,3 +299,7 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-14, 02:02, the owner: "when a character attacks an enemy they need to turn to face that enemy". An attacker
   now turns to its target and holds that facing through the blow; one out of reach closes with the target first,
   strikes, and goes back to its place in the line. Shown only; the rules are untouched.
+- 2026-12-14, 02:04, the owner: the road needs debris true to where it is. No trees stand on the Causeway, so no
+  leaves: ash drifts in the lee of stumps and markers, dead reed off the fen, loose stone shed from the bank and
+  thick by the wall, two wheel tracks with mud and standing water, moss and sedge at the edges, fallen fence rails,
+  cart chaff at the passing place. New, unruled: gnawed bones before the pack's wall.

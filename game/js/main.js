@@ -111,7 +111,7 @@ function playEvent(e) {
   if (e.t === 'tell') { tell.textContent = e.text; tell.classList.add('on'); busy = 0.1; }
   else if (e.t === 'ready') busy = 0;
   else if (e.t === 'attack') { const a = figs[e.from], b = figs[e.to]; const gap = b.pos.clone().sub(a.pos).setY(0), far = gap.length() > 2.5, sp = a.speed; let wait = 0;
-    if (far) { const d = gap.clone().normalize(), spot = b.pos.clone().addScaledVector(d, -1.9); spot.z = b.pos.z + (a.pos.z >= b.pos.z ? 0.75 : -0.75); wait = Math.min(1.1, a.pos.distanceTo(spot) / 6) + 0.05; a.charge = true; a.speed = 6; a.to = spot; }
+    if (far) { const d = gap.clone().normalize(), spot = b.pos.clone().addScaledVector(d, -1.5); spot.z = Math.min(ROAD_HALF - 0.5, b.pos.z + 1.0); wait = Math.min(1.1, a.pos.distanceTo(spot) / 6) + 0.05; a.charge = true; a.speed = 6; a.to = spot; }
     a.aim = b; a.aimT = wait + 1.2; busy = wait + 0.95;
     after(wait, () => { a.play('attack', 0.8); a.lunge = { t: 0, dir: b.pos.clone().sub(a.pos).setY(0).normalize() }; });
     if (far) after(wait + 0.9, () => { a.charge = false; a.speed = sp; if (fight) layout(); });
