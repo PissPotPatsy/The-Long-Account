@@ -17,7 +17,7 @@ buildWorld(root); const ash = buildAsh(root); const frame = new Frame(renderer, 
 const sheets = {}; const getSheet = (k) => sheets[k] || (sheets[k] = sheet(k));
 class Fig {
   constructor(kind, x, z) {
-    this.kind = kind; this.setSheet(kind); this.pos = new THREE.Vector3(x, 0, z); this.to = null; this.face = 1; this.t = Math.random() * 3; this.act = null; this.actT = 0; this.down = false; this.downT = 0; this.flash = 0; this.speed = 2.3; this.off = new THREE.Vector3(); this.dist = 0; this.ready = false;
+    this.kind = kind; this.setSheet(kind); this.pos = new THREE.Vector3(x, 0, z); this.to = null; this.face = 1; this.t = Math.random() * 3; this.act = null; this.actT = 0; this.down = false; this.downT = 0; this.flash = 0; this.speed = 2.3; this.off = new THREE.Vector3(); this.dist = 0; this.ready = false; this.aim = null; this.home = 0; this.charge = false;
     const sh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 16), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.scale.y = 0.55; this.shadow = sh; root.add(sh);
   }
   setSheet(kind) {
@@ -27,8 +27,10 @@ class Fig {
   }
   play(act, dur = 0.5) { this.act = act; this.actT = dur; this.actD = dur; }
   update(dt) {
-    this.t += dt; let moving = false;
-    if (this.to && !this.down) { const d = this.to.clone().sub(this.pos); d.y = 0; const L = d.length(); if (L > 0.04) { const st = Math.min(L, this.speed * dt); this.pos.addScaledVector(d.normalize(), st); this.dist += st; moving = true; if (Math.abs(d.x) > 0.3 && !this.ready) this.face = d.x > 0 ? 1 : -1; } else this.to = null; }
+    this.t += dt; let moving = false, mf = 0;
+    if (this.to && !this.down) { const d = this.to.clone().sub(this.pos); d.y = 0; const L = d.length(); if (L > 0.04) { const st = Math.min(L, this.speed * dt); this.pos.addScaledVector(d.normalize(), st); this.dist += st; moving = true; if (Math.abs(d.x) > 0.3 && (!this.ready || L > 0.5)) mf = d.x > 0 ? 1 : -1; } else this.to = null; }
+    // facing: toward whoever is being struck at, else the way it walks, else the way its place in the line looks
+    if (!this.down) { if (this.aim) { this.aimT -= dt; const dx = this.aim.pos.x + this.aim.off.x - this.pos.x; if (Math.abs(dx) > 0.05) this.face = dx > 0 ? 1 : -1; if (this.aimT <= 0) this.aim = null; } else if (mf) this.face = mf; else if (this.ready && this.home) this.face = this.home; }
     const fr = (name, k) => ANIM[name][0] + Math.min(ANIM[name][1] - 1, Math.floor(k * ANIM[name][1]));
     let col = fr(this.ready ? 'ready' : 'idle', (this.t * 0.45) % 1);
     if (moving) col = fr('walk', (this.dist / (this.kind.startsWith('ork') ? 1.75 : 1.55)) % 1);
@@ -100,16 +102,20 @@ orders.addEventListener('click', (e) => { const b = e.target.closest('button'); 
 // ---- the fight, shown: the rules hand back events, and each is played on the field in turn
 function take() { while (fight.events.length) queue.push(fight.events.shift()); }
 function layout() {
-  const fx = fight.fx, alive = fight.party.filter((u) => !u.down); alive.forEach((u, i) => { figs[u.id].to = new THREE.Vector3(fx - i * 1.55, 0, i === 1 ? -0.35 : i === 2 ? 0.3 : 0); figs[u.id].face = 1; });
-  let q = 0; for (const e of fight.enemies) { if (e.down) continue; const f = figs[e.id]; if (e.flank === 1) f.to = new THREE.Vector3(fx - 0.6, 0, -2.7); else if (e.flank >= 2) { f.to = new THREE.Vector3(fx - (alive.length - 1) * 1.55 - 2.1, 0, -0.4); f.face = 1; } else { f.to = new THREE.Vector3(fx + 2.15 + q * 1.9, 0, q ? (q % 2 ? -0.5 : 0.4) : 0); q++; } }
+  const fx = fight.fx, alive = fight.party.filter((u) => !u.down); alive.forEach((u, i) => { figs[u.id].home = 1; if (figs[u.id].charge) return; figs[u.id].to = new THREE.Vector3(fx - i * 1.55, 0, i === 1 ? -0.35 : i === 2 ? 0.3 : 0); });
+  let q = 0; for (const e of fight.enemies) { if (e.down) continue; const f = figs[e.id]; if (f.charge) { if (!e.flank) q++; continue; } if (e.flank === 1) f.to = new THREE.Vector3(fx - 0.6, 0, -2.7); else if (e.flank >= 2) { f.to = new THREE.Vector3(fx - (alive.length - 1) * 1.55 - 2.1, 0, -0.4); f.home = 1; } else { f.to = new THREE.Vector3(fx + 2.15 + q * 1.9, 0, q ? (q % 2 ? -0.5 : 0.4) : 0); q++; } }
 }
 function floater(id, text, cls) { const d = document.createElement('div'); d.className = 'fl ' + (cls || ''); d.textContent = text; d.dataset.id = id; d.dataset.t0 = tNow; marks.append(d); }
 function playEvent(e) {
   busy = 0.25;
   if (e.t === 'tell') { tell.textContent = e.text; tell.classList.add('on'); busy = 0.1; }
   else if (e.t === 'ready') busy = 0;
-  else if (e.t === 'attack') { const a = figs[e.from], b = figs[e.to]; a.face = b.pos.x >= a.pos.x ? 1 : -1; a.play('attack', 0.8); a.lunge = { t: 0, dir: b.pos.clone().sub(a.pos).setY(0).normalize() }; busy = 0.95;
-    after(0.38, () => { if (e.hit) { struck(a, b, e.dmg, e.crit); floater(e.to, String(e.dmg), e.crit ? 'crit' : ''); if (fight.unit(e.to).side === 'party') hurtFx = 1; } else floater(e.to, 'miss', 'miss'); });
+  else if (e.t === 'attack') { const a = figs[e.from], b = figs[e.to]; const gap = b.pos.clone().sub(a.pos).setY(0), far = gap.length() > 2.5, sp = a.speed; let wait = 0;
+    if (far) { const d = gap.clone().normalize(), spot = b.pos.clone().addScaledVector(d, -1.9); spot.z = b.pos.z + (a.pos.z >= b.pos.z ? 0.75 : -0.75); wait = Math.min(1.1, a.pos.distanceTo(spot) / 6) + 0.05; a.charge = true; a.speed = 6; a.to = spot; }
+    a.aim = b; a.aimT = wait + 1.2; busy = wait + 0.95;
+    after(wait, () => { a.play('attack', 0.8); a.lunge = { t: 0, dir: b.pos.clone().sub(a.pos).setY(0).normalize() }; });
+    if (far) after(wait + 0.9, () => { a.charge = false; a.speed = sp; if (fight) layout(); });
+    after(wait + 0.38, () => { if (e.hit) { struck(a, b, e.dmg, e.crit); floater(e.to, String(e.dmg), e.crit ? 'crit' : ''); if (fight.unit(e.to).side === 'party') hurtFx = 1; } else floater(e.to, 'miss', 'miss'); });
     say(`${fight.unit(e.from).name}: ${e.name}. ${e.roll}${e.adv ? ' (the better of two)' : ''} and ${e.total - e.roll} is ${e.total} against ${e.ac}: ${e.crit ? 'a killing stroke, ' : ''}${e.hit ? e.dmg + ' blood.' : 'turned.'}`, fight.unit(e.from).side); }
   else if (e.t === 'down') { figs[e.id].down = true; figs[e.id].act = null; after(0.55, () => pool(figs[e.id])); say(fight.unit(e.id).name + ' is down.', 'down'); busy = 0.5; }
   else if (e.t === 'stake') { const b = figs[e.to]; struck(party.edda, b, e.dmg, false); floater(e.to, String(e.dmg)); say(`It runs onto Edda's stake: ${e.dmg} blood.`, 'party'); busy = 0.6; }
@@ -123,7 +129,7 @@ function playEvent(e) {
   layout();
 }
 function startFight() {
-  mode = 'fight'; dest = null; for (const f of Object.values(figs)) f.ready = true; fight = new Fight(data, makeRng(seed++)); fight.fx = Math.min(party.rafe.pos.x + 1, WALL_X - 7.5); take(); layout();
+  mode = 'fight'; dest = null; for (const f of Object.values(figs)) f.ready = true; for (const o of Object.values(orks)) o.home = -1; fight = new Fight(data, makeRng(seed++)); fight.fx = Math.min(party.rafe.pos.x + 1, WALL_X - 7.5); take(); layout();
   $('hint').hidden = true; say('The den has gone quiet. Then they come out of the gap.', 'enemy'); document.body.classList.add('fighting');
 }
 function endFight(e) {
@@ -135,8 +141,8 @@ function endFight(e) {
 function reset() {
   $('card').hidden = true; mode = 'walk'; for (const f of Object.values(figs)) f.ready = false; fight = null; queue = []; busy = 0; note.innerHTML = ''; marks.innerHTML = ''; tell.textContent = ''; pick = null; trail.length = 0; $('hint').hidden = false; clearBlood();
   const P = { rafe: [-2, 0.2], merrick: [-3.6, -0.3], edda: [-5.2, 0.4] }, O = { ork1: [WALL_X - 0.9, -2.6, 'ork-cleaver'], ork2: [WALL_X + 2.2, -1.4, 'ork-cleaver'], ork3: [WALL_X + 3.4, -2.9, 'ork-shield'] };
-  for (const k in P) { const f = figs[k]; f.pos.set(P[k][0], 0, P[k][1]); f.to = null; f.down = false; f.act = null; f.face = 1; f.knock = null; }
-  for (const k in O) { const f = figs[k]; f.pos.set(O[k][0], 0, O[k][1]); f.to = null; f.down = false; f.act = null; f.face = -1; f.knock = null; if (k === 'ork3') f.setSheet('ork-shield'); }
+  for (const k in P) { const f = figs[k]; f.pos.set(P[k][0], 0, P[k][1]); f.to = null; f.down = false; f.act = null; f.face = 1; f.knock = null; f.aim = null; f.home = 0; f.charge = false; f.speed = f.kind.startsWith('ork') ? 2.1 : 2.3; }
+  for (const k in O) { const f = figs[k]; f.pos.set(O[k][0], 0, O[k][1]); f.to = null; f.down = false; f.act = null; f.face = -1; f.knock = null; f.aim = null; f.home = 0; f.charge = false; f.speed = f.kind.startsWith('ork') ? 2.1 : 2.3; if (k === 'ork3') f.setSheet('ork-shield'); }
   drawLedger(); drawOrders();
 }
 

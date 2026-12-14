@@ -296,3 +296,6 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
   road keeps the stains, the fallen pool; the struck one staggers (8 frames), gives ground and comes back, with a
   short hit-stop and shake. Stagger and blood are shown only and change nothing in the rules. New, unruled: ork
   blood is drawn a darker red (the lore gives no colour).
+- 2026-12-14, 02:02, the owner: "when a character attacks an enemy they need to turn to face that enemy". An attacker
+  now turns to its target and holds that facing through the blow; one out of reach closes with the target first,
+  strikes, and goes back to its place in the line. Shown only; the rules are untouched.
