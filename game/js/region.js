@@ -2019,7 +2019,7 @@ function setHunters(zoneData) {
       dogs.push({ fig: f, data, gone: false }); }
     packs.push({ place: w.id, kind: kname, kindName: kind.name, what: h.what, when: h.when || '', home, dogs, counter: kind.counter, state: 'rest', t: 0, spent: false }); }
   state.packs = packs.length; state.dogs = packs.reduce((n, q) => n + q.dogs.length, 0); state.packKinds = packs.map((q) => q.kind + '@' + q.place);
-  setTrolls(zoneData); setCrawler(); setOrks(zoneData); setRooks(zoneData, where); setCowls(); setSinks(); setClaps(zoneData); setSlabs(zoneData, where); setPike(zoneData);
+  setTrolls(zoneData); setOgre(zoneData); setCrawler(); setOrks(zoneData); setRooks(zoneData, where); setCowls(); setSinks(); setClaps(zoneData); setSlabs(zoneData, where); setPike(zoneData);
 }
 // ---- the Blind Quarry-Troll (lore/bestiary.md). One to a country plan whose sheets name it, on the ground its sheets
 // give (at rest on its shelf). It hunts by sound alone: a walk carries 6 m, a run 14 m (the Godot build's reaches); the
@@ -2029,6 +2029,52 @@ function setHunters(zoneData) {
 // it hears through the stone, and that only the lead's steps are counted, are new and by rule.
 // It places a sound worse the farther it is: about a third of the way off, in some direction (new).
 const trolls = [];
+// ---- the Blackfen Ogre (lore/bestiary.md): one to its feeding ground, a trampled clearing ringed by its bone heap, with the iron it
+// hoards (pots, kettle hats, buckles, chain). Z1's lower slope is its ground; the half-eaten kill nearby is its sign, so the two sheets
+// are the one beast. Its sight is poor (it sees movement, not detail), its hearing fair, its smell acute: it finds a cooking fire or a
+// wound from far downwind, though not in still fog. Noticed, it comes, and while you are in its line it charges head-down every few
+// seconds, 8.5 m/s over 5 to 11 m, and cannot steer; sidestep and let it hit stone, and it crashes and reels about two seconds. It
+// chases about twenty metres before giving up, never follows into a doorway, and is never killed here: the Z1 book's counter is "Do not
+// kill it" (new: the distances it smells, sees and hears at, the four seconds between charges, the heap's size, and that a fight with it
+// ends with it breaking off at its last strength)
+const ogres = [];
+function setOgre(zoneData) { ogres.length = 0;
+  const kind = rules && [...rules.kinds.values()].find((k) => k.name === 'Blackfen Ogre'); if (!kind) return;
+  const sh = [...zoneData.sheets.values()].find((q) => q.cell && (q.hunts || []).some((h) => /\ban ogre, alone\b/i.test(h.what || ''))); if (!sh) return;
+  const rnd = makeRng((sh.n || 1) * 4111 + 3); let home = null; for (let a = 0; a < 80 && !home; a++) { const ang = rnd() * 6.283, r = 10 + rnd() * 12, x = sh.cell[0] + Math.cos(ang) * r, z = sh.cell[1] + Math.sin(ang) * r; if (height(x, z) > WATER_Y + 0.25 && !blocked(x, z) && nearWay(x, z).d > 14) home = [x, z]; } if (!home) return;
+  // the feeding ground: trampled earth, the heap of bones in a ring, and the hoard of iron in it
+  { const G = new THREE.Group(); root.add(G); let q = 77; const r = () => (q = (q * 16807) % 2147483647) / 2147483647, bone = new THREE.MeshLambertMaterial({ color: 0xcfc6b2 }), iron = new THREE.MeshLambertMaterial({ color: 0x3a3836 }), rust = new THREE.MeshLambertMaterial({ color: 0x5a3a26 });
+    const tr = new THREE.Mesh(new THREE.CircleGeometry(9, 24), new THREE.MeshLambertMaterial({ color: 0x4a4036, transparent: true, opacity: 0.55, depthWrite: false })); tr.rotation.x = -Math.PI / 2; tr.position.set(home[0], height(...home) + 0.03, home[1]); G.add(tr);
+    for (let i = 0; i < 160; i++) { const a = r() * 6.283, d = 6.5 + r() * 2.6, x = home[0] + Math.cos(a) * d, z = home[1] + Math.sin(a) * d, l = 0.3 + r() * 0.8, b = new THREE.Mesh(new THREE.BoxGeometry(l, 0.07, 0.08), bone); b.position.set(x, height(x, z) + 0.04 + r() * 0.06, z); b.rotation.set(r() * 0.15, r() * 3, r() * 0.15); G.add(b); }
+    for (let i = 0; i < 9; i++) { const a = r() * 6.283, d = 6.8 + r() * 1.8, x = home[0] + Math.cos(a) * d, z = home[1] + Math.sin(a) * d, y = height(x, z); const k = i % 3;
+      if (k === 0) { const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.18, 0.3, 10), iron); pot.position.set(x, y + 0.2, z); pot.rotation.z = r() * 1.4; G.add(pot); }      // a cooking pot
+      else if (k === 1) { const hat = new THREE.Mesh(new THREE.SphereGeometry(0.22, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), rust); hat.position.set(x, y + 0.12, z); hat.rotation.x = r() * 2; G.add(hat); const br = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.03, 4, 14), rust); br.rotation.x = Math.PI / 2; br.position.set(x, y + 0.12, z); G.add(br); }      // a kettle hat
+      else for (let j = 0; j < 7; j++) { const ln = new THREE.Mesh(new THREE.TorusGeometry(0.06, 0.016, 3, 8), rust); ln.position.set(x + j * 0.1, y + 0.06, z + Math.sin(j) * 0.05); ln.rotation.set(Math.PI / 2 * (j % 2), 0, 0); G.add(ln); } } }      // chain
+  const f = new Fig('ogre', home[0], home[1], -1); f.speed = 1.6; f.big = 1.5; f.shadow.scale.set(2.6, 1.3, 1); f.update(0);
+  const m = /\+(\d+), (\d+)d(\d+)\s*\+\s*(\d+)/.exec(kind.block.attacks), dmg = m ? [+m[2], +m[3], +m[4]] : [2, 8, 4];
+  const data = { id: 'og0', name: 'Blackfen Ogre', kind: 'beast', kindName: kind.name, size: kind.size, hp: kind.block.hit_points, ac: kind.block.armour_class, dex: kind.block.abilities.dex, atk: m ? +m[1] : 6, dmg, chop: dmg, blow: 'The limb', breaks: false, challenge: kind.block.challenge,
+    noKill: true, rage: true, leaves: 'It breaks off, and goes back up the slope to its heap.' };
+  ogres.push({ place: sh.id, kind: 'ogre', kindName: kind.name, home, dogs: [{ fig: f, data, gone: false }], counter: kind.counter, state: 'rest', t: 0, cd: 0, spent: false, told: false });
+  state.ogres = ogres.map((o) => o.place); }
+function ogreStep(dt) { const lead = party[0];
+  for (const og of ogres) { const d = og.dogs[0], f = d.fig; f.mesh.visible = f.shadow.visible = !(story.run && !og.beat);
+    if (mode !== 'walk' || story.run) { if (mode !== 'fight' || !fight || fight.pack !== og) f.update(dt); continue; }
+    const dx = lead.pos.x - f.pos.x, dz = lead.pos.z - f.pos.z, dist = Math.hypot(dx, dz), moving = !!(lead.to || keys.w || keys.a || keys.s || keys.d || keys.arrowup || keys.arrowdown || keys.arrowleft || keys.arrowright);
+    const fog = wx && wx.id === 'miasma', fire = !fog && litFires.some((q) => Math.hypot(q[0] - og.home[0], q[1] - og.home[1]) < 120), wound = !fog && (story.wounds || []).length > 0 && dist < 60;
+    const notices = (moving && dist < 30) || (keys.shift && dist < 25) || fire || wound;
+    if (og.spent || state.indoors) { if (og.state !== 'rest') { og.state = 'home'; } }
+    if (og.state === 'rest' && !og.spent && notices) { og.state = 'come'; og.from = [f.pos.x, f.pos.z]; og.cd = 1.5; if (!og.told) { og.told = true; say('Snapped saplings at shoulder height. Something big turns its whole body toward you.'); } }
+    if (og.state === 'come' || og.state === 'charge' || og.state === 'reel') { const far = Math.hypot(f.pos.x - og.from[0], f.pos.z - og.from[1]);
+      if (og.state !== 'charge' && (far > 20 || state.indoors)) { og.state = 'home'; say('It gives up, and turns back to its ground.'); } }
+    if (og.state === 'come') { og.cd -= dt; f.ready = true; f.face = Math.sign(dx) || f.face; f.to = new THREE.Vector3(lead.pos.x, 0, lead.pos.z); f.update(dt, 1.6);
+      if (og.cd <= 0 && dist >= 5 && dist <= 11) { og.state = 'charge'; og.cd = 4; og.dir = [dx / dist, dz / dist]; og.run = 0; og.len = Math.min(11, dist + 3); say('It charges, head down.'); } }
+    else if (og.state === 'charge') { const step = 8.5 * dt, nx = f.pos.x + og.dir[0] * step, nz = f.pos.z + og.dir[1] * step;
+      if (blocked(nx, nz) || clearance(nx, nz) < 0.5) { og.state = 'reel'; og.t = 2; say('It hits the stone and reels.'); }
+      else { f.pos.x = nx; f.pos.z = nz; f.to = null; og.run += step; f.update(dt, 0); if (party.some((p) => !p.away && Math.hypot(p.pos.x - f.pos.x, p.pos.z - f.pos.z) < 1.6)) { og.state = 'fight'; startFight(og); continue; } if (og.run >= og.len) og.state = 'come'; } }
+    else if (og.state === 'reel') { og.t -= dt; f.ready = false; f.update(dt); if (og.t <= 0) og.state = 'come'; }
+    else if (og.state === 'home') { f.ready = false; f.to = new THREE.Vector3(og.home[0], 0, og.home[1]); f.update(dt, 1.4); if (Math.hypot(f.pos.x - og.home[0], f.pos.z - og.home[1]) < 1) og.state = og.spent ? 'spent' : 'rest'; }
+    else { f.ready = false; f.update(dt); } }
+  state.ogreState = ogres.map((o) => o.state); }
 function setTrolls(zoneData) {
   const kind = rules && [...rules.kinds.values()].find((k) => k.name === 'Blind Quarry-Troll'); if (!kind) return;
   for (const L of lands) { const shs = [...zoneData.sheets.values()].filter((q) => q.plan === L.plan && (q.hunts || []).some((h) => /quarry-troll/i.test(h.what || '')));
@@ -2447,7 +2493,7 @@ function hunt(dt) {
     if (pk.beat) { const moving = party[0].to || keys.w || keys.a || keys.s || keys.d || keys.arrowup || keys.arrowdown || keys.arrowleft || keys.arrowright; pk.stand = moving ? 0 : pk.stand + dt; if (pk.state === 'circle' && pk.stand > 3 && !held) { pk.state = 'close'; say('You stood. They come in.'); } }
     else if (pk.state === 'circle' && pk.t > 7 && !held) pk.state = 'close';
     if (pk.state === 'close' && !held && live.some((d) => d.fig.pos.distanceTo(lead.pos) < 3.0)) startFight(pk); }
-  trollStep(dt); crawlerStep(dt); orkStep(dt); if (crawler) state.crawler.state = crawler.state; rookStep(dt); cowlStep(dt); fireStep(dt); sinkStep(dt); clapStep(dt); slabStep(dt); pikeStep(dt);
+  trollStep(dt); ogreStep(dt); crawlerStep(dt); orkStep(dt); if (crawler) state.crawler.state = crawler.state; rookStep(dt); cowlStep(dt); fireStep(dt); sinkStep(dt); clapStep(dt); slabStep(dt); pikeStep(dt);
 }
 
 // ---- the pack's wall at the East Choke Point (the causeway plan's room 1, z3-22): tower rubble heaped across the
@@ -3110,7 +3156,7 @@ function figOf(id) { if (IX[id] !== undefined) return party[IX[id]]; if (fight &
 function startFight(pk) {
   mode = 'fight'; state.fightAt = pk.place; const lead = party[0];
   for (const f of party) { f.to = null; f.ready = true; }
-  pk.dogs.forEach((d, i) => { const f = d.fig, side = f.pos.x >= lead.pos.x ? 1 : -1; f.to = new THREE.Vector3(lead.pos.x + side * ((pk.kind === 'troll' ? 3.2 : 2.2) + (i % 2) * 0.9), 0, lead.pos.z + (i - 1.5) * 0.7); f.ready = true; });
+  pk.dogs.forEach((d, i) => { const f = d.fig, side = f.pos.x >= lead.pos.x ? 1 : -1; f.to = new THREE.Vector3(lead.pos.x + side * ((pk.kind === 'troll' || pk.kind === 'ogre' ? 3.2 : 2.2) + (i % 2) * 0.9), 0, lead.pos.z + (i - 1.5) * 0.7); f.ready = true; });
   const P = slice.party.filter((u) => present(u.id)).map((u) => { const g = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + g.hp, atk: u.atk + g.atk, gains: levels ? levels.gains(u.id) : [] }; });
   fight = new Fight({ ...slice, party: P, joint: P.length === 3 ? slice.joint : null, enemies: pk.dogs.map((d) => d.data), lime: state.lime || 0, sides: pk.sides || null, tell: `${pk.kindName || 'Greymaw'}. ${pk.counter}`, finds: '', form: 'file', passage: false, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind), ...(pk.extra || {}) }, makeRng(pk.dogs.length * 104729 + Math.floor(tNow * 1000)));
   fight.pack = pk; state.log = []; say(`${pk.kindName || 'Greymaw'}. ${pk.counter}`); if (talk) talk.call('start', { who: 'rafe', every: 0 }); drawOrders();
@@ -3136,6 +3182,7 @@ function take() {
     else if (e.t === 'lime') { state.lime = e.left; line = e.text; if (fight.pack.kind === 'crawler' && gal.cart && !state.lime) gal.cart.sacks.visible = false; }
     else if (e.t === 'flee' && (fight.pack.kind === 'clapperhang' || fight.pack.kind === 'slabfleece')) { line = fight.pack.kind === 'clapperhang' ? 'It goes back up the rope to its bell.' : 'The old ram breaks off and goes back to the flock.'; fight.pack.dogs[0].fled = true; }
     else if (e.t === 'flee' && fight.pack.kind === 'fluecowl') { line = 'It lets go and goes up the flue, fast.'; fight.pack.dogs[0].fled = true; }
+    else if (e.t === 'flee' && fight.pack.kind === 'ogre') { line = e.text; const d = fight.pack.dogs[0]; d.fled = true; fight.pack.state = 'home'; d.fig.ready = false; d.fig.anim = null; }
     else if (e.t === 'flee' && fight.pack.kind === 'crawler') { line = e.text; const d = fight.pack.dogs[0]; d.fled = true; fight.pack.state = 'home'; fight.pack.t = 0; d.fig.ready = false; d.fig.anim = null; }
     else if (e.t === 'flee') { line = e.text; for (const d of fight.pack.dogs) if (d.data.id === e.id) { d.fled = true; const f = d.fig, ax = f.pos.x - party[0].pos.x || 1, az = f.pos.z - party[0].pos.z; const L = Math.hypot(ax, az) || 1; f.to = new THREE.Vector3(f.pos.x + ax / L * 40, 0, f.pos.z + az / L * 40); f.ready = false; } }
     else if (e.t === 'end' && fight.swarm) { mode = 'walk'; $('orders').replaceChildren(); line = e.result === 'won' ? 'It is over.' : 'The company is down.'; swarmEnd(e); state.fights = (state.fights || 0) + 1; state.lastResult = e.result; setTimeout(() => { fight = null; }, 0); }
@@ -3220,7 +3267,7 @@ let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000
 window.__region = { w10Stone, w10Boots, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
-  get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, SCENES, get halwenStones() { return halwenStones; }, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
+  get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get ogres() { return ogres; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, SCENES, get halwenStones() { return halwenStones; }, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
 (async () => {
   const zone = /^z\d+[a-z]?$/.test(hash) ? hash : await zoneFor(hash) || 'z3';
   R = await loadRegion(zone); const z = await loadZone(zone);

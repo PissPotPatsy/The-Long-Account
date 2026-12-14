@@ -751,7 +751,70 @@ function slabFall(t) { const r = slabStand(0, true), d = { ...r, down: 1, head: 
 
 // one strip per figure. ANIM gives [first frame, count] for each movement.
 // the kinds drawn in sittings 69 to 71: each has its own figure and its six movements, 116 frames
-const NEW_KINDS = { boar: { fig: boarFig, stand: boarStand, walk: boarWalk, attack: boarAttack, hurt: boarHurt, fall: boarFall, fw: 192, fh: 176 }, rook: { fig: rookFig, stand: rookStand, walk: rookWalk, attack: rookAttack, hurt: rookHurt, fall: rookFall, fw: 96, fh: 80 }, fluecowl: { fig: cowlFig, stand: cowlStand, walk: cowlWalk, attack: cowlAttack, hurt: cowlHurt, fall: cowlFall, fw: 192, fh: 176 }, sinkbreath: { fig: sinkFig, stand: sinkStand, walk: sinkWalk, attack: sinkAttack, hurt: sinkHurt, fall: sinkFall, fw: 192, fh: 176 }, clapperhang: { fig: clapFig, stand: clapStand, walk: clapWalk, attack: clapAttack, hurt: clapHurt, fall: clapFall, fw: 192, fh: 176 }, slabfleece: { fig: slabFig, stand: slabStand, walk: slabWalk, attack: slabAttack, hurt: slabHurt, fall: slabFall, fw: 192, fh: 176 } };
+
+// The Blackfen Ogre (lore/bestiary.md): 2.90 to 3.20 m stooped, 1.70 m across the shoulders, 600 to 800 kg. Long arms, short bowed
+// legs and a body carried forward on the knuckles when it walks far; the hide hairless, folded and grey, crusted with ash and old mud;
+// the head low between the shoulders, so it turns its whole body to look; its club a stripped tree limb. Like all the Vault-born it goes
+// hooded and ragged in cloth stripped from the dead (the bestiary's "Ashbound"). Drawn in the game's own hand from those words alone,
+// drawn near 2 m on its sheet and shown at the lore's 3: no tusk, no horn, nothing of anyone else's ogre (new: every line and colour)
+const OGR = { hide: ramp('#6c6a66'), deep: ramp('#55534f'), fold: '#3a3835', ash: '#b2aea4', mud: ramp('#584838'), wood: ramp('#988a72', 0.06), rag: ramp('#7a6e5a', 0.04), eye: '#151311', nose: '#262220' };
+function ogreFig(p) {
+  const W = 128, H = 112, g = new Fine(W, H), gy = H - 5, cx = 54 + (p.dx || 0), cr = p.crouch || 0, bob = p.bob || 0, lean = p.lean;
+  const Hp0 = [cx - 8, gy - 22 + cr + bob];
+  const legs = (Hp, a, b) => { const k = at(Hp, 12, a), an = at(k, 11, a - b), toe = [an[0] + 5, an[1] + 0.6]; return { Hp, k, an, toe }; };
+  const arm = (S, a, b) => { const e = at(S, 21, a), w = at(e, 21, a - b), f = at(w, 4.5, a - b); return { S, e, w, f }; };
+  const build = (Hp) => { const Sh = at(Hp, 34, Math.PI - lean), Hd = at(Sh, 9, Math.PI - lean - 1.5 + (p.head || 0) * 0.5); return { Hp, Sh, Hd }; };
+  let B = build(Hp0), LN = legs(B.Hp, p.hN, p.kN), LF = legs(B.Hp, p.hF, p.kF), AN = arm(B.Sh, p.sN, p.eN), AF = arm(B.Sh, p.sF, p.eF);
+  const low = Math.max(LN.toe[1], LF.toe[1], ...(p.knuckle ? [AF.f[1] + 3.2] : [])), drop = (gy - 1) - low;      // the feet stand on the ground; walking far, the far knuckles do too
+  B = build([Hp0[0], Hp0[1] + drop]); LN = legs(B.Hp, p.hN, p.kN); LF = legs(B.Hp, p.hF, p.kF); AN = arm(B.Sh, p.sN, p.eN); AF = arm(B.Sh, p.sF, p.eF);
+  const T = dirOf(B.Hp, B.Sh), N = [T[1], -T[0]], L = (f, d) => [B.Hp[0] + (B.Sh[0] - B.Hp[0]) * f + N[0] * d, B.Hp[1] + (B.Sh[1] - B.Hp[1]) * f + N[1] * d];      // along the trunk, and out to the back (d > 0) or the belly (d < 0)
+  const Hd = darker(OGR.deep), C = OGR.hide;
+  const legDraw = (Lg, r) => { g.cap(Lg.Hp[0], Lg.Hp[1], 8.4, Lg.k[0], Lg.k[1], 6.6, r); g.cap(Lg.k[0], Lg.k[1], 6.2, Lg.an[0], Lg.an[1], 5, r); g.ell(Lg.toe[0] - 1.4, Lg.toe[1] - 1.3, 6.8, 3.0, r); for (let i = 0; i < 3; i++) g.ink(Lg.toe[0] + 4, Lg.toe[1] - 2.4 + i * 1.2, OGR.fold); };      // short and bowed, the feet broad and flat
+  const armDraw = (A, r, far) => { g.cap(A.S[0], A.S[1], 8.6, A.e[0], A.e[1], 6.4, r); g.cap(A.e[0], A.e[1], 6.2, A.w[0], A.w[1], 5.2, r); g.ell(A.f[0], A.f[1], 5.4, 4.2, r);      // long, the hand wide and flat
+    if (!far) { const d = dirOf(A.e, A.w); for (let i = 0; i < 4; i++) g.hair(A.f[0] - 3 + i * 2 + d[0] * 2, A.f[1] - 2 + d[1] * 2, A.f[0] - 2.4 + i * 2 + d[0] * 5, A.f[1] - 1 + d[1] * 5, r[0]); } };
+  armDraw(AF, Hd, true); legDraw(LF, Hd);
+  // the trunk: a great forward-carried barrel, the belly slung, a hump of muscle over the shoulders
+  g.cap(B.Hp[0], B.Hp[1], 12, B.Sh[0], B.Sh[1], 14.5, C);
+  g.ell(L(0.35, -4)[0], L(0.35, -4)[1] + (p.breath || 0) * 0.4, 12.5, 11, C);
+  g.ell(L(0.92, 4)[0], L(0.92, 4)[1], 15, 12.5, C);
+  // the head: small for the body, low and forward between the shoulders; a broad flat nose with wide nostrils, a small eye, a low ear
+  const hc = [B.Hd[0], B.Hd[1]], jaw = p.jaw || 0;
+  g.cap(B.Sh[0], B.Sh[1] + 1, 8, hc[0] - 1, hc[1], 6, C); g.ell(hc[0], hc[1], 7, 6.4, C);
+  g.cap(hc[0] + 3, hc[1] + 2.2, 3.6, hc[0] + 7.4, hc[1] + 2.6 + jaw * 1.5, 3, OGR.hide);
+  g.ell(hc[0] + 6.6, hc[1] - 0.3, 2.6, 2.1, OGR.deep); for (const dx of [5.6, 7.6]) g.ink(hc[0] + dx, hc[1] + 0.6, OGR.nose);      // the nose, its nostrils wide: it finds a cooking fire from far downwind
+  g.dot(hc[0] + 3.4, hc[1] - 2.2, OGR.eye); g.ink(hc[0] + 2.6, hc[1] - 3.1, OGR.fold);      // the eye, small and dull: it sees movement, not detail
+  g.hair(hc[0] + 3.6, hc[1] + 4.3 + jaw * 1.2, hc[0] + 7.6, hc[1] + 4.6 + jaw * 2.2, OGR.fold);
+  g.ell(hc[0] - 2.6, hc[1] + 0.6, 1.6, 2.2, OGR.deep);
+  { let q2 = 43; const r2 = () => (q2 = (q2 * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 70; i++) { const a = L(0.35 + r2() * 0.65, -2 + r2() * 14); g.ink(a[0], a[1], r2() < 0.6 ? OGR.ash : OGR.hide[4]); } }      // ash on the hump and back, under the rag
+  // the hood and rag: cloth dragged over the head and the hump from something it ate, the hem torn
+  { const hz = [[hc[0] + 3.5, hc[1] - 6.5], [hc[0] - 3, hc[1] - 8], L(1.0, 15), L(0.78, 15.5), L(0.58, 13.5), L(0.54, 7), L(0.48, 11), L(0.42, 6), L(0.36, 10), L(0.33, 3), L(0.6, 1), L(0.9, -1), [hc[0] - 4, hc[1] + 2], [hc[0] - 1, hc[1] - 4]];
+    g.poly(hz, OGR.rag, true); for (let i = 0; i < 5; i++) { const a = L(0.4 + i * 0.12, 4 + (i % 2) * 6), b = L(0.45 + i * 0.12, 11 + (i % 2) * 2); g.hair(a[0], a[1], b[0], b[1], OGR.rag[0]); } g.hair(hc[0] + 3.2, hc[1] - 6.2, hc[0] - 2.6, hc[1] - 7.6, OGR.rag[4]); }
+  legDraw(LN, C);
+  // the club: a stripped tree limb, pale where the bark is gone, stubs where the branches were taken off (new: its length and knots)
+  { const f = AN.f; let a = p.ca; if (p.drag) { const c = Math.max(-1, Math.min(1, (gy - 1.6 - f[1]) / 36)); a = -Math.acos(c); }
+    const tip = at(f, 36, a), mid = at(f, 20, a); g.cap(f[0], f[1], 1.9, mid[0], mid[1], 2.6, OGR.wood); g.cap(mid[0], mid[1], 2.6, tip[0], tip[1], 3.6, OGR.wood);
+    for (const s of [0.35, 0.6, 0.82]) { const q = at(f, 36 * s, a), o = at(q, 3.2, a + 1.4); g.cap(q[0], q[1], 1.1, o[0], o[1], 0.7, OGR.wood); g.dot(q[0], q[1], OGR.wood[0]); }
+    g.ell(tip[0], tip[1], 3.8, 3.4, OGR.wood); g.ink(tip[0] + 1, tip[1] - 1, OGR.wood[0]); g.ink(tip[0] - 1, tip[1] + 0.6, OGR.wood[1]);
+    if (p.dust) for (let i = 0; i < 34; i++) { const aa = (i / 34) * Math.PI, d = 2 + (i % 7) * 1.6 * p.dust; g.dot(tip[0] + Math.cos(aa) * d, gy - 1 - Math.sin(aa) * d * 0.4, i % 3 ? OGR.ash : OGR.mud[2]); } }
+  armDraw(AN, C, false);
+  // the hide: folds across the trunk and the upper arm, ash on the hump, old mud on the legs and belly
+  let q = 41; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
+  for (let i = 0; i < 9; i++) { const f = 0.12 + i * 0.09, a = L(f, 2 - (i % 3)), b = L(f + 0.03, -9 + (i % 2) * 2); g.hair(a[0], a[1], b[0], b[1], OGR.fold); g.hair(a[0] + 0.4, a[1] - 0.8, b[0] + 0.4, b[1] - 0.8, OGR.hide[3]); }
+  for (let i = 0; i < 4; i++) { const t = 0.25 + i * 0.18, x = AN.S[0] + (AN.e[0] - AN.S[0]) * t, y = AN.S[1] + (AN.e[1] - AN.S[1]) * t; g.hair(x - 4, y, x + 4, y + 0.6, OGR.fold); }
+  for (const Lg of [LN]) for (let i = 0; i < 40; i++) { const t = r(), x = Lg.k[0] + (Lg.an[0] - Lg.k[0]) * t + (r() - 0.5) * 6, y = Lg.k[1] + (Lg.an[1] - Lg.k[1]) * t + (r() - 0.5) * 4; g.ink(x, y, OGR.mud[r() < 0.5 ? 1 : 2]); }
+  for (let i = 0; i < 24; i++) { const a = L(0.15 + r() * 0.3, -6 - r() * 6); g.ink(a[0], a[1], OGR.mud[2]); }
+  return g;
+}
+const OGB = { lean: 0.88, crouch: 0, bob: 0, dx: -4, hN: 0.18, kN: 0.4, hF: -0.05, kF: 0.32, sN: 0.18, eN: -0.25, sF: 0.05, eF: -0.2, head: 0, jaw: 0, breath: 0, ca: 0, drag: 1, knuckle: 0, dust: 0 };
+function ogreStand(t, ready) { const b = Math.sin(t * Math.PI * 2); return ready ? { ...OGB, breath: b, bob: b * 0.35, lean: 0.8 + b * 0.03, head: 0.35 + b * 0.15, jaw: 0.3 + Math.max(0, b) * 0.3, sN: 0.5, eN: 0.6, drag: 0, ca: 2.4, sF: 0.25, eF: 0.1 } : { ...OGB, breath: b, bob: b * 0.3, head: 0.1 * b }; }      // idle, the club dragging; roused, the head up and the nose working, the club up
+function ogreWalk(t) { const a = t * Math.PI * 2, s = Math.sin(a), c = Math.cos(a);
+  return { ...OGB, lean: 1.0 + Math.sin(a * 2) * 0.04, hN: 0.18 + s * 0.38, kN: 0.35 + Math.max(0, c) * 0.5, hF: -0.02 - s * 0.38, kF: 0.35 + Math.max(0, -c) * 0.5, sF: 0.42 + s * 0.3, eF: 0.0, sN: 0.2 - s * 0.12, eN: -0.15, knuckle: 1, bob: -Math.abs(Math.sin(a * 2)) * 1.1, head: 0.1 }; }      // a shamble on the far knuckles, the club dragged
+function ogreAttack(t) { const r = ogreStand(0, true), up = { ...r, lean: 0.6, sN: 2.7, eN: -0.9, ca: 4.4, head: 0.5, jaw: 0.6, crouch: -1, sF: 0.9, eF: 0.4, dx: -8 };
+  return between([r, { ...r, lean: 0.7, sN: 2.0, eN: -0.3, ca: 3.9, head: 0.45, dx: -6 }, up, { ...up, sN: 2.85, eN: -1.0, ca: 4.55, lean: 0.55 }, { ...r, dx: -2, lean: 1.1, sN: 1.25, eN: 0.05, ca: 1.35, crouch: 2.5, head: -0.2, jaw: 0.8, dust: 1, sF: 0.6 }, { ...r, dx: -1.5, lean: 1.15, sN: 1.1, eN: 0, ca: 1.42, crouch: 3, dust: 0.6 }, r], t); }      // the limb up behind it and over, and down: mid-swing nothing short of a wall stops it
+function ogreHurt(t) { const r = ogreStand(0, true); return between([r, r, { ...r, dx: -1.5, lean: 0.5, head: 0.7, jaw: 0.9, sF: 0.7 }, { ...r, dx: -0.6, lean: 0.6, head: 0.4 }, r], t); }      // it feels pain late
+function ogreFall(t) { const r = ogreStand(0, true), down = { ...r, dx: -22, lean: 1.45, crouch: 10, hN: 1.2, kN: 1.6, hF: 1.0, kF: 1.7, sN: 1.5, eN: -0.1, sF: 1.4, eF: -0.1, head: -0.3, jaw: 0.4, ca: 1.5, breath: 0 };
+  return between([r, { ...r, dx: -2, lean: 0.4, head: 0.9, jaw: 1 }, { ...r, lean: 1.0, crouch: 5, hN: 0.8, kN: 1.4, hF: 0.6, kF: 1.5, sN: 1.0, sF: 0.9, ca: 1.2 }, { ...down, dx: -14, crouch: 8, lean: 1.3 }, down, down], t); }      // down onto its knees, then its hands, then its face
+const NEW_KINDS = { ogre: { fig: ogreFig, stand: ogreStand, walk: ogreWalk, attack: ogreAttack, hurt: ogreHurt, fall: ogreFall, fw: 256, fh: 224 }, boar: { fig: boarFig, stand: boarStand, walk: boarWalk, attack: boarAttack, hurt: boarHurt, fall: boarFall, fw: 192, fh: 176 }, rook: { fig: rookFig, stand: rookStand, walk: rookWalk, attack: rookAttack, hurt: rookHurt, fall: rookFall, fw: 96, fh: 80 }, fluecowl: { fig: cowlFig, stand: cowlStand, walk: cowlWalk, attack: cowlAttack, hurt: cowlHurt, fall: cowlFall, fw: 192, fh: 176 }, sinkbreath: { fig: sinkFig, stand: sinkStand, walk: sinkWalk, attack: sinkAttack, hurt: sinkHurt, fall: sinkFall, fw: 192, fh: 176 }, clapperhang: { fig: clapFig, stand: clapStand, walk: clapWalk, attack: clapAttack, hurt: clapHurt, fall: clapFall, fw: 192, fh: 176 }, slabfleece: { fig: slabFig, stand: slabStand, walk: slabWalk, attack: slabAttack, hurt: slabHurt, fall: slabFall, fw: 192, fh: 176 } };
 export const ANIM = { idle: [0, 16], ready: [16, 16], walk: [32, 22], attack: [54, 20], hurt: [74, 18], fall: [92, 24] }, FRAMES = 116, SHEET_COLS = 16, SHEET_ROWS = 8;
 export function sheet(kind) {
   const NEW3 = NEW_KINDS[kind] || null, isDog = kind === 'greymaw' || kind === 'greymaw-yellow', DOG0 = DOGR, yel = kind === 'greymaw-yellow', isTroll = kind === 'troll', isCrw = kind === 'crawler', isGob = kind === 'goblin', isOrk = kind.startsWith('ork'), folk = kind.startsWith('folk-'), who = isOrk ? 'ork' : folk ? 'edda' : kind === 'lew-bare' ? 'lew' : kind; BARE = kind === 'lew-bare'; FOLK = folk ? FOLKS()[kind.slice(5)] || FOLKS().a : null; const fw = NEW3 ? NEW3.fw : isTroll ? 256 : isOrk ? 224 : 192, fh = NEW3 ? NEW3.fh : isTroll ? 208 : isOrk ? 200 : 176;

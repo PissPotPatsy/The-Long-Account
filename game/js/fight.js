@@ -47,6 +47,11 @@ export class Fight {
     const crit = r === 20, total = r + from.atk + (o.plus || 0), ac = this.acOf(to, o.ignoreShield);
     const hit = r !== 1 && (crit || total >= ac); let dmg = 0;
     if (hit) { dmg = this.roll(o.dmg || from.dmg, crit) + (o.extra ? this.roll(o.extra, crit) : 0); to.hp = Math.max(to.noKill ? 1 : 0, to.hp - dmg); }      // a foe the book has driven off, not killed, is never brought below 1 (new)
+    // the Blackfen Ogre (the bestiary): "an ogre wounded below about half its strength grows faster and angrier, not weaker"; and one the book
+    // will not have killed (the Z1 book: "Do not kill it") breaks off at its last strength and goes back to its ground (new: how much faster
+    // and angrier, and that it breaks off)
+    if (hit && to.rage && !to.raged && to.hp > 0 && to.hp <= to.max / 2) { to.raged = true; to.atk += 2; to.dex += 4; this.emit({ t: 'say', id: to.id, text: 'Wounded, it grows faster and angrier, not weaker.' }); }
+    if (hit && to.leaves && to.noKill && to.hp === 1 && !to.down) { to.down = true; to.fled = true; to.gauge = 0; this.emit({ t: 'flee', id: to.id, text: to.leaves }); }
     if (hit && to.side === 'enemy') to.struck = true;
     if (to.counted) to.counted = false; if (to.prone && hit) to.prone = false;
     this.emit({ t: 'attack', from: from.id, to: to.id, act: o.act, name: o.name, roll: r, total, ac, hit, crit, dmg, adv });
