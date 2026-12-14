@@ -72,7 +72,7 @@ const BODY = {
   rafe: { s: 1, thigh: 15, shin: 15, torso: 17, neck: 2.2, upper: 10, fore: 9, rT: [5.0, 4.0], rThigh: [3.3, 2.6], rShin: [2.4, 1.8], rArm: [2.3, 1.8], rFore: [1.8, 1.5], head: [3.9, 4.6] },
   merrick: { s: 1.07, thigh: 15.5, shin: 15.5, torso: 18.5, neck: 2, upper: 11, fore: 9.5, rT: [6.6, 5.6], rThigh: [4.0, 3.1], rShin: [2.9, 2.2], rArm: [3.0, 2.3], rFore: [2.3, 1.9], head: [4.3, 4.9] },
   edda: { s: 0.95, thigh: 14, shin: 14, torso: 16.5, neck: 2, upper: 9.5, fore: 8.5, rT: [5.4, 5.0], rThigh: [3.6, 2.8], rShin: [2.6, 2.0], rArm: [2.6, 2.1], rFore: [2.1, 1.7], head: [3.9, 4.5] },
-  ork: { s: 1, thigh: 15, shin: 15, torso: 21, neck: 0.5, upper: 14, fore: 13, rT: [8.2, 6.6], rThigh: [4.8, 3.6], rShin: [3.3, 2.5], rArm: [3.8, 2.9], rFore: [3.0, 2.6], head: [5.2, 5.4] }
+  ork: { s: 1, thigh: 15, shin: 15, torso: 21, neck: 0.5, upper: 14, fore: 13, rT: [8.2, 6.6], rThigh: [4.8, 3.6], rShin: [3.3, 2.5], rArm: [4.7, 3.6], rFore: [3.7, 3.1], head: [5.2, 5.4] }
 };
 const at = (p, len, a) => [p[0] + len * Math.sin(a), p[1] + len * Math.cos(a)];
 
@@ -189,7 +189,9 @@ function orkFig(kind, p) {
 
 // ---- movements. Each returns a pose for a moment t in 0..1.
 const lerp = (a, b, k) => a + (b - a) * k, ease = (k) => k * k * (3 - 2 * k);
-function between(keys, t) { const n = keys.length - 1, f = Math.min(n - 1e-6, Math.max(0, t * n)), i = Math.floor(f), k = ease(f - i), a = keys[i], b = keys[i + 1], o = {}; for (const key in a) o[key] = lerp(a[key], b[key] === undefined ? a[key] : b[key], k); return o; }
+// a pose at moment t, on a smooth curve through the key poses (no stop at each key, so more frames read as one motion)
+function between(keys, t) { const n = keys.length - 1, f = Math.min(n - 1e-6, Math.max(0, t * n)), i = Math.floor(f), u = f - i, K = (j) => keys[Math.max(0, Math.min(n, j))], a = K(i - 1), b = K(i), c = K(i + 1), d = K(i + 2), o = {}, v = (q, key) => q[key] === undefined ? b[key] : q[key];
+  for (const key in b) { const p0 = v(a, key), p1 = b[key], p2 = v(c, key), p3 = v(d, key); o[key] = 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u * u * u); } if (o.fall !== undefined) o.fall = Math.max(0, Math.min(1, o.fall)); return o; }
 const HOLD = {   // how each one carries the weapon at rest: near shoulder, elbow, weapon angle (from straight down, pi is straight up)
   rafe: { shN: 0.15, elN: 0.55, wAng: 2.35 }, merrick: { shN: 0.45, elN: 1.35, wAng: 3.05 }, edda: { shN: 0.5, elN: 2.05, wAng: 3.75 }, ork: { shN: 0.2, elN: 0.5, wAng: 2.6 }
 };
@@ -227,7 +229,7 @@ function fallPose(who, t) { const r = { ...stand(who, 0, true), crouch: 0, fall:
     { ...down, fall: 0.5, lean: -0.15, head: 0.2, hipN: 0.45, kneeN: 1.4, hipF: 0.2, kneeF: 1.2, shN: -0.3, shF: 0.3 }, { ...down, kneeN: 0.6 }, down], t); }
 
 // one strip per figure. ANIM gives [first frame, count] for each movement.
-export const ANIM = { idle: [0, 6], ready: [6, 6], walk: [12, 12], attack: [24, 10], hurt: [34, 8], fall: [42, 14] }, FRAMES = 56, SHEET_COLS = 14, SHEET_ROWS = 4;
+export const ANIM = { idle: [0, 16], ready: [16, 16], walk: [32, 22], attack: [54, 20], hurt: [74, 18], fall: [92, 24] }, FRAMES = 116, SHEET_COLS = 16, SHEET_ROWS = 8;
 export function sheet(kind) {
   const isOrk = kind.startsWith('ork'), who = isOrk ? 'ork' : kind, fw = isOrk ? 224 : 192, fh = isOrk ? 200 : 176;
   const c = document.createElement('canvas'); c.width = fw * SHEET_COLS; c.height = fh * SHEET_ROWS; const ctx = c.getContext('2d');

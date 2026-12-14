@@ -20,7 +20,7 @@ export function buildWorld(root) {
   const pass = new THREE.Mesh(new THREE.BoxGeometry(13, 2.6, 4), lam('road', 3.2, 1, 0xd8d2c6)); pass.position.set(-3, -1.3, ROAD_HALF + 1.9); root.add(pass);
   const passSl = new THREE.Mesh(new THREE.PlaneGeometry(13, 3.4), lam('rubble', 3.2, 1, 0xfff6ea)); passSl.rotation.x = -Math.PI / 2 + 0.62; passSl.position.set(-3, -1.0, ROAD_HALF + 5.2); root.add(passSl);
   // fence stumps along both edges
-  const stumpM = lam('wood', 0.25, 1, 0x3a3838), stumpG = new THREE.BoxGeometry(0.22, 1, 0.22);
+  const stumpM = lam('wood', 0.25, 1, 0x1f1e1e), stumpG = new THREE.BoxGeometry(0.22, 1, 0.22);
   for (let x = -62; x < WALL_X - 1; x += 2.6 + r() * 1.5) for (const s of [-1, 1]) { if (r() < 0.3 || (s > 0 && x > -10 && x < 4)) continue; const h = 0.5 + r() * 0.9, m = new THREE.Mesh(stumpG, stumpM); m.scale.y = h; m.position.set(x + r(), h / 2 - 0.05, s * (ROAD_HALF - 0.12)); m.rotation.z = (r() - 0.5) * 0.4; m.rotation.x = (r() - 0.5) * 0.3; root.add(m); }
   // leaning mile markers
   const grit = lam('grit', 0.5, 1);
@@ -91,7 +91,7 @@ function batch(root, material) { const P = [], U = [], N = [], I = []; const qua
 function buildDebris(root) {
   const r = rng(4201), R2 = ROAD_HALF; let yy = 0.006; const y = () => (yy += 0.00004);
   const decal = (canvas) => { const t = new THREE.CanvasTexture(canvas); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; return new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 }); };
-  const kinds = { ash: [1, 2, 3].map((i) => batch(root, decal(blot(i, ['#a8a49b', '#bdb9af', '#8f8b83'], 0.55)))), mud: [4, 5].map((i) => batch(root, decal(blot(i, ['#2c251e', '#3a3128', '#211b16'], 0.5)))),
+  const kinds = { ash: [1, 2, 3].map((i) => batch(root, decal(blot(i, ['#8f8b83', '#a19d94', '#7b7770'], 0.55)))), mud: [4, 5].map((i) => batch(root, decal(blot(i, ['#2c251e', '#3a3128', '#211b16'], 0.5)))),
     pud: [6, 7].map((i) => batch(root, decal(speck(i, ['#3a342b', '#161b1f', '#232a30', '#56616a'], (a, b, n) => { const d = Math.hypot((a - 24) / 22, (b - 24) / 11) + n * 0.3; return d < 0.62 ? (Math.abs(b - 20 - n * 3) < 1 && a > 14 && a < 30 ? 3 : n > 0.15 ? 2 : 1) : d < 0.8 ? 0 : -1; })))),
     reed: [8, 9, 10].map((i) => batch(root, decal(strokes(i, ['#8a7a4a', '#6d6238', '#a39562', '#574e30'], 13, 13, 0.9)))), chaff: [11].map((i) => batch(root, decal(strokes(i, ['#9a8b55', '#7a6d40'], 40, 3, 6)))),
     moss: [12, 13].map((i) => batch(root, decal(blot(i, ['#4e5644', '#5f6851', '#3d4436'], 0.7, 0.6)))), bone: [1, 2, 3].map((i) => batch(root, decal(bonePic(i)))) };
@@ -115,9 +115,9 @@ function buildDebris(root) {
   // loose stone: shed from the bank along the edges, and thick where the wall was heaped
   const stones = [], st = (x, z, s) => stones.push([x, z, s]);
   for (let i = 0; i < 260; i++) st(anyX(), edgeZ() * (r() < 0.8 ? 1 : 0.4), 0.05 + r() * r() * 0.2);
-  for (let i = 0; i < 110; i++) st(WALL_X - 1.1 - r() * r() * 8, (r() - 0.5) * 2 * (R2 - 0.2), 0.06 + r() * r() * 0.3);
-  const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.6, 0.8), new THREE.MeshLambertMaterial({ color: 0xffffff }), stones.length), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), col = new THREE.Color();
-  stones.forEach(([x, z, s], i) => { E.set((r() - 0.5) * 0.7, r() * 6.3, (r() - 0.5) * 0.7); Q.setFromEuler(E); M.compose(new THREE.Vector3(x, s * 0.22, z), Q, new THREE.Vector3(s * (1 + r()), s, s * (0.8 + r() * 0.6))); im.setMatrixAt(i, M); const g = 0.2 + r() * 0.16; col.setRGB(g * 1.06, g, g * 0.9); im.setColorAt(i, col); }); root.add(im);
+  for (let i = 0; i < 110; i++) st(WALL_X - 1.1 - r() * r() * 8, (r() - 0.5) * 2 * (R2 - 0.2), 0.05 + r() * r() * 0.2);
+  const im = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.62, 0), new THREE.MeshLambertMaterial({ color: 0xffffff, flatShading: true }), stones.length), M = new THREE.Matrix4(), Q = new THREE.Quaternion(), E = new THREE.Euler(), col = new THREE.Color();
+  stones.forEach(([x, z, s], i) => { E.set((r() - 0.5) * 0.7, r() * 6.3, (r() - 0.5) * 0.7); Q.setFromEuler(E); M.compose(new THREE.Vector3(x, s * 0.22, z), Q, new THREE.Vector3(s * (0.8 + r() * 0.7), s * 0.55, s * (0.7 + r() * 0.5))); im.setMatrixAt(i, M); const g = 0.2 + r() * 0.16; col.setRGB(g * 1.06, g, g * 0.9); im.setColorAt(i, col); }); root.add(im);
   // the old fence where it fell: black rails rotting along the edges
   const rails = []; for (let x = X0 + 3; x < X1; x += 6 + r() * 9) rails.push([x, (r() < 0.5 ? -1 : 1) * (R2 - 0.35 - r() * 0.5), 1.1 + r() * 1.3, (r() - 0.5) * 0.7]);
   const rm = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.09, 0.11), new THREE.MeshLambertMaterial({ color: 0x1f1b18 }), rails.length);

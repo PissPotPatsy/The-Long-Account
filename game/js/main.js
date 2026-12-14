@@ -34,7 +34,7 @@ class Fig {
     const fr = (name, k) => ANIM[name][0] + Math.min(ANIM[name][1] - 1, Math.floor(k * ANIM[name][1]));
     let col = fr(this.ready ? 'ready' : 'idle', (this.t * 0.45) % 1);
     if (moving) col = fr('walk', (this.dist / (this.kind.startsWith('ork') ? 1.75 : 1.55)) % 1);
-    if (this.act) { this.actT -= dt; const k = Math.min(0.999, 1 - this.actT / this.actD); if (this.act === 'attack') col = fr('attack', k); if (this.act === 'wind') col = ANIM.attack[0] + 2; if (this.act === 'hurt') col = fr('hurt', k); if (this.actT <= 0 && this.act !== 'wind') this.act = null; }
+    if (this.act) { this.actT -= dt; const k = Math.min(0.999, 1 - this.actT / this.actD); if (this.act === 'attack') col = fr('attack', k); if (this.act === 'wind') col = ANIM.attack[0] + Math.round(ANIM.attack[1] * 0.22); if (this.act === 'hurt') col = fr('hurt', k); if (this.actT <= 0 && this.act !== 'wind') { this.act = this.winding ? 'wind' : null; this.actT = this.actD = 99; } }
     if (this.down) { this.downT += dt; col = fr('fall', Math.min(0.999, this.downT / (this.kind.startsWith('ork') ? 1.15 : 1.5))); } else this.downT = 0;
     this.tex.offset.set((col % SHEET_COLS) / SHEET_COLS, 1 - (Math.floor(col / SHEET_COLS) + 1) / SHEET_ROWS);
     this.mesh.position.copy(this.pos).add(this.off); this.mesh.scale.x = this.face; this.shadow.position.set(this.pos.x + this.off.x, 0.03, this.pos.z + 0.08); this.shadow.scale.x = this.down ? 1 + 0.9 * Math.min(1, this.downT / 1.1) : 1;
@@ -61,24 +61,38 @@ const dropPts = new THREE.Points(dropGeo, new THREE.PointsMaterial({ size: 0.11,
 function stainTex(seedN) { const c = document.createElement('canvas'); c.width = c.height = 48; const x = c.getContext('2d'), r = makeRng(seedN); const blob = (cx, cy, rad) => { for (let yy = -rad; yy <= rad; yy++) for (let xx = -rad; xx <= rad; xx++) if (xx * xx + yy * yy <= rad * rad + r() * rad) x.fillRect(Math.round(cx + xx), Math.round(cy + yy), 1, 1); };
   x.fillStyle = '#fff'; blob(24, 24, 5 + r() * 4); for (let i = 0; i < 9; i++) { const a = r() * 6.283, d = 6 + r() * 14; blob(24 + Math.cos(a) * d, 24 + Math.sin(a) * d, 0.6 + r() * 2.6 * (1 - d / 24)); } const t = new THREE.CanvasTexture(c); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; return t; }
 const stainTexes = [1, 2, 3, 4, 5, 6].map(stainTex), stains = [], stainGeo = new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2); let stainN = 0;
-function stain(x, z, size, ork, grow) { if (Math.abs(z) > ROAD_HALF + 0.2 && x < WALL_X - 1) return null; let m;
-  if (stains.length < 90) { m = new THREE.Mesh(stainGeo, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); root.add(m); stains.push(m); } else m = stains[stainN++ % stains.length];
-  m.material.map = stainTexes[Math.floor(Math.random() * stainTexes.length)]; m.material.color.setHex(ork ? 0x2c0606 : 0x3d0705); m.material.opacity = 0.86; m.material.needsUpdate = true;
-  m.position.set(x, 0.025 + stains.indexOf(m) * 0.0004, z); m.rotation.y = Math.random() * 6.283; m.userData.size = size; m.userData.grow = grow ? 0.15 : 1; m.scale.setScalar(size * m.userData.grow); m.visible = true; return m; }
-function spray(at, dir, n, ork, force = 1) { for (let i = 0; i < n; i++) { const k = dropI++ % N_DROPS, s = (1.2 + Math.random() * 3.4) * force, up = 0.8 + Math.random() * 3.2, side = (Math.random() - 0.5) * 2.4;
-    drops[k] = { v: new THREE.Vector3(dir.x * s - dir.z * side, up, dir.z * s + dir.x * side + (Math.random() - 0.3) * 0.9), ork, live: true }; dropPos[k * 3] = at.x + (Math.random() - 0.5) * 0.2; dropPos[k * 3 + 1] = at.y + (Math.random() - 0.5) * 0.35; dropPos[k * 3 + 2] = at.z + 0.1;
+function stain(x, z, size, ork, grow, ang, stretch) { if (Math.abs(z) > ROAD_HALF + 0.2 && x < WALL_X - 1) return null; let m;
+  if (stains.length < 170) { m = new THREE.Mesh(stainGeo, new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 })); root.add(m); stains.push(m); } else m = stains[stainN++ % stains.length];
+  m.material.map = stainTexes[Math.floor(Math.random() * stainTexes.length)]; m.material.opacity = 0.9; m.material.needsUpdate = true; m.userData = { size, grow: grow ? 0.12 : 1, age: 0, ork: !!ork, st: stretch || 1, rate: grow || 0.22 };
+  m.position.set(x, 0.025 + stains.indexOf(m) * 0.0003, z); m.rotation.y = ang === undefined ? Math.random() * 6.283 : ang; m.scale.set(size * m.userData.grow * m.userData.st, 1, size * m.userData.grow); m.visible = true; return m; }
+// fresh blood is bright and wet; it darkens as it dries. Fast drops leave a streak along the way they flew.
+const FRESH = [new THREE.Color(0x5a0a08), new THREE.Color(0x430808)], DRY = [new THREE.Color(0x2e0706), new THREE.Color(0x230505)];
+function spray(at, dir, n, ork, force = 1, cone = 1) { for (let i = 0; i < n; i++) { const k = dropI++ % N_DROPS, s = (1.0 + Math.random() * Math.random() * 5.2) * force, up = 0.5 + Math.random() * 3.4, side = (Math.random() - 0.5) * 2.2 * cone;
+    drops[k] = { v: new THREE.Vector3(dir.x * s - dir.z * side, up, dir.z * s + dir.x * side + (Math.random() - 0.3) * 0.8 * cone), ork, live: true }; dropPos[k * 3] = at.x + (Math.random() - 0.5) * 0.16; dropPos[k * 3 + 1] = at.y + (Math.random() - 0.5) * 0.3; dropPos[k * 3 + 2] = at.z + 0.1;
     const b = 0.75 + Math.random() * 0.5; dropCol[k * 3] = (ork ? 0.22 : 0.32) * b; dropCol[k * 3 + 1] = 0.015 * b; dropCol[k * 3 + 2] = 0.01 * b; } }
+// the red haze where a blow lands: a few soft motes that hang for a third of a second
+const N_MIST = 48, mistPos = new Float32Array(N_MIST * 3).fill(-99), mist = []; let mistI = 0; const mistGeo = new THREE.BufferGeometry(); mistGeo.setAttribute('position', new THREE.BufferAttribute(mistPos, 3));
+const mistPts = new THREE.Points(mistGeo, new THREE.PointsMaterial({ size: 0.2, sizeAttenuation: true, color: 0x5a0b09, transparent: true, opacity: 0.38, depthWrite: false })); mistPts.frustumCulled = false; root.add(mistPts);
+function haze(at, dir, n) { for (let i = 0; i < n; i++) { const k = mistI++ % N_MIST; mist[k] = { v: new THREE.Vector3(dir.x * (0.4 + Math.random()) + (Math.random() - 0.5) * 0.8, 0.2 + Math.random() * 0.8, dir.z * 0.5 + (Math.random() - 0.5) * 0.6), life: 0.25 + Math.random() * 0.2 }; mistPos[k * 3] = at.x + (Math.random() - 0.5) * 0.25; mistPos[k * 3 + 1] = at.y + (Math.random() - 0.5) * 0.3; mistPos[k * 3 + 2] = at.z + 0.12; } }
+let dripT = 0;
 function bleed(dt) { for (let k = 0; k < N_DROPS; k++) { const d = drops[k]; if (!d || !d.live) continue; d.v.y -= 9.8 * dt; dropPos[k * 3] += d.v.x * dt; dropPos[k * 3 + 1] += d.v.y * dt; dropPos[k * 3 + 2] += d.v.z * dt;
-    if (dropPos[k * 3 + 1] <= 0.03) { d.live = false; if (Math.random() < 0.6) stain(dropPos[k * 3], dropPos[k * 3 + 2], 0.16 + Math.random() * 0.34, d.ork); dropPos[k * 3 + 1] = -99; } }
-  dropGeo.attributes.position.needsUpdate = true; dropGeo.attributes.color.needsUpdate = true;
-  for (const m of stains) if (m.userData.grow < 1) { m.userData.grow = Math.min(1, m.userData.grow + dt * 0.22); m.scale.setScalar(m.userData.size * (0.15 + 0.85 * Math.sqrt(m.userData.grow))); } }
-function pool(f) { stain(f.pos.x + f.face * 0.55, f.pos.z + 0.12, 1.5 + Math.random() * 0.5, f.kind.startsWith('ork'), true); }
-function clearBlood() { for (const m of stains) m.visible = false; for (let k = 0; k < N_DROPS; k++) { dropPos[k * 3 + 1] = -99; if (drops[k]) drops[k].live = false; } later.length = 0; }
+    if (dropPos[k * 3 + 1] <= 0.03) { d.live = false; const sp = Math.hypot(d.v.x, d.v.z); if (Math.random() < 0.7) stain(dropPos[k * 3], dropPos[k * 3 + 2], 0.1 + Math.random() * 0.26, d.ork, 0, -Math.atan2(d.v.z, d.v.x), 1 + Math.min(2.6, sp * 0.55)); dropPos[k * 3 + 1] = -99; } }
+  for (let k = 0; k < N_MIST; k++) { const m = mist[k]; if (!m) continue; m.life -= dt; if (m.life <= 0) { mistPos[k * 3 + 1] = -99; mist[k] = null; continue; } m.v.multiplyScalar(1 - dt * 3); mistPos[k * 3] += m.v.x * dt; mistPos[k * 3 + 1] += m.v.y * dt; mistPos[k * 3 + 2] += m.v.z * dt; }
+  dropGeo.attributes.position.needsUpdate = true; dropGeo.attributes.color.needsUpdate = true; mistGeo.attributes.position.needsUpdate = true;
+  for (const m of stains) { if (!m.visible) continue; const u = m.userData; u.age += dt; if (u.grow < 1) { u.grow = Math.min(1, u.grow + dt * u.rate); const g = u.size * (0.12 + 0.88 * Math.sqrt(u.grow)); m.scale.set(g * u.st, 1, g); } const k = Math.min(1, u.age / 26), i = u.ork ? 1 : 0; m.material.color.copy(FRESH[i]).lerp(DRY[i], k); m.material.opacity = 0.92 - 0.1 * k; }
+  // the badly hurt drip where they stand and where they walk
+  dripT -= dt; if (dripT <= 0 && fight) { dripT = 0.28; for (const u of [...fight.party, ...fight.enemies]) { const f = figs[u.id]; if (!f || u.down || u.hp > u.max * 0.5 || Math.random() > (u.hp <= u.max * 0.25 ? 0.6 : 0.3)) continue; const ork = f.kind.startsWith('ork'); stain(f.pos.x + f.off.x + (Math.random() - 0.5) * 0.35, f.pos.z + 0.1 + (Math.random() - 0.5) * 0.25, 0.07 + Math.random() * 0.1, ork); if (Math.random() < 0.5) spray(new THREE.Vector3(f.pos.x + f.off.x, 0.9, f.pos.z), new THREE.Vector3(0, 0, 0), 1, ork, 0, 0.2); } } }
+// under the fallen: two pools that spread slowly and run together, never a clean round
+function pool(f) { const ork = f.kind.startsWith('ork'), x = f.pos.x + f.off.x - f.face * 0.55, z = f.pos.z + 0.12; stain(x, z, 1.3 + Math.random() * 0.4, ork, 0.1, Math.random() * 6.283, 1.25); stain(x + (Math.random() - 0.5) * 0.7, z + 0.15 + Math.random() * 0.2, 0.9 + Math.random() * 0.5, ork, 0.07, Math.random() * 6.283, 1.5); }
+function clearBlood() { for (const m of stains) m.visible = false; for (let k = 0; k < N_MIST; k++) { mistPos[k * 3 + 1] = -99; mist[k] = null; } for (let k = 0; k < N_DROPS; k++) { dropPos[k * 3 + 1] = -99; if (drops[k]) drops[k].live = false; } later.length = 0; }
 // a blow that lands: the struck one staggers back and gives ground for a moment, then comes back to the line. Shown only.
 let stop = 0, shake = 0;
-function struck(a, b, dmg, crit) { const dir = b.pos.clone().sub(a.pos).setY(0); if (dir.lengthSq() < 0.01) dir.set(a.face, 0, 0); dir.normalize(); const ork = b.kind.startsWith('ork');
-  b.flash = 0.4; b.play('hurt', 0.66); b.knock = { t: 0, dir, amt: Math.min(0.75, 0.3 + dmg * 0.035) * (crit ? 1.4 : 1) };
-  spray(new THREE.Vector3(b.pos.x - dir.x * 0.15, ork ? 1.25 : 1.15, b.pos.z), dir, Math.round(Math.min(90, 16 + dmg * 4) * (crit ? 1.6 : 1)), ork, crit ? 1.35 : 1); stain(b.pos.x + dir.x * 0.3, b.pos.z + 0.1, 0.3 + dmg * 0.03, ork);
+function struck(a, b, dmg, crit) { const dir = b.pos.clone().sub(a.pos).setY(0); if (dir.lengthSq() < 0.01) dir.set(a.face, 0, 0); dir.normalize(); const ork = b.kind.startsWith('ork'), at = new THREE.Vector3(b.pos.x - dir.x * 0.15, ork ? 1.25 : 1.15, b.pos.z);
+  b.flash = 0.14; b.play('hurt', 0.72); b.knock = { t: 0, dir, amt: Math.min(0.75, 0.3 + dmg * 0.035) * (crit ? 1.4 : 1) };
+  haze(at, dir, crit ? 14 : 8); spray(at, dir, Math.round(Math.min(90, 14 + dmg * 4) * (crit ? 1.5 : 1)), ork, crit ? 1.35 : 1);
+  spray(at, new THREE.Vector3(-dir.x, 0, -dir.z), Math.round(3 + dmg * 0.5), ork, 0.45);                               // a little comes back along the blade
+  if (dmg >= 9 || crit) after(0.13, () => spray(at, dir, Math.round(8 + dmg), ork, 0.7, 0.5));                           // a second, weaker pulse from a deep wound
+  stain(b.pos.x + dir.x * 0.3, b.pos.z + 0.1, 0.22 + dmg * 0.025, ork, 0.5);
   stop = crit ? 0.11 : 0.06; shake = Math.min(1, 0.35 + dmg * 0.04); }
 
 // ---- the ledger (HUD)
@@ -103,7 +117,7 @@ orders.addEventListener('click', (e) => { const b = e.target.closest('button'); 
 function take() { while (fight.events.length) queue.push(fight.events.shift()); }
 function layout() {
   const fx = fight.fx, alive = fight.party.filter((u) => !u.down); alive.forEach((u, i) => { figs[u.id].home = 1; if (figs[u.id].charge) return; figs[u.id].to = new THREE.Vector3(fx - i * 1.55, 0, i === 1 ? -0.35 : i === 2 ? 0.3 : 0); });
-  let q = 0; for (const e of fight.enemies) { if (e.down) continue; const f = figs[e.id]; if (f.charge) { if (!e.flank) q++; continue; } if (e.flank === 1) f.to = new THREE.Vector3(fx - 0.6, 0, -2.7); else if (e.flank >= 2) { f.to = new THREE.Vector3(fx - (alive.length - 1) * 1.55 - 2.1, 0, -0.4); f.home = 1; } else { const dead = fight.enemies.filter((x) => x.down && !x.flank).length; f.to = new THREE.Vector3(fx + 2.15 + q * 1.9 - dead * 0.25, 0, (q ? (q % 2 ? -0.5 : 0.4) : 0) + dead * 0.85); q++; } }
+  let q = 0; for (const e of fight.enemies) { if (e.down) continue; const f = figs[e.id]; if (f.charge) { if (!(e.flank > 0)) q++; continue; } if (e.flank === 1) f.to = new THREE.Vector3(fx - 0.6, 0, -2.7); else if (e.flank >= 2) { f.to = new THREE.Vector3(fx - (alive.length - 1) * 1.55 - 2.1, 0, -0.4); f.home = 1; } else { const dead = fight.enemies.filter((x) => x.down && !(x.flank > 0)).length; f.to = new THREE.Vector3(fx + 2.15 + q * 1.9 - dead * 0.25, 0, (q ? (q % 2 ? -0.5 : 0.4) : 0) + [0, 1.35, -1.35][Math.min(2, dead)]); q++; } }
 }
 function floater(id, text, cls) { const d = document.createElement('div'); d.className = 'fl ' + (cls || ''); d.textContent = text; d.dataset.id = id; d.dataset.t0 = tNow; marks.append(d); }
 function playEvent(e) {
@@ -125,7 +139,7 @@ function playEvent(e) {
   else if (e.t === 'flank') { tell.textContent = e.text; say(e.text, 'enemy'); if (e.step === 2 && fight.unit(e.id).shield === undefined) 0; busy = 0.9; }
   else if (e.t === 'end') { endFight(e); busy = 0; }
   else if (e.text) { if (!e.quiet) say(e.text, e.t === 'cough' ? 'cough' : ''); if (/splits/.test(e.text)) figs[e.id].setSheet('ork-bare'); busy = e.quiet ? 0.05 : 0.3; }
-  for (const u of fight.party) if (!u.wind && figs[u.id].act === 'wind') figs[u.id].act = null;
+  for (const u of fight.party) { figs[u.id].winding = !!u.wind; if (!u.wind && figs[u.id].act === 'wind') figs[u.id].act = null; }
   layout();
 }
 function startFight() {
@@ -174,7 +188,7 @@ function step(dt) {
     drawLedger();
   }
   for (const f of Object.values(figs)) { f.off.set(0, 0, 0); if (f.lunge) { f.lunge.t += dt; f.off.addScaledVector(f.lunge.dir, Math.sin(Math.min(1, f.lunge.t / 0.8) * Math.PI) * 0.35); if (f.lunge.t >= 0.8) f.lunge = null; }
-    if (f.knock) { f.knock.t += dt; const u = f.knock.t / 0.66, k = u < 0.22 ? 1 - Math.pow(1 - u / 0.22, 2) : Math.pow(Math.max(0, 1 - (u - 0.22) / 0.78), 1.6); f.off.addScaledVector(f.knock.dir, f.knock.amt * k); if (u >= 1 || f.down) f.knock = f.down ? f.knock : null; if (f.down) f.knock.t = Math.min(f.knock.t, 0.145); }
+    if (f.knock) { f.knock.t += dt; const u = f.knock.t / 0.72, k = u < 0.22 ? 1 - Math.pow(1 - u / 0.22, 2) : Math.pow(Math.max(0, 1 - (u - 0.22) / 0.78), 1.6); f.off.addScaledVector(f.knock.dir, f.knock.amt * k); if (u >= 1 || f.down) f.knock = f.down ? f.knock : null; if (f.down) f.knock.t = Math.min(f.knock.t, 0.145); }
     f.update(dt); }
   // the lamp is Edda's, at her belt
   const e = party.edda; glow.visible = false; glow.position.set(e.pos.x, 0.95, e.pos.z + 0.12); lamp.position.set(e.pos.x + 0.6, 2.1, e.pos.z + 1.6); lamp.intensity = 13 + Math.sin(tNow * 9) * 0.8 + Math.sin(tNow * 23) * 0.5;
