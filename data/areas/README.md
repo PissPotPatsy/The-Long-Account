@@ -41,9 +41,14 @@ against the Causeway's bank, herons. Peat smoke, wet reed and marsh.
 Candle of Saint Orra's Steps in the west every night, and Garran's Lantern in Dunmere's gate. Reed, water, herons,
 a mill wheel near Merewick. Marsh, wet reed, peat smoke where anyone lives.
 
+**Z4b, the Drowned Measures.** A basin of flat water with straight lines in it: wall-tops, hedge-tops, banks. At
+low water the old fields show through the surface in ruled rectangles. Fog at dawn. Water on stone, reed, voices
+carrying over water from the bank houses. Marsh, eel, wood smoke on the banks.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
 |---|---|---|
 | Z3 | 67 of 67 | 94 of 94, in 13 plans: `z3-rooms.json` (20 of them are the same place as one on the zone sheet and point to it). Low Harrow's and the Burning Bank's rooms lie beyond the zone's edge and are done here with their plans |
 | Z4 | 79 of 79 | 83 of 83, in 18 plans: `z4-rooms.json` (11 point to the zone sheet). The Corpseway's and Low Harrow's rooms are in `z3-rooms.json` with their plans. The Lower Ossuary of Saint Orra's Steps is kept shut: its sheet says only what the plan says |
+| Z4b | 57 of 57 | Not yet |
