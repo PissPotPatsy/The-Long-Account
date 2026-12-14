@@ -396,7 +396,8 @@
    "sound": "wind in the headframe",
    "smell": "cold iron",
    "use": [
-    "the cage: it goes down eleven levels to the Deep, which has its own sheets"
+    "the cage, on slag-iron chain: it still runs if someone works the winch",
+    "it goes down eleven levels to the Deep, which has its own sheets"
    ],
    "finds": [],
    "who": [],
@@ -558,9 +559,14 @@
    ],
    "who": [
     {
-     "who": "the Bloomery Company, about forty",
-     "where": "the bloomery, on the spoil heaps",
+     "who": "the Bloomery Company, forty Coldbarrow and Dunmarrow folk, with the children",
+     "where": "the Company's camp, in the old casting sheds",
      "when": "always"
+    },
+    {
+     "who": "Tobin Crane, who leads them",
+     "where": "the bloomery",
+     "when": "not written"
     }
    ],
    "hunts": [

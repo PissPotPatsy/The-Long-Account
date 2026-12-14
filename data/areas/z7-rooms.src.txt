@@ -1,0 +1,72 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# plan room = z7-N   means: the same place as that one on the zone sheet
+# The plan "vault-edge" has no sheets, by rule: the Deep-Seam Vaults are not drawn and nothing is proposed for them.
+slagcrown 1 ~ nine grey cones, each with an iron tower beside it ~ wind in the towers ~ slag dust ~ the pitheads: winding gear on every one ~ ~ ~ pleatbacks on the heaps@night
+slagcrown 2 = z7-12
+slagcrown 3 ~ a gate standing open behind its barbican ~ wind through the gate ~ slag dust, cold iron ~ the gate: it stands open; the cart lane through it ~ the cart lane, worn into the stone@10@look down ~ ~
+slagcrown 4 ~ terraces of stone rows; crew tally numbers on the doors ~ none ~ cold hearths ~ a hewer's house, one of a row, its tally number on the door; the rooms are left as they were ~ a cradle@10@in a room; a hewer's spare boots@10@in a room; a stove plate on the hearth@10@in a room ~ ~
+slagcrown 5 ~ a chapel of dark stone ~ none ~ cold stone ~ the bell, which Father Lynde rang against orders; its rope, cut short; the nave, where the seam beyond the wall was blessed; the south room, behind the nave ~ that the rope was cut short@10@look up from the nave ~ ~
+slagcrown 6 ~ three halls of cold furnaces the size of houses ~ none ~ cold iron, old soot ~ the furnaces: cold ~ a river of slag-iron frozen mid-pour in its channel, black and glassy@10@follow the channel; stove plates@12@search the halls ~ ~
+slagcrown 7 ~ rows of hooks with a lamp on each ~ none ~ old lamp oil ~ the lamps: numbered, every one to a hewer ~ whose lamp a number is@12@read the number against the hooks ~ ~
+slagcrown 8 ~ a hall cut into the hill for a thousand, its tables laid for a meal nobody finished ~ none ~ ork ~ the tables; Cerrin Vane's chair at the far end, with the cloak over it ~ the cloak over the chair@10@look to the far end; the pack behind the high table, before it sees you@15@look past the chair before walking the hall ~ ~ an ork pack, behind the high table@always
+slagcrown 9 ~ weighbeams, and rows of clerks' desks ~ none ~ old paper, cold iron ~ the weighing floor, where the iron was weighed for the Fifth; the roll room: the clerks' desks and the Seam Roll, which is heavy ~ "did not answer", in a dozen hands@12@read the Seam Roll ~ ~
+slagcrown 10 ~ a pithead with a cage on slag-iron chain ~ wind in the headframe ~ cold iron ~ the winch; the cage: it still runs if someone works it ~ ~ ~
+slagcrown 11 ~ a small door low in the hill ~ none ~ cold stone ~ the door: the listeners' way in ~ ~ ~
+slagcrown 12 ~ dark: a chamber at the bottom of the main shaft ~ none ~ cold iron, wet rock ~ the miners' tally boards; marked tools ~ the last marks on the tally boards, cut in hand-cant@15@read them, with someone who has the cant ~ ~
+slagcrown 13 ~ dark: a slag-iron gate across the main drift, half built, with a scaffold against it ~ none ~ cold iron ~ the gate: half built; the scaffold; the release, which is set on the Vault side ~ tools on the scaffold@10@look; three accounts of its purpose, in three hands@12@read all three ~ ~
+greystair 1 ~ a gate at the top of the town ~ hammers, below ~ smoke ~ the upper gate: where the pack came down in S.2 ~ ~ ~
+greystair 2 ~ a terrace of broken stone with one wall standing at its edge ~ wind ~ cold iron ~ the wall at the edge, over the drop ~ cast plates hanging over the drop: wheat, ships, the Keeper's hand, a stag@10@look along the wall ~ ~
+greystair 3 ~ eleven flights straight down the middle of the town; the top one is broken off ~ hammers ~ smoke ~ the great stair: the way up and down ~ that the top flight is broken off@10@look ~ ~
+greystair 4 ~ row on row of roofless houses, doors numbered ~ wind in the rows ~ old soot ~ the houses: a stove in every room ~ plates@12@search the rooms ~ ~
+greystair 5 ~ a pit under the broken terrace ~ a steady breath of air ~ warm air ~ the hollow: warm air, coming up steady day and night ~ ~ ~ trolls, coming up with the warm air@always
+greystair 6 ~ a hall with a desk and a chain ~ none ~ old paper ~ the hall and its desk; the east room, behind it ~ the refuge register, still chained to its desk@10@look ~ ~
+greystair 7 ~ a gate at the foot of the town, forced from inside ~ wind ~ cold iron ~ the lower gate: where the crowd was refused ~ that it was forced from inside@12@look at the gate from both sides ~ ~
+greystair 8 ~ a mountain of slag ~ hammers; slag sliding ~ slag dust, smoke ~ the heaps: bloom-iron, won by hand ~ bloom-iron@15@win it by hand ~ ~
+greystair 9 ~ a stone furnace, a hammer floor, and racks of stones glowing in rows; a red glow at night, pulsing as the bellows work ~ hammers; the bellows ~ smoke, hot iron ~ the furnace, with bellows on the leat; the hammer floor: two anvils; the heat-stone racks, along the terrace edge ~ heat-stones@10@by trade; plates@10@by trade; bloom-iron@10@by trade ~ Tobin Crane, who leads the Company@the bloomery@not written ~
+greystair 10 ~ old casting sheds, lived in; fires ~ voices; children ~ smoke, cooking ~ the sheds: fires and bedding, by the Company's leave; the south shed, farthest from the edge ~ ~ the Bloomery Company, forty Coldbarrow and Dunmarrow folk, with the children@the sheds@always ~
+greystair 11 ~ dark: drift mouths behind the heaps ~ none ~ wet rock ~ the drifts: the way toward the Black Seam; they join the Hewers' Road ~ ~ ~
+dunmarrow 1 ~ a switchback road under three towers ~ ravens ~ cold stone ~ the road: a switchback under three towers ~ ~ ~ ork packs, in force@always
+dunmarrow 2 = z7-24
+dunmarrow 3 ~ long stone halls ~ a pack, where one is in ~ ork, salt ~ a barrack hall, one of four in the range: the packs' dens ~ bedding of stolen cloth@10@look; the salt-licked walls@10@look; what is in the plunder piles@12@search them ~ ~ ork packs, in their dens@always
+dunmarrow 4 ~ forty forges round a paved court; the chimneys overhead, cold ~ none ~ cold soot ~ the anvils, still in place ~ ~ ~ ork packs@always
+dunmarrow 5 ~ a workshop whose walls are cut with rows of marks ~ none ~ cold iron ~ the benches, with tools laid out ~ the marks themselves@15@copy them out, alive ~ ~ ork packs@always
+dunmarrow 6 ~ dark: rooms cut into the rock behind the court ~ none ~ old oil, cold iron ~ the west bay: racks of blades; the middle bay: helmets; the east bay: mail ~ Watch swords and helmets by the hundred@10@look; marked blades@12@search the west bay; mail@10@the east bay ~ ~
+dunmarrow 7 ~ a tower with its stair choked with rubble ~ none ~ cold stone ~ none: the stair is choked; the dead are inside ~ ~ ~
+dunmarrow 8 ~ dark: forges below the court, with quench pools fed from the hill ~ water running into the pools ~ wet stone, cold soot ~ the quench pools; shafts down to the Hewers' Road ~ which shaft goes down to the road@12@follow the draught ~ ~ ork packs, on their way down for the warmth@winter
+dunmarrow 9 ~ a small door on the far side of the spur, walled ~ wind ~ cold stone ~ none: walled, and never opened ~ ~ ~
+hobs-height 1 ~ chimneys and casting pits at the foot of the spire ~ the spire humming, in wind ~ charcoal, cold bronze ~ the casting floor: the pits and the furnaces; the pattern store ~ the pattern templates: wooden, of every bell the foundry ever cast@12@search the pattern store; charcoal@10@look ~ ~ goblins, from the shaft mouths below the foundry@always
+hobs-height 2 ~ black earth and the burners' sheds ~ wind ~ charcoal ~ the sheds ~ charcoal@10@look ~ ~
+hobs-height 3 ~ one road climbing seven turns, with a wrapped bell in a frame on every turn ~ the spire humming, in wind; no bell ~ wet sacking ~ the Spiral: the way up; the wrapped bells, which stay wrapped ~ ~ Wat Corley, who keeps the bells wrapped@the Spiral@not written ~
+hobs-height 4 ~ a stair cut through the rock, with bells in niches the whole way ~ the spire humming ~ cold bronze ~ the Tuning Stair: hand-bells at the bottom, bells taller than a man at the top ~ which bell the clapperhang is in@15@it prefers a bell that still carries ~ ~ a clapperhang, in the Spire (which bell is not written)@always
+hobs-height 5 ~ a small plain hall ~ none ~ old paper ~ Adam Haddon's chair ~ Haddon's Keeping books@12@read them ~ ~
+hobs-height 6 ~ not seen: walled up ~ none ~ cold stone ~ none: the walled galleries are kept shut, and what is behind the wall is not set down ~ ~ ~
+hobs-height 7 ~ an open stone belfry at the summit ~ wind; the spire humming ~ cold bronze ~ the Mother Bell, three metres across the mouth; its tongue is lashed to the frame with chain ~ that the chain holds@12@look at the lashing ~ Wat Corley@the belfry, checking the Mother Bell's chain@every day ~
+low-galleries 1 ~ an adit hung with three leather curtains one behind another; from outside it looks like a dead adit ~ none: the Quiet starts here ~ leather ~ the curtains: the way in; keep the Quiet from here ~ that the adit is not dead@15@lift the first curtain ~ ~
+low-galleries 2 ~ cold light: a small chamber ~ none: the Quiet ~ cold stone ~ the post: a first-time company is met here and guided; breaking the Quiet ends the guiding ~ ~ a listener, sitting with a hand on the stone@the post@always; Aud, who leads the listeners so far as anyone does@the Low Galleries (which gallery is not written)@not written; Dob, with the listeners' string of roundwalkers@the Low Galleries (which gallery is not written)@not written ~
+low-galleries 3 ~ cold light: a gallery of leather-hung doorways ~ none: the Quiet ~ leather ~ a family room, behind a leather door, by the listeners' leave ~ ~ the listeners' families, and children who have never heard a raised voice@the family rooms@always ~
+low-galleries 4 ~ cold light: a hall under the widest span in the galleries, with long tables ~ none: forty people eating together, nobody speaking ~ lamp-garden food ~ the long tables: a meal, by the listeners' leave ~ ~ the listeners, forty, eating together@the hall@not written ~
+low-galleries 5 ~ cold light: a hall with pictures of hands cut into its walls ~ none: the Quiet ~ cold stone ~ the walls: the hand-cant, a thousand signs ~ a sign of the hand-cant@15@study the walls ~ ~
+low-galleries 6 ~ cold light: beds of pale plants ~ none: the Quiet ~ wet earth ~ the beds ~ white cress@10@look; blind roots@10@look; a grey vine with small sweet berries@10@look ~ ~
+low-galleries 7 ~ cold light: a chapel with no bell, its altar a block of uncut stone ~ none: the Quiet ~ cold stone ~ the altar ~ the dead, named in hand-cant@15@read the names, with the cant ~ ~
+low-galleries 8 ~ cold light: a pillar left uncut in the middle of the gallery that leads down ~ none: the Quiet ~ cold stone ~ the Swearing Stone: the listeners' terms are sworn here: keep the Quiet on the road home, and wrap any bell you keep ~ ~ ~
+low-galleries 9 ~ dark: still black water ~ the drip, the only sound in the galleries ~ wet stone ~ the cisterns: water ~ ~ ~
+low-galleries 10 ~ dark: a long drift in air that does not move ~ none ~ still air ~ none: keep the Quiet; the pair is blind ~ the pair, before it hears you@15@stand still and listen ~ ~ the troll pair, blind@always
+low-galleries 11 ~ dark: a small door at the far end ~ none ~ cold stone ~ the door: safe passage to the Slagcrown ~ ~ ~
+hewers-road 1 ~ dark: a station under the Bell-Spire's foot ~ none ~ cold stone ~ the station; the walled galleries are beside it, and stay shut ~ the wall beside the station@10@look ~ ~
+hewers-road 2 ~ dark: a stair road of three hundred steps, each worn to a hollow ~ footfalls ~ wet rock ~ the Long Descent ~ ~ ~
+hewers-road 3 ~ dark: a hall of a thousand niches ~ none ~ old lamp oil ~ the niches: where the road's travellers drew their lamps ~ ~ ~
+hewers-road 4 ~ dark: a branch climbing toward warm air ~ a steady breath of air ~ warm air ~ the branch: up to Greystair's breathing hollow ~ ~ ~ trolls, which come up by the hollow@always
+hewers-road 5 ~ dark, then cold light: the road widening into the old hewers' halls ~ none: the Quiet ~ cold stone ~ the halls: the Low Galleries, which have their own sheets ~ ~ the listeners@the Low Galleries@always ~
+hewers-road 6 ~ dark: a station at the drift-head ~ none ~ cold iron ~ the station: the foot of the Slagcrown's main shaft; a side road down toward the Eleventh Gallery ~ ~ ~
+hewers-road 7 ~ dark: a hall whose roof is lost in the dark ~ none ~ cold stone ~ the walls: the roll of the dead, every hewer who died in the five Citadels for two hundred years ~ a name on the roll@12@read the walls by a light ~ ~
+hewers-road 8 ~ dark: a branch climbing to the deep forges ~ none ~ ork ~ the branch: up to Dunmarrow's deep forges ~ ~ ~ ork packs, come down for the warmth@winter
+hewers-road 9 ~ dark: the road dipping into still water ~ none ~ wet stone ~ none: flooded to the roof for a mile; nobody has passed ~ ~ ~
+hewers-road 10 ~ not reached since S.1 ~ not written ~ not written ~ none: beyond the Drowned Mile; unknown ~ ~ ~
+black-seam 1 ~ dark: a station on the Hewers' Road, with a side road going down ~ none ~ cold iron ~ the station: the foot of the main shaft; the side road down ~ ~ ~
+black-seam 2 ~ dark: the gate, half built across the drift ~ none ~ cold iron ~ the Weight Gate: see the Slagcrown's sheet ~ ~ ~
+black-seam 3 ~ dark: a side passage blocked with rough stone, piled from the far side ~ none ~ wet rock ~ none: blocked ~ claw-scored rubble, with no mortar@12@look closely at the stones; that it was piled from the far side@12@look at how the stones lie ~ ~
+black-seam 4 ~ dark: a low wide gallery with soot-black hearths ~ none ~ old soot ~ the fire-setting hearths, black with soot; the pump house: rag-and-chain pumps, seized ~ the last shift's tools@10@look ~ ~
+black-seam 5 ~ dark: a drift narrowing as it goes down ~ none ~ wet rock ~ the drift ~ ore, richer with every pace@10@look at the walls ~ ~
+black-seam 6 ~ dark: a chamber ankle-deep in burned wood and split stone ~ footfalls in ash ~ old smoke ~ none: where the crews heated the wall for eleven days and cracked it with water ~ ~ ~
+black-seam 7 ~ dark: a fallen section of wall, with fitted stone on either side ~ none ~ cold stone ~ none: the breach ~ blocks so close a knife will not go between them@10@try a blade ~ ~
+black-seam 8 ~ dark: steps going down, worn in the middle as steps wear; the lamps lean toward them ~ none ~ not written ~ none: the atlas stops here, and nothing beyond the breach is set down ~ ~ ~

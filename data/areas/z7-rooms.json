@@ -1,0 +1,1680 @@
+{
+ "zone": "z7",
+ "plans": [
+  {
+   "id": "slagcrown",
+   "name": "The Slagcrown",
+   "rooms": 13
+  },
+  {
+   "id": "greystair",
+   "name": "Greystair",
+   "rooms": 11
+  },
+  {
+   "id": "dunmarrow",
+   "name": "Dunmarrow and the Marking Hall",
+   "rooms": 9
+  },
+  {
+   "id": "hobs-height",
+   "name": "Hob's Height and the Bell-Spire",
+   "rooms": 7
+  },
+  {
+   "id": "low-galleries",
+   "name": "The Low Galleries",
+   "rooms": 11
+  },
+  {
+   "id": "hewers-road",
+   "name": "The Hewers' Road",
+   "rooms": 10
+  },
+  {
+   "id": "black-seam",
+   "name": "The Eleventh Gallery and the Black Seam drift",
+   "rooms": 8
+  }
+ ],
+ "sheets": [
+  {
+   "id": "slagcrown-1",
+   "plan": "slagcrown",
+   "planName": "The Slagcrown",
+   "room": "1",
+   "name": "The crown",
+   "zone": "z7",
+   "light": "nine grey cones, each with an iron tower beside it",
+   "sound": "wind in the towers",
+   "smell": "slag dust",
+   "use": [
+    "the pitheads: winding gear on every one"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "pleatbacks on the heaps",
+     "when": "night"
+    }
+   ]
+  },
+  {
+   "id": "slagcrown-2",
+   "zone": "z7",
+   "name": "The open courts",
+   "light": "paved yards between the heaps and the wall; no cover on any side",
+   "sound": "none: the pack crosses without a sound",
+   "smell": "slag dust, ork",
+   "use": [
+    "none: there is no cover"
+   ],
+   "finds": [
+    {
+     "what": "the pack, before it sees you",
+     "dc": 15,
+     "how": "watch the yards before crossing"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "an ork pack",
+     "when": "always"
+    }
+   ],
+   "plan": "slagcrown",
+   "planName": "The Slagcrown",
+   "room": "2",
+   "same_as": "z7-12"
+  },
+  {
+   "id": "slagcrown-3",
+   "plan": "slagcrown",
+   "planName": "The Slagcrown",
+   "room": "3",
+   "name": "The outer gate and barbican",
+   "zone": "z7",
+   "light": "a gate standing open behind its barbican",
+   "sound": "wind through the gate",
+   "smell": "slag dust, cold iron",
+   "use": [
+    "the gate: it stands open",
+    "the cart lane through it"
+   ],
+   "finds": [
+    {
+     "what": "the cart lane, worn into the stone",
+     "dc": 10,
+     "how": "look down"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "slagcrown-4",
+   "plan": "slagcrown",
+   "planName": "The Slagcrown",
+   "room": "4",
+   "name": "The warrens",
+   "zone": "z7",
+   "light": "terraces of stone rows; crew tally numbers on the doors",
+   "sound": "none",
+   "smell": "cold hearths",
+   "use": [
+    "a hewer's house, one of a row, its tally number on the door",
+    "the rooms are left as they were"
+   ],
+   "finds": [
+    {
+     "what": "a cradle",
+     "dc": 10,
+     "how": "in a room"
+    },
+    {
+     "what": "a hewer's spare boots",
+     "dc": 10,
+     "how": "in a room"
+    },
+    {
+     "what": "a stove plate on the hearth",
+     "dc": 10,
+     "how": "in a room"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "slagcrown-5",
+   "plan": "slagcrown",
+   "planName": "The Slagcrown",
+   "room": "5",
+   "name": "The house of the Keeping",
+   "zone": "z7",
+   "light": "a chapel of dark stone",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "the bell, which Father Lynde rang against orders",
+    "its rope, cut short",
+    "the nave, where the seam beyond the wall was blessed",
+    "the south room, behind the nave"
+   ],
+   "finds": [
+    {
+     "what": "that the rope was cut short",
+     "dc": 10,
+     "how": "look up from the nave"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "slagcrown-6",
+   "plan": "slagcrown",
+   "planName": "The Slagcrown",
+   "room": "6",
+   "name": "The smelting halls",
+   "zone": "z7",
+   "light": "three halls of cold furnaces the size of houses",
+   "sound": "none",
+   "smell": "cold iron, old soot",
+   "use": [
+    "the furnaces: cold"
+   ],
+   "finds": [
+    {
+     "what": "a river of slag-iron frozen mid-pour in its channel, black and glassy",
+     "dc": 10,
+     "how": "follow the channel"
+    },
+    {
+     "what": "stove plates",
+     "dc": 12,
+     "how": "search the halls"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "slagcrown-7",
+   "plan": "slagcrown",
+   "planName": "The Slagcrown",
+   "room": "7",
+   "name": "The lamp-room",
+   "zone": "z7",
+   "light": "rows of hooks with a lamp on each",
+   "sound": "none",
+   "smell": "old lamp oil",
+   "use": [
+    "the lamps: numbered, every one to a hewer"
+   ],
+   "finds": [
+    {
+     "what": "whose lamp a number is",
+     "dc": 12,
+     "how": "read the number against the hooks"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "slagcrown-8",
+   "plan": "slagcrown",
+   "planName": "The Slagcrown",
+   "room": "8",
+   "name": "The hall",
+   "zone": "z7",
+   "light": "a hall cut into the hill for a thousand, its tables laid for a meal nobody finished",
+   "sound": "none",
+   "smell": "ork",
+   "use": [
+    "the tables",
+    "Cerrin Vane's chair at the far end, with the cloak over it"
+   ],
+   "finds": [
+    {
+     "what": "the cloak over the chair",
+     "dc": 10,
+     "how": "look to the far end"
+    },
+    {
+     "what": "the pack behind the high table, before it sees you",
+     "dc": 15,
+     "how": "look past the chair before walking the hall"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "an ork pack, behind the high table",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "slagcrown-9",
+   "plan": "slagcrown",
+   "planName": "The Slagcrown",
+   "room": "9",
+   "name": "The counting house",
+   "zone": "z7",
+   "light": "weighbeams, and rows of clerks' desks",
+   "sound": "none",
+   "smell": "old paper, cold iron",
+   "use": [
+    "the weighing floor, where the iron was weighed for the Fifth",
+    "the roll room: the clerks' desks and the Seam Roll, which is heavy"
+   ],
+   "finds": [
+    {
+     "what": "\"did not answer\", in a dozen hands",
+     "dc": 12,
+     "how": "read the Seam Roll"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "slagcrown-10",
+   "plan": "slagcrown",
+   "planName": "The Slagcrown",
+   "room": "10",
+   "name": "The pitheads and the main shaft",
+   "zone": "z7",
+   "light": "a pithead with a cage on slag-iron chain",
+   "sound": "wind in the headframe",
+   "smell": "cold iron",
+   "use": [
+    "the winch",
+    "the cage: it still runs if someone works it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "slagcrown-11",
+   "plan": "slagcrown",
+   "planName": "The Slagcrown",
+   "room": "11",
+   "name": "The lower gate",
+   "zone": "z7",
+   "light": "a small door low in the hill",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "the door: the listeners' way in"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "slagcrown-12",
+   "plan": "slagcrown",
+   "planName": "The Slagcrown",
+   "room": "12",
+   "name": "The drift-head",
+   "zone": "z7",
+   "light": "dark: a chamber at the bottom of the main shaft",
+   "sound": "none",
+   "smell": "cold iron, wet rock",
+   "use": [
+    "the miners' tally boards",
+    "marked tools"
+   ],
+   "finds": [
+    {
+     "what": "the last marks on the tally boards, cut in hand-cant",
+     "dc": 15,
+     "how": "read them, with someone who has the cant"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "slagcrown-13",
+   "plan": "slagcrown",
+   "planName": "The Slagcrown",
+   "room": "13",
+   "name": "The Weight Gate",
+   "zone": "z7",
+   "light": "dark: a slag-iron gate across the main drift, half built, with a scaffold against it",
+   "sound": "none",
+   "smell": "cold iron",
+   "use": [
+    "the gate: half built",
+    "the scaffold",
+    "the release, which is set on the Vault side"
+   ],
+   "finds": [
+    {
+     "what": "tools on the scaffold",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "three accounts of its purpose, in three hands",
+     "dc": 12,
+     "how": "read all three"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "greystair-1",
+   "plan": "greystair",
+   "planName": "Greystair",
+   "room": "1",
+   "name": "The upper gate",
+   "zone": "z7",
+   "light": "a gate at the top of the town",
+   "sound": "hammers, below",
+   "smell": "smoke",
+   "use": [
+    "the upper gate: where the pack came down in S.2"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "greystair-2",
+   "plan": "greystair",
+   "planName": "Greystair",
+   "room": "2",
+   "name": "The upper courts",
+   "zone": "z7",
+   "light": "a terrace of broken stone with one wall standing at its edge",
+   "sound": "wind",
+   "smell": "cold iron",
+   "use": [
+    "the wall at the edge, over the drop"
+   ],
+   "finds": [
+    {
+     "what": "cast plates hanging over the drop: wheat, ships, the Keeper's hand, a stag",
+     "dc": 10,
+     "how": "look along the wall"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "greystair-3",
+   "plan": "greystair",
+   "planName": "Greystair",
+   "room": "3",
+   "name": "The great stair",
+   "zone": "z7",
+   "light": "eleven flights straight down the middle of the town; the top one is broken off",
+   "sound": "hammers",
+   "smell": "smoke",
+   "use": [
+    "the great stair: the way up and down"
+   ],
+   "finds": [
+    {
+     "what": "that the top flight is broken off",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "greystair-4",
+   "plan": "greystair",
+   "planName": "Greystair",
+   "room": "4",
+   "name": "The terraces",
+   "zone": "z7",
+   "light": "row on row of roofless houses, doors numbered",
+   "sound": "wind in the rows",
+   "smell": "old soot",
+   "use": [
+    "the houses: a stove in every room"
+   ],
+   "finds": [
+    {
+     "what": "plates",
+     "dc": 12,
+     "how": "search the rooms"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "greystair-5",
+   "plan": "greystair",
+   "planName": "Greystair",
+   "room": "5",
+   "name": "The breathing hollow",
+   "zone": "z7",
+   "light": "a pit under the broken terrace",
+   "sound": "a steady breath of air",
+   "smell": "warm air",
+   "use": [
+    "the hollow: warm air, coming up steady day and night"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "trolls, coming up with the warm air",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "greystair-6",
+   "plan": "greystair",
+   "planName": "Greystair",
+   "room": "6",
+   "name": "The register hall",
+   "zone": "z7",
+   "light": "a hall with a desk and a chain",
+   "sound": "none",
+   "smell": "old paper",
+   "use": [
+    "the hall and its desk",
+    "the east room, behind it"
+   ],
+   "finds": [
+    {
+     "what": "the refuge register, still chained to its desk",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "greystair-7",
+   "plan": "greystair",
+   "planName": "Greystair",
+   "room": "7",
+   "name": "The lower gate",
+   "zone": "z7",
+   "light": "a gate at the foot of the town, forced from inside",
+   "sound": "wind",
+   "smell": "cold iron",
+   "use": [
+    "the lower gate: where the crowd was refused"
+   ],
+   "finds": [
+    {
+     "what": "that it was forced from inside",
+     "dc": 12,
+     "how": "look at the gate from both sides"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "greystair-8",
+   "plan": "greystair",
+   "planName": "Greystair",
+   "room": "8",
+   "name": "The spoil heaps",
+   "zone": "z7",
+   "light": "a mountain of slag",
+   "sound": "hammers; slag sliding",
+   "smell": "slag dust, smoke",
+   "use": [
+    "the heaps: bloom-iron, won by hand"
+   ],
+   "finds": [
+    {
+     "what": "bloom-iron",
+     "dc": 15,
+     "how": "win it by hand"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "greystair-9",
+   "plan": "greystair",
+   "planName": "Greystair",
+   "room": "9",
+   "name": "The bloomery",
+   "zone": "z7",
+   "light": "a stone furnace, a hammer floor, and racks of stones glowing in rows; a red glow at night, pulsing as the bellows work",
+   "sound": "hammers; the bellows",
+   "smell": "smoke, hot iron",
+   "use": [
+    "the furnace, with bellows on the leat",
+    "the hammer floor: two anvils",
+    "the heat-stone racks, along the terrace edge"
+   ],
+   "finds": [
+    {
+     "what": "heat-stones",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "plates",
+     "dc": 10,
+     "how": "by trade"
+    },
+    {
+     "what": "bloom-iron",
+     "dc": 10,
+     "how": "by trade"
+    }
+   ],
+   "who": [
+    {
+     "who": "Tobin Crane, who leads the Company",
+     "where": "the bloomery",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "greystair-10",
+   "plan": "greystair",
+   "planName": "Greystair",
+   "room": "10",
+   "name": "The Company's camp",
+   "zone": "z7",
+   "light": "old casting sheds, lived in; fires",
+   "sound": "voices; children",
+   "smell": "smoke, cooking",
+   "use": [
+    "the sheds: fires and bedding, by the Company's leave",
+    "the south shed, farthest from the edge"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Bloomery Company, forty Coldbarrow and Dunmarrow folk, with the children",
+     "where": "the sheds",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "greystair-11",
+   "plan": "greystair",
+   "planName": "Greystair",
+   "room": "11",
+   "name": "The old drifts",
+   "zone": "z7",
+   "light": "dark: drift mouths behind the heaps",
+   "sound": "none",
+   "smell": "wet rock",
+   "use": [
+    "the drifts: the way toward the Black Seam",
+    "they join the Hewers' Road"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "dunmarrow-1",
+   "plan": "dunmarrow",
+   "planName": "Dunmarrow and the Marking Hall",
+   "room": "1",
+   "name": "The approach",
+   "zone": "z7",
+   "light": "a switchback road under three towers",
+   "sound": "ravens",
+   "smell": "cold stone",
+   "use": [
+    "the road: a switchback under three towers"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs, in force",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "dunmarrow-2",
+   "zone": "z7",
+   "name": "The gate",
+   "light": "a gate packed with rubble but for its wicket",
+   "sound": "none",
+   "smell": "ork",
+   "use": [
+    "the wicket: the narrow way",
+    "see the sheet \"Dunmarrow and the Marking Hall\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs, which hold Dunmarrow",
+     "when": "always"
+    }
+   ],
+   "plan": "dunmarrow",
+   "planName": "Dunmarrow and the Marking Hall",
+   "room": "2",
+   "same_as": "z7-24"
+  },
+  {
+   "id": "dunmarrow-3",
+   "plan": "dunmarrow",
+   "planName": "Dunmarrow and the Marking Hall",
+   "room": "3",
+   "name": "The outer ward and the barracks",
+   "zone": "z7",
+   "light": "long stone halls",
+   "sound": "a pack, where one is in",
+   "smell": "ork, salt",
+   "use": [
+    "a barrack hall, one of four in the range: the packs' dens"
+   ],
+   "finds": [
+    {
+     "what": "bedding of stolen cloth",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "the salt-licked walls",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "what is in the plunder piles",
+     "dc": 12,
+     "how": "search them"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs, in their dens",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "dunmarrow-4",
+   "plan": "dunmarrow",
+   "planName": "Dunmarrow and the Marking Hall",
+   "room": "4",
+   "name": "The forge-court",
+   "zone": "z7",
+   "light": "forty forges round a paved court; the chimneys overhead, cold",
+   "sound": "none",
+   "smell": "cold soot",
+   "use": [
+    "the anvils, still in place"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "dunmarrow-5",
+   "plan": "dunmarrow",
+   "planName": "Dunmarrow and the Marking Hall",
+   "room": "5",
+   "name": "The Marking Hall",
+   "zone": "z7",
+   "light": "a workshop whose walls are cut with rows of marks",
+   "sound": "none",
+   "smell": "cold iron",
+   "use": [
+    "the benches, with tools laid out"
+   ],
+   "finds": [
+    {
+     "what": "the marks themselves",
+     "dc": 15,
+     "how": "copy them out, alive"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "dunmarrow-6",
+   "plan": "dunmarrow",
+   "planName": "Dunmarrow and the Marking Hall",
+   "room": "6",
+   "name": "The armouries",
+   "zone": "z7",
+   "light": "dark: rooms cut into the rock behind the court",
+   "sound": "none",
+   "smell": "old oil, cold iron",
+   "use": [
+    "the west bay: racks of blades",
+    "the middle bay: helmets",
+    "the east bay: mail"
+   ],
+   "finds": [
+    {
+     "what": "Watch swords and helmets by the hundred",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "marked blades",
+     "dc": 12,
+     "how": "search the west bay"
+    },
+    {
+     "what": "mail",
+     "dc": 10,
+     "how": "the east bay"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "dunmarrow-7",
+   "plan": "dunmarrow",
+   "planName": "Dunmarrow and the Marking Hall",
+   "room": "7",
+   "name": "The Corbet keep",
+   "zone": "z7",
+   "light": "a tower with its stair choked with rubble",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "none: the stair is choked",
+    "the dead are inside"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "dunmarrow-8",
+   "plan": "dunmarrow",
+   "planName": "Dunmarrow and the Marking Hall",
+   "room": "8",
+   "name": "The deep forges",
+   "zone": "z7",
+   "light": "dark: forges below the court, with quench pools fed from the hill",
+   "sound": "water running into the pools",
+   "smell": "wet stone, cold soot",
+   "use": [
+    "the quench pools",
+    "shafts down to the Hewers' Road"
+   ],
+   "finds": [
+    {
+     "what": "which shaft goes down to the road",
+     "dc": 12,
+     "how": "follow the draught"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs, on their way down for the warmth",
+     "when": "winter"
+    }
+   ]
+  },
+  {
+   "id": "dunmarrow-9",
+   "plan": "dunmarrow",
+   "planName": "Dunmarrow and the Marking Hall",
+   "room": "9",
+   "name": "The postern",
+   "zone": "z7",
+   "light": "a small door on the far side of the spur, walled",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "none: walled, and never opened"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "hobs-height-1",
+   "plan": "hobs-height",
+   "planName": "Hob's Height and the Bell-Spire",
+   "room": "1",
+   "name": "The foundry",
+   "zone": "z7",
+   "light": "chimneys and casting pits at the foot of the spire",
+   "sound": "the spire humming, in wind",
+   "smell": "charcoal, cold bronze",
+   "use": [
+    "the casting floor: the pits and the furnaces",
+    "the pattern store"
+   ],
+   "finds": [
+    {
+     "what": "the pattern templates: wooden, of every bell the foundry ever cast",
+     "dc": 12,
+     "how": "search the pattern store"
+    },
+    {
+     "what": "charcoal",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "goblins, from the shaft mouths below the foundry",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "hobs-height-2",
+   "plan": "hobs-height",
+   "planName": "Hob's Height and the Bell-Spire",
+   "room": "2",
+   "name": "The charcoal yards",
+   "zone": "z7",
+   "light": "black earth and the burners' sheds",
+   "sound": "wind",
+   "smell": "charcoal",
+   "use": [
+    "the sheds"
+   ],
+   "finds": [
+    {
+     "what": "charcoal",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "hobs-height-3",
+   "plan": "hobs-height",
+   "planName": "Hob's Height and the Bell-Spire",
+   "room": "3",
+   "name": "The Spiral",
+   "zone": "z7",
+   "light": "one road climbing seven turns, with a wrapped bell in a frame on every turn",
+   "sound": "the spire humming, in wind; no bell",
+   "smell": "wet sacking",
+   "use": [
+    "the Spiral: the way up",
+    "the wrapped bells, which stay wrapped"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "Wat Corley, who keeps the bells wrapped",
+     "where": "the Spiral",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "hobs-height-4",
+   "plan": "hobs-height",
+   "planName": "Hob's Height and the Bell-Spire",
+   "room": "4",
+   "name": "The Tuning Stair",
+   "zone": "z7",
+   "light": "a stair cut through the rock, with bells in niches the whole way",
+   "sound": "the spire humming",
+   "smell": "cold bronze",
+   "use": [
+    "the Tuning Stair: hand-bells at the bottom, bells taller than a man at the top"
+   ],
+   "finds": [
+    {
+     "what": "which bell the clapperhang is in",
+     "dc": 15,
+     "how": "it prefers a bell that still carries"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a clapperhang, in the Spire (which bell is not written)",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "hobs-height-5",
+   "plan": "hobs-height",
+   "planName": "Hob's Height and the Bell-Spire",
+   "room": "5",
+   "name": "The Haddons' hall",
+   "zone": "z7",
+   "light": "a small plain hall",
+   "sound": "none",
+   "smell": "old paper",
+   "use": [
+    "Adam Haddon's chair"
+   ],
+   "finds": [
+    {
+     "what": "Haddon's Keeping books",
+     "dc": 12,
+     "how": "read them"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "hobs-height-6",
+   "plan": "hobs-height",
+   "planName": "Hob's Height and the Bell-Spire",
+   "room": "6",
+   "name": "The walled galleries",
+   "zone": "z7",
+   "light": "not seen: walled up",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "none: the walled galleries are kept shut, and what is behind the wall is not set down"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "hobs-height-7",
+   "plan": "hobs-height",
+   "planName": "Hob's Height and the Bell-Spire",
+   "room": "7",
+   "name": "The belfry",
+   "zone": "z7",
+   "light": "an open stone belfry at the summit",
+   "sound": "wind; the spire humming",
+   "smell": "cold bronze",
+   "use": [
+    "the Mother Bell, three metres across the mouth",
+    "its tongue is lashed to the frame with chain"
+   ],
+   "finds": [
+    {
+     "what": "that the chain holds",
+     "dc": 12,
+     "how": "look at the lashing"
+    }
+   ],
+   "who": [
+    {
+     "who": "Wat Corley",
+     "where": "the belfry, checking the Mother Bell's chain",
+     "when": "every day"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "low-galleries-1",
+   "plan": "low-galleries",
+   "planName": "The Low Galleries",
+   "room": "1",
+   "name": "The Greystair mouth",
+   "zone": "z7",
+   "light": "an adit hung with three leather curtains one behind another; from outside it looks like a dead adit",
+   "sound": "none: the Quiet starts here",
+   "smell": "leather",
+   "use": [
+    "the curtains: the way in",
+    "keep the Quiet from here"
+   ],
+   "finds": [
+    {
+     "what": "that the adit is not dead",
+     "dc": 15,
+     "how": "lift the first curtain"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "low-galleries-2",
+   "plan": "low-galleries",
+   "planName": "The Low Galleries",
+   "room": "2",
+   "name": "The Listening Post",
+   "zone": "z7",
+   "light": "cold light: a small chamber",
+   "sound": "none: the Quiet",
+   "smell": "cold stone",
+   "use": [
+    "the post: a first-time company is met here and guided",
+    "breaking the Quiet ends the guiding"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "a listener, sitting with a hand on the stone",
+     "where": "the post",
+     "when": "always"
+    },
+    {
+     "who": "Aud, who leads the listeners so far as anyone does",
+     "where": "the Low Galleries (which gallery is not written)",
+     "when": "not written"
+    },
+    {
+     "who": "Dob, with the listeners' string of roundwalkers",
+     "where": "the Low Galleries (which gallery is not written)",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "low-galleries-3",
+   "plan": "low-galleries",
+   "planName": "The Low Galleries",
+   "room": "3",
+   "name": "The Hanging Doors",
+   "zone": "z7",
+   "light": "cold light: a gallery of leather-hung doorways",
+   "sound": "none: the Quiet",
+   "smell": "leather",
+   "use": [
+    "a family room, behind a leather door, by the listeners' leave"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the listeners' families, and children who have never heard a raised voice",
+     "where": "the family rooms",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "low-galleries-4",
+   "plan": "low-galleries",
+   "planName": "The Low Galleries",
+   "room": "4",
+   "name": "The Hall of Forty",
+   "zone": "z7",
+   "light": "cold light: a hall under the widest span in the galleries, with long tables",
+   "sound": "none: forty people eating together, nobody speaking",
+   "smell": "lamp-garden food",
+   "use": [
+    "the long tables: a meal, by the listeners' leave"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the listeners, forty, eating together",
+     "where": "the hall",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "low-galleries-5",
+   "plan": "low-galleries",
+   "planName": "The Low Galleries",
+   "room": "5",
+   "name": "The Cant Hall",
+   "zone": "z7",
+   "light": "cold light: a hall with pictures of hands cut into its walls",
+   "sound": "none: the Quiet",
+   "smell": "cold stone",
+   "use": [
+    "the walls: the hand-cant, a thousand signs"
+   ],
+   "finds": [
+    {
+     "what": "a sign of the hand-cant",
+     "dc": 15,
+     "how": "study the walls"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "low-galleries-6",
+   "plan": "low-galleries",
+   "planName": "The Low Galleries",
+   "room": "6",
+   "name": "The Lamp Gardens",
+   "zone": "z7",
+   "light": "cold light: beds of pale plants",
+   "sound": "none: the Quiet",
+   "smell": "wet earth",
+   "use": [
+    "the beds"
+   ],
+   "finds": [
+    {
+     "what": "white cress",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "blind roots",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "a grey vine with small sweet berries",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "low-galleries-7",
+   "plan": "low-galleries",
+   "planName": "The Low Galleries",
+   "room": "7",
+   "name": "The Penitents' Chapel",
+   "zone": "z7",
+   "light": "cold light: a chapel with no bell, its altar a block of uncut stone",
+   "sound": "none: the Quiet",
+   "smell": "cold stone",
+   "use": [
+    "the altar"
+   ],
+   "finds": [
+    {
+     "what": "the dead, named in hand-cant",
+     "dc": 15,
+     "how": "read the names, with the cant"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "low-galleries-8",
+   "plan": "low-galleries",
+   "planName": "The Low Galleries",
+   "room": "8",
+   "name": "The Swearing Stone",
+   "zone": "z7",
+   "light": "cold light: a pillar left uncut in the middle of the gallery that leads down",
+   "sound": "none: the Quiet",
+   "smell": "cold stone",
+   "use": [
+    "the Swearing Stone: the listeners' terms are sworn here: keep the Quiet on the road home, and wrap any bell you keep"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "low-galleries-9",
+   "plan": "low-galleries",
+   "planName": "The Low Galleries",
+   "room": "9",
+   "name": "The cisterns",
+   "zone": "z7",
+   "light": "dark: still black water",
+   "sound": "the drip, the only sound in the galleries",
+   "smell": "wet stone",
+   "use": [
+    "the cisterns: water"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "low-galleries-10",
+   "plan": "low-galleries",
+   "planName": "The Low Galleries",
+   "room": "10",
+   "name": "The long drift",
+   "zone": "z7",
+   "light": "dark: a long drift in air that does not move",
+   "sound": "none",
+   "smell": "still air",
+   "use": [
+    "none: keep the Quiet",
+    "the pair is blind"
+   ],
+   "finds": [
+    {
+     "what": "the pair, before it hears you",
+     "dc": 15,
+     "how": "stand still and listen"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the troll pair, blind",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "low-galleries-11",
+   "plan": "low-galleries",
+   "planName": "The Low Galleries",
+   "room": "11",
+   "name": "The Slagcrown's lower gate",
+   "zone": "z7",
+   "light": "dark: a small door at the far end",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "the door: safe passage to the Slagcrown"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "hewers-road-1",
+   "plan": "hewers-road",
+   "planName": "The Hewers' Road",
+   "room": "1",
+   "name": "The Hob's Height station",
+   "zone": "z7",
+   "light": "dark: a station under the Bell-Spire's foot",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "the station",
+    "the walled galleries are beside it, and stay shut"
+   ],
+   "finds": [
+    {
+     "what": "the wall beside the station",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "hewers-road-2",
+   "plan": "hewers-road",
+   "planName": "The Hewers' Road",
+   "room": "2",
+   "name": "The Long Descent",
+   "zone": "z7",
+   "light": "dark: a stair road of three hundred steps, each worn to a hollow",
+   "sound": "footfalls",
+   "smell": "wet rock",
+   "use": [
+    "the Long Descent"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "hewers-road-3",
+   "plan": "hewers-road",
+   "planName": "The Hewers' Road",
+   "room": "3",
+   "name": "The Lamp Hall",
+   "zone": "z7",
+   "light": "dark: a hall of a thousand niches",
+   "sound": "none",
+   "smell": "old lamp oil",
+   "use": [
+    "the niches: where the road's travellers drew their lamps"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "hewers-road-4",
+   "plan": "hewers-road",
+   "planName": "The Hewers' Road",
+   "room": "4",
+   "name": "The Greystair branch",
+   "zone": "z7",
+   "light": "dark: a branch climbing toward warm air",
+   "sound": "a steady breath of air",
+   "smell": "warm air",
+   "use": [
+    "the branch: up to Greystair's breathing hollow"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "trolls, which come up by the hollow",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "hewers-road-5",
+   "plan": "hewers-road",
+   "planName": "The Hewers' Road",
+   "room": "5",
+   "name": "The Low Galleries",
+   "zone": "z7",
+   "light": "dark, then cold light: the road widening into the old hewers' halls",
+   "sound": "none: the Quiet",
+   "smell": "cold stone",
+   "use": [
+    "the halls: the Low Galleries, which have their own sheets"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the listeners",
+     "where": "the Low Galleries",
+     "when": "always"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "hewers-road-6",
+   "plan": "hewers-road",
+   "planName": "The Hewers' Road",
+   "room": "6",
+   "name": "The Slagcrown station",
+   "zone": "z7",
+   "light": "dark: a station at the drift-head",
+   "sound": "none",
+   "smell": "cold iron",
+   "use": [
+    "the station: the foot of the Slagcrown's main shaft",
+    "a side road down toward the Eleventh Gallery"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "hewers-road-7",
+   "plan": "hewers-road",
+   "planName": "The Hewers' Road",
+   "room": "7",
+   "name": "The Hall of the Lodges",
+   "zone": "z7",
+   "light": "dark: a hall whose roof is lost in the dark",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "the walls: the roll of the dead, every hewer who died in the five Citadels for two hundred years"
+   ],
+   "finds": [
+    {
+     "what": "a name on the roll",
+     "dc": 12,
+     "how": "read the walls by a light"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "hewers-road-8",
+   "plan": "hewers-road",
+   "planName": "The Hewers' Road",
+   "room": "8",
+   "name": "The Dunmarrow branch",
+   "zone": "z7",
+   "light": "dark: a branch climbing to the deep forges",
+   "sound": "none",
+   "smell": "ork",
+   "use": [
+    "the branch: up to Dunmarrow's deep forges"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "ork packs, come down for the warmth",
+     "when": "winter"
+    }
+   ]
+  },
+  {
+   "id": "hewers-road-9",
+   "plan": "hewers-road",
+   "planName": "The Hewers' Road",
+   "room": "9",
+   "name": "The Drowned Mile",
+   "zone": "z7",
+   "light": "dark: the road dipping into still water",
+   "sound": "none",
+   "smell": "wet stone",
+   "use": [
+    "none: flooded to the roof for a mile",
+    "nobody has passed"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "hewers-road-10",
+   "plan": "hewers-road",
+   "planName": "The Hewers' Road",
+   "room": "10",
+   "name": "The Kell Tor station",
+   "zone": "z7",
+   "light": "not reached since S.1",
+   "sound": "not written",
+   "smell": "not written",
+   "use": [
+    "none: beyond the Drowned Mile",
+    "unknown"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "black-seam-1",
+   "plan": "black-seam",
+   "planName": "The Eleventh Gallery and the Black Seam drift",
+   "room": "1",
+   "name": "The Slagcrown station",
+   "zone": "z7",
+   "light": "dark: a station on the Hewers' Road, with a side road going down",
+   "sound": "none",
+   "smell": "cold iron",
+   "use": [
+    "the station: the foot of the main shaft",
+    "the side road down"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "black-seam-2",
+   "plan": "black-seam",
+   "planName": "The Eleventh Gallery and the Black Seam drift",
+   "room": "2",
+   "name": "The drift-head and the Weight Gate",
+   "zone": "z7",
+   "light": "dark: the gate, half built across the drift",
+   "sound": "none",
+   "smell": "cold iron",
+   "use": [
+    "the Weight Gate: see the Slagcrown's sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "black-seam-3",
+   "plan": "black-seam",
+   "planName": "The Eleventh Gallery and the Black Seam drift",
+   "room": "3",
+   "name": "The side passage walled from below",
+   "zone": "z7",
+   "light": "dark: a side passage blocked with rough stone, piled from the far side",
+   "sound": "none",
+   "smell": "wet rock",
+   "use": [
+    "none: blocked"
+   ],
+   "finds": [
+    {
+     "what": "claw-scored rubble, with no mortar",
+     "dc": 12,
+     "how": "look closely at the stones"
+    },
+    {
+     "what": "that it was piled from the far side",
+     "dc": 12,
+     "how": "look at how the stones lie"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "black-seam-4",
+   "plan": "black-seam",
+   "planName": "The Eleventh Gallery and the Black Seam drift",
+   "room": "4",
+   "name": "The Eleventh Gallery",
+   "zone": "z7",
+   "light": "dark: a low wide gallery with soot-black hearths",
+   "sound": "none",
+   "smell": "old soot",
+   "use": [
+    "the fire-setting hearths, black with soot",
+    "the pump house: rag-and-chain pumps, seized"
+   ],
+   "finds": [
+    {
+     "what": "the last shift's tools",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "black-seam-5",
+   "plan": "black-seam",
+   "planName": "The Eleventh Gallery and the Black Seam drift",
+   "room": "5",
+   "name": "The Black Seam drift",
+   "zone": "z7",
+   "light": "dark: a drift narrowing as it goes down",
+   "sound": "none",
+   "smell": "wet rock",
+   "use": [
+    "the drift"
+   ],
+   "finds": [
+    {
+     "what": "ore, richer with every pace",
+     "dc": 10,
+     "how": "look at the walls"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "black-seam-6",
+   "plan": "black-seam",
+   "planName": "The Eleventh Gallery and the Black Seam drift",
+   "room": "6",
+   "name": "The fire-setting chamber",
+   "zone": "z7",
+   "light": "dark: a chamber ankle-deep in burned wood and split stone",
+   "sound": "footfalls in ash",
+   "smell": "old smoke",
+   "use": [
+    "none: where the crews heated the wall for eleven days and cracked it with water"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "black-seam-7",
+   "plan": "black-seam",
+   "planName": "The Eleventh Gallery and the Black Seam drift",
+   "room": "7",
+   "name": "The breach",
+   "zone": "z7",
+   "light": "dark: a fallen section of wall, with fitted stone on either side",
+   "sound": "none",
+   "smell": "cold stone",
+   "use": [
+    "none: the breach"
+   ],
+   "finds": [
+    {
+     "what": "blocks so close a knife will not go between them",
+     "dc": 10,
+     "how": "try a blade"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "black-seam-8",
+   "plan": "black-seam",
+   "planName": "The Eleventh Gallery and the Black Seam drift",
+   "room": "8",
+   "name": "The steps",
+   "zone": "z7",
+   "light": "dark: steps going down, worn in the middle as steps wear; the lamps lean toward them",
+   "sound": "none",
+   "smell": "not written",
+   "use": [
+    "none: the atlas stops here, and nothing beyond the breach is set down"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  }
+ ]
+}
