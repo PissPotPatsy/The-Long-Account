@@ -61,3 +61,12 @@ check the wording of a find: that is checked by reading the area sheet.
 | Z8c Sephar | done: 7 people, 6 road beats (all thaw), 4 choices, 18 quests, 3 shops, 8 lines, 4 cutscenes |
 | Z8d Halsing and the White Deeps | done: 7 people, 8 road beats (all thaw), 5 choices, 16 quests, 3 shops, 9 lines, 4 cutscenes |
 | Z8e Gannet Quay | done: 2 people, 4 road beats (all thaw), 3 choices, 7 quests, 3 shops, 4 lines, 4 cutscenes |
+| Z8f Kestle Head | done: 2 people, 4 road beats (all thaw), 3 choices, 7 quests, 2 shops, 4 lines, 4 cutscenes |
+| Z8g Corvane | done: 1 people, 3 road beats (all thaw), 2 choices, 6 quests, 3 shops, 2 lines, 4 cutscenes |
+| Z8h Lisk | done: 1 people, 3 road beats (all thaw), 2 choices, 7 quests, 2 shops, 2 lines, 4 cutscenes |
+| Z8i Marlstow | done: 1 people, 4 road beats (all thaw), 1 choices, 5 quests, 2 shops, 2 lines, 4 cutscenes |
+| Z8j Saltinge | done: 1 people, 3 road beats (all thaw), 2 choices, 4 quests, 2 shops, 2 lines, 4 cutscenes |
+| Z8k Brineholt | done: 2 people, 4 road beats (all thaw), 3 choices, 6 quests, 3 shops, 3 lines, 4 cutscenes |
+| Z8l Seaverne | done: 1 people, 3 road beats (all thaw), 2 choices, 6 quests, 1 shops, 2 lines, 4 cutscenes |
+| Z8m a Skerry and its try-works | done: 3 people, 4 road beats (all thaw), 3 choices, 5 quests, 3 shops, 5 lines, 4 cutscenes |
+| Z8n the Sunk Stair | done: 0 people, 3 road beats (all thaw), 1 choices, 2 quests, 0 shops, 0 lines, 4 cutscenes |

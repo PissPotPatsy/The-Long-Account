@@ -1,0 +1,443 @@
+{
+ "zone": "z8f",
+ "name": "Z8f, Kestle Head",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-second sitting. The novel does not come here, so the book is all thaw. Kestle Head is a side landing of the Round: the atlas's hook is a slag-iron link for the Chainmaster.",
+ "proposed_people": [
+  {
+   "name": "Odile Brask",
+   "from": "atlas, 8-the-wider-round.md (Kestle Head): Chainmaster, new; not in the people index"
+  }
+ ],
+ "lore": [
+  "A walled town on a headland with a light-tower at its point, 120 miles west of Port Sable, where the Compact's chain-smiths forge the harbour chains for every port on the Shore. It is the Compact's watch-station. About 1,200 people.",
+  "A fortress of grey stone on a rock above the sea, smoke from its forges, the great tower's fire visible thirty miles out. The chain-forge is the longest building on the Shore; a harbour chain lies half-forged along it, each link the size of a man.",
+  "No slag-iron has left Orlen since the Citadels fell. Chainmaster Odile Brask has never seen a slag-iron link and wants one to test. A slag-iron link would buy anything here.",
+  "The garrison is hard on a northerner. Fish is sold at the gate and not inside it."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing of the novel's winter reaches Kestle Head.",
+   "from": "new"
+  }
+ ],
+ "people": [
+  {
+   "name": "Odile Brask",
+   "who": "Chainmaster of Kestle Head. She has never seen a slag-iron link and wants one to test.",
+   "at": [
+    "z8f-6",
+    "kestle-head-2"
+   ]
+  },
+  {
+   "name": "Jago Trevose",
+   "who": "Chain-smith, about fifty. Loud, exacting, soft about his chains. He mends metal, watches the chainsuckers, and will say which chain on the Shore he would not moor to.",
+   "at": [
+    "z8f-6",
+    "kestle-head-2"
+   ],
+   "looks": "Forearms like hawsers, a leather apron scorched to charcoal, a lump hammer he carries even to table.",
+   "wants": "his links tested harder than the harbour will pay for"
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The fire thirty miles out",
+   "at": [
+    "z8f-1",
+    "z8f-7"
+   ],
+   "what": "New placement. The great tower's fire, seen from the sea long before the rock under it."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "Sold at the gate",
+   "at": [
+    "z8f-2",
+    "z8f-8",
+    "kestle-head-5"
+   ],
+   "what": "New placement. The fishers' quay below the wall: two or three boats, and fish sold at the gate and not inside it. The garrison at the gate is hard on a northerner; one who cannot show a clean bill sees the lock-up in the garrison yard."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The longest building on the Shore",
+   "at": [
+    "z8f-6",
+    "kestle-head-2"
+   ],
+   "what": "The atlas's wonder: a harbour chain half-forged, each link the size of a man, laid out the length of the forge. Five hearths, each with its own gang and its own great hammer.",
+   "who": [
+    "Odile Brask",
+    "Jago Trevose"
+   ]
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "A link for the Chainmaster",
+   "at": [
+    "kestle-head-2"
+   ],
+   "what": "The atlas's hook: bring Odile a slag-iron link and learn how every chain on the Shore can be broken.",
+   "who": [
+    "Odile Brask"
+   ]
+  }
+ ],
+ "choices": [
+  {
+   "title": "The slag-iron link",
+   "part": "thaw",
+   "at": [
+    "kestle-head-2"
+   ],
+   "sides": [
+    {
+     "choose": "Give Odile a slag-iron link to test",
+     "lose": "The link, which in the south is inherited, hidden and killed for. She tests it to breaking."
+    },
+    {
+     "choose": "Show it and keep it",
+     "lose": "Her goodwill, and what she would have told."
+    },
+    {
+     "choose": "Never show it",
+     "lose": "Nothing. The chains stay as strong as they look."
+    }
+   ]
+  },
+  {
+   "title": "How the chains can be broken",
+   "part": "thaw",
+   "at": [
+    "z8f-6"
+   ],
+   "sides": [
+    {
+     "choose": "Carry what Odile tells to no one",
+     "lose": "Nothing."
+    },
+    {
+     "choose": "Use it at a harbour mouth",
+     "lose": "The law of every port on the Shore, from then on."
+    },
+    {
+     "choose": "Tell the Greys",
+     "lose": "Not set. The quays would learn what the Greys know."
+    }
+   ]
+  },
+  {
+   "title": "No clean bill",
+   "part": "thaw",
+   "at": [
+    "z8f-8"
+   ],
+   "sides": [
+    {
+     "choose": "Show the bill",
+     "lose": "Nothing, if the company has one."
+    },
+    {
+     "choose": "Stay at the fishers' quay, outside the wall",
+     "lose": "Everything inside it."
+    },
+    {
+     "choose": "Go in without one",
+     "lose": "A night in the lock-up, at the least."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "The chain he would not moor to",
+   "giver": "Jago Trevose",
+   "need": "Broken links hang on the forge wall, each tagged with the port it was made for. Jago will say which chain on the Shore he would not moor to.",
+   "steps": [
+    {
+     "do": "Read the tags on the wall.",
+     "at": [
+      "kestle-head-2"
+     ]
+    },
+    {
+     "do": "Ask him.",
+     "at": [
+      "z8f-6"
+     ],
+     "who": [
+      "Jago Trevose"
+     ]
+    }
+   ],
+   "outcome": "The name of one port whose chain is not what it looks. Which port is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "The night before it parts",
+   "giver": "Jago Trevose",
+   "need": "Chainsuckers hang from harbour chains in rows, and leave a chain the night before it parts. Kestle Head's smiths watch them.",
+   "steps": [
+    {
+     "do": "Go down to the fishers' quay at dusk.",
+     "at": [
+      "kestle-head-5"
+     ]
+    },
+    {
+     "do": "Count the row on the chain with him.",
+     "at": [
+      "z8f-2"
+     ],
+     "who": [
+      "Jago Trevose"
+     ]
+    }
+   ],
+   "outcome": "A chain that still has its chainsuckers, or one that does not.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "Every sail seen",
+   "giver": "the lightkeepers",
+   "need": "The light-tower keeps a log of every sail seen.",
+   "steps": [
+    {
+     "do": "Carry billets up from the fuel floor.",
+     "at": [
+      "kestle-head-1"
+     ]
+    },
+    {
+     "do": "Read the log.",
+     "at": [
+      "z8f-7"
+     ]
+    }
+   ],
+   "outcome": "Which hulls have passed west this season. What the log says of any king's ship is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "The western approach",
+   "giver": "nobody: the chart room",
+   "need": "The Compact's armoury keeps the Compact's charts of the western approach, in a chart room off the arms hall.",
+   "steps": [
+    {
+     "do": "Find a reason to be in the armoury.",
+     "at": [
+      "kestle-head-3"
+     ]
+    },
+    {
+     "do": "See the charts.",
+     "at": [
+      "z8f-5"
+     ]
+    }
+   ],
+   "outcome": "The western approach, as the Compact draws it. Copying a chart is a matter for the garrison.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "Light the drain",
+   "giver": "the fishers",
+   "need": "Hold-goblins come out of a drain. They swarm on oil, tallow and food and run from anything that burns: light the drain mouth.",
+   "steps": [
+    {
+     "do": "Find the drain.",
+     "at": [
+      "z8f-3"
+     ]
+    },
+    {
+     "do": "Light its mouth.",
+     "at": [
+      "z8f-3"
+     ]
+    }
+   ],
+   "outcome": "The fishers' stores kept for a night, and the fishers' thanks.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q6",
+   "part": "thaw",
+   "title": "At drill",
+   "giver": "the garrison",
+   "need": "Soldiers of the Compact drill in the garrison yard.",
+   "steps": [
+    {
+     "do": "Watch the drill from the gate.",
+     "at": [
+      "z8f-4",
+      "kestle-head-4"
+     ]
+    }
+   ],
+   "outcome": "How many they are and how they are armed: pikes, bills and bows.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q7",
+   "part": "thaw",
+   "title": "The coast road",
+   "giver": "nobody: the road",
+   "need": "The coast road runs on to Corvane, the oil port.",
+   "steps": [
+    {
+     "do": "Take the road east.",
+     "at": [
+      "z8f-9"
+     ]
+    }
+   ],
+   "outcome": "The way to Corvane by land.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The chain-forge",
+   "part": "thaw",
+   "at": [
+    "kestle-head-2"
+   ],
+   "how": "Chain and iron fittings, and mending, for silver.",
+   "stock": [
+    {
+     "what": "Chain, by the fathom",
+     "price": "not set"
+    },
+    {
+     "what": "Iron fittings",
+     "price": "not set"
+    },
+    {
+     "what": "Metal mended by Jago Trevose",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The fishers at the gate",
+   "part": "thaw",
+   "at": [
+    "kestle-head-5"
+   ],
+   "how": "Fish, sold at the gate and not inside it.",
+   "stock": [
+    {
+     "what": "Fresh fish",
+     "price": "not set"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Odile Brask"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "I have forged chain for thirty years to keep out iron I have never held. Put it in my hand.",
+   "when": "at the forge"
+  },
+  {
+   "who": [
+    "Odile Brask"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Everything breaks somewhere. The craft is knowing where, and not saying.",
+   "when": "of the harbour chains"
+  },
+  {
+   "who": [
+    "Jago Trevose"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "They pay for a chain that holds a hull. I make one that holds two. Nobody tests it. That's the grief of it.",
+   "when": "at his hearth"
+  },
+  {
+   "who": [
+    "Jago Trevose"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Watch the suckers. When they go, you go.",
+   "when": "on the fishers' quay"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The watch-station",
+   "part": "thaw",
+   "at": [
+    "z8f-1",
+    "z8f-7"
+   ],
+   "beats": [
+    "A fortress of grey stone on a rock above the sea.",
+    "Smoke from its forges.",
+    "The great tower's fire, thirty miles out."
+   ]
+  },
+  {
+   "title": "Each link the size of a man",
+   "part": "thaw",
+   "at": [
+    "kestle-head-2"
+   ],
+   "beats": [
+    "Five hearths down the longest building on the Shore.",
+    "A harbour chain half-forged, laid out the length of it.",
+    "A smith walks along it with a lump hammer, sounding each link."
+   ]
+  },
+  {
+   "title": "In her hand",
+   "part": "thaw",
+   "at": [
+    "kestle-head-2"
+   ],
+   "beats": [
+    "A slag-iron link on the Chainmaster's bench.",
+    "She does not touch it at once.",
+    "Then she weighs it, and looks at her own chain on the floor."
+   ]
+  },
+  {
+   "title": "The row on the chain",
+   "part": "thaw",
+   "at": [
+    "kestle-head-5"
+   ],
+   "beats": [
+    "Dusk at the fishers' quay.",
+    "Chainsuckers hanging from the harbour chain in a row.",
+    "A smith counts them, and counts again."
+   ]
+  }
+ ],
+ "built_from": "z8f.src.json"
+}

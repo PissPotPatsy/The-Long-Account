@@ -1,0 +1,320 @@
+{
+ "zone": "z8i",
+ "name": "Z8i, Marlstow",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-second sitting. All thaw. A side landing of the Round: the atlas's hook is to burn the lower town for Pieter, or go in for what was left.",
+ "proposed_people": [],
+ "lore": [
+  "The Shore's other Bloom Quarter, 60 miles east of Port Sable: the whole lower town, walled off and given to the corpse-caps, which fruit in days in southern warmth. The port still trades from its upper town and does not speak of the lower one. About 1,800 people in the upper town.",
+  "An upper town of good houses on a ridge; below it, behind a wall with no gate, a whole quarter of streets gone teal at night, the glow seen from the sea.",
+  "Wallwarden Pieter Lusk keeps the wall and wants the lower town burned. Walking blooms are in the lower streets: still air, spores, blooms. Fire burns spores; never finish one at arm's length.",
+  "In the lower town lies everything its people left when the wall went up: a whole quarter's goods."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing of the novel's winter reaches Marlstow. A company from the north knows what the teal is before anyone tells it.",
+   "from": "new"
+  }
+ ],
+ "people": [
+  {
+   "name": "Pieter Lusk, Wallwarden",
+   "who": "Wallwarden of Marlstow. He keeps the wall, and the watch's lime in barrels, and wants the lower town burned.",
+   "at": [
+    "z8i-6",
+    "marlstow-4"
+   ]
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The glow from the sea",
+   "at": [
+    "z8i-1",
+    "z8i-8"
+   ],
+   "what": "The atlas's wonder: the lower town at night, teal in every window, seen from the sea before the harbour is."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "A town that does not speak of it",
+   "at": [
+    "z8i-7",
+    "marlstow-1"
+   ],
+   "what": "New placement. The upper town and its quay: trade, as on any quay. Nobody here will speak of the lower town."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The wall with no gate",
+   "at": [
+    "z8i-5",
+    "z8i-6",
+    "marlstow-2",
+    "marlstow-4"
+   ],
+   "what": "New placement. The walk along the top, the watch with torches, and the lime-house. Pieter Lusk says what he wants done.",
+   "who": [
+    "Pieter Lusk, Wallwarden"
+   ]
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "The fishermen's steps",
+   "at": [
+    "z8i-2",
+    "marlstow-5",
+    "z8i-3"
+   ],
+   "what": "The atlas's way in: wet steps with an old hand-rope down to the lower quay, and the first of the caps."
+  }
+ ],
+ "choices": [
+  {
+   "title": "The lower town",
+   "part": "thaw",
+   "at": [
+    "marlstow-3"
+   ],
+   "sides": [
+    {
+     "choose": "Burn it for Pieter",
+     "lose": "A whole quarter's goods, and whatever the upper town says after."
+    },
+    {
+     "choose": "Go in for what was left",
+     "lose": "The risk of the lower town: still air, spores, blooms."
+    },
+    {
+     "choose": "Go in first, then burn it",
+     "lose": "Time in the lower town, twice."
+    },
+    {
+     "choose": "Leave it behind its wall",
+     "lose": "Nothing. The teal stays in the windows."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "Burn it",
+   "giver": "Pieter Lusk, Wallwarden",
+   "need": "The Wallwarden wants the lower town burned. Fire burns spores.",
+   "steps": [
+    {
+     "do": "Hear him at the lime-house.",
+     "at": [
+      "marlstow-4"
+     ],
+     "who": [
+      "Pieter Lusk, Wallwarden"
+     ]
+    },
+    {
+     "do": "Walk the wall and choose where.",
+     "at": [
+      "marlstow-2"
+     ]
+    },
+    {
+     "do": "Set it, from the wall or from the steps.",
+     "at": [
+      "marlstow-5"
+     ]
+    }
+   ],
+   "outcome": "The lower town burned, or not. What the upper town, which does not speak of it, says to a company that did is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "What was left",
+   "giver": "nobody: the lower town",
+   "need": "Everything its people left when the wall went up: a whole quarter's goods.",
+   "steps": [
+    {
+     "do": "Go down the fishermen's steps.",
+     "at": [
+      "marlstow-5"
+     ]
+    },
+    {
+     "do": "Search the lower streets, with fire in hand.",
+     "at": [
+      "marlstow-3",
+      "z8i-4"
+     ]
+    }
+   ],
+   "outcome": "Goods thirty years untouched. Walking blooms are in the streets.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The watch's lime",
+   "giver": "Pieter Lusk, Wallwarden",
+   "need": "The wall's watch keeps its lime in barrels in the lime-house.",
+   "steps": [
+    {
+     "do": "Stand a night on the wall with torches.",
+     "at": [
+      "marlstow-2",
+      "z8i-5"
+     ]
+    },
+    {
+     "do": "Be paid in lime.",
+     "at": [
+      "z8i-6"
+     ]
+    }
+   ],
+   "outcome": "Lime, and the watch's trust.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "The bound word",
+   "giver": "the Tally's notary",
+   "need": "A Tally notary sits in the upper town.",
+   "steps": [
+    {
+     "do": "Ask the notary who owns the lower town's houses now.",
+     "at": [
+      "marlstow-1",
+      "z8i-7"
+     ]
+    }
+   ],
+   "outcome": "An answer in law, for goods that are still somebody's. Not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "The coast road",
+   "giver": "nobody: the road",
+   "need": "The coast road runs on to Wendlemouth.",
+   "steps": [
+    {
+     "do": "Take the road.",
+     "at": [
+      "z8i-9"
+     ]
+    }
+   ],
+   "outcome": "The way to Wendlemouth by land.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The upper town's quay",
+   "part": "thaw",
+   "at": [
+    "marlstow-1"
+   ],
+   "how": "Trade, as on any quay, for silver.",
+   "stock": [
+    {
+     "what": "Ship's stores",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The lime-house",
+   "part": "thaw",
+   "at": [
+    "marlstow-4"
+   ],
+   "how": "The watch does not sell its lime. It pays in it.",
+   "stock": [
+    {
+     "what": "Lime, by the barrel",
+     "price": "a night on the wall"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Pieter Lusk, Wallwarden"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Thirty years I've walked this wall with a torch. Give me one night and a wind off the land.",
+   "when": "on the wall"
+  },
+  {
+   "who": [
+    "Pieter Lusk, Wallwarden"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "They'll thank nobody for it. They'll sleep, though.",
+   "when": "of the upper town"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "Teal",
+   "part": "thaw",
+   "at": [
+    "z8i-8"
+   ],
+   "beats": [
+    "Good houses on a ridge.",
+    "Below them a wall with no gate.",
+    "Behind it, streets gone teal, a light in every window."
+   ]
+  },
+  {
+   "title": "The steps",
+   "part": "thaw",
+   "at": [
+    "marlstow-5"
+   ],
+   "beats": [
+    "Wet steps and an old hand-rope.",
+    "The lower quay at the foot.",
+    "The first of the caps, on a mooring post."
+   ]
+  },
+  {
+   "title": "Torches",
+   "part": "thaw",
+   "at": [
+    "marlstow-2"
+   ],
+   "beats": [
+    "The watch along the wall's top.",
+    "Torches, spaced.",
+    "Nobody looks down for long."
+   ]
+  },
+  {
+   "title": "A wind off the land",
+   "part": "thaw",
+   "at": [
+    "marlstow-3"
+   ],
+   "beats": [
+    "The Wallwarden wets a finger.",
+    "He looks at the company, and then at the lower town."
+   ]
+  }
+ ],
+ "built_from": "z8i.src.json"
+}

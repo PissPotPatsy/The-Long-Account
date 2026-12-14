@@ -1,0 +1,441 @@
+{
+ "zone": "z8m",
+ "name": "Z8m, a Skerry and its try-works",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-second sitting. All thaw. The lore's Act II side arc is here: buying out one oil-bond, and learning what the keep has cost.",
+ "proposed_people": [],
+ "lore": [
+  "Forty-odd inhabited islands west of Orlen live on whales, seals, cod and rendered oil. They have no king. Boat-owners meet once a year at the Boat-Thing and its rulings are the only law.",
+  "Oil is light. Since S.0 every lamp on the Round burns Skerry oil or goes dark. The islands are richer than they have ever been, and they sleep with the boats drawn up. The harbours shut in S.2, and the Skerries take no refugees.",
+  "They do buy labour: seven years at the try-pots for passage and keep. Many bonds signed in the Long Dark are still running, because keep is charged against them.",
+  "Each island keeps a beacon of the Fire Chain. A dark beacon means sickness ashore, and no boat lands there until it is lit again. Some have been dark for years. Flensers say some whales come ashore with grey in their lungs; in those years the islands burn the carcass and render nothing.",
+  "Boat-wives keep the wind-knot: each holds one breath of wind until untied, and the tying costs warmth."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing of the novel's winter reaches the Skerries. Many of the bond-workers are Orlen's, and ask.",
+   "from": "new"
+  }
+ ],
+ "people": [
+  {
+   "name": "Eyvar Holm",
+   "who": "A Skerry boat-master, about forty-five. Courteous, shrewd, without cruelty or pity. Boat-masters buy bonds with oil; he gives passage to the Skerries at a price, and honours a quittance.",
+   "at": [
+    "z8m-2",
+    "skerries-1"
+   ],
+   "looks": "Fair, flat-faced, a coat of sealskin with the fur inside, a tally of bonds cut in a whalebone stick.",
+   "wants": "twelve bonds this thaw"
+  },
+  {
+   "name": "Sigrun Ness",
+   "who": "A boat-wife, about sixty. Dry, watchful, slow to sell. She keeps the wind-knot, and sells one knot to a company, once.",
+   "at": [
+    "z8m-6"
+   ],
+   "looks": "Grey braids tarred at the ends, a belt hung with knotted cords, each tagged with a chip of bone.",
+   "wants": "an apprentice with the breath for it"
+  },
+  {
+   "name": "Odd Brekke",
+   "who": "A flenser, about thirty. Placid, literal, kind to bond-workers. He knows every bond-worker on his island by name and home parish.",
+   "at": [
+    "z8m-4",
+    "skerries-2"
+   ],
+   "looks": "Huge, mild, oil-slick to the shoulder, a flensing spade polished like a mirror.",
+   "wants": "a wife, and says so"
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "The boom",
+   "at": [
+    "z8m-1",
+    "z8m-2",
+    "z8m-3"
+   ],
+   "what": "New placement. From the Wrack Shore, to a harbour whose boom has been shut since S.2 and boats drawn up and guarded at night. The company lands by Eyvar Holm's leave, at a price.",
+   "who": [
+    "Eyvar Holm"
+   ]
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "The only light",
+   "at": [
+    "z8m-4",
+    "skerries-2",
+    "z8m-5"
+   ],
+   "what": "New placement. The try-works: oil, the only light, rendered by bond-workers, many of them Orlen's. Odd Brekke knows each by name and home parish.",
+   "who": [
+    "Odd Brekke"
+   ]
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "One bond",
+   "at": [
+    "z8m-5",
+    "z8m-2"
+   ],
+   "what": "The lore's Act II side arc: buying out one oil-bond, and learning what the keep has cost.",
+   "who": [
+    "Eyvar Holm",
+    "Odd Brekke"
+   ]
+  },
+  {
+   "id": "T4",
+   "part": "thaw",
+   "title": "One breath of wind",
+   "at": [
+    "z8m-6"
+   ],
+   "what": "New placement. A boat-wife's door, wind-knots hung to dry. Sigrun Ness sells one knot to a company, once.",
+   "who": [
+    "Sigrun Ness"
+   ]
+  }
+ ],
+ "choices": [
+  {
+   "title": "Which bond",
+   "part": "thaw",
+   "at": [
+    "z8m-5"
+   ],
+   "sides": [
+    {
+     "choose": "Buy out the one Odd names",
+     "lose": "Silver or oil from the Account, and every other name he knows."
+    },
+    {
+     "choose": "Buy out the one who asks loudest",
+     "lose": "The same, and Odd's good opinion."
+    },
+    {
+     "choose": "Buy out none",
+     "lose": "Nothing. Keep is charged against them, and the bonds run on."
+    }
+   ]
+  },
+  {
+   "title": "What the keep has cost",
+   "part": "thaw",
+   "at": [
+    "skerries-1"
+   ],
+   "sides": [
+    {
+     "choose": "Say it at the harbour, in front of the boat-owners",
+     "lose": "The welcome of the island."
+    },
+    {
+     "choose": "Carry it to the Boat-Thing",
+     "lose": "A year, since it meets once."
+    },
+    {
+     "choose": "Write it in the Account and say nothing",
+     "lose": "Nothing here."
+    }
+   ]
+  },
+  {
+   "title": "The wind-knot",
+   "part": "thaw",
+   "at": [
+    "z8m-6"
+   ],
+   "sides": [
+    {
+     "choose": "Buy the one knot",
+     "lose": "Silver, and it can be untied only once."
+    },
+    {
+     "choose": "Offer her an apprentice from the company",
+     "lose": "A member of the company, if they have the breath for it."
+    },
+    {
+     "choose": "Leave the knots on the door",
+     "lose": "One breath of wind, on a Dead Calm day."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "By name and home parish",
+   "giver": "Odd Brekke",
+   "need": "Odd knows every bond-worker on his island by name and home parish. Many of them are Orlen's.",
+   "steps": [
+    {
+     "do": "Work a whale beside him.",
+     "at": [
+      "skerries-2"
+     ],
+     "who": [
+      "Odd Brekke"
+     ]
+    },
+    {
+     "do": "Hear the names.",
+     "at": [
+      "z8m-5"
+     ]
+    }
+   ],
+   "outcome": "Names and parishes to carry north. Whether anyone in the fen is waiting for them is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "A quittance",
+   "giver": "Eyvar Holm",
+   "need": "Eyvar Holm honours a quittance. A bond is seven years at the try-pots for passage and keep, and keep is charged against it.",
+   "steps": [
+    {
+     "do": "Ask to see one bond's tally on the whalebone stick.",
+     "at": [
+      "skerries-1"
+     ],
+     "who": [
+      "Eyvar Holm"
+     ]
+    },
+    {
+     "do": "Pay it out.",
+     "at": [
+      "z8m-2"
+     ]
+    }
+   ],
+   "outcome": "One person free, with a quittance he will honour. The sum, when it is read out, is the arc's point.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The beacon",
+   "giver": "the harbour watch",
+   "need": "The island's beacon is one fire of the Fire Chain. A dark beacon means sickness ashore.",
+   "steps": [
+    {
+     "do": "Climb to the beacon.",
+     "at": [
+      "skerries-3",
+      "z8m-7"
+     ]
+    },
+    {
+     "do": "Count the fires that answer, and the ones that do not.",
+     "at": [
+      "z8m-7"
+     ]
+    }
+   ],
+   "outcome": "Which islands are dark this year. Some have been dark for years.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "Grey in the lungs",
+   "giver": "Odd Brekke",
+   "need": "Flensers say some whales come ashore with grey in their lungs. Nobody has cut one open in front of a witness who wrote it down.",
+   "steps": [
+    {
+     "do": "Ask Odd what he has seen.",
+     "at": [
+      "z8m-4"
+     ],
+     "who": [
+      "Odd Brekke"
+     ]
+    }
+   ],
+   "outcome": "His account, which is literal. The company can be the witness who writes it down, if a whale comes ashore; whether one does is not set.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q5",
+   "part": "thaw",
+   "title": "Guarded at night",
+   "giver": "the boat-owners' crews",
+   "need": "The boats are drawn up and guarded at night.",
+   "steps": [
+    {
+     "do": "Stand a watch on the boats.",
+     "at": [
+      "z8m-3"
+     ]
+    }
+   ],
+   "outcome": "A night's keep, and a crew's word with its owner.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "Eyvar Holm",
+   "part": "thaw",
+   "at": [
+    "skerries-1"
+   ],
+   "how": "Passage to and from the Skerries, at a price; bonds bought with oil.",
+   "stock": [
+    {
+     "what": "Passage",
+     "price": "at a price; not set"
+    },
+    {
+     "what": "Lamp oil, counted in nights",
+     "price": "not set"
+    }
+   ]
+  },
+  {
+   "keeper": "Sigrun Ness",
+   "part": "thaw",
+   "at": [
+    "z8m-6"
+   ],
+   "how": "One wind-knot, to a company, once.",
+   "stock": [
+    {
+     "what": "A wind-knot: one breath of wind until untied",
+     "price": "not set; once"
+    }
+   ]
+  },
+  {
+   "keeper": "The try-works",
+   "part": "thaw",
+   "at": [
+    "skerries-2"
+   ],
+   "how": "What the island renders and cures.",
+   "stock": [
+    {
+     "what": "Whalebone",
+     "price": "not set"
+    },
+    {
+     "what": "Sealskin",
+     "price": "not set"
+    },
+    {
+     "what": "Salt cod",
+     "price": "not set"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Eyvar Holm"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Seven years for passage and keep. It is written, they signed, and I have kept my side. I will keep it for you too.",
+   "when": "at the harbour"
+  },
+  {
+   "who": [
+    "Eyvar Holm"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "A quittance is a quittance. Bring the sum and he walks to your boat.",
+   "when": "asked to free one"
+  },
+  {
+   "who": [
+    "Sigrun Ness"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "One. And you'll not get another by asking nicely, or by any other way of asking.",
+   "when": "at her door"
+  },
+  {
+   "who": [
+    "Odd Brekke"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "That one is from a place called Wick Hollow. That one never said. I ask again every winter.",
+   "when": "at the try-pots"
+  },
+  {
+   "who": [
+    "Odd Brekke"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "I would like a wife. I say so, so that nobody need wonder.",
+   "when": "unasked"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "Drawn up",
+   "part": "thaw",
+   "at": [
+    "z8m-2",
+    "z8m-3"
+   ],
+   "beats": [
+    "A boom across a harbour mouth.",
+    "Boats drawn up above the tide, and men sitting by them.",
+    "A lamp in every window, which nowhere else can afford."
+   ]
+  },
+  {
+   "title": "The try-pots",
+   "part": "thaw",
+   "at": [
+    "skerries-2"
+   ],
+   "beats": [
+    "Black smoke off the try-works.",
+    "A whale on the slip, and people from two countries working it.",
+    "A big mild man says a name, and its parish."
+   ]
+  },
+  {
+   "title": "The tally",
+   "part": "thaw",
+   "at": [
+    "skerries-1"
+   ],
+   "beats": [
+    "A whalebone stick, cut with bonds.",
+    "The boat-master reads one down to the last notch.",
+    "Then he reads what the keep has been."
+   ]
+  },
+  {
+   "title": "Hung to dry",
+   "part": "thaw",
+   "at": [
+    "z8m-6"
+   ],
+   "beats": [
+    "A door hung with knotted cords.",
+    "Each one tagged with a chip of bone.",
+    "An old woman takes one down, and does not hand it over yet."
+   ]
+  }
+ ],
+ "built_from": "z8m.src.json"
+}

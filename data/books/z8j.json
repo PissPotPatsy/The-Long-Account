@@ -1,0 +1,294 @@
+{
+ "zone": "z8j",
+ "name": "Z8j, Saltinge",
+ "status": "New work, not yet ruled on, except where a line is marked as the lore's or the atlas's. Written 2026-12-14 at the forty-second sitting. All thaw. A side landing of the Round: the atlas's hook is that salt is the fen's money: a cargo of it is a winter.",
+ "proposed_people": [],
+ "lore": [
+  "Tidal marshes and salt-pans, 90 miles east of Port Sable: the salt that cures the Shore's fish, raked by people who walk on stilts across the flats. About 1,000 people.",
+  "Flat grey marsh to the horizon, pans glittering, stilt-walkers moving across it like herons, a small town on the only gravel bank. At sunset the pans are like a field of mirrors.",
+  "The tide is the danger here. A watcher in the heron-hide counts the rakers out and counts them back, and sounds a horn for the tide. Ditch-monitors lie in the warm channels in summer.",
+  "Salt is the fen's money: a cargo of it is a winter."
+ ],
+ "after_the_seal": [
+  {
+   "what": "Nothing of the novel's winter reaches Saltinge.",
+   "from": "new"
+  }
+ ],
+ "people": [
+  {
+   "name": "Morwen Pascoe",
+   "who": "A salt-raker, about twenty-five. Shy, observant, unafraid of the flats. She crosses the flats by the one safe line at any tide.",
+   "at": [
+    "z8j-4",
+    "saltinge-2"
+   ],
+   "looks": "Long-legged on stilts and awkward off them, sun-bleached, a rake as wide as a door and a terrapin basket on her back.",
+   "wants": "a pan of her own"
+  }
+ ],
+ "road": [
+  {
+   "id": "T1",
+   "part": "thaw",
+   "title": "Like herons",
+   "at": [
+    "z8j-1",
+    "z8j-8",
+    "z8j-5"
+   ],
+   "what": "New placement. Flat grey marsh to the horizon, and stilt-walkers crossing it like herons to a small town on the only gravel bank."
+  },
+  {
+   "id": "T2",
+   "part": "thaw",
+   "title": "A cargo is a winter",
+   "at": [
+    "z8j-6",
+    "saltinge-4",
+    "saltinge-1"
+   ],
+   "what": "The atlas's hook: salt, cheap, drying on slats and then bagged. Salt is the fen's money."
+  },
+  {
+   "id": "T3",
+   "part": "thaw",
+   "title": "The one safe line",
+   "at": [
+    "z8j-4",
+    "z8j-2",
+    "saltinge-3"
+   ],
+   "what": "New placement. Morwen Pascoe takes the company across the flats by the one safe line, with the tide behind them.",
+   "who": [
+    "Morwen Pascoe"
+   ]
+  }
+ ],
+ "choices": [
+  {
+   "title": "A cargo of salt",
+   "part": "thaw",
+   "at": [
+    "saltinge-4"
+   ],
+   "sides": [
+    {
+     "choose": "Fill the hold with salt",
+     "lose": "Silver, and the room for anything else."
+    },
+    {
+     "choose": "Take what the company can carry",
+     "lose": "Most of a winter."
+    },
+    {
+     "choose": "Buy none",
+     "lose": "The fen's money, at the cheapest it will ever be."
+    }
+   ]
+  },
+  {
+   "title": "A pan of her own",
+   "part": "thaw",
+   "at": [
+    "z8j-4"
+   ],
+   "sides": [
+    {
+     "choose": "Stake Morwen to a pan",
+     "lose": "Silver from the company's own."
+    },
+    {
+     "choose": "Hire her for the crossing and no more",
+     "lose": "Nothing but the fee."
+    }
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "Q1",
+   "part": "thaw",
+   "title": "Counted out, counted back",
+   "giver": "the watcher in the heron-hide",
+   "need": "A watcher counts the rakers out and counts them back, with a horn for the tide.",
+   "steps": [
+    {
+     "do": "Climb to the heron-hide.",
+     "at": [
+      "saltinge-5",
+      "z8j-7"
+     ]
+    },
+    {
+     "do": "Keep the count for one tide.",
+     "at": [
+      "z8j-7"
+     ]
+    }
+   ],
+   "outcome": "A tide with nobody short. The count is the whole of the job.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q2",
+   "part": "thaw",
+   "title": "On stilts",
+   "giver": "Morwen Pascoe",
+   "need": "Stilt-walkers rake the pans and farm the pan-terrapin.",
+   "steps": [
+    {
+     "do": "Learn the stilts on the gravel bank.",
+     "at": [
+      "saltinge-1"
+     ]
+    },
+    {
+     "do": "Rake a pan with her.",
+     "at": [
+      "saltinge-2"
+     ],
+     "who": [
+      "Morwen Pascoe"
+     ]
+    }
+   ],
+   "outcome": "Stilts, and salt in wet heaps.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q3",
+   "part": "thaw",
+   "title": "The warm channels",
+   "giver": "the rakers",
+   "need": "Ditch-monitors lie in the warm tide channels in summer. They are slow until the sun warms them.",
+   "steps": [
+    {
+     "do": "Cross a channel early.",
+     "at": [
+      "z8j-3",
+      "saltinge-3"
+     ]
+    }
+   ],
+   "outcome": "A way across that the rakers use before the sun is on the water.",
+   "reward": "not set"
+  },
+  {
+   "id": "Q4",
+   "part": "thaw",
+   "title": "The coast road",
+   "giver": "nobody: the road",
+   "need": "The coast road runs on to Marlstow.",
+   "steps": [
+    {
+     "do": "Take the road.",
+     "at": [
+      "z8j-9"
+     ]
+    }
+   ],
+   "outcome": "The way to Marlstow by land.",
+   "reward": "not set"
+  }
+ ],
+ "shops": [
+  {
+   "keeper": "The salt-sheds",
+   "part": "thaw",
+   "at": [
+    "saltinge-4"
+   ],
+   "how": "Salt, cheap, by the bag, for silver.",
+   "stock": [
+    {
+     "what": "Salt, bagged",
+     "price": "cheap; not set"
+    }
+   ]
+  },
+  {
+   "keeper": "The gravel bank",
+   "part": "thaw",
+   "at": [
+    "saltinge-1"
+   ],
+   "how": "Stilts.",
+   "stock": [
+    {
+     "what": "A pair of stilts",
+     "price": "not set"
+    }
+   ]
+  }
+ ],
+ "lines": [
+  {
+   "who": [
+    "Morwen Pascoe"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "Step where I step. Not near it. On it.",
+   "when": "on the flats"
+  },
+  {
+   "who": [
+    "Morwen Pascoe"
+   ],
+   "part": "thaw",
+   "source": "new",
+   "say": "I can walk all of it. I don't own a yard.",
+   "when": "of the pans"
+  }
+ ],
+ "cutscenes": [
+  {
+   "title": "The flats",
+   "part": "thaw",
+   "at": [
+    "z8j-8"
+   ],
+   "beats": [
+    "Flat grey marsh to the horizon.",
+    "Pans glittering.",
+    "Stilt-walkers, far out, moving like herons."
+   ]
+  },
+  {
+   "title": "A field of mirrors",
+   "part": "thaw",
+   "at": [
+    "z8j-4"
+   ],
+   "beats": [
+    "Sunset.",
+    "Every pan holding the sky."
+   ]
+  },
+  {
+   "title": "The horn",
+   "part": "thaw",
+   "at": [
+    "z8j-7"
+   ],
+   "beats": [
+    "A watcher in a hide of driftwood.",
+    "A count on a tally-stick.",
+    "The horn, for the tide."
+   ]
+  },
+  {
+   "title": "The line",
+   "part": "thaw",
+   "at": [
+    "saltinge-3"
+   ],
+   "beats": [
+    "A raker on stilts walks straight out across the channels.",
+    "The water closes behind the last of the company."
+   ]
+  }
+ ],
+ "built_from": "z8j.src.json"
+}
