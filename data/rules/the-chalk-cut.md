@@ -43,7 +43,7 @@
 ## The dog
 
 - **From.** lore/held-the-gate.md: the two notes are a clue only; the whistler stays unanswered; the yellow dog stays a dog.
-- **Rule.** When the two come back within 10 m of Merrick a yellow Greymaw with one white foot comes to his hand; two notes sound from past the kiln, nobody seen, and it goes. Its shade of yellow, which foot is white, when it comes and that the dog called off is the yellow one are new. The last is a question for the owner.
+- **Rule.** When the two come back within 10 m of Merrick a yellow Greymaw with one white foot comes to his hand; two notes sound from past the kiln, nobody seen, and it goes. That the dog called off is the yellow one is the owner's ruling (O40). Its shade of yellow, which foot is white and when it comes are new.
 - **Drawn.** game/js/art.js: the Greymaw sheet in a dun yellow (DOGR_YELLOW) with the near forefoot white, kind 'greymaw-yellow'.
 
 ## The save

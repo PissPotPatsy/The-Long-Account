@@ -1,0 +1,18 @@
+{
+  "page": "the-rulings-applied.md",
+  "sitting": 87,
+  "from": ["lore/CANON.md O40", "lore/CANON.md O41"],
+  "applied": [
+    { "what": "W10's dog", "ruling": "O40: the dog the two notes call off is the yellow one", "where": "data/rules/the-chalk-cut.json" },
+    { "what": "the Halwen mark", "ruling": "O41: an open hand, palm out, holding three ears of grain upright", "where": "game/js/region.js halwenMark; the Halwen Stones' panels; the emblem over Halwen's inner doorway, fingers chipped", "new": ["proportions", "the stalks between the fingers", "the palm's creases", "panel and emblem sizes"] },
+    { "what": "the Mile's due", "ruling": "O41: carriers leave a heel of bread in the recess by the south mouth", "where": "game/js/region.js (the gallery); The detour", "new": ["four old heels and crumbs", "the carrier leaving a fresh heel in the scene"] },
+    { "what": "the third and fifth piers", "ruling": "O41: 12 and 22 m in from the south mouth", "where": "tools/gen_region.js MOVES; z2-14 at 12 m, z2-13 at 22 m" },
+    { "what": "the Kin at the lodge", "ruling": "O41: Sere is the one not there", "where": "game/js/region.js standPeople: the lodge's line stands after W14, five of the six", "new": ["the move falls after W14"] },
+    { "what": "Halwen's records tower", "ruling": "O41: narrow, as the atlas says", "where": "game/js/region.js", "new": ["5.2 m across", "the newel"] },
+    { "what": "Coldbarrow's south road", "ruling": "O41: z1-31 at the town's open south side", "where": "tools/gen_region.js LAND_MOVES", "new": ["the end of the town's road nearest room 1"] },
+    { "what": "the Listeners' Cairn", "ruling": "O41: beside the way that crosses its ground", "where": "game/js/region.js buildZ1Ruled", "new": ["2.6 m off the way's edge", "the stones' count and size"] },
+    { "what": "the Charter Stones", "ruling": "O41: nine posts north and south about 200 m apart, over a mile", "where": "game/js/region.js buildZ1Ruled", "new": ["the fourth set by the Heirs at z1-67", "the posts' size", "the cuts' look"] },
+    { "what": "the Tower That Never Rang", "ruling": "O41: 1 m a square", "where": "game/js/region.js buildZ1Ruled", "new": ["the turn", "wall thickness", "the arch", "the stair's run", "the bell's size", "the lime pit's and the heap's places"] }
+  ],
+  "not_yet": ["the Bent Span (W23)", "Brackenreach and Low Harrow laid as lands", "the gravenback drawn and set", "road travel that keeps walking"]
+}
