@@ -1,0 +1,31 @@
+# num ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+1 ~ where the warm ground ends at the ice wall ~ wind off the ice ~ cold ~ the threshold: the Cold Edge, from the Scald; the Hoar begins here ~ ~ ~
+2 ~ cairns in a line, an antler on each, each carved differently ~ wind ~ cold ~ the cairns: skins and seal-oil lamps, traded for salt; see the sheet "The Cold Edge" ~ a Hoarfolk carved antler, which the ice-walkers will want back@10@on a cairn ~ ~
+3 ~ open ice north of the Edge ~ wind ~ cold ~ none: the counter is fire, and never going out alone ~ a bear, waiting as they wait at seal holes@15@watch the ice before walking ~ ~ hoar-bears@always
+4 ~ a frozen lake with a line of marks across it ~ wind ~ cold ~ the line: ice-walkers come south this way ~ the line of marks@10@look across the ice ~ ~
+5 ~ a sign set up on the ice ~ wind ~ cold ~ the sign: what is known of the Hoarfolk comes through the ice-walkers' signs ~ ~ ~
+6 ~ hide tents set round the bones of herds ~ voices: no word a southerner knows ~ hide, smoke ~ the camp: skins, traded for salt; see the sheet "The Hoar and the Bald Hills rings" ~ ~ the Hoarfolk, who share no words with anyone south of the Scald@the camp@not written ~
+7 ~ the bones of a herd lying in a ring ~ wind ~ cold ~ none: the Hoarfolk do not bury their herds ~ ~ ~
+8 ~ a bald hilltop, green with moss in midwinter ~ wind ~ wet moss ~ the hilltop: warm ground; see the sheet "The Hoar and the Bald Hills rings" ~ ~ ~
+9 ~ the largest ring, with a flat stone at its centre that is never frosted ~ wind ~ cold ~ the flat stone; see the sheet "The Hoar and the Bald Hills rings" ~ seal fat, left on the stone in the dark of the year@10@look; the Hoarfolk will not say why ~ ~
+10 ~ lesser rings of stones on the same warm hilltop ~ wind ~ wet moss ~ the rings ~ ~ ~
+11 ~ where the hills go down to the north ~ wind ~ cold ~ the threshold: the sea ice lies beyond, and is not drawn ~ ~ ~
+12 ~ the bones of a few reindeer lying where they fell, untouched ~ wind ~ cold ~ none: the Hoarfolk do not bury their herds ~ ~ ~
+13 ~ a small cairn with an antler set in it ~ wind ~ cold ~ the cairn ~ the antler, carved along its length@10@look ~ ~
+14 ~ three stones in a line and a fourth to one side ~ wind ~ cold ~ the sign: this way, by the ice-walkers' reckoning ~ which way the sign points@12@read it as the ice-walkers do ~ ~
+15 ~ a dozen arched frames of great bones standing on a shingle bank in the far north-east, with the sea ice beginning beyond them ~ wind ~ cold ~ the frames: it has its own sheet ~ ~ ~
+16 ~ a lake of grey ice a mile across, with nothing on it ~ wind ~ cold ~ none ~ ~ ~
+17 ~ a fisher frozen sitting at a hole in the lake ice ~ wind ~ cold ~ none ~ the line, still wound on one hand@10@look ~ ~
+18 ~ a valley in the eastern tundra so full of bones that from the rim it looks like unmelted snow ~ wind ~ cold ~ the valley: it has its own sheet ~ ~ ~
+19 ~ a bone-shod sledge, left where its runner split ~ wind ~ cold ~ none ~ ~ ~
+20 ~ prints as wide as a platter along a lake shore ~ wind ~ cold ~ none ~ that the prints are a day old@12@look at their edges ~ ~ a hoar-bear@always
+21 ~ nine boulder rings on a low rise in the south-west, far heavier than a tent needs and plainly very old ~ wind ~ cold ~ the rings: it has its own sheet ~ ~ ~
+22 ~ a ring of weight-stones where one tent stood ~ wind ~ cold ~ the ring ~ the hearth, still black@10@look ~ ~
+23 ~ a line of loaded sledges standing in the open with their traces laid out ready, and nothing in the traces ~ wind ~ cold ~ the train: it has its own sheet ~ ~ ~
+24 ~ low bare hills to the west with no snow on them ~ wind ~ cold ~ the view: the Bald Hills ~ ~ ~
+25 ~ one boulder in a white plain with no snow on it and a ring of moss round its base ~ wind ~ cold ~ the stone: it has its own sheet ~ ~ ~
+26 ~ a boulder's lee ~ wind ~ cold ~ the cache ~ a seal-oil lamp@12@under the boulder's lee; a bag of dried fish@12@under the boulder's lee; a bone needle-case@12@under the boulder's lee ~ ~
+27 ~ a turf hut with an upturned sledge for a roof, a day inside the ice, with a pole and a rag beside it ~ wind ~ cold ~ the hut: it has its own sheet ~ ~ ~
+28 ~ cairns no higher than a knee, set on the lake ice itself ~ wind ~ cold ~ the cairns: they mark where the ice bears ~ ~ ~ the ice@always
+29 ~ a frozen lake north of the ice-walkers' line, with low curved walls of stone on its shore and a few dark dots on the ice ~ wind ~ cold ~ the lake: it has its own sheet ~ ~ the Net-Mother, who heads the family at the Fishing Lake, about fifty@the Fishing Lake@in the season ~
+30 ~ a bone-camp; sledges being loaded ~ wind ~ hide ~ none: they will leave a company alone that leaves them alone ~ that the hoar-bear follows a loaded sledge@12@watch the ice behind them ~ the Sledge-men, about eight men and two sledges@a bone-camp@the dark of the year ~ the Sledge-men, if crossed@not written; a hoar-bear, following a loaded sledge@always

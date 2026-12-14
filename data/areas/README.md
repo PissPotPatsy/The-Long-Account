@@ -115,19 +115,28 @@ then a hard line, and living forest: clearings, palisaded steadings, carved name
 at the far side, posts and grass. Silence in the dead wood, wind in leaves beyond it. Dry wood; pitch and charcoal
 smoke; leaf-mould.
 
+**Z14, the Hoar and the Bald Hills.** Ice and tundra with no road in it: frozen lakes, lines of small cairns, hide
+tents round the bones of herds, and low bare hills where no snow lies. Wind. Cold; hide and smoke at a camp.
+
+**Z10, the Hanging Tarns.** Seven pools stepping up a valley, a lip of rock between each, roofs under glass in the
+lowest. Water over the lips; wind. Cold stone; smoked fish at the hermit's hut.
+
+**Z11, the Kettle.** Snow ending in a line you can stand astride; green humps of fallen huts; a stone bowl of
+steaming water; bare cracked ground that shimmers. Water, and otherwise nothing. Steam and warm ground.
+
 ## Done, and not done
 
 | Zone | Places on the zone sheet | Rooms of its own plans |
 |---|---|---|
-| Z3 | 67 of 67 | 94 of 94, in 13 plans: `z3-rooms.json` (20 of them are the same place as one on the zone sheet and point to it). Low Harrow's and the Burning Bank's rooms lie beyond the zone's edge and are done here with their plans |
-| Z4 | 79 of 79 | 83 of 83, in 18 plans: `z4-rooms.json` (11 point to the zone sheet). The Corpseway's and Low Harrow's rooms are in `z3-rooms.json` with their plans. The Lower Ossuary of Saint Orra's Steps is kept shut: its sheet says only what the plan says |
-| Z4b | 57 of 57 | 59 of 59, in 16 plans: `z4b-rooms.json` (15 point to the zone sheet) |
+| Z3 | 67 of 67 | 103 of 103, in 16 plans (three small sites added at the twenty-fourth sitting): `z3-rooms.json` (20 of them are the same place as one on the zone sheet and point to it). Low Harrow's and the Burning Bank's rooms lie beyond the zone's edge and are done here with their plans |
+| Z4 | 79 of 79 | 94 of 94, in 20 plans (the lost towns' index sheet and the Nailhouse added at the twenty-fourth sitting): `z4-rooms.json` (11 point to the zone sheet). The Corpseway's and Low Harrow's rooms are in `z3-rooms.json` with their plans. The Lower Ossuary of Saint Orra's Steps is kept shut: its sheet says only what the plan says |
+| Z4b | 57 of 57 | 60 of 60, in 17 plans (the basin's index sheet added at the twenty-fourth sitting): `z4b-rooms.json` (15 point to the zone sheet) |
 | Z2 | 80 of 80 | 133 of 133, in 27 plans: `z2-rooms.json` (21 point to the zone sheet). Halwen House's room nobody claims is kept shut |
 | Z1 | 67 of 67 | 58 of 58, in 16 plans: `z1-rooms.json` (23 point to the zone sheet). Kell Tor's inside is kept shut |
 | Z7 | 81 of 81 | 132 of 132, in 25 plans: `z7-rooms.json` (11 point to the zone sheet). `vault-edge` has no sheets, by rule; the walled galleries and Kell Tor's inside are kept shut |
 | Z5 | 48 of 48 | 66 of 66, in 14 plans: `z5-rooms.json` (4 point to the zone sheet). The Salt Trace's fen stretch is here, because Z5's sheet points to it |
 | Z6 | 50 of 50 | 44 of 44, in 10 plans: `z6-rooms.json` (12 point to the zone sheet). The typical grange-hold plan is here, because Z6's sheet points to it |
-| Z8a | 43 of 43 | 40 of 40, in 10 plans: `z8a-rooms.json` (9 point to the zone sheet). The Bloom Quarter is not entered |
+| Z8a | 43 of 43 | 43 of 43, in 11 plans (the Slate Sea added at the twenty-fourth sitting): `z8a-rooms.json` (9 point to the zone sheet). The Bloom Quarter is not entered |
 | Z8b | 33 of 33 | 34 of 34, in 10 plans: `z8b-rooms.json` (4 point to the zone sheet). The treasury vaults are not seen |
 | Z8c | 37 of 37 | 31 of 31, in 10 plans: `z8c-rooms.json` (3 point to the zone sheet). The oldest temple's walled passage is not opened |
 | Z8d | 32 of 32 | 34 of 34, in 10 plans: `z8d-rooms.json` (4 point to the zone sheet). No creature is placed below ground; the Wall's sheet adds no event |
@@ -142,5 +151,11 @@ smoke; leaf-mould.
 | Z8m A Skerry and its try-works | 7 of 7 | 5 of 5, in 1 plan, `skerries`, shared with Z8n (2 point to the zone sheet) |
 | Z8n The Sunk Stair | 5 of 5 | its two rooms are in `z8m-rooms.json`; where the ledges go is not written |
 | Z9 | 36 of 36 | 27 of 27, in 7 plans: `z9-rooms.json` (7 point to the zone sheet). What the coves do not show stays unshown |
-| Z12 | 39 of 39 | 25 of 25, in 8 plans: `z12-rooms.json` (4 point to the zone sheet) |
+| Z12 | 39 of 39 | 26 of 26, in 9 plans (the Long Marrow's index sheet added at the twenty-fourth sitting): `z12-rooms.json` (4 point to the zone sheet) |
 | Z13 | 34 of 34 | 27 of 27, in 8 plans: `z13-rooms.json` (4 point to the zone sheet). The Grass is not drawn; what is left on the Trade Stone's far side is not drawn |
+| Z14 | 30 of 30 | 21 of 21, in 7 plans: `z14-rooms.json`. `cold-edge` and `bald-hills` have their sheets in `z7-rooms.json`. The sea ice is not drawn |
+| Z10 | 7 of 7 | 6 of 6, in 1 plan (4 point to the zone sheet) |
+| Z11 | 6 of 6 | 5 of 5, in 1 plan (all point to the zone sheet) |
+
+**All 28 zones are done: 910 zone places and 989 rooms in 228 plans.** The one plan without sheets is `vault-edge`,
+by rule. 910 + 989 + its 2 entries = the 1,901 key entries of the floor plans page.

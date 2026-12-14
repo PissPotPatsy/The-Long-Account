@@ -1,0 +1,8 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# An empty sound or smell means "as the zone".
+hanging-tarns 1 = z10-2
+hanging-tarns 2 = z10-5
+hanging-tarns 3 ~ a grassed bank with a gap torn through its middle and timbers sticking out of it, at the foot of the lowest tarn ~ ~ ~ the dam: broken ~ sluice timbers@10@look; an iron gate-screw, bent@10@look ~ ~
+hanging-tarns 4 = z10-4
+hanging-tarns 5 ~ a hump of stones with a smoke-hole, and fish-racks beside it ~ ~ smoked fish ~ the hut: a bed of skins, a fire, a line of fish drying over it; the smoke-house: a stone box an arm deep, sealed with turf ~ smoked char@10@by his leave; ice chisels@10@look; that he lost a brother in the camp before he was born, and has never gone down to read the name on the wall@15@talk with him ~ Ulric Tibb, hermit fisher, who cuts holes in the ice for char@the hut@not written ~
+hanging-tarns 6 = z10-7

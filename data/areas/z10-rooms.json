@@ -1,0 +1,208 @@
+{
+ "zone": "z10",
+ "plans": [
+  {
+   "id": "hanging-tarns",
+   "name": "The Hanging Tarns",
+   "rooms": 6
+  }
+ ],
+ "sheets": [
+  {
+   "id": "hanging-tarns-1",
+   "zone": "z10",
+   "name": "The valley mouth",
+   "light": "a gap between two crags with a dry-stone wall across half of it",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "the valley mouth",
+    "see the sheet \"The Hanging Tarns\""
+   ],
+   "finds": [
+    {
+     "what": "the prospectors' names, cut on the wall's inner face",
+     "dc": 10,
+     "how": "read the inner face"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "hanging-tarns",
+   "planName": "The Hanging Tarns",
+   "room": "1",
+   "same_as": "z10-2"
+  },
+  {
+   "id": "hanging-tarns-2",
+   "zone": "z10",
+   "name": "The seven tarns",
+   "light": "seven pools stepping up the valley, a lip of rock between each",
+   "sound": "water over the lips",
+   "smell": "cold",
+   "use": [
+    "the spill-lips: a stair you can climb in frost",
+    "see the sheet \"The Hanging Tarns\""
+   ],
+   "finds": [
+    {
+     "what": "char, under the ice",
+     "dc": 12,
+     "how": "cut a hole"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the ice",
+     "when": "always"
+    }
+   ],
+   "plan": "hanging-tarns",
+   "planName": "The Hanging Tarns",
+   "room": "2",
+   "same_as": "z10-5"
+  },
+  {
+   "id": "hanging-tarns-3",
+   "plan": "hanging-tarns",
+   "planName": "The Hanging Tarns",
+   "room": "3",
+   "name": "The broken dam",
+   "zone": "z10",
+   "light": "a grassed bank with a gap torn through its middle and timbers sticking out of it, at the foot of the lowest tarn",
+   "sound": "as the zone",
+   "smell": "as the zone",
+   "use": [
+    "the dam: broken"
+   ],
+   "finds": [
+    {
+     "what": "sluice timbers",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "an iron gate-screw, bent",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "hanging-tarns-4",
+   "zone": "z10",
+   "name": "The drowned camp",
+   "light": "roofs under glass: the camp, under the lowest ice",
+   "sound": "none",
+   "smell": "cold",
+   "use": [
+    "none: it is reached by a hole cut and a cold dive",
+    "see the sheet \"The Hanging Tarns\""
+   ],
+   "finds": [
+    {
+     "what": "an assay kit",
+     "dc": 15,
+     "how": "under the ice, by a hole cut and a cold dive"
+    },
+    {
+     "what": "slag-iron picks",
+     "dc": 15,
+     "how": "under the ice"
+    },
+    {
+     "what": "a strongbox of ore samples and a ledger",
+     "dc": 15,
+     "how": "under the ice"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "harrow eels, in the low water",
+     "when": "always"
+    },
+    {
+     "what": "the ice",
+     "when": "always"
+    }
+   ],
+   "plan": "hanging-tarns",
+   "planName": "The Hanging Tarns",
+   "room": "4",
+   "same_as": "z10-4"
+  },
+  {
+   "id": "hanging-tarns-5",
+   "plan": "hanging-tarns",
+   "planName": "The Hanging Tarns",
+   "room": "5",
+   "name": "The hermit’s hut",
+   "zone": "z10",
+   "light": "a hump of stones with a smoke-hole, and fish-racks beside it",
+   "sound": "as the zone",
+   "smell": "smoked fish",
+   "use": [
+    "the hut: a bed of skins, a fire, a line of fish drying over it",
+    "the smoke-house: a stone box an arm deep, sealed with turf"
+   ],
+   "finds": [
+    {
+     "what": "smoked char",
+     "dc": 10,
+     "how": "by his leave"
+    },
+    {
+     "what": "ice chisels",
+     "dc": 10,
+     "how": "look"
+    },
+    {
+     "what": "that he lost a brother in the camp before he was born, and has never gone down to read the name on the wall",
+     "dc": 15,
+     "how": "talk with him"
+    }
+   ],
+   "who": [
+    {
+     "who": "Ulric Tibb, hermit fisher, who cuts holes in the ice for char",
+     "where": "the hut",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "hanging-tarns-6",
+   "zone": "z10",
+   "name": "The crags",
+   "light": "broken crags above the head of the valley",
+   "sound": "wind",
+   "smell": "cold stone",
+   "use": [
+    "none: keep still"
+   ],
+   "finds": [
+    {
+     "what": "split boulders",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a blind quarry-troll",
+     "when": "summer"
+    }
+   ],
+   "plan": "hanging-tarns",
+   "planName": "The Hanging Tarns",
+   "room": "6",
+   "same_as": "z10-7"
+  }
+ ]
+}

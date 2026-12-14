@@ -1,6 +1,6 @@
 # Area sheets: the rooms of Port Sable and the Sable Shore's own plans
 
-Built from `z8a-rooms.src.txt` by `tools/gen_areas.js z8a rooms`. 40 rooms in 10 plans. New work, not yet ruled on.
+Built from `z8a-rooms.src.txt` by `tools/gen_areas.js z8a rooms`. 43 rooms in 11 plans. New work, not yet ruled on.
 
 ## Port Sable
 
@@ -369,3 +369,31 @@ The same place as `z8a-17` on the zone sheet.
 - **Smell:** as the zone
 - **Can be used:** the patches: limed graves
 - **Can be found:** hand-signs scratched on pebbles, which the Greys turn face down when a quay patrol passes (DC 12: turn the pebbles)
+
+## The Slate Sea
+
+### 1. The Narrows of Sable
+
+- **Light:** the coast pinching in toward Port Sable, with three rocks offshore
+- **Sound:** the sea
+- **Smell:** salt
+- **Can be used:** the Narrows of Sable: every ship passes within sight of the chain
+- **Can be found:** the chain (DC 10: look to the harbour mouth)
+
+### 2. The Ice Line
+
+- **Light:** the edge of the winter pack: plates and floes
+- **Sound:** ice working
+- **Smell:** cold
+- **Can be used:** the Ice Line: drawn on new charts in pencil, because it moves
+- **Can be found:** where the line lies this season (DC 15: ask a pilot, or go and see)
+- **What hunts:** the ice (winter)
+
+### 3. The Royal Roads
+
+- **Light:** old slag-iron buoys in open water
+- **Sound:** the buoys, ringing faintly in a swell
+- **Smell:** salt
+- **Can be used:** the Royal Roads: an open-sea anchorage marked by the buoys
+- **Who:** the Unpaid, who meet here, the Royal Roads (not written)
+- **What hunts:** the Unpaid (not written); the Follower, which trails any hull with dying aboard (always)

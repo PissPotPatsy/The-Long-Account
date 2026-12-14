@@ -41,3 +41,7 @@ site-z8a-39 3 ~ one pillar, with a third mark added on its north face, much newe
 site-z8a-41 1 ~ a ditch along the camp's seaward side, dug by the city's order ~ ~ ~ the ditch ~ lime, a hand deep, the length of the ditch@10@look ~ ~
 site-z8a-41 2 ~ level platforms the size of a hut, row above row ~ ~ ~ the steps ~ hearth stones@10@look; northern things: a stove-leg, a bell-clapper, a boot-last@12@search the platforms ~ ~
 site-z8a-41 3 ~ squares where the grass is dead in clean-edged shapes ~ ~ ~ the patches: limed graves ~ hand-signs scratched on pebbles, which the Greys turn face down when a quay patrol passes@12@turn the pebbles ~ ~
+# One plan added at the twenty-fourth sitting: the Slate Sea, the water between the ports.
+slate-sea 1 ~ the coast pinching in toward Port Sable, with three rocks offshore ~ the sea ~ salt ~ the Narrows of Sable: every ship passes within sight of the chain ~ the chain@10@look to the harbour mouth ~ ~
+slate-sea 2 ~ the edge of the winter pack: plates and floes ~ ice working ~ cold ~ the Ice Line: drawn on new charts in pencil, because it moves ~ where the line lies this season@15@ask a pilot, or go and see ~ ~ the ice@winter
+slate-sea 3 ~ old slag-iron buoys in open water ~ the buoys, ringing faintly in a swell ~ salt ~ the Royal Roads: an open-sea anchorage marked by the buoys ~ ~ the Unpaid, who meet here@the Royal Roads@not written ~ the Unpaid@not written; the Follower, which trails any hull with dying aboard@always

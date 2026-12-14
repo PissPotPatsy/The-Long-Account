@@ -93,7 +93,11 @@ story where the game needs it; make a new public repo for the game, separate fro
   **Z9: 36 of 36 places and 27 of 27 rooms in 7 plans.**
   **Z12: 39 of 39 places and 25 of 25 rooms in 8 plans.**
   **Z13: 34 of 34 places and 27 of 27 rooms in 8 plans.**
-  In all: 867 zone places and 932 rooms of 25 zones; 3 zones to go (Z14, Z10, Z11: 43 places).
+  **Z14, Z10 and Z11: 43 of 43 places and 32 of 32 rooms in 9 plans.** Eight plans
+  missed earlier were added at the same sitting (25 rooms: three Z3 sites, the lost towns' index, the Nailhouse, the
+  King's Measures' index, the Long Marrow's index, the Slate Sea).
+  **A2 is complete: 910 of 910 zone places and 989 rooms in 228 of 229 plans** (the 229th is `vault-edge`, which has
+  no sheets by rule). 910 + 989 + its 2 entries = the page's 1,901 key entries.
 - Five pictures of the look.
 
 ## The work, in order
@@ -105,7 +109,7 @@ story where the game needs it; make a new public repo for the game, separate fro
   (doors, levers, bells, hearths, thresholds); what can be found and how hard it is to find; who stands where at
   each time of day; what hunts and when. One zone per batch, in the order of the road below. Each zone is two
   batches: the places on its zone sheet, then the numbered rooms of its own plans (`data/areas/<zone>-rooms`).
-  The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2, Z1, Z7, Z5, Z6 and Z8a to Z8d done (zone sheets and rooms). The whole Round (Z8a to Z8n), Z9, Z12 and Z13 are done. Z14 next.**
+  The format is in `data/areas/README.md`. **Z3, Z4, Z4b, Z2, Z1, Z7, Z5, Z6 and Z8a to Z8d done (zone sheets and rooms). **A2 is complete (2026-12-13): all 28 zones, zone sheets and rooms.**
 
 **B. An area book for each of the 28 zones**: its lore in one page; its characters; its part of the main road; side
 quests (at least one for each named place); shops with stock and prices; every person's lines; cutscenes as numbered
@@ -183,3 +187,4 @@ headless for sprite baking. G3 the Forge loop for creature models, one at a time
 - 2026-12-13, twenty-third sitting: A2 for Z9 done (36 places, 27 rooms in 7 plans). The Oil-men stand at Z9's coves, not on the Skerry sheet. Next: Z12.
 - 2026-12-13, twenty-third sitting, continued: A2 for Z12 done (39 places, 25 rooms in 8 plans). Next: Z13.
 - 2026-12-13, twenty-third sitting, continued: A2 for Z13 done (34 places, 27 rooms in 8 plans). Next: Z14.
+- 2026-12-13, twenty-fourth sitting: A2 for Z14, Z10 and Z11 done, and eight plans missed earlier given their sheets. **A2 is complete: 910 zone places, 989 rooms.** Next: batch B, the area books, starting with reading `claude/novel-plan.md` and the four unread story docs, then the Z3 book.

@@ -1,0 +1,24 @@
+# plan room ~ light ~ sound ~ smell ~ use ~ finds (what@DC@how) ~ who (who@where@when) ~ hunts (what@when)
+# An empty sound or smell means "as the zone".
+# The plans "cold-edge" and "bald-hills" have their sheets in z7-rooms.
+site-z14-15 1 ~ a shingle bank with sledges drawn up on it ~ ~ ~ the beach ridge ~ harpoon shafts, lashed in bundles@10@look ~ ~
+site-z14-15 2 ~ twelve frames of whale rib, each over a stone ring ~ ~ ~ the frames ~ blubber lamps of soapstone@10@look; a drying rack@10@look ~ ~
+site-z14-15 3 ~ the frame nearest the ice, hung with seal skulls, all facing out ~ ~ ~ the seaward frame ~ that one skull is not a seal's: it is a hoar-bear's, and it faces inland@12@look along the skulls ~ ~
+site-z14-18 1 ~ a low rim with a line of carved antlers set along it ~ ~ ~ the rim ~ one antler for each family that lost its herd here@10@count them ~ ~
+site-z14-18 2 ~ thousands of animals, lying as they lay down ~ ~ ~ none ~ harness bells of bone on some of the skulls@12@look among the skulls ~ ~
+site-z14-18 3 ~ a lane a stride wide, kept open through the bones, end to end ~ ~ ~ the lane: it runs north to south ~ that it is the line the ice-walkers took when they left@15@follow it to both ends ~ ~
+site-z14-21 1 ~ a dry gravel rise, the only one for a mile ~ ~ ~ the rise ~ a hearth of blackened stones, old@10@look ~ ~
+site-z14-21 2 ~ boulders set edge to edge, frost-heaved ~ ~ ~ the nine rings ~ that frost lies inside these rings as it does outside@10@look ~ ~
+site-z14-21 3 ~ the last ring: smaller stones, closer set, with a flat stone at its centre ~ ~ ~ the ninth ring: a copy of the great ring, built long ago ~ that its flat stone frosts like any other@10@look ~ ~
+site-z14-23 1 ~ a long sledge with a carved prow-post ~ ~ ~ the lead sledge ~ tent poles and a rolled cover@10@look ~ ~
+site-z14-23 2 ~ eight more sledges, each lashed down under hide ~ ~ ~ the train ~ bedding and cooking stones@10@under the hides; children's sledges, nested inside the large ones@10@under the hides ~ ~
+site-z14-23 3 ~ nine sets of harness laid out on the snow as if for hitching ~ ~ ~ the traces ~ that they are laid for reindeer@10@look at the harness; whoever set them out knew there were none, and did it anyway ~ ~
+site-z14-25 1 ~ a hand-wide band of green round the stone's foot ~ ~ ~ the moss ring ~ that nothing is left here: no fat, no antler@10@look ~ ~
+site-z14-25 2 ~ a rough boulder, unworked, dry on a day when everything else is rimed ~ ~ ~ the stone ~ that it is not warm to the hand: it is only never frosted@10@touch it ~ ~
+site-z14-25 3 ~ the north face, the same as the others ~ ~ ~ none ~ that there is no mark on it, cut or painted@12@look it over; why the frost keeps off is not said ~ ~
+site-z14-27 1 ~ a pole with a rag, and a Citadel prospectors' cairn at its foot ~ ~ ~ the pole; the cairn ~ a cache: lamp oil, gone thick@12@under the cairn ~ ~
+site-z14-27 2 ~ one room, a turf bench, a stove made from a slag-iron kettle ~ ~ ~ the bench; the stove ~ assay bags, empty@10@look; a calendar cut on the door post@10@look ~ ~
+site-z14-27 3 ~ the door post: a calendar for a whole winter, a notch a day ~ ~ ~ the door post ~ small drawings beside the notches: the hills, a ring, a figure standing in it@12@look closely; whoever wintered here walked to the great ring and drew what was seen there, and the drawing explains nothing ~ ~
+site-z14-29 1 ~ five crescent walls of stone, knee high, each with a hide seat ~ ~ ~ the windbreaks ~ lines of sinew and bone hooks@10@look ~ the Net-Mother, who heads the family, about fifty@the Fishing Lake@in the season; a Hoarfolk family, unnamed@the windbreaks@in the season ~
+site-z14-29 2 ~ a row of holes a hand wide, each with its ice-chisel standing in it ~ ~ ~ the holes ~ char, under the ice@12@fish a hole ~ ~ the ice@always
+site-z14-29 3 ~ a drying rack of whale ribs, hung with split fish ~ ~ fish ~ the rack ~ that one fish in every ten is hung apart, on the north end: it is not for people@12@count along the rack ~ ~

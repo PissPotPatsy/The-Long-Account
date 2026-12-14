@@ -1,0 +1,145 @@
+{
+ "zone": "z11",
+ "plans": [
+  {
+   "id": "the-kettle",
+   "name": "The Kettle",
+   "rooms": 5
+  }
+ ],
+ "sheets": [
+  {
+   "id": "the-kettle-1",
+   "zone": "z11",
+   "name": "The snow line",
+   "light": "snow ending in a line you can stand astride",
+   "sound": "none",
+   "smell": "warm ground",
+   "use": [
+    "the snow line",
+    "see the sheet \"The Kettle\""
+   ],
+   "finds": [
+    {
+     "what": "that tracks stop here: whatever made them walked on warm",
+     "dc": 12,
+     "how": "follow the tracks to the line"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "the-kettle",
+   "planName": "The Kettle",
+   "room": "1",
+   "same_as": "z11-2"
+  },
+  {
+   "id": "the-kettle-2",
+   "zone": "z11",
+   "name": "The basin",
+   "light": "a stone bowl the size of a threshing floor, full of steaming water",
+   "sound": "water",
+   "smell": "steam",
+   "use": [
+    "the basin",
+    "see the sheet \"The Kettle\""
+   ],
+   "finds": [
+    {
+     "what": "watercress in the outflow, in midwinter",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "the-kettle",
+   "planName": "The Kettle",
+   "room": "2",
+   "same_as": "z11-4"
+  },
+  {
+   "id": "the-kettle-3",
+   "zone": "z11",
+   "name": "The prospectors’ huts",
+   "light": "green humps with door-holes",
+   "sound": "none",
+   "smell": "turf",
+   "use": [
+    "the huts, fallen in",
+    "see the sheet \"The Kettle\""
+   ],
+   "finds": [
+    {
+     "what": "a map of the Long Marrow's trails",
+     "dc": 12,
+     "how": "in the largest hut"
+    },
+    {
+     "what": "a set of assay scales",
+     "dc": 12,
+     "how": "in the largest hut"
+    },
+    {
+     "what": "a sack of salt, gone hard",
+     "dc": 10,
+     "how": "in the largest hut"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "the-kettle",
+   "planName": "The Kettle",
+   "room": "3",
+   "same_as": "z11-3"
+  },
+  {
+   "id": "the-kettle-4",
+   "zone": "z11",
+   "name": "The offering ledge",
+   "light": "a shelf of rock with a row of small stones on it, none of them from here",
+   "sound": "none",
+   "smell": "steam",
+   "use": [
+    "the offering ledge",
+    "see the sheet \"The Kettle\""
+   ],
+   "finds": [
+    {
+     "what": "a stone each from home: river pebbles, a brick end, a piece of slate",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "the-kettle",
+   "planName": "The Kettle",
+   "room": "4",
+   "same_as": "z11-5"
+  },
+  {
+   "id": "the-kettle-5",
+   "zone": "z11",
+   "name": "The vent",
+   "light": "bare cracked ground that shimmers",
+   "sound": "none",
+   "smell": "hot stone",
+   "use": [
+    "none: nothing lives on it"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the vent, where the ground is too hot to stand on",
+     "when": "always"
+    }
+   ],
+   "plan": "the-kettle",
+   "planName": "The Kettle",
+   "room": "5",
+   "same_as": "z11-6"
+  }
+ ]
+}

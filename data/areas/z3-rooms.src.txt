@@ -94,3 +94,13 @@ site-z3-62 3 ~ open ~ wind ~ wet stone ~ the last stone: one face of tallies, on
 site-z3-64 1 ~ a yard a storey below the fields; smoke ~ ticking underground ~ burning peat ~ the bank of fallen topsoil: the way down; the warm ground: dry, and it will not bear everywhere ~ a cart sunk to its bed@10@look ~ ~ ash-rats@always
 site-z3-64 2 ~ dim; yellowed plaster ~ a clock that does not go; squeaking below ~ scorched plaster, old linen ~ the windows: the way in; the bedrooms: dry and warm underfoot, a place to sleep if the floor is tested ~ beds, a press of linen gone brown, a clock@10@the rooms; whether the floor holds@15@test each board ~ ~ ash-rats@always
 site-z3-64 3 ~ dark; the walls are hot to the hand ~ none from below ~ bad air ~ the stair down: the air is bad, and nobody who went down to look has said more than that the kitchen is as it was left ~ how bad the air is@12@a flame held low ~ ~ the air itself@always
+# Three small sites added at the twenty-fourth sitting (missed when Z3's rooms were first written).
+site-z3-35 1 = z3-35
+site-z3-35 2 ~ names cut in rows, a year beside each ~ wind ~ wet stone ~ the names: cut by the Watch over twenty-six years ~ every traveller found dead on the road between the tower and the toll house, with the year beside each@12@read the rows ~ ~
+site-z3-35 3 ~ one face left blank ~ wind ~ wet stone ~ none: the side kept for the years to come ~ that nothing has been cut on it since the tower fell@10@look ~ ~
+site-z3-37 1 ~ a cairn on the road's north verge, halfway between the toll house and the far reach ~ wind ~ wet stone ~ the cairn ~ ~ ~
+site-z3-37 2 = z3-37
+site-z3-37 3 ~ a bundle lashed under the basket ~ wind ~ ~ the bundle ~ dry fuel@10@look under the basket ~ ~
+site-z3-42 1 ~ a slow brown channel, south of the road ~ water ~ eel, mud ~ the channel ~ eels@12@fish the channel ~ ~
+site-z3-42 2 ~ a V of withies staked across the channel ~ water through the withies ~ eel, mud ~ the fence ~ ~ ~
+site-z3-42 3 = z3-42

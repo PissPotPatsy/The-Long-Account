@@ -1,6 +1,6 @@
 # Area sheets: the rooms of The Drowned Measures's own plans
 
-Built from `z4b-rooms.src.txt` by `tools/gen_areas.js z4b rooms`. 59 rooms in 16 plans. New work, not yet ruled on.
+Built from `z4b-rooms.src.txt` by `tools/gen_areas.js z4b rooms`. 60 rooms in 17 plans. New work, not yet ruled on.
 
 ## The Peg Houses and the Crooked Pair
 
@@ -545,3 +545,13 @@ The same place as `z4b-4` on the zone sheet.
 - **Smell:** turf
 - **Can be used:** the stone sighting table on top: the lines can be sighted from it
 - **Can be found:** the field system, whole (DC 12: at low water only)
+
+## The King's Measures
+
+### -. The basin
+
+- **Light:** from a height at low water, the whole old field system showing through the surface in a pattern of perfect rectangles, like a ledger ruled across the land
+- **Sound:** water
+- **Smell:** marsh
+- **Can be used:** the basin: the Crown's great drainage scheme, walled into measured fields two centuries ago; after S.0 nobody kept the sluices and the water came back a field at a time; each named place has its own sheet
+- **Can be found:** the pattern of the old fields (DC 12: look from a height at low water)

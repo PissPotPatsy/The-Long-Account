@@ -65,6 +65,21 @@
    "id": "site-z3-64",
    "name": "The Sunk Farm",
    "rooms": 3
+  },
+  {
+   "id": "site-z3-35",
+   "name": "The Roll Stone",
+   "rooms": 3
+  },
+  {
+   "id": "site-z3-37",
+   "name": "The Spent Beacon",
+   "rooms": 3
+  },
+  {
+   "id": "site-z3-42",
+   "name": "The Eel Weir",
+   "rooms": 3
   }
  ],
  "sheets": [
@@ -2938,6 +2953,219 @@
      "when": "always"
     }
    ]
+  },
+  {
+   "id": "site-z3-35-1",
+   "zone": "z3",
+   "name": "The marker",
+   "light": "open",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the stone, shoulder high: twenty-six years of travellers' names, cut by the Watch"
+   ],
+   "finds": [
+    {
+     "what": "a name you are looking for",
+     "dc": 15,
+     "how": "read every face"
+    },
+    {
+     "what": "the last name cut",
+     "dc": 12,
+     "how": "the freshest cuts"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z3-35",
+   "planName": "The Roll Stone",
+   "room": "1",
+   "same_as": "z3-35"
+  },
+  {
+   "id": "site-z3-35-2",
+   "plan": "site-z3-35",
+   "planName": "The Roll Stone",
+   "room": "2",
+   "name": "The names",
+   "zone": "z3",
+   "light": "names cut in rows, a year beside each",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the names: cut by the Watch over twenty-six years"
+   ],
+   "finds": [
+    {
+     "what": "every traveller found dead on the road between the tower and the toll house, with the year beside each",
+     "dc": 12,
+     "how": "read the rows"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-35-3",
+   "plan": "site-z3-35",
+   "planName": "The Roll Stone",
+   "room": "3",
+   "name": "The blank face",
+   "zone": "z3",
+   "light": "one face left blank",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "none: the side kept for the years to come"
+   ],
+   "finds": [
+    {
+     "what": "that nothing has been cut on it since the tower fell",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-37-1",
+   "plan": "site-z3-37",
+   "planName": "The Spent Beacon",
+   "room": "1",
+   "name": "The cairn",
+   "zone": "z3",
+   "light": "a cairn on the road's north verge, halfway between the toll house and the far reach",
+   "sound": "wind",
+   "smell": "wet stone",
+   "use": [
+    "the cairn"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-37-2",
+   "zone": "z3",
+   "name": "The fire-basket",
+   "light": "open; the basket shows for a mile",
+   "sound": "wind in the iron",
+   "smell": "rust",
+   "use": [
+    "the fire-basket: it can be laid and lit, and will be seen at the toll house and the far reach"
+   ],
+   "finds": [
+    {
+     "what": "that it has been cold for years",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": [],
+   "plan": "site-z3-37",
+   "planName": "The Spent Beacon",
+   "room": "2",
+   "same_as": "z3-37"
+  },
+  {
+   "id": "site-z3-37-3",
+   "plan": "site-z3-37",
+   "planName": "The Spent Beacon",
+   "room": "3",
+   "name": "The dry fuel",
+   "zone": "z3",
+   "light": "a bundle lashed under the basket",
+   "sound": "wind",
+   "smell": "as the zone",
+   "use": [
+    "the bundle"
+   ],
+   "finds": [
+    {
+     "what": "dry fuel",
+     "dc": 10,
+     "how": "look under the basket"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-42-1",
+   "plan": "site-z3-42",
+   "planName": "The Eel Weir",
+   "room": "1",
+   "name": "The channel",
+   "zone": "z3",
+   "light": "a slow brown channel, south of the road",
+   "sound": "water",
+   "smell": "eel, mud",
+   "use": [
+    "the channel"
+   ],
+   "finds": [
+    {
+     "what": "eels",
+     "dc": 12,
+     "how": "fish the channel"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-42-2",
+   "plan": "site-z3-42",
+   "planName": "The Eel Weir",
+   "room": "2",
+   "name": "The withy fence",
+   "zone": "z3",
+   "light": "a V of withies staked across the channel",
+   "sound": "water through the withies",
+   "smell": "eel, mud",
+   "use": [
+    "the fence"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "site-z3-42-3",
+   "zone": "z3",
+   "name": "The traps",
+   "light": "open",
+   "sound": "water through the withies",
+   "smell": "eel, mud",
+   "use": [
+    "the traps: baited and emptied by somebody",
+    "robbing them is noticed"
+   ],
+   "finds": [
+    {
+     "what": "who empties them",
+     "dc": 15,
+     "how": "a bare footprint, a tally cut in a stake"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a sluice-pike under the boards",
+     "when": "always"
+    },
+    {
+     "what": "weir-otters",
+     "when": "dawn"
+    }
+   ],
+   "plan": "site-z3-42",
+   "planName": "The Eel Weir",
+   "room": "3",
+   "same_as": "z3-42"
   }
  ]
 }

@@ -1,0 +1,730 @@
+{
+ "zone": "z14",
+ "name": "Z14 · The Hoar and the Bald Hills",
+ "sheets": [
+  {
+   "id": "z14-1",
+   "zone": "z14",
+   "n": 1,
+   "name": "The Cold Edge: from the Scald (Z7)",
+   "kind": "Threshold",
+   "cell": [
+    760,
+    1526
+   ],
+   "light": "where the warm ground ends at the ice wall",
+   "sound": "wind off the ice",
+   "smell": "cold",
+   "use": [
+    "the threshold: the Cold Edge, from the Scald",
+    "the Hoar begins here"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-2",
+   "zone": "z14",
+   "n": 2,
+   "name": "The Hoarfolk cairns, a carved antler on each",
+   "kind": "Atlas place",
+   "cell": [
+    760,
+    1400
+   ],
+   "light": "cairns in a line, an antler on each, each carved differently",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the cairns: skins and seal-oil lamps, traded for salt",
+    "see the sheet \"The Cold Edge\""
+   ],
+   "finds": [
+    {
+     "what": "a Hoarfolk carved antler, which the ice-walkers will want back",
+     "dc": 10,
+     "how": "on a cairn"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-3",
+   "zone": "z14",
+   "n": 3,
+   "name": "Hoar-bears on the ice",
+   "kind": "Hunting ground",
+   "cell": [
+    740,
+    1260
+   ],
+   "light": "open ice north of the Edge",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "none: the counter is fire, and never going out alone"
+   ],
+   "finds": [
+    {
+     "what": "a bear, waiting as they wait at seal holes",
+     "dc": 15,
+     "how": "watch the ice before walking"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "hoar-bears",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z14-4",
+   "zone": "z14",
+   "n": 4,
+   "name": "A frozen lake, crossed on the ice-walkers' line",
+   "kind": "Wayside",
+   "cell": [
+    700,
+    1120
+   ],
+   "light": "a frozen lake with a line of marks across it",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the line: ice-walkers come south this way"
+   ],
+   "finds": [
+    {
+     "what": "the line of marks",
+     "dc": 10,
+     "how": "look across the ice"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-5",
+   "zone": "z14",
+   "n": 5,
+   "name": "An ice-walkers' sign",
+   "kind": "Wayside",
+   "cell": [
+    640,
+    990
+   ],
+   "light": "a sign set up on the ice",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the sign: what is known of the Hoarfolk comes through the ice-walkers' signs"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-6",
+   "zone": "z14",
+   "n": 6,
+   "name": "A Hoarfolk camp",
+   "kind": "Atlas place",
+   "cell": [
+    560,
+    870
+   ],
+   "light": "hide tents set round the bones of herds",
+   "sound": "voices: no word a southerner knows",
+   "smell": "hide, smoke",
+   "use": [
+    "the camp: skins, traded for salt",
+    "see the sheet \"The Hoar and the Bald Hills rings\""
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Hoarfolk, who share no words with anyone south of the Scald",
+     "where": "the camp",
+     "when": "not written"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z14-7",
+   "zone": "z14",
+   "n": 7,
+   "name": "Herd bones, left unburied",
+   "kind": "Wayside",
+   "cell": [
+    500,
+    750
+   ],
+   "light": "the bones of a herd lying in a ring",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "none: the Hoarfolk do not bury their herds"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-8",
+   "zone": "z14",
+   "n": 8,
+   "name": "The bald hilltop",
+   "kind": "Atlas place",
+   "cell": [
+    440,
+    630
+   ],
+   "light": "a bald hilltop, green with moss in midwinter",
+   "sound": "wind",
+   "smell": "wet moss",
+   "use": [
+    "the hilltop: warm ground",
+    "see the sheet \"The Hoar and the Bald Hills rings\""
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-9",
+   "zone": "z14",
+   "n": 9,
+   "name": "The great ring and the flat stone",
+   "kind": "Atlas place",
+   "cell": [
+    420,
+    500
+   ],
+   "light": "the largest ring, with a flat stone at its centre that is never frosted",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the flat stone",
+    "see the sheet \"The Hoar and the Bald Hills rings\""
+   ],
+   "finds": [
+    {
+     "what": "seal fat, left on the stone in the dark of the year",
+     "dc": 10,
+     "how": "look",
+     "note": "the Hoarfolk will not say why"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-10",
+   "zone": "z14",
+   "n": 10,
+   "name": "The smaller rings",
+   "kind": "Wayside",
+   "cell": [
+    540,
+    540
+   ],
+   "light": "lesser rings of stones on the same warm hilltop",
+   "sound": "wind",
+   "smell": "wet moss",
+   "use": [
+    "the rings"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-11",
+   "zone": "z14",
+   "n": 11,
+   "name": "The sea ice, further north: off this plan",
+   "kind": "Threshold",
+   "cell": [
+    400,
+    370
+   ],
+   "light": "where the hills go down to the north",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the threshold: the sea ice lies beyond, and is not drawn"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-12",
+   "zone": "z14",
+   "n": 12,
+   "name": "Herd bones, left unburied",
+   "kind": "Wayside",
+   "cell": [
+    760,
+    490
+   ],
+   "light": "the bones of a few reindeer lying where they fell, untouched",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "none: the Hoarfolk do not bury their herds"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-13",
+   "zone": "z14",
+   "n": 13,
+   "name": "A Hoarfolk cairn with a carved antler",
+   "kind": "Wayside",
+   "cell": [
+    975,
+    435
+   ],
+   "light": "a small cairn with an antler set in it",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the cairn"
+   ],
+   "finds": [
+    {
+     "what": "the antler, carved along its length",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-14",
+   "zone": "z14",
+   "n": 14,
+   "name": "An ice-walkers' sign",
+   "kind": "Wayside",
+   "cell": [
+    1195,
+    385
+   ],
+   "light": "three stones in a line and a fourth to one side",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the sign: this way, by the ice-walkers' reckoning"
+   ],
+   "finds": [
+    {
+     "what": "which way the sign points",
+     "dc": 12,
+     "how": "read it as the ice-walkers do"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-15",
+   "zone": "z14",
+   "n": 15,
+   "name": "The Shore Camp",
+   "kind": "Place",
+   "cell": [
+    1410,
+    330
+   ],
+   "light": "a dozen arched frames of great bones standing on a shingle bank in the far north-east, with the sea ice beginning beyond them",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the frames: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-16",
+   "zone": "z14",
+   "n": 16,
+   "name": "A frozen lake seen whole",
+   "kind": "Wayside",
+   "cell": [
+    965,
+    1190
+   ],
+   "light": "a lake of grey ice a mile across, with nothing on it",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-17",
+   "zone": "z14",
+   "n": 17,
+   "name": "A dead fisher by an ice hole",
+   "kind": "Wayside",
+   "cell": [
+    1185,
+    1120
+   ],
+   "light": "a fisher frozen sitting at a hole in the lake ice",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "the line, still wound on one hand",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-18",
+   "zone": "z14",
+   "n": 18,
+   "name": "The Herd That Lay Down",
+   "kind": "Place",
+   "cell": [
+    1410,
+    1050
+   ],
+   "light": "a valley in the eastern tundra so full of bones that from the rim it looks like unmelted snow",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the valley: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-19",
+   "zone": "z14",
+   "n": 19,
+   "name": "A sledge with a broken runner",
+   "kind": "Wayside",
+   "cell": [
+    530,
+    1310
+   ],
+   "light": "a bone-shod sledge, left where its runner split",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "none"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-20",
+   "zone": "z14",
+   "n": 20,
+   "name": "Hoar-bear tracks along a shore",
+   "kind": "Wayside",
+   "cell": [
+    320,
+    1360
+   ],
+   "light": "prints as wide as a platter along a lake shore",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "none"
+   ],
+   "finds": [
+    {
+     "what": "that the prints are a day old",
+     "dc": 12,
+     "how": "look at their edges"
+    }
+   ],
+   "who": [],
+   "hunts": [
+    {
+     "what": "a hoar-bear",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z14-21",
+   "zone": "z14",
+   "n": 21,
+   "name": "The Stone Tents",
+   "kind": "Place",
+   "cell": [
+    110,
+    1410
+   ],
+   "light": "nine boulder rings on a low rise in the south-west, far heavier than a tent needs and plainly very old",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the rings: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-22",
+   "zone": "z14",
+   "n": 22,
+   "name": "A tent ring of stones",
+   "kind": "Wayside",
+   "cell": [
+    845,
+    840
+   ],
+   "light": "a ring of weight-stones where one tent stood",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the ring"
+   ],
+   "finds": [
+    {
+     "what": "the hearth, still black",
+     "dc": 10,
+     "how": "look"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-23",
+   "zone": "z14",
+   "n": 23,
+   "name": "The Sledge Train",
+   "kind": "Place",
+   "cell": [
+    1050,
+    690
+   ],
+   "light": "a line of loaded sledges standing in the open with their traces laid out ready, and nothing in the traces",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the train: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-24",
+   "zone": "z14",
+   "n": 24,
+   "name": "The Bald Hills seen from the east",
+   "kind": "Wayside",
+   "cell": [
+    110,
+    1190
+   ],
+   "light": "low bare hills to the west with no snow on them",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the view: the Bald Hills"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-25",
+   "zone": "z14",
+   "n": 25,
+   "name": "The Warm Stone",
+   "kind": "Place",
+   "cell": [
+    110,
+    970
+   ],
+   "light": "one boulder in a white plain with no snow on it and a ring of moss round its base",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the stone: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-26",
+   "zone": "z14",
+   "n": 26,
+   "name": "A cache under a boulder",
+   "kind": "Wayside",
+   "cell": [
+    1300,
+    1230
+   ],
+   "light": "a boulder's lee",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the cache"
+   ],
+   "finds": [
+    {
+     "what": "a seal-oil lamp",
+     "dc": 12,
+     "how": "under the boulder's lee"
+    },
+    {
+     "what": "a bag of dried fish",
+     "dc": 12,
+     "how": "under the boulder's lee"
+    },
+    {
+     "what": "a bone needle-case",
+     "dc": 12,
+     "how": "under the boulder's lee"
+    }
+   ],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-27",
+   "zone": "z14",
+   "n": 27,
+   "name": "The Winter Hut",
+   "kind": "Place",
+   "cell": [
+    1190,
+    1410
+   ],
+   "light": "a turf hut with an upturned sledge for a roof, a day inside the ice, with a pole and a rag beside it",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the hut: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": []
+  },
+  {
+   "id": "z14-28",
+   "zone": "z14",
+   "n": 28,
+   "name": "A line of small cairns across the ice",
+   "kind": "Wayside",
+   "cell": [
+    970,
+    510
+   ],
+   "light": "cairns no higher than a knee, set on the lake ice itself",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the cairns: they mark where the ice bears"
+   ],
+   "finds": [],
+   "who": [],
+   "hunts": [
+    {
+     "what": "the ice",
+     "when": "always"
+    }
+   ]
+  },
+  {
+   "id": "z14-29",
+   "zone": "z14",
+   "n": 29,
+   "name": "The Fishing Lake",
+   "kind": "Place",
+   "cell": [
+    890,
+    330
+   ],
+   "light": "a frozen lake north of the ice-walkers' line, with low curved walls of stone on its shore and a few dark dots on the ice",
+   "sound": "wind",
+   "smell": "cold",
+   "use": [
+    "the lake: it has its own sheet"
+   ],
+   "finds": [],
+   "who": [
+    {
+     "who": "the Net-Mother, who heads the family at the Fishing Lake, about fifty",
+     "where": "the Fishing Lake",
+     "when": "in the season"
+    }
+   ],
+   "hunts": []
+  },
+  {
+   "id": "z14-30",
+   "zone": "z14",
+   "n": 30,
+   "name": "Sledge-men at a bone-camp",
+   "kind": "Hunting ground",
+   "cell": [
+    1090,
+    720
+   ],
+   "light": "a bone-camp; sledges being loaded",
+   "sound": "wind",
+   "smell": "hide",
+   "use": [
+    "none: they will leave a company alone that leaves them alone"
+   ],
+   "finds": [
+    {
+     "what": "that the hoar-bear follows a loaded sledge",
+     "dc": 12,
+     "how": "watch the ice behind them"
+    }
+   ],
+   "who": [
+    {
+     "who": "the Sledge-men, about eight men and two sledges",
+     "where": "a bone-camp",
+     "when": "the dark of the year"
+    }
+   ],
+   "hunts": [
+    {
+     "what": "the Sledge-men, if crossed",
+     "when": "not written"
+    },
+    {
+     "what": "a hoar-bear, following a loaded sledge",
+     "when": "always"
+    }
+   ]
+  }
+ ]
+}
