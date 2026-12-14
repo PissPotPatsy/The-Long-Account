@@ -1,0 +1,37 @@
+{
+ "beat": "W23",
+ "title": "Take nothing you cannot carry",
+ "place": "bent-span (z2-2)",
+ "from": [
+  "data/books/z2.json road W23",
+  "lore/CANON.md O41",
+  "lore/atlas/3-the-bell-road.md, the Bent Span"
+ ],
+ "rule": {
+  "toll_in_work": true,
+  "haul_stake_back_from_rim_m": 5,
+  "haul_s": 4,
+  "grace_s": 7,
+  "bank_reach_m": 9,
+  "bank_span_local_x": [
+   6,
+   42
+  ],
+  "edda": "The ground! Off the bank, now. Leave the rope."
+ },
+ "saved": {
+  "spent": [
+   "the rope"
+  ],
+  "finds": [
+   "the way north"
+  ],
+  "not_here": [
+   "the handcart",
+   "Lew's axe",
+   "the remnant's oil"
+  ]
+ },
+ "new": "Everything under rule is new.",
+ "page": "the-bent-span.md"
+}

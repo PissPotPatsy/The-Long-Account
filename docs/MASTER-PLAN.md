@@ -354,5 +354,27 @@ is the measure of how full and how finely made the world is; O22 stands, so noth
   **Not reached:** W23 at the Bent Span; Brackenreach and Low Harrow laid as lands (the rulings take effect there); the gravenback; road travel that keeps walking. These are R's second part.
 
   **Checks:** routes z1 11/11, z2 and z3 16/16 each; W0–W3, W10, W12, W15 (and their lost tries), W22; lan, bank, index; play_fight 296/300; check_lore 0; check_hours agrees.
-- **O42 recorded** (2026-12-14, the owner at 17:25: "I will let you decide how they die. proceed"). The three deaths are decided as they were proposed. Jude Marle dies at the throat-height wire, at a run, in the Kin's trench (W13). Sere steps off the Grey Lash's frame, wide of the file, and the dogs take her (W14). Harne goes first into the den against Rafe's word, and Dack's arm is broken bringing him out (W16). W11's two sides are still open. Sitting 88 stopped there at the owner's word, to move the art work to the Forge. W23 at the Bent Span was designed but not built: only a handle on the fallen tree's parts (`L.spanTree`) went in. Next on The Long Account: W13, W14 and W16 now that they are ruled, then W23, then the rest of R.
+- **O42 recorded** (2026-12-14, the owner at 17:25: "I will let you decide how they die. proceed"). The three deaths are decided as they were proposed. Jude Marle dies at the throat-height wire, at a run, in the Kin's trench (W13). Sere steps off the Grey Lash's frame, wide of the file, and the dogs take her (W14). Harne goes first into the den against Rafe's word, and Dack's arm is broken bringing him out (W16). W11's two sides are still open.
+- **Eighty-eighth sitting (V, batch R, second part): W23 at the Bent Span, and the Godot bake workshop with the gravenback.**
+  - **W23 "Take nothing you cannot carry"** is staged (`data/rules/the-bent-span.md`).
+    - The Askes take the toll in work: free the fallen tree.
+    - The company ties its rope to the tree's crown and hauls from a stake on the bank.
+    - The tell (O41): the turf splits along the gorge and water seeps up. Edda calls the ground.
+    - The company has 7 s to get off the bank. Then the debris lets go, the bank slumps, and the tree goes downstream with the rope.
+    - The rope is spent, and the way north is found. The handcart, Lew's axe and the oil wait for Coldbarrow.
+    - Anyone still on the bank goes into the gorge, and the try starts again.
+    - w23 and w23lost are in the regular checks.
+  - **The Godot bake workshop** (the owner, 17:36: "install Godot here and use that"; Godot's job is an art workshop):
+    - Godot 4.6.2 is installed here, its download checked against the official SHA-512, and it renders Forward+ on Vulkan through mesa's lavapipe.
+    - `tools/bake/` is a Godot project that builds a creature from simple solids with its own poses and photographs the 116 frames from the side in the game's layout (1.5 cm to the pixel, 12° above, the game's light).
+    - `post.py` gives the frames `art.js`'s look: five tones, the 2 by 2 dither and the dark outline.
+    - The game loads the PNG from `game/art/baked/` (`loadBaked` in `art.js`). No build step: the PNG is committed.
+    - One creature bakes in under a minute here.
+  - **The gravenback** is the first figure baked, from O41's look (`tools/bake/creatures/gravenback.gd`).
+    - It ranges out of the quarry at z2-51 on a slow round, faces the company within 15 m, and keeps 9 m off.
+    - Its fight and its giving ground, on the lore's numbers, come next.
+    - **New:** its size, proportions, plates, poses, the round and the distances.
 
+  **Next:** W13, W14 and W16 (O42), the gravenback's fight, then Brackenreach and Low Harrow, then road travel that keeps walking. After that comes V1, with more of the art from the bake workshop.
+
+  **Checks:** routes z1 11/11, z2 and z3 16/16 each; W0–W3, W10, W12, W15, W23 (each with its lost try) and W22; lan, bank, index; play_fight 296/300; check_lore 0; check_hours agrees.

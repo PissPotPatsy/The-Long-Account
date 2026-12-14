@@ -53,14 +53,11 @@ seen at night, and they don't attack people (kinds.json).
 
 **Not built.** Fishing for them, and thin ice, because the lake here is open water.
 
-## Gravenback: out of the quarry (z2-51), not drawn
+## Gravenback: out of the quarry (z2-51), drawn (sitting 88)
 
-The bestiary has no entry for it. The lore says three things about it:
+Its look and numbers are O41's (`lore/CANON.md`). It is a long, low, heavy animal on four thick legs, with two short grasping forelimbs folded under its chest. It has a small head on a long jaw, grey-brown hide, and a ridge of grooved pale horn plates down its back. The lore's own numbers stand: 110 hit points, Armour Class 14, attack +8 for 2d8+4, 9 m, saves +6.
 
-- It has four weight-bearing legs and two short grasping forelimbs.
-- It is a kill-thief that takes what the troll leaves (the atlas).
-- It has a withdrawal procedure, with numbers on a custom footing rather than the SRD's
-  (`lore/rooks-stair-quarry-supplement.md`).
-
-Its look, its size and its SRD footing are not written anywhere, so it is not invented here. It waits for the owner
-or for a bestiary entry.
+- **Drawn:** it is the first figure made in the Godot bake workshop (`tools/bake`, the owner's word of 14 Dec, 17:36). It is built as a 3D figure, photographed into the game's 116 frames, and given the game's five tones, dither and outline. The sheet is `game/art/baked/gravenback.png`.
+- **New:** about 3.2 m from nose to tail and 1.05 m at the shoulder; its legs stand upright under it; its tail is short and thick; it has eleven plates with three grooves each; and every pose.
+- **Placed:** it ranges out of the quarry at z2-51. It walks a slow round of six points 10 to 16 m about the place. When the company comes within 15 m it stands ready, faces them, and backs off to keep 9 m between them. **New:** the round and the distances.
+- **Not yet:** its fight, with the lore's rules for giving ground (at 55 and 27 hit points, after 22 lost in a turn, after two failed charges). It comes in a later sitting.
