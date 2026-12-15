@@ -418,4 +418,4 @@ is the measure of how full and how finely made the world is; O22 stands, so noth
 
   **Not reached:** W11 (its second side waits on the owner); Brackenreach and Low Harrow laid as lands; the keep-walking road travel.
 
-  **Checks:** see the sitting's status note.
+  **Checks:** routes z1 11/11, z2 and z3 16/16 each; W0–W3, W10, W12, W13, W14, W15, W16, W23 (each with its lost try) and W22; lan, bank, index; play_fight 296/300; check_lore 0; check_hours agrees. PR 122; game artifact version 1797294142-4b36.
