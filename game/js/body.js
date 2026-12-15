@@ -51,8 +51,8 @@ class Build {
         const r0 = base + ri * (seg + 1); for (let j = 0; j < seg; j++) up ? this.ix.push(c, r0 + j + 1, r0 + j) : this.ix.push(c, r0 + j, r0 + j + 1); }; if (o.capBot) cap(0, false); if (o.capTop) cap(rings.length - 1, true); }
     this.groups.push([start, this.ix.length - start, this.matIx(m)]); }
   mesh(skel) { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(this.uv, 2));
-    g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(this.si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(this.sw, 4)); g.setIndex(this.ix);
-    for (const [s, c, m] of this.groups) g.addGroup(s, c, m); g.computeVertexNormals(); const M = new THREE.SkinnedMesh(g, this.mats); M.bind(skel); g.computeBoundingSphere(); g.boundingSphere.radius *= 1.6; M.boundingSphere = g.boundingSphere.clone(); return M; }
+    g.setAttribute('skinIndex', new THREE.Uint16BufferAttribute(this.si, 4)); g.setAttribute('skinWeight', new THREE.Float32BufferAttribute(this.sw, 4)); 
+    { const by = new Map(); for (const [s0, c, m] of this.groups) { if (!by.has(m)) by.set(m, []); const L = by.get(m); for (let i = s0; i < s0 + c; i++) L.push(this.ix[i]); } const ix = []; for (const [m, L] of by) { g.addGroup(ix.length, L.length, m); for (const v of L) ix.push(v); } g.setIndex(ix); } /* one draw per material */ g.computeVertexNormals(); const M = new THREE.SkinnedMesh(g, this.mats); M.bind(skel); g.computeBoundingSphere(); g.boundingSphere.radius *= 1.6; M.boundingSphere = g.boundingSphere.clone(); return M; }
 }
 const lerp = (a, b, t) => a + (b - a) * t, sm = (t) => t * t * (3 - 2 * t), clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 

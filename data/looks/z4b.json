@@ -1,0 +1,653 @@
+{
+ "zone": "z4b",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Ulla Renn",
+   "key": "ulla",
+   "age": 56,
+   "female": true,
+   "h": 1.63,
+   "build": "slight",
+   "skin": "#c9a487",
+   "hair": "#a49e94",
+   "hairStyle": "bun",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 0.95,
+    "lines": 0.8
+   },
+   "dress": "A Silt Reader's waxed hood and short cape, sleeve-guards.",
+   "carries": "A case of survey sheets; a copying pen.",
+   "marks": [
+    "ink and silt on her fingers"
+   ],
+   "text": "A slight woman of about fifty-six with grey hair in a bun under a waxed hood, a thin careful face, blue-grey eyes. Ink and silt on her fingers. She keeps the Silt Readers' sheets, teaches her notation, makes duplicates so the archive can outlive her, and holds back current detailed sheets when releasing them would ruin the household.",
+   "manner": "Careful, guarded, generous with method.",
+   "voice": "Measured.",
+   "from": "the lore: Silt Reader who keeps the sheets, teaches her notation, makes duplicates, withholds current sheets when release would destroy the household's income"
+  },
+  {
+   "name": "Neris Kett",
+   "key": "neris",
+   "age": 34,
+   "female": true,
+   "h": 1.68,
+   "build": "lean",
+   "skin": "#b58460",
+   "hair": "#4a3426",
+   "hairStyle": "braid",
+   "eyes": "#4a5a3a",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.96,
+    "lines": 0.3
+   },
+   "dress": "A waxed hood, waders, a sounding pole.",
+   "carries": "A sounding pole; a field notebook with failures in it.",
+   "marks": [
+    "mud to the thigh"
+   ],
+   "text": "A lean woman of about thirty-four with a dark braid tucked inside a waxed hood, mud to the thigh, a frank wind-burned face and green-brown eyes. She makes the field observations with a sounding pole, writes down her failed soundings and uncertain references, and gives danger warnings to anyone, free. Not Kett of the Gutter Kin.",
+   "manner": "Frank, quick, honest about doubt.",
+   "voice": "Brisk.",
+   "from": "the lore: Silt Reader who makes field observations, records failed soundings, gives danger warnings freely, not Kett of the Gutter Kin"
+  },
+  {
+   "name": "Dain Orrel",
+   "key": "dain",
+   "age": 41,
+   "female": false,
+   "h": 1.79,
+   "build": "rangy",
+   "skin": "#b88a66",
+   "hair": "#6b4a30",
+   "hairStyle": "cropped",
+   "eyes": "#4a4a40",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.98,
+    "lines": 0.5
+   },
+   "dress": "A waxed cape, a pole-mender's apron.",
+   "carries": "Spare pole-ends; an escort's lantern.",
+   "marks": [
+    "tar on his hands"
+   ],
+   "text": "A rangy man of about forty-one with brown hair cropped, a lean bearded face and grey eyes that check a pole's grain before a traveller's face. A waxed cape over a pole-mender's apron, tar on his hands. He mends the Readers' poles and escorts crossings, and argues for small witnessed household contributions to pay for public notices.",
+   "manner": "Reasonable, persistent, a little tactless.",
+   "voice": "Steady.",
+   "from": "the lore: Silt Reader who repairs poles and escorts crossings, proposes small witnessed household contributions for public notices",
+   "beard": "#6b4a30"
+  },
+  {
+   "name": "Berra Tull",
+   "key": "berra",
+   "age": 52,
+   "female": true,
+   "h": 1.62,
+   "build": "stout",
+   "skin": "#c4987a",
+   "hair": "#7a7268",
+   "hairStyle": "tied",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.04,
+    "lines": 0.75
+   },
+   "dress": "A shortened patched coat, a brown kerchief.",
+   "carries": "The Red Stitch's inspection book; a probe.",
+   "marks": [
+    "eyes on your feet"
+   ],
+   "text": "A stout woman of about fifty-two in a shortened patched coat and a brown kerchief, grey-brown hair, a lined round face. She keeps Milebank and the Red Stitch's inspection history, and watches where visitors step before she asks their names.",
+   "manner": "Watchful, matter-of-fact.",
+   "voice": "Plain.",
+   "from": "the lore: bank maintainer of Milebank, keeps the Red Stitch's inspection history, watches where visitors step before asking names, a shortened patched coat and brown kerchief"
+  },
+  {
+   "name": "Orenna Sedge",
+   "key": "orenna",
+   "age": 47,
+   "female": true,
+   "h": 1.66,
+   "build": "broad-handed",
+   "skin": "#a8714f",
+   "hair": "#3a2c22",
+   "hairStyle": "tied",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.02,
+    "lines": 0.6
+   },
+   "dress": "An oversized grey coat with shortened sleeves.",
+   "carries": "A bank-keeper's spade.",
+   "marks": [
+    "broad hands"
+   ],
+   "text": "A woman of about forty-seven with broad hands and black hair tied back, a calm, unreadable face, dark eyes. An oversized grey coat with the sleeves shortened. She keeps the bank at the Peg Houses and belongs to no faction, and says so before you ask.",
+   "manner": "Neutral, wary, fair.",
+   "voice": "Low.",
+   "from": "the lore: bank keeper at the Peg Houses, belongs to no faction, broad-handed, the oversized grey coat with shortened sleeves"
+  },
+  {
+   "name": "Hadrin Mott",
+   "key": "hadrin",
+   "age": 50,
+   "female": false,
+   "h": 1.77,
+   "build": "broad",
+   "skin": "#a8714f",
+   "hair": "#6e655a",
+   "hairStyle": "cropped",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.06,
+    "lines": 0.7
+   },
+   "dress": "A short peat coat with a pale strap-worn shoulder patch.",
+   "carries": "A folded work list.",
+   "marks": [
+    "a pale strap-worn patch on one shoulder"
+   ],
+   "text": "A broad, weathered man of about fifty with grey-brown hair cropped and a square face, brown eyes that count unfinished jobs. A short peat coat with a pale strap-worn patch on the shoulder and a folded work list in his hand. He calls the Cutwardens' work, stops failing work visibly, and too easily treats inability as refusal.",
+   "manner": "Driven, impatient, fair-minded when reminded.",
+   "voice": "Loud, a caller's voice.",
+   "from": "the lore: Cutwarden work caller, stops failing work, too easily treats inability as refusal, counts jobs before people in alarm, broad, weathered, the short peat coat, the strap-worn patch, the folded work list",
+   "stubble": true
+  },
+  {
+   "name": "Sella Vey",
+   "key": "sellavey",
+   "age": 39,
+   "female": true,
+   "h": 1.68,
+   "build": "lean",
+   "skin": "#c79a78",
+   "hair": "#3a2c22",
+   "hairStyle": "cropped",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.95,
+    "lines": 0.45
+   },
+   "dress": "A dark hood, a belt of keys, wedges and retaining pins, most of them obsolete.",
+   "carries": "Keys, wedges, pins.",
+   "marks": [
+    "cropped hair"
+   ],
+   "text": "A lean woman of about thirty-nine with cropped dark hair under a dark hood and a narrow, serious face, blue-grey eyes. A belt jangling with keys, wedges and retaining pins, most of them obsolete, all of them kept. She keeps the Cutwardens' openings and their record, works with Neris, can close a route against Hadrin, and will not certify a route she has not seen.",
+   "manner": "Exacting, unswayed.",
+   "voice": "Quiet and firm.",
+   "from": "the lore: Cutwarden opening keeper, records previous opening positions, cooperates with Neris, can close a route against Hadrin's wishes, will not certify an unobserved route, lean, cropped hair, dark hood, obsolete keys, wedges and pins"
+  },
+  {
+   "name": "Pellan Rusk",
+   "key": "pellan",
+   "age": 45,
+   "female": false,
+   "h": 1.74,
+   "build": "slow",
+   "skin": "#c4987a",
+   "hair": "#6b4a30",
+   "hairStyle": "cropped",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.0,
+    "lines": 0.6
+   },
+   "dress": "A former carrier's coat, a built-up right boot.",
+   "carries": "A walking stick.",
+   "marks": [
+    "a slow, deliberate gait"
+   ],
+   "text": "A man of about forty-five, a former carrier, with a built-up right boot and a slow, deliberate gait, brown hair cropped, a thoughtful face. He notices when a detour assumes everyone can carry and climb, and argues for basic access he cannot staff. No kin of Dema Rusk.",
+   "manner": "Patient, persistent.",
+   "voice": "Mild.",
+   "from": "the lore: household advocate, notices detours assuming able-bodied travellers, wants basic access guaranteed, a former carrier, the built-up right boot, the slow deliberate gait, no link to Dema Rusk",
+   "stubble": true
+  },
+  {
+   "name": "Esken Vale",
+   "key": "esken",
+   "age": 32,
+   "female": false,
+   "h": 1.75,
+   "build": "wiry",
+   "skin": "#b88a66",
+   "hair": "#4a3426",
+   "hairStyle": "shaggy",
+   "eyes": "#4a4a40",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.96,
+    "lines": 0.3
+   },
+   "dress": "A carrier's empty harness, a torn coat.",
+   "carries": "Nothing: he came back without his handcart.",
+   "marks": [
+    "an empty harness"
+   ],
+   "text": "A wiry carrier of about thirty-two with shaggy dark hair and a stunned, tired face, still wearing the harness of a handcart he has come back without. Grey eyes that keep going back the way he came.",
+   "manner": "Shaken, evasive about the cart.",
+   "voice": "Hoarse.",
+   "from": "the lore: a carrier come back without his handcart, no link to Oren or Dren Vale",
+   "stubble": true
+  },
+  {
+   "name": "Mara Holt",
+   "key": "maraholt",
+   "age": 43,
+   "female": true,
+   "h": 1.64,
+   "build": "neat",
+   "skin": "#c9a487",
+   "hair": "#6b4a30",
+   "hairStyle": "bun",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 0.96,
+    "lines": 0.5
+   },
+   "dress": "A salvager's coat, a waxed board case on a strap.",
+   "carries": "The waxed board case; a stylus.",
+   "marks": [
+    "smudged numerals repaired"
+   ],
+   "text": "A neat woman of about forty-three with brown hair in a tight bun, a narrow attentive face, blue-grey eyes. A salvager's coat and a waxed board case on a strap; she repairs every numeral that smears. Caller and tally keeper of the Low Rack Four.",
+   "manner": "Orderly, fair to the tally.",
+   "voice": "Clear.",
+   "from": "the lore: caller and tally keeper of the Low Rack Four, the waxed board case, repairs every smeared numeral"
+  },
+  {
+   "name": "Osric Dane",
+   "key": "osric",
+   "age": 46,
+   "female": false,
+   "h": 1.8,
+   "build": "heavy",
+   "skin": "#b07a58",
+   "hair": "#5a4030",
+   "hairStyle": "cropped",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.04,
+    "lines": 0.55
+   },
+   "dress": "A patched shoulder harness over a salvager's smock.",
+   "carries": "Loads.",
+   "marks": [
+    "a shoulder he hides"
+   ],
+   "text": "A heavy hauler of about forty-six with brown hair cropped and a short beard, a patched shoulder harness, a face that smiles to hide how much the shoulder hurts. He checks each load aloud. He will admit the pain if asked privately.",
+   "manner": "Cheerful in public, honest in private.",
+   "voice": "Booming.",
+   "from": "the lore: hauler of the Low Rack Four, hides his shoulder's pain, admits it privately, patched shoulder harness, checks each load aloud",
+   "beard": "#5a4030"
+  },
+  {
+   "name": "Fenna Wale",
+   "key": "fenna",
+   "age": 36,
+   "female": true,
+   "h": 1.6,
+   "build": "slight",
+   "skin": "#c79a78",
+   "hair": "#8a6a46",
+   "hairStyle": "tied",
+   "eyes": "#4a5a3a",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.95,
+    "lines": 0.3
+   },
+   "dress": "A sorter's smock with hems tucked up.",
+   "carries": "Bone needles in a dry tin.",
+   "marks": [
+    "needle-pricked fingers"
+   ],
+   "text": "A slight woman of about thirty-six with sandy hair tied back, a sharp, resentful, clever face and green eyes. Hems tucked up, bone needles in a dry tin. She sorts and mends cloth for the Low Rack Four, owns no share of the metal and resents how the tally values it.",
+   "manner": "Sharp, aggrieved, skilful.",
+   "voice": "Quick.",
+   "from": "the lore: sorter and cloth repairer of the Low Rack Four, owns no share of the metal, resents the tally, hems tucked up, bone needles in a dry tin"
+  },
+  {
+   "name": "Tollen Pike",
+   "key": "pike",
+   "age": 18,
+   "female": false,
+   "h": 1.72,
+   "build": "thin",
+   "skin": "#c9a487",
+   "hair": "#9a6a3a",
+   "hairStyle": "shaggy",
+   "eyes": "#5a6a4a",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 0.0
+   },
+   "dress": "A short coat, spare dry socks wrapped in cloth.",
+   "carries": "Spare dry socks; a whistle.",
+   "marks": [
+    "wet boots"
+   ],
+   "text": "A thin youth of about eighteen with sandy hair, a short coat, and spare dry socks wrapped in cloth inside it. Hazel eyes. The Low Rack Four's runner and landing watcher, who knows the checked foot return and not every bank shortcut.",
+   "manner": "Eager, literal.",
+   "voice": "Breathless.",
+   "from": "the lore: runner and landing watcher of the Low Rack Four, knows the checked foot return, not every shortcut, short coat, spare dry socks"
+  },
+  {
+   "name": "Hesta Marr",
+   "key": "hesta",
+   "age": 40,
+   "female": true,
+   "h": 1.66,
+   "build": "spare",
+   "skin": "#c4987a",
+   "hair": "#6b4a30",
+   "hairStyle": "tied",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.96,
+    "lines": 0.5
+   },
+   "dress": "A reed-dryer's smock, a kerchief.",
+   "carries": "Bundles of reed.",
+   "marks": [
+    "reed dust"
+   ],
+   "text": "A spare woman of about forty, one of the two adult Marr siblings at the Reed Yard, brown hair under a kerchief, a quiet practical face. She works the drying lean-to and worries about the damp in the lowest reeds.",
+   "manner": "Practical, worried.",
+   "voice": "Quiet.",
+   "from": "the lore: adult siblings at the Reed Yard, a drying lean-to and a sleeping room on a low stone sill, damp reaches the lowest reeds first"
+  },
+  {
+   "name": "Corren Marr",
+   "key": "corren",
+   "age": 37,
+   "female": false,
+   "h": 1.76,
+   "build": "lean",
+   "skin": "#c4987a",
+   "hair": "#6b4a30",
+   "hairStyle": "cropped",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.97,
+    "lines": 0.45
+   },
+   "dress": "A reed-cutter's smock, wrapped shins.",
+   "carries": "A reed hook.",
+   "marks": [
+    "a suspicious set to the mouth"
+   ],
+   "text": "Hesta's brother, about thirty-seven, lean, brown hair cropped, the same face as hers set harder. He distrusts anything that might lose them access to the Yard.",
+   "manner": "Distrustful, protective.",
+   "voice": "Curt.",
+   "from": "the lore: Corren distrusts losing access to the yard",
+   "stubble": true
+  },
+  {
+   "name": "Elsweth Pell",
+   "key": "elsweth",
+   "age": 71,
+   "female": true,
+   "h": 1.55,
+   "build": "frail",
+   "skin": "#c9a487",
+   "hair": "#d6d2ca",
+   "hairStyle": "bun",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.94,
+    "lines": 1.0
+   },
+   "dress": "A widow's shawl, two sticks.",
+   "carries": "Two sticks.",
+   "marks": [
+    "cannot manage the muddy approach alone"
+   ],
+   "text": "A frail widow of about seventy-one with white hair in a bun, two sticks, and a lined, humorous face. She cannot manage the muddy approach to the Three Steps without help, and refuses to be called a burden.",
+   "manner": "Wry, proud.",
+   "voice": "Thin, amused.",
+   "from": "the lore: widow Elsweth Pell at the Three Steps, cannot manage the muddy approach without help"
+  },
+  {
+   "name": "Jory Pell",
+   "key": "jory",
+   "age": 40,
+   "female": false,
+   "h": 1.82,
+   "build": "big",
+   "skin": "#c4987a",
+   "hair": "#7a5a3a",
+   "hairStyle": "cropped",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.0,
+    "width": 1.04,
+    "lines": 0.4
+   },
+   "dress": "A labourer's coat, mud to the knee.",
+   "carries": "His mother's arm.",
+   "marks": [
+    "patient hands"
+   ],
+   "text": "Elsweth's adult son, about forty, big and patient, light-brown hair cropped, his mother's blue-grey eyes. He refuses to leave her alone to join a work gang; this is care work, not laziness, and he has stopped explaining it.",
+   "manner": "Patient, tired of being judged.",
+   "voice": "Gentle.",
+   "from": "the lore: her adult son Jory, refuses to leave her alone to join a work gang, care work not laziness",
+   "stubble": true
+  },
+  {
+   "name": "Devren Hobb",
+   "key": "devren",
+   "age": 49,
+   "female": false,
+   "h": 1.74,
+   "build": "stocky",
+   "skin": "#b88a66",
+   "hair": "#6e655a",
+   "hairStyle": "cropped",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.04,
+    "lines": 0.6
+   },
+   "dress": "A patched fence-mender's coat.",
+   "carries": "The borrowed carrying frame, lent when witnessed.",
+   "marks": [
+    "splinters in his palms"
+   ],
+   "text": "The head of the Hobbs at the Bent Fence, about forty-nine, stocky, grey-brown hair cropped. He keeps the neighbourhood's borrowed carrying frame and lends it if its return and present state are witnessed.",
+   "manner": "Careful, legalistic about the frame.",
+   "voice": "Plain.",
+   "from": "the lore: at the Bent Fence, the patched fence that could block the approach, hold the borrowed carrying frame, lend it if return and condition are witnessed",
+   "stubble": true
+  },
+  {
+   "name": "Alis Hobb",
+   "key": "alis",
+   "age": 46,
+   "female": true,
+   "h": 1.63,
+   "build": "sturdy",
+   "skin": "#b88a66",
+   "hair": "#5a4030",
+   "hairStyle": "tied",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.0,
+    "lines": 0.55
+   },
+   "dress": "A housewife's apron over wool.",
+   "carries": "A ledger of who has the frame.",
+   "marks": [
+    "a pencil behind her ear"
+   ],
+   "text": "Devren's wife, about forty-six, sturdy, brown hair tied back, a brisk face. She keeps the note of who has the frame and when it is due back.",
+   "manner": "Brisk, organised.",
+   "voice": "Brisk.",
+   "from": "the lore: of the Hobbs at the Bent Fence"
+  },
+  {
+   "name": "Noll Hobb",
+   "key": "nollhobb",
+   "age": 15,
+   "female": false,
+   "h": 1.62,
+   "build": "thin",
+   "skin": "#b88a66",
+   "hair": "#6b4a30",
+   "hairStyle": "shaggy",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.9,
+    "nose": 0.95,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 0.0
+   },
+   "dress": "A patched smock.",
+   "carries": "A mallet for the fence.",
+   "marks": [
+    "scraped knuckles"
+   ],
+   "text": "The Hobbs' son, about fifteen, thin, shaggy brown hair, scraped knuckles from patching the fence.",
+   "manner": "Bored, helpful when asked.",
+   "voice": "Cracking.",
+   "from": "the lore: of the Hobbs at the Bent Fence"
+  },
+  {
+   "name": "Seth Tench",
+   "key": "seth",
+   "age": 55,
+   "female": false,
+   "h": 1.72,
+   "build": "hairy",
+   "skin": "#c4987a",
+   "hair": "#6e655a",
+   "hairStyle": "shaggy",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.04,
+    "lines": 0.75
+   },
+   "dress": "A coat of felted kid, a hat of plaited reed.",
+   "carries": "A goat on a cord.",
+   "marks": [
+    "goat-smelling"
+   ],
+   "text": "A hairy, mild man of about fifty-five in a coat of felted kid and a hat of plaited reed, smelling strongly of goats. Grey-brown beard, placid brown eyes. He keeps goats in the Pound with his wife, did not build it, pays nobody, and is evasive about whose it is.",
+   "manner": "Placid, evasive.",
+   "voice": "Mild.",
+   "from": "the lore: keeps goats in the Pound with his wife, did not build it, pays nobody, placid, evasive, hairy, mild, goat-smelling, the felted kid coat, the plaited reed hat",
+   "beard": "#6e655a"
+  },
+  {
+   "name": "Ruth Tench",
+   "key": "ruth",
+   "age": 52,
+   "female": true,
+   "h": 1.6,
+   "build": "thin",
+   "skin": "#c9a487",
+   "hair": "#7a7268",
+   "hairStyle": "bun",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.94,
+    "lines": 0.75
+   },
+   "dress": "A dark dress, a pound-keeper's tally board at her belt.",
+   "carries": "The tally board she found and kept up.",
+   "marks": [
+    "sharp, anxious eyes"
+   ],
+   "text": "Seth's wife, about fifty-two, thin and sharp, grey-brown hair in a tight bun, anxious blue-grey eyes. A pound-keeper's tally board hangs at her belt; she found it there and has kept it up, the count the Pound stopped keeping, and will show it to a Silt Reader and nobody else.",
+   "manner": "Scrupulous, anxious.",
+   "voice": "Quick and low.",
+   "from": "the lore: his wife, scrupulous, anxious, kept the count the Pound stopped keeping, will show it to a Silt Reader only, thin, sharp, the tally board at her belt"
+  }
+ ]
+}

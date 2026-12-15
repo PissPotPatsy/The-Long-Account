@@ -62,6 +62,10 @@ of black empty space, I dont like that. the space has to be filled in with somet
 - **The gravenback in 3D** (it was a baked sprite): long and low on four thick upright legs, the shoulders above the hips, a ridge
   of eleven pale horn plates each cut with three grooves, two short grasping forelimbs folded under the chest, a short thick tail,
   and O43's head: larger, the jaw muscles bulging behind the eyes, large teeth.
+- **The lych-rook in 3D**, its own small skeleton with wings: a heavy black bird 0.45 m long, ash bloom on the black, a bare
+  bone-white face round the bill, ragged feathered thighs, the wings folded along the body when it walks and beating when the flock
+  gets up. **Lighter:** every 3D body now draws once per material, not once per part, and the beasts are no longer drawn off the
+  screen (a flock is 24 birds; the slabfleece's slabs and the gravenback's plates were dozens of draws each).
 - **The depth of field on high ground**: the focus was measured to a point 1 m above sea level, so on the highland (about 95 m up)
   everything near the party was blurred and the beasts showed as pale ghosts. It is measured to the party's own ground now.
 

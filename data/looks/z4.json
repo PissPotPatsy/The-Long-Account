@@ -1,0 +1,533 @@
+{
+ "zone": "z4",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Hilde Brennock",
+   "key": "hilde",
+   "age": 82,
+   "female": true,
+   "h": 1.6,
+   "build": "very straight",
+   "skin": "#c9a487",
+   "hair": "#e2ded6",
+   "hairStyle": "bun",
+   "eyes": "#6a7480",
+   "face": {
+    "jaw": 0.92,
+    "brow": 1.05,
+    "nose": 1.1,
+    "cheek": 1.05,
+    "width": 0.92,
+    "lines": 1.0
+   },
+   "dress": "A Keeper's undyed habit, a rope girdle with a knot for every hundred names, a hood thrown back.",
+   "carries": "A threshold stick of blackthorn; salt in a horn.",
+   "marks": [
+    "a rope girdle knotted for every hundred names"
+   ],
+   "text": "A very old woman, past eighty, and very straight, as if age had pulled her upward. White hair in a small hard knot, a long fine-lined face, pale blue eyes that do not flinch at a name. An undyed Keeper's habit with the hood thrown back and a rope girdle tied with a knot for every hundred dead she has named; there are many knots. She carries a blackthorn threshold stick and salt in a horn, and renews the threshold at the Steps with hands that shake until they touch the stone.",
+   "manner": "Calm, ceremonious, unsentimental about death.",
+   "voice": "A high clear voice used to carrying names across a hall.",
+   "from": "the lore: Mother Hilde, leader of the Keepers of the Steps, one of five who stayed and elected themselves, has named more dead than anyone alive, renews the threshold, very old, very straight, the rope girdle with a knot for every hundred names"
+  },
+  {
+   "name": "Brother Bede",
+   "key": "bede",
+   "age": 70,
+   "female": false,
+   "h": 1.74,
+   "build": "spare",
+   "skin": "#c4987a",
+   "hair": "#b8b4ac",
+   "hairStyle": "tonsure",
+   "eyes": "#d8d6d0",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.1,
+    "nose": 1.1,
+    "cheek": 1.0,
+    "width": 0.95,
+    "lines": 0.9
+   },
+   "dress": "A habit dusted with stone, sleeves pushed up.",
+   "carries": "A small cutting chisel and mallet.",
+   "marks": [
+    "milk-white eyes",
+    "fingertips worn smooth"
+   ],
+   "text": "A spare old man of about seventy with a grey fringe round a tonsure and milk-white blind eyes that rest slightly above your face. His fingertips are worn smooth from reading the cut names of the dead, and his habit is dusted with stone. He keeps the Register Hall, reads with his hands, and will cut any name you bring him with a small chisel and mallet he never puts far away.",
+   "manner": "Gentle, absorbed, unhurried; touches what he is told about.",
+   "voice": "Soft and warm.",
+   "from": "the lore: keeper of the Register Hall, blind, reads cut names with his fingertips, will cut a name brought to him, milk-white eyes, fingertips worn smooth, a habit dusted with stone"
+  },
+  {
+   "name": "Avice Stoke",
+   "key": "avice",
+   "age": 30,
+   "female": true,
+   "h": 1.66,
+   "build": "wiry",
+   "skin": "#c79a78",
+   "hair": "#4a3426",
+   "hairStyle": "shorn",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.2,
+    "width": 0.94,
+    "lines": 0.2
+   },
+   "dress": "A penitent's sackcloth over wool, rope sandals over wrapped feet, a carrying-strap across the chest.",
+   "carries": "One pole of a stretcher; a chisel for the bench warnings.",
+   "marks": [
+    "calloused shoulders from the stretcher poles"
+   ],
+   "text": "A wiry woman of thirty with dark hair shorn to stubble, a gaunt, serene face and blue-grey eyes that look at you with complete attention. A penitent's sackcloth over wool, rope sandals over wrapped feet, a carrying-strap across her chest. She carries the sick to the Steps on stretchers and keeps the warnings cut on the benches. Gentle, tireless, and a little frightening, because she believes the survivors were left behind to repay a debt.",
+   "manner": "Serene, tireless, quietly certain.",
+   "voice": "Low and kind.",
+   "from": "the lore: thirty, a penitent of the Corpseway, carries the sick to the Steps, keeps the bench warnings, gentle, tireless, a little frightening, met at a resting bench beside a stretcher"
+  },
+  {
+   "name": "Mara Venn",
+   "key": "maravenn",
+   "age": 58,
+   "female": true,
+   "h": 1.6,
+   "build": "small",
+   "skin": "#c9a487",
+   "hair": "#9a958c",
+   "hairStyle": "bun",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 0.95,
+    "lines": 0.85
+   },
+   "dress": "A cleaner's apron she still wears over a dark dress, spectacles bought with salt.",
+   "carries": "A copying board, ink, a reed pen.",
+   "marks": [
+    "ink in the creases of her palms"
+   ],
+   "text": "A small woman of about fifty-eight with grey hair in a bun and spectacles bought with salt pushed up on a narrow, intelligent face. Ink lives in the creases of her palms. She was the chapel's cleaner for nineteen years and still wears the cleaner's apron over a dark dress, out of stubbornness. She can read a hand and date an ink, and has been accused of appointing herself priest.",
+   "manner": "Dry, careful, defensive about the register.",
+   "voice": "Precise, a little sharp.",
+   "from": "the lore: copyist of Merewick, chapel cleaner for nineteen years, took the register when the priest fled, accused of appointing herself priest, reads a hand and dates an ink, ink in the palms' creases, the cleaner's apron, spectacles bought with salt"
+  },
+  {
+   "name": "Eda",
+   "key": "eda",
+   "age": 19,
+   "female": true,
+   "h": 1.62,
+   "build": "slight",
+   "skin": "#c79a78",
+   "hair": "#6b4a30",
+   "hairStyle": "braid",
+   "eyes": "#4a5a3a",
+   "face": {
+    "jaw": 0.92,
+    "brow": 0.9,
+    "nose": 0.95,
+    "cheek": 1.1,
+    "width": 0.95,
+    "lines": 0.0
+   },
+   "dress": "A reed-cutter's smock and wrapped shins.",
+   "carries": "A reed hook; the two copies of her grant in a crock at home.",
+   "marks": [
+    "reed-cuts on her hands"
+   ],
+   "text": "A slight young woman of about nineteen, the orphan grown, with a brown braid and a freckled open face, green-brown eyes, reed-cuts across both hands. A reed-cutter's smock, wrapped shins, a hook. She keeps her reed grant in two copies, the curling original and Mara's copy, in a crock on a shelf above her bed, and dried the pages while Mara copied. Not Edda Wray.",
+   "manner": "Shy, practical, proud of her grant.",
+   "voice": "Quiet.",
+   "from": "the lore: the orphan who keeps her reed grant in two copies, dried the pages, grown now, reed-cuts on her hands, the crock above her bed, not Edda Wray"
+  },
+  {
+   "name": "The miller of Merewick",
+   "key": "miller",
+   "age": 68,
+   "female": false,
+   "h": 1.7,
+   "build": "stooped",
+   "skin": "#c4987a",
+   "hair": "#cfccc4",
+   "hairStyle": "thin",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.1,
+    "cheek": 1.0,
+    "width": 1.0,
+    "lines": 0.95
+   },
+   "dress": "A miller's floury coat gone grey, a knitted cap; his son, about thirty, in the same coat newer.",
+   "carries": "A sack-hook.",
+   "marks": [
+    "a hooked stroke beside his name in a collector's book"
+   ],
+   "text": "An old stooped miller, if he still lives, about sixty-eight, white-haired under a knitted cap, flour ground into the weave of his coat and the lines of his face. Pale eyes that have learned to wait. His son, about thirty, broad and anxious, wears the same coat newer and keeps the bridge and lets the water pass. A collector marked the old man with a hooked stroke meaning interested witness; rumour made it liar.",
+   "manner": "Weary, careful with words.",
+   "voice": "Slow; the son's quick and defensive.",
+   "from": "the lore: held the diversion grant with its duties, keep the bridge, let the water pass, the hooked stroke (interested witness) that rumour made liar, whether he still lives is left open; his son"
+  },
+  {
+   "name": "Harl's widow",
+   "key": "harlwidow",
+   "age": 48,
+   "female": true,
+   "h": 1.63,
+   "build": "thin",
+   "skin": "#b88a66",
+   "hair": "#6e655a",
+   "hairStyle": "tied",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.96,
+    "lines": 0.75
+   },
+   "dress": "A dark wool dress, a widow's band, a shawl; her daughter, about sixteen, in her father's coat.",
+   "carries": "The written deferral of her cart claim, folded small.",
+   "marks": [
+    "a folded paper she touches when anxious"
+   ],
+   "text": "Harl's widow, about forty-eight, thin, grey-brown hair tied back, a worn, tight face that keeps its grief behind good manners. She carries the written deferral of her cart claim folded small in her bodice and touches it when she is anxious. Her daughter, about sixteen, wears Harl's coat with the sleeves turned up. Harl is dead; soldiers took his cart north with his son and neither returned.",
+   "manner": "Polite, tenacious, tired.",
+   "voice": "Low and controlled.",
+   "from": "the lore: soldiers took Harl's cart north with his son, neither returned, no discharge recorded, Harl is dead, the widow's cart claim deferred and the deferral written; his widow and daughter"
+  },
+  {
+   "name": "Sib Arden",
+   "key": "sib",
+   "age": 40,
+   "female": true,
+   "h": 1.62,
+   "build": "gaunt",
+   "skin": "#c9a487",
+   "hair": "#8a6a46",
+   "hairStyle": "loose",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.92,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.25,
+    "width": 0.92,
+    "lines": 0.6
+   },
+   "dress": "A reed hamlet's patched shawl over a long smock.",
+   "carries": "Nothing.",
+   "marks": [
+    "a voice not yet sure it is hers"
+   ],
+   "text": "A gaunt woman of about forty with fair-brown hair loose about a hollow face and blue-grey eyes that search yours to see if you believe her. A patched shawl over a long smock. She speaks very softly, as if she is still not sure her voice is hers. She says she came back from silence, the third stage of ash-lung; the answer stays uncertain.",
+   "manner": "Hesitant, hopeful, guarded.",
+   "voice": "Very soft.",
+   "from": "the lore: of the reed hamlets beyond Merewick, says she came back from silence, the answer uncertain, about forty, speaks very softly as if not sure her voice is hers"
+  },
+  {
+   "name": "Dowsett Starke",
+   "key": "dowsett",
+   "age": 61,
+   "female": false,
+   "h": 1.75,
+   "build": "heavy",
+   "skin": "#b58460",
+   "hair": "#8e8a82",
+   "hairStyle": "cropped",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.05,
+    "nose": 1.1,
+    "cheek": 1.0,
+    "width": 1.05,
+    "lines": 0.85
+   },
+   "dress": "A cutter's leather jerkin, a fur hat, a horn on a cord.",
+   "carries": "The count of turns, cut on a staff.",
+   "marks": [
+    "a cutter's back"
+   ],
+   "text": "A heavy man of about sixty-one with grey hair cropped under a fur hat, a broad weathered face and brown eyes that keep looking north for his brother Odo, who is dead and he does not know it. A cutter's leather jerkin, a horn on a cord, and a staff cut with the count of whose turn it is at the Nine Stakes. He keeps the bargain stone.",
+   "manner": "Steady, stubborn about turns, hopeful.",
+   "voice": "Deep, slow.",
+   "from": "the lore: keeps the bargain stone at the Nine Stakes and the count of turns, Odo Starke's brother, does not know Odo is dead",
+   "stubble": true
+  },
+  {
+   "name": "Mattock",
+   "key": "mattock",
+   "age": 79,
+   "female": false,
+   "h": 1.66,
+   "build": "gnarled",
+   "skin": "#a8714f",
+   "hair": "#e2ded6",
+   "hairStyle": "thin",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.15,
+    "nose": 1.15,
+    "cheek": 1.0,
+    "width": 1.0,
+    "lines": 1.0
+   },
+   "dress": "An ancient cutter's smock, rags round the knees.",
+   "carries": "A cutter's slane, the blade worn to a sliver.",
+   "marks": [
+    "a back bent from sixty years of cutting"
+   ],
+   "text": "The oldest cutter of the Nine Stakes, near eighty, gnarled and bent nearly double by sixty years at the turf, white-haired, with a face like a root and sharp grey eyes. An ancient smock, rags round the knees, a slane worn to a sliver. He remembers the last re-driving of the stakes and which family each one bounds, and tells it to anyone who will crouch to his height.",
+   "manner": "Garrulous, exact about stakes, vague about everything else.",
+   "voice": "Cracked and high.",
+   "from": "the lore: the oldest cutter of the Nine Stakes, remembers the last re-driving, knows which family each stake bounds",
+   "beard": "#e2ded6"
+  },
+  {
+   "name": "Aldous Penk",
+   "key": "penk",
+   "age": 57,
+   "female": false,
+   "h": 1.76,
+   "build": "heavy",
+   "skin": "#c9a487",
+   "hair": "#7a7268",
+   "hairStyle": "thin",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 1.08,
+    "lines": 0.75
+   },
+   "dress": "A reeve's dark gown, a heavy chain of office.",
+   "carries": "A ledger under his arm.",
+   "marks": [
+    "a bad hip he will not mention"
+   ],
+   "text": "A heavy man of about fifty-seven with thinning grey hair, a broad clean-shaven face, and grey eyes that weigh who eats this winter. A reeve's dark gown, a heavy chain of office, a ledger under his arm. He walks with the stiffness of a bad hip he will not mention. He chairs the Wardmote and believes, with reason, that the Conditions saved Dunmere.",
+   "manner": "Measured, reasonable, implacable.",
+   "voice": "A council voice, even and loud enough.",
+   "from": "the lore: Reeve of Dunmere, chair of the Wardmote of twelve householders, believes the Conditions saved the town, decides who eats, the heavy chain, the ledger, the bad hip"
+  },
+  {
+   "name": "Ysolde Vey",
+   "key": "ysolde",
+   "age": 44,
+   "female": true,
+   "h": 1.7,
+   "build": "tall",
+   "skin": "#c4987a",
+   "hair": "#4a3a2e",
+   "hairStyle": "braid",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.1,
+    "width": 0.96,
+    "lines": 0.6
+   },
+   "dress": "A heavy cloak against the mere wind, a gate-reeve's badge.",
+   "carries": "A lantern on a pole, her grandfather's name scratched on its frame.",
+   "marks": [
+    "wind-reddened cheeks"
+   ],
+   "text": "A tall woman of about forty-four with a dark braid pinned under her hood and a long wind-reddened face, blue-grey eyes that have watched a great many people walk away from her gate. A heavy cloak against the mere wind, a gate-reeve's badge. She carries Garran's Lantern on a pole, her grandfather's name scratched on its frame, and reads the Conditions at the gate. She has turned away more people than anyone alive.",
+   "manner": "Formal, sorrowful, unbending.",
+   "voice": "Clear; trained to be heard across water.",
+   "from": "the lore: gate-reeve of Dunmere, reads the Conditions at the gate, keeps Garran's Lantern lit, has turned away more people than anyone alive, the lantern on a pole, the cloak, her grandfather's name on the frame"
+  },
+  {
+   "name": "Hulda Haskett",
+   "key": "hulda",
+   "age": 63,
+   "female": true,
+   "h": 1.66,
+   "build": "powerful",
+   "skin": "#a8714f",
+   "hair": "#bdb8ae",
+   "hairStyle": "tied",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.06,
+    "lines": 0.85
+   },
+   "dress": "A smith's leather apron and sleeves, a cloth tied over the hair.",
+   "carries": "A nail-header and hammer.",
+   "marks": [
+    "forge-pitted forearms"
+   ],
+   "text": "The eldest of the Nailhouse smiths, about sixty-three, powerfully built, grey hair under a tied cloth, a broad face reddened by the fire and dark watchful eyes. A leather apron and sleeves over pitted forearms, a nail-header and hammer. She will not sell a spear-head to anyone she has not fed first.",
+   "manner": "Hospitable, then hard as iron.",
+   "voice": "Big and hoarse.",
+   "from": "the lore: smiths of the Nailhouse, Hulda the eldest, will not sell a spear-head to anyone she has not fed first"
+  },
+  {
+   "name": "Ware Haskett",
+   "key": "ware",
+   "age": 38,
+   "female": false,
+   "h": 1.78,
+   "build": "strong",
+   "skin": "#a8714f",
+   "hair": "#4a3426",
+   "hairStyle": "cropped",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.0,
+    "width": 1.02,
+    "lines": 0.4
+   },
+   "dress": "A treadle-worker's leather leggings, a sooty shirt, a counting cord.",
+   "carries": "The nail count, knotted on a cord.",
+   "marks": [
+    "one leg thicker from the treadle"
+   ],
+   "text": "Hulda's son, about thirty-eight, strong, dark hair cropped, his mother's broad face and a patient look. He works the treadle and keeps the count in the nail-loft on a knotted cord, and one of his legs is visibly thicker from it.",
+   "manner": "Careful, reliable.",
+   "voice": "Quiet.",
+   "from": "the lore: Ware, Hulda's son, works the treadle and keeps the count in the nail-loft",
+   "stubble": true
+  },
+  {
+   "name": "Agna Haskett",
+   "key": "agna",
+   "age": 33,
+   "female": true,
+   "h": 1.69,
+   "build": "sturdy",
+   "skin": "#a8714f",
+   "hair": "#5a4030",
+   "hairStyle": "braid",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.0,
+    "lines": 0.3
+   },
+   "dress": "A carter's coat, a smith's leather bracers.",
+   "carries": "A carter's whip; nail kegs.",
+   "marks": [
+    "forge-burn on one cheek"
+   ],
+   "text": "The youngest Haskett, about thirty-three, sturdy, a brown braid, a small forge burn on her left cheek and a quick grin. A carter's coat over smith's bracers. She goes out on the carts to the White Trees and brings back news with the nails.",
+   "manner": "Lively, daring.",
+   "voice": "Quick, laughing.",
+   "from": "the lore: Agna goes out on the carts to the White Trees"
+  },
+  {
+   "name": "Bet Oxlade",
+   "key": "bet",
+   "age": 50,
+   "female": true,
+   "h": 1.6,
+   "build": "square",
+   "skin": "#b07a58",
+   "hair": "#6e655a",
+   "hairStyle": "tied",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 1.06,
+    "lines": 0.7
+   },
+   "dress": "A man's eelskin jerkin, red bare arms, skirts tucked up.",
+   "carries": "A pole twice her height notched at every depth she has sounded.",
+   "marks": [
+    "red arms"
+   ],
+   "text": "A square woman of about fifty with grey-brown hair tied back, red arms bare to the shoulder in all weathers, and a blunt, weathered face with sharp brown eyes. A man's eelskin jerkin, skirts tucked up. She poles the mere ways with a pole twice her height notched at every depth she has ever sounded, reads the mere-striders for the set of the water, and is proud of never having lost a fare. She will not go near a moved stake.",
+   "manner": "Blunt, exact, proud.",
+   "voice": "Loud enough to cross water.",
+   "from": "the lore: about fifty, puntwoman of the mere ways, blunt, exact, never lost a fare, reads the mere-striders, will not go near a moved stake, square, red-armed, the man's eelskin jerkin, the notched pole"
+  },
+  {
+   "name": "Nan Curlew",
+   "key": "nan",
+   "age": 45,
+   "female": true,
+   "h": 1.78,
+   "build": "tall",
+   "skin": "#b58460",
+   "hair": "#5a4030",
+   "hairStyle": "tied",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.3,
+    "width": 0.94,
+    "lines": 0.65
+   },
+   "dress": "Peat-brown from boot to hood like all the Crooked Line.",
+   "carries": "A long pole for pulling stakes.",
+   "marks": [
+    "hollow cheeks"
+   ],
+   "text": "A tall, hollow-cheeked woman of about forty-five, a stake-hand's daughter who was never taken on, peat-brown from boot to hood like the rest of the Crooked Line. Dark hair tied under the hood, a gaunt face and brown eyes that find every true stake in the fen and hate each one. She poles a flat black punt with no rowlocks and pulls stakes.",
+   "manner": "Bitter, clever, quick to scorn.",
+   "voice": "Sharp.",
+   "from": "the lore: about forty-five, leader of the Crooked Line, the stake-shifters, a stake-hand's daughter never taken on, finds every true stake and hates each one, peat-brown boot to hood, flat black punts, tall, hollow-cheeked"
+  },
+  {
+   "name": "Lob Ferriter",
+   "key": "lob",
+   "age": 25,
+   "female": false,
+   "h": 1.8,
+   "build": "wide",
+   "skin": "#b88a66",
+   "hair": "#6b4a30",
+   "hairStyle": "shaggy",
+   "eyes": "#5a5a4a",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.0,
+    "width": 1.1,
+    "lines": 0.1
+   },
+   "dress": "Peat-brown from boot to hood, the Crooked Line's colour.",
+   "carries": "A punt pole; a stake, which he is putting back.",
+   "marks": [
+    "slow, careful hands"
+   ],
+   "text": "Nan Curlew's puntsman, about twenty-five, wide and slow, peat-brown from boot to hood, brown hair sticking out under the hood and a wide placid face. Mild grey-brown eyes. He has begun putting stakes back when she is not looking, and his hands are careful with them.",
+   "manner": "Slow, decent, conflicted.",
+   "voice": "Deep, slow.",
+   "from": "the lore: about twenty-five, Nan Curlew's puntsman, wide and slow, has begun putting stakes back when she is not looking",
+   "stubble": true
+  }
+ ]
+}
