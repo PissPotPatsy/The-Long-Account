@@ -35,6 +35,11 @@ const camera = new THREE.PerspectiveCamera(31, 16 / 9, 2, 700);
 const frame = new Frame(renderer, scene, root, camera), ash = buildAsh(root);
 let w11Dark = 1;      // W11's dark, 1 when the scene does not hold it
 const hemi = new THREE.HemisphereLight(0x9aa6b3, 0x5d564f, 1.7); root.add(hemi); const sunL = new THREE.DirectionalLight(0xff9a6a, 0.9); sunL.position.set(-21, 25, -50); root.add(sunL);
+// the sun's own shadows (sitting 101, O54): a map 32 m across that follows the party, drawn once a frame before the world (not in the
+// meres' mirror); the figures cast, and the land, the walls and the growth take it. ?noshadow leaves only the round shadows underfoot.
+const SHADOWS = !/[?&]noshadow\b/.test(location.search), sunDir = new THREE.Vector3(-21, 25, -50);
+if (SHADOWS) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false; sunL.castShadow = true; const sc = sunL.shadow.camera; sc.left = -16; sc.right = 16; sc.top = 16; sc.bottom = -16; sc.near = 1; sc.far = 220; sunL.shadow.mapSize.set(1024, 1024); sunL.shadow.bias = -0.0008; sunL.shadow.normalBias = 0.04; root.add(sunL.target); }
+const shadowsFollow = () => { if (!SHADOWS) return; sunL.target.position.set(camAt.x, camY, camAt.z); sunL.position.copy(sunL.target.position).addScaledVector(sunDir.clone().normalize(), 110); let n = 0; root.traverse((o) => { if ((o.isMesh || o.isInstancedMesh) && !o.userData.rs && o.material && !o.material.isMeshBasicMaterial && !o.material.isShaderMaterial) { o.receiveShadow = true; o.userData.rs = 1; n++; } }); return n; };
 const say = (t) => { const e = $('tell'); e.textContent = t; e.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => e.classList.remove('on'), 5200); };
 const tex = (cv, rx = 1, rz = 1) => { const t = new THREE.CanvasTexture(cv); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, rz); return t; };
 
@@ -49,7 +54,8 @@ class Fig {
   constructor(kind, x, z, face = 1) {
     const { s, t } = texOfKind(kind); this.kind = kind; this.pos = new THREE.Vector3(x, 0, z); this.to = null; this.face = face; this.t = Math.random() * 3; this.dist = 0; this.speed = 2.3; this.tex = t;
     if (hasBeast(kind) && !NO3D) { this.body = makeBeast(kind); this.beast = true; this.mesh = this.body.group; this.yaw = face > 0 ? Math.PI / 2 : -Math.PI / 2; root.add(this.mesh); }
-    else if (has3d(kind) && !NO3D) { this.body = makeBody(kind); arm3d(this.body, KIT3D[kind] || this.body.look.kit || {}); this.mesh = this.body.group; this.yaw = face > 0 ? Math.PI / 2 : -Math.PI / 2; root.add(this.mesh); }      // O48: the three in 3D
+    else if (has3d(kind) && !NO3D) { this.body = makeBody(kind); arm3d(this.body, KIT3D[kind] || this.body.look.kit || {}); this.mesh = this.body.group; this.yaw = face > 0 ? Math.PI / 2 : -Math.PI / 2; root.add(this.mesh); }
+    if (this.body) this.mesh.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.userData.rs = 1; } });      // a figure casts its own shadow (sitting 101) and does not take its own      // O48: the three in 3D
     else {
     const g = new THREE.PlaneGeometry(s.fw * PX, s.fh * PX); g.translate(4 * PX, s.fh * PX / 2 - 10 * PX, 0);
     this.mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide })); this.mesh.rotation.x = -0.2; root.add(this.mesh); }
@@ -580,12 +586,12 @@ function weatherLook(dt) {
   if (!wx) return 1; wx.tick(dt); const n = wx.now(), sh = (id) => wx.share(id);
   scene.fog.density = 0.0125 * Math.pow(24 / n.sight, 0.62);
   const fc = new THREE.Color(0x24282b).lerp(new THREE.Color(0x2c3a2a), sh('miasma')).lerp(new THREE.Color(0x3a1f14), sh('squall') * 0.8).lerp(new THREE.Color(0x1d2733), sh('hoarfrost') * 0.8).lerp(new THREE.Color(0x1c2024), sh('sleet') * 0.6); scene.fog.color.copy(fc);
-  hemi.intensity = (state.indoors ? 0.42 : 1) * (1.7 + 0.9 * sh('hoarfrost') + 0.35 * sh('calm') - 0.35 * sh('sleet') - 0.2 * sh('miasma')); hemi.color.set(0x9aa6b3).lerp(new THREE.Color(0xbfd6ff), sh('hoarfrost')).lerp(new THREE.Color(0xff9a6a), sh('squall') * 0.6).lerp(new THREE.Color(0xa9c49a), sh('miasma') * 0.5);
+  hemi.intensity = (state.indoors ? 0.42 : 1) * ((SHADOWS ? 1.45 : 1.7) + 0.9 * sh('hoarfrost') + 0.35 * sh('calm') - 0.35 * sh('sleet') - 0.2 * sh('miasma')); hemi.color.set(0x9aa6b3).lerp(new THREE.Color(0xbfd6ff), sh('hoarfrost')).lerp(new THREE.Color(0xff9a6a), sh('squall') * 0.6).lerp(new THREE.Color(0xa9c49a), sh('miasma') * 0.5);
   fallM.uniforms.t.value = tNow; fallM.uniforms.c.value.copy(camAt); fallM.uniforms.sleet.value = 0; fallM.uniforms.cinder.value = sh('squall') * 0.5; streakM.uniforms.t.value = tNow; streakM.uniforms.c.value.copy(camAt); const roofed = state.indoors ? 0.06 : 1; streakM.uniforms.sleet.value = sh('sleet') * roofed; streakM.uniforms.cinder.value = sh('squall') * roofed; fallM.uniforms.frost.value *= roofed; fallM.uniforms.frost.value = sh('hoarfrost');
   ash.uniforms.px.value = (state.indoors ? 0.15 : 1) * 2 * (sh('ashfall') + 0.5 * sh('miasma') + 0.6 * sh('sleet') + 0.8 * sh('squall'));        // nothing falls in the Calm or the frost
   { const out = sh('ashfall') + sh('squall') < 0.5; for (const h of herons) h.visible = out; }      // the lore: herons go to ground in ashfall and in a squall
   moths.visible = sh('sleet') < 0.5; lamp.intensity = 13 * (1 + 0.25 * sh('squall') - 0.3 * sh('sleet'));
-  state.weather = n.id; state.sight = n.sight; hourLook(dt); hemi.intensity *= w11Dark; if (clock.hour == null) sunL.intensity = 0.9; sunL.intensity *= w11Dark; return n.footing; }      // W11: the dark of the service passage        // Edda's lamp, as on the Causeway
+  state.weather = n.id; state.sight = n.sight; hourLook(dt); hemi.intensity *= w11Dark; if (clock.hour == null) sunL.intensity = SHADOWS ? 1.4 : 0.9; sunL.intensity *= w11Dark; return n.footing; }      // W11: the dark of the service passage        // Edda's lamp, as on the Causeway
 // ---- the hour's light (new, sitting 69). The weather sets the light as it always has; the hour then moves it,
 // so a miasma stays green and a frost blue at every hour. The look every scene was made under is near the dusk's:
 // at dusk it is only warmed and dimmed a little. Night is the open rules' darkness with the ash for a sky: the fog closes, the ground goes blue-black,
@@ -611,8 +617,8 @@ function hourLook(dt) {
   const fr = mixOf('fog'), hr = mixOf('hemi'), indoorsK = state.indoors ? 0.5 : 1, ease = (v) => 1 + (v - 1) * indoorsK;
   scene.fog.color.setRGB(scene.fog.color.r * fr[0], scene.fog.color.g * fr[1], scene.fog.color.b * fr[2]); scene.fog.density *= 1 + 0.4 * nt * indoorsK;
   hemi.color.setRGB(hemi.color.r * hr[0], hemi.color.g * hr[1], hemi.color.b * hr[2]); hemi.intensity *= ease(mixOf('hemiI')[0]);
-  const sc = mixOf('sun'), si = Math.max(sc[0], sc[1], sc[2]); sunL.intensity = 0.9 * si; if (si > 0) sunL.color.setRGB(sc[0] / si, sc[1] / si, sc[2] / si);
-  sunL.position.set(Math.cos(f.az) * 50 * Math.max(0.25, Math.cos(f.el)), 6 + Math.sin(Math.max(0, f.el)) * 60, -50 + Math.sin(f.az) * 18);      // east at dawn, high and to the south at noon, west at dusk
+  const sc = mixOf('sun'), si = Math.max(sc[0], sc[1], sc[2]); sunL.intensity = (SHADOWS ? 1.4 : 0.9) * si; if (si > 0) sunL.color.setRGB(sc[0] / si, sc[1] / si, sc[2] / si);
+  sunDir.set(Math.cos(f.az) * 50 * Math.max(0.25, Math.cos(f.el)), 6 + Math.sin(Math.max(0, f.el)) * 60, -50 + Math.sin(f.az) * 18);      // east at dawn, high and to the south at noon, west at dusk
   const wu = frame.water && frame.water.material.uniforms; if (wu && wu.skyLo) { wu.skyLo.value.fromArray(mixOf('skyLo')); wu.skyHi.value.fromArray(mixOf('skyHi')); wu.glitC.value.fromArray(mixOf('glit')); }
   lampK = 1 + 0.45 * nt - 0.3 * dy;
   state.hour = Math.round(clock.hour * 100) / 100; state.part = part; state.sun = f.kind; state.clear = Math.round(f.clear * 100) / 100;
@@ -4023,6 +4029,7 @@ function step(dt) {
   { const a = moths.geometry.attributes.position, e = party[2]; for (let i = 0; i < 14; i++) { const ph = tNow * (1.3 + i * 0.17) + i * 2.4, rr = 0.35 + 0.3 * Math.sin(tNow * 0.7 + i); a.setXYZ(i, e.pos.x + 0.5 + Math.cos(ph) * rr, e.pos.y + 1.5 + Math.sin(ph * 1.7 + i) * 0.35, e.pos.z + 0.4 + Math.sin(ph) * rr); } a.needsUpdate = true; }
   if (talk) { talk.walk(dt, lead.dist !== talk.seen && !(wx && (wx.quiet || wx.deaf)), state.onWay ? (state.near && state.near.d < 45 ? 'near' : 'road') : 'off'); talk.seen = lead.dist; talk.frame(dt); }
   ash.uniforms.t.value = tNow; ash.uniforms.c.value.copy(camAt);
+  if (shadowsFollow.k = ((shadowsFollow.k || 0) + 1) % 30, SHADOWS) { if (shadowsFollow.k === 1) shadowsFollow(); else { sunL.target.position.set(camAt.x, camY, camAt.z); sunL.position.copy(sunL.target.position).addScaledVector(sunDir.clone().normalize(), 110); } }
   if (window.__region.draw !== false) frame.render(tNow, camera.position.distanceTo(new THREE.Vector3(camAt.x, camY + 1, camAt.z)), 0);      // held on the party at its own ground (the highland stands ~95 m up)
   const r = canvas.getBoundingClientRect(), v = new THREE.Vector3();
   for (const p of state.places) { const show = p.d < Math.min(45, (state.sight || 24) * 1.9); p.tag.hidden = !show; if (show) { v.set(p.x, 3.2, p.z - 2.5); v.project(camera); p.tag.style.left = Math.max(90, Math.min(r.width - 90, (v.x + 1) / 2 * r.width)) + 'px'; p.tag.style.top = ((1 - v.y) / 2 * r.height) + 'px'; } }
