@@ -1,0 +1,271 @@
+{
+ "zone": "z8b",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Ysabeau, Queen",
+   "key": "ysabeau",
+   "age": 46,
+   "female": true,
+   "h": 1.68,
+   "build": "upright",
+   "skin": "#d6b8a0",
+   "hair": "#5a3a26",
+   "hairStyle": "braid",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 0.55
+   },
+   "dress": "A queen's deep blue gown with grey fur at the cuffs, a plain gold circlet, a travelling cloak.",
+   "carries": "A writ in a sealed case.",
+   "marks": [
+    "a seal-ring on her thumb"
+   ],
+   "text": "The Queen of Vauclere, about forty-six, crowned S.10, upright and composed, dark brown hair in braids pinned under a plain gold circlet, a long intelligent face and blue-grey eyes that read the receipts' worth in a glance. A deep blue gown with grey fur at the cuffs, a seal-ring on her thumb. She wants the receipts honoured in paper and a writ carried north; her father took in the treasury ships.",
+   "manner": "Gracious, calculating, firm.",
+   "voice": "Low and measured.",
+   "from": "the lore: Queen of Vauclere, crowned S.10, wants the receipts honoured in paper and a writ carried north, her father took in the treasury ships"
+  },
+  {
+   "name": "Osbert, called the Fifth",
+   "key": "osbert",
+   "age": 19,
+   "female": false,
+   "h": 1.76,
+   "build": "slight",
+   "skin": "#d6b8a0",
+   "hair": "#b08a5a",
+   "hairStyle": "swept",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 0.0
+   },
+   "dress": "A prince's black doublet a size large, a chain with a lion pendant, soft court shoes.",
+   "carries": "Nothing; others carry his seal.",
+   "marks": [
+    "a habit of looking to his chancellors before he answers"
+   ],
+   "text": "About nineteen, slight and fair, with light brown hair combed back, a narrow, unformed, earnest face and blue-grey eyes that look to his chancellors before he answers. A black doublet a size too large, a chain with a lion pendant, soft court shoes. Said to be Aldric IV's grandson, born in exile at Saint-Aumere; the chancery issues paper in his name. He has never seen the country he is king of.",
+   "manner": "Polite, uncertain, curious about the north.",
+   "voice": "Light, careful.",
+   "from": "the lore: nineteen, said to be Aldric IV's grandson, born in exile at Saint-Aumere, the chancery issues paper in his name, has never seen the country he is king of"
+  },
+  {
+   "name": "Lambert Strand, Prior",
+   "key": "lambert",
+   "age": 52,
+   "female": false,
+   "h": 1.74,
+   "build": "soft",
+   "skin": "#d6b8a0",
+   "hair": "#8e8a82",
+   "hairStyle": "tonsure",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 1.04,
+    "lines": 0.6
+   },
+   "dress": "An Orlen grey habit of good cloth, a prior's cross on a chain.",
+   "carries": "The Orlen registers' keys.",
+   "marks": [
+    "soft white hands"
+   ],
+   "text": "The head of the Keeping in Exile, about fifty-two, soft and well-kept, a grey tonsure, a round guarded face and grey eyes that shut a subject before it opens. An Orlen grey habit of good cloth and a prior's cross. Abbot Hamon Strand's nephew; he keeps Orlen's registers and wants silence about a blessing his uncle gave in S.-1.",
+   "manner": "Smooth, evasive, protective of the house.",
+   "voice": "Soft.",
+   "from": "the lore: head of the Keeping in Exile, Abbot Hamon Strand's nephew, keeps Orlen's registers, wants silence about a blessing his uncle gave in S.-1"
+  },
+  {
+   "name": "Master Geoffrey Oake",
+   "key": "oake",
+   "age": 60,
+   "female": false,
+   "h": 1.7,
+   "build": "stooped",
+   "skin": "#d6b8a0",
+   "hair": "#bdb8ae",
+   "hairStyle": "thin",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 0.92,
+    "brow": 1.0,
+    "nose": 1.1,
+    "cheek": 1.0,
+    "width": 0.94,
+    "lines": 0.9
+   },
+   "dress": "Threadbare court black, a chain of office with links sold out of it.",
+   "carries": "Spectacles of smoked horn; a chancery seal-book.",
+   "marks": [
+    "a chain with gaps"
+   ],
+   "text": "The clerk of the Orlen chancery in exile, about sixty, stooped and tired, thin grey hair, a long dry face behind spectacles of smoked horn. Threadbare court black and a chain of office with links sold out of it. Punctilious, loyal past reason; he can say whether a paper under Osbert's seal is good.",
+   "manner": "Punctilious, weary, loyal.",
+   "voice": "Dry and formal.",
+   "from": "the lore: clerk of the Orlen chancery in exile, about sixty, punctilious, tired, loyal past reason, can judge a paper under Osbert's seal, threadbare court black, the chain with links sold out, smoked horn spectacles"
+  },
+  {
+   "name": "Dame Oriane Vasse",
+   "key": "oriane",
+   "age": 50,
+   "female": true,
+   "h": 1.67,
+   "build": "upright",
+   "skin": "#c9a487",
+   "hair": "#4a3a2e",
+   "hairStyle": "bun",
+   "eyes": "#5a4a3a",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.96,
+    "lines": 0.6
+   },
+   "dress": "A gown turned twice and still the best in the room, a lace collar.",
+   "carries": "A ring of cellar keys.",
+   "marks": [
+    "perfect posture"
+   ],
+   "text": "The keeper of the guest-house, about fifty, upright, dark hair in a neat bun, a fine-boned composed face and brown eyes that keep the reckoning. A gown turned twice and still the best in the room, a lace collar, and a ring of cellar keys. Gracious, exact about what the company owes.",
+   "manner": "Gracious, exact.",
+   "voice": "Polished.",
+   "from": "the lore: keeper of the guest-house, about fifty, gracious, exact about the reckoning, upright, the ring of cellar keys, the gown turned twice and still the best in the room"
+  },
+  {
+   "name": "Brother Osmund Lyle",
+   "key": "osmund",
+   "age": 45,
+   "female": false,
+   "h": 1.75,
+   "build": "lean",
+   "skin": "#c4987a",
+   "hair": "#6b4a30",
+   "hairStyle": "tonsure",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.96,
+    "lines": 0.6
+   },
+   "dress": "An Orlen grey habit patched with Vauclere blue.",
+   "carries": "A spade.",
+   "marks": [
+    "earth under every nail",
+    "a tonsure grown out"
+   ],
+   "text": "The lay brother who keeps the Exiles' Ground, about forty-five, lean, a tonsure grown out, a quiet homesick face and blue-grey eyes. An Orlen grey habit patched with Vauclere blue, earth under every nail, a spade. He left his country at fifteen and knows who paid for the slab with no death year.",
+   "manner": "Quiet, homesick, kind.",
+   "voice": "Soft, northern still.",
+   "from": "the lore: lay brother of the Priory, keeper of the Exiles' Ground, about forty-five, quiet, homesick for a country left at fifteen, knows who paid for the slab with no death year, tonsure grown out, grey habit patched with blue, earth under every nail"
+  },
+  {
+   "name": "Mathurin",
+   "key": "mathurin",
+   "age": 80,
+   "female": false,
+   "h": 1.5,
+   "build": "tiny",
+   "skin": "#8c5e40",
+   "hair": "#e2ded6",
+   "hairStyle": "thin",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.1,
+    "cheek": 1.1,
+    "width": 0.96,
+    "lines": 1.0
+   },
+   "dress": "A smock, a hat of vine-bark.",
+   "carries": "A pruning knife worn to a sliver; cuttings in damp moss.",
+   "marks": [
+    "brown as a vine root"
+   ],
+   "text": "The old vine-dresser of the Hidden Clos, about eighty, tiny and folded, brown as a vine root, white stubble, a crinkled merry face and bright dark eyes. A smock, a hat of vine-bark, a pruning knife worn to a sliver. Cheerful, and deaf when asked whose the Clos is; a cutting from him is worth an estate, and he gives them to people he likes.",
+   "manner": "Cheerful, sly.",
+   "voice": "Cracked and amused.",
+   "from": "the lore: the old vine-dresser of the Hidden Clos, about eighty, cheerful, deaf when asked whose the Clos is, a cutting worth an estate given to people he likes, tiny, folded, brown as a vine root, the pruning knife worn to a sliver, the vine-bark hat",
+   "stubble": true
+  },
+  {
+   "name": "Jehan Tasse",
+   "key": "jehan",
+   "age": 55,
+   "female": false,
+   "h": 1.68,
+   "build": "bow-legged",
+   "skin": "#b07a58",
+   "hair": "#6e655a",
+   "hairStyle": "cropped",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.04,
+    "lines": 0.7
+   },
+   "dress": "A presser's stained smock, bare forearms.",
+   "carries": "A blessing-staff of vine.",
+   "marks": [
+    "a singer's chest",
+    "hands like roots"
+   ],
+   "text": "The leader of the Gleaners, about fifty-five, a master presser, bow-legged with a singer's chest and hands like roots, grey-brown hair cropped and a short beard, a big kind face. A grape-stained smock, bare forearms. He blesses each field before the line goes in.",
+   "manner": "Warm, ceremonious, generous.",
+   "voice": "A rich singing voice.",
+   "from": "the lore: leader of the Gleaners, about fifty-five, a master presser, blesses each field, bow-legged, a singer's chest, hands like roots",
+   "beard": "#6e655a"
+  },
+  {
+   "name": "Perrine Aubrac",
+   "key": "perrine",
+   "age": 30,
+   "female": true,
+   "h": 1.64,
+   "build": "wiry",
+   "skin": "#b58460",
+   "hair": "#3a2c22",
+   "hairStyle": "braid",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.95,
+    "lines": 0.25
+   },
+   "dress": "A gleaner's smock and headcloth.",
+   "carries": "A vine-tie knotted with the count of who has eaten.",
+   "marks": [
+    "hard hands"
+   ],
+   "text": "Second of the Gleaners, about thirty, wiry, a black braid under a headcloth, a sharp sunburned face and dark eyes. A gleaner's smock and a vine-tie knotted with the count of who has eaten. Harder than Jehan.",
+   "manner": "Hard, practical.",
+   "voice": "Clipped.",
+   "from": "the lore: second of the Gleaners, about thirty, keeps the count of who has eaten in knots on a vine-tie, harder than he is"
+  }
+ ]
+}

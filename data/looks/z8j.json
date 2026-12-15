@@ -1,0 +1,35 @@
+{
+ "zone": "z8j",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Morwen Pascoe",
+   "key": "morwen",
+   "age": 25,
+   "female": true,
+   "h": 1.74,
+   "build": "long-legged",
+   "skin": "#b07a58",
+   "hair": "#c8b08a",
+   "hairStyle": "braid",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 0.2
+   },
+   "dress": "A salt-raker's short smock, sun hat, stilts.",
+   "carries": "A rake as wide as a door; a terrapin basket on her back.",
+   "marks": [
+    "sun-bleached"
+   ],
+   "text": "A salt-raker of about twenty-five, long-legged on stilts and awkward off them, sun-bleached hair in a braid and brown skin, a shy narrow face and blue-grey eyes that read the flats. A short smock, a sun hat, a rake as wide as a door and a terrapin basket on her back. She crosses the flats by the one safe line at any tide.",
+   "manner": "Shy, observant, fearless on the flats.",
+   "voice": "Quiet.",
+   "from": "the lore: a salt-raker, about twenty-five, shy, observant, unafraid of the flats, crosses by the one safe line at any tide, long-legged on stilts and awkward off them, sun-bleached, the door-wide rake, the terrapin basket"
+  }
+ ]
+}

@@ -1,0 +1,673 @@
+{
+ "zone": "others",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Aldo Flitch",
+   "key": "aldo",
+   "age": 60,
+   "female": false,
+   "h": 1.72,
+   "build": "wiry",
+   "skin": "#c4987a",
+   "hair": "#bdb8ae",
+   "hairStyle": "shaggy",
+   "eyes": "#5a4a3a",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.1,
+    "width": 0.95,
+    "lines": 0.9
+   },
+   "dress": "A kennel-man's long coat gone to rags, a leather collar-belt.",
+   "carries": "A hound's lead with no hound on it; Smut's blanket.",
+   "marks": [
+    "dog-bitten hands"
+   ],
+   "text": "A kennel-man of sixty, wiry and grizzled, shaggy grey hair and stubble, a lean watchful face and brown eyes that follow the Greymaw. He kept a fled lord's hounds and loosed them when the lord sailed; some of the Greymaw on the roads are their pups' pups. A long kennel coat gone to rags and an empty hound's lead. His old bitch Smut, nearly blind and still the best nose in the fen, goes where he goes.",
+   "manner": "Quiet, guilty, loyal to the dog.",
+   "voice": "Low, a kennel-call in it.",
+   "from": "the lore: sixty, a kennel-man who kept a fled lord's hounds and loosed them when the lord sailed, walks behind a Greymaw pack, his old bitch Smut",
+   "stubble": true
+  },
+  {
+   "name": "Alys Cope",
+   "key": "alys",
+   "age": 45,
+   "female": true,
+   "h": 1.68,
+   "build": "broad",
+   "skin": "#c4987a",
+   "hair": "#6b5a48",
+   "hairStyle": "tied",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.06,
+    "lines": 0.6
+   },
+   "dress": "A porter's quilted shoulder-pad, a sacking apron, a headcloth.",
+   "carries": "A carrying frame and a tump-line.",
+   "marks": [
+    "a back bowed by thirty years of stone",
+    "lime-burned knuckles"
+   ],
+   "text": "A stone-porter of Rook's Stair, forty-five, broad and silent and very tired, brown hair tied under a headcloth, a square weathered face and brown eyes that look at the next step. A quilted shoulder-pad, a sacking apron, a carrying frame and a tump-line across her forehead. She has carried stone and lime up and down the Stair for thirty years; her father died in a collapse in its cuts when she was fifteen.",
+   "manner": "Silent, patient, stubborn.",
+   "voice": "Rarely heard; flat.",
+   "from": "the lore: forty-five, a porter of Rook's Stair, thirty years carrying stone and lime, broad, silent, very tired, her father died in a collapse in the Stair's cuts when she was fifteen"
+  },
+  {
+   "name": "Dace Ormer",
+   "key": "dace",
+   "age": 15,
+   "female": false,
+   "h": 1.55,
+   "build": "small",
+   "skin": "#c79a78",
+   "hair": "#3a2c22",
+   "hairStyle": "shaggy",
+   "eyes": "#4a5a3a",
+   "face": {
+    "jaw": 0.92,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.15,
+    "width": 0.92,
+    "lines": 0.0
+   },
+   "dress": "An eel-trapper's patched smock, bare feet in rags.",
+   "carries": "A sling and a pocket of stones.",
+   "marks": [
+    "starved thin",
+    "perfectly still when he wants to be"
+   ],
+   "text": "An eel-trapper's son of fifteen, small, quick and starving, shaggy dark hair, a sharp hollow face and green-brown eyes that miss nothing. A patched smock and feet wrapped in rags, a pocket of throwing stones. His father did not come back from the traps in the autumn; he lived on a ledge in the Old Quarry on rainwater, and learned to keep utterly still when the troll comes.",
+   "manner": "Watchful, wary, quick.",
+   "voice": "A whisper.",
+   "from": "the lore: fifteen, an eel-trapper's son whose father did not come back from the traps, small, quick, starving, lived on a ledge in the Old Quarry, keeps utterly still when the troll comes"
+  },
+  {
+   "name": "Gise Marrable",
+   "key": "gise",
+   "age": 64,
+   "female": true,
+   "h": 1.6,
+   "build": "sturdy",
+   "skin": "#c9a487",
+   "hair": "#e2ded6",
+   "hairStyle": "bun",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 1.0,
+    "lines": 0.95
+   },
+   "dress": "A lamp-woman's leather hood and long apron, felt mittens.",
+   "carries": "A Greystair heat-stone in a felt bag; an old miner's lamp.",
+   "marks": [
+    "lamp-soot in the lines of her face"
+   ],
+   "text": "A lamp-woman of Greystair, sixty-four, sturdy, white hair in a bun under a leather hood, a broad lined face with lamp-soot in its creases and grey eyes. A long leather apron and felt mittens, an old miner's lamp and a heat-stone in a felt bag that holds its heat for hours. She carried the miners' lamps in the deep workings before the Breaking; her husband Oswy was a hewer on the Black Seam. She came down the Bell Road in S.1 and is going back up it alone.",
+   "manner": "Steady, private, set on her road.",
+   "voice": "Warm and low.",
+   "from": "the lore: sixty-four, a lamp-woman of Greystair who carried the miners' lamps before the Breaking, her husband Oswy a hewer on the Black Seam, came down the Bell Road in S.1 and goes back up alone, the heat-stone in a felt bag"
+  },
+  {
+   "name": "Ivo Pargeter",
+   "key": "ivo",
+   "age": 50,
+   "female": false,
+   "h": 1.76,
+   "build": "lean",
+   "skin": "#d6b8a0",
+   "hair": "#8e8a82",
+   "hairStyle": "cropped",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.96,
+    "lines": 0.7
+   },
+   "dress": "A lime-burner's smock whitened to the shoulder, a cloth over his mouth when he works.",
+   "carries": "A lime sack and a scoop.",
+   "marks": [
+    "lime-white hands and brows",
+    "red-rimmed eyes"
+   ],
+   "text": "A lime-burner of the Split Kiln, fifty, lean, grey hair cropped, a long grave face whitened at the brows, red-rimmed blue-grey eyes. A smock whitened to the shoulder, a lime sack and a scoop. His brother was killed there by an untrained correction, and nobody has touched his tools since. He limes every body he passes, and will not hurry.",
+   "manner": "Grave, dutiful, unhurried.",
+   "voice": "Quiet, hoarse from lime.",
+   "from": "the lore: fifty, a lime-burner of the Split Kiln, brother of the worker killed there by an untrained correction, limes the dead"
+  },
+  {
+   "name": "Factor Lisle Gant",
+   "key": "gant",
+   "age": 52,
+   "female": false,
+   "h": 1.74,
+   "build": "heavy",
+   "skin": "#d6b8a0",
+   "hair": "#6e655a",
+   "hairStyle": "cropped",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.1,
+    "lines": 0.6
+   },
+   "dress": "A carter's coat that has never carried anything.",
+   "carries": "A counting-board on a strap; the Factors' seal.",
+   "marks": [
+    "soft hands"
+   ],
+   "text": "The Cinder Factor of Brackenreach, about fifty-two, a heavy man in a carter's coat that has never carried anything, grey-brown hair cropped, a fleshy careful face and grey eyes, a counting-board on a strap. His waybill marks both loads delivered on the day Ned Coppin drowned, and he paid for both.",
+   "manner": "Careful, mercantile.",
+   "voice": "Smooth.",
+   "from": "the lore: the Factor house of Brackenreach, a heavy man in a carter's coat that has never carried anything, a counting-board on a strap, waybills, a strongbox of salt, the Factors' seal"
+  },
+  {
+   "name": "Hanna Teague",
+   "key": "hanna",
+   "age": 44,
+   "female": true,
+   "h": 1.64,
+   "build": "spare",
+   "skin": "#c9a487",
+   "hair": "#bdb8ae",
+   "hairStyle": "tied",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 0.7
+   },
+   "dress": "Plain dark wool; Ned's carrying strap over her shoulder for a scarf.",
+   "carries": "A ladder-key on her belt; Ned's spare boots, which she will not sell.",
+   "marks": [
+    "grey before forty"
+   ],
+   "text": "Ned Coppin's widow, about forty-four, spare, grey before forty, hair tied back, a closed thin face and brown eyes. Plain dark wool, Ned's carrying strap over her shoulder for a scarf, the key to her ladder on her belt. She lives in Brackenreach's Upper Row and keeps his spare boots.",
+   "manner": "Guarded, proud, tired.",
+   "voice": "Quiet.",
+   "from": "the lore: Ned Coppin's widow in Brackenreach's Upper Row, grey before forty, a ladder-key on her belt, Ned's carrying strap for a scarf, Ned's spare boots she will not sell"
+  },
+  {
+   "name": "Garran Wold",
+   "key": "garranw",
+   "age": 38,
+   "female": false,
+   "h": 1.76,
+   "build": "rangy",
+   "skin": "#c4987a",
+   "hair": "#5a4030",
+   "hairStyle": "shaggy",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 0.4
+   },
+   "dress": "A salvage worker's torn jerkin, borrowed boots that do not fit.",
+   "carries": "A pry-bar for a crutch.",
+   "marks": [
+    "a stiff leg from the trench"
+   ],
+   "text": "A salvage worker at Halwen House, about thirty-eight, rangy, shaggy brown hair, a resentful narrow face and brown eyes. A torn jerkin, borrowed footwear that does not fit, and a stiff leg where the Kin cut him in the trench. He wants to know who settled his loss without him, and calls the Kin gutter thieves.",
+   "manner": "Resentful, proud.",
+   "voice": "Hard-edged.",
+   "from": "the lore: a salvage worker the Kin cut in the trench, stiff leg, borrowed footwear, wants to know who settled his loss without him",
+   "stubble": true
+  },
+  {
+   "name": "Tam",
+   "key": "tam",
+   "age": 17,
+   "female": true,
+   "h": 1.62,
+   "build": "wiry",
+   "skin": "#c4987a",
+   "hair": "#8a5a34",
+   "hairStyle": "braid",
+   "eyes": "#4a5a3a",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.95,
+    "lines": 0.0
+   },
+   "dress": "A drover's smock and hood, a sheepskin over the shoulders.",
+   "carries": "A wether bell, shears and a crook; two dogs.",
+   "marks": [
+    "wind-chapped cheeks"
+   ],
+   "text": "Garth Collier's granddaughter, a drover of about seventeen, wiry, a red-brown braid, a quick wind-chapped face and green eyes. A smock and a sheepskin, shears and a wether bell cast at Hob's Height. She brings the last flocks down to Bellwether Yard with him in summer.",
+   "manner": "Bright, bold, sure with animals.",
+   "voice": "Clear, a drover's whistle.",
+   "from": "the lore: Garth's granddaughter, drover, brings the last flocks down in summer, a wether bell each, shears, two dogs"
+  },
+  {
+   "name": "Arn Aske",
+   "key": "arn",
+   "age": 28,
+   "female": false,
+   "h": 1.82,
+   "build": "strong",
+   "skin": "#c4987a",
+   "hair": "#5a4030",
+   "hairStyle": "cropped",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.0,
+    "lines": 0.3
+   },
+   "dress": "A bridge-keeper's leather jerkin, rope over the shoulder.",
+   "carries": "A mallet and pegs for the bridge.",
+   "marks": [
+    "rope-calloused hands"
+   ],
+   "text": "Royce and Ivett Aske's grown son, about twenty-eight, strong, brown hair cropped, his father's square face and brown eyes. A leather jerkin, a coil of rope over one shoulder, a mallet and pegs for the Bent Span's timbers. He keeps the bridge with his parents and his wife Gilda.",
+   "manner": "Steady, plain-spoken.",
+   "voice": "Even.",
+   "from": "the lore: Royce and Ivett Aske's grown son, of the Bent Span household, his wife Gilda",
+   "stubble": true
+  },
+  {
+   "name": "Garran Vey",
+   "key": "garranv",
+   "age": 44,
+   "female": false,
+   "h": 1.76,
+   "build": "lean",
+   "skin": "#c4987a",
+   "hair": "#6b4a30",
+   "hairStyle": "cropped",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 0.6
+   },
+   "dress": "A tenant smallholder's smock and gaiters.",
+   "carries": "A borrowed lantern.",
+   "marks": [
+    "eyes that keep going north"
+   ],
+   "text": "As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Garran Vey, a tenant smallholder of Alder Fold, about forty-four, lean, brown hair cropped, a weathered face and brown eyes that keep going north. A smock and gaiters, one hand on the cart frame. His son Oren, twenty, did not come back from the charcoal path; he borrowed a lantern at Dunmere to go back for him.",
+   "manner": "Self-reliant, grieving, quiet.",
+   "voice": "Low.",
+   "from": "the lore: the father who wanted to go back, a tenant smallholder, his son Oren missing on the charcoal path, offered to mend the inn-yard fence, borrowed a lantern",
+   "stubble": true
+  },
+  {
+   "name": "Mera Vey",
+   "key": "mera",
+   "age": 42,
+   "female": true,
+   "h": 1.64,
+   "build": "sturdy",
+   "skin": "#c4987a",
+   "hair": "#5a4030",
+   "hairStyle": "kerchief",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.0,
+    "lines": 0.5
+   },
+   "dress": "A smallholder's wool dress and apron, a kerchief.",
+   "carries": "Six hens in a wicker cage lined with an old apron; a purse of the household's papers.",
+   "marks": [
+    "numb wrists from the cage"
+   ],
+   "text": "As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Mera Vey, about forty-two, sturdy, brown hair under a kerchief, a firm practical face and brown eyes. She carried six hens in a wicker cage lined with an old apron and the household's papers in a cloth purse; she left her wedding blanket on the bed because they were coming back.",
+   "manner": "Practical, contained.",
+   "voice": "Firm.",
+   "from": "the lore: the woman with the hens, six hens in a wicker cage, a purse of the household's payments and obligations, left her wedding blanket, 'Bring someone with you.'"
+  },
+  {
+   "name": "Bess Vey",
+   "key": "bess",
+   "age": 15,
+   "female": true,
+   "h": 1.6,
+   "build": "wiry",
+   "skin": "#c4987a",
+   "hair": "#6b4a30",
+   "hairStyle": "braid",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.95,
+    "lines": 0.0
+   },
+   "dress": "A girl's smock and shawl.",
+   "carries": "A peeled hazel switch; her brother's better boots under her spare clothes.",
+   "marks": [
+    "a scowl"
+   ],
+   "text": "As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Bess Vey, fifteen, wiry, a brown braid, a scowling sharp face and brown eyes. She drove the sheep with a peeled hazel switch and carried her brother Oren's better boots, meaning to give them back.",
+   "manner": "Angry, ashamed, fierce.",
+   "voice": "Sharp.",
+   "from": "the lore: fifteen, drove the sheep with a peeled hazel switch, took Oren's better boots to give back, struck a boy's hand"
+  },
+  {
+   "name": "Tollen Vey",
+   "key": "tollenv",
+   "age": 8,
+   "female": false,
+   "h": 1.28,
+   "build": "small",
+   "skin": "#c4987a",
+   "hair": "#6b4a30",
+   "hairStyle": "shaggy",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 0.9,
+    "brow": 0.9,
+    "nose": 1.0,
+    "cheek": 1.15,
+    "width": 1.0,
+    "lines": 0.0
+   },
+   "dress": "A child's smock.",
+   "carries": "A wooden horse his brother carved badly enough that it will not stand.",
+   "marks": [],
+   "text": "As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Tollen Vey, eight, small, shaggy brown hair, a round puzzled face and brown eyes. He brought one thing: a wooden horse Oren carved badly enough that it would not stand.",
+   "manner": "Puzzled, earnest.",
+   "voice": "A child's.",
+   "from": "the lore: eight, brought a wooden horse his brother carved, asked who would feed the dog"
+  },
+  {
+   "name": "Hedd Renn",
+   "key": "hedd",
+   "age": 62,
+   "female": false,
+   "h": 1.72,
+   "build": "stocky",
+   "skin": "#c4987a",
+   "hair": "#bdb8ae",
+   "hairStyle": "cropped",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.04,
+    "lines": 0.85
+   },
+   "dress": "A smallholder's smock, a leather apron.",
+   "carries": "Cord and a knife; the cart is his.",
+   "marks": [
+    "a wheelwright's hands"
+   ],
+   "text": "As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Hedd Renn, a widower of about sixty-two, stocky, grey hair cropped, a broad lined face and blue-grey eyes. The cart and its split wheel are his; he mended it by the road with green wood, and kept Garran busy with instructions because he did not know how to comfort him.",
+   "manner": "Practical, kind in deeds.",
+   "voice": "Gruff.",
+   "from": "the lore: the man who repaired the wheel, a widower, the cart his, 'putting up for the night'",
+   "beard": "#bdb8ae"
+  },
+  {
+   "name": "Dena Renn",
+   "key": "dena",
+   "age": 27,
+   "female": true,
+   "h": 1.64,
+   "build": "pregnant",
+   "skin": "#c4987a",
+   "hair": "#3a2c22",
+   "hairStyle": "braid",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.0,
+    "lines": 0.2
+   },
+   "dress": "A loose smock let out for her belly, a shawl.",
+   "carries": "Clean cloth, a small knife, dried beans and herbs.",
+   "marks": [
+    "several months pregnant"
+   ],
+   "text": "As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Dena Renn, twenty-seven and several months pregnant, a dark braid, a calm level face and brown eyes. A smock let out for her belly, clean cloth, a small knife and herbs for household remedies. She is not a healer, but less frightened of blood than most.",
+   "manner": "Calm, practical.",
+   "voice": "Even.",
+   "from": "the lore: twenty-seven, several months pregnant, clean cloth, a small knife, dried beans, herbs, less frightened of blood"
+  },
+  {
+   "name": "Jory Renn",
+   "key": "joryr",
+   "age": 30,
+   "female": false,
+   "h": 1.78,
+   "build": "strong",
+   "skin": "#c4987a",
+   "hair": "#5a4030",
+   "hairStyle": "cropped",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.0,
+    "lines": 0.3
+   },
+   "dress": "A smallholder's smock muddied from the road.",
+   "carries": "Nothing; he hid the better tools under an outbuilding floor.",
+   "marks": [
+    "a road-worn look"
+   ],
+   "text": "As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Jory Renn, about thirty, strong, brown hair cropped, an uncertain open face and brown eyes. He stayed behind to hide the tools and loose the stock, and saw men moving between the trees, stopping when he stopped.",
+   "manner": "Uncertain, dogged.",
+   "voice": "Hesitant.",
+   "from": "the lore: the husband who stayed too long, hid the tools, turned the livestock loose, saw men between the trees",
+   "stubble": true
+  },
+  {
+   "name": "Rusk Senn",
+   "key": "rusk",
+   "age": 40,
+   "female": false,
+   "h": 1.76,
+   "build": "wiry",
+   "skin": "#b88a66",
+   "hair": "#3a2c22",
+   "hairStyle": "shaggy",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.96,
+    "lines": 0.5
+   },
+   "dress": "A fuel-cutter's leather jerkin.",
+   "carries": "An old crossbow wrapped in sacking, one limb split.",
+   "marks": [
+    "a grumbler's mouth"
+   ],
+   "text": "As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Rusk Senn, about forty, wiry, shaggy black hair, a grumbling weathered face and dark eyes. He keeps two goats and cuts fuel, and argued against leaving; he brought an old crossbow in sacking with a split limb that he says still shoots.",
+   "manner": "Grumbling, relieved, embarrassed.",
+   "voice": "Complaining.",
+   "from": "the lore: the reluctant arrival, kept two goats, cut fuel, an old crossbow with a split limb",
+   "stubble": true
+  },
+  {
+   "name": "Elva Senn",
+   "key": "elva",
+   "age": 38,
+   "female": true,
+   "h": 1.66,
+   "build": "spare",
+   "skin": "#b88a66",
+   "hair": "#5a4030",
+   "hairStyle": "bun",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 0.4
+   },
+   "dress": "A wool dress and apron, sewing thread pinned to it.",
+   "carries": "A needle and thread.",
+   "marks": [],
+   "text": "As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Elva Senn, about thirty-eight, spare, brown hair in a bun, a set practical face and dark eyes. She began packing before Rusk had decided there was anything to pack for, and mended Mera's sleeve while they waited for water.",
+   "manner": "Decisive, anxious after.",
+   "voice": "Brisk.",
+   "from": "the lore: the person who made them leave, searched the fields, packed, mended Mera's sleeve"
+  },
+  {
+   "name": "Nella Senn",
+   "key": "nella",
+   "age": 12,
+   "female": true,
+   "h": 1.48,
+   "build": "slight",
+   "skin": "#b88a66",
+   "hair": "#3a2c22",
+   "hairStyle": "braid",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 0.92,
+    "brow": 0.92,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.98,
+    "lines": 0.0
+   },
+   "dress": "A girl's smock and a market ribbon.",
+   "carries": "Nothing.",
+   "marks": [],
+   "text": "As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Nella Senn, twelve, slight, a dark braid with a market ribbon, a bright face and dark eyes. She had imagined an upstairs room at the inn and slept beside sheep on borrowed straw; she complained once.",
+   "manner": "Hopeful, quick to understand.",
+   "voice": "Light.",
+   "from": "the lore: twelve, had never slept in Dunmere, complained once, then saw Bess with Oren's boots"
+  },
+  {
+   "name": "Fen Senn",
+   "key": "fen",
+   "age": 4,
+   "female": false,
+   "h": 1.02,
+   "build": "small",
+   "skin": "#b88a66",
+   "hair": "#3a2c22",
+   "hairStyle": "shaggy",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 0.9,
+    "brow": 0.9,
+    "nose": 1.0,
+    "cheek": 1.2,
+    "width": 1.05,
+    "lines": 0.0
+   },
+   "dress": "A small smock.",
+   "carries": "Oren's old wooden cup.",
+   "marks": [],
+   "text": "As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Fen Senn, four, small, shaggy black hair, a round sleepy face and dark eyes. He slept through the gate inspection on his father's shoulder and would drink only from a small wooden cup that had been Oren's.",
+   "manner": "Sleepy, stubborn.",
+   "voice": "A small child's.",
+   "from": "the lore: four, slept through the gate, wanted his own cup, took Oren's"
+  },
+  {
+   "name": "Ivett Aske",
+   "key": "ivett",
+   "age": 50,
+   "female": true,
+   "h": 1.64,
+   "build": "sturdy",
+   "skin": "#c4987a",
+   "hair": "#8e8a82",
+   "hairStyle": "bun",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 1.0,
+    "lines": 0.7
+   },
+   "dress": "A bridge-wife's wool dress, a sheepskin vest, a kerchief.",
+   "carries": "A toll-pouch.",
+   "marks": [
+    "rope-calloused hands"
+   ],
+   "text": "Royce Aske's wife, about fifty, sturdy, greying brown hair in a bun under a kerchief, a weathered steady face and brown eyes. A wool dress, a sheepskin vest and a toll-pouch. She keeps the Bent Span with Royce, their son Arn and his wife Gilda.",
+   "manner": "Steady, watchful.",
+   "voice": "Plain.",
+   "from": "the lore: Royce and Ivett Aske, the bridge household at the Bent Span"
+  },
+  {
+   "name": "Gilda Aske",
+   "key": "gilda",
+   "age": 26,
+   "female": true,
+   "h": 1.66,
+   "build": "strong",
+   "skin": "#d6b8a0",
+   "hair": "#c8a070",
+   "hairStyle": "braid",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 0.98,
+    "lines": 0.1
+   },
+   "dress": "A wool dress kilted up, a sheepskin vest.",
+   "carries": "A coil of rope.",
+   "marks": [],
+   "text": "Arn Aske's wife, about twenty-six, strong, a fair braid, a frank open face and blue-grey eyes. A wool dress kilted up for the bridge and a coil of rope. She married into the Bent Span household.",
+   "manner": "Frank, capable.",
+   "voice": "Clear.",
+   "from": "the lore: Arn Aske's wife, of the Bent Span household"
+  }
+ ]
+}

@@ -1,0 +1,36 @@
+{
+ "zone": "z10",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Ulric Tibb",
+   "key": "ulric",
+   "age": 66,
+   "female": false,
+   "h": 1.7,
+   "build": "gaunt",
+   "skin": "#c4987a",
+   "hair": "#bdb8ae",
+   "hairStyle": "long",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.1,
+    "cheek": 1.15,
+    "width": 0.94,
+    "lines": 1.0
+   },
+   "dress": "A patched fur coat, ice-creepers on his boots.",
+   "carries": "An ice-auger; a char line.",
+   "marks": [
+    "frostbitten fingertips"
+   ],
+   "text": "A hermit fisher of about sixty-six who has lived above the third tarn since S.9, gaunt, long grey hair and beard, a weathered hollow face and pale eyes. A patched fur coat and ice-creepers on his boots, an ice-auger and a line for char. Frostbitten fingertips.",
+   "manner": "Solitary, wary, then talkative.",
+   "voice": "Rusty.",
+   "from": "the lore: hermit fisher above the third tarn since S.9, cuts holes in the ice for char",
+   "beard": "#bdb8ae"
+  }
+ ]
+}

@@ -1,0 +1,35 @@
+{
+ "zone": "z8g",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Helis Stroud",
+   "key": "helis",
+   "age": 47,
+   "female": false,
+   "h": 1.74,
+   "build": "sleek",
+   "skin": "#d6b8a0",
+   "hair": "#3a2c22",
+   "hairStyle": "swept",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.0,
+    "lines": 0.5
+   },
+   "dress": "A factor's oiled-silk coat, rings.",
+   "carries": "A tasting cup; an exchange ledger.",
+   "marks": [
+    "a faint smell of oil"
+   ],
+   "text": "The factor of the oil exchange, about forty-seven, sleek, black hair oiled back, a smooth clean-shaven face and grey eyes that price a cask by its smell. An oiled-silk coat, rings, a tasting cup on a chain. He buys Skerry oil and sells it on at three times.",
+   "manner": "Smooth, avaricious.",
+   "voice": "Silky.",
+   "from": "the lore: factor of the oil exchange, buys Skerry oil and sells it on at three times"
+  }
+ ]
+}

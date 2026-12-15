@@ -1,0 +1,211 @@
+{
+ "zone": "z9",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Ide Varrow",
+   "key": "ide",
+   "age": 70,
+   "female": true,
+   "h": 1.6,
+   "build": "stout",
+   "skin": "#c4987a",
+   "hair": "#bdb8ae",
+   "hairStyle": "tied",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 1.06,
+    "lines": 0.95
+   },
+   "dress": "Layers of oiled wool, a shawl, sea boots.",
+   "carries": "The family's tide book.",
+   "marks": [
+    "a wind-red face"
+   ],
+   "text": "The Varrows' matriarch at Gull's Throat, about seventy, stout, grey hair tied under a shawl, a wind-red shrewd face and pale blue eyes. Layers of oiled wool and sea boots. She will sell anything out of the huts and keeps the family's tide book.",
+   "manner": "Shrewd, mercantile.",
+   "voice": "Hoarse.",
+   "from": "the lore: the Varrows' matriarch at Gull's Throat, about seventy, sells anything out of the huts, keeps the family's tide book"
+  },
+  {
+   "name": "Goody Tace Trew",
+   "key": "tace",
+   "age": 75,
+   "female": true,
+   "h": 1.55,
+   "build": "bent",
+   "skin": "#c4987a",
+   "hair": "#e2ded6",
+   "hairStyle": "bun",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.1,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 1.0
+   },
+   "dress": "A paint-spattered smock, a shawl.",
+   "carries": "Paint pots and a brush.",
+   "marks": [
+    "paint in the cracks of her fingers"
+   ],
+   "text": "About seventy-five, bent, white hair in a bun, a lined gentle face and faded eyes, paint in the cracks of her fingers. A paint-spattered smock and a shawl. She paints the planks of the Borrowed Names.",
+   "manner": "Patient, reverent.",
+   "voice": "Thin.",
+   "from": "the lore: paints the planks of the Borrowed Names, about seventy-five"
+  },
+  {
+   "name": "Sarey Reddle",
+   "key": "sarey",
+   "age": 20,
+   "female": true,
+   "h": 1.6,
+   "build": "thin",
+   "skin": "#c79a78",
+   "hair": "#4a3426",
+   "hairStyle": "tied",
+   "eyes": "#4a5a3a",
+   "face": {
+    "jaw": 0.92,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.15,
+    "width": 0.94,
+    "lines": 0.0
+   },
+   "dress": "Fen wool, a bundle on her back.",
+   "carries": "A bundle of everything she owns.",
+   "marks": [
+    "hungry"
+   ],
+   "text": "A thin fen girl of about twenty, dark hair tied back, a hollow, hopeful, frightened face and green-brown eyes. Fen wool and a bundle on her back. She waits at a cove to sign a bond.",
+   "manner": "Hopeful, frightened.",
+   "voice": "Quiet, fen-flat.",
+   "from": "the lore: from the fen, about twenty, waiting at a cove to sign a bond"
+  },
+  {
+   "name": "Dorcas Scobie",
+   "key": "dorcas",
+   "age": 48,
+   "female": true,
+   "h": 1.67,
+   "build": "hard",
+   "skin": "#b58460",
+   "hair": "#5a4030",
+   "hairStyle": "tied",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.05,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 1.0,
+    "lines": 0.7
+   },
+   "dress": "A wrecker's oilskin, a hood.",
+   "carries": "A torch for the headland fire.",
+   "marks": [
+    "smoke-dark face"
+   ],
+   "text": "The leader of the False Cradle, about forty-eight, hard, brown hair tied under a hood, a smoke-darkened weathered face and brown eyes. An oilskin and a torch. Her family, the Scobies, four generations of them, keep a fire on a headland that has no cradle.",
+   "manner": "Hard, unrepentant.",
+   "voice": "Rough.",
+   "from": "the lore: leader of the False Cradle, the Scobies, about seventeen of four generations, keep a fire on a headland with no cradle"
+  },
+  {
+   "name": "Davy Scobie",
+   "key": "davy",
+   "age": 24,
+   "female": false,
+   "h": 1.78,
+   "build": "wiry",
+   "skin": "#b58460",
+   "hair": "#5a4030",
+   "hairStyle": "shaggy",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.96,
+    "lines": 0.2
+   },
+   "dress": "An oilskin, a knife.",
+   "carries": "A boat-hook.",
+   "marks": [
+    "salt sores"
+   ],
+   "text": "Second of the False Cradle, about twenty-four, wiry, shaggy brown hair, a sharp face and brown eyes, salt sores on his hands. An oilskin, a knife and a boat-hook.",
+   "manner": "Sly, eager.",
+   "voice": "Quick.",
+   "from": "the lore: second of the False Cradle",
+   "stubble": true
+  },
+  {
+   "name": "Hroald Skeld",
+   "key": "hroald",
+   "age": 42,
+   "female": false,
+   "h": 1.84,
+   "build": "big",
+   "skin": "#e0c8b8",
+   "hair": "#c8a070",
+   "hairStyle": "long",
+   "eyes": "#6a7480",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.05,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.06,
+    "lines": 0.55
+   },
+   "dress": "A sealskin coat, an oil-man's leather apron.",
+   "carries": "A harpoon.",
+   "marks": [
+    "oil-dark hands"
+   ],
+   "text": "The leader of the Oil-men, about forty-two, big and fair, long fair hair and beard, a broad face and pale eyes. A sealskin coat and an oil-man's leather apron, a harpoon. His seven or so wait at a cove with one six-oared boat; they can be paid the bond's worth, shown a quittance, or fought.",
+   "manner": "Blunt, businesslike.",
+   "voice": "Deep.",
+   "from": "the lore: leader of the Oil-men, about seven with one six-oared boat, wait at a cove, can be paid the bond's worth, shown a quittance, or fought",
+   "beard": "#c8a070"
+  },
+  {
+   "name": "Inga",
+   "key": "inga",
+   "age": 35,
+   "female": true,
+   "h": 1.72,
+   "build": "strong",
+   "skin": "#e0c8b8",
+   "hair": "#d0b080",
+   "hairStyle": "braid",
+   "eyes": "#6a7480",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.0,
+    "lines": 0.35
+   },
+   "dress": "A sealskin coat, a knife at the belt.",
+   "carries": "An oar.",
+   "marks": [
+    "windburn"
+   ],
+   "text": "Second of the Oil-men, about thirty-five, strong, fair braids, a windburned frank face and pale eyes. A sealskin coat and a knife at the belt.",
+   "manner": "Steady, watchful.",
+   "voice": "Low.",
+   "from": "the lore: second of the Oil-men"
+  }
+ ]
+}

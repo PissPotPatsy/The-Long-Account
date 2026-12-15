@@ -29,7 +29,7 @@ function derive(p) { const d = (p.dress || '').toLowerCase(), c = (p.carries || 
   const b = (p.build || '').toLowerCase(), thin = /thin|lean|slight|spare|wiry|underfed|frail|wasted|narrow|gaunt|small/.test(b) ? 0.87 : /big|heavy|broad|stout|powerful|stocky|square|bull|well-fed|solid|raw-boned|hard|wide/.test(b) ? 1.13 : /strong|sturdy|athletic|soldierly|weathered/.test(b) ? 1.05 : 1;
   return { ...w, kit, thin, stoop: /stoop|bent/.test(b) ? 0.25 : 0 }; }
 for (const f of files) { const d = JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8')), z = f.slice(0, -5); out.push(`## ${ZN[z] || z}`, '');
-  for (const p of d.people) { n++; all[p.key] = { ...p, wear: { ...derive(p), ...(p.wear || {}) } }; out.push(`### ${p.name}`, '', p.text, '', `- **Age, height, build:** about ${p.age}; ${p.h.toFixed(2)} m; ${p.build}.`, `- **Dress:** ${p.dress}`, `- **Carries:** ${p.carries}`);
+  for (const p of d.people) { n++; if (all[p.key]) throw new Error(`two people share the key ${p.key}: ${all[p.key].name} and ${p.name}`); all[p.key] = { ...p, wear: { ...derive(p), ...(p.wear || {}) } }; out.push(`### ${p.name}`, '', p.text, '', `- **Age, height, build:** about ${p.age}; ${p.h.toFixed(2)} m; ${p.build}.`, `- **Dress:** ${p.dress}`, `- **Carries:** ${p.carries}`);
     if (p.marks && p.marks.length) out.push(`- **Marks:** ${p.marks.join('; ')}.`); out.push(`- **Manner:** ${p.manner}`, `- **Voice:** ${p.voice}`, `- **From the lore:** ${p.from.replace(/^the lore: /, "")}.`, ''); } }
 out.splice(4, 0, `**${n} people.**`, '');
 fs.writeFileSync(path.join(__dirname, '..', 'lore', 'people-additions', 'looks.md'), out.join('\n'));

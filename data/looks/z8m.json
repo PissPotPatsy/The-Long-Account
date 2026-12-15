@@ -1,0 +1,97 @@
+{
+ "zone": "z8m",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Eyvar Holm",
+   "key": "eyvar",
+   "age": 45,
+   "female": false,
+   "h": 1.8,
+   "build": "broad",
+   "skin": "#e0c8b8",
+   "hair": "#c8a070",
+   "hairStyle": "cropped",
+   "eyes": "#6a7480",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 0.95,
+    "cheek": 1.1,
+    "width": 1.06,
+    "lines": 0.5
+   },
+   "dress": "A coat of sealskin with the fur inside.",
+   "carries": "A tally of bonds cut in a whalebone stick.",
+   "marks": [
+    "fair",
+    "flat-faced"
+   ],
+   "text": "A Skerry boat-master of about forty-five, fair and flat-faced, cropped fair hair and beard, pale eyes. A coat of sealskin with the fur inside and a tally of bonds cut in a whalebone stick. Courteous, shrewd, without cruelty or pity; he gives passage to the Skerries at a price and honours a quittance.",
+   "manner": "Courteous, shrewd, impartial.",
+   "voice": "Level.",
+   "from": "the lore: a Skerry boat-master, about forty-five, courteous, shrewd, without cruelty or pity, gives passage at a price, honours a quittance, fair, flat-faced, the sealskin coat fur inside, the whalebone tally",
+   "beard": "#c8a070"
+  },
+  {
+   "name": "Sigrun Ness",
+   "key": "sigrun",
+   "age": 60,
+   "female": true,
+   "h": 1.64,
+   "build": "spare",
+   "skin": "#e0c8b8",
+   "hair": "#bdb8ae",
+   "hairStyle": "braid",
+   "eyes": "#6a7480",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.96,
+    "lines": 0.85
+   },
+   "dress": "A boat-wife's sealskin, a belt hung with knotted cords.",
+   "carries": "Knotted cords, each tagged with a chip of bone: the wind-knots.",
+   "marks": [
+    "grey braids tarred at the ends"
+   ],
+   "text": "A boat-wife of about sixty, spare, grey braids tarred at the ends, a weathered pale face and watchful pale eyes. A belt hung with knotted cords, each tagged with a chip of bone. Dry, watchful, slow to sell; she keeps the wind-knot, and sells one knot to a company, once.",
+   "manner": "Dry, watchful.",
+   "voice": "Low.",
+   "from": "the lore: a boat-wife, about sixty, dry, watchful, slow to sell, keeps the wind-knot and sells one knot once, grey braids tarred at the ends, the belt of knotted cords tagged with bone"
+  },
+  {
+   "name": "Odd Brekke",
+   "key": "odd",
+   "age": 30,
+   "female": false,
+   "h": 1.95,
+   "build": "huge",
+   "skin": "#e0c8b8",
+   "hair": "#c8a070",
+   "hairStyle": "shaggy",
+   "eyes": "#6a7480",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.08,
+    "lines": 0.2
+   },
+   "dress": "A flenser's oiled leather, oil-slick to the shoulder.",
+   "carries": "A flensing spade polished like a mirror.",
+   "marks": [
+    "huge",
+    "oil-slick to the shoulder"
+   ],
+   "text": "A flenser of about thirty, huge and mild, shaggy fair hair, a broad placid face and pale eyes. Oil-slick to the shoulder, a flensing spade polished like a mirror. Placid, literal, kind to bond-workers; he knows every one on his island by name and home parish.",
+   "manner": "Placid, literal, kind.",
+   "voice": "Slow, gentle.",
+   "from": "the lore: a flenser, about thirty, placid, literal, kind to bond-workers, knows each by name and home parish, huge, mild, oil-slick to the shoulder, the mirror-polished flensing spade",
+   "stubble": true
+  }
+ ]
+}

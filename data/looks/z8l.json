@@ -1,0 +1,35 @@
+{
+ "zone": "z8l",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Ilse Danner",
+   "key": "ilse",
+   "age": 42,
+   "female": true,
+   "h": 1.68,
+   "build": "elegant",
+   "skin": "#d6b8a0",
+   "hair": "#c8a070",
+   "hairStyle": "bun",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 0.45
+   },
+   "dress": "A broker's good green coat, a hat with a feather.",
+   "carries": "Charts of the west, and berth tickets.",
+   "marks": [
+    "a confident smile"
+   ],
+   "text": "A passage-broker of about forty-two, elegant, fair hair under a feathered hat, a handsome confident face and grey-blue eyes. A good green coat and a satchel of charts and berth tickets. She will sell you a berth to the warm current and green land in the west, or say she can.",
+   "manner": "Persuasive, smooth.",
+   "voice": "Bright.",
+   "from": "the lore: passage-broker, sells a berth to the warm current and green land in the west, or says she can"
+  }
+ ]
+}
