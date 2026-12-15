@@ -1,0 +1,65 @@
+{
+ "zone": "z13",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Edwin Hearne",
+   "key": "edwin",
+   "age": 50,
+   "female": false,
+   "h": 1.74,
+   "build": "stocky",
+   "skin": "#b07a58",
+   "hair": "#5a4030",
+   "hairStyle": "cropped",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.04,
+    "lines": 0.6
+   },
+   "dress": "A pitch-boiler's black-stained smock.",
+   "carries": "A pitch ladle.",
+   "marks": [
+    "pitch-black hands"
+   ],
+   "text": "A pitch-boiler of about fifty who trades at the Trade Stone, stocky, brown hair cropped and beard, a broad face and dark eyes, hands black with pitch. A pitch-stained smock and a ladle.",
+   "manner": "Practical, fair-dealing.",
+   "voice": "Rough.",
+   "from": "the lore: a pitch-boiler who trades at the Trade Stone, about fifty",
+   "beard": "#5a4030"
+  },
+  {
+   "name": "Wynflaed Hurst",
+   "key": "wynflaed",
+   "age": 70,
+   "female": true,
+   "h": 1.6,
+   "build": "spare",
+   "skin": "#c4987a",
+   "hair": "#e2ded6",
+   "hairStyle": "braid",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 1.0
+   },
+   "dress": "A dark hooded cloak.",
+   "carries": "A carving knife.",
+   "marks": [
+    "bark dust in her clothes"
+   ],
+   "text": "About seventy, spare, a white braid, a lined solemn face and pale eyes. A dark hooded cloak, bark dust in its folds, and a carving knife. She cuts the names in the Hollow Oak.",
+   "manner": "Solemn, reverent.",
+   "voice": "Soft.",
+   "from": "the lore: cuts the names in the Hollow Oak, about seventy"
+  }
+ ]
+}

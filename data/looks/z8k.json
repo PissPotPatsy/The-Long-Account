@@ -1,0 +1,35 @@
+{
+ "zone": "z8k",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Tobias Wren",
+   "key": "tobias",
+   "age": 58,
+   "female": false,
+   "h": 1.7,
+   "build": "plump",
+   "skin": "#d6b8a0",
+   "hair": "#bdb8ae",
+   "hairStyle": "thin",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 1.06,
+    "lines": 0.7
+   },
+   "dress": "A licenser's black gown, a velvet cap.",
+   "carries": "A book of the stories he has bought.",
+   "marks": [
+    "an avid listening face"
+   ],
+   "text": "The Licenser of Brineholt, about fifty-eight, plump, thin grey hair under a velvet cap, a round avid face and grey eyes that light at a story. A black gown and a book of the stories he has bought, for he sells licences and buys stories.",
+   "manner": "Avid, courteous, collector.",
+   "voice": "Warm, eager.",
+   "from": "the lore: Licenser of Brineholt, sells the licences and buys the stories, keeps a book of them"
+  }
+ ]
+}

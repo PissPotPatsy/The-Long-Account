@@ -1,0 +1,35 @@
+{
+ "zone": "z14",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "The Net-Mother",
+   "key": "netmother",
+   "age": 50,
+   "female": true,
+   "h": 1.62,
+   "build": "stout",
+   "skin": "#a8714f",
+   "hair": "#2a2220",
+   "hairStyle": "braid",
+   "eyes": "#2e2a26",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.15,
+    "width": 1.06,
+    "lines": 0.6
+   },
+   "dress": "Hoarfolk furs and a net-cord belt.",
+   "carries": "A netting needle of bone.",
+   "marks": [
+    "tattooed lines on the chin"
+   ],
+   "text": "The head of the Hoarfolk family at the Fishing Lake, about fifty, stout, black braids, a broad high-cheeked face with lines tattooed on the chin, dark eyes. Furs and a belt of net-cord, a bone netting needle. She shares no words with the company.",
+   "manner": "Grave, wary, dignified.",
+   "voice": "Not understood.",
+   "from": "the lore: heads the family at the Fishing Lake, about fifty, Hoarfolk, shares no words with the company"
+  }
+ ]
+}

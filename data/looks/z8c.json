@@ -1,0 +1,214 @@
+{
+ "zone": "z8c",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "The Guest",
+   "key": "guest",
+   "age": 75,
+   "female": false,
+   "h": 1.74,
+   "build": "frail",
+   "skin": "#d6b8a0",
+   "hair": "#e2ded6",
+   "hairStyle": "long",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.05,
+    "nose": 1.1,
+    "cheek": 1.05,
+    "width": 0.94,
+    "lines": 1.0
+   },
+   "dress": "A borrowed temple robe over northern wool, a blanket.",
+   "carries": "Pen and paper to write 'I owe this'.",
+   "marks": [
+    "northern skin burned by southern sun"
+   ],
+   "text": "An old northerner of about seventy-five living as surety for the Debt of Light, frail, white-haired and white-bearded, a long fine face burned by southern sun and pale blue eyes. A borrowed temple robe over northern wool. He says he is Aldric IV; he knows what a king would know, and so would a chaplain. He offers to write 'I owe this' and sign it.",
+   "manner": "Courtly, sad, ambiguous.",
+   "voice": "Old, northern, cultivated.",
+   "from": "the lore: an old northerner who says he is Aldric IV, surety for the Debt of Light, knows what a king or a chaplain would know, offers to write 'I owe this' and sign it",
+   "beard": "#e2ded6"
+  },
+  {
+   "name": "Yaresh",
+   "key": "yaresh",
+   "age": 40,
+   "female": false,
+   "h": 1.76,
+   "build": "lean",
+   "skin": "#8c5e40",
+   "hair": "#1e1a18",
+   "hairStyle": "cropped",
+   "eyes": "#2e2a26",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.96,
+    "lines": 0.4
+   },
+   "dress": "A Qesh register-priest's red-edged robe.",
+   "carries": "The register; a red ink-pot.",
+   "marks": [
+    "a sighting-squint",
+    "one eye paler than the other from the glass",
+    "fingers stained with red ink"
+   ],
+   "text": "A register-priest of Qesh, about forty, lean and dark, black hair cropped close, a proud angular face with a permanent sighting-squint and one eye paler than the other from the glass. His fingers are stained with the register's red ink. Exact, proud, combative; he will show a company the register and wants a witness.",
+   "manner": "Proud, combative, exact.",
+   "voice": "Sharp, quick.",
+   "from": "the lore: a register-priest of Qesh, about forty, exact, proud, combative, shows the register and wants a witness, a sighting-squint, one eye paler from the glass, fingers stained with red ink"
+  },
+  {
+   "name": "Oshet",
+   "key": "oshet",
+   "age": 60,
+   "female": true,
+   "h": 1.66,
+   "build": "heavy",
+   "skin": "#7a5038",
+   "hair": "#bdb8ae",
+   "hairStyle": "bun",
+   "eyes": "#2e2a26",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 1.06,
+    "lines": 0.75
+   },
+   "dress": "A Marrah register-priest's robe, a veil of smoked gauze.",
+   "carries": "The register.",
+   "marks": [
+    "a veil she lifts to read"
+   ],
+   "text": "A register-priest of Marrah, about sixty, heavy and calm, grey hair under a veil of smoked gauze she lifts to read, a broad dark face and sad dark eyes. Courteous, immovable; her request is Yaresh's, from the other side.",
+   "manner": "Courteous, immovable, sad.",
+   "voice": "Deep and slow.",
+   "from": "the lore: a register-priest of Marrah, about sixty, courteous, immovable, sad, the same request as Yaresh's from the other side, heavy, calm, the veil of smoked gauze lifted to read"
+  },
+  {
+   "name": "Ibbet",
+   "key": "ibbet",
+   "age": 50,
+   "female": false,
+   "h": 1.78,
+   "build": "lean",
+   "skin": "#7a5038",
+   "hair": "#2a2220",
+   "hairStyle": "none",
+   "eyes": "#2e2a26",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.1,
+    "width": 0.94,
+    "lines": 0.7
+   },
+   "dress": "A gauge-keeper's kilted robe.",
+   "carries": "A gauge-rod; a cord of knots for every year of his keeping.",
+   "marks": [
+    "shaven",
+    "river mud dried across his shins at this year's water"
+   ],
+   "text": "The gauge-keeper of the Flood Stair, about fifty, lean and shaven, a long patient mournful face and dark eyes. River mud has dried in a line across his shins at the height of this year's water. A kilted robe, a gauge-rod, and a cord of knots, one for every year of his keeping. He will tell a company the true figure, which the temples do not publish, and cannot tell a comforting lie.",
+   "manner": "Patient, mournful, truthful.",
+   "voice": "Low.",
+   "from": "the lore: gauge-keeper of the Flood Stair, about fifty, patient, mournful, incapable of a comforting lie, tells the true figure, lean, shaven, the mud line across his shins, the cord of knots"
+  },
+  {
+   "name": "Halu",
+   "key": "halu",
+   "age": 30,
+   "female": true,
+   "h": 1.6,
+   "build": "slight",
+   "skin": "#8c5e40",
+   "hair": "#1e1a18",
+   "hairStyle": "tied",
+   "eyes": "#2e2a26",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.94,
+    "lines": 0.2
+   },
+   "dress": "A robe hitched up over mud-stained legs.",
+   "carries": "A wick-knife.",
+   "marks": [
+    "soot to the elbow",
+    "eyes that go to the sixth lamp and away"
+   ],
+   "text": "The lamp-tender of the Six Slips, about thirty, slight, black hair tied back, a soft anxious face, soot to the elbow and a robe hitched up over mud-stained legs. A wick-knife. Her eyes go to the sixth lamp and away; she does not know why it is never lit. Dutiful, superstitious, lonely.",
+   "manner": "Dutiful, superstitious, lonely.",
+   "voice": "Soft.",
+   "from": "the lore: lamp-tender of the Six Slips, about thirty, dutiful, superstitious, lonely, doesn't know why one lamp is never lit, soot to the elbow, the wick-knife, the robe hitched over mud-stained legs, eyes to the sixth lamp"
+  },
+  {
+   "name": "Dehem",
+   "key": "dehem",
+   "age": 40,
+   "female": false,
+   "h": 1.74,
+   "build": "heavy",
+   "skin": "#7a5038",
+   "hair": "#1e1a18",
+   "hairStyle": "cropped",
+   "eyes": "#2e2a26",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.1,
+    "lines": 0.4
+   },
+   "dress": "Fine linen robes, rings, sandals that never touch mud.",
+   "carries": "Nothing; he is carried in a chair.",
+   "marks": [
+    "heavy-lidded, slow-blinking eyes"
+   ],
+   "text": "The leader of the Low Water men, about forty, heavy and slow-blinking, black hair cropped, a fleshy impassive face. Fine linen robes and rings. He has had himself carried in a chair since his gate first turned a profit, and holds the Third Sluice.",
+   "manner": "Unhurried, acquisitive.",
+   "voice": "Slow and heavy.",
+   "from": "the lore: leader of the Low Water men, about forty, holder of the Third Sluice, heavy, slow-blinking, carried in a chair since his gate first turned a profit"
+  },
+  {
+   "name": "Sorru",
+   "key": "sorru",
+   "age": 20,
+   "female": false,
+   "h": 1.72,
+   "build": "wiry",
+   "skin": "#8c5e40",
+   "hair": "#1e1a18",
+   "hairStyle": "shaggy",
+   "eyes": "#2e2a26",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.95,
+    "lines": 0.0
+   },
+   "dress": "A key-bearer's short robe, bare feet.",
+   "carries": "The Third Sluice's key on a cord.",
+   "marks": [
+    "a hungry look"
+   ],
+   "text": "Dehem's key-bearer, about twenty, quick and hungry, shaggy black hair, a thin restless face and dark eyes. A short robe, bare feet, the sluice key on a cord. He opens the gate at night for the poorest fields and marks nothing on the clay.",
+   "manner": "Quick, secretly kind.",
+   "voice": "Quick.",
+   "from": "the lore: Dehem's key-bearer, about twenty, quick, hungry, opens the gate at night for the poorest fields and marks nothing on the clay"
+  }
+ ]
+}

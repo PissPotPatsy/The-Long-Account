@@ -1,0 +1,214 @@
+{
+ "zone": "z8d",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Ines Corrant",
+   "key": "ines",
+   "age": 44,
+   "female": true,
+   "h": 1.66,
+   "build": "spare",
+   "skin": "#d6b8a0",
+   "hair": "#5a4030",
+   "hairStyle": "bun",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 0.5
+   },
+   "dress": "A Company steward's dark coat, a plain collar.",
+   "carries": "A ledger with last winter's dead by parish.",
+   "marks": [
+    "ink on her fingers"
+   ],
+   "text": "The steward of the Deeps Company, about forty-four, spare, brown hair in a tight bun, a narrow pale face and blue-grey eyes that have counted. A Company steward's dark coat and a ledger with last winter's dead listed by parish. The case for breaking the wall is hers, in numbers. She is not in debt and not proud.",
+   "manner": "Calm, factual, unshakeable.",
+   "voice": "Even.",
+   "from": "the lore: steward of the Deeps Company, the case for breaking the wall made in numbers, last winter's dead by parish, not in debt, not proud, has counted"
+  },
+  {
+   "name": "Edith Brode",
+   "key": "edith",
+   "age": 38,
+   "female": true,
+   "h": 1.64,
+   "build": "wiry",
+   "skin": "#c9a487",
+   "hair": "#3a2c22",
+   "hairStyle": "braid",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.95,
+    "lines": 0.4
+   },
+   "dress": "A cutter's quilted jacket, a hood.",
+   "carries": "A lamp she will not light above ground.",
+   "marks": [
+    "salt-burned hands"
+   ],
+   "text": "The spokeswoman of the Low Lodge, about thirty-eight, Ancel Brode's granddaughter, wiry, a dark braid under a hood, a fierce narrow face and brown eyes. A cutter's quilted jacket and a lamp she carries but will not light above ground. The case against breaking the wall is hers: unknown ground, wrong air, the right of refusal.",
+   "manner": "Fierce, principled.",
+   "voice": "Quiet, intense.",
+   "from": "the lore: spokeswoman of the Low Lodge, Ancel Brode's granddaughter, the case against breaking the wall, her Lodge unlawful under the charter, carries a lamp"
+  },
+  {
+   "name": "Ansgar Voll",
+   "key": "ansgar",
+   "age": 55,
+   "female": false,
+   "h": 1.78,
+   "build": "hard",
+   "skin": "#e0c8b8",
+   "hair": "#c8c3ba",
+   "hairStyle": "cropped",
+   "eyes": "#6a7480",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.02,
+    "lines": 0.75
+   },
+   "dress": "A cutter's leather, a hood.",
+   "carries": "A cutter's pick with a haft replaced nine times.",
+   "marks": [
+    "salt-cured skin",
+    "white lashes"
+   ],
+   "text": "A master cutter of the Deeps, about fifty-five, hard and taciturn, with salt-cured skin, white lashes and close grey hair, a pale weathered face and light eyes. A cutter's leather and a pick whose haft he has replaced nine times. He will take a company down, and says the First Adit is just a hole.",
+   "manner": "Taciturn, proud, disillusioned.",
+   "voice": "Rough, few words.",
+   "from": "the lore: a master cutter of the Deeps, about fifty-five, taciturn, proud of the work, sick of Company and Lodge, takes a company down, says the First Adit is just a hole, salt-cured skin, white lashes, the pick haft replaced nine times"
+  },
+  {
+   "name": "Tilde Maas",
+   "key": "tilde",
+   "age": 40,
+   "female": true,
+   "h": 1.64,
+   "build": "strong",
+   "skin": "#d6b8a0",
+   "hair": "#8a6a46",
+   "hairStyle": "tied",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 1.02,
+    "lines": 0.4
+   },
+   "dress": "A baker's apron, sleeves rolled, flour everywhere.",
+   "carries": "A loaf with a mark pressed in the crust.",
+   "marks": [
+    "floured to the eyebrows",
+    "strong wrists",
+    "a salt scar on one cheek"
+   ],
+   "text": "The baker to the Low Lodge, about forty, strong-wristed and floured to the eyebrows, sandy hair tied up, a merry round face with a salt scar on one cheek from a childhood below, blue-grey eyes. A baker's apron, sleeves rolled. A loaf with a mark pressed in the crust says where the Lodge meets tonight.",
+   "manner": "Merry, discreet, fearless above ground.",
+   "voice": "Cheerful.",
+   "from": "the lore: baker to the Low Lodge, about forty, merry, discreet, afraid of nothing above ground, the marked loaf, floured to the eyebrows, strong-wristed, the salt scar on one cheek"
+  },
+  {
+   "name": "Jost Brenner",
+   "key": "jost",
+   "age": 50,
+   "female": false,
+   "h": 1.76,
+   "build": "heavy",
+   "skin": "#d6b8a0",
+   "hair": "#e2ded6",
+   "hairStyle": "cropped",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.06,
+    "lines": 0.7
+   },
+   "dress": "A sheepskin over a watchman's coat.",
+   "carries": "A horn lantern; a stool worn to his shape.",
+   "marks": [
+    "a salt-white beard"
+   ],
+   "text": "The Company's watchman at the Assay Heap, about fifty, heavy and friendly, a salt-white beard, a broad bored face and pale eyes. A sheepskin over a watchman's coat, a horn lantern, a stool worn to his shape. He has noticed the new stone is warm, and told nobody, because nobody asked.",
+   "manner": "Friendly, incurious.",
+   "voice": "Easy.",
+   "from": "the lore: the Company's watchman at the Assay Heap, about fifty, bored, friendly, noticed the new stone is warm, told nobody, the salt-white beard, the sheepskin, the horn lantern, the stool",
+   "beard": "#e2ded6"
+  },
+  {
+   "name": "Proctor Aldis Wenn",
+   "key": "wenn",
+   "age": 45,
+   "female": false,
+   "h": 1.77,
+   "build": "spare",
+   "skin": "#d6b8a0",
+   "hair": "#6e655a",
+   "hairStyle": "swept",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 0.94,
+    "lines": 0.55
+   },
+   "dress": "A proctor's black coat, white bands.",
+   "carries": "An audit ledger.",
+   "marks": [
+    "a ledger hand"
+   ],
+   "text": "The leader of the Proctors, about forty-five, spare, grey-brown hair combed back, a precise clean-shaven face and grey eyes. A black coat with white bands and an audit ledger. Fair and precise, with a habit of finishing other people's sentences correctly. The Proctors do not hate the hewers; they audit them.",
+   "manner": "Fair, precise, unnerving.",
+   "voice": "Clipped.",
+   "from": "the lore: leader of the Proctors, about forty-five, spare, fair, precise, a ledger hand, finishes others' sentences correctly, audits the hewers"
+  },
+  {
+   "name": "Kasper Ruhl",
+   "key": "kasper",
+   "age": 30,
+   "female": false,
+   "h": 1.8,
+   "build": "strong",
+   "skin": "#c9a487",
+   "hair": "#5a4030",
+   "hairStyle": "cropped",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.0,
+    "lines": 0.3
+   },
+   "dress": "The Company's coat, worn awkwardly over a hewer's frame.",
+   "carries": "A proctor's rod.",
+   "marks": [
+    "a hewer's hands"
+   ],
+   "text": "Wenn's rod-bearer, about thirty, a hewer's son with a hewer's hands, brown hair cropped, a closed face and brown eyes. He took the Company's coat to clear a bond and wears it awkwardly; he eats alone.",
+   "manner": "Withdrawn, ashamed.",
+   "voice": "Low.",
+   "from": "the lore: Wenn's rod-bearer, about thirty, a hewer's son who took the Company's coat to clear a bond, eats alone",
+   "stubble": true
+  }
+ ]
+}

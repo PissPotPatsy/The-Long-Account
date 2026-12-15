@@ -1,0 +1,35 @@
+{
+ "zone": "z8i",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Pieter Lusk, Wallwarden",
+   "key": "pieter",
+   "age": 53,
+   "female": false,
+   "h": 1.79,
+   "build": "spare",
+   "skin": "#d6b8a0",
+   "hair": "#8e8a82",
+   "hairStyle": "cropped",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 0.96,
+    "lines": 0.7
+   },
+   "dress": "A wallwarden's grey surcoat, a steel cap.",
+   "carries": "Keys to the lime store; a staff of office.",
+   "marks": [
+    "a hard set mouth"
+   ],
+   "text": "The Wallwarden of Marlstow, about fifty-three, spare and hard, grey hair cropped under a steel cap, a lean severe face and pale blue eyes. A grey surcoat and the keys to the watch's lime barrels. He keeps the wall and wants the lower town burned.",
+   "manner": "Severe, fearful, decisive.",
+   "voice": "Cold.",
+   "from": "the lore: Wallwarden of Marlstow, keeps the wall and the watch's lime in barrels, wants the lower town burned"
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "zone": "z8f",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Odile Brask",
+   "key": "odile",
+   "age": 48,
+   "female": true,
+   "h": 1.7,
+   "build": "strong",
+   "skin": "#c9a487",
+   "hair": "#5a4030",
+   "hairStyle": "tied",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.05,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.02,
+    "lines": 0.6
+   },
+   "dress": "A chainmaster's leather coat, an iron chain of office.",
+   "carries": "A link-gauge.",
+   "marks": [
+    "calloused palms"
+   ],
+   "text": "The Chainmaster of Kestle Head, about forty-eight, strong and square-shouldered, brown hair tied back, a weathered intent face and brown eyes. A leather coat and a chain of office of real iron, and a link-gauge she uses on everything. She has never seen a slag-iron link and wants one to test.",
+   "manner": "Curious, exacting.",
+   "voice": "Firm.",
+   "from": "the lore: Chainmaster of Kestle Head, has never seen a slag-iron link and wants one to test"
+  },
+  {
+   "name": "Jago Trevose",
+   "key": "jago",
+   "age": 50,
+   "female": false,
+   "h": 1.8,
+   "build": "massive",
+   "skin": "#b07a58",
+   "hair": "#3a2c22",
+   "hairStyle": "cropped",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 1.15,
+    "brow": 1.1,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.08,
+    "lines": 0.65
+   },
+   "dress": "A leather apron scorched to charcoal.",
+   "carries": "A lump hammer he carries even to table.",
+   "marks": [
+    "forearms like hawsers"
+   ],
+   "text": "A chain-smith of about fifty, massive, black hair cropped, a black beard, forearms like hawsers. A broad loud face and dark eyes that soften over a chain. A leather apron scorched to charcoal and a lump hammer he carries even to table. He mends metal, watches the chainsuckers, and will say which chain on the Shore he would not moor to.",
+   "manner": "Loud, exacting, soft about his chains.",
+   "voice": "Booming.",
+   "from": "the lore: chain-smith, about fifty, loud, exacting, soft about his chains, mends metal, watches the chainsuckers, knows which chain he would not moor to, forearms like hawsers, the scorched apron, the lump hammer at table",
+   "beard": "#3a2c22"
+  }
+ ]
+}

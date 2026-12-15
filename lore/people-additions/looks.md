@@ -2,7 +2,7 @@
 
 Written under **O52** (the owner, 2026-12-15, 01:07: "Come up with a full description of each character that doesn't have one add it to the story somewhere then render their faces and however else they look"). Every fact the lore gives is kept and named under each entry; everything else is Claude's, approved in advance by that ruling. The data the game draws from is `data/looks/`; this page is built from it by `tools/gen_looks.js`.
 
-**150 people.**
+**225 people.**
 
 ## Z3, the Watchhouse and the Causeway
 
@@ -1694,6 +1694,395 @@ A broad breaker of about thirty-eight on the Slagcrown's wall crew, with black h
 - **Voice:** Not heard.
 - **From the lore:** breaker on the Slagcrown's wall crew, tag 412, father of Ysolt and Ham, did not answer the Seam Roll (chapter 27); drawn as remembered; the rest new.
 
+## Others
+
+### Aldo Flitch
+
+A kennel-man of sixty, wiry and grizzled, shaggy grey hair and stubble, a lean watchful face and brown eyes that follow the Greymaw. He kept a fled lord's hounds and loosed them when the lord sailed; some of the Greymaw on the roads are their pups' pups. A long kennel coat gone to rags and an empty hound's lead. His old bitch Smut, nearly blind and still the best nose in the fen, goes where he goes.
+
+- **Age, height, build:** about 60; 1.72 m; wiry.
+- **Dress:** A kennel-man's long coat gone to rags, a leather collar-belt.
+- **Carries:** A hound's lead with no hound on it; Smut's blanket.
+- **Marks:** dog-bitten hands.
+- **Manner:** Quiet, guilty, loyal to the dog.
+- **Voice:** Low, a kennel-call in it.
+- **From the lore:** sixty, a kennel-man who kept a fled lord's hounds and loosed them when the lord sailed, walks behind a Greymaw pack, his old bitch Smut.
+
+### Alys Cope
+
+A stone-porter of Rook's Stair, forty-five, broad and silent and very tired, brown hair tied under a headcloth, a square weathered face and brown eyes that look at the next step. A quilted shoulder-pad, a sacking apron, a carrying frame and a tump-line across her forehead. She has carried stone and lime up and down the Stair for thirty years; her father died in a collapse in its cuts when she was fifteen.
+
+- **Age, height, build:** about 45; 1.68 m; broad.
+- **Dress:** A porter's quilted shoulder-pad, a sacking apron, a headcloth.
+- **Carries:** A carrying frame and a tump-line.
+- **Marks:** a back bowed by thirty years of stone; lime-burned knuckles.
+- **Manner:** Silent, patient, stubborn.
+- **Voice:** Rarely heard; flat.
+- **From the lore:** forty-five, a porter of Rook's Stair, thirty years carrying stone and lime, broad, silent, very tired, her father died in a collapse in the Stair's cuts when she was fifteen.
+
+### Dace Ormer
+
+An eel-trapper's son of fifteen, small, quick and starving, shaggy dark hair, a sharp hollow face and green-brown eyes that miss nothing. A patched smock and feet wrapped in rags, a pocket of throwing stones. His father did not come back from the traps in the autumn; he lived on a ledge in the Old Quarry on rainwater, and learned to keep utterly still when the troll comes.
+
+- **Age, height, build:** about 15; 1.55 m; small.
+- **Dress:** An eel-trapper's patched smock, bare feet in rags.
+- **Carries:** A sling and a pocket of stones.
+- **Marks:** starved thin; perfectly still when he wants to be.
+- **Manner:** Watchful, wary, quick.
+- **Voice:** A whisper.
+- **From the lore:** fifteen, an eel-trapper's son whose father did not come back from the traps, small, quick, starving, lived on a ledge in the Old Quarry, keeps utterly still when the troll comes.
+
+### Gise Marrable
+
+A lamp-woman of Greystair, sixty-four, sturdy, white hair in a bun under a leather hood, a broad lined face with lamp-soot in its creases and grey eyes. A long leather apron and felt mittens, an old miner's lamp and a heat-stone in a felt bag that holds its heat for hours. She carried the miners' lamps in the deep workings before the Breaking; her husband Oswy was a hewer on the Black Seam. She came down the Bell Road in S.1 and is going back up it alone.
+
+- **Age, height, build:** about 64; 1.60 m; sturdy.
+- **Dress:** A lamp-woman's leather hood and long apron, felt mittens.
+- **Carries:** A Greystair heat-stone in a felt bag; an old miner's lamp.
+- **Marks:** lamp-soot in the lines of her face.
+- **Manner:** Steady, private, set on her road.
+- **Voice:** Warm and low.
+- **From the lore:** sixty-four, a lamp-woman of Greystair who carried the miners' lamps before the Breaking, her husband Oswy a hewer on the Black Seam, came down the Bell Road in S.1 and goes back up alone, the heat-stone in a felt bag.
+
+### Ivo Pargeter
+
+A lime-burner of the Split Kiln, fifty, lean, grey hair cropped, a long grave face whitened at the brows, red-rimmed blue-grey eyes. A smock whitened to the shoulder, a lime sack and a scoop. His brother was killed there by an untrained correction, and nobody has touched his tools since. He limes every body he passes, and will not hurry.
+
+- **Age, height, build:** about 50; 1.76 m; lean.
+- **Dress:** A lime-burner's smock whitened to the shoulder, a cloth over his mouth when he works.
+- **Carries:** A lime sack and a scoop.
+- **Marks:** lime-white hands and brows; red-rimmed eyes.
+- **Manner:** Grave, dutiful, unhurried.
+- **Voice:** Quiet, hoarse from lime.
+- **From the lore:** fifty, a lime-burner of the Split Kiln, brother of the worker killed there by an untrained correction, limes the dead.
+
+### Factor Lisle Gant
+
+The Cinder Factor of Brackenreach, about fifty-two, a heavy man in a carter's coat that has never carried anything, grey-brown hair cropped, a fleshy careful face and grey eyes, a counting-board on a strap. His waybill marks both loads delivered on the day Ned Coppin drowned, and he paid for both.
+
+- **Age, height, build:** about 52; 1.74 m; heavy.
+- **Dress:** A carter's coat that has never carried anything.
+- **Carries:** A counting-board on a strap; the Factors' seal.
+- **Marks:** soft hands.
+- **Manner:** Careful, mercantile.
+- **Voice:** Smooth.
+- **From the lore:** the Factor house of Brackenreach, a heavy man in a carter's coat that has never carried anything, a counting-board on a strap, waybills, a strongbox of salt, the Factors' seal.
+
+### Hanna Teague
+
+Ned Coppin's widow, about forty-four, spare, grey before forty, hair tied back, a closed thin face and brown eyes. Plain dark wool, Ned's carrying strap over her shoulder for a scarf, the key to her ladder on her belt. She lives in Brackenreach's Upper Row and keeps his spare boots.
+
+- **Age, height, build:** about 44; 1.64 m; spare.
+- **Dress:** Plain dark wool; Ned's carrying strap over her shoulder for a scarf.
+- **Carries:** A ladder-key on her belt; Ned's spare boots, which she will not sell.
+- **Marks:** grey before forty.
+- **Manner:** Guarded, proud, tired.
+- **Voice:** Quiet.
+- **From the lore:** Ned Coppin's widow in Brackenreach's Upper Row, grey before forty, a ladder-key on her belt, Ned's carrying strap for a scarf, Ned's spare boots she will not sell.
+
+### Garran Wold
+
+A salvage worker at Halwen House, about thirty-eight, rangy, shaggy brown hair, a resentful narrow face and brown eyes. A torn jerkin, borrowed footwear that does not fit, and a stiff leg where the Kin cut him in the trench. He wants to know who settled his loss without him, and calls the Kin gutter thieves.
+
+- **Age, height, build:** about 38; 1.76 m; rangy.
+- **Dress:** A salvage worker's torn jerkin, borrowed boots that do not fit.
+- **Carries:** A pry-bar for a crutch.
+- **Marks:** a stiff leg from the trench.
+- **Manner:** Resentful, proud.
+- **Voice:** Hard-edged.
+- **From the lore:** a salvage worker the Kin cut in the trench, stiff leg, borrowed footwear, wants to know who settled his loss without him.
+
+### Tam
+
+Garth Collier's granddaughter, a drover of about seventeen, wiry, a red-brown braid, a quick wind-chapped face and green eyes. A smock and a sheepskin, shears and a wether bell cast at Hob's Height. She brings the last flocks down to Bellwether Yard with him in summer.
+
+- **Age, height, build:** about 17; 1.62 m; wiry.
+- **Dress:** A drover's smock and hood, a sheepskin over the shoulders.
+- **Carries:** A wether bell, shears and a crook; two dogs.
+- **Marks:** wind-chapped cheeks.
+- **Manner:** Bright, bold, sure with animals.
+- **Voice:** Clear, a drover's whistle.
+- **From the lore:** Garth's granddaughter, drover, brings the last flocks down in summer, a wether bell each, shears, two dogs.
+
+### Arn Aske
+
+Royce and Ivett Aske's grown son, about twenty-eight, strong, brown hair cropped, his father's square face and brown eyes. A leather jerkin, a coil of rope over one shoulder, a mallet and pegs for the Bent Span's timbers. He keeps the bridge with his parents and his wife Gilda.
+
+- **Age, height, build:** about 28; 1.82 m; strong.
+- **Dress:** A bridge-keeper's leather jerkin, rope over the shoulder.
+- **Carries:** A mallet and pegs for the bridge.
+- **Marks:** rope-calloused hands.
+- **Manner:** Steady, plain-spoken.
+- **Voice:** Even.
+- **From the lore:** Royce and Ivett Aske's grown son, of the Bent Span household, his wife Gilda.
+
+### Garran Vey
+
+As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Garran Vey, a tenant smallholder of Alder Fold, about forty-four, lean, brown hair cropped, a weathered face and brown eyes that keep going north. A smock and gaiters, one hand on the cart frame. His son Oren, twenty, did not come back from the charcoal path; he borrowed a lantern at Dunmere to go back for him.
+
+- **Age, height, build:** about 44; 1.76 m; lean.
+- **Dress:** A tenant smallholder's smock and gaiters.
+- **Carries:** A borrowed lantern.
+- **Marks:** eyes that keep going north.
+- **Manner:** Self-reliant, grieving, quiet.
+- **Voice:** Low.
+- **From the lore:** the father who wanted to go back, a tenant smallholder, his son Oren missing on the charcoal path, offered to mend the inn-yard fence, borrowed a lantern.
+
+### Mera Vey
+
+As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Mera Vey, about forty-two, sturdy, brown hair under a kerchief, a firm practical face and brown eyes. She carried six hens in a wicker cage lined with an old apron and the household's papers in a cloth purse; she left her wedding blanket on the bed because they were coming back.
+
+- **Age, height, build:** about 42; 1.64 m; sturdy.
+- **Dress:** A smallholder's wool dress and apron, a kerchief.
+- **Carries:** Six hens in a wicker cage lined with an old apron; a purse of the household's papers.
+- **Marks:** numb wrists from the cage.
+- **Manner:** Practical, contained.
+- **Voice:** Firm.
+- **From the lore:** the woman with the hens, six hens in a wicker cage, a purse of the household's payments and obligations, left her wedding blanket, 'Bring someone with you.'.
+
+### Bess Vey
+
+As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Bess Vey, fifteen, wiry, a brown braid, a scowling sharp face and brown eyes. She drove the sheep with a peeled hazel switch and carried her brother Oren's better boots, meaning to give them back.
+
+- **Age, height, build:** about 15; 1.60 m; wiry.
+- **Dress:** A girl's smock and shawl.
+- **Carries:** A peeled hazel switch; her brother's better boots under her spare clothes.
+- **Marks:** a scowl.
+- **Manner:** Angry, ashamed, fierce.
+- **Voice:** Sharp.
+- **From the lore:** fifteen, drove the sheep with a peeled hazel switch, took Oren's better boots to give back, struck a boy's hand.
+
+### Tollen Vey
+
+As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Tollen Vey, eight, small, shaggy brown hair, a round puzzled face and brown eyes. He brought one thing: a wooden horse Oren carved badly enough that it would not stand.
+
+- **Age, height, build:** about 8; 1.28 m; small.
+- **Dress:** A child's smock.
+- **Carries:** A wooden horse his brother carved badly enough that it will not stand.
+- **Manner:** Puzzled, earnest.
+- **Voice:** A child's.
+- **From the lore:** eight, brought a wooden horse his brother carved, asked who would feed the dog.
+
+### Hedd Renn
+
+As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Hedd Renn, a widower of about sixty-two, stocky, grey hair cropped, a broad lined face and blue-grey eyes. The cart and its split wheel are his; he mended it by the road with green wood, and kept Garran busy with instructions because he did not know how to comfort him.
+
+- **Age, height, build:** about 62; 1.72 m; stocky.
+- **Dress:** A smallholder's smock, a leather apron.
+- **Carries:** Cord and a knife; the cart is his.
+- **Marks:** a wheelwright's hands.
+- **Manner:** Practical, kind in deeds.
+- **Voice:** Gruff.
+- **From the lore:** the man who repaired the wheel, a widower, the cart his, 'putting up for the night'.
+
+### Dena Renn
+
+As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Dena Renn, twenty-seven and several months pregnant, a dark braid, a calm level face and brown eyes. A smock let out for her belly, clean cloth, a small knife and herbs for household remedies. She is not a healer, but less frightened of blood than most.
+
+- **Age, height, build:** about 27; 1.64 m; pregnant.
+- **Dress:** A loose smock let out for her belly, a shawl.
+- **Carries:** Clean cloth, a small knife, dried beans and herbs.
+- **Marks:** several months pregnant.
+- **Manner:** Calm, practical.
+- **Voice:** Even.
+- **From the lore:** twenty-seven, several months pregnant, clean cloth, a small knife, dried beans, herbs, less frightened of blood.
+
+### Jory Renn
+
+As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Jory Renn, about thirty, strong, brown hair cropped, an uncertain open face and brown eyes. He stayed behind to hide the tools and loose the stock, and saw men moving between the trees, stopping when he stopped.
+
+- **Age, height, build:** about 30; 1.78 m; strong.
+- **Dress:** A smallholder's smock muddied from the road.
+- **Carries:** Nothing; he hid the better tools under an outbuilding floor.
+- **Marks:** a road-worn look.
+- **Manner:** Uncertain, dogged.
+- **Voice:** Hesitant.
+- **From the lore:** the husband who stayed too long, hid the tools, turned the livestock loose, saw men between the trees.
+
+### Rusk Senn
+
+As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Rusk Senn, about forty, wiry, shaggy black hair, a grumbling weathered face and dark eyes. He keeps two goats and cuts fuel, and argued against leaving; he brought an old crossbow in sacking with a split limb that he says still shoots.
+
+- **Age, height, build:** about 40; 1.76 m; wiry.
+- **Dress:** A fuel-cutter's leather jerkin.
+- **Carries:** An old crossbow wrapped in sacking, one limb split.
+- **Marks:** a grumbler's mouth.
+- **Manner:** Grumbling, relieved, embarrassed.
+- **Voice:** Complaining.
+- **From the lore:** the reluctant arrival, kept two goats, cut fuel, an old crossbow with a split limb.
+
+### Elva Senn
+
+As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Elva Senn, about thirty-eight, spare, brown hair in a bun, a set practical face and dark eyes. She began packing before Rusk had decided there was anything to pack for, and mended Mera's sleeve while they waited for water.
+
+- **Age, height, build:** about 38; 1.66 m; spare.
+- **Dress:** A wool dress and apron, sewing thread pinned to it.
+- **Carries:** A needle and thread.
+- **Manner:** Decisive, anxious after.
+- **Voice:** Brisk.
+- **From the lore:** the person who made them leave, searched the fields, packed, mended Mera's sleeve.
+
+### Nella Senn
+
+As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Nella Senn, twelve, slight, a dark braid with a market ribbon, a bright face and dark eyes. She had imagined an upstairs room at the inn and slept beside sheep on borrowed straw; she complained once.
+
+- **Age, height, build:** about 12; 1.48 m; slight.
+- **Dress:** A girl's smock and a market ribbon.
+- **Carries:** Nothing.
+- **Manner:** Hopeful, quick to understand.
+- **Voice:** Light.
+- **From the lore:** twelve, had never slept in Dunmere, complained once, then saw Bess with Oren's boots.
+
+### Fen Senn
+
+As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Fen Senn, four, small, shaggy black hair, a round sleepy face and dark eyes. He slept through the gate inspection on his father's shoulder and would drink only from a small wooden cup that had been Oren's.
+
+- **Age, height, build:** about 4; 1.02 m; small.
+- **Dress:** A small smock.
+- **Carries:** Oren's old wooden cup.
+- **Manner:** Sleepy, stubborn.
+- **Voice:** A small child's.
+- **From the lore:** four, slept through the gate, wanted his own cup, took Oren's.
+
+### Ivett Aske
+
+Royce Aske's wife, about fifty, sturdy, greying brown hair in a bun under a kerchief, a weathered steady face and brown eyes. A wool dress, a sheepskin vest and a toll-pouch. She keeps the Bent Span with Royce, their son Arn and his wife Gilda.
+
+- **Age, height, build:** about 50; 1.64 m; sturdy.
+- **Dress:** A bridge-wife's wool dress, a sheepskin vest, a kerchief.
+- **Carries:** A toll-pouch.
+- **Marks:** rope-calloused hands.
+- **Manner:** Steady, watchful.
+- **Voice:** Plain.
+- **From the lore:** Royce and Ivett Aske, the bridge household at the Bent Span.
+
+### Gilda Aske
+
+Arn Aske's wife, about twenty-six, strong, a fair braid, a frank open face and blue-grey eyes. A wool dress kilted up for the bridge and a coil of rope. She married into the Bent Span household.
+
+- **Age, height, build:** about 26; 1.66 m; strong.
+- **Dress:** A wool dress kilted up, a sheepskin vest.
+- **Carries:** A coil of rope.
+- **Manner:** Frank, capable.
+- **Voice:** Clear.
+- **From the lore:** Arn Aske's wife, of the Bent Span household.
+
+## z10
+
+### Ulric Tibb
+
+A hermit fisher of about sixty-six who has lived above the third tarn since S.9, gaunt, long grey hair and beard, a weathered hollow face and pale eyes. A patched fur coat and ice-creepers on his boots, an ice-auger and a line for char. Frostbitten fingertips.
+
+- **Age, height, build:** about 66; 1.70 m; gaunt.
+- **Dress:** A patched fur coat, ice-creepers on his boots.
+- **Carries:** An ice-auger; a char line.
+- **Marks:** frostbitten fingertips.
+- **Manner:** Solitary, wary, then talkative.
+- **Voice:** Rusty.
+- **From the lore:** hermit fisher above the third tarn since S.9, cuts holes in the ice for char.
+
+## z12
+
+### Dick Sallis
+
+A carter of about sixty who still crosses, weathered, grey hair cropped, a lined face and a carter's squint. A smock, a broad hat and a whip.
+
+- **Age, height, build:** about 60; 1.75 m; weathered.
+- **Dress:** A carter's smock, a broad hat.
+- **Carries:** A whip.
+- **Marks:** a carter's squint.
+- **Manner:** Stubborn, laconic.
+- **Voice:** Gruff.
+- **From the lore:** a carter who still crosses, about sixty.
+
+### Hal Renshaw
+
+The leader of the Dodgers, about forty, lean, brown hair cropped, a narrow sharp face and brown eyes. A patched guide's coat and gaiters, a mule's lead. His nine and six mules guide for a third of the load.
+
+- **Age, height, build:** about 40; 1.78 m; lean.
+- **Dress:** A guide's patched coat, gaiters.
+- **Carries:** A mule's lead.
+- **Marks:** a sharp eye.
+- **Manner:** Shrewd, hard-bargaining.
+- **Voice:** Dry.
+- **From the lore:** leader of the Dodgers, about nine and six mules, guide for a third of the load.
+
+### Mag Tolliver
+
+Second of the Dodgers, about thirty-six, wiry, a black braid, a sharp face and dark eyes. A muleteer's coat and a goad.
+
+- **Age, height, build:** about 36; 1.66 m; wiry.
+- **Dress:** A muleteer's coat, a hood.
+- **Carries:** A goad.
+- **Marks:** mule-bitten forearm.
+- **Manner:** Sharp, quick.
+- **Voice:** Quick.
+- **From the lore:** second of the Dodgers.
+
+### Aldyth Underhay
+
+A Weald scout at the West Watch, about thirty-five, athletic, brown braid, a watchful weathered face and green-brown eyes. A green-brown cloak over a leather jerkin and a bow.
+
+- **Age, height, build:** about 35; 1.70 m; athletic.
+- **Dress:** A Weald scout's green-brown cloak, leather jerkin.
+- **Carries:** A bow.
+- **Marks:** a quiet tread.
+- **Manner:** Watchful, reserved.
+- **Voice:** Low.
+- **From the lore:** a Weald scout at the West Watch, about thirty-five.
+
+### Eadric Brack
+
+Aldyth's second, about nineteen, lean, shaggy red-brown hair, an eager young face and green eyes. A scout's cloak and jerkin and a spear.
+
+- **Age, height, build:** about 19; 1.75 m; lean.
+- **Dress:** A scout's cloak, leather jerkin.
+- **Carries:** A spear.
+- **Marks:** eager.
+- **Manner:** Eager, impulsive.
+- **Voice:** Light.
+- **From the lore:** her second, about nineteen.
+
+## z13
+
+### Edwin Hearne
+
+A pitch-boiler of about fifty who trades at the Trade Stone, stocky, brown hair cropped and beard, a broad face and dark eyes, hands black with pitch. A pitch-stained smock and a ladle.
+
+- **Age, height, build:** about 50; 1.74 m; stocky.
+- **Dress:** A pitch-boiler's black-stained smock.
+- **Carries:** A pitch ladle.
+- **Marks:** pitch-black hands.
+- **Manner:** Practical, fair-dealing.
+- **Voice:** Rough.
+- **From the lore:** a pitch-boiler who trades at the Trade Stone, about fifty.
+
+### Wynflaed Hurst
+
+About seventy, spare, a white braid, a lined solemn face and pale eyes. A dark hooded cloak, bark dust in its folds, and a carving knife. She cuts the names in the Hollow Oak.
+
+- **Age, height, build:** about 70; 1.60 m; spare.
+- **Dress:** A dark hooded cloak.
+- **Carries:** A carving knife.
+- **Marks:** bark dust in her clothes.
+- **Manner:** Solemn, reverent.
+- **Voice:** Soft.
+- **From the lore:** cuts the names in the Hollow Oak, about seventy.
+
+## z14
+
+### The Net-Mother
+
+The head of the Hoarfolk family at the Fishing Lake, about fifty, stout, black braids, a broad high-cheeked face with lines tattooed on the chin, dark eyes. Furs and a belt of net-cord, a bone netting needle. She shares no words with the company.
+
+- **Age, height, build:** about 50; 1.62 m; stout.
+- **Dress:** Hoarfolk furs and a net-cord belt.
+- **Carries:** A netting needle of bone.
+- **Marks:** tattooed lines on the chin.
+- **Manner:** Grave, wary, dignified.
+- **Voice:** Not understood.
+- **From the lore:** heads the family at the Fishing Lake, about fifty, Hoarfolk, shares no words with the company.
+
 ## z8a
 
 ### Bryde Hallam
@@ -1782,9 +2171,9 @@ The quay overseer at the White Pit, about forty-five, thick-set, brown hair crop
 
 ### Petrok Nance
 
-The serjeant of the Compact patrol at the Compact Stones, about thirty-nine, lean, brown hair cropped, a bored, punctual face and blue-grey eyes that read papers at the line. A tabard quartered in the quays' colours, faded to four greys, a lance with a surveyor's chain wound round the shaft, and a horse he grooms better than himself. Bribable only in small things; he turns back anyone in grey.
+The serjeant of the Compact patrol at the Compact Stones, about forty-five, lean, brown hair cropped, a bored, punctual face and blue-grey eyes that read papers at the line. A tabard quartered in the quays' colours, faded to four greys, a lance with a surveyor's chain wound round the shaft, and a horse he grooms better than himself. Bribable only in small things; he turns back anyone in grey.
 
-- **Age, height, build:** about 39; 1.80 m; lean.
+- **Age, height, build:** about 45; 1.80 m; lean.
 - **Dress:** A tabard quartered in the quays' colours faded to four greys, riding boots.
 - **Carries:** A lance with a surveyor's chain wound round the shaft; a horse.
 - **Marks:** a horse groomed better than himself.
@@ -1815,3 +2204,545 @@ Deaf Jem, an old Greystair hewer of about seventy-two who came south in the Chai
 - **Manner:** Merry, patient, animated.
 - **Voice:** Not used: the hand.
 - **From the lore:** Deaf Jem, an old Greystair hewer who came south in the Chain Years, teaches the hand to the children.
+
+## z8b
+
+### Ysabeau, Queen
+
+The Queen of Vauclere, about forty-six, crowned S.10, upright and composed, dark brown hair in braids pinned under a plain gold circlet, a long intelligent face and blue-grey eyes that read the receipts' worth in a glance. A deep blue gown with grey fur at the cuffs, a seal-ring on her thumb. She wants the receipts honoured in paper and a writ carried north; her father took in the treasury ships.
+
+- **Age, height, build:** about 46; 1.68 m; upright.
+- **Dress:** A queen's deep blue gown with grey fur at the cuffs, a plain gold circlet, a travelling cloak.
+- **Carries:** A writ in a sealed case.
+- **Marks:** a seal-ring on her thumb.
+- **Manner:** Gracious, calculating, firm.
+- **Voice:** Low and measured.
+- **From the lore:** Queen of Vauclere, crowned S.10, wants the receipts honoured in paper and a writ carried north, her father took in the treasury ships.
+
+### Osbert, called the Fifth
+
+About nineteen, slight and fair, with light brown hair combed back, a narrow, unformed, earnest face and blue-grey eyes that look to his chancellors before he answers. A black doublet a size too large, a chain with a lion pendant, soft court shoes. Said to be Aldric IV's grandson, born in exile at Saint-Aumere; the chancery issues paper in his name. He has never seen the country he is king of.
+
+- **Age, height, build:** about 19; 1.76 m; slight.
+- **Dress:** A prince's black doublet a size large, a chain with a lion pendant, soft court shoes.
+- **Carries:** Nothing; others carry his seal.
+- **Marks:** a habit of looking to his chancellors before he answers.
+- **Manner:** Polite, uncertain, curious about the north.
+- **Voice:** Light, careful.
+- **From the lore:** nineteen, said to be Aldric IV's grandson, born in exile at Saint-Aumere, the chancery issues paper in his name, has never seen the country he is king of.
+
+### Lambert Strand, Prior
+
+The head of the Keeping in Exile, about fifty-two, soft and well-kept, a grey tonsure, a round guarded face and grey eyes that shut a subject before it opens. An Orlen grey habit of good cloth and a prior's cross. Abbot Hamon Strand's nephew; he keeps Orlen's registers and wants silence about a blessing his uncle gave in S.-1.
+
+- **Age, height, build:** about 52; 1.74 m; soft.
+- **Dress:** An Orlen grey habit of good cloth, a prior's cross on a chain.
+- **Carries:** The Orlen registers' keys.
+- **Marks:** soft white hands.
+- **Manner:** Smooth, evasive, protective of the house.
+- **Voice:** Soft.
+- **From the lore:** head of the Keeping in Exile, Abbot Hamon Strand's nephew, keeps Orlen's registers, wants silence about a blessing his uncle gave in S.-1.
+
+### Master Geoffrey Oake
+
+The clerk of the Orlen chancery in exile, about sixty, stooped and tired, thin grey hair, a long dry face behind spectacles of smoked horn. Threadbare court black and a chain of office with links sold out of it. Punctilious, loyal past reason; he can say whether a paper under Osbert's seal is good.
+
+- **Age, height, build:** about 60; 1.70 m; stooped.
+- **Dress:** Threadbare court black, a chain of office with links sold out of it.
+- **Carries:** Spectacles of smoked horn; a chancery seal-book.
+- **Marks:** a chain with gaps.
+- **Manner:** Punctilious, weary, loyal.
+- **Voice:** Dry and formal.
+- **From the lore:** clerk of the Orlen chancery in exile, about sixty, punctilious, tired, loyal past reason, can judge a paper under Osbert's seal, threadbare court black, the chain with links sold out, smoked horn spectacles.
+
+### Dame Oriane Vasse
+
+The keeper of the guest-house, about fifty, upright, dark hair in a neat bun, a fine-boned composed face and brown eyes that keep the reckoning. A gown turned twice and still the best in the room, a lace collar, and a ring of cellar keys. Gracious, exact about what the company owes.
+
+- **Age, height, build:** about 50; 1.67 m; upright.
+- **Dress:** A gown turned twice and still the best in the room, a lace collar.
+- **Carries:** A ring of cellar keys.
+- **Marks:** perfect posture.
+- **Manner:** Gracious, exact.
+- **Voice:** Polished.
+- **From the lore:** keeper of the guest-house, about fifty, gracious, exact about the reckoning, upright, the ring of cellar keys, the gown turned twice and still the best in the room.
+
+### Brother Osmund Lyle
+
+The lay brother who keeps the Exiles' Ground, about forty-five, lean, a tonsure grown out, a quiet homesick face and blue-grey eyes. An Orlen grey habit patched with Vauclere blue, earth under every nail, a spade. He left his country at fifteen and knows who paid for the slab with no death year.
+
+- **Age, height, build:** about 45; 1.75 m; lean.
+- **Dress:** An Orlen grey habit patched with Vauclere blue.
+- **Carries:** A spade.
+- **Marks:** earth under every nail; a tonsure grown out.
+- **Manner:** Quiet, homesick, kind.
+- **Voice:** Soft, northern still.
+- **From the lore:** lay brother of the Priory, keeper of the Exiles' Ground, about forty-five, quiet, homesick for a country left at fifteen, knows who paid for the slab with no death year, tonsure grown out, grey habit patched with blue, earth under every nail.
+
+### Mathurin
+
+The old vine-dresser of the Hidden Clos, about eighty, tiny and folded, brown as a vine root, white stubble, a crinkled merry face and bright dark eyes. A smock, a hat of vine-bark, a pruning knife worn to a sliver. Cheerful, and deaf when asked whose the Clos is; a cutting from him is worth an estate, and he gives them to people he likes.
+
+- **Age, height, build:** about 80; 1.50 m; tiny.
+- **Dress:** A smock, a hat of vine-bark.
+- **Carries:** A pruning knife worn to a sliver; cuttings in damp moss.
+- **Marks:** brown as a vine root.
+- **Manner:** Cheerful, sly.
+- **Voice:** Cracked and amused.
+- **From the lore:** the old vine-dresser of the Hidden Clos, about eighty, cheerful, deaf when asked whose the Clos is, a cutting worth an estate given to people he likes, tiny, folded, brown as a vine root, the pruning knife worn to a sliver, the vine-bark hat.
+
+### Jehan Tasse
+
+The leader of the Gleaners, about fifty-five, a master presser, bow-legged with a singer's chest and hands like roots, grey-brown hair cropped and a short beard, a big kind face. A grape-stained smock, bare forearms. He blesses each field before the line goes in.
+
+- **Age, height, build:** about 55; 1.68 m; bow-legged.
+- **Dress:** A presser's stained smock, bare forearms.
+- **Carries:** A blessing-staff of vine.
+- **Marks:** a singer's chest; hands like roots.
+- **Manner:** Warm, ceremonious, generous.
+- **Voice:** A rich singing voice.
+- **From the lore:** leader of the Gleaners, about fifty-five, a master presser, blesses each field, bow-legged, a singer's chest, hands like roots.
+
+### Perrine Aubrac
+
+Second of the Gleaners, about thirty, wiry, a black braid under a headcloth, a sharp sunburned face and dark eyes. A gleaner's smock and a vine-tie knotted with the count of who has eaten. Harder than Jehan.
+
+- **Age, height, build:** about 30; 1.64 m; wiry.
+- **Dress:** A gleaner's smock and headcloth.
+- **Carries:** A vine-tie knotted with the count of who has eaten.
+- **Marks:** hard hands.
+- **Manner:** Hard, practical.
+- **Voice:** Clipped.
+- **From the lore:** second of the Gleaners, about thirty, keeps the count of who has eaten in knots on a vine-tie, harder than he is.
+
+## z8c
+
+### The Guest
+
+An old northerner of about seventy-five living as surety for the Debt of Light, frail, white-haired and white-bearded, a long fine face burned by southern sun and pale blue eyes. A borrowed temple robe over northern wool. He says he is Aldric IV; he knows what a king would know, and so would a chaplain. He offers to write 'I owe this' and sign it.
+
+- **Age, height, build:** about 75; 1.74 m; frail.
+- **Dress:** A borrowed temple robe over northern wool, a blanket.
+- **Carries:** Pen and paper to write 'I owe this'.
+- **Marks:** northern skin burned by southern sun.
+- **Manner:** Courtly, sad, ambiguous.
+- **Voice:** Old, northern, cultivated.
+- **From the lore:** an old northerner who says he is Aldric IV, surety for the Debt of Light, knows what a king or a chaplain would know, offers to write 'I owe this' and sign it.
+
+### Yaresh
+
+A register-priest of Qesh, about forty, lean and dark, black hair cropped close, a proud angular face with a permanent sighting-squint and one eye paler than the other from the glass. His fingers are stained with the register's red ink. Exact, proud, combative; he will show a company the register and wants a witness.
+
+- **Age, height, build:** about 40; 1.76 m; lean.
+- **Dress:** A Qesh register-priest's red-edged robe.
+- **Carries:** The register; a red ink-pot.
+- **Marks:** a sighting-squint; one eye paler than the other from the glass; fingers stained with red ink.
+- **Manner:** Proud, combative, exact.
+- **Voice:** Sharp, quick.
+- **From the lore:** a register-priest of Qesh, about forty, exact, proud, combative, shows the register and wants a witness, a sighting-squint, one eye paler from the glass, fingers stained with red ink.
+
+### Oshet
+
+A register-priest of Marrah, about sixty, heavy and calm, grey hair under a veil of smoked gauze she lifts to read, a broad dark face and sad dark eyes. Courteous, immovable; her request is Yaresh's, from the other side.
+
+- **Age, height, build:** about 60; 1.66 m; heavy.
+- **Dress:** A Marrah register-priest's robe, a veil of smoked gauze.
+- **Carries:** The register.
+- **Marks:** a veil she lifts to read.
+- **Manner:** Courteous, immovable, sad.
+- **Voice:** Deep and slow.
+- **From the lore:** a register-priest of Marrah, about sixty, courteous, immovable, sad, the same request as Yaresh's from the other side, heavy, calm, the veil of smoked gauze lifted to read.
+
+### Ibbet
+
+The gauge-keeper of the Flood Stair, about fifty, lean and shaven, a long patient mournful face and dark eyes. River mud has dried in a line across his shins at the height of this year's water. A kilted robe, a gauge-rod, and a cord of knots, one for every year of his keeping. He will tell a company the true figure, which the temples do not publish, and cannot tell a comforting lie.
+
+- **Age, height, build:** about 50; 1.78 m; lean.
+- **Dress:** A gauge-keeper's kilted robe.
+- **Carries:** A gauge-rod; a cord of knots for every year of his keeping.
+- **Marks:** shaven; river mud dried across his shins at this year's water.
+- **Manner:** Patient, mournful, truthful.
+- **Voice:** Low.
+- **From the lore:** gauge-keeper of the Flood Stair, about fifty, patient, mournful, incapable of a comforting lie, tells the true figure, lean, shaven, the mud line across his shins, the cord of knots.
+
+### Halu
+
+The lamp-tender of the Six Slips, about thirty, slight, black hair tied back, a soft anxious face, soot to the elbow and a robe hitched up over mud-stained legs. A wick-knife. Her eyes go to the sixth lamp and away; she does not know why it is never lit. Dutiful, superstitious, lonely.
+
+- **Age, height, build:** about 30; 1.60 m; slight.
+- **Dress:** A robe hitched up over mud-stained legs.
+- **Carries:** A wick-knife.
+- **Marks:** soot to the elbow; eyes that go to the sixth lamp and away.
+- **Manner:** Dutiful, superstitious, lonely.
+- **Voice:** Soft.
+- **From the lore:** lamp-tender of the Six Slips, about thirty, dutiful, superstitious, lonely, doesn't know why one lamp is never lit, soot to the elbow, the wick-knife, the robe hitched over mud-stained legs, eyes to the sixth lamp.
+
+### Dehem
+
+The leader of the Low Water men, about forty, heavy and slow-blinking, black hair cropped, a fleshy impassive face. Fine linen robes and rings. He has had himself carried in a chair since his gate first turned a profit, and holds the Third Sluice.
+
+- **Age, height, build:** about 40; 1.74 m; heavy.
+- **Dress:** Fine linen robes, rings, sandals that never touch mud.
+- **Carries:** Nothing; he is carried in a chair.
+- **Marks:** heavy-lidded, slow-blinking eyes.
+- **Manner:** Unhurried, acquisitive.
+- **Voice:** Slow and heavy.
+- **From the lore:** leader of the Low Water men, about forty, holder of the Third Sluice, heavy, slow-blinking, carried in a chair since his gate first turned a profit.
+
+### Sorru
+
+Dehem's key-bearer, about twenty, quick and hungry, shaggy black hair, a thin restless face and dark eyes. A short robe, bare feet, the sluice key on a cord. He opens the gate at night for the poorest fields and marks nothing on the clay.
+
+- **Age, height, build:** about 20; 1.72 m; wiry.
+- **Dress:** A key-bearer's short robe, bare feet.
+- **Carries:** The Third Sluice's key on a cord.
+- **Marks:** a hungry look.
+- **Manner:** Quick, secretly kind.
+- **Voice:** Quick.
+- **From the lore:** Dehem's key-bearer, about twenty, quick, hungry, opens the gate at night for the poorest fields and marks nothing on the clay.
+
+## z8d
+
+### Ines Corrant
+
+The steward of the Deeps Company, about forty-four, spare, brown hair in a tight bun, a narrow pale face and blue-grey eyes that have counted. A Company steward's dark coat and a ledger with last winter's dead listed by parish. The case for breaking the wall is hers, in numbers. She is not in debt and not proud.
+
+- **Age, height, build:** about 44; 1.66 m; spare.
+- **Dress:** A Company steward's dark coat, a plain collar.
+- **Carries:** A ledger with last winter's dead by parish.
+- **Marks:** ink on her fingers.
+- **Manner:** Calm, factual, unshakeable.
+- **Voice:** Even.
+- **From the lore:** steward of the Deeps Company, the case for breaking the wall made in numbers, last winter's dead by parish, not in debt, not proud, has counted.
+
+### Edith Brode
+
+The spokeswoman of the Low Lodge, about thirty-eight, Ancel Brode's granddaughter, wiry, a dark braid under a hood, a fierce narrow face and brown eyes. A cutter's quilted jacket and a lamp she carries but will not light above ground. The case against breaking the wall is hers: unknown ground, wrong air, the right of refusal.
+
+- **Age, height, build:** about 38; 1.64 m; wiry.
+- **Dress:** A cutter's quilted jacket, a hood.
+- **Carries:** A lamp she will not light above ground.
+- **Marks:** salt-burned hands.
+- **Manner:** Fierce, principled.
+- **Voice:** Quiet, intense.
+- **From the lore:** spokeswoman of the Low Lodge, Ancel Brode's granddaughter, the case against breaking the wall, her Lodge unlawful under the charter, carries a lamp.
+
+### Ansgar Voll
+
+A master cutter of the Deeps, about fifty-five, hard and taciturn, with salt-cured skin, white lashes and close grey hair, a pale weathered face and light eyes. A cutter's leather and a pick whose haft he has replaced nine times. He will take a company down, and says the First Adit is just a hole.
+
+- **Age, height, build:** about 55; 1.78 m; hard.
+- **Dress:** A cutter's leather, a hood.
+- **Carries:** A cutter's pick with a haft replaced nine times.
+- **Marks:** salt-cured skin; white lashes.
+- **Manner:** Taciturn, proud, disillusioned.
+- **Voice:** Rough, few words.
+- **From the lore:** a master cutter of the Deeps, about fifty-five, taciturn, proud of the work, sick of Company and Lodge, takes a company down, says the First Adit is just a hole, salt-cured skin, white lashes, the pick haft replaced nine times.
+
+### Tilde Maas
+
+The baker to the Low Lodge, about forty, strong-wristed and floured to the eyebrows, sandy hair tied up, a merry round face with a salt scar on one cheek from a childhood below, blue-grey eyes. A baker's apron, sleeves rolled. A loaf with a mark pressed in the crust says where the Lodge meets tonight.
+
+- **Age, height, build:** about 40; 1.64 m; strong.
+- **Dress:** A baker's apron, sleeves rolled, flour everywhere.
+- **Carries:** A loaf with a mark pressed in the crust.
+- **Marks:** floured to the eyebrows; strong wrists; a salt scar on one cheek.
+- **Manner:** Merry, discreet, fearless above ground.
+- **Voice:** Cheerful.
+- **From the lore:** baker to the Low Lodge, about forty, merry, discreet, afraid of nothing above ground, the marked loaf, floured to the eyebrows, strong-wristed, the salt scar on one cheek.
+
+### Jost Brenner
+
+The Company's watchman at the Assay Heap, about fifty, heavy and friendly, a salt-white beard, a broad bored face and pale eyes. A sheepskin over a watchman's coat, a horn lantern, a stool worn to his shape. He has noticed the new stone is warm, and told nobody, because nobody asked.
+
+- **Age, height, build:** about 50; 1.76 m; heavy.
+- **Dress:** A sheepskin over a watchman's coat.
+- **Carries:** A horn lantern; a stool worn to his shape.
+- **Marks:** a salt-white beard.
+- **Manner:** Friendly, incurious.
+- **Voice:** Easy.
+- **From the lore:** the Company's watchman at the Assay Heap, about fifty, bored, friendly, noticed the new stone is warm, told nobody, the salt-white beard, the sheepskin, the horn lantern, the stool.
+
+### Proctor Aldis Wenn
+
+The leader of the Proctors, about forty-five, spare, grey-brown hair combed back, a precise clean-shaven face and grey eyes. A black coat with white bands and an audit ledger. Fair and precise, with a habit of finishing other people's sentences correctly. The Proctors do not hate the hewers; they audit them.
+
+- **Age, height, build:** about 45; 1.77 m; spare.
+- **Dress:** A proctor's black coat, white bands.
+- **Carries:** An audit ledger.
+- **Marks:** a ledger hand.
+- **Manner:** Fair, precise, unnerving.
+- **Voice:** Clipped.
+- **From the lore:** leader of the Proctors, about forty-five, spare, fair, precise, a ledger hand, finishes others' sentences correctly, audits the hewers.
+
+### Kasper Ruhl
+
+Wenn's rod-bearer, about thirty, a hewer's son with a hewer's hands, brown hair cropped, a closed face and brown eyes. He took the Company's coat to clear a bond and wears it awkwardly; he eats alone.
+
+- **Age, height, build:** about 30; 1.80 m; strong.
+- **Dress:** The Company's coat, worn awkwardly over a hewer's frame.
+- **Carries:** A proctor's rod.
+- **Marks:** a hewer's hands.
+- **Manner:** Withdrawn, ashamed.
+- **Voice:** Low.
+- **From the lore:** Wenn's rod-bearer, about thirty, a hewer's son who took the Company's coat to clear a bond, eats alone.
+
+## z8e
+
+### Ruan Pellow, Harbourmaster
+
+The harbourmaster of Gannet Quay, about fifty-one, heavy, grey-brown hair cropped under a badged hat, a ruddy face with a drinker's nose and shrewd blue-grey eyes. A blue harbourmaster's coat with tarnished buttons, a brass speaking-trumpet. Quay talk says he lets northern hulls water at the night quay for a fee, which the Compact would hang him for; his men watch who lands and take the fee.
+
+- **Age, height, build:** about 51; 1.77 m; heavy.
+- **Dress:** A harbourmaster's blue coat with tarnished buttons, a hat with a badge.
+- **Carries:** A brass speaking-trumpet; a fee-book.
+- **Marks:** a ruddy drinker's nose.
+- **Manner:** Jovial, venal, careful.
+- **Voice:** Loud, a harbour bellow.
+- **From the lore:** harbourmaster of Gannet Quay, said to let northern hulls water at the night quay for a fee, the Compact would hang him, his men watch who lands and take the fee.
+
+### Elowen Kerris
+
+An egger of about nineteen, wiry and wind-burned, a red-brown braid, a merry freckled face and green eyes. A canvas harness she sleeps in, a skirt kilted up over breeches, guano to the knee, rope-burned palms. Reckless and merry, and quiet about the night quay: from the cliff she sees every hull that comes in after dark.
+
+- **Age, height, build:** about 19; 1.66 m; wiry.
+- **Dress:** A skirt kilted up over breeches, a canvas harness she sleeps in.
+- **Carries:** A coil of rope; an egg-bag.
+- **Marks:** rope-burned palms; guano to the knee.
+- **Manner:** Reckless, merry, discreet.
+- **Voice:** Laughing.
+- **From the lore:** an egger, about nineteen, reckless, merry, quiet about the night quay, sees every hull after dark from the cliff, rope-burned palms, the canvas harness she sleeps in, the kilted skirt over breeches, guano to the knee.
+
+## z8f
+
+### Odile Brask
+
+The Chainmaster of Kestle Head, about forty-eight, strong and square-shouldered, brown hair tied back, a weathered intent face and brown eyes. A leather coat and a chain of office of real iron, and a link-gauge she uses on everything. She has never seen a slag-iron link and wants one to test.
+
+- **Age, height, build:** about 48; 1.70 m; strong.
+- **Dress:** A chainmaster's leather coat, an iron chain of office.
+- **Carries:** A link-gauge.
+- **Marks:** calloused palms.
+- **Manner:** Curious, exacting.
+- **Voice:** Firm.
+- **From the lore:** Chainmaster of Kestle Head, has never seen a slag-iron link and wants one to test.
+
+### Jago Trevose
+
+A chain-smith of about fifty, massive, black hair cropped, a black beard, forearms like hawsers. A broad loud face and dark eyes that soften over a chain. A leather apron scorched to charcoal and a lump hammer he carries even to table. He mends metal, watches the chainsuckers, and will say which chain on the Shore he would not moor to.
+
+- **Age, height, build:** about 50; 1.80 m; massive.
+- **Dress:** A leather apron scorched to charcoal.
+- **Carries:** A lump hammer he carries even to table.
+- **Marks:** forearms like hawsers.
+- **Manner:** Loud, exacting, soft about his chains.
+- **Voice:** Booming.
+- **From the lore:** chain-smith, about fifty, loud, exacting, soft about his chains, mends metal, watches the chainsuckers, knows which chain he would not moor to, forearms like hawsers, the scorched apron, the lump hammer at table.
+
+## z8g
+
+### Helis Stroud
+
+The factor of the oil exchange, about forty-seven, sleek, black hair oiled back, a smooth clean-shaven face and grey eyes that price a cask by its smell. An oiled-silk coat, rings, a tasting cup on a chain. He buys Skerry oil and sells it on at three times.
+
+- **Age, height, build:** about 47; 1.74 m; sleek.
+- **Dress:** A factor's oiled-silk coat, rings.
+- **Carries:** A tasting cup; an exchange ledger.
+- **Marks:** a faint smell of oil.
+- **Manner:** Smooth, avaricious.
+- **Voice:** Silky.
+- **From the lore:** factor of the oil exchange, buys Skerry oil and sells it on at three times.
+
+## z8h
+
+### Annis Quill
+
+Mother Annis Quill, an old Grey of about seventy-two, small, white hair tied under a grey kerchief, a lined gentle face and grey eyes. Grey wool and a lime-dusted shawl. She keeps a list of every northerner who died in Lisk, dry in a lime barrel, and will read a name from it to anyone who asks.
+
+- **Age, height, build:** about 72; 1.56 m; small.
+- **Dress:** A Grey's grey wool, a lime-dusted shawl.
+- **Carries:** A list of every northerner who died in Lisk, kept dry in a lime barrel.
+- **Marks:** lime-white hands.
+- **Manner:** Gentle, dutiful, sorrowful.
+- **Voice:** Soft.
+- **From the lore:** Mother Annis Quill, an old Grey, keeps a list of every northerner who died in Lisk, dry in a lime barrel.
+
+## z8i
+
+### Pieter Lusk, Wallwarden
+
+The Wallwarden of Marlstow, about fifty-three, spare and hard, grey hair cropped under a steel cap, a lean severe face and pale blue eyes. A grey surcoat and the keys to the watch's lime barrels. He keeps the wall and wants the lower town burned.
+
+- **Age, height, build:** about 53; 1.79 m; spare.
+- **Dress:** A wallwarden's grey surcoat, a steel cap.
+- **Carries:** Keys to the lime store; a staff of office.
+- **Marks:** a hard set mouth.
+- **Manner:** Severe, fearful, decisive.
+- **Voice:** Cold.
+- **From the lore:** Wallwarden of Marlstow, keeps the wall and the watch's lime in barrels, wants the lower town burned.
+
+## z8j
+
+### Morwen Pascoe
+
+A salt-raker of about twenty-five, long-legged on stilts and awkward off them, sun-bleached hair in a braid and brown skin, a shy narrow face and blue-grey eyes that read the flats. A short smock, a sun hat, a rake as wide as a door and a terrapin basket on her back. She crosses the flats by the one safe line at any tide.
+
+- **Age, height, build:** about 25; 1.74 m; long-legged.
+- **Dress:** A salt-raker's short smock, sun hat, stilts.
+- **Carries:** A rake as wide as a door; a terrapin basket on her back.
+- **Marks:** sun-bleached.
+- **Manner:** Shy, observant, fearless on the flats.
+- **Voice:** Quiet.
+- **From the lore:** a salt-raker, about twenty-five, shy, observant, unafraid of the flats, crosses by the one safe line at any tide, long-legged on stilts and awkward off them, sun-bleached, the door-wide rake, the terrapin basket.
+
+## z8k
+
+### Tobias Wren
+
+The Licenser of Brineholt, about fifty-eight, plump, thin grey hair under a velvet cap, a round avid face and grey eyes that light at a story. A black gown and a book of the stories he has bought, for he sells licences and buys stories.
+
+- **Age, height, build:** about 58; 1.70 m; plump.
+- **Dress:** A licenser's black gown, a velvet cap.
+- **Carries:** A book of the stories he has bought.
+- **Marks:** an avid listening face.
+- **Manner:** Avid, courteous, collector.
+- **Voice:** Warm, eager.
+- **From the lore:** Licenser of Brineholt, sells the licences and buys the stories, keeps a book of them.
+
+## z8l
+
+### Ilse Danner
+
+A passage-broker of about forty-two, elegant, fair hair under a feathered hat, a handsome confident face and grey-blue eyes. A good green coat and a satchel of charts and berth tickets. She will sell you a berth to the warm current and green land in the west, or say she can.
+
+- **Age, height, build:** about 42; 1.68 m; elegant.
+- **Dress:** A broker's good green coat, a hat with a feather.
+- **Carries:** Charts of the west, and berth tickets.
+- **Marks:** a confident smile.
+- **Manner:** Persuasive, smooth.
+- **Voice:** Bright.
+- **From the lore:** passage-broker, sells a berth to the warm current and green land in the west, or says she can.
+
+## z8m
+
+### Eyvar Holm
+
+A Skerry boat-master of about forty-five, fair and flat-faced, cropped fair hair and beard, pale eyes. A coat of sealskin with the fur inside and a tally of bonds cut in a whalebone stick. Courteous, shrewd, without cruelty or pity; he gives passage to the Skerries at a price and honours a quittance.
+
+- **Age, height, build:** about 45; 1.80 m; broad.
+- **Dress:** A coat of sealskin with the fur inside.
+- **Carries:** A tally of bonds cut in a whalebone stick.
+- **Marks:** fair; flat-faced.
+- **Manner:** Courteous, shrewd, impartial.
+- **Voice:** Level.
+- **From the lore:** a Skerry boat-master, about forty-five, courteous, shrewd, without cruelty or pity, gives passage at a price, honours a quittance, fair, flat-faced, the sealskin coat fur inside, the whalebone tally.
+
+### Sigrun Ness
+
+A boat-wife of about sixty, spare, grey braids tarred at the ends, a weathered pale face and watchful pale eyes. A belt hung with knotted cords, each tagged with a chip of bone. Dry, watchful, slow to sell; she keeps the wind-knot, and sells one knot to a company, once.
+
+- **Age, height, build:** about 60; 1.64 m; spare.
+- **Dress:** A boat-wife's sealskin, a belt hung with knotted cords.
+- **Carries:** Knotted cords, each tagged with a chip of bone: the wind-knots.
+- **Marks:** grey braids tarred at the ends.
+- **Manner:** Dry, watchful.
+- **Voice:** Low.
+- **From the lore:** a boat-wife, about sixty, dry, watchful, slow to sell, keeps the wind-knot and sells one knot once, grey braids tarred at the ends, the belt of knotted cords tagged with bone.
+
+### Odd Brekke
+
+A flenser of about thirty, huge and mild, shaggy fair hair, a broad placid face and pale eyes. Oil-slick to the shoulder, a flensing spade polished like a mirror. Placid, literal, kind to bond-workers; he knows every one on his island by name and home parish.
+
+- **Age, height, build:** about 30; 1.95 m; huge.
+- **Dress:** A flenser's oiled leather, oil-slick to the shoulder.
+- **Carries:** A flensing spade polished like a mirror.
+- **Marks:** huge; oil-slick to the shoulder.
+- **Manner:** Placid, literal, kind.
+- **Voice:** Slow, gentle.
+- **From the lore:** a flenser, about thirty, placid, literal, kind to bond-workers, knows each by name and home parish, huge, mild, oil-slick to the shoulder, the mirror-polished flensing spade.
+
+## z9
+
+### Ide Varrow
+
+The Varrows' matriarch at Gull's Throat, about seventy, stout, grey hair tied under a shawl, a wind-red shrewd face and pale blue eyes. Layers of oiled wool and sea boots. She will sell anything out of the huts and keeps the family's tide book.
+
+- **Age, height, build:** about 70; 1.60 m; stout.
+- **Dress:** Layers of oiled wool, a shawl, sea boots.
+- **Carries:** The family's tide book.
+- **Marks:** a wind-red face.
+- **Manner:** Shrewd, mercantile.
+- **Voice:** Hoarse.
+- **From the lore:** the Varrows' matriarch at Gull's Throat, about seventy, sells anything out of the huts, keeps the family's tide book.
+
+### Goody Tace Trew
+
+About seventy-five, bent, white hair in a bun, a lined gentle face and faded eyes, paint in the cracks of her fingers. A paint-spattered smock and a shawl. She paints the planks of the Borrowed Names.
+
+- **Age, height, build:** about 75; 1.55 m; bent.
+- **Dress:** A paint-spattered smock, a shawl.
+- **Carries:** Paint pots and a brush.
+- **Marks:** paint in the cracks of her fingers.
+- **Manner:** Patient, reverent.
+- **Voice:** Thin.
+- **From the lore:** paints the planks of the Borrowed Names, about seventy-five.
+
+### Sarey Reddle
+
+A thin fen girl of about twenty, dark hair tied back, a hollow, hopeful, frightened face and green-brown eyes. Fen wool and a bundle on her back. She waits at a cove to sign a bond.
+
+- **Age, height, build:** about 20; 1.60 m; thin.
+- **Dress:** Fen wool, a bundle on her back.
+- **Carries:** A bundle of everything she owns.
+- **Marks:** hungry.
+- **Manner:** Hopeful, frightened.
+- **Voice:** Quiet, fen-flat.
+- **From the lore:** from the fen, about twenty, waiting at a cove to sign a bond.
+
+### Dorcas Scobie
+
+The leader of the False Cradle, about forty-eight, hard, brown hair tied under a hood, a smoke-darkened weathered face and brown eyes. An oilskin and a torch. Her family, the Scobies, four generations of them, keep a fire on a headland that has no cradle.
+
+- **Age, height, build:** about 48; 1.67 m; hard.
+- **Dress:** A wrecker's oilskin, a hood.
+- **Carries:** A torch for the headland fire.
+- **Marks:** smoke-dark face.
+- **Manner:** Hard, unrepentant.
+- **Voice:** Rough.
+- **From the lore:** leader of the False Cradle, the Scobies, about seventeen of four generations, keep a fire on a headland with no cradle.
+
+### Davy Scobie
+
+Second of the False Cradle, about twenty-four, wiry, shaggy brown hair, a sharp face and brown eyes, salt sores on his hands. An oilskin, a knife and a boat-hook.
+
+- **Age, height, build:** about 24; 1.78 m; wiry.
+- **Dress:** An oilskin, a knife.
+- **Carries:** A boat-hook.
+- **Marks:** salt sores.
+- **Manner:** Sly, eager.
+- **Voice:** Quick.
+- **From the lore:** second of the False Cradle.
+
+### Hroald Skeld
+
+The leader of the Oil-men, about forty-two, big and fair, long fair hair and beard, a broad face and pale eyes. A sealskin coat and an oil-man's leather apron, a harpoon. His seven or so wait at a cove with one six-oared boat; they can be paid the bond's worth, shown a quittance, or fought.
+
+- **Age, height, build:** about 42; 1.84 m; big.
+- **Dress:** A sealskin coat, an oil-man's leather apron.
+- **Carries:** A harpoon.
+- **Marks:** oil-dark hands.
+- **Manner:** Blunt, businesslike.
+- **Voice:** Deep.
+- **From the lore:** leader of the Oil-men, about seven with one six-oared boat, wait at a cove, can be paid the bond's worth, shown a quittance, or fought.
+
+### Inga
+
+Second of the Oil-men, about thirty-five, strong, fair braids, a windburned frank face and pale eyes. A sealskin coat and a knife at the belt.
+
+- **Age, height, build:** about 35; 1.72 m; strong.
+- **Dress:** A sealskin coat, a knife at the belt.
+- **Carries:** An oar.
+- **Marks:** windburn.
+- **Manner:** Steady, watchful.
+- **Voice:** Low.
+- **From the lore:** second of the Oil-men.

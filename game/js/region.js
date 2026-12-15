@@ -2452,10 +2452,26 @@ const inHollow = (x, z) => hollows().find((h) => Math.hypot(x - h.x, z - h.z) < 
 const sinks = [];
 function setSinks() { const boneM = new THREE.MeshLambertMaterial({ color: 0xd8d2c2 });
   for (const h of hollows()) {      // seen from above it is a low mound in the turf, so it is built as one (its 116 frames are in art.js for when it is fought): a flattened dome of dead turf, six slits on its downhill side
-    const y0 = height(h.x, h.z), dome = new THREE.Mesh(new THREE.SphereGeometry(1, 18, 8, 0, Math.PI * 2, 0, Math.PI / 2), new THREE.MeshLambertMaterial({ map: tex(tile('grit', 128), 1.5, 1.5), color: 0xffffff, emissive: 0x2c2e22 })); dome.scale.set(1.05, 0.5, 0.85); dome.position.set(h.x, y0 - 0.04, h.z); root.add(dome);
-    const slitM = new THREE.MeshBasicMaterial({ color: 0x1a1312 }), lungM = new THREE.MeshLambertMaterial({ color: 0x9a7f7a }), slits = [];
-    for (let i = 0; i < 6; i++) { const a = -0.75 + i * 0.3, sl = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.04, 0.05), slitM); sl.position.set(h.x + Math.sin(a) * 0.98, y0 + 0.12, h.z + Math.cos(a) * 0.8); sl.rotation.y = a; root.add(sl); const lu = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.02, 0.03), lungM); lu.position.copy(sl.position); lu.position.z += 0.02; lu.rotation.y = a; root.add(lu); slits.push([sl, lu]); }
-    const f = { dome, slits }; sinks.push({ h, f, said: false, tested: false, t: 0 });
+    // a hummock of dead turf, 2 m across and half a metre high, lumpy, mottled grey-green, dead grass growing on it (the bestiary: "a low
+    // hummock two strides across, the grey-green of dead turf, with a skin so like the ground that sheep graze up to it")
+    const y0 = height(h.x, h.z); let dn = 0, lo = Infinity; for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, y = height(h.x + Math.sin(a) * 4, h.z + Math.cos(a) * 4); if (y < lo) { lo = y; dn = a; } }      // its downhill side
+    const R0 = 1.12, H0 = 0.45, NR = 14, NA = 40, P = [], C = [], I = [], q0 = { v: h.x * 13 + h.z * 7 }, rr = () => ((q0.v = (q0.v * 16807 + 11) % 2147483647) / 2147483647);
+    const lumps = Array.from({ length: 9 }, () => [rr() * Math.PI * 2, rr() * 0.8, 0.05 + rr() * 0.07, 0.2 + rr() * 0.2]);
+    const hgt = (r, a) => { const u = r / R0; let y = H0 * Math.pow(Math.max(0, 1 - u * u), 1.15); for (const [la, lr, lh, lw] of lumps) { const dx = Math.sin(a) * r - Math.sin(la) * lr * R0, dz = Math.cos(a) * r - Math.cos(la) * lr * R0; y += lh * Math.exp(-(dx * dx + dz * dz) / (lw * lw)) * (1 - u * u); } return y; };
+    for (let i2 = 0; i2 <= NR; i2++) for (let j = 0; j < NA; j++) { const r = (i2 / NR) * R0 * 1.12, a = j / NA * Math.PI * 2, sq = 0.82 + 0.18 * Math.abs(Math.cos(a - dn)); P.push(Math.sin(a) * r * sq, Math.max(-0.05, hgt(r, a)) - 0.03, Math.cos(a) * r);
+      const m = 0.8 + rr() * 0.35, wet = Math.max(0, 1 - i2 / NR); C.push(0.56 * m + wet * 0.02, 0.58 * m + wet * 0.03, 0.47 * m); }
+    for (let i2 = 0; i2 < NR; i2++) for (let j = 0; j < NA; j++) { const a = i2 * NA + j, b = i2 * NA + (j + 1) % NA, c = a + NA, d = b + NA; I.push(a, c, b, b, c, d); }
+    const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); g.setIndex(I); g.computeVertexNormals();
+    const dome = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(tile('grit', 128), 2, 2), vertexColors: true })); dome.position.set(h.x, y0, h.z); dome.receiveShadow = true; root.add(dome);
+    for (let k = 0; k < 9; k++) { const a = rr() * Math.PI * 2, r = rr() * 0.8, cl = new THREE.Mesh(bladeClump(10, 0.28 + rr() * 0.18, 0.02, ['#5c5a44', '#77704e', '#8a8058', '#4a4a38'], 0.6, 20 + k), new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+      cl.position.set(Math.sin(a) * r, hgt(r, a) - 0.03, Math.cos(a) * r); cl.rotation.y = rr() * 6; dome.add(cl); }      // dead grass growing on it, as on any turf
+    // six to eight slits along the downhill side, like a mushroom's gills: they open as it breathes, and the folded lung shows pink-grey in them
+    const slitM = new THREE.MeshBasicMaterial({ color: 0x140e0e }), lungM = new THREE.MeshLambertMaterial({ color: 0xa48682 }), slits = [], flat = [];
+    for (let i2 = 0; i2 < 7; i2++) { const a = dn - 0.75 + i2 * 0.25, r = R0 * 0.78, y = hgt(r, a) - 0.02, x = Math.sin(a) * r, z = Math.cos(a) * r;
+      const sl = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 6), slitM); sl.scale.set(1, 0.12, 0.25); sl.position.set(x, y, z); sl.rotation.y = a + Math.PI / 2; sl.rotation.x = 0.5; dome.add(sl);
+      const lu = new THREE.Mesh(new THREE.SphereGeometry(0.09, 10, 6), lungM); lu.scale.set(1, 0.1, 0.18); lu.position.set(x * 0.98, y + 0.005, z * 0.98); lu.rotation.copy(sl.rotation); dome.add(lu); slits.push([sl, lu]);
+      const gr = new THREE.Mesh(bladeClump(8, 0.22, 0.018, ['#5c5a44', '#6e6a4a', '#4e4c3a'], 0.3, 40 + i2), new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide })); gr.position.set(Math.sin(a) * R0 * 1.25, hgt(R0 * 1.0, a) - 0.04, Math.cos(a) * R0 * 1.25); gr.rotation.y = a; dome.add(gr); flat.push(gr); }      // the grass below them lies flat as if under a hand when it breathes
+    const f = { dome, slits, flat }; sinks.push({ h, f, said: false, tested: false, t: 0 });
     for (const [bx, bz, a] of [[-3.2, 2.1, 0.4], [2.6, -2.4, 2.2]]) { const g = new THREE.Group(); g.position.set(h.x + bx, height(h.x + bx, h.z + bz) + 0.06, h.z + bz); g.rotation.y = a; root.add(g);      // a sheep that lay down here, its bones whole, not scattered (new: two)
       const spine = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.9, 5), boneM); spine.rotation.z = Math.PI / 2; g.add(spine);
       for (let i = 0; i < 6; i++) { const rib = new THREE.Mesh(new THREE.TorusGeometry(0.17, 0.018, 4, 8, Math.PI), boneM); rib.position.set(-0.3 + i * 0.11, 0.02, 0); rib.rotation.y = Math.PI / 2; rib.rotation.z = Math.PI; g.add(rib); }
@@ -2467,7 +2483,7 @@ function sinkStep(dt) { const lead = party[0];
   for (const s of sinks) { const d = Math.hypot(lead.pos.x - s.h.x, lead.pos.z - s.h.z); s.t += dt; if (d > 70) continue;
     if (d < 24 && !s.said) { s.said = true; say('A hollow with no birdsong. Bones lie in it whole, not scattered.'); }
     const hard = d < s.h.r + 4, ph = Math.sin(tNow * (hard ? 1.4 : 0.7)), open = Math.max(0, ph) * (hard ? 1 : 0.45);      // weight on the ground near it: it breathes harder
-    s.f.dome.scale.y = 0.5 + ph * (hard ? 0.05 : 0.025); for (const [sl, lu] of s.f.slits) { sl.scale.y = 1 + open * 3; sl.scale.z = 1 + open * 1.5; lu.visible = open > 0.35; } } }
+    s.f.dome.scale.y = 1 + ph * (hard ? 0.08 : 0.04); s.f.dome.scale.x = s.f.dome.scale.z = 1 + ph * (hard ? 0.025 : 0.012); for (const [sl, lu] of s.f.slits) { sl.scale.y = 0.12 + open * 0.5; sl.scale.z = 0.25 + open * 0.25; lu.visible = open > 0.25; } for (const gr of s.f.flat || []) gr.rotation.x = -open * 1.2; } }
 function taper() { const lead = party[0], h = inHollow(lead.pos.x, lead.pos.z); if (!h) return false; const s = sinks.find((q) => q.h === h); if (s) s.tested = true; state.taper = h.id;
   say('Edda holds the lamp at knee height: it gutters and shrinks. At head height it burns clean. The air in the hollow is bad: keep to the high side.'); return true; }
 // ---- three more of Z2's kinds (new, sitting 71), each by its bestiary entry and its kinds.json block.

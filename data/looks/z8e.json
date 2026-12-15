@@ -1,0 +1,66 @@
+{
+ "zone": "z8e",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Ruan Pellow, Harbourmaster",
+   "key": "ruan",
+   "age": 51,
+   "female": false,
+   "h": 1.77,
+   "build": "heavy",
+   "skin": "#c4987a",
+   "hair": "#6e655a",
+   "hairStyle": "cropped",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.06,
+    "lines": 0.7
+   },
+   "dress": "A harbourmaster's blue coat with tarnished buttons, a hat with a badge.",
+   "carries": "A brass speaking-trumpet; a fee-book.",
+   "marks": [
+    "a ruddy drinker's nose"
+   ],
+   "text": "The harbourmaster of Gannet Quay, about fifty-one, heavy, grey-brown hair cropped under a badged hat, a ruddy face with a drinker's nose and shrewd blue-grey eyes. A blue harbourmaster's coat with tarnished buttons, a brass speaking-trumpet. Quay talk says he lets northern hulls water at the night quay for a fee, which the Compact would hang him for; his men watch who lands and take the fee.",
+   "manner": "Jovial, venal, careful.",
+   "voice": "Loud, a harbour bellow.",
+   "from": "the lore: harbourmaster of Gannet Quay, said to let northern hulls water at the night quay for a fee, the Compact would hang him, his men watch who lands and take the fee",
+   "stubble": true
+  },
+  {
+   "name": "Elowen Kerris",
+   "key": "elowen",
+   "age": 19,
+   "female": true,
+   "h": 1.66,
+   "build": "wiry",
+   "skin": "#c4987a",
+   "hair": "#8a5a34",
+   "hairStyle": "braid",
+   "eyes": "#4a5a3a",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.95,
+    "lines": 0.0
+   },
+   "dress": "A skirt kilted up over breeches, a canvas harness she sleeps in.",
+   "carries": "A coil of rope; an egg-bag.",
+   "marks": [
+    "rope-burned palms",
+    "guano to the knee"
+   ],
+   "text": "An egger of about nineteen, wiry and wind-burned, a red-brown braid, a merry freckled face and green eyes. A canvas harness she sleeps in, a skirt kilted up over breeches, guano to the knee, rope-burned palms. Reckless and merry, and quiet about the night quay: from the cliff she sees every hull that comes in after dark.",
+   "manner": "Reckless, merry, discreet.",
+   "voice": "Laughing.",
+   "from": "the lore: an egger, about nineteen, reckless, merry, quiet about the night quay, sees every hull after dark from the cliff, rope-burned palms, the canvas harness she sleeps in, the kilted skirt over breeches, guano to the knee"
+  }
+ ]
+}

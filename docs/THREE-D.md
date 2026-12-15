@@ -81,14 +81,19 @@ of black empty space, I dont like that. the space has to be filled in with somet
 - **The depth of field on high ground**: the focus was measured to a point 1 m above sea level, so on the highland (about 95 m up)
   everything near the party was blurred and the beasts showed as pale ghosts. It is measured to the party's own ground now.
 
+- **The sinkbreath's mound (sitting 99).** No longer a flat disc: a sculpted turf hummock (`setSinks` in `game/js/region.js`)
+  near the ground's own colour, dead grass on its crown, and seven lens-shaped slits on its downhill side (found by sampling the
+  land's height), the lungs under it. When it breathes the dome rises and falls a little and the slits open; the flat grass on it
+  tilts. It is a place, not a beast, so it keeps the bestiary's "it does not move".
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
    wounds the story gives them (Merrick's arm, Rafe's ribs and cheek, Edda's calf) shown, and the fall and the death made whole.
 2. The people: done for every drawn look; still to come, faces and clothes told apart person by person from their entries.
 3. The beasts, one at a time, each from the bestiary alone (the Greymaw, the goblin, the ork, the troll and the ogre done): the
-   gallery-crawler, the boar, the slabfleece, the clapperhang, the fluecowl, the sinkbreath and the gravenback. Each gets its own
-   skeleton (four legs, six, or a long low body) and its own moves.
+   gallery-crawler, the boar, the slabfleece, the clapperhang, the fluecowl, the sinkbreath and the gravenback: all done by
+   sitting 99. Next the deep polish (O53), with the free tools of O54 (light, CC0 MakeHuman bases and Blender bakes).
 4. Props and buildings finished to the same standard, then the look pass (V) in 3D: light and shadow, weather that moves the
    grass and the cloth, water, and the deep polish.
 
