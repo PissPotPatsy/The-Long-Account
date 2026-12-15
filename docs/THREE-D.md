@@ -126,6 +126,12 @@ of black empty space, I dont like that. the space has to be filled in with somet
   bone. Merrick's eel bite in the calf from chapter 6 and Edda's thigh from chapter 27, the only wounds the novel gives the three; the
   game puts them on from the chapter the story has reached (`region.js` `dress3d`). The left leg is new.
 
+- **The beasts the right way out (sitting 102).** `beast.js`'s sweep had the same fault as the bodies: its walls faced inward, so every
+  beast built there (the Greymaw and the yellow dog, the boar, the slabfleece, the gravenback, the gallery-crawler, the lych-rook, the
+  clapperhang, the fluecowl) showed the inside of its far side and looked hollow and flat. Each part now tests its widest ring and turns
+  its walls out, and each end cap faces along the part. Measured: the pixels that change when the beasts are drawn double-sided fell from
+  4,000 to 27,000 a beast to 19 to 3,200 (what is left is ears, plates and other open sheets, as intended).
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
