@@ -174,6 +174,13 @@ The barter board is a readable prop: its five lines from `items-and-texts.md` 23
 the door, its text filtered smooth so it reads at the door. The nail shrine (the faiths) is bent nails, some rusted, driven into the
 joints beside the door, and a small ledge with loose nails on it. The ash-post's thirty notches stand as before.
 
+### Props, second part: the Watchhouse's words and hall (sitting 105)
+
+Words the lore gives are cut into the faces it names, as decals of grooved letters with a lit lower edge: THE CROWN DID NOT on the lintel,
+1.35. DO NOT WIDEN. in the inside jamb, the nail shrine's words on a small board over the nails. The ash-post has thirty notches and a
+gap for the missing year. The hearth has a soot-black fireback, a soot stain up the east wall and a kerb of stones on its plinth; the tally
+room keeps the nail holes and paler stone where the salt bin stood. Decals on walls the camera cuts go with the wall.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
