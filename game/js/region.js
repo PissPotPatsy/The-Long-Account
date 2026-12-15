@@ -301,7 +301,20 @@ let COUNTRY = 'fen';
 const FEN = /^z(3|4|4b)$/;
 const upLow = (x, z) => damBlend(x, z, upLow0(x, z) + galOff(x, z));
 const ZRISE = { z1: [56, 70] };      // where an upland zone's ground starts at its foot and how far it climbs to its head: the Bell Road from 4 m rising 52 (sitting 62); the highland edge from Coldbarrow's 56 m rising 70 to the rim's foot (new: the lore gives no heights, only that the upper road is two days of climbing)
-const upLow0 = (x, z) => (ZRISE[R.zone] || [4, 52])[0] + (1 - z / (R.bounds.y[1] || 1)) * (ZRISE[R.zone] || [4, 52])[1] + 9 * (noise(x * 0.35 + 211, z * 0.35 - 97) + 1) / 2 + 3.5 * noise(x * 1.3 + 50, z * 1.3);
+// V1 (sitting 102): the upland's broad lie from the lie of the land (data/relief/<zone>.json through relief.js), sampled once on a
+// 12 m grid over the country and softened over about 50 m; the country still lays its own ways, places, walls and water on it, and
+// its own small swells (upHigh). ?oldground keeps the old straight fall from the zone's head to its foot.
+let RLF = null;
+async function loadRelief(zone) { if (!window.RELIEF || /[?&]oldground\b/.test(location.search)) return null; for (const b of ['../data/', 'data/']) { try { const r = await fetch(b + 'relief/' + zone + '.json'); if (r.ok) { const d = await r.json(); return { d, C: window.RELIEF.compile(Object.assign({ id: zone, places: d.places, routes: d.routes }, d.design)) }; } } catch (e) { /* the next */ } } return null; }
+function reliefGrid(rl) { const S = 12, M = 160, x0 = R.bounds.x[0] - M, z0 = R.bounds.y[0] - M, nx = Math.ceil((R.bounds.x[1] + M - x0) / S) + 1, nz = Math.ceil((R.bounds.y[1] + M - z0) / S) + 1, W = rl.d.frame.w, Hh = rl.d.frame.h;
+  let g = new Float32Array(nx * nz); for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) g[j * nx + i] = rl.C.height(Math.max(0, Math.min(W, x0 + i * S)), Math.max(0, Math.min(Hh, z0 + j * S)));
+  for (let pass = 0; pass < 2; pass++) { const h = new Float32Array(g.length), v = new Float32Array(g.length), r = 2;
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { let s = 0, n = 0; for (let k = -r; k <= r; k++) { const q = Math.max(0, Math.min(nx - 1, i + k)); s += g[j * nx + q]; n++; } h[j * nx + i] = s / n; }
+    for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { let s = 0, n = 0; for (let k = -r; k <= r; k++) { const q = Math.max(0, Math.min(nz - 1, j + k)); s += h[q * nx + i]; n++; } v[j * nx + i] = s / n; } g = v; }
+  return { S, x0, z0, nx, nz, g }; }
+const reliefAt = (x, z) => { const G = RLF.grid, fx = Math.max(0, Math.min(G.nx - 1.001, (x - G.x0) / G.S)), fz = Math.max(0, Math.min(G.nz - 1.001, (z - G.z0) / G.S)), i = Math.floor(fx), j = Math.floor(fz), u = fx - i, w = fz - j, g = G.g, n = G.nx;
+  return (g[j * n + i] * (1 - u) + g[j * n + i + 1] * u) * (1 - w) + (g[(j + 1) * n + i] * (1 - u) + g[(j + 1) * n + i + 1] * u) * w; };
+const upLow0 = (x, z) => RLF && RLF.grid ? reliefAt(x, z) + 3.5 * noise(x * 1.3 + 50, z * 1.3) : (ZRISE[R.zone] || [4, 52])[0] + (1 - z / (R.bounds.y[1] || 1)) * (ZRISE[R.zone] || [4, 52])[1] + 9 * (noise(x * 0.35 + 211, z * 0.35 - 97) + 1) / 2 + 3.5 * noise(x * 1.3 + 50, z * 1.3);
 const upHigh = (x, z) => upLow(x, z) + 4.5 * noise(x * 2.6 - 300, z * 2.6 + 140) + 1.2 * noise(x * 7 + 13, z * 7 - 7) + 0.25 * noise(x * 23, z * 19);
 function upland(x, z) { const gg = gal ? galAt(x, z) : null; if (gg && gg.in && Math.abs(gg.d) < 4.75) return upLow(gg.qx, gg.qz) + 0.04;
   if (dam) { const lx = x - dam.ox, lz = z - dam.oz; if (lx > dam.x0 - 12 && lx < dam.x1 + 12 && (lz < dam.z0 - 2.4 || lz > dam.z1 + 0.4) && lz > dam.lake[0][1] - 30 && lz < dam.z1 + 240) return upLow(x, z) + 0.6 * noise(x * 5 + 13, z * 5 - 7); }      // the lake's bed and the valley below the dam keep their own fall, right up to the wall
@@ -4050,6 +4063,7 @@ window.__region = { get tac() { return tac; }, get cover() { return cover; }, ge
 (async () => {
   const zone = /^z\d+[a-z]?$/.test(hash) ? hash : await zoneFor(hash) || 'z3';
   state.baked = await loadBaked(); R = await loadRegion(zone); const z = await loadZone(zone);
+  if (R && !FEN.test(R.zone)) { RLF = await loadRelief(zone); if (RLF) { const t1 = performance.now(); RLF.grid = reliefGrid(RLF); state.reliefMs = Math.round(performance.now() - t1); } }
   if (!R || !z) { say(`No region is built for ${zone}.`); $('title').textContent = 'No such country'; return; }
   state.zone = zone; const t0 = performance.now(); build(z); state.buildMs = Math.round(performance.now() - t0); resize();
   const still = location.search.includes('still'); for (let i = 0; i < 3; i++) step(0.016);
