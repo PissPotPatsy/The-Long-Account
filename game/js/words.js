@@ -142,3 +142,23 @@ export function shellChalk() { const W = 128, c = document.createElement('canvas
     g.strokeStyle = '#a49e8e'; g.lineWidth = 1; for (let k = -3; k <= 3; k++) { const t = -Math.PI / 2 + k * 0.22; if (broken && t > -Math.PI * 0.4) continue; g.beginPath(); g.moveTo(0, s * 0.4); g.lineTo(Math.cos(t) * s, s * 0.4 + Math.sin(t) * s); g.stroke(); }
     g.fillStyle = '#a49e8c'; g.fillRect(-2, s * 0.3, 4, 2); g.restore(); }
   return c; }
+
+// ---- Bellwether Yard's hall benches (atlas: "benches carved with drovers' marks and the names of their dogs"). The names and marks
+// are new, each checked against lore/ and data/looks/; three benches, a few dogs and marks to each, cut by different knives.
+const BENCHES = [[['GYP', 'crook'], ['RANTER', 'ring'], ['FLY', null]], [['JESS', 'cross'], ['SHEP', 'crook'], ['WISP', 'bar']], [['FLOSS', 'ring'], ['CORRIE', 'cross'], ['BESS', null]]];
+export function benchCuts(i) { const W = 512, Hh = 128, c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d'), r = rng(724 + i * 31);
+  for (let k = 0; k < 30; k++) cutPath(g, () => { const x = r() * W, y = r() * Hh; g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 30, y + (r() - 0.5) * 10); }, 1.5, 0.25);      // a century of knives and boots
+  BENCHES[i % 3].forEach(([name, mark], j) => { const x = 85 + j * 170, y = 64 + (r() - 0.5) * 20;
+    cutText(g, name, x, y, 34 + Math.floor(r() * 8), r() < 0.5 ? 'serif' : 'sans', 0.85, (r() - 0.5) * 0.12);
+    const mx = x + 62, my = y - 28; if (mark === 'crook') cutPath(g, () => { g.moveTo(mx, my + 26); g.lineTo(mx, my); g.arc(mx + 7, my, 7, Math.PI, 0); }, 3.5);
+    else if (mark === 'ring') cutPath(g, () => { g.arc(mx, my + 8, 9, 0, Math.PI * 2); g.moveTo(mx - 12, my + 8); g.lineTo(mx + 12, my + 8); }, 3.5);
+    else if (mark === 'cross') cutPath(g, () => { g.moveTo(mx - 9, my); g.lineTo(mx + 9, my + 18); g.moveTo(mx + 9, my); g.lineTo(mx - 9, my + 18); g.moveTo(mx + 12, my - 4); g.lineTo(mx + 16, my - 10); }, 3.5);
+    else if (mark === 'bar') cutPath(g, () => { g.moveTo(mx - 10, my + 4); g.lineTo(mx + 10, my + 4); g.moveTo(mx - 10, my + 12); g.lineTo(mx + 10, my + 12); }, 3.5); });
+  return c; }
+
+// ---- the cold-light mark (the Z1 book, Q15: "three short strokes and a ring"), worn into the Hewers' Cross's face; drawn pale, to show
+// faintly in poor light. The strokes' angles and the wear are new.
+export function coldMark() { const W = 128, c = document.createElement('canvas'); c.width = c.height = W; const g = c.getContext('2d');
+  g.strokeStyle = 'rgba(214,232,240,0.9)'; g.lineCap = 'round'; g.lineWidth = 7; g.beginPath(); g.arc(64, 74, 26, 0, Math.PI * 2); for (const dx of [-18, 0, 18]) { g.moveTo(64 + dx, 16); g.lineTo(64 + dx * 0.8, 38); } g.stroke();
+  g.globalCompositeOperation = 'destination-out'; for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(0,0,0,${0.2 + (k % 5) * 0.1})`; g.beginPath(); g.arc((k * 37) % 128, (k * 53) % 128, 3 + (k % 4), 0, Math.PI * 2); g.fill(); }      // worn
+  return c; }
