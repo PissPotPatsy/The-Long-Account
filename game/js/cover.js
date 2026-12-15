@@ -10,7 +10,7 @@ function hash(x, z, s) { let h = (x * 374761393 + z * 668265263 + s * 2147483647
 function rng(x, z) { let q = Math.floor(hash(x, z, 7) * 2147483646) + 1; return () => (q = (q * 16807) % 2147483647) / 2147483647; }
 
 // a clump of blades: each blade a narrow bent strip, coloured from root to tip
-function bladeClump(n, h, w, cols, lean = 0.5, seed = 3) { let q = seed; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; const P = [], C = [], I = []; const segs = 3;
+export function bladeClump(n, h, w, cols, lean = 0.5, seed = 3) { let q = seed; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; const P = [], C = [], I = []; const segs = 3;
   for (let b = 0; b < n; b++) { const a = r() * Math.PI * 2, d = r() * 0.12, x0 = Math.cos(a) * d, z0 = Math.sin(a) * d, hh = h * (0.55 + r() * 0.6), bend = (0.25 + r() * lean) * hh, dir = a + (r() - 0.5) * 1.2, ww = w * (0.6 + r() * 0.6), c0 = new THREE.Color(cols[0]), c1 = new THREE.Color(cols[1 + (b % (cols.length - 1))]);
     const base = P.length / 3; for (let i = 0; i <= segs; i++) { const t = i / segs, y = hh * t, off = bend * t * t, x = x0 + Math.cos(dir) * off, z = z0 + Math.sin(dir) * off, half = ww * (1 - t * 0.92) / 2, px = -Math.sin(dir) * half, pz = Math.cos(dir) * half;
       P.push(x - px, y, z - pz, x + px, y, z + pz); const c = c0.clone().lerp(c1, t); C.push(c.r, c.g, c.b, c.r, c.g, c.b); }

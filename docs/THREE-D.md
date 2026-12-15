@@ -38,12 +38,15 @@ of black empty space, I dont like that. the space has to be filled in with somet
 - **The three refined:** the head is now sculpted (`makeHead` in `body.js`): a skull with a jaw that squares before it narrows to the chin, a brow ridge, eye sockets, the bridge and tip of the nose, cheekbones, lips; warmer at the cheeks, nose and lips, darker in the sockets, and the short beard's shadow on Rafe and Merrick; eyes with an iris, a pupil and both lids; brows; ears with their rims; hair as a second skin over the skull with its own line (cropped, thinning, tied back with a knot). The trunk now has the breadth of the shoulders and their slope to a fuller neck; the shards at the shoulders are gone. On a two-handed weapon the left hand takes the haft only when ready or striking.
 - **The folk in 3D:** every drawn folk figure whose look the game holds (the Watchhouse's and the Bell Road's people, the Gutter Kin, Old Edrin with his white beard and bib, his runner with her staff, Ossa Denn's apron, Sere's stick, Brik's frame, Sella Morn's rod, Luke Hesketh's spear, Oren Vale's mail, the queue's pails and jars, W11's boy small and barefoot with the table knife, Lew Ashby with his axe) is a body built from its own colours and marks. Off-screen figures are no longer drawn, and each head is three draws, so a crowd stays light.
 
+- **The goblin and the ork in 3D**, built on the people's skeleton because they stand and carry, from the bestiary alone: the goblin small, narrow, stooped, long in the forearm, grey-green, its eyes large and gold where they take the light, one ear tall and swept back and the other torn and folded, a rag and a stolen knife; the ork tall, heavy-boned and deep-chested, grey, a wide jaw with heavy lower teeth, a heavy brow and small eyes, a Watch shield and a cleaver (the shield gone when it is split).
+- **The fen's reeds and sedge in 3D** in place of the drawn tufts: twenty thousand reed clumps and eighteen thousand sedge, each turned its own way.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
    wounds the story gives them (Merrick's arm, Rafe's ribs and cheek, Edda's calf) shown, and the fall and the death made whole.
 2. The people: done for every drawn look; still to come, faces and clothes told apart person by person from their entries.
-3. The beasts, one at a time, each from the bestiary alone (the Greymaw done): the goblin, the ork, the troll, the ogre, the
+3. The beasts, one at a time, each from the bestiary alone (the Greymaw, the goblin and the ork done): the ork, the troll, the ogre, the
    gallery-crawler, the boar, the slabfleece, the clapperhang, the fluecowl, the sinkbreath and the gravenback. Each gets its own
    skeleton (four legs, six, or a long low body) and its own moves.
 4. Props and buildings finished to the same standard, then the look pass (V) in 3D: light and shadow, weather that moves the

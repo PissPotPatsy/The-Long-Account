@@ -13,9 +13,9 @@ import { loadZone, loadRegion, zoneFor } from './data.js';
 import { openBook } from './book.js';
 import { makeRng, Fight, FORMS } from './fight.js';
 import { Tactics, STONE } from './tactics.js';
-import { Cover } from './cover.js';
+import { Cover, bladeClump } from './cover.js';
 import { makeBeast, poseBeast, hasBeast } from './beast.js';
-import { makeBody, pose as pose3d, arm as arm3d, has3d, weaponKind } from './body.js';
+import { makeBody, pose as pose3d, arm as arm3d, has3d, weaponKind, kitOf as makeLookKit } from './body.js';
 import { indexThings, thingsWithKit, kitAt, readGear, wear, canWear, takeOff, slotsFor, kgOf, blowOf, weaponOf, armourOf, SLOTS as GEAR_SLOTS } from './gear.js';
 import { loadSlice, loadRules } from './data.js';
 import { loadLevels } from './levels.js';
@@ -44,7 +44,7 @@ const STRIDE = { gravenback: 1.8, greymaw: 1.25, 'greymaw-yellow': 1.25, boar: 1
 // a blow's phases (O46): the attack frames' wind-up runs to 0.4 of the strip, the strike to 0.6, the stop holds by 0.65, the recoil goes home
 function phaseK(e, [w, s, st, r]) { return e < w ? 0.4 * e / w : e < w + s ? 0.4 + 0.2 * (e - w) / s : e < w + s + st ? 0.6 + 0.05 * (e - w - s) / st : Math.min(1, 0.65 + 0.35 * (e - w - s - st) / r); }
 // O48: who is drawn in 3D (?flat keeps the drawn figures), and what each holds until the gear says otherwise
-const NO3D = /[?&]flat\b/.test(location.search), KIT3D = { rafe: { right: 'sword', left: 'shield' }, merrick: { right: 'glaive' }, edda: { right: 'maul', back: 'stake' } };
+const has3dKit = (kind) => { const b = has3d(kind) ? makeLookKit(kind) : null; return b; }, NO3D = /[?&]flat\b/.test(location.search), KIT3D = { rafe: { right: 'sword', left: 'shield' }, merrick: { right: 'glaive' }, edda: { right: 'maul', back: 'stake' } };
 class Fig {
   constructor(kind, x, z, face = 1) {
     const { s, t } = texOfKind(kind); this.kind = kind; this.pos = new THREE.Vector3(x, 0, z); this.to = null; this.face = face; this.t = Math.random() * 3; this.dist = 0; this.speed = 2.3; this.tex = t;
@@ -55,7 +55,7 @@ class Fig {
     this.mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide })); this.mesh.rotation.x = -0.2; root.add(this.mesh); }
     const sh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 12), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.scale.y = 0.55; this.shadow = sh; root.add(sh);
   }
-  setKind(kind) { if (this.body) { this.kind = kind; return; } const { s, t } = texOfKind(kind); this.kind = kind; this.tex = t; this.mesh.material.map = t; this.mesh.material.needsUpdate = true; }
+  setKind(kind) { if (this.body) { this.kind = kind; if (!this.beast) { const K = KIT3D[kind] || (has3dKit(kind)); if (K) arm3d(this.body, K); } return; } const { s, t } = texOfKind(kind); this.kind = kind; this.tex = t; this.mesh.material.map = t; this.mesh.material.needsUpdate = true; }
   play(name, dur, hold, ph) { this.anim = { name, t0: this.t, dur, hold: !!hold, ph: ph || null }; }
   update(dt, speed) {
     this.t += dt; let moving = false;
@@ -681,12 +681,15 @@ function build(zoneData) {
   // reed, by rule: thick where the ground goes under water, thin along the verges, none on the ways
   const reedAreas = lands.flatMap((L) => L.areas.filter((a) => a.k === 'reed' && a.rect).map((a) => [L, a.rect]));
   const spot = () => { if (reedAreas.length && rnd() < 0.06) { const [L, [[ax, az], [cx, cz]]] = reedAreas[Math.floor(rnd() * reedAreas.length)]; return [L.at[0] + ax + rnd() * (cx - ax), L.at[1] + az + rnd() * (cz - az)]; } if (rnd() < 0.6) { const sg = segs[Math.floor(rnd() * segs.length)], t = rnd(), a = rnd() * 6.283, d = 3 + rnd() * rnd() * 60; return [sg.ax + (sg.bx - sg.ax) * t + Math.cos(a) * d, sg.az + (sg.bz - sg.az) * t + Math.sin(a) * d]; } return [x0 - 40 + rnd() * (x1 - x0 + 80), z0 - 40 + rnd() * (z1 - z0 + 80)]; };
-  const reedG = new THREE.PlaneGeometry(0.75, 1.05); reedG.translate(0, 0.5, 0);
-  const reedM = [1, 2, 3, 4].map((i) => new THREE.MeshLambertMaterial({ map: tex(reedTuft(i)), alphaTest: 0.5, side: THREE.DoubleSide }));
+  // O48: the reeds in 3D (?flat keeps the drawn ones): stems bent by the wind, straw at the tips; four clumps, each its own seed
+  let reedG = new THREE.PlaneGeometry(0.75, 1.05); reedG.translate(0, 0.5, 0);
+  let reedM = [1, 2, 3, 4].map((i) => new THREE.MeshLambertMaterial({ map: tex(reedTuft(i)), alphaTest: 0.5, side: THREE.DoubleSide }));
+  const reed3 = !NO3D ? [11, 23, 37, 53].map((sd2) => bladeClump(7, 1.05, 0.03, ['#3a3424', '#8a7a52', '#a8966a', '#6e6446', '#b8a67a'], 0.35, sd2)) : null;
+  if (reed3) reedM = reed3.map(() => new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
   let sd = 20261214; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const lists = [[], [], [], []];
   let reedN = 0; for (let i = 0; i < (COUNTRY === 'fen' ? 60000 : 0) && reedN < 20000; i++) { const [x, z] = spot(), h = height(x, z); if (h > -0.05 || h < WATER_Y - 0.5) continue; if (h < WATER_Y + 0.1 && rnd() < 0.75) continue; lists[i % 4].push([x, Math.max(h, WATER_Y), z, 0.8 + rnd() * 0.9]); reedN++; }
-  lists.forEach((l, k) => { const im = new THREE.InstancedMesh(reedG, reedM[k], l.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)); l.forEach((p, i) => { m4.compose(new THREE.Vector3(p[0], p[1], p[2]), q, new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); state.surfaceOnly.push(im); });
+  lists.forEach((l, k) => { const im = new THREE.InstancedMesh(reed3 ? reed3[k] : reedG, reedM[k], l.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)), q3 = new THREE.Quaternion(), e3 = new THREE.Euler(); l.forEach((p, i) => { if (reed3) q3.setFromEuler(e3.set(0, (p[0] * 7.3 + p[2] * 3.1) % 6.283, 0)); m4.compose(new THREE.Vector3(p[0], p[1], p[2]), reed3 ? q3 : q, reed3 ? new THREE.Vector3(p[3], p[3] * 1.1, p[3]) : new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); state.surfaceOnly.push(im); });
   state.reeds = lists.flat().length;
   // more of what grows and lives in a fen, each by rule and each from the lore: sedge tussocks on the wet ground,
   // drowned bog-pine snags standing in the meres (the bog-pine the peat-cutters dig), and gallows herons, which the
@@ -694,7 +697,7 @@ function build(zoneData) {
   const sedgeC = document.createElement('canvas'); sedgeC.width = 24; sedgeC.height = 16; { const c = sedgeC.getContext('2d'); for (let i = 0; i < 26; i++) { c.fillStyle = ['#5d6238', '#4a5230', '#767a48', '#3a4127'][i % 4]; const x = 2 + (i * 7) % 20, h = 5 + (i * 5) % 10; c.fillRect(x + (i % 3) - 1, 16 - h, 1, h); } }
   const sedgeG = new THREE.PlaneGeometry(0.9, 0.6); sedgeG.translate(0, 0.28, 0); const sedge = [];
   for (let i = 0; i < (COUNTRY === 'fen' ? 60000 : 0) && sedge.length < 18000; i++) { const [x, z] = spot(), h = height(x, z); if (h > 0.02 || h < -0.7) continue; sedge.push([x, h, z, 0.7 + rnd() * 0.8]); }
-  { const im = new THREE.InstancedMesh(sedgeG, new THREE.MeshLambertMaterial({ map: tex(sedgeC), alphaTest: 0.5, side: THREE.DoubleSide }), sedge.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)); sedge.forEach((p, i) => { m4.compose(new THREE.Vector3(p[0], p[1], p[2]), q, new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); }
+  { const s3 = !NO3D ? bladeClump(6, 0.55, 0.035, ['#2a2e1e', '#5d6238', '#767a48', '#4a5230'], 0.6, 71) : null, im = new THREE.InstancedMesh(s3 || sedgeG, s3 ? new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }) : new THREE.MeshLambertMaterial({ map: tex(sedgeC), alphaTest: 0.5, side: THREE.DoubleSide }), sedge.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)), q3 = new THREE.Quaternion(), e3 = new THREE.Euler(); sedge.forEach((p, i) => { if (s3) q3.setFromEuler(e3.set(0, (p[0] * 5.1 + p[2] * 2.3) % 6.283, 0)); m4.compose(new THREE.Vector3(p[0], p[1], p[2]), s3 ? q3 : q, s3 ? new THREE.Vector3(p[3], p[3], p[3]) : new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); }
   const snagM = new THREE.MeshLambertMaterial({ color: 0x1f1e1e }); let snags = 0;
   for (let i = 0; i < (COUNTRY === 'fen' ? 14000 : 0) && snags < 700; i++) { const [x, z] = spot(), h = height(x, z); if (h > WATER_Y - 0.1) continue; const hh = 1.6 + rnd() * 3.2, m = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.16 + rnd() * 0.1, hh, 5), snagM); m.position.set(x, WATER_Y + hh / 2 - 0.3, z); m.rotation.z = (rnd() - 0.5) * 0.35; m.rotation.x = (rnd() - 0.5) * 0.2; root.add(m); if (rnd() < 0.5) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.05, 0.9, 4), snagM); b.position.set(x + 0.3, WATER_Y + hh * 0.7, z); b.rotation.z = 1.0; root.add(b); } snags++; }
   state.sedge = sedge.length; state.snags = snags; state.herons = 0; state.heronTex = tex(heronPic());
