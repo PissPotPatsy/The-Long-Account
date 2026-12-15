@@ -132,6 +132,14 @@ of black empty space, I dont like that. the space has to be filled in with somet
   its walls out, and each end cap faces along the part. Measured: the pixels that change when the beasts are drawn double-sided fell from
   4,000 to 27,000 a beast to 19 to 3,200 (what is left is ears, plates and other open sheets, as intended).
 
+- **V1, the new ground, first part: the uplands (sitting 102).** The Bell Road country (Z2) and the highland edge (Z1) now lie as the
+  lie of the land designs them (`data/relief/`, `game/js/relief.js`, loaded by `region.html`): the zone's design is compiled at load,
+  sampled on a 12 m grid over the country (clamped to the design's frame) and softened over about 50 m, and that is the broad lie under
+  everything (`upLow0` in `region.js`). The country lays its own roads, tracks, places, walls, lands and small swells on it as before.
+  Heights are now the design's: Z2 from about 150 m at Coldbarrow's road down toward the fen, Z1 from the ledge at about 280 m down to
+  Coldbarrow at about 150 m. The relief's rivers, lakes and pads are softened away for now (the country draws its own water). Cost: 0.35
+  to 0.5 s at load on the software GPU. `?oldground` shows the old straight fall. The fen (Z3) is next.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
