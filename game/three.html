@@ -18,7 +18,7 @@ html,body{margin:0;height:100%;background:#1b1d1f;color:#e8e1cf;font:14px/1.4 Ge
 <script type="module">
 import * as THREE from './vendor/three.module.js';
 import { makeBody, pose, arm } from './js/body.js';
-import { makeBeast, poseBeast } from './js/beast.js';
+import { makeBeast, poseBeast, hasBeast } from './js/beast.js';
 const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(Math.min(2, devicePixelRatio)); R.setSize(innerWidth, innerHeight); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(R.domElement);
 const S = new THREE.Scene(); S.background = new THREE.Color(0x2a2e31); S.fog = new THREE.Fog(0x2a2e31, 9, 30);
 const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 100); cam.position.set(0.7, 1.55, 7.2); cam.lookAt(0.7, 0.85, 0);
@@ -31,7 +31,7 @@ const dogs = ['greymaw', 'greymaw-yellow'].map((k, i) => { const d = makeBeast(k
 const folkShow = ['goblin', 'ork-cleaver', 'folk-edrin', 'folk-r', 'folk-ossa', 'folk-boy', 'folk-hesh', 'folk-sere', 'folk-brik', 'folk-qb', 'lew', 'folk-oren'].map((k, i) => { const b = makeBody(k); arm(b, b.look.kit || {}); b.group.position.set(-4.4 + (i % 5) * 1.1, 0, -3 - Math.floor(i / 5) * 1.6); b.group.traverse((o) => { if (o.isMesh) o.castShadow = true; }); b.group.visible = /folk/.test(location.search); S.add(b.group); return b; });
 const bigShow = [['troll', { right: 'club' }], ['ogre', { right: 'club' }]].map(([k, kit], i) => { const b = makeBody(k); arm(b, b.look.kit || kit); b.group.position.set(-2.6 + i * 2.6, 0, -2.2); b.group.traverse((o) => { if (o.isMesh) o.castShadow = true; }); b.group.visible = /big/.test(location.search); S.add(b.group); return b; });
 const SOLO = new URLSearchParams(location.search).get('solo');
-if (SOLO) { for (const b of [...bodies, ...folkShow, ...bigShow]) b.group.visible = false; for (const d of dogs) d.group.visible = false; const b = makeBody(SOLO); arm(b, b.look.kit || {}); b.group.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(b.group); bigShow.push(b); b.group.visible = true; }
+if (SOLO) { for (const b of [...bodies, ...folkShow, ...bigShow]) b.group.visible = false; for (const d of dogs) d.group.visible = false; if (hasBeast(SOLO)) { const d = makeBeast(SOLO); d.group.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(d.group); dogs.length = 0; dogs.push(d); } else { const b = makeBody(SOLO); arm(b, b.look.kit || {}); b.group.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(b.group); bigShow.push(b); b.group.visible = true; } }
 const V = { anim: 'ready', k: 0, t: 0, yaw: 0.35, playing: true };
 window.__view = { set(o) { Object.assign(V, o); if (o.cam) { cam.position.set(...o.cam); cam.lookAt(...(o.at || [0, 1, 0])); } draw(); }, bodies, R, S, cam };
 const ui = document.getElementById('ui'); for (const a of ['idle', 'ready', 'walk', 'run', 'attack', 'hurt', 'fall']) { const b = document.createElement('button'); b.textContent = a; b.onclick = () => { V.anim = a; V.t0 = performance.now(); V.playing = true; }; ui.append(b); }
