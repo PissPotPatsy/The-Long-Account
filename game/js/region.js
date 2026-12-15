@@ -14,6 +14,7 @@ import { openBook } from './book.js';
 import { makeRng, Fight, FORMS } from './fight.js';
 import { Tactics, STONE } from './tactics.js';
 import { Cover } from './cover.js';
+import { makeBeast, poseBeast, hasBeast } from './beast.js';
 import { makeBody, pose as pose3d, arm as arm3d, has3d, weaponKind } from './body.js';
 import { indexThings, thingsWithKit, kitAt, readGear, wear, canWear, takeOff, slotsFor, kgOf, blowOf, weaponOf, armourOf, SLOTS as GEAR_SLOTS } from './gear.js';
 import { loadSlice, loadRules } from './data.js';
@@ -47,7 +48,8 @@ const NO3D = /[?&]flat\b/.test(location.search), KIT3D = { rafe: { right: 'sword
 class Fig {
   constructor(kind, x, z, face = 1) {
     const { s, t } = texOfKind(kind); this.kind = kind; this.pos = new THREE.Vector3(x, 0, z); this.to = null; this.face = face; this.t = Math.random() * 3; this.dist = 0; this.speed = 2.3; this.tex = t;
-    if (has3d(kind) && !NO3D) { this.body = makeBody(kind); arm3d(this.body, KIT3D[kind] || {}); this.mesh = this.body.group; this.yaw = face > 0 ? Math.PI / 2 : -Math.PI / 2; root.add(this.mesh); }      // O48: the three in 3D
+    if (hasBeast(kind) && !NO3D) { this.body = makeBeast(kind); this.beast = true; this.mesh = this.body.group; this.yaw = face > 0 ? Math.PI / 2 : -Math.PI / 2; root.add(this.mesh); }
+    else if (has3d(kind) && !NO3D) { this.body = makeBody(kind); arm3d(this.body, KIT3D[kind] || {}); this.mesh = this.body.group; this.yaw = face > 0 ? Math.PI / 2 : -Math.PI / 2; root.add(this.mesh); }      // O48: the three in 3D
     else {
     const g = new THREE.PlaneGeometry(s.fw * PX, s.fh * PX); g.translate(4 * PX, s.fh * PX / 2 - 10 * PX, 0);
     this.mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide })); this.mesh.rotation.x = -0.2; root.add(this.mesh); }
@@ -69,7 +71,7 @@ class Fig {
       if (this.anim) { nm = this.anim.name; const e = this.t - this.anim.t0; k = this.anim.ph ? phaseK(e, this.anim.ph) : Math.min(0.999, e / this.anim.dur); if (this.anim.hold && k >= 0.999) k = 0.999; }
       let want = this.yaw; if (moving && this.lastD) { want = Math.atan2(this.lastD.x, this.lastD.z); this.yawTo = null; } else if (this.yawTo != null) want = this.yawTo; else want = this.face > 0 ? Math.PI / 2 : -Math.PI / 2;
       let dy = ((want - this.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; this.yaw += dy * Math.min(1, dt * 9); this.mesh.rotation.set(0, this.yaw, 0);
-      pose3d(this.body, nm, k, this.t, { ready: this.ready, speed: moving ? (speed || this.speed) : 0 }); }
+      if (this.beast) poseBeast(this.body, nm, nm === 'walk' || nm === 'run' ? (this.dist / ((speed || this.speed) > 3.2 ? 1.9 : 1.25)) % 1 : k, this.t, { ready: this.ready }); else pose3d(this.body, nm, k, this.t, { ready: this.ready, speed: moving ? (speed || this.speed) : 0 }); }
     else this.tex.offset.set((col % SHEET_COLS) / SHEET_COLS, 1 - (Math.floor(col / SHEET_COLS) + 1) / SHEET_ROWS);
     this.mesh.position.copy(this.pos); if (this.knock) { const q = this.knock; q.t += dt; const p = Math.min(1, q.t / q.dur), f = q.slide ? (1 - p) * (1 - p) : p < 0.2 ? Math.sin(p / 0.2 * Math.PI / 2) : (1 - (p - 0.2) / 0.8) ** 2; this.mesh.position.x += q.x * f; this.mesh.position.z += q.z * f; if (p >= 1) this.knock = null; }
     if (this.body) this.mesh.scale.setScalar((this.small || 1) * (this.big || 1)); else { this.mesh.scale.x = this.face * (this.small || 1) * (this.big || 1); this.mesh.scale.y = (this.big || 1) * (this.small || 1); }      // small scales the whole figure, not only its width this.shadow.position.set(this.pos.x, this.pos.y + 0.02, this.pos.z);
