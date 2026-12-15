@@ -162,3 +162,16 @@ export function coldMark() { const W = 128, c = document.createElement('canvas')
   g.strokeStyle = 'rgba(214,232,240,0.9)'; g.lineCap = 'round'; g.lineWidth = 7; g.beginPath(); g.arc(64, 74, 26, 0, Math.PI * 2); for (const dx of [-18, 0, 18]) { g.moveTo(64 + dx, 16); g.lineTo(64 + dx * 0.8, 38); } g.stroke();
   g.globalCompositeOperation = 'destination-out'; for (let k = 0; k < 40; k++) { g.fillStyle = `rgba(0,0,0,${0.2 + (k % 5) * 0.1})`; g.beginPath(); g.arc((k * 37) % 128, (k * 53) % 128, 3 + (k % 4), 0, Math.PI * 2); g.fill(); }      // worn
   return c; }
+
+// sitting 112: reed matting, as the Bank folk hang it in the Warm Rows (atlas: "hangings of reed matting"). Split reed
+// woven over and under in a plain check, a dark twined edge, some strands broken and a patch worn pale (new: the weave).
+export function reedMat(i = 0) { const W = 256, c = document.createElement('canvas'); c.width = c.height = W; const g = c.getContext('2d'), r = rng(1120 + i * 61);
+  g.fillStyle = '#4a3f2c'; g.fillRect(0, 0, W, W); const s = 16, tone = ['#8f7c52', '#9e8a5c', '#7d6c48', '#a8946a', '#86754e'];
+  for (let y = 0; y < W; y += s) for (let x = 0; x < W; x += s) { const over = ((x + y) / s) % 2 === 0, t = tone[Math.floor(r() * 5)];
+    g.fillStyle = t; if (over) g.fillRect(x + 1, y + 3, s - 2, s - 6); else g.fillRect(x + 3, y + 1, s - 6, s - 2);
+    g.fillStyle = 'rgba(30,24,16,0.35)'; if (over) g.fillRect(x + 1, y + s - 4, s - 2, 1); else g.fillRect(x + s - 4, y + 1, 1, s - 2);
+    g.fillStyle = 'rgba(220,205,160,0.18)'; if (over) g.fillRect(x + 2, y + 4, s - 4, 1); else g.fillRect(x + 4, y + 2, 1, s - 4); }
+  for (let k = 0; k < 9; k++) { const x = r() * W, y = r() * W; g.strokeStyle = 'rgba(40,32,20,0.8)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 22, y + 8 + r() * 14); g.stroke(); }      // broken strands
+  const gr = g.createRadialGradient(W * (0.3 + r() * 0.4), W * (0.5 + r() * 0.3), 4, W * 0.5, W * 0.6, W * 0.35); gr.addColorStop(0, 'rgba(200,186,150,0.28)'); gr.addColorStop(1, 'rgba(200,186,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, W);      // worn where hands push it aside
+  g.fillStyle = '#2c241a'; g.fillRect(0, 0, W, 7); g.fillRect(0, W - 7, W, 7); g.fillStyle = '#3d3222'; for (let x = 0; x < W; x += 8) { g.fillRect(x, 1, 5, 2); g.fillRect(x + 3, W - 4, 5, 2); }      // the twined edge
+  return c; }

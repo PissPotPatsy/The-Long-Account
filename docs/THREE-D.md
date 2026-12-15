@@ -272,6 +272,34 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
   chain, the slaughter quarter's roofs and hanging racks, the Warm Skeps' house marks, Wilmot's gatepost notches, and the gate's SOUTH.
 - New: the mark's strokes and wear, which tools are marked, the seal's size, the dogs' names and the marks.
 
+### Props, ninth part: the fen's rooms (sitting 112)
+
+- **The toll house (z3-36, causeway-7):** the bar's lifting chain runs from the bar's end to a ring on the wall beside the gate. The
+  toll table stands against the north wall with the Watch's salt measure (a crust of salt in it), a notched tally-stick and a dish.
+  The hearth has a stone breast with soot up it, a smoke hood over the fire and the flue going up black: what the sheet says to look up.
+  A stool stands by it with a blanket folded on it, for whoever sits up with the fire. Gnawed holes at the wall's foot by the nest are
+  where the scratching is.
+- **Saint Ebbe's (z3-33):** the targe hangs over the door (atlas). By the door inside are the pitch pot and seven tallow torches (the
+  sheet), and the cleaner's broom (new). The swept floor has a season's dust at the walls' foot. The vestry press is locked with a
+  hasp and padlock. The oil store holds three jars on a plank, with the rings where others stood. The bell-cote on the west gable is
+  empty, with the iron bar the bell hung from (the bell is buried in the yard, S.1). Wilkin's grave has a carved wooden horse in place
+  of a headstone, the wood gone grey and one foreleg broken short.
+- **The Drowned Lantern:** its front steps go down into the water in front of the taproom, green-black where the water reaches (the
+  atlas: "water lapping its front steps"). The brew-cellar has three old tuns standing in the black water, staves afloat, and eels'
+  backs breaking the surface with a ring round each. The healer's needles lie in a cloth roll by the Watchhouse's rope.
+- **The Warm Rows (the Burning Bank):** every room has a reed mat hung on its back wall (atlas: "hangings of reed matting"), sleeping
+  mats on the floor with a blanket rolled at the head, a pot on three stones at the cooking hole's lip, peat-bricks stacked by the
+  wall, and in every other room bog-oak bowls on a plank. A mat hangs rolled half up over each doorway. The matting is drawn by
+  `reedMat()` in `game/js/words.js`.
+- **Greymaw tracks on the hollow's rim (z3-52):** before this, no rule matched its sheet's words. The tracks now go round the rim in
+  an arc of 26 prints, and none go in.
+- **Already there and left as they were:** the taproom's bar, tally wall, fire and tables; the dry cellars' salt and rope; Moss Hythe's
+  cut faces, bog-oak, stack, hut, sink with Amis's slane and the cutters' cairn; Bellwether Yard's pens with their gateposts numbered in
+  strokes, the bell post and its empty yoke, the wash and the strays' fold; the Warm Rows' cooking holes and reed in the doorways.
+- **Not in Z3:** the Nine Stakes is in Z4 (`data/areas/z4.json`), so its nine notched stakes wait for the Z4 pass.
+- **New:** every count, place, shape and colour above that is not quoted from the atlas or a sheet. Also new: the broom, the tuns, the
+  horse's look and its broken leg, the tracks' count and curve, and the weave of the matting.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
