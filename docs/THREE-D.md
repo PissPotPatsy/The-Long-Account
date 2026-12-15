@@ -150,6 +150,15 @@ Moss Hythe and the burning moss 6 to 8 m, the Bell Road's foot about 11 m. As it
 from Withy Bottom to the stable keeps the fen's level there (new). Houses, lands, ways and the Burning Bank (as deep under the risen
 ground as before) take the same lift; reed grows by the ground's own wet. `?oldground` shows the old fen.
 
+### Buildings, first part: masonry (sitting 103)
+
+`masonry.js` gives the house builder what makes stone read as stone at eye height: each wall piece coloured by its height (damp and a
+little green-brown to about 0.9 m, a roofless wall a little paler at its head, every piece its own tone), a plinth course 0.32 m high
+standing 7 cm proud along the outer walls (broken at the doors), quoins at every outer corner (dressed, paler blocks laid long and short
+in turn, 5 cm proud of both faces; on a ruin's top floor only to half its height), and ash drifted against every outer wall, crest high
+and low along it, thinning at the ends, deepest on the north-west face, none against a house that stands astride its road. The quoins
+and plinth go down with the walls when the camera cuts them. New by rule: every size and colour.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
