@@ -47,6 +47,11 @@ of black empty space, I dont like that. the space has to be filled in with somet
   shoulders, a sloping brow, a broad flat nose, small deep eyes, an underslung jaw, folded grey hide crusted with ash and mud, nothing
   worn, and a stripped tree limb that hangs from its fist. New body controls for big frames: head size and sink, neck, hump, arm
   and thigh girth, fists, leg length, crust textures, and weapon scale. `three.html?solo=troll` (or any kind) shows one alone.
+- **The gallery-crawler (the Roofed Mile animal) in 3D**, first pass, from the bestiary's witnessed traits alone: about 2.2 m long
+  and 1.0 m at the shoulder, pale and nearly hairless, the forelegs too heavy for the rest of it and thick at the joints, the
+  hindquarters crouched low, claws, a wet nose, and a head that turns on its own while the body waits. No tail, ears or eye colour
+  are witnessed; it has none of the first and small flat ears and dark eyes (new). The beast builder now takes girth, foreleg
+  weight, hind height, muzzle and skull size, ears, tail, claws and a hairless hide. Still to do: the upper legs read as flat panels.
 - **The depth of field on high ground**: the focus was measured to a point 1 m above sea level, so on the highland (about 95 m up)
   everything near the party was blurred and the beasts showed as pale ghosts. It is measured to the party's own ground now.
 
