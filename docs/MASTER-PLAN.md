@@ -398,3 +398,24 @@ is the measure of how full and how finely made the world is; O22 stands, so noth
   **Not reached:** W14 and W16. They are next, then the gravenback's fight, and then W11 once its second side is ruled.
 
   **Checks:** routes z1 11/11, z2 and z3 16/16 each; W0–W3, W10, W12, W13, W15, W23 (each with its lost try) and W22; lan, bank, index; play_fight 296/300; check_lore 0; check_hours agrees.
+- **Ninetieth sitting (V, batch R, fourth part): W14 "The approved load", W16 "The Fold", and the gravenback's fight.**
+  - **W14** is staged (`data/rules/the-approved-load.md`).
+    - By day the Kin go down the lower track to the Old Charcoal Lodge, with Sere carried on the Grey Lash's frame.
+    - Rauth Kell lifts the child's bundle, and the load is approved.
+    - Six Greymaw pace the file in the birch. The company must keep to the frame: going 16 m wide starts the try again.
+    - A dog comes in low at the frame, and Edda's Set (F) takes it. Without the stake the frame goes over.
+    - Sere drops the load and steps off the frame, wide of the file, and the dogs take her before anyone reaches her (O42). Then the whistle, and Hesh at Rafe: "Find him, Watch."
+    - Saved: Sere spent; the second Bright Hour and five reaching the lodge found; Set learned. The second Bright Hour's light is not drawn yet (V3).
+    - Birch now stands along the whole lower track.
+  - **W16** is staged (`data/rules/the-fold.md`).
+    - In Saint Vey's Fold's court the den goes quiet, and Harne wants it cleared. Going in first starts the try again.
+    - Refused, Harne goes in anyway and is killed in the corridor, and Dack goes in after him (O42).
+    - In the corridor, whoever is not back to back is struck with advantage. **The Crab** (`fight.js`), Rafe and Merrick back to back, strikes both ways; two Crabs bring the two out without clearing the den.
+    - The Fold's masons build a drystone wall 24 m long and 2.2 m high in front of the packed door, and Brother Coll carries one stone to it.
+    - Saved: Harne and Dack's arm spent; the hewer's lamp with its wick cut and the court walled found; the Crab learned. The lamp gives Edda a light again after W15. Brother Coll stands with one escort after this.
+  - **The gravenback's fight:** `kinds.json` now has a block for it, the lore's numbers on the SRD 5.1 Giant crocodile's footing (`tools/gen_kinds.js` takes the lore's own numbers over a footing's). Pressed within 5 m it fights, and it withdraws by the lore's rules: at 55, at 27, and giving ground after losing 22. One fight played: it withdrew.
+  - **New, for the owner:** everything under "Rule, new" on the two pages; the gravenback's 5 m, its footing, its tier and its counter.
+
+  **Not reached:** W11 (its second side waits on the owner); Brackenreach and Low Harrow laid as lands; the keep-walking road travel.
+
+  **Checks:** see the sitting's status note.

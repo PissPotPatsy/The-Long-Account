@@ -67,13 +67,14 @@ const B = {
   'Stirge': [14, 2, '1d4', '10 ft, fly 40 ft', 4, 16, 11, 2, 8, 6, '1/8', 'Blood drain +5, 1d4+3 piercing, and it stays on', ''],
   'Darkmantle': [11, 22, '5d6+5', '10 ft, fly 30 ft', 16, 12, 13, 2, 10, 5, '1/2', 'Crush +5, 1d6+3 bludgeoning, and it wraps the head: blinded and unable to breathe (escape DC 13)', 'Looks like what it hangs among'],
   'Mimic': [12, 58, '9d8+18', '15 ft', 17, 12, 15, 5, 13, 8, '2', 'Pseudopod +5, 1d8+3 bludgeoning, and it sticks; bite +5, 1d8+3 piercing and 1d8 acid', 'Looks like an object; sticks to what touches it (escape DC 13)'],
-  'Shrieker': [5, 13, '3d8', '0 ft', 1, 1, 10, 1, 3, 1, '0', 'None', 'Looks like what grows around it']
+  'Shrieker': [5, 13, '3d8', '0 ft', 1, 1, 10, 1, 3, 1, '0', 'None', 'Looks like what grows around it'],
+  'Giant crocodile': [14, 85, '9d12+27', '30 ft, swim 50 ft', 21, 9, 17, 2, 10, 7, '5', 'Bite +8, 3d10+5 piercing and grappled (escape DC 16); tail +8, 2d8+5 bludgeoning, and Strength save DC 16 or prone', 'Hold breath']
 };
-const lore = fs.readFileSync(path.join(R, 'lore/bestiary.md'), 'utf8') + fs.readdirSync(path.join(R, 'lore/bestiary-additions')).map(f => fs.readFileSync(path.join(R, 'lore/bestiary-additions', f), 'utf8')).join('\n') + fs.readFileSync(path.join(R, 'lore/the-round-and-the-long-account.md'), 'utf8') + fs.readFileSync(path.join(R, 'lore/CANON.md'), 'utf8');
+const lore = fs.readFileSync(path.join(R, 'lore/bestiary.md'), 'utf8') + fs.readdirSync(path.join(R, 'lore/bestiary-additions')).map(f => fs.readFileSync(path.join(R, 'lore/bestiary-additions', f), 'utf8')).join('\n') + fs.readFileSync(path.join(R, 'lore/the-round-and-the-long-account.md'), 'utf8') + fs.readFileSync(path.join(R, 'lore/rooks-stair-quarry-supplement.md'), 'utf8') + fs.readFileSync(path.join(R, 'lore/CANON.md'), 'utf8');
 const kinds = [], bad = [];
 for (const ln of fs.readFileSync(path.join(R, 'data/rules/kinds.src.txt'), 'utf8').split('\n')) {
   if (!ln.trim() || ln[0] === '#') continue;
-  const [name, tier, base, size, differs, counter] = ln.split('|');
+  const [name, tier, base, size, differs, counter, own] = ln.split('|');      // own (optional): the lore's own numbers, which stand over the footing's (the gravenback, O41)
   const key = name.replace(/^The /, '');
   if (!lore.toLowerCase().includes(key.toLowerCase())) bad.push('not in the lore: ' + name);
   if (base !== 'none' && !B[base]) { bad.push('no footing ' + base); continue; }
@@ -81,6 +82,7 @@ for (const ln of fs.readFileSync(path.join(R, 'data/rules/kinds.src.txt'), 'utf8
   kinds.push({ name, tier, size, fights: base !== 'none' && !/does not fight|is not fought|never fought/.test(differs), footing: base === 'none' ? 'None. It is a sign or a hazard, not a fight.' : 'SRD 5.1: ' + base,
     block: b ? { armour_class: b[0], hit_points: b[1], hit_dice: b[2], speed: b[3], abilities: { str: b[4], dex: b[5], con: b[6], int: b[7], wis: b[8], cha: b[9] }, challenge: b[10], attacks: b[11], traits: b[12] || 'none' } : null,
     differs, counter, source: 'The kind, its tier and its counter are the lore\'s. The footing and what differs are new.' });
+  if (own) { const o = JSON.parse(own), k = kinds[kinds.length - 1]; if (o.block) Object.assign(k.block, o.block); if (o.saves) k.block.saves = o.saves; if (o.withdraws) k.withdraws = o.withdraws; if (o.source) k.source = o.source; }
 }
 // the bands, from data/bands.json
 const bands = JSON.parse(fs.readFileSync(path.join(R, 'data/bands.json')));

@@ -1,0 +1,35 @@
+{
+ "beat": "W14",
+ "title": "The approved load",
+ "place": "z2-49 to z2-40 (the lower track, to the Old Charcoal Lodge)",
+ "from": [
+  "data/books/z2.json road W14",
+  "lore/held-the-gate.md (14)",
+  "lore/CANON.md O41, O42",
+  "lore/gutter-kin-members.md (Sere's hip)",
+  "lore/grey-lash.md (Tern Roke; the frame)",
+  "lore/glasshouse-clearing.md (a daylight move)",
+  "lore/atlas/3-the-bell-road.md (the lower track through the birch)",
+  "data/areas/z2.json z2-39 (Greymaw on the lower track, four to nine)"
+ ],
+ "rule": {
+  "file": ["Hesh Split-Lip ahead", "Tern Roke and Brik at the frame's poles", "Sere on the frame", "Kett, Iss and Moth beside", "Rauth Kell behind"],
+  "pace_m_s": 1.2,
+  "file_waits_beyond_m": 12,
+  "warning_at_m": 11,
+  "taken_beyond_m": 16,
+  "dogs": 6,
+  "dogs_pace_m": [14, 18],
+  "set": { "at_fraction": 0.3, "seconds": 4, "key": "F" },
+  "sere_steps_off_at_fraction": 0.7,
+  "birch_along_the_track": { "band_m": [3, 38], "most": 760 }
+ },
+ "saved": {
+  "spent": ["Sere"],
+  "finds": ["the second Bright Hour", "five reach the lodge"],
+  "learned": ["Set"]
+ },
+ "not_drawn": "The second Bright Hour is written on the card and in the save, not yet lit: the light of a Bright Hour waits for V3.",
+ "new": "Everything under rule is new, and so are the lines not in the book: Rauth Kell setting the bundle back on the frame and the load approved, the dog at the frame, the frame's look, and the look of Tern Roke and Rauth Kell (common folk looks; neither has a drawn look yet).",
+ "page": "the-approved-load.md"
+}

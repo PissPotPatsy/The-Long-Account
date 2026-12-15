@@ -60,4 +60,10 @@ Its look and numbers are O41's (`lore/CANON.md`). It is a long, low, heavy anima
 - **Drawn:** it is the first figure made in the Godot bake workshop (`tools/bake`, the owner's word of 14 Dec, 17:36). It is built as a 3D figure, photographed into the game's 116 frames, and given the game's five tones, dither and outline. The sheet is `game/art/baked/gravenback.png`.
 - **New:** about 3.2 m from nose to tail and 1.05 m at the shoulder; its legs stand upright under it; its tail is short and thick; it has eleven plates with three grooves each; and every pose.
 - **Placed:** it ranges out of the quarry at z2-51. It walks a slow round of six points 10 to 16 m about the place. When the company comes within 15 m it stands ready, faces them, and backs off to keep 9 m between them. **New:** the round and the distances.
-- **Not yet:** its fight, with the lore's rules for giving ground (at 55 and 27 hit points, after 22 lost in a turn, after two failed charges). It comes in a later sitting.
+- **Its head (O43):** larger, with a very muscular jaw and large teeth (re-baked in sitting 89).
+- **Fights (sitting 90):** pressed within 5 m it stands and fights (new). Its block in `kinds.json` is the lore's numbers on the SRD 5.1 Giant crocodile's footing for everything the lore does not give (abilities, challenge 5); one bite, no tail and no grapple. It withdraws by the lore's own rules:
+  - at 55 hit points or below it lets go and backs off toward its way out;
+  - at 27 or below it drops everything and escapes;
+  - after losing 22 between one of its turns and the next it gives ground, and loses that turn (new: one turn).
+  - There are no parting blows. Once withdrawn it keeps away and ranges again later, and is not drawn into a second fight that visit (new).
+  - **Not played:** its two failed charges (the fight has no charge for it yet), a carcass to keep, and young.

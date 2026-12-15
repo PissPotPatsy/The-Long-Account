@@ -1,8 +1,8 @@
 {
  "made": "tools/gen_kinds.js",
  "status": "New to this game, approved by the owner (O39). Numbers are the open rules' (SRD 5.1), checked line by line against two web copies of it (sitting 60); three speeds corrected. What the orks fled has no block, by design.",
- "count": 91,
- "fighting": 46,
+ "count": 92,
+ "fighting": 47,
  "kinds": [
   {
    "name": "Goblin",
@@ -1900,6 +1900,40 @@
    "differs": "A sign: it blackens rotten snow that will not bear a sledge.",
    "counter": "None needed.",
    "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
+  },
+  {
+   "name": "Gravenback",
+   "tier": "IV",
+   "size": "Large",
+   "fights": true,
+   "footing": "SRD 5.1: Giant crocodile",
+   "block": {
+    "armour_class": 14,
+    "hit_points": 110,
+    "hit_dice": "none: the lore's 110",
+    "speed": "30 ft",
+    "abilities": {
+     "str": 21,
+     "dex": 9,
+     "con": 17,
+     "int": 2,
+     "wis": 10,
+     "cha": 7
+    },
+    "challenge": "5",
+    "attacks": "Bite +8, 2d8+4 piercing",
+    "traits": "Kill-thief; withdraws (the lore)",
+    "saves": "+6 on every save (the lore)"
+   },
+   "differs": "The lore's own numbers stand over the footing's (O41): 110 hit points, Armour Class 14, one bite at +8 for 2d8+4, 9 m, every save +6. No tail and no grapple. Four weight-bearing legs and two short grasping forelimbs. It withdraws by the lore's own rules rather than fighting to the death.",
+   "counter": "Leave it the kill, and do not stand in its way out.",
+   "source": "The kind and its numbers are the lore's (lore/rooks-stair-quarry-supplement.md, O41). Its tier, its footing for the numbers the lore does not give, and its counter are new.",
+   "withdraws": {
+    "controlled_at": 55,
+    "escape_at": 27,
+    "gives_ground_after": 22,
+    "failed_charges": 2
+   }
   }
  ],
  "bands": [

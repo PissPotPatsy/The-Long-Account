@@ -51,6 +51,12 @@ export class Fight {
     // will not have killed (the Z1 book: "Do not kill it") breaks off at its last strength and goes back to its ground (new: how much faster
     // and angrier, and that it breaks off)
     if (hit && to.rage && !to.raged && to.hp > 0 && to.hp <= to.max / 2) { to.raged = true; to.atk += 2; to.dex += 4; this.emit({ t: 'say', id: to.id, text: 'Wounded, it grows faster and angrier, not weaker.' }); }
+    // the gravenback (lore/rooks-stair-quarry-supplement.md, the retreat addendum; O41): at 55 or below a controlled withdrawal, at 27
+    // or below it abandons everything and escapes; 22 lost between one of its turns and the next and it gives ground. No parting blows.
+    if (hit && to.withdraw && !to.down && to.hp > 0) { const w = to.withdraw; to.lostSince = (to.lostSince || 0) + dmg;
+      if (to.hp <= w.escape_at) { to.down = true; to.fled = true; to.gauge = 0; this.emit({ t: 'flee', id: to.id, text: 'It drops everything and goes for its way out, fast, and is gone.' }); }
+      else if (to.hp <= w.controlled_at) { to.down = true; to.fled = true; to.gauge = 0; this.emit({ t: 'flee', id: to.id, text: 'It lets go, turns its body toward its way out and backs off, watching, until it is gone.' }); }
+      else if (to.lostSince >= w.gives_ground_after && !to.givingGround) { to.givingGround = true; this.emit({ t: 'say', id: to.id, text: 'It gives ground, keeping the company in front of it.' }); } }
     if (hit && to.leaves && to.noKill && to.hp === 1 && !to.down) { to.down = true; to.fled = true; to.gauge = 0; this.emit({ t: 'flee', id: to.id, text: to.leaves }); }
     if (hit && to.side === 'enemy') to.struck = true;
     if (to.counted) to.counted = false; if (to.prone && hit) to.prone = false;
@@ -80,7 +86,8 @@ export class Fight {
       if (!targets.length && !why) why = 'Nothing in reach.';
       out.push({ ...a, targets: targets.map((t) => t && t.id), why });
     }
-    const j = this.data.joint; if (j && j.id === 'floor') { if (j.needs.includes(id) && j.needs.every((n) => { const p = this.unit(n); return p && !p.down && p.gauge >= 100 && !p.wind; })) { const t = foes.filter(reach); out.push({ ...j, joint: true, targets: t.map((e) => e.id), why: t.length ? '' : 'Nothing coming along the pipe.' }); } }
+    const j = this.data.joint; if (j && j.id === 'crab') { if (j.needs.includes(id) && j.needs.every((n) => { const p = this.unit(n); return p && !p.down && p.gauge >= 100 && !p.wind; })) { const t = foes.filter((e) => reach(e) || e.flank >= 2); out.push({ ...j, joint: true, targets: t.map((e) => e.id), why: t.length ? '' : 'Nothing on them.' }); } }
+    else if (j && j.id === 'floor') { if (j.needs.includes(id) && j.needs.every((n) => { const p = this.unit(n); return p && !p.down && p.gauge >= 100 && !p.wind; })) { const t = foes.filter(reach); out.push({ ...j, joint: true, targets: t.map((e) => e.id), why: t.length ? '' : 'Nothing coming along the pipe.' }); } }
     else if (j && j.needs.every((n) => { const p = this.unit(n); return !p.down && p.gauge >= 100 && !p.wind; })) {
       const t = foes.filter((e) => reach(e) && e.shield && !e.shieldBroken); out.push({ ...j, joint: true, targets: t.map((e) => e.id), why: t.length ? '' : 'No shield in reach to hang on.' });
     }
@@ -96,7 +103,7 @@ export class Fight {
   }
   act(id, actId, targetId) {
     const u = this.unit(id), t = targetId ? this.unit(targetId) : null; if (!u || u.down || u.gauge < 100) return false;
-    this.waiting = null; u.guard = false; u.braced = false; u.held = false; const spend = () => { u.gauge = 0; };
+    this.waiting = null; u.guard = false; u.braced = false; u.held = false; u.crab = false; const spend = () => { u.gauge = 0; };
     if (u.prone) { u.prone = false; this.emit({ t: 'say', id, text: u.name + ' gets up.' }); }      // knocked flat (the charge): up again as they act
     if (actId.startsWith('form:')) { const k = actId.slice(5); if (!this.setForm(k)) return false; u.gauge = 0; this.emit({ t: 'form', id, form: k, text: u.name + ' calls ' + FORMS[k].name + '.' }); return true; }
     const point = this.form === 'wedge' && u === this.front() && this.standing().length > 1;                              // the shoulders Help the point
@@ -129,6 +136,12 @@ export class Fight {
       const t2 = !t.down ? t : this.engaged(); if (t2 && !t2.down) this.attack(b, t2, { act: 'over', name: 'The roof', adv: true, ignoreShield: true, dmg: this.data.joint.cudgel || [1, 4, 3] });      // the cudgel as the open rules' club, 1d4 (new)
       for (const p of [a, b]) { p.gauge = 0; p.held = false; p.guard = false; p.braced = false; p.floorRoof = true; } for (const e of this.enemies) if (e.flank >= 0 && e.flank < 2) e.flank = -1;
     }
+    else if (actId === 'crab') {      // The Crab (joint-acts.json, chapter 16): Rafe and Merrick back to back, turning together. Each strikes what is on his own side; until they act again neither is taken from behind, and the pair gives ground together. W16 brings them out after the book's two (new)
+      const [a, b] = this.data.joint.needs.map((n) => this.unit(n)); this.emit({ t: 'joint', name: 'The Crab', to: t.id, text: a.name + ' and ' + b.name + ' go back to back, and turn together.' });
+      const front = this.engaged(), back = this.flanker(); if (front && !front.down) this.attack(a, front, { act: 'thrust', name: 'Thrust' }); const t2 = back && !back.down ? back : (this.engaged() || null); if (t2 && !t2.down) this.attack(b, t2, { act: 'hook', name: 'Hook', dmg: [1, 4, 0] });
+      for (const p of [a, b]) { p.gauge = 0; p.held = false; p.guard = false; p.braced = false; p.crab = true; } for (const e of this.enemies) if (e.flank >= 2) e.surprise = false;
+      this.crabs = (this.crabs || 0) + 1; if (this.data.joint.out && this.crabs >= this.data.joint.out && !this.enemies.every((e) => e.down)) { this.emit({ t: 'say', id: a.id, text: 'Back to back, a step at a time, they come out of the corridor with the two.' }); this.out = true; this.finish('won'); return true; }
+    }
     else if (actId === 'hang') {
       const r = this.unit('rafe'), m = this.unit('merrick'), e = this.unit('edda');
       this.emit({ t: 'joint', name: 'The Hang', to: t.id }); t.shieldDown = 2;
@@ -148,6 +161,7 @@ export class Fight {
   enemyTurn(e) {
     e.gauge = 0; if (e.shieldDown) e.shieldDown--; if (e.pinned) { e.pinned = false; this.emit({ t: 'say', id: e.id, text: 'It tears itself off the stake.' }); return; }      // Driven home: it loses this turn
     if (e.prone) { e.prone = false; this.emit({ t: 'say', id: e.id, text: 'It gets its feet under it.' }); return; }
+    e.lostSince = 0; if (e.givingGround) { e.givingGround = false; this.emit({ t: 'say', id: e.id, text: 'It backs off a length and turns to face them again.' }); return; }      // giving ground costs it this turn (the lore: it gives ground; new: one turn)
     if (e.heldOff) { e.heldOff--; this.emit({ t: 'say', id: e.id, text: 'It will not come at the lamp. It sidles along the piers, out of the light.' }); return; }      // held off by a light (the bestiary): it loses its turns while the lamp is on it
     if (e.flank >= 0 && e.flank < 2 && this.form !== 'wall') { e.flank++; if (e.flank === 1) { this.emit({ t: 'flank', id: e.id, step: 1, text: 'The shield ork leaves the file and goes wide, north.' });
       // a call-out (new): the rearmost of those behind the front who is not winding up a blow sees it go and shouts. The front is busy with what is in front of him. Nobody free, a squall or a miasma: nobody calls it, and Edda's Call is the remedy. A thing called out is not a surprise when it arrives.
@@ -164,12 +178,13 @@ export class Fight {
       this.check(); return; }
     const A = this.standing(), all = this.engagedAll();
     if (e.flank >= 2) { const guarded = this.form === 'wedge' || this.form === 'ring';                                  // the shoulders of a wedge and the back of a ring are watching
-      target = this.form === 'ring' && A.length > 1 ? A[1] : A[A.length - 1]; o.adv = e.surprise && !guarded; e.surprise = false; }
+      target = this.form === 'ring' && A.length > 1 ? A[1] : A[A.length - 1]; o.adv = (e.surprise && !guarded) || (!!this.data.between && !!target && !target.crab); e.surprise = false; }      // between (W16): caught between front and back, whoever is not back to back is struck with advantage (new)
     else { if (!all.includes(e)) { this.emit({ t: 'say', id: e.id, text: 'It shoves at the back of the file.', quiet: true }); e.gauge = 40; return; } target = this.form === 'wall' ? (A[all.indexOf(e)] || A[0]) : this.front(); }
     if (!target) return;
     if (target.braced) { target.braced = false; const dmg = this.roll([2, 6, 3]); e.hp = Math.max(0, e.hp - dmg); this.emit({ t: 'stake', from: target.id, to: e.id, dmg }); if (e.hp === 0) { e.down = true; this.emit({ t: 'down', id: e.id }); } else if (this.has(target, 'Driven home')) { e.pinned = true; this.emit({ t: 'say', id: e.id, text: 'It hangs on the stake.' }); } this.check(); return; }
     const g = this.party.find((u) => u.guard && !u.down); if (g && g !== target && (this.form !== 'wall' || this.has(g, 'Board-wise'))) {      // the Guard covers the ranks behind; in the Wall they stand beside him, and only Board-wise (level 4) covers them
       this.emit({ t: 'say', id: g.id, text: 'Rafe takes it on the shield.', quiet: true }); target = g; }
+    if (this.data.between && this.flanker() && !target.crab && !o.adv) o.adv = true;      // between (W16): one behind as well as one in front
     if (target.guard) target.guardedTurns++; else target.guardedTurns = 0;
     this.attack(e, target, o); e.slashed = !e.slashed;
     if (target.wind && !target.down && this.events[this.events.length - 1].hit) { /* a hit does not stop the swing */ }
