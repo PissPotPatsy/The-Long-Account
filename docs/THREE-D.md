@@ -110,6 +110,12 @@ of black empty space, I dont like that. the space has to be filled in with somet
   fen cool and damp, the Bell Road warmer, the highland edge cold and clear. Brightness is kept within a few per cent of before.
   `?noao` and `?nograde` show the frame without them. New, not ruled on: all of it.
 
+- **The sun's shadows (sitting 101, O54).** `game/js/region.js`: a 1024 shadow map 32 m across that follows the party, drawn once a
+  frame before the world (`post.js`; not in the meres' mirror); every figure casts, and so do the ground cover's stones and shrubs
+  (`cover.js`); the land, walls, growth and everything lit takes them. The sky's share of the light is lowered and the sun's raised
+  (1.7 and 0.9 to 1.45 and 1.4), so shapes model from the sun's side at the same overall brightness. Near the party Edda's lamp still
+  carries most of the light, as it should. `?noshadow` leaves only the round shadows underfoot. No cost to be measured on the software GPU.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the

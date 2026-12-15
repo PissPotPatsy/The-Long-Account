@@ -89,6 +89,7 @@ export class Frame {
     r.clippingPlanes = []; root.scale.y = 1; root.position.y = 0; root.updateMatrixWorld(true); this.water.visible = !this.noWater;
     // 2. the world
     const wu = this.water.material.uniforms; wu.tRefl.value = this.refl.texture; wu.res.value.set(this.w, this.h); wu.t.value = t;
+    if (r.shadowMap.enabled) r.shadowMap.needsUpdate = true;      // the sun's shadows, drawn for this frame's world (not for the mirror)
     r.setRenderTarget(this.a); r.render(this.scene, this.cam);
     // 3. depth of field, held on the party
     const d = this.dof.u; d.tC.value = this.a.texture; d.tD.value = this.a.depthTexture; d.px.value.set(1 / this.w, 1 / this.h); d.near.value = this.cam.near; d.far.value = this.cam.far; d.focus.value = focus;
