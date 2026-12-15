@@ -13,6 +13,7 @@ import { loadZone, loadRegion, zoneFor } from './data.js';
 import { openBook } from './book.js';
 import { makeRng, Fight, FORMS } from './fight.js';
 import { Tactics, STONE } from './tactics.js';
+import { indexThings, thingsWithKit, kitAt, readGear, wear, canWear, takeOff, slotsFor, kgOf, blowOf, weaponOf, armourOf, SLOTS as GEAR_SLOTS } from './gear.js';
 import { loadSlice, loadRules } from './data.js';
 import { loadLevels } from './levels.js';
 
@@ -37,6 +38,8 @@ const tex = (cv, rx = 1, rz = 1) => { const t = new THREE.CanvasTexture(cv); t.m
 // ---- figures: one drawing per kind, shared by everyone of that kind
 const base = {}; const texOfKind = (k) => { if (!base[k]) { const s = sheet(k), t = new THREE.CanvasTexture(s.canvas); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; base[k] = { s, t }; } const b = base[k], t = b.t.clone(); t.repeat.set(1 / SHEET_COLS, 1 / SHEET_ROWS); t.needsUpdate = true; return { s: b.s, t }; };
 const STRIDE = { gravenback: 1.8, greymaw: 1.25, 'greymaw-yellow': 1.25, boar: 1.0, rook: 0.24 };      // metres to one walk cycle
+// a blow's phases (O46): the attack frames' wind-up runs to 0.4 of the strip, the strike to 0.6, the stop holds by 0.65, the recoil goes home
+function phaseK(e, [w, s, st, r]) { return e < w ? 0.4 * e / w : e < w + s ? 0.4 + 0.2 * (e - w) / s : e < w + s + st ? 0.6 + 0.05 * (e - w - s) / st : Math.min(1, 0.65 + 0.35 * (e - w - s - st) / r); }
 class Fig {
   constructor(kind, x, z, face = 1) {
     const { s, t } = texOfKind(kind); this.kind = kind; this.pos = new THREE.Vector3(x, 0, z); this.to = null; this.face = face; this.t = Math.random() * 3; this.dist = 0; this.speed = 2.3; this.tex = t;
@@ -45,7 +48,7 @@ class Fig {
     const sh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 12), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.scale.y = 0.55; this.shadow = sh; root.add(sh);
   }
   setKind(kind) { const { s, t } = texOfKind(kind); this.kind = kind; this.tex = t; this.mesh.material.map = t; this.mesh.material.needsUpdate = true; }
-  play(name, dur, hold) { this.anim = { name, t0: this.t, dur, hold: !!hold }; }
+  play(name, dur, hold, ph) { this.anim = { name, t0: this.t, dur, hold: !!hold, ph: ph || null }; }
   update(dt, speed) {
     this.t += dt; let moving = false;
     if (this.to) { const d = this.to.clone().sub(this.pos); d.y = 0; const L = d.length(); if (L > 0.05) { const st = Math.min(L, (speed || this.speed) * dt); d.normalize();
@@ -55,9 +58,10 @@ class Fig {
     this.pos.y = height(this.pos.x, this.pos.z) + (this.lift || 0);
     const fr = (name, k) => ANIM[name][0] + Math.min(ANIM[name][1] - 1, Math.floor(k * ANIM[name][1]));
     let col = moving ? fr('walk', (this.dist / (STRIDE[this.kind] || 1.55)) % 1) : fr(this.ready ? 'ready' : 'idle', (this.t * 0.45) % 1);
-    if (this.anim) { const k = (this.t - this.anim.t0) / this.anim.dur; if (k >= 1 && !this.anim.hold) this.anim = null; else col = fr(this.anim.name, Math.min(0.999, k)); }
+    if (this.anim) { let k = (this.t - this.anim.t0) / this.anim.dur; if (k >= 1 && !this.anim.hold) this.anim = null; else { if (this.anim.ph) k = phaseK(this.t - this.anim.t0, this.anim.ph); col = fr(this.anim.name, Math.min(0.999, k)); } }
     this.tex.offset.set((col % SHEET_COLS) / SHEET_COLS, 1 - (Math.floor(col / SHEET_COLS) + 1) / SHEET_ROWS);
-    this.mesh.position.copy(this.pos); this.mesh.scale.x = this.face * (this.small || 1) * (this.big || 1); this.mesh.scale.y = (this.big || 1) * (this.small || 1);      // small scales the whole figure, not only its width this.shadow.position.set(this.pos.x, this.pos.y + 0.02, this.pos.z);
+    this.mesh.position.copy(this.pos); if (this.knock) { const q = this.knock; q.t += dt; const p = Math.min(1, q.t / q.dur), f = q.slide ? (1 - p) * (1 - p) : p < 0.2 ? Math.sin(p / 0.2 * Math.PI / 2) : (1 - (p - 0.2) / 0.8) ** 2; this.mesh.position.x += q.x * f; this.mesh.position.z += q.z * f; if (p >= 1) this.knock = null; }
+    this.mesh.scale.x = this.face * (this.small || 1) * (this.big || 1); this.mesh.scale.y = (this.big || 1) * (this.small || 1);      // small scales the whole figure, not only its width this.shadow.position.set(this.pos.x, this.pos.y + 0.02, this.pos.z);
   }
 }
 
@@ -3601,9 +3605,9 @@ let tac = null, SHEETS = null, tacUI = null; setTimeout(() => loadSheets(), 0);
 const TAC_KINDS = new Set(['greymaw', 'goblin', 'ork', 'troll', 'ogre', 'gravenback', 'boar', 'sinkbreath', 'crawler', 'fluecowl', 'clapperhang', 'slabfleece']);      // T3: the special fights too (sitting 93)
 const FLEE_TEXT = { clapperhang: 'It goes back up the rope to its bell.', slabfleece: 'The old ram breaks off and goes back to the flock.', fluecowl: 'It lets go and goes up the flue, fast.' };
 const tacOk = (pk) => !pk.beat && TAC_KINDS.has(pk.kind || 'greymaw');      // a story run's own fights (W15's crawler) go on the turns too
-let WORKS = null, TREE = null;
+let WORKS = null, TREE = null, GEAR = null, THINGS = null, GEAR_S = null;
 const TREE_KEY = 'long-account-tree-1';
-async function loadSheets() { if (SHEETS) return SHEETS; for (const b of ['../data/', 'data/']) { try { const r = await fetch(b + 'rules/sheets.json'); if (r.ok) { SHEETS = await r.json(); const w = await fetch(b + 'rules/workings.json'); if (w.ok) WORKS = await w.json(); try { const t = await fetch(b + 'rules/tree.json'); if (t.ok) TREE = await t.json(); } catch (e) { /* no tree */ } const c = await fetch(b + 'things/crafts.json'); if (c.ok && WORKS) WORKS.crafts = (await c.json()).workings; break; } } catch (e) { /* the next */ } } return SHEETS; }      // from the repository one folder up; published, beside the page
+async function loadSheets() { if (SHEETS) return SHEETS; for (const b of ['../data/', 'data/']) { try { const r = await fetch(b + 'rules/sheets.json'); if (r.ok) { SHEETS = await r.json(); const w = await fetch(b + 'rules/workings.json'); if (w.ok) WORKS = await w.json(); try { const t = await fetch(b + 'rules/tree.json'); if (t.ok) TREE = await t.json(); } catch (e) { /* no tree */ } try { const g = await fetch(b + 'rules/gear.json'), c2 = await fetch(b + 'things/catalogue.json'); if (g.ok && c2.ok) { GEAR = await g.json(); THINGS = thingsWithKit(indexThings(await c2.json()), GEAR); } } catch (e) { /* no gear */ } const c = await fetch(b + 'things/crafts.json'); if (c.ok && WORKS) WORKS.crafts = (await c.json()).workings; break; } } catch (e) { /* the next */ } } return SHEETS; }      // from the repository one folder up; published, beside the page
 // the three's workings (O45: learned by levelling, at 1 and 3, two at most) and their hit dice, kept between fights
 const HD_KEY = 'long-account-hd-1';
 function workingsOf(id, lv) { const t = WORKS && WORKS.the_three[id]; if (!t) return []; return (WORKS.levels || [1, 3]).filter((l) => lv >= l && t[l]).map((l) => t[l]); }
@@ -3611,7 +3615,66 @@ function hdState() { try { return JSON.parse(localStorage.getItem(HD_KEY) || '{}
 function hdSave(o) { try { localStorage.setItem(HD_KEY, JSON.stringify(o)); } catch (e) { /* this visit only */ } }
 function workingText(name) { const a = WORKS && [...(WORKS.new_workings || []), ...(WORKS.crafts || [])].find((w) => w.name === name); return a ? `${a.name}${a.new ? ' (new)' : ''}: ${a.does} ${a.cost ? 'Cost: ' + a.cost : ''}` : name; }      // from the repository one folder up; published, beside the page
 const amod = (s) => Math.floor(((s || 10) - 10) / 2), sgn = (n) => (n >= 0 ? '+' : '−') + Math.abs(n);
-function partyUnit(id) { return treeApply(partyUnit0(id)); }
+// ---- G1, gear worn and wielded (O45, O46, O47; data/rules/gear.json, game/js/gear.js). What each of the three has, by the story's own
+// finds and spends up to the chapter reached; what they have moved about themselves (I) is kept in the browser; the sheets and the turns
+// read it: Armour Class, the attacks and their properties, ammunition, carrying, and the weight of each blow.
+const GEAR_KEY = 'long-account-gear-1';
+function gearChapter() { const n = (x) => +String(x || '').replace(/^W/, ''); if (story.beat && !isNaN(n(story.beat.id))) return n(story.beat.id); const d = (story.done || []).map(n).filter((v) => !isNaN(v)); return d.length ? Math.max(3, Math.max(...d) + 1) : 3; }
+const kitKeys = (K) => [K.main, K.off, K.armour, K.head, K.cloak, K.belt, ...(K.pack || [])].filter(Boolean);
+function gearSave() { try { localStorage.setItem(GEAR_KEY, JSON.stringify(GEAR_S)); } catch (e) { /* this visit only */ } }
+function gearNow() { if (!GEAR) return null; const ch = gearChapter(); if (GEAR_S && GEAR_S.ch === ch) return GEAR_S; let s = GEAR_S; if (!s) try { s = JSON.parse(localStorage.getItem(GEAR_KEY) || 'null'); } catch (e) { s = null; }
+  const out = { ch, kits: {} };
+  for (const id of ['rafe', 'merrick', 'edda']) { const want = kitAt(GEAR, id, ch), line = new Set(GEAR.the_three[id].kit.map((e) => e.key || e.thing)), have = new Set(kitKeys(want));
+    let K = s && s.kits && s.kits[id] && s.ch <= ch ? s.kits[id] : null;
+    if (!K) K = want; else { K = { ...K, pack: (K.pack || []).filter((k) => !line.has(k) || have.has(k)), names: { ...(K.names || {}), ...want.names }, as: want.as, ammo: { ...(K.ammo || {}) } };      // the story's things come and go; anything else they picked up stays
+      for (const sl of GEAR_SLOTS) if (K[sl] && line.has(K[sl]) && !have.has(K[sl])) K[sl] = null;
+      const now = new Set(kitKeys(K)); for (const sl of GEAR_SLOTS) if (want[sl] && !now.has(want[sl])) { if (K[sl]) K.pack.push(K[sl]); K[sl] = want[sl]; } for (const k of want.pack) if (!now.has(k)) K.pack.push(k); }
+    out.kits[id] = K; }
+  GEAR_S = out; gearSave(); return out; }
+function gearKit(id) { const g = gearNow(); return g ? g.kits[id] : null; }
+const ammoKindOf = (key) => (/-(bolts|arrows|bullets|needles)$/.exec(key) || [])[1] || null;
+function gearApply(u, fx) { const K = gearKit(u.id); if (!K || !THINGS) return u;
+  const g = readGear({ id: u.id, way: u.rage ? 'strong' : 'drilled', str: u.strScore, dex: u.dexScore, con: u.conScore, prof: u.prof, ammo: K.ammo }, K, THINGS, GEAR);
+  const unarmed = { id: 'fists', name: 'Bare hands (an unarmed strike)', kind: 'melee', atk: u.prof + amod(u.strScore), dmg: [1, 1, amod(u.strScore)], type: 'bludgeoning', reach: 1.5, reach_m: 1.5, kg: 0.3, blow: blowOf(null, 0.3, GEAR), str: true, why: 'Strength, proficiency' };
+  u.attacks = (g.attacks.length ? g.attacks : [unarmed]).map((a) => ({ ...a, atk: a.atk + (fx.archery && a.kind === 'ranged' ? 2 : 0), dmg: [a.dmg[0], a.dmg[1], a.dmg[2] + (fx.dueling && a.duelOk ? 2 : 0) + (fx.twf && a.offhand ? a.offMod - Math.min(0, a.offMod) : 0)], archery: !!(fx.archery && a.kind === 'ranged'), dueling: !!(fx.dueling && a.duelOk), gwfOk: !!(fx.gwf && a.twoHanded) }));
+  u.ac = g.ac + (fx.acArmoured && g.armoured ? fx.acArmoured : 0); u.acText = g.acText + (fx.acArmoured && g.armoured ? '; kept close in his mail +1' : ''); u.shield = g.shield; u.armoured = g.armoured;
+  u.speed = g.over ? 1.5 : Math.max(1.5, u.speed - g.speedLoss); u.gear = g; u.kit = K;
+  u.ammo = {}; for (const [k, n] of Object.entries(K.ammo || {})) { const kind = ammoKindOf(k); if (kind) u.ammo[kind] = (u.ammo[kind] || 0) + n; }
+  return u; }
+// after a fight: half the spent ammunition is found again (SRD 5.1), and what was thrown is picked up
+function gearAfterFight(T) { if (!GEAR_S) return; let any = false; for (const u of T.units) if (u.side === 'party' && u.spent) { const K = GEAR_S.kits[u.id]; if (!K) continue;
+    for (const [kind, n] of Object.entries(u.spent)) { let lose = n - Math.floor(n / 2); for (const k of Object.keys(K.ammo || {})) { if (ammoKindOf(k) !== kind || lose <= 0) continue; const d = Math.min(lose, K.ammo[k]); K.ammo[k] -= d; lose -= d; if (K.ammo[k] <= 0) delete K.ammo[k]; }
+      say(`${NAMES[u.id]} finds ${Math.floor(n / 2)} of the ${n} ${kind} spent.`); any = true; } }
+  if (any) gearSave(); }
+function gearGive(id, key, n = 1) { const g = gearNow(); if (!g || !THINGS || !THINGS.get(key)) return false; const K = g.kits[id]; if (THINGS.get(key).class === 'ammunition') { K.ammo = K.ammo || {}; K.ammo[key] = (K.ammo[key] || 0) + 20 * n; } else for (let i = 0; i < n; i++) K.pack.push(key); gearSave(); return true; }
+function gearWear(id, slot, key) { const g = gearNow(); if (!g || !THINGS) return { ok: false, why: 'No gear loaded.' }; if (mode === 'tactic' || mode === 'fight') return { ok: false, why: 'Not in the middle of a fight.' }; const r = wear(g.kits[id], slot, key, THINGS); if (r.ok) { g.kits[id] = { ...r.kit, names: g.kits[id].names, as: g.kits[id].as, ammo: g.kits[id].ammo }; gearSave(); } return r; }
+function gearTakeOff(id, slot) { const g = gearNow(); if (!g || mode === 'tactic' || mode === 'fight') return false; g.kits[id] = { ...takeOff(g.kits[id], slot), names: g.kits[id].names, as: g.kits[id].as, ammo: g.kits[id].ammo }; gearSave(); return true; }
+function gearHand(from, to, key) { const g = gearNow(); if (!g || mode === 'tactic' || mode === 'fight') return false; const A = g.kits[from], i = A.pack.indexOf(key); if (i < 0) return false; A.pack.splice(i, 1); g.kits[to].pack.push(key); if (A.names[key]) g.kits[to].names[key] = A.names[key]; gearSave(); return true; }
+// the gear (I): each of the three, what is in each slot, what is carried, the weight against what they can carry, and what it makes of them
+const SLOT_NAME = { main: 'Right hand', off: 'Left hand', armour: 'Armour', head: 'Head', cloak: 'Cloak', belt: 'Belt or back' };
+function thingLine(key, K) { const t = THINGS.get(key); if (!t) return key; const w = weaponOf(t), a = armourOf(t), r = t.rule || {};
+  const rule = w ? `${w.die[0]}d${w.die[1]} ${w.type}${w.props ? `; ${w.props}` : ''}` : a ? (a.shield ? `+${a.bonus} Armour Class` : `Armour Class ${r.armour_class}${a.str ? `; Strength ${a.str}` : ''}${a.stealthDis ? '; Stealth at disadvantage' : ''}`) : r.armour_class ? 'no Armour Class of its own' : '';
+  return { name: (K && K.names[key]) || t.name, rule, kg: kgOf(t), look: t.look || '', lore: t.lore || '', isNew: t.new, srd: (r.srd || (t.ruleFrom && THINGS.get(t.ruleFrom) && THINGS.get(t.ruleFrom).rule.srd) || '') }; }
+async function gearPanel(keep) { await loadSheets(); let el = $('gear'); if (el && !keep) { el.remove(); return; } if (!GEAR || !THINGS) { say('The gear could not be read.'); return; }
+  if (!el) { el = document.createElement('section'); el.id = 'gear'; el.setAttribute('aria-label', 'The gear'); el.style.cssText = 'position:fixed;inset:4vh 4vw;overflow:auto;background:linear-gradient(#d9d2bf,#cfc7b2);color:#1d1a16;font:14px/1.4 Georgia,serif;padding:18px 22px;border-left:4px solid #6b5a2e;z-index:21;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:18px'; document.body.append(el); }
+  el.replaceChildren(); const busy = mode === 'tactic' || mode === 'fight', bs = 'margin:2px 4px 0 0;font:12px Georgia,serif;padding:1px 6px';
+  for (const id of ['rafe', 'merrick', 'edda']) { const K = gearKit(id), u = partyUnit(id), g = u.gear, col = document.createElement('div');
+    col.innerHTML = `<h2 style="margin:0;font-weight:normal;font-size:24px">${NAMES[id]}</h2><p style="margin:2px 0 6px">Armour Class <b>${u.ac}</b> <span style="font-size:12px">(${u.acText})</span>. Speed ${u.speed} m.</p>
+      <p style="margin:0 0 6px">Carrying <b>${g.carried.toFixed(1)}</b> of ${g.capacity.toFixed(1)} kg (Strength ${u.strScore} x 15 lb)${g.over ? ': <b>over it, speed 1.5 m</b>' : ''}${g.strShort ? `; the armour wants Strength ${g.strShort}: speed −3 m` : ''}${g.stealthDis ? '; Stealth at disadvantage in this armour' : ''}.</p>`;
+    const tbl = document.createElement('div'); col.append(tbl);
+    for (const sl of GEAR_SLOTS) { const key = K[sl], row = document.createElement('div'); row.style.cssText = 'padding:4px 0;border-top:1px solid rgba(0,0,0,.15)'; const L = key ? thingLine(key, K) : null;
+      row.innerHTML = `<span style="display:inline-block;width:7.5em;font-size:12px;font-style:italic">${SLOT_NAME[sl]}</span>${L ? `<b title="${(L.look + (L.lore ? ' ' + L.lore : '')).replace(/"/g, '&quot;')}">${L.name}</b> <span style="font-size:12px">${L.srd ? L.srd + ', ' : ''}${L.rule}; ${L.kg.toFixed(2)} kg${L.isNew ? ' (new)' : ''}</span>` : '<span style="color:#6a6255">nothing</span>'}`;
+      if (key && !busy) { const b = document.createElement('button'); b.type = 'button'; b.textContent = 'Take off'; b.style.cssText = bs; b.onclick = () => { gearTakeOff(id, sl); gearPanel(true); }; row.append(' ', b); } tbl.append(row); }
+    const ammo = Object.entries(K.ammo || {}); if (ammo.length) { const p = document.createElement('p'); p.style.cssText = 'margin:6px 0 0;font-size:13px'; p.textContent = 'Shot: ' + ammo.map(([k, n]) => `${n} ${ammoKindOf(k)} (${THINGS.get(k).name.replace(/ (sheaf of )?twenty .*/i, '')})`).join(', ') + '.'; col.append(p); }
+    const h = document.createElement('p'); h.style.cssText = 'margin:8px 0 2px;font-style:italic'; h.textContent = K.pack.length ? 'Carried, not worn:' : 'Nothing else carried.'; col.append(h);
+    for (const key of K.pack) { const L = thingLine(key, K), row = document.createElement('div'); row.style.cssText = 'padding:3px 0'; row.innerHTML = `<b title="${(L.look + (L.lore ? ' ' + L.lore : '')).replace(/"/g, '&quot;')}">${L.name}</b> <span style="font-size:12px">${L.srd ? L.srd + ', ' : ''}${L.rule}; ${L.kg.toFixed(2)} kg</span><br>`;
+      if (!busy) { for (const sl of slotsFor(THINGS.get(key), GEAR).filter((sl) => canWear(K, sl, THINGS.get(key), THINGS).ok)) { const b = document.createElement('button'); b.type = 'button'; b.textContent = `Wear: ${SLOT_NAME[sl].toLowerCase()}`; b.style.cssText = bs; b.onclick = () => { const r = gearWear(id, sl, key); if (!r.ok) say(r.why); gearPanel(true); }; row.append(b); }
+        for (const o of ['rafe', 'merrick', 'edda'].filter((o) => o !== id)) { const b = document.createElement('button'); b.type = 'button'; b.textContent = `Give to ${NAMES[o]}`; b.style.cssText = bs; b.onclick = () => { gearHand(id, o, key); gearPanel(true); }; row.append(b); } }
+      col.append(row); }
+    const at = document.createElement('p'); at.style.cssText = 'margin:8px 0 0;font-size:13px'; at.innerHTML = '<b>Its blows</b>: ' + u.attacks.map((a) => `${a.name}: ${sgn(a.atk)} to hit, ${a.dmg[0]}d${a.dmg[1]}${a.dmg[2] ? sgn(a.dmg[2]) : ''} ${a.type}${a.kind === 'melee' ? `, reach ${a.reach} m` : `, ${a.range[0].toFixed(0)}/${a.range[1].toFixed(0)} m`}${a.ammo ? `, ${(u.ammo || {})[a.ammo.kind] || 0} ${a.ammo.kind}` : ''}${a.loading ? ', loading' : ''}${a.offhand ? ', a bonus action after a light blow' : ''}${a.swung ? ', heavy: a hit can throw the struck back 1.5 m' : ''}${a.blow ? ` (wind-up ${a.blow.wind.toFixed(2)} s)` : ''}`).join('; ') + '.';
+    col.append(at); el.append(col); }
+  const note = document.createElement('p'); note.style.cssText = 'grid-column:1/-1;margin:0;font-size:12px'; note.textContent = `${busy ? 'Gear cannot be changed in the middle of a fight. ' : ''}What each carries follows the story to chapter ${gearNow().ch}. Numbers on the open rules (SRD 5.1, CC BY 4.0). Hover a name for its look. I closes this.`; el.append(note); }
+function partyUnit(id) { const u = treeApply(partyUnit0(id)); return gearApply(u, u.fx || {}); }
 function partyUnit0(id) { const sh = SHEETS && SHEETS[id], base = slice.party.find((u) => u.id === id), gr = levels ? levels.grown(id) : { hp: 0, atk: 0 }, lv = levels ? levels.who[id].level : 3, prof = lv >= 5 ? 3 : 2, f = party[IX[id]];
   const ab = sh ? sh.abilities : { str: 16, dex: base.dex, con: 14, int: 10, wis: 10, cha: 10 }, atkB = base.atk + gr.atk;
   const attacks = (sh ? sh.attacks : [{ id: 'main', name: 'Strike', kind: 'melee', dmg: base.dmg }]).map((a) => ({ ...a, atk: atkB, reach: a.reach_m || 1.5, heavy: a.id === 'maul' }));
@@ -3621,7 +3684,7 @@ function partyUnit0(id) { const sh = SHEETS && SHEETS[id], base = slice.party.fi
     rage: strong ? { left: 2, on: false } : null, recklessOk: strong && lv >= 2, own: base.acts.map((a) => a.id), chaScore: ab.cha, workings: workingsOf(id, lv), hdMax: lv, hd: (hdState()[id] && hdState()[id].hd != null) ? Math.min(lv, hdState()[id].hd) : lv, exhaustion: (hdState()[id] && hdState()[id].ex) || 0, shield: id === 'rafe' ? 2 : 0, conScore: ab.con, strScore0: ab.str }; }
 function enemyUnit(d, i, kindName, pk) { const kind = rules && [...rules.kinds.values()].find((k) => k.name === (d.data.kindName || kindName)), sp = kind && /(\d+) ft/.exec(kind.block.speed), D = d.data;
   const multi = null;      // each kind keeps the one blow its old fight gave it (the troll's three attacks as one blow of both fists, sitting 66)
-  return { id: D.id, side: 'enemy', name: D.name, x: d.fig.pos.x, z: d.fig.pos.z, hp: D.hp, max: D.hp, ac: D.ac + (D.shield || 0), speed: sp ? +sp[1] * 0.3 : 9, dexScore: D.dex || 10, strScore: kind ? kind.block.abilities.str : 12, pack: 'p',
+  return { id: D.id, side: 'enemy', name: D.name, x: d.fig.pos.x, z: d.fig.pos.z, hp: D.hp, max: D.hp, ac: D.ac + (D.shield || 0), speed: sp ? +sp[1] * 0.3 : 9, dexScore: D.dex || 10, strScore: kind ? kind.block.abilities.str : 12, size: D.size || (kind && kind.block.size) || '', pack: 'p',
     attacks: [{ id: 'main', name: D.blow || 'Strike', kind: 'melee', atk: D.atk, dmg: D.dmg, reach: /Large/.test(D.size || '') ? 1.5 : 1.5, type: /Bite|bite/.test(D.blow || '') ? 'piercing' : 'slashing' }], multi,
     beast: true, wisScore: kind ? kind.block.abilities.wis : 10, fears: D.fears, limeHolds: D.limeHolds, blind: D.blind, charge: D.charge, runUp: !!D.charge, fleeText: pk && FLEE_TEXT[pk.kind], noKill: D.noKill, leaves: D.leaves, rageAt: D.rage, withdraw: D.withdraw, breaksAt: D.breaks, fig: d.fig, dog: d }; }
 // ---- K, the tree of skills (O46; data/rules/tree.json): what each walk is given at each level, what each has chosen, and
@@ -3642,12 +3705,12 @@ function treeApply(u) { if (!TREE) return u; const W = treeWalk(u.id), lv = u.le
   for (const L of W || []) if (L.level <= lv) for (const g of L.given) add(g.effect);
   const chosen = Object.entries(treeChosen(u.id)).filter(([l]) => +l <= lv).map(([, n]) => treeNode(u.id, n)).filter(Boolean); for (const n of chosen) add(n.effect);
   const dStr = amod(u.strScore + (fx.str || 0)) - amod(u.strScore), dCon = amod(u.conScore + (fx.con || 0)) - amod(u.conScore);
-  u.attacks = u.attacks.map((a) => ({ ...a, atk: a.atk + dStr, dmg: [a.dmg[0], a.dmg[1], a.dmg[2] + dStr + (fx.dueling && a.id === 'point' ? 2 : 0)], twoHanded: a.id === 'bill' || a.id === 'maul' }));
+  if (!GEAR || !THINGS) u.attacks = u.attacks.map((a) => ({ ...a, atk: a.atk + dStr, dmg: [a.dmg[0], a.dmg[1], a.dmg[2] + dStr + (fx.dueling && a.id === 'point' ? 2 : 0)], twoHanded: a.id === 'bill' || a.id === 'maul' }));
   u.strScore += fx.str || 0; u.conScore += fx.con || 0; u.dexScore += fx.dex || 0; u.athletics += dStr; u.ac += fx.ac || 0; u.speed += fx.speed || 0;
   const hp = dCon * lv + (fx.hpPerLevel || 0) * lv; u.hp += hp; u.max += hp;
   u.initPlus = (fx.initPlus || 0) + (fx.athlete ? Math.ceil(u.prof / 2) : 0); u.initAdv = !!fx.initAdv; u.critOn = Math.min(u.critOn, fx.critOn || 20); u.extraAttacks = Math.max(u.extraAttacks, fx.extraAttacks || 0);
   for (const k of ['gwf', 'brutal', 'relentless', 'survivor', 'indomitable', 'frenzy', 'grappler', 'retaliate', 'persistent', 'mindless', 'guardWide', 'hookAdv', 'drivenHome', 'lastWord', 'holdAc', 'stone']) if (fx[k]) u[k] = fx[k];
-  u.chain = [...fx.chain]; u.tree = chosen.map((n) => n.name); return u; }
+  u.chain = [...fx.chain]; u.tree = chosen.map((n) => n.name); u.fx = fx; return u; }
 function treePanel() { if (!TREE) { loadSheets().then(() => TREE && treePanel()); return; } let el = $('tree'); if (el) el.remove();
   el = document.createElement('section'); el.id = 'tree'; el.setAttribute('aria-label', 'The tree of skills'); el.style.cssText = 'position:fixed;inset:4vh 4vw;overflow:auto;background:linear-gradient(#d9d2bf,#cfc7b2);color:#1d1a16;font:14px/1.4 Georgia,serif;padding:18px 22px;border-left:4px solid #8a2b20;z-index:21;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px';
   for (const id of ['rafe', 'merrick', 'edda']) { const lv = levels ? levels.who[id].level : 3, W = treeWalk(id), ch = treeChosen(id), col = document.createElement('div'); col.innerHTML = `<h2 style="margin:0;font-weight:normal;font-size:24px">${NAMES[id]}</h2><p style="margin:2px 0 8px;font-style:italic">Level ${lv}${levels && lv < 20 ? `, ${levels.toNext(id)} to the next` : ''}.</p>`;
@@ -3704,12 +3767,21 @@ function tacPanels() { const wrap = document.createElement('section'); wrap.id =
   const reach = new THREE.Mesh(new THREE.RingGeometry(0.97, 1, 48), new THREE.MeshBasicMaterial({ color: 0xa33a2c, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide })); reach.rotation.x = -Math.PI / 2; reach.visible = false; root.add(reach);
   return { wrap, order, log, ring, reach }; }
 function tacFig(u) { return u.side === 'party' ? party[IX[u.id]] : u.fig; }
+// the weight of a blow (O46): the wind-up, the strike, the stop and the recoil timed to the weapon; the struck thrown back by its weight
+let shake = 0;
+function blowPlay(a, b, e) { a.face = Math.sign(b.pos.x - a.pos.x) || a.face; const B = e.blow;
+  if (!B) { a.play('attack', 0.55); if (e.hit) setTimeout(() => hurtOf(b, e, null, a), 220); if (tac) tac.lastLand = 0.22; return 0.9; }
+  const T = B.wind + B.strike + B.stop + B.recoil; a.play('attack', T, false, [B.wind, B.strike, B.stop, B.recoil]); if (tac) tac.lastLand = B.wind + B.strike;
+  if (e.hit) setTimeout(() => hurtOf(b, e, B, a), (B.wind + B.strike) * 1000); return Math.max(0.9, T + 0.3); }
+function hurtOf(b, e, B, a) { if (b.anim && b.anim.name === 'fall') return; const amt = (B ? B.stagger : 0.22) * (e.crit ? 1.5 : 1), dx = b.pos.x - a.pos.x, dz = b.pos.z - a.pos.z, L = Math.hypot(dx, dz) || 1;
+  b.play('hurt', 0.38 + (B ? Math.min(0.4, B.kg * 0.07) : 0.12)); b.knock = { x: dx / L * amt, z: dz / L * amt, t: 0, dur: 0.2 + amt * 0.6 }; if (B && B.shake) shake = Math.max(shake, 0.1 + Math.min(0.18, B.kg * 0.025)); }
 function tacTake() { if (!tac) return; for (const e of tac.events.splice(0)) {
-    if (e.t === 'roll' || e.t === 'attack' || e.t === 'say' || e.t === 'down' || e.t === 'flee') { const li = document.createElement('li'); li.textContent = e.text; if (e.t === 'attack' && e.hit) li.style.color = '#f0d9a8'; tacUI.log.append(li); while (tacUI.log.children.length > 14) tacUI.log.firstChild.remove(); tacUI.wrap.scrollTop = 1e6; }
+    if (e.t === 'roll' || e.t === 'attack' || e.t === 'say' || e.t === 'down' || e.t === 'flee' || e.t === 'shared') { const li = document.createElement('li'); li.textContent = e.text; if (e.t === 'attack' && e.hit) li.style.color = '#f0d9a8'; tacUI.log.append(li); while (tacUI.log.children.length > 14) tacUI.log.firstChild.remove(); tacUI.wrap.scrollTop = 1e6; }
     if (e.t === 'attack' && tac.beat && tac.beat.onHit) tac.beat.onHit(e);
     if (e.t === 'attack' && e.hit && e.to === 'merrick' && story.run && story.run.id === 'W15') w15Hit();
     if (e.t === 'joint') { const li = document.createElement('li'); li.textContent = e.text; li.style.color = '#cfe0a8'; tacUI.log.append(li); say(e.text); if (tac.beat && tac.beat.onJoint) tac.beat.onJoint(e); }
-    if (e.t === 'attack') { const a = tacFig(tac.unit(e.from)), b = tacFig(tac.unit(e.to)); if (a && b) { a.face = Math.sign(b.pos.x - a.pos.x) || a.face; a.play('attack', 0.55); if (e.hit) setTimeout(() => { if (!(b.anim && b.anim.name === 'fall')) b.play('hurt', 0.5); }, 220); } say(e.text); tac.wait = Math.max(tac.wait, 0.9); }
+    if (e.t === 'attack') { const a = tacFig(tac.unit(e.from)), b = tacFig(tac.unit(e.to)); let w = 0.9; if (a && b) w = blowPlay(a, b, e); say(e.text); tac.wait = Math.max(tac.wait, w); }
+    else if (e.t === 'push') { const f = tacFig(tac.unit(e.id)); if (f) { f.pushWait = tNow + 2; setTimeout(() => { f.pos.x = e.to[0]; f.pos.z = e.to[1]; f.to = null; f.knock = { x: e.at[0] - e.to[0], z: e.at[1] - e.to[1], t: 0, dur: 0.28, slide: true }; f.pushWait = 0; }, (tac.lastLand || 0.25) * 1000 + 20); } }
     else if (e.t === 'down') { const f = tacFig(tac.unit(e.id)); if (f) f.play('fall', 0.9, true); }
     if (e.t === 'roll' && e.kind === 'death' && /back, with 1/.test(e.text)) { const f = tacFig(tac.unit(e.from)); if (f) f.anim = null; }
     else if (e.t === 'lime') { if (tac.pack.kind === 'crawler' && gal && gal.cart && !state.lime) gal.cart.sacks.visible = false; say(e.text); const li = document.createElement('li'); li.textContent = e.text; tacUI.log.append(li); }
@@ -3735,7 +3807,9 @@ function tacOrders() { if (!tac || !tacUI) return; const box = $('orders'); box.
     if (w === 'The ward' && !u.actionUsed && tacField.doorAt(u.x, u.z) && (state.salt || 0) > 0) btn('The ward (salt across the doorway)', () => tac.work(u.id, w), workingText(w));
     if (w === 'Cold light' && !u.actionUsed && !u.holding) btn('Cold light', () => tac.work(u.id, w), workingText(w)); }
   if (u.holding) btn(`Let the ${u.holding.toLowerCase()} go`, () => tac.letGo(u.id));
-  if (!u.actionUsed && (u.chain || []).includes('start')) for (const t of foes) if (tac.canHit(u, t, u.attacks[0]) || tac.canHit(u, t, STONE(u))) { const n = tac.links(u, t).length; btn(`Call the mark → ${t.name} (${n} to take it up)`, () => tac.act(u.id, 'chain', t.id), 'A chain: his blow, then each of the company with a chain skill strikes the same foe with a reaction while the chain holds. A miss breaks it.'); }
+  if (!u.bonusUsed && !u.uses.mark && (u.chain || []).includes('start')) for (const t of foes) if (tac.dist(u, t) <= 18) btn(`Call the mark → ${t.name} (bonus, once a fight)`, () => tac.act(u.id, 'mark', t.id), 'The foe lies open to the company until his next turn: those with a follow-up skill strike it with their edge, once a turn each (O49).');
+  { const off = u.attacks.find((a) => a.offhand); if (off && !u.bonusUsed && u.attackedLight) for (const t of foes) if (tac.canHit(u, t, off)) btn(`${off.name.split(' (')[0]} → ${t.name} (bonus)`, () => tac.act(u.id, 'offhand', t.id), 'Two-weapon fighting: a blow with the light weapon in the left hand.'); }
+  for (const id of tac.sharing()) if (id !== u.id) btn(`Act with ${tac.unit(id).name}`, () => tac.select(id), 'They share this turn: act with either, in any order, and come back.');
   if (!u.bonusUsed && u.frenzy && u.rage && u.rage.on) for (const t of foes) if (tac.canHit(u, t, u.attacks[0])) btn(`Past caring → ${t.name} (bonus)`, () => tac.act(u.id, 'frenzy', t.id), 'Frenzy: one more blow as a bonus action; when the anger goes, a level of exhaustion.');
   if (!u.actionUsed && u.grappler) for (const t of foes) if (tac.dist(u, t) <= 1.55 && t.grappledBy !== u.id) btn(`The close hold → ${t.name}`, () => tac.act(u.id, 'grapple', t.id), 'A Grapple: Athletics against its Athletics or Acrobatics. Held, it cannot move; his blows at it have advantage.');
   if (!u.actionUsed) { const J = tac.extra.joints || [];      // the joint acts this fight allows (the beat's own, and those the story has taught)
@@ -3762,6 +3836,7 @@ function tacOrders() { if (!tac || !tacUI) return; const box = $('orders'); box.
 function treeDueCheck() { if (state.treeDue && mode === 'walk' && $('card') && $('card').hidden && TREE) { if (['rafe', 'merrick', 'edda'].some((id) => treePending(id).length)) treePanel(); else state.treeDue = false; } }
 function tacStep(dt) { treeDueCheck(); if (mode !== 'tactic' || !tac) return; tac.wait = Math.max(0, (tac.wait || 0) - dt);
   for (const u of tac.units) { const f = tacFig(u); if (!f) continue; if (u.runTo) { f.to = new THREE.Vector3(u.runTo[0], 0, u.runTo[1]); f.update(dt, 5); continue; } if (u.down) { f.update(dt); continue; }
+    if (f.pushWait > tNow) { f.to = null; if (u.side === 'enemy') f.update(dt, 4.5); continue; }      // a push waits for its blow to land
     if (Math.hypot(f.pos.x - u.x, f.pos.z - u.z) > 0.08) { f.to = new THREE.Vector3(u.x, 0, u.z); f.busy = u.side === 'party'; } else f.to = null; if (u.side === 'enemy') f.update(dt, 4.5); f.ready = true; }
   const u = tac.current(), f = u && tacFig(u);
   if (u && f && !tac.over) { tacUI.ring.visible = u.side === 'party'; tacUI.ring.scale.set(Math.max(0.1, u.moveLeft), Math.max(0.1, u.moveLeft), 1); tacUI.ring.position.set(u.x, height(u.x, u.z) + 0.08, u.z);
@@ -3769,7 +3844,7 @@ function tacStep(dt) { treeDueCheck(); if (mode !== 'tactic' || !tac) return; ta
   const moving = tac.units.some((q) => { const g = tacFig(q); return g && !q.down && !q.runTo && Math.hypot(g.pos.x - q.x, g.pos.z - q.z) > 0.3; });
   if (u && u.side === 'enemy' && !tac.over && !moving && tac.wait <= 0) { tac.ai(u); if (!tac.over) tac.endTurn(u.id); tacTake(); } }
 function tacMoveTo(x, z) { if (!tac || tac.over) return false; const u = tac.current(); if (!u || u.side !== 'party') return false; const ok = tac.move(u.id, x, z); tacTake(); return ok; }
-function tacEnd(e) { if (tac.beat) { tacBeatEnd(e); return; } const pk = tac.pack; { const o = hdState(); for (const q of tac.units) if (q.side === 'party') o[q.id] = { hd: q.hd, ex: q.exhaustion || 0 }; hdSave(o); } pk.spent = true; for (const u of tac.units) { if (u.side === 'enemy' && u.dog) { if (u.down && !u.fled) u.dog.down = true; } }
+function tacEnd(e) { gearAfterFight(tac); if (tac.beat) { tacBeatEnd(e); return; } const pk = tac.pack; { const o = hdState(); for (const q of tac.units) if (q.side === 'party') o[q.id] = { hd: q.hd, ex: q.exhaustion || 0 }; hdSave(o); } pk.spent = true; for (const u of tac.units) { if (u.side === 'enemy' && u.dog) { if (u.down && !u.fled) u.dog.down = true; } }
   for (const id of ['rafe', 'merrick', 'edda']) { const f = party[IX[id]]; f.busy = false; f.ready = false; f.to = null; if (!(f.anim && f.anim.name === 'fall')) f.anim = null; }
   let line; if (e.result === 'won') { const got = levels ? levels.award(levels.worth(pk.dogs.map((d) => d.data.challenge)), tac.units.filter((q) => q.side === 'party').map((q) => q.id)) : null; state.lastTally = got;
     line = `It is over. ${e.costs.join(' ')}${got ? ` Worth ${got.total}, ${got.each} each.` : ''}${got && got.ups.length ? ' ' + got.ups.map((q) => `${NAMES[q.id]} is level ${q.level}.`).join(' ') : ''}`; if (talk) talk.call('won', { every: 0 }); }
@@ -3783,9 +3858,9 @@ async function sheetsPanel() { await loadSheets(); let el = $('sheets'); if (el)
   for (const id of ['rafe', 'merrick', 'edda']) { const s = SHEETS[id], u = partyUnit(id), lv = u.level, prof = u.prof, col = document.createElement('div');
     col.innerHTML = `<h2 style="margin:0;font-weight:normal;font-size:24px">${s.name}</h2><p style="margin:2px 0 8px;font-style:italic">${s.way}, level ${lv}. Proficiency ${sgn(prof)}.</p>
       <table style="border-collapse:collapse;width:100%;margin-bottom:8px">${AB.map((k) => `<tr><td>${NAMESA[k]}</td><td style="text-align:right">${s.abilities[k]}</td><td style="text-align:right;width:3em">${sgn(amod(s.abilities[k]))}</td><td style="text-align:right;width:6em;font-size:12px">save ${sgn(amod(s.abilities[k]) + (s.saves.includes(k) ? prof : 0))}${s.saves.includes(k) ? ' •' : ''}</td></tr>`).join('')}</table>
-      <p style="margin:0">Armour Class ${u.ac} (${s.armour}). Hit points ${u.max}. Hit dice ${lv}${s.hit_die}. Speed ${u.speed} m (30 feet). Initiative ${sgn(amod(s.abilities.dex))}.</p>
+      <p style="margin:0">Armour Class ${u.ac} (${u.acText || s.armour}). Hit points ${u.max}. Hit dice ${lv}${s.hit_die}. Speed ${u.speed} m${u.speed === 9 ? ' (30 feet)' : ''}. Initiative ${sgn(amod(s.abilities.dex))}.${u.gear ? ` Carrying ${u.gear.carried.toFixed(1)} of ${u.gear.capacity.toFixed(1)} kg${u.gear.stealthDis ? '; Stealth at disadvantage in this armour' : ''}. I opens the gear.` : ''}</p>
       <p style="margin:6px 0 0"><b>Skills</b>: ${Object.entries(s.skills).map(([k, a]) => `${k} ${sgn(amod(s.abilities[a]) + prof)}`).join(', ')}.</p>
-      <p style="margin:6px 0 0"><b>Attacks</b>: ${u.attacks.map((a) => `${a.name}, ${sgn(a.atk)} to hit, ${a.dmg[0]}d${a.dmg[1]}${a.dmg[2] ? sgn(a.dmg[2]) : ''} ${a.type}, reach ${a.reach} m`).join('; ')}; a thrown stone, ${sgn(amod(s.abilities.str))} to hit, 1d4${sgn(amod(s.abilities.str))}, 6/18 m.</p>
+      <p style="margin:6px 0 0"><b>Attacks</b>: ${u.attacks.map((a) => `${a.name}, ${sgn(a.atk)} to hit${a.why ? ` (${a.why}${a.archery ? ', a steady draw +2' : ''})` : ''}, ${a.dmg[0]}d${a.dmg[1]}${a.dmg[2] ? sgn(a.dmg[2]) : ''} ${a.type}${a.dueling ? ' (one hand on the hilt +2)' : ''}, ${a.kind === 'melee' ? `reach ${a.reach} m` : `range ${a.range[0].toFixed(0)}/${a.range[1].toFixed(0)} m`}${a.props ? `; ${a.props}` : ''}`).join('; ')}; a thrown stone, ${sgn(amod(s.abilities.str))} to hit, 1d4${sgn(amod(s.abilities.str))}, 6/18 m.</p>
       <ul style="margin:6px 0 0;padding-left:18px">${s.features.map((x) => `<li>${x}</li>`).join('')}</ul>
       <p style="margin:6px 0 0"><b>Workings</b> (O45: learned at levels 1 and 3, two at most; each costs warmth, paid in hit dice). Hit dice ${u.hd} of ${u.hdMax}${u.exhaustion ? `, exhaustion ${u.exhaustion}` : ''}.</p><ul style="margin:4px 0 0;padding-left:18px">${(u.workings || []).map((w) => `<li>${workingText(w)}</li>`).join('') || '<li>None yet.</li>'}</ul>
       ${s.differs !== 'none' ? `<p style="margin:6px 0 0;font-size:12px;font-style:italic">Waiting on the owner: ${s.differs}</p>` : ''}`; el.append(col); }
@@ -3886,7 +3961,7 @@ function step(dt) {
   { const cu = mode === 'tactic' && tac && tac.current(), cf = (cu && tacFig(cu)) || lead; camAt.lerp(new THREE.Vector3(cf.pos.x + 2.5 * (cf === lead ? lead.face : 0), 0, cf.pos.z * 1), Math.min(1, dt * 2.2)); }
   for (const c of cutaways) { const occ = c.z > lead.pos.z - 1 && c.z - lead.pos.z < 13 && Math.abs(camAt.x - c.x) < c.r + 3.5, t = occ ? 0.2 : 1; c.g.scale.y += (t - c.g.scale.y) * Math.min(1, dt * 6); }
   camY += ((Math.abs(lead.pos.y) > 1 ? lead.pos.y : 0) - camY) * Math.min(1, dt * 4);
-  { const vw = window.__region.view; if (vw && vw.eye) { camera.position.set(...vw.eye); camera.lookAt(...vw.at); } else { camera.position.set(camAt.x, (vw ? vw.h : 10.2) + camY, camAt.z + (vw ? vw.d : 14.5)); camera.lookAt(camAt.x, 1.0 + camY, camAt.z - 0.6); } }      // view: a higher look, or a fixed eye and target, for the stills only
+  { const vw = window.__region.view; if (vw && vw.eye) { camera.position.set(...vw.eye); camera.lookAt(...vw.at); } else { camera.position.set(camAt.x, (vw ? vw.h : 10.2) + camY, camAt.z + (vw ? vw.d : 14.5)); camera.lookAt(camAt.x, 1.0 + camY, camAt.z - 0.6); if (shake > 0) { camera.position.x += (Math.random() - 0.5) * shake; camera.position.y += (Math.random() - 0.5) * shake * 0.6; shake = Math.max(0, shake - dt * 1.5); } } }      // view: a higher look, or a fixed eye and target, for the stills only
   { const e = party[2]; lamp.position.set(e.pos.x + 0.6, e.pos.y + 2.1, e.pos.z + 1.6); lamp.intensity = e.away || lampGone() ? 0 : (13 + Math.sin(tNow * 9) * 0.8 + Math.sin(tNow * 23) * 0.5) * lampK; moths.visible = moths.visible && !e.away; }
   { const a = moths.geometry.attributes.position, e = party[2]; for (let i = 0; i < 14; i++) { const ph = tNow * (1.3 + i * 0.17) + i * 2.4, rr = 0.35 + 0.3 * Math.sin(tNow * 0.7 + i); a.setXYZ(i, e.pos.x + 0.5 + Math.cos(ph) * rr, e.pos.y + 1.5 + Math.sin(ph * 1.7 + i) * 0.35, e.pos.z + 0.4 + Math.sin(ph) * rr); } a.needsUpdate = true; }
   if (talk) { talk.walk(dt, lead.dist !== talk.seen && !(wx && (wx.quiet || wx.deaf)), state.onWay ? (state.near && state.near.d < 45 ? 'near' : 'road') : 'off'); talk.seen = lead.dist; talk.frame(dt); }
@@ -3898,12 +3973,12 @@ function step(dt) {
 }
 function resize() { const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(1, 1280 / w); const W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); frame.size(W, H); }
 addEventListener('resize', resize);
-addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (k === 'p' && state.ready && !e.repeat) sheetsPanel(); if (k === 'k' && state.ready && !e.repeat) { const el = $('tree'); if (el) el.remove(); else treePanel(); } if (FKEYS[k] && mode === 'walk' && state.ready) { form = FKEYS[k]; say(`${FORMS[form].name}. ${FORMS[form].says}`); } if (!keys[k] && (k === 'e' || k === 'q') && state.ready && mode === 'walk') climb(k === 'e' ? 1 : -1); if (!keys[k] && k === 'r' && state.ready && mode === 'walk') restMenu(); if (!keys[k] && k === 'g' && state.ready && mode === 'walk') w10Boots(); if (!keys[k] && k === 't' && state.ready && mode === 'walk') w10Stone(); if (!keys[k] && k === 'f' && state.ready && mode === 'walk') { if (!w13Read() && !w14Set() && !takeLime() && !cowlAct() && !taper() && !clapRing()) lightFire(); } keys[k] = true; });
+addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (k === 'p' && state.ready && !e.repeat) sheetsPanel(); if (k === 'i' && state.ready && !e.repeat) gearPanel(); if (k === 'k' && state.ready && !e.repeat) { const el = $('tree'); if (el) el.remove(); else treePanel(); } if (FKEYS[k] && mode === 'walk' && state.ready) { form = FKEYS[k]; say(`${FORMS[form].name}. ${FORMS[form].says}`); } if (!keys[k] && (k === 'e' || k === 'q') && state.ready && mode === 'walk') climb(k === 'e' ? 1 : -1); if (!keys[k] && k === 'r' && state.ready && mode === 'walk') restMenu(); if (!keys[k] && k === 'g' && state.ready && mode === 'walk') w10Boots(); if (!keys[k] && k === 't' && state.ready && mode === 'walk') w10Stone(); if (!keys[k] && k === 'f' && state.ready && mode === 'walk') { if (!w13Read() && !w14Set() && !takeLime() && !cowlAct() && !taper() && !clapRing()) lightFire(); } keys[k] = true; });
 addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (mode === 'tactic') { const y0 = tac && tac.current() ? height(tac.current().x, tac.current().z) : 0; if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y0), p)) tacMoveTo(p.x, p.z); return; } if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { get tac() { return tac; }, treePanel, treeChoose, treeOptions, treePending, treeChosen, partyUnit, get under() { return under; }, underFloor, startFight, tacMoveTo, tacTake, sheetsPanel, loadSheets, w10Stone, w10Boots, w11Choose, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { get tac() { return tac; }, gearPanel, gearKit, gearGive, gearWear, gearTakeOff, gearHand, gearNow, get GEAR() { return GEAR; }, treePanel, treeChoose, treeOptions, treePending, treeChosen, partyUnit, get under() { return under; }, underFloor, startFight, tacMoveTo, tacTake, sheetsPanel, loadSheets, w10Stone, w10Boots, w11Choose, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get ogres() { return ogres; }, get graven() { return graven; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, SCENES, get halwenStones() { return halwenStones; }, halwenMark, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };

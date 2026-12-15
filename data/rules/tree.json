@@ -34,7 +34,7 @@
       "from": "SRD 5.1, Fighting Style: Defense",
       "does": "+1 Armour Class while armoured.",
       "effect": {
-       "ac": 1
+       "acArmoured": 1
       }
      },
      {
@@ -53,6 +53,24 @@
       "does": "With a two-handed or versatile weapon in both hands, a 1 or 2 on a harm die is rolled again.",
       "effect": {
        "gwf": true
+      }
+     },
+     {
+      "id": "style-archery",
+      "name": "A steady draw",
+      "from": "SRD 5.1, Fighting Style: Archery",
+      "does": "+2 to hit with a ranged weapon (a bow, a crossbow or a sling).",
+      "effect": {
+       "archery": true
+      }
+     },
+     {
+      "id": "style-twf",
+      "name": "Both hands busy",
+      "from": "SRD 5.1, Fighting Style: Two-Weapon Fighting",
+      "does": "The off hand's blow adds his Strength or Dexterity to its harm.",
+      "effect": {
+       "twf": true
       }
      }
     ]
@@ -96,7 +114,7 @@
       "name": "Call the mark",
       "from": "this world's own (new)",
       "new": true,
-      "does": "Starts a chain: his blow, and every link who has the skill strikes the same foe with a reaction while the chain holds. A link that misses breaks it.",
+      "does": "A bonus action, once a fight: he names a foe he can see within 18 m, and it lies open to the company's follow-ups until his next turn (O49).",
       "effect": {
        "chain": "start"
       },
@@ -108,7 +126,7 @@
       "name": "Close in behind",
       "from": "this world's own (new)",
       "new": true,
-      "does": "Joins a chain as a link when he stands within 1.6 m of the one who started it, the foe in his reach.",
+      "does": "A follow-up: the first blow in reach he lands each turn on a foe a companion has opened (knocked down, thrown back, held, blinded, its shield dragged down, counted or marked) does 1d4 more (O49).",
       "effect": {
        "chain": "close"
       },
@@ -153,7 +171,7 @@
       "name": "Close in behind",
       "from": "this world's own (new)",
       "new": true,
-      "does": "Joins a chain as a link when he stands within 1.6 m of the one who started it, the foe in his reach.",
+      "does": "A follow-up: the first blow in reach he lands each turn on a foe a companion has opened (knocked down, thrown back, held, blinded, its shield dragged down, counted or marked) does 1d4 more (O49).",
       "effect": {
        "chain": "close"
       },
@@ -165,7 +183,7 @@
       "name": "Loose on the turn",
       "from": "this world's own (new)",
       "new": true,
-      "does": "Joins a chain from afar with a thrown stone (or any ranged weapon), wherever he stands, if the foe is in range.",
+      "does": "A follow-up from afar: the first ranged or thrown blow he makes each turn at a foe a companion has opened does 1d4 more (O49).",
       "effect": {
        "chain": "range"
       },
@@ -246,7 +264,7 @@
       "name": "Each blow on the last",
       "from": "this world's own (new)",
       "new": true,
-      "does": "In a chain, each link after a hit strikes with advantage, the foe turned by the blow before; and a link of his that hits does 1d6 more.",
+      "does": "His follow-up, once a turn, on a foe a companion has opened is made with advantage, the foe still turned to the one who opened it (O49).",
       "effect": {
        "chain": "ring"
       },
@@ -275,7 +293,7 @@
       "name": "Call the mark",
       "from": "this world's own (new)",
       "new": true,
-      "does": "Starts a chain: his blow, and every link who has the skill strikes the same foe with a reaction while the chain holds. A link that misses breaks it.",
+      "does": "A bonus action, once a fight: he names a foe he can see within 18 m, and it lies open to the company's follow-ups until his next turn (O49).",
       "effect": {
        "chain": "start"
       },
@@ -287,7 +305,7 @@
       "name": "Loose on the turn",
       "from": "this world's own (new)",
       "new": true,
-      "does": "Joins a chain from afar with a thrown stone (or any ranged weapon), wherever he stands, if the foe is in range.",
+      "does": "A follow-up from afar: the first ranged or thrown blow he makes each turn at a foe a companion has opened does 1d4 more (O49).",
       "effect": {
        "chain": "range"
       },
@@ -477,7 +495,7 @@
       "name": "Each blow on the last",
       "from": "this world's own (new)",
       "new": true,
-      "does": "In a chain, each link after a hit strikes with advantage, the foe turned by the blow before; and a link of his that hits does 1d6 more.",
+      "does": "His follow-up, once a turn, on a foe a companion has opened is made with advantage, the foe still turned to the one who opened it (O49).",
       "effect": {
        "chain": "ring"
       },
@@ -508,7 +526,7 @@
       "from": "SRD 5.1, Fighting Style: Defense",
       "does": "+1 Armour Class while armoured.",
       "effect": {
-       "ac": 1
+       "acArmoured": 1
       },
       "once": "style-defense"
      },
@@ -541,6 +559,26 @@
        "style": "protection"
       },
       "once": "style-protection"
+     },
+     {
+      "id": "style-archery-10",
+      "name": "A steady draw",
+      "from": "SRD 5.1, Fighting Style: Archery",
+      "does": "+2 to hit with a ranged weapon.",
+      "effect": {
+       "archery": true
+      },
+      "once": "style-archery"
+     },
+     {
+      "id": "style-twf-10",
+      "name": "Both hands busy",
+      "from": "SRD 5.1, Fighting Style: Two-Weapon Fighting",
+      "does": "The off hand adds its bonus to harm.",
+      "effect": {
+       "twf": true
+      },
+      "once": "style-twf"
      }
     ]
    },
@@ -1105,7 +1143,7 @@
       "name": "Call the mark",
       "from": "this world's own (new)",
       "new": true,
-      "does": "Starts a chain: his blow, and every link who has the skill strikes the same foe with a reaction while the chain holds. A link that misses breaks it.",
+      "does": "A bonus action, once a fight: he names a foe he can see within 18 m, and it lies open to the company's follow-ups until his next turn (O49).",
       "effect": {
        "chain": "start"
       },
@@ -1117,7 +1155,7 @@
       "name": "Close in behind",
       "from": "this world's own (new)",
       "new": true,
-      "does": "Joins a chain as a link when he stands within 1.6 m of the one who started it, the foe in his reach.",
+      "does": "A follow-up: the first blow in reach he lands each turn on a foe a companion has opened (knocked down, thrown back, held, blinded, its shield dragged down, counted or marked) does 1d4 more (O49).",
       "effect": {
        "chain": "close"
       },
@@ -1129,7 +1167,7 @@
       "name": "Loose on the turn",
       "from": "this world's own (new)",
       "new": true,
-      "does": "Joins a chain from afar with a thrown stone (or any ranged weapon), wherever he stands, if the foe is in range.",
+      "does": "A follow-up from afar: the first ranged or thrown blow he makes each turn at a foe a companion has opened does 1d4 more (O49).",
       "effect": {
        "chain": "range"
       },
@@ -1167,7 +1205,7 @@
       "name": "Close in behind",
       "from": "this world's own (new)",
       "new": true,
-      "does": "Joins a chain as a link when he stands within 1.6 m of the one who started it, the foe in his reach.",
+      "does": "A follow-up: the first blow in reach he lands each turn on a foe a companion has opened (knocked down, thrown back, held, blinded, its shield dragged down, counted or marked) does 1d4 more (O49).",
       "effect": {
        "chain": "close"
       },
@@ -1256,7 +1294,7 @@
       "name": "Each blow on the last",
       "from": "this world's own (new)",
       "new": true,
-      "does": "In a chain, each link after a hit strikes with advantage, the foe turned by the blow before; and a link of his that hits does 1d6 more.",
+      "does": "His follow-up, once a turn, on a foe a companion has opened is made with advantage, the foe still turned to the one who opened it (O49).",
       "effect": {
        "chain": "ring"
       },
@@ -1274,7 +1312,7 @@
       "name": "Call the mark",
       "from": "this world's own (new)",
       "new": true,
-      "does": "Starts a chain: his blow, and every link who has the skill strikes the same foe with a reaction while the chain holds. A link that misses breaks it.",
+      "does": "A bonus action, once a fight: he names a foe he can see within 18 m, and it lies open to the company's follow-ups until his next turn (O49).",
       "effect": {
        "chain": "start"
       },
@@ -1286,7 +1324,7 @@
       "name": "Loose on the turn",
       "from": "this world's own (new)",
       "new": true,
-      "does": "Joins a chain from afar with a thrown stone (or any ranged weapon), wherever he stands, if the foe is in range.",
+      "does": "A follow-up from afar: the first ranged or thrown blow he makes each turn at a foe a companion has opened does 1d4 more (O49).",
       "effect": {
        "chain": "range"
       },
@@ -1459,7 +1497,7 @@
       "name": "Each blow on the last",
       "from": "this world's own (new)",
       "new": true,
-      "does": "In a chain, each link after a hit strikes with advantage, the foe turned by the blow before; and a link of his that hits does 1d6 more.",
+      "does": "His follow-up, once a turn, on a foe a companion has opened is made with advantage, the foe still turned to the one who opened it (O49).",
       "effect": {
        "chain": "ring"
       },
@@ -2151,7 +2189,7 @@
    "name": "Call the mark",
    "from": "this world's own (new)",
    "new": true,
-   "does": "Starts a chain: his blow, and every link who has the skill strikes the same foe with a reaction while the chain holds. A link that misses breaks it.",
+   "does": "A bonus action, once a fight: he names a foe he can see within 18 m, and it lies open to the company's follow-ups until his next turn (O49).",
    "effect": {
     "chain": "start"
    },
@@ -2161,7 +2199,7 @@
    "name": "Close in behind",
    "from": "this world's own (new)",
    "new": true,
-   "does": "Joins a chain as a link when he stands within 1.6 m of the one who started it, the foe in his reach.",
+   "does": "A follow-up: the first blow in reach he lands each turn on a foe a companion has opened (knocked down, thrown back, held, blinded, its shield dragged down, counted or marked) does 1d4 more (O49).",
    "effect": {
     "chain": "close"
    },
@@ -2171,7 +2209,7 @@
    "name": "Loose on the turn",
    "from": "this world's own (new)",
    "new": true,
-   "does": "Joins a chain from afar with a thrown stone (or any ranged weapon), wherever he stands, if the foe is in range.",
+   "does": "A follow-up from afar: the first ranged or thrown blow he makes each turn at a foe a companion has opened does 1d4 more (O49).",
    "effect": {
     "chain": "range"
    },
@@ -2181,7 +2219,7 @@
    "name": "Each blow on the last",
    "from": "this world's own (new)",
    "new": true,
-   "does": "In a chain, each link after a hit strikes with advantage, the foe turned by the blow before; and a link of his that hits does 1d6 more.",
+   "does": "His follow-up, once a turn, on a foe a companion has opened is made with advantage, the foe still turned to the one who opened it (O49).",
    "effect": {
     "chain": "ring"
    },
@@ -2195,7 +2233,7 @@
   }
  },
  "chains": {
-  "says": "A chain (O46, new): a joint act on the field. The one who has Call the mark spends the action and strikes a foe; while the chain holds, each of the company who has a chain skill and a reaction left strikes the same foe in turn: Close in behind if within 1.6 m of the one who started it with the foe in reach, Loose on the turn from anywhere with a thrown stone or ranged weapon in range. A link that misses breaks the chain. With Each blow on the last, every link after a hit strikes with advantage and a hit of its own does 1d6 more.",
+  "says": "Chains, made over by O49 (the owner, 22:01: as that game does it, and not overplayed). There is no free strike. The three share one turn when they stand next to each other in the initiative order, and act in it in any order. One of them opens a foe: knocks it down (Hook), throws it back (a heavy swung blow), holds it (the close hold), blinds it (lime), drags its shield down (the Hang), counts it (Help) or calls the mark on it. Until the opener acts again, the others may follow up, once a turn each: Close in behind gives a blow in reach 1d4 more, Loose on the turn gives a ranged or thrown blow 1d4 more, and Each blow on the last gives the follow-up advantage. Call the mark is a bonus action once a fight. All new.",
   "rolls": "Every roll in a chain is written out like any other."
  }
 }
