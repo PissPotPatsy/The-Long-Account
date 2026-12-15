@@ -168,6 +168,12 @@ to four mended patches; every whole roof gets a ridge and eaves boards (turf and
 houses' outer doors have a lintel stone, jambs laid long and short and a threshold slab. Each builder draws its masonry from its own
 dice, so no prop, person or spot moved. New by rule: every size and colour.
 
+### Props, first part: the Watchhouse's door (sitting 104)
+
+The barter board is a readable prop: its five lines from `items-and-texts.md` 23 chalked on three dark planks, the board on two posts by
+the door, its text filtered smooth so it reads at the door. The nail shrine (the faiths) is bent nails, some rusted, driven into the
+joints beside the door, and a small ledge with loose nails on it. The ash-post's thirty notches stand as before.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
