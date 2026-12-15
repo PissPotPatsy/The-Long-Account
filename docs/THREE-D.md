@@ -374,6 +374,33 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
   - an upland page loads in about 22 to 28 s here against 16 to 20 s, mostly working out the weights (kept on a 3 m lattice).
 - **New:** every tile's colours, strokes and counts, every weight's threshold, and the lime and cinder reaches.
 
+## Sitting 116: the look pass, V2, second part: stone and its weathering
+
+- **Four stone faces painted in code at 256 px** (`game/js/stone.js`, new), each laid a stone at a time, wrapping without a seam:
+  - **ashlar**, dressed stone in even courses with lit and shadowed arrises, tooled margins, pecked fields, a spalled corner here and
+    there and thin lime joints: the towers, Halwen, the Roofed Mile, Coldbarrow;
+  - **coursed**, squared stone in courses of mixed heights with pitched, bulging faces and rough arrises in wide dark joints: the
+    Watchhouse, the toll house, Saint Ebbe's and the zone houses;
+  - **dry**, flat-bedded stones laid close with no mortar, small dark voids and pinnings: the field walls, the folds and pens;
+  - **rubble**, random stones in pale lime: the ruins, the stopped doors, the rough floors;
+  - and one jointless dressed **face** for the quoins and jambs, which had been plain colour.
+  The courses keep the old tiles' sizes, so every wall shows as many stones as before; the brightness was matched to the old tiles.
+  The stone is mipmapped and filtered smoothly, and each canvas is sent to the graphics card once however many walls use it.
+- **Weathering where the stone stands in the world**, added in the shader over every stone material: run-off streaks down the
+  faces; a green stain and moss spreading from the joints on the weather side (the north-west, as the ash drifts lie) and on what is
+  level; small orange and grey-green lichen crusts; ash lying on ledges, wall tops and lintels. Each country has its own amounts: the
+  fen damp and mossy, the Bell Road with more lichen, the highland cold, with little moss and the most ash.
+- **Inside stays clean.** The inner faces of roofed rooms, the partitions under a roof, the stone things inside a roofed house and
+  the inner side of the gables grow nothing; the Crown's panel over the Watchhouse door is kept clean so its words read.
+- **Soot.** A film of soot up the wall over the doors of a house that keeps a fire, and the heads of the chimney stacks black
+  (the houses' chimneys, the lands' smoking houses, Coldbarrow's smithies).
+- **Kept where they were:** every wall, door and solid. `?oldstone` shows the old tiles, `?noweather` the new stone without the
+  weathering.
+- **Cost, measured on the software GPU:** loading is unchanged within the run-to-run spread (about 11 s for the fen, 25 to 26 s
+  for the Bell Road). Ten render steps close up at Darnel Cross took 81 to 125 ms against 75 to 86 ms before; at the Watchhouse
+  they were within the spread. The measurements here vary a good deal from run to run.
+- **New:** every colour, size, amount and threshold of the stone and the weathering, and where the soot lies.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
