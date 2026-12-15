@@ -86,6 +86,20 @@ of black empty space, I dont like that. the space has to be filled in with somet
   land's height), the lungs under it. When it breathes the dome rises and falls a little and the slits open; the flat grass on it
   tilts. It is a place, not a beast, so it keeps the bestiary's "it does not move".
 
+- **The deep polish (O53), first part: faces, hair and marks (sitting 100).** Every human head is now MakeHuman's base head (CC0, O54;
+  `tools/bake_head.py` writes `game/js/head-mesh.js`), shaped per person in `body.js` (`makeHumanHead`): sex and age from the entry
+  (a child's face is a child's), and the jaw, brow, nose, cheek and width numbers driving the head's own targets hard, with a dozen more
+  (nose hump and point, mouth width, lips, chin, forehead, eye spacing and size, brow angle, ears, head shape) taken from the person's name,
+  so no two faces match. Each face has its own painted map: pores, forehead lines, crow's feet, the fold from nose to mouth, weather in the
+  cheeks, freckles, and the marks the descriptions name: Hesh's seam (and the left of his mouth pulled up) and torn ear, Rauth's jaw scar and
+  flattened nose, Jerrit's scarred nose, Tilde's salt scar, Agna's and Marda's burns, Jed's frost scars, the Ring-Drawer's dots, the
+  Net-Mother's chin lines, Ottor's and Crowder's missing brows, Rafe's split brow, Yaresh's paler eye, Bede's milk-white eyes, spectacles
+  for Oake, Elsin and Mara Venn, soot, stone dust and flour where the entry puts them. Hands take their colour (ink, lime, soot, oil, red,
+  earth, burns); two and three lost fingers shorten the hand; Gil Rudd walks on a wooden peg below the right knee. Hair is each style's own
+  shape over the head's real skull (receding and thinning with age, a tail for tied hair, a fall for long hair, a fringe for shaggy), and
+  beards grow along the jaw with a moustache, short, ordinary or long. Undyed cloth is drawn from the sheep's own shades and the common
+  dyes, a different one for each person. `three.html?front` lights a portrait from in front. New, not ruled on: every shape and colour.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
