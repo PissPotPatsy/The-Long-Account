@@ -1,0 +1,213 @@
+{
+ "zone": "z5",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Ambrose Fell",
+   "key": "ambrose",
+   "age": 60,
+   "female": false,
+   "h": 1.74,
+   "build": "spare",
+   "skin": "#c9a487",
+   "hair": "#bdb8ae",
+   "hairStyle": "thin",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.05,
+    "nose": 1.1,
+    "cheek": 1.0,
+    "width": 0.95,
+    "lines": 0.9
+   },
+   "dress": "A steward's long black gown, a fur collar worn bald, a chain with the march-lord's seal.",
+   "carries": "The march-lord's seal on its chain; a ledger.",
+   "marks": [
+    "ink on the right cuff"
+   ],
+   "text": "The steward of Whitlow Grange, about sixty, spare and upright, thin grey hair, a long fine-boned face and pale blue eyes that do the Downs' arithmetic of hunger. A steward's long black gown with a fur collar worn bald, the march-lord's seal on a chain at his breast. He believes he is the only thing between the Downs and starvation, which may be true.",
+   "manner": "Courteous, burdened, controlling.",
+   "voice": "Dry, cultivated.",
+   "from": "the lore: the steward of Whitlow Grange, about sixty, keeps the march-lord's seal, believes he is the only thing between the Downs and starvation"
+  },
+  {
+   "name": "Gideon Pask",
+   "key": "pask",
+   "age": 40,
+   "female": false,
+   "h": 1.82,
+   "build": "heavy",
+   "skin": "#b58460",
+   "hair": "#5a4030",
+   "hairStyle": "cropped",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.15,
+    "brow": 1.1,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.06,
+    "lines": 0.5
+   },
+   "dress": "A jack faced with boiled leather, a helmet beaten from a stove lid.",
+   "carries": "A bill; a bag of rye for wages.",
+   "marks": [
+    "a deliberate way of turning his whole body"
+   ],
+   "text": "The captain of Whitlow Grange's wintermen, about forty, heavy and deliberate, brown hair cropped under a helmet beaten from a stove lid, a square slow face and steady brown eyes. A jack faced with boiled leather, a bill, and a bag of rye at his belt, for he pays in rye. Loyal, unimaginative, fair to those inside the wall.",
+   "manner": "Deliberate, loyal, literal.",
+   "voice": "Slow and heavy.",
+   "from": "the lore: captain of Whitlow Grange's wintermen, about forty, loyal, unimaginative, fair to those inside the wall, hires a company for a week and pays in rye, heavy, deliberate, the jack faced with boiled leather, the helmet from a stove lid",
+   "stubble": true
+  },
+  {
+   "name": "Garrick Hollin",
+   "key": "garrick",
+   "age": 70,
+   "female": false,
+   "h": 1.7,
+   "build": "bent",
+   "skin": "#c4987a",
+   "hair": "#d6d2ca",
+   "hairStyle": "long",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.1,
+    "nose": 1.1,
+    "cheek": 1.05,
+    "width": 0.96,
+    "lines": 1.0
+   },
+   "dress": "A warden's faded green coat, a hood, a staff.",
+   "carries": "A warden's staff with a bronze ferrule.",
+   "marks": [
+    "eyes that go to the grange wall"
+   ],
+   "text": "The last warden of the Kings' Barrows, about seventy, bent, long white hair under a hood, a lined grieving face, pale eyes that keep going to the grange wall where the stones went. A faded green warden's coat and a staff with a bronze ferrule. He saw the robbers and could not stop them.",
+   "manner": "Mournful, precise about the barrows.",
+   "voice": "Quiet.",
+   "from": "the lore: the last warden of the Kings' Barrows, about seventy, saw the robbers and could not stop them, knows which grange wall the stones went into",
+   "beard": "#d6d2ca"
+  },
+  {
+   "name": "Bram Otley",
+   "key": "bram",
+   "age": 44,
+   "female": false,
+   "h": 1.84,
+   "build": "hard",
+   "skin": "#c9a487",
+   "hair": "#6b4a30",
+   "hairStyle": "cropped",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 0.94,
+    "lines": 0.55
+   },
+   "dress": "A winterman's jack, a grey hood, a serjeant's sash he never earned the pay for.",
+   "carries": "A bill; a tally of the Trace's mile.",
+   "marks": [
+    "long-jawed",
+    "clean-shaven with a knife every morning"
+   ],
+   "text": "The leader of the Unhired, about forty-four, long-jawed and hard, clean-shaven with a knife every morning, brown hair cropped. Blue-grey eyes, cold and level. A winterman's jack, a grey hood, a serjeant's sash he never earned the pay for, a bill. A serjeant in all but the paying, holding a mile of the Trace.",
+   "manner": "Disciplined, aggrieved, orderly.",
+   "voice": "A drill voice.",
+   "from": "the lore: leader of the Unhired, wintermen turned off at the thaw who kept their bills and took a mile of the Trace, a serjeant in all but the paying, long-jawed, clean-shaven with a knife every morning"
+  },
+  {
+   "name": "Cass Dunnock",
+   "key": "cass",
+   "age": 19,
+   "female": false,
+   "h": 1.75,
+   "build": "wiry",
+   "skin": "#c79a78",
+   "hair": "#8a5a34",
+   "hairStyle": "shaggy",
+   "eyes": "#5a6a4a",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.1,
+    "width": 0.95,
+    "lines": 0.0
+   },
+   "dress": "A winterman's jack too big for him, a scarf.",
+   "carries": "A bill.",
+   "marks": [
+    "a scowl"
+   ],
+   "text": "The youngest of the Unhired, about nineteen, wiry, with shaggy red-brown hair, a freckled, angry face and green-brown eyes. A winterman's jack too big for him and a bill. Quick and angry; he wants to take a hold rather than serve one.",
+   "manner": "Hot-tempered, impatient.",
+   "voice": "Quick and loud.",
+   "from": "the lore: the youngest of the Unhired, quick and angry, wants to take a hold rather than serve one"
+  },
+  {
+   "name": "Collector Ishar",
+   "key": "ishar",
+   "age": 57,
+   "female": false,
+   "h": 1.88,
+   "build": "tall, stooped",
+   "skin": "#8c5e40",
+   "hair": "#2a2220",
+   "hairStyle": "cropped",
+   "eyes": "#2e2a26",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.15,
+    "cheek": 1.1,
+    "width": 0.94,
+    "lines": 0.8
+   },
+   "dress": "A Collector of the Debt's register-robe, dusty saffron gone brown, a scholar's hood.",
+   "carries": "A register in a cedar case; tinder he does not light.",
+   "marks": [
+    "a scholar's cough"
+   ],
+   "text": "A tall, stooped register-priest of Sephar of about fifty-seven, dark-skinned, black hair cropped close, a long ascetic face with a hooked nose and black eyes. A Collector's register-robe of saffron gone brown with northern dust, a scholar's hood, a register in a cedar case. He has a scholar's cough, can light tinder with kindle, and has not since the Dowsing.",
+   "manner": "Courtly, sorrowful, exacting.",
+   "voice": "Soft, a southern cadence.",
+   "from": "the lore: leader of the Debt's Hands, Collectors of the Debt sent north in L.28 who did not go home, a register-priest with a scholar's cough, can kindle and has not since, tall, stooped"
+  },
+  {
+   "name": "Tamesh",
+   "key": "tamesh",
+   "age": 36,
+   "female": false,
+   "h": 1.74,
+   "build": "lean",
+   "skin": "#8c5e40",
+   "hair": "#1e1a18",
+   "hairStyle": "long",
+   "eyes": "#2e2a26",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.1,
+    "width": 0.95,
+    "lines": 0.3
+   },
+   "dress": "A Collector's robe girded for walking, a sun-hood.",
+   "carries": "A smoked glass in a padded case.",
+   "marks": [
+    "squint lines from looking at noon"
+   ],
+   "text": "Called the Glass-Bearer, about thirty-six, lean and dark, long black hair tied back, squint lines at the eyes from looking at noon. A Collector's robe girded for walking, a sun-hood, and a smoked glass in a padded case he never lets from his hand. He takes a sighting of noon on every clear day and will not say which temple's glass it is.",
+   "manner": "Reserved, devout, secretive.",
+   "voice": "Quiet.",
+   "from": "the lore: called the Glass-Bearer, second of the Debt's Hands, takes a sighting of noon every clear day, will not say which temple's glass, carries a smoked glass in a padded case",
+   "stubble": true
+  }
+ ]
+}

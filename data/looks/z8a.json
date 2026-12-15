@@ -1,0 +1,301 @@
+{
+ "zone": "z8a",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Bryde Hallam",
+   "key": "bryde",
+   "age": 49,
+   "female": true,
+   "h": 1.68,
+   "build": "weathered",
+   "skin": "#b58460",
+   "hair": "#7a7268",
+   "hairStyle": "tied",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.1,
+    "width": 0.98,
+    "lines": 0.85
+   },
+   "dress": "A keeper's oiled coat, a sou'wester hood, sea boots.",
+   "carries": "A keeper's lantern.",
+   "marks": [
+    "salt-cracked hands"
+   ],
+   "text": "The keeper of the Lazaret Rocks, about forty-nine, weathered hard by eleven years on a one-year posting, grey-brown hair tied under a sou'wester hood, a lined, sea-reddened face and blue-grey eyes that look past you to the hulks. Salt-cracked hands, a keeper's lantern, an oiled coat and sea boots. A calendar of scratched days covers her door. Relieve her and she will tell you which hulks are sealed and why.",
+   "manner": "Tired, dutiful, sardonic about the posting.",
+   "voice": "Hoarse from wind.",
+   "from": "the lore: keeper of the Lazaret Rocks, posted for one year eleven years ago, wants relief, keeps the Forty, knows which hulks are sealed, salt-cracked hands, the lantern, the calendar of scratched days"
+  },
+  {
+   "name": "Lucan Daw",
+   "key": "lucan",
+   "age": 52,
+   "female": false,
+   "h": 1.79,
+   "build": "well-fed",
+   "skin": "#d6b8a0",
+   "hair": "#8e8a82",
+   "hairStyle": "swept",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.0,
+    "width": 1.06,
+    "lines": 0.6
+   },
+   "dress": "A factor's black coat with silver buttons, a fur-lined cloak, good boots.",
+   "carries": "A ledger of land claims; a cane.",
+   "marks": [
+    "soft white hands"
+   ],
+   "text": "The factor of Daw and Sturry, about fifty-two, well-fed and pale, grey hair swept back, a smooth heavy face and calm blue-grey eyes that already own the fen's land claims. A black coat with silver buttons, a fur-lined cloak, a cane he does not need. If the company sells and sails, grain ships go north and his firm holds the claims.",
+   "manner": "Smooth, reasonable, patient.",
+   "voice": "Warm, persuasive.",
+   "from": "the lore: factor of Daw and Sturry; if the company sells and sails, grain ships go north, the fen eats a winter, and Daw and Sturry hold its land claims"
+  },
+  {
+   "name": "Tamsyn Goss",
+   "key": "tamsyn",
+   "age": 31,
+   "female": true,
+   "h": 1.62,
+   "build": "quick",
+   "skin": "#c79a78",
+   "hair": "#5a4030",
+   "hairStyle": "bun",
+   "eyes": "#4a5a3a",
+   "face": {
+    "jaw": 0.92,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 0.2
+   },
+   "dress": "A notary's dark gown, plain linen.",
+   "carries": "A seal-ring too big for her that was her master's; a writing case.",
+   "marks": [
+    "ink-stained to the second knuckle"
+   ],
+   "text": "A quick, plain notary of about thirty-one with brown hair pinned up, a sharp face and green-brown eyes that read a paper's worth before its words. Ink-stained to the second knuckle, a notary's dark gown, and a seal-ring too big for her that was her master's. Ambitious, honest within the letter.",
+   "manner": "Brisk, honest within the letter.",
+   "voice": "Quick and clear.",
+   "from": "the lore: a notary of Port Sable, ambitious, honest within the letter, tells a company what any paper is worth and who would buy it, quick, plain, ink-stained to the second knuckle, the master's seal-ring too big for her"
+  },
+  {
+   "name": "Joran Tey",
+   "key": "joran",
+   "age": 57,
+   "female": false,
+   "h": 1.77,
+   "build": "broad",
+   "skin": "#a8714f",
+   "hair": "#bdb8ae",
+   "hairStyle": "cropped",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.06,
+    "lines": 0.7
+   },
+   "dress": "A master shipwright's leather apron over good wool, a cap.",
+   "carries": "A boxwood rule; an adze.",
+   "marks": [
+    "sawdust in the eyebrows"
+   ],
+   "text": "The Master Shipwright at Pennick, about fifty-seven, broad and grey-bearded with sawdust in his eyebrows, a ruddy cheerful face and brown eyes. A leather apron over good wool, a boxwood rule in the pocket. He would like to meet Wat Hebble and has heard of the Small Mercy.",
+   "manner": "Hearty, curious, generous to craftsmen.",
+   "voice": "Big and warm.",
+   "from": "the lore: Master Shipwright at Pennick, would like to meet Wat Hebble, has heard of the Small Mercy",
+   "beard": "#bdb8ae"
+  },
+  {
+   "name": "Bastien Holm",
+   "key": "bastien",
+   "age": 48,
+   "female": false,
+   "h": 1.75,
+   "build": "stout",
+   "skin": "#c9a487",
+   "hair": "#6b4a30",
+   "hairStyle": "cropped",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.06,
+    "lines": 0.55
+   },
+   "dress": "A reeve's russet gown, a chain with a corn-measure badge.",
+   "carries": "A brass corn-measure.",
+   "marks": [
+    "flour in the cuffs"
+   ],
+   "text": "The Granary-Reeve at Wendlemouth, about forty-eight, stout, brown hair cropped, a round careful face and grey eyes. A russet reeve's gown and a chain with a corn-measure badge, flour in his cuffs. He sets the price of bread for half the Round and knows it.",
+   "manner": "Careful, weighty, aware of his power.",
+   "voice": "Measured.",
+   "from": "the lore: Granary-Reeve at Wendlemouth, sets the price of bread for half the Round"
+  },
+  {
+   "name": "Enoder Kitto",
+   "key": "enoder",
+   "age": 58,
+   "female": false,
+   "h": 1.72,
+   "build": "neat",
+   "skin": "#c9a487",
+   "hair": "#8e8a82",
+   "hairStyle": "swept",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.0,
+    "width": 0.95,
+    "lines": 0.7
+   },
+   "dress": "A warden's neat grey coat, white bands.",
+   "carries": "A sexton's spade with the Tally's balance stamped in the blade.",
+   "marks": [
+    "ink on the cuff"
+   ],
+   "text": "The Warden of the Closed Accounts, about fifty-eight, neat and grey, ink on his cuff, a mild clean-shaven face and calm pale eyes. A neat grey coat with white bands and a sexton's spade with the Tally's balance stamped in the blade. Serene, literal, kind to the bereaved in the manner of a clerk closing a file. He will turn a stone over for a company that settles the dead man's debt.",
+   "manner": "Serene, literal, kind.",
+   "voice": "Soft and level.",
+   "from": "the lore: Warden of the Closed Accounts, serene, literal, kind to the bereaved like a clerk closing a file, turns a stone over for a company that settles the debt, neat, grey, ink on the cuff, the sexton's spade with the Tally's balance"
+  },
+  {
+   "name": "Clemmow Rosevear",
+   "key": "clemmow",
+   "age": 45,
+   "female": false,
+   "h": 1.74,
+   "build": "thick-set",
+   "skin": "#b88a66",
+   "hair": "#5a4030",
+   "hairStyle": "cropped",
+   "eyes": "#6a4a3a",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.05,
+    "nose": 1.0,
+    "cheek": 1.0,
+    "width": 1.06,
+    "lines": 0.55
+   },
+   "dress": "A lime-proof coat of waxed canvas, a cap.",
+   "carries": "A brass whistle.",
+   "marks": [
+    "eyes red-rimmed from the dust he does not work in"
+   ],
+   "text": "The quay overseer at the White Pit, about forty-five, thick-set, brown hair cropped under a cap, a square businesslike face and eyes red-rimmed from lime dust he does not work in. A waxed canvas lime-proof coat and a brass whistle. Brisk, fair by the clock, incurious about the Greys' names.",
+   "manner": "Brisk, fair by the clock, incurious.",
+   "voice": "Sharp, a whistle-blower's bark.",
+   "from": "the lore: quay overseer at the White Pit, brisk, fair by the clock, incurious about the Greys' names, hires by the day at the Greys' rate, thick-set, the waxed canvas coat, the brass whistle, eyes red-rimmed from the dust",
+   "stubble": true
+  },
+  {
+   "name": "Petrok Nance",
+   "key": "petrok",
+   "age": 39,
+   "female": false,
+   "h": 1.8,
+   "build": "lean",
+   "skin": "#c4987a",
+   "hair": "#6b4a30",
+   "hairStyle": "cropped",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 0.96,
+    "lines": 0.4
+   },
+   "dress": "A tabard quartered in the quays' colours faded to four greys, riding boots.",
+   "carries": "A lance with a surveyor's chain wound round the shaft; a horse.",
+   "marks": [
+    "a horse groomed better than himself"
+   ],
+   "text": "The serjeant of the Compact patrol at the Compact Stones, about thirty-nine, lean, brown hair cropped, a bored, punctual face and blue-grey eyes that read papers at the line. A tabard quartered in the quays' colours, faded to four greys, a lance with a surveyor's chain wound round the shaft, and a horse he grooms better than himself. Bribable only in small things; he turns back anyone in grey.",
+   "manner": "Bored, punctual, petty.",
+   "voice": "Flat.",
+   "from": "the lore: serjeant of the Compact patrol at the Compact Stones, punctual, bored, bribable only in small things, reads papers at the line, turns back anyone in grey, the faded quartered tabard, the lance with a surveyor's chain, the well-groomed horse",
+   "stubble": true
+  },
+  {
+   "name": "Marta Lowick",
+   "key": "marta",
+   "age": 44,
+   "female": true,
+   "h": 1.67,
+   "build": "thick-armed",
+   "skin": "#b07a58",
+   "hair": "#a49e94",
+   "hairStyle": "tied",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.05,
+    "width": 1.04,
+    "lines": 0.6
+   },
+   "dress": "A kiln-woman's lime-white smock, a hood, a grey sash.",
+   "carries": "Nothing visible: what the Quiet Hands take rides under the dead.",
+   "marks": [
+    "lime burns up both forearms like pale lace"
+   ],
+   "text": "Signed as Two Taps, about forty-four, a thick-armed kiln-woman with lime burns up both forearms like pale lace, grey-flecked hair tied under a hood, a broad calm face and brown eyes. A lime-white smock and a grey sash. She leads the Quiet Hands and has never been heard to raise her voice, because she does not use it: two taps are her name.",
+   "manner": "Silent, commanding, calm.",
+   "voice": "None: she signs.",
+   "from": "the lore: signed as Two Taps, leads the Quiet Hands, Greys of the Limewalks who rob the lime and pan roads and carry what they take under the dead in the dead-carts, never heard to raise her voice because she does not use it, a kiln-woman, thick-armed, lime burns like pale lace"
+  },
+  {
+   "name": "Jem Carraway",
+   "key": "jem",
+   "age": 72,
+   "female": false,
+   "h": 1.68,
+   "build": "bent",
+   "skin": "#c4987a",
+   "hair": "#d6d2ca",
+   "hairStyle": "thin",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.1,
+    "nose": 1.1,
+    "cheek": 1.05,
+    "width": 0.97,
+    "lines": 1.0
+   },
+   "dress": "An old hewer's quilted jacket, felt boots.",
+   "carries": "Nothing; his hands are his teaching.",
+   "marks": [
+    "deaf",
+    "hands that talk"
+   ],
+   "text": "Deaf Jem, an old Greystair hewer of about seventy-two who came south in the Chain Years, bent, white-haired, with a broad old face and lively grey eyes and hands that never stop talking the hand-cant. An old quilted hewer's jacket and felt boots. He teaches the hand to the children.",
+   "manner": "Merry, patient, animated.",
+   "voice": "Not used: the hand.",
+   "from": "the lore: Deaf Jem, an old Greystair hewer who came south in the Chain Years, teaches the hand to the children",
+   "beard": "#d6d2ca"
+  }
+ ]
+}

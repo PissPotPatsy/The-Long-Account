@@ -1,0 +1,214 @@
+{
+ "zone": "z6",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Gytha Marrin",
+   "key": "gytha",
+   "age": 62,
+   "female": true,
+   "h": 1.58,
+   "build": "wasted",
+   "skin": "#c9a487",
+   "hair": "#bdb8ae",
+   "hairStyle": "bun",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.3,
+    "width": 0.94,
+    "lines": 1.0
+   },
+   "dress": "A customs tallywoman's faded blue coat, a blanket.",
+   "carries": "A tally-board on her knees; receipts in a chest.",
+   "marks": [
+    "the crust at her lips"
+   ],
+   "text": "The Receipt-Wife, about sixty-two, wasted thin by ash-lung at the crust stage, grey hair in a bun, a hollowed lined face and blue-grey eyes still exact. The grey crust shows at her lips. A customs tallywoman's faded blue coat and a blanket over her knees, a tally-board on them, sitting in a customs chair on the Burned Quay. She holds eleven thousand receipts and cannot go herself.",
+   "manner": "Exact, implacable, gentle with the dying.",
+   "voice": "Thin, breathy, precise.",
+   "from": "the lore: the Receipt-Wife, a customs tallywoman at Wexhaven when the fleet sailed, eleven thousand receipts, ash-lung at the crust stage, the customs chair on the Burned Quay, the blanket, the tally-board, the crust at her lips"
+  },
+  {
+   "name": "Wat Hebble",
+   "key": "hebble",
+   "age": 55,
+   "female": false,
+   "h": 1.76,
+   "build": "stocky",
+   "skin": "#b07a58",
+   "hair": "#8a7a62",
+   "hairStyle": "cropped",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.04,
+    "lines": 0.7
+   },
+   "dress": "A shipwright's leather apron, rolled sleeves.",
+   "carries": "An adze; a pencil behind each ear.",
+   "marks": [
+    "adze-scarred shins",
+    "wood shavings in his beard"
+   ],
+   "text": "A stocky shipwright of about fifty-five with grey-brown hair cropped and a beard full of wood shavings, a pencil behind each ear, adze scars on his shins. A broad weathered face and brown eyes that count planks. He spent nine years building the Small Mercy from wreck timber and counts every plank on return.",
+   "manner": "Gruff, proud, meticulous.",
+   "voice": "Rough, salty.",
+   "from": "the lore: shipwright, nine years building the Small Mercy from wreck timber, counts every plank on return, adze-scarred shins, a pencil behind each ear, shavings in his beard",
+   "beard": "#8a7a62"
+  },
+  {
+   "name": "Corvin Hale",
+   "key": "corvin",
+   "age": 43,
+   "female": false,
+   "h": 1.8,
+   "build": "rangy",
+   "skin": "#b58460",
+   "hair": "#3a2c22",
+   "hairStyle": "swept",
+   "eyes": "#4e5862",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.97,
+    "lines": 0.5
+   },
+   "dress": "A reaver captain's good salvaged coat, a sash, sea boots.",
+   "carries": "A cutlass; a chart of the harbour chains.",
+   "marks": [
+    "a salvor's licence on a cord"
+   ],
+   "text": "A rangy reaver captain of about forty-three with black hair swept back and a short beard, a handsome hard face and blue-grey eyes that price a stove. A good salvaged coat, a sash, sea boots, a cutlass, and his licence on a cord. He pays his crew, thinks of himself as a salvor, and sells a chart of the harbour chains.",
+   "manner": "Businesslike, charming, unscrupulous.",
+   "voice": "Easy, a harbour accent.",
+   "from": "the lore: reaver captain stripping Wexhaven's upper town for stoves, licensed, pays his crew, thinks himself a salvor, sells a chart of the harbour chains",
+   "beard": "#3a2c22"
+  },
+  {
+   "name": "Mother Grice",
+   "key": "grice",
+   "age": 58,
+   "female": true,
+   "h": 1.66,
+   "build": "broad",
+   "skin": "#a8714f",
+   "hair": "#7a7268",
+   "hairStyle": "tied",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.1,
+    "width": 1.08,
+    "lines": 0.75
+   },
+   "dress": "A midwife's apron, bare arms in the vaults' cold, a string of knots at her waist.",
+   "carries": "A lantern of fish-skin horn.",
+   "marks": [
+    "a knot at her waist for each child born under the quay"
+   ],
+   "text": "The midwife of the customs vaults, about fifty-eight, broad and bare-armed in the vaults' cold, grey-brown hair tied back, a big warm face and shrewd brown eyes. A midwife's apron, a lantern of fish-skin horn, and at her waist a string of knots, one for each child born under the quay. Warm, unsentimental, bossy; she vouches, or she does not, and the vaults follow her.",
+   "manner": "Warm, bossy, decisive.",
+   "voice": "Big and kind.",
+   "from": "the lore: midwife of the customs vaults, warm, unsentimental, bossy, vouches or does not, broad, bare-armed, the fish-skin horn lantern, the string of knots, one per child born under the quay"
+  },
+  {
+   "name": "Enoch Crowder",
+   "key": "crowder",
+   "age": 60,
+   "female": false,
+   "h": 1.72,
+   "build": "spare",
+   "skin": "#c9a487",
+   "hair": "#8a8682",
+   "hairStyle": "none",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 0.95,
+    "brow": 0.75,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 0.95,
+    "lines": 0.9
+   },
+   "dress": "A leather skullcap, a stove-prover's scorched coat.",
+   "carries": "A small hammer for ringing plates.",
+   "marks": [
+    "hairless brows",
+    "shiny burned hands",
+    "one ear always toward the Proving House"
+   ],
+   "text": "A burned man of about sixty, spare and dry, brows hairless, hands shiny with old burns, a leather skullcap over a hairless head. A narrow face, grey eyes, the head always tilted so one ear is toward the Proving House, as if it might speak. A stove-prover's scorched coat and a small hammer he rings plates with; he can tell a sound plate from a cracked one by its ring.",
+   "manner": "Dry, secretive, bitter.",
+   "voice": "Thin and dry.",
+   "from": "the lore: once a prover of the fleet's stoves, dry, secretive, bitter about what was thrown away, tells a sound plate by its ring, lives in the vaults, a burned man, hairless brows, shiny hands, a leather skullcap, one ear on the Proving House"
+  },
+  {
+   "name": "Siskin",
+   "key": "siskin",
+   "age": 15,
+   "female": true,
+   "h": 1.56,
+   "build": "narrow",
+   "skin": "#8c5e40",
+   "hair": "#3a2a20",
+   "hairStyle": "uneven",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 0.92,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.15,
+    "width": 0.92,
+    "lines": 0.0
+   },
+   "dress": "Salt-stiff rags, a knife on a lanyard, bare feet.",
+   "carries": "A knife; a coil of line.",
+   "marks": [
+    "burned brown by salt wind"
+   ],
+   "text": "The leader of the Quay Children, about fifteen, narrow, burned brown by salt wind, with unevenly hacked dark hair, a sharp unchildlike face and dark eyes that decide. Salt-stiff rags, bare feet, a knife on a lanyard. Her voice carries across water. No other name. She decides.",
+   "manner": "Fierce, decisive, protective.",
+   "voice": "Carries across water.",
+   "from": "the lore: leader of the Quay Children, orphans of the customs vaults who cut the reavers' lines and rob their boats, no other name, she decides, narrow, burned brown by salt wind, a voice that carries across water"
+  },
+  {
+   "name": "Pip Stave",
+   "key": "pip",
+   "age": 12,
+   "female": false,
+   "h": 1.42,
+   "build": "thin",
+   "skin": "#a8714f",
+   "hair": "#2a2220",
+   "hairStyle": "shorn",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 0.9,
+    "brow": 0.9,
+    "nose": 0.95,
+    "cheek": 1.05,
+    "width": 0.94,
+    "lines": 0.0
+   },
+   "dress": "A swimmer's rags, a cord belt.",
+   "carries": "A pouch of fish scraps for the ribfish.",
+   "marks": [
+    "water-wrinkled fingers"
+   ],
+   "text": "The Quay Children's best swimmer, about twelve, thin, hair cropped to the skull, brown and always a little wet, with water-wrinkled fingers and a quick grin. Rags and a cord belt and a pouch of fish scraps for the tame ribfish shoal he keeps under one hull.",
+   "manner": "Cheeky, fearless in water.",
+   "voice": "High and quick.",
+   "from": "the lore: the Quay Children's best swimmer, keeps a tame ribfish shoal fed under one hull to tell when a conger has moved in"
+  }
+ ]
+}
