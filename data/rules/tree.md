@@ -4,13 +4,13 @@
 
 ## Chains
 
-A chain (O46, new): a joint act on the field. The one who has Call the mark spends the action and strikes a foe; while the chain holds, each of the company who has a chain skill and a reaction left strikes the same foe in turn: Close in behind if within 1.6 m of the one who started it with the foe in reach, Loose on the turn from anywhere with a thrown stone or ranged weapon in range. A link that misses breaks the chain. With Each blow on the last, every link after a hit strikes with advantage and a hit of its own does 1d6 more.
+Chains, made over by O49 (the owner, 22:01: as that game does it, and not overplayed). There is no free strike. The three share one turn when they stand next to each other in the initiative order, and act in it in any order. One of them opens a foe: knocks it down (Hook), throws it back (a heavy swung blow), holds it (the close hold), blinds it (lime), drags its shield down (the Hang), counts it (Help) or calls the mark on it. Until the opener acts again, the others may follow up, once a turn each: Close in behind gives a blow in reach 1d4 more, Loose on the turn gives a ranged or thrown blow 1d4 more, and Each blow on the last gives the follow-up advantage. Call the mark is a bonus action once a fight. All new.
 
 ## The drilled (Rafe, Merrick)
 
 | Level | Given | Chosen from |
 |---|---|---|
-| 1 | **Fighting style** (Fighter, Fighting Style); **Getting your breath** (Fighter, Second Wind) | The drill of the shield · Kept close in his mail · One hand on the hilt · The long haft |
+| 1 | **Fighting style** (Fighter, Fighting Style); **Getting your breath** (Fighter, Second Wind) | The drill of the shield · Kept close in his mail · One hand on the hilt · The long haft · A steady draw · Both hands busy |
 | 2 | **The second effort** (Fighter, Action Surge) | The Watch's step (new) · Eyes in the dark (new) · Call the mark (new) · Close in behind (new) |
 | 3 | **The practised blow** (Fighter, Martial Archetype: Champion, Improved Critical) | A stone in the hand (new) · Close in behind (new) · Loose on the turn (new) · Holding fast (new) |
 | 4 |   | Heavier in the arm · Harder to kill · Quicker on the feet · The close hold · each one's own gain |
@@ -19,7 +19,7 @@ A chain (O46, new): a joint act on the field. The one who has Call the mark spen
 | 7 | **Strong all through** (Champion, Remarkable Athlete) | Holding fast (new) · The last word (new) · A stone in the hand (new) |
 | 8 |   | Heavier in the arm · Harder to kill · Quicker on the feet · The close hold |
 | 9 | **Not to be put down** (Fighter, Indomitable) | The Watch's step (new) · Eyes in the dark (new) · Each blow on the last (new) |
-| 10 | **A second style** (Champion, Additional Fighting Style) | Kept close in his mail · One hand on the hilt · The long haft · The drill of the shield |
+| 10 | **A second style** (Champion, Additional Fighting Style) | Kept close in his mail · One hand on the hilt · The long haft · The drill of the shield · A steady draw · Both hands busy |
 | 11 | **Three blows** (Fighter, Extra Attack (2)) | Old scars (new) · The last word (new) · Holding fast (new) |
 | 12 |   | Heavier in the arm · Harder to kill · Quicker on the feet · The close hold |
 | 13 | **Not to be put down, twice** (Fighter, Indomitable (two uses)) | A stone in the hand (new) · The Watch's step (new) · Eyes in the dark (new) |
@@ -76,7 +76,7 @@ A chain (O46, new): a joint act on the field. The one who has Call the mark spen
 - **Holding fast.** +1 Armour Class while he stands where he stood at the start of his turn.
 - **Old scars.** Hit points +1 a level, back to level 1.
 - **The last word.** Once a fight, when a foe is brought down within 1.5 m of him, he gets his breath back: hit points equal to his level.
-- **Call the mark.** Starts a chain: his blow, and every link who has the skill strikes the same foe with a reaction while the chain holds. A link that misses breaks it.
-- **Close in behind.** Joins a chain as a link when he stands within 1.6 m of the one who started it, the foe in his reach.
-- **Loose on the turn.** Joins a chain from afar with a thrown stone (or any ranged weapon), wherever he stands, if the foe is in range.
-- **Each blow on the last.** In a chain, each link after a hit strikes with advantage, the foe turned by the blow before; and a link of his that hits does 1d6 more.
+- **Call the mark.** A bonus action, once a fight: he names a foe he can see within 18 m, and it lies open to the company's follow-ups until his next turn (O49).
+- **Close in behind.** A follow-up: the first blow in reach he lands each turn on a foe a companion has opened (knocked down, thrown back, held, blinded, its shield dragged down, counted or marked) does 1d4 more (O49).
+- **Loose on the turn.** A follow-up from afar: the first ranged or thrown blow he makes each turn at a foe a companion has opened does 1d4 more (O49).
+- **Each blow on the last.** His follow-up, once a turn, on a foe a companion has opened is made with advantage, the foe still turned to the one who opened it (O49).
