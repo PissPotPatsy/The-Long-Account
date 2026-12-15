@@ -9,11 +9,11 @@
 // (1d4, 20/60 ft); the three's own turns put on SRD footings (Guard as the Protection style, Count as Help, Hook as
 // Shove, Set as a Readied attack); opportunity attacks made for the player without asking; and the enemies' minds.
 export const M_PER_FT = 0.3, REACH = 1.5, HIGH = 2.0;
-const mod = (s) => Math.floor(((s || 10) - 10) / 2);
+const mod = (s) => Math.floor(((s || 10) - 10) / 2), low = (t) => t.name.replace(/^The /, 'the ');      // a name inside a sentence
 const fmtDice = (d) => `${d[0]}d${d[1]}${d[2] ? (d[2] > 0 ? '+' + d[2] : d[2]) : ''}`;
 export class Tactics {
   constructor(data, rng) {
-    this.rng = rng || Math.random; this.field = data.field; this.events = []; this.round = 0; this.over = null; this.turnIx = -1;
+    this.rng = rng || Math.random; this.field = data.field; this.extra = data.extra || {}; this.events = []; this.round = 0; this.over = null; this.turnIx = -1;
     this.units = data.units.map((u) => ({ reactionUsed: false, prone: false, dodging: false, conditions: [], uses: {}, ...u, max: u.max || u.hp }));
     for (const u of this.units) { const r = this.d(20), m = mod(u.dexScore || u.dex); u.init = r + m + (u.initPlus || 0); u.initRoll = r; this.emit({ t: 'roll', kind: 'initiative', from: u.id, text: `${u.name}: initiative d20 ${r} ${m >= 0 ? '+' : '−'} ${Math.abs(m)} (Dexterity) = ${u.init}` }); }
     this.order = this.units.slice().sort((a, b) => b.init - a.init || (b.dexScore || b.dex) - (a.dexScore || a.dex)).map((u) => u.id);
@@ -62,7 +62,7 @@ export class Tactics {
       if (u.beast && this.crossesWard(u.x, u.z, nx, nz)) { this.emit({ t: 'say', id: u.id, text: `${u.name} comes to the salt line and will not cross it.` }); break; }
       if (u.frightOf) { const f = this.unit(u.frightOf); if (f && Math.hypot(f.x - nx, f.z - nz) < Math.hypot(f.x - u.x, f.z - u.z) - 0.01) break; }      // frightened: it will not come nearer
       const before = this.foes(u).filter((f) => !f.reactionUsed && this.dist(f, u) <= this.reachOf(f) + 0.05);
-      const ox = u.x, oz = u.z; u.x = nx; u.z = nz; u.moveLeft -= s - went; went = s;
+      const ox = u.x, oz = u.z; u.x = nx; u.z = nz; u.moveLeft -= s - went; went = s; u.fx = dx; u.fz = dz;
       if (!u.disengaged) for (const f of before) if (this.dist(f, u) > this.reachOf(f) + 0.05 && !f.reactionUsed && !f.down && !f.prone) {      // left its reach
         f.reactionUsed = true; this.emit({ t: 'say', id: f.id, text: `${u.name} leaves ${f.name}'s reach: an opportunity attack (its reaction).` });
         this.attack(f, u, this.mainAttack(f), { reaction: true, fromAt: [ox, oz] }); if (u.down || this.over) return true; }
@@ -91,6 +91,9 @@ export class Tactics {
     if (a.reckless && !ranged) adv.push('the heavy blow (Reckless Attack)');
     if (t.reckless) adv.push(`${t.name} struck recklessly`);
     if (o.extraAdv) adv.push(o.extraAdv);
+    if (a.limeEyes && !o.reaction) dis.push(`lime in ${a.name}'s eyes too`);
+    if (t.blinded) adv.push(`${t.name} is blinded`); if (a.blinded) dis.push(`${a.name} is blinded`);
+    if (t.blind && !ranged && this.onBlindSide(a, t)) adv.push(`on ${t.name}'s blind side`);
     if (a.frightOf) dis.push(`${a.name} is frightened (the hush)`);
     // Rafe's Guard (the Protection style, his drill of the shield): a foe striking someone within 1.5 m of him has disadvantage
     if (!o.reaction) { const g = this.units.find((g) => g.side === t.side && g !== t && !g.down && g.guard && !g.reactionUsed && this.dist(g, t) <= REACH + 0.05);
@@ -104,9 +107,9 @@ export class Tactics {
     const sw = this.sway(a, t, atk, o), r1 = this.d(20), r2 = sw.mode === 'plain' ? null : this.d(20), r = sw.mode === 'adv' ? Math.max(r1, r2) : sw.mode === 'dis' ? Math.min(r1, r2) : r1;
     const cover = ranged ? this.coverOf(a, t) : 0, ac = t.ac + cover; let bonus = atk.atk, steadyRoll = 0; if (a.steady && !o.reaction) { steadyRoll = this.d(4); a.steady = false; } const total = r + bonus + steadyRoll;
     const critOn = a.critOn || 20, crit = r >= critOn, hit = r !== 1 && (crit || total >= ac);
-    if (t.helpedBy && t.helpedBy.side === a.side) t.helpedBy = null;
+    if (t.helpedBy && t.helpedBy.side === a.side) t.helpedBy = null; if (a.limeEyes && !o.reaction) a.limeEyes = false; if (a.side === 'enemy') { const L = this.dist(a, t) || 1; a.fx = (t.x - a.x) / L; a.fz = (t.z - a.z) / L; }
     let dmg = 0, dice = [], plus = 0;
-    if (hit) { const n = atk.dmg[0] * (crit ? 2 : 1); for (let i = 0; i < n; i++) dice.push(this.d(atk.dmg[1])); plus = atk.dmg[2] || 0;
+    if (hit) { const n = atk.dmg[0] * (crit ? 2 : 1); for (let i = 0; i < n; i++) dice.push(this.d(atk.dmg[1])); if (o.extraDice) for (let i = 0; i < o.extraDice[0] * (crit ? 2 : 1); i++) dice.push(this.d(o.extraDice[1])); plus = atk.dmg[2] || 0;
       if (a.rage && a.rage.on && !ranged && atk.str !== false) { plus += 2; a.rage.hit = true; }
       dmg = Math.max(0, dice.reduce((s, x) => s + x, 0) + plus);
       if (t.rage && t.rage.on && /slash|pierc|bludg/.test(atk.type || 'bludgeoning')) { dmg = Math.floor(dmg / 2); t.rage.hit = true; }
@@ -128,8 +131,19 @@ export class Tactics {
     if (t.breaksAt && t.side === 'enemy' && !t.down && t.hp <= t.max / 2 && this.packBreaks) this.breakPack(t);
     if (t.side === 'enemy' && t.down && this.packBreaks) this.breakPack(t);
   }
-  breakPack(t) { const rest = this.units.filter((u) => u.side === 'enemy' && u.pack === t.pack && !u.down); if (!rest.length) return; this.emit({ t: 'say', id: t.id, text: 'The pack breaks off.' }); for (const u of rest) this.flee(u, null); }
-  flee(t, text) { t.down = true; t.fled = true; this.emit({ t: 'flee', id: t.id, text: text || `${t.name} runs.` }); }
+  breakPack(t) { const rest = this.units.filter((u) => u.side === 'enemy' && u.pack === t.pack && !u.down); if (!rest.length) return; if (rest.length > 1 || !rest[0].fleeText) this.emit({ t: 'say', id: t.id, text: 'The pack breaks off.' }); for (const u of rest) this.flee(u, null); }
+  flee(t, text) { t.down = true; t.fled = true; this.emit({ t: 'flee', id: t.id, text: text || t.fleeText || `${t.name} runs.` }); }
+  // a way to stand within reach of t: straight, or round whoever is in the line by one turn (new). Behind t, away from its fellows, if asked.
+  clearLine(u, ax, az, bx, bz) { const L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.ceil(L / 0.5)); for (let i = 1; i <= n; i++) { const x = ax + (bx - ax) * i / n, z = az + (bz - az) * i / n; if (!this.field.canStand(x, z) || this.units.some((v) => v !== u && !v.down && Math.hypot(v.x - x, v.z - z) < 0.7)) return false; } return true; }
+  wayTo(u, t, behind) { const r = Math.max(0.6, this.reachOf(u) - 0.2), mates = this.units.filter((v) => v.side === t.side && v !== t && !v.down), cx = mates.length ? mates.reduce((s, v) => s + v.x, 0) / mates.length : u.x, cz = mates.length ? mates.reduce((s, v) => s + v.z, 0) / mates.length : u.z; let best = null;
+    for (let k = 0; k < 16; k++) { const a = k / 16 * Math.PI * 2, px = t.x + Math.cos(a) * r, pz = t.z + Math.sin(a) * r, back = behind ? ((px - t.x) * (t.x - cx) + (pz - t.z) * (t.z - cz)) : 0, pen = back < 0 ? 3 : 0;
+      const legs = [[[px, pz]]]; const mx = (u.x + px) / 2, mz = (u.z + pz) / 2, L = Math.hypot(px - u.x, pz - u.z) || 1, nx = -(pz - u.z) / L, nz = (px - u.x) / L; for (const o of [2, -2, 3.5, -3.5]) legs.push([[mx + nx * o, mz + nz * o], [px, pz]]);
+      for (const w of legs) { let ax = u.x, az = u.z, len = 0, ok = true; for (const [x, z] of w) { if (!this.clearLine(u, ax, az, x, z)) { ok = false; break; } len += Math.hypot(x - ax, z - az); ax = x; az = z; } if (!ok || len > u.moveLeft + 0.01) continue; const sc = len + pen; if (!best || sc < best.sc) best = { sc, w }; } }
+    return best ? best.w : null; }
+  // which way a creature faces: the way it last moved or struck, else toward the nearest of the other side
+  facing(t) { if (t.fx != null) return [t.fx, t.fz]; const n = this.nearest(t); if (!n) return [1, 0]; const L = this.dist(t, n) || 1; return [(n.x - t.x) / L, (n.z - t.z) / L]; }
+  // a blind side (the slabfleece's old ram, one horn grown over its right eye; which eye is new): the side to its right or left as it faces (x east, z south)
+  onBlindSide(a, t) { const [fx, fz] = this.facing(t), rx = -fz, rz = fx, k = ((a.x - t.x) * rx + (a.z - t.z) * rz) / (this.dist(a, t) || 1); return t.blind === 'right' ? k > 0.3 : k < -0.3; }
   // the action
   act(id, kind, targetId, extra = {}) {
     const u = this.unit(id); if (!u || u !== this.current() || this.over) return false; const t = targetId ? this.unit(targetId) : null;
@@ -154,6 +168,17 @@ export class Tactics {
     if (kind === 'second-wind') { if (u.bonusUsed || !u.secondWind || u.uses.secondWind) return false; u.bonusUsed = true; u.uses.secondWind = 1; const r = this.d(10), g = r + u.level; u.hp = Math.min(u.max, u.hp + g); this.emit({ t: 'roll', kind: 'heal', from: id, text: `${u.name} gets his breath (Second Wind, a bonus action): d10 ${r} + ${u.level} = ${g} hit points back.` }); return true; }
     if (kind === 'rage') { if (u.bonusUsed || !u.rage || u.rage.on || (u.rage.left || 0) <= 0) return false; u.bonusUsed = true; u.rage.on = true; u.rage.left--; u.rage.rounds = 0; u.rage.hit = true; this.emit({ t: 'say', id, text: `${u.name} puts her back into it (Rage, a bonus action): +2 to her blows, and cuts, stabs and blows do her half harm.` }); return true; }
     if (kind === 'surge') { if (!u.surge || u.uses.surge || !u.actionUsed) return false; u.uses.surge = 1; u.actionUsed = false; u.attacksLeft = 0; this.emit({ t: 'say', id, text: `${u.name}: the second effort (Action Surge). One more action this turn.` }); return true; }
+    // what the bestiary says drives a kind off (its counter), as actions on the field. New: the reach of each, and what
+    // each does in the open rules' terms (the lime as the Blinded condition; the light as being held off, its turns lost)
+    if (kind === 'lime') { if (!t || !(t.fears || []).includes('lime') || !this.field.lime || this.field.lime() <= 0 || this.dist(u, t) > 4.55) return false; u.actionUsed = true; this.field.useLime(); u.limeEyes = true;
+      this.emit({ t: 'lime', id, to: t.id, left: this.field.lime(), text: `${u.name} splits a sack of lime across ${low(t)}. The lime takes ${u.name} in the eyes too: the next blow is at disadvantage.` });
+      if (t.limeHolds) { t.limed = true; t.blinded = 3; /* counted down at the start of each of its turns: blind through two of them */ this.emit({ t: 'say', id: t.id, text: `Lime in its face. It reels back, coughing and blind (Blinded, two of its turns), and gathers itself to come again.` }); }
+      else this.flee(t, 'Blinded, it backs off coughing, rubbing its muzzle on the paving, and goes home.');
+      this.check(); return true; }
+    if (kind === 'light') { if (!t || !u.lamp || this.extra.lampGone || !(t.fears || []).includes('light') || this.dist(u, t) > 6.05) return false; u.actionUsed = true; t.heldOff = 2;
+      this.emit({ t: 'say', id, text: `${u.name} holds the lamp toward ${low(t)}. It cries out and gives ground: it will not come at a flame (two of its turns).` }); return true; }
+    if (kind === 'oil') { if (!t || !u.lamp || !this.extra.oil || this.extra.lampGone || !t.limed || this.dist(u, t) > 3.05) return false; u.actionUsed = true; this.extra.lampGone = true;
+      this.emit({ t: 'lamp_gone', id, text: `${u.name} breaks the lamp over it and strikes fire.` }); this.flee(t, 'It cries out, burning, and goes up into the roof.'); this.check(); return true; }
     return false;
   }
   // the chill (the lore): a working is paid in hit dice; with none left, a level of exhaustion
@@ -192,6 +217,16 @@ export class Tactics {
   // the enemies' turns: a mind for each kind of fighter (new). A thing that strikes from afar keeps its distance and
   // looks for higher ground; one that bites or cuts closes on the nearest, or the weakest it can reach this turn.
   ai(u) {
+    if (u.heldOff > 0) { u.heldOff--; const l = this.foes(u).find((f) => f.lamp) || this.nearest(u); if (l) { const L = this.dist(u, l) || 1; this.move(u.id, u.x + (u.x - l.x) / L * u.speed * 0.5, u.z + (u.z - l.z) / L * u.speed * 0.5); } this.emit({ t: 'say', id: u.id, text: 'It will not come at the lamp. It sidles away, out of the light.' }); return; }
+    if (u.blinded > 0) u.blinded--;      // the lime: its blows are at disadvantage, blows at it with advantage, while it lasts
+    // the charge (SRD 5.1 Giant goat: moving at least 20 feet straight at a target and hitting with the ram, 2d4 more, and a DC 13
+    // Strength saving throw or knocked prone). The bestiary: a ram charges a walker from above and behind. With a wall or a drop at the
+    // company's side it cannot come at their backs and meets the nearest, seen; with neither it takes the farthest from behind, with advantage (new).
+    if (u.charge && !u.charged) { u.charged = true; const fs = this.foes(u).sort((a, b) => this.dist(u, a) - this.dist(u, b)), walled = !!this.extra.walled, tgt = walled ? fs[0] : fs[fs.length - 1];
+      if (tgt) { const x0 = u.x, z0 = u.z; u.moveLeft += u.speed; const way = this.wayTo(u, tgt, !walled); if (way) for (const [x, z] of way) { this.move(u.id, x, z); if (u.down || this.over) return; }      // it runs (a Dash) at the one it chose, round the others if it must
+        const ran = Math.hypot(u.x - x0, u.z - z0); this.emit({ t: 'say', id: u.id, text: walled ? 'It comes at the nearest, head down: the wall at their side leaves it no other way.' : `It comes round, head down, at ${tgt.name} from behind.` });
+        if (u.down || this.over) return; if (this.dist(u, tgt) > this.reachOf(u) + 0.05) { /* the way was not straight: it closes as any beast does, with what run it has left */ } else { const full = ran >= 6 || !!u.runUp, hit = this.attack(u, tgt, { ...this.mainAttack(u), name: full ? 'The charge' : this.mainAttack(u).name }, { extraDice: full ? [2, 4, 0] : null, extraAdv: walled ? null : 'from behind, unseen' });
+          if (full && hit && !tgt.down && !tgt.dying) { const r = this.d(20), m = mod(tgt.strScore), sv = r + m; if (tgt.footing) this.emit({ t: 'say', id: tgt.id, text: `${tgt.name}'s footing holds: the ground keeps her.` }); else { if (sv < 13) tgt.prone = true; this.emit({ t: 'roll', kind: 'save', from: tgt.id, text: `${tgt.name}: Strength saving throw d20 ${r} ${m >= 0 ? '+' : '−'} ${Math.abs(m)} = ${sv} against 13: ${sv < 13 ? 'knocked flat, prone' : 'keeps the feet'}.` }); } } return; } } }
     if (u.givingGround) { u.givingGround = false; const t = this.nearest(u); if (t) { const L = this.dist(u, t) || 1; this.move(u.id, u.x + (u.x - t.x) / L * u.speed * 0.5, u.z + (u.z - t.z) / L * u.speed * 0.5); } this.emit({ t: 'say', id: u.id, text: 'It backs off a length and turns to face them again.' }); return; }
     const atk = this.mainAttack(u), ranged = atk && atk.kind !== 'melee';
     if (ranged) { let t = this.nearest(u); if (!t) return;
