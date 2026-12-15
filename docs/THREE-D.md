@@ -33,11 +33,16 @@ of black empty space, I dont like that. the space has to be filled in with somet
 - The ground cover in every country; the land past the edges; the haze for a background.
 - The Greymaw and the yellow dog in 3D (`game/js/beast.js`): a four-footed skeleton of twenty-one bones (hips, back, chest, neck, head, jaw, a three-bone tail, three bones and a paw to each leg), a deep chest and a tucked belly, the long muzzle and the jaw that opens on the bite, one ear up and one torn and folded, the collar grown into the neck, a matted coat painted here; walk, trot, stalk with the head low, the lunge and bite, hurt, and the fall onto its side. The yellow dog's near forefoot is white.
 
+## Done (sitting 97)
+
+- **The three refined:** the head is now sculpted (`makeHead` in `body.js`): a skull with a jaw that squares before it narrows to the chin, a brow ridge, eye sockets, the bridge and tip of the nose, cheekbones, lips; warmer at the cheeks, nose and lips, darker in the sockets, and the short beard's shadow on Rafe and Merrick; eyes with an iris, a pupil and both lids; brows; ears with their rims; hair as a second skin over the skull with its own line (cropped, thinning, tied back with a knot). The trunk now has the breadth of the shoulders and their slope to a fuller neck; the shards at the shoulders are gone. On a two-handed weapon the left hand takes the haft only when ready or striking.
+- **The folk in 3D:** every drawn folk figure whose look the game holds (the Watchhouse's and the Bell Road's people, the Gutter Kin, Old Edrin with his white beard and bib, his runner with her staff, Ossa Denn's apron, Sere's stick, Brik's frame, Sella Morn's rod, Luke Hesketh's spear, Oren Vale's mail, the queue's pails and jars, W11's boy small and barefoot with the table knife, Lew Ashby with his axe) is a body built from its own colours and marks. Off-screen figures are no longer drawn, and each head is three draws, so a crowd stays light.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
    wounds the story gives them (Merrick's arm, Rafe's ribs and cheek, Edda's calf) shown, and the fall and the death made whole.
-2. The people: one body with many looks (age, build, clothes, hair) for the folk; then each named person from their entry.
+2. The people: done for every drawn look; still to come, faces and clothes told apart person by person from their entries.
 3. The beasts, one at a time, each from the bestiary alone (the Greymaw done): the goblin, the ork, the troll, the ogre, the
    gallery-crawler, the boar, the slabfleece, the clapperhang, the fluecowl, the sinkbreath and the gravenback. Each gets its own
    skeleton (four legs, six, or a long low body) and its own moves.
