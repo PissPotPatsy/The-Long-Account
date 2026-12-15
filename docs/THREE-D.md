@@ -159,6 +159,15 @@ in turn, 5 cm proud of both faces; on a ruin's top floor only to half its height
 and low along it, thinning at the ends, deepest on the north-west face, none against a house that stands astride its road. The quoins
 and plinth go down with the walls when the camera cuts them. New by rule: every size and colour.
 
+### Buildings, second part: masonry everywhere, roofs and doors (sitting 104)
+
+`dress()` puts quoins at a walled rectangle's corners and ash along its faces (broken at its doors), for any builder: the Bell Road's
+towers and their chapels, the upland lands' houses, the fen's drovers' hall and turf hut. Quoins are plain dressed blocks, each its own
+tone, paler than the coursed wall, so the corner reads as cut stone. `roofPanel()` gives a roof slope a sag deepest at its middle and two
+to four mended patches; every whole roof gets a ridge and eaves boards (turf and heather roofs a ridge of their own stuff). The zone
+houses' outer doors have a lintel stone, jambs laid long and short and a threshold slab. Each builder draws its masonry from its own
+dice, so no prop, person or spot moved. New by rule: every size and colour.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
