@@ -786,6 +786,7 @@ function build(zoneData) {
   // Lew Ashby (his sheet: "in the game, at the Outside Fire's edge"), three paces from the fire, the coughers' rule
   { const of = state.places.find((p) => p.id === 'z3-10'); if (of) { let fx = of.x, fz = of.z, bd = 1e9; for (const [x, z] of litFires) { const d = Math.hypot(x - of.x, z - of.z); if (d < bd) { bd = d; fx = x; fz = z; } } lew = new Fig('lew', fx + 2.4, fz + 0.6, -1); lew.speed = 0; lew.update(0); state.lewAt = [fx + 2.4, fz + 0.6]; } }
   buildDen();
+  if (R.zone === 'z3') fenWords();      // the Watch's words on the fen's north edge (sitting 107)
   const start = R.places.find((p) => p.id === hash) || R.places[0];
   const sx = start.at[0], sz = start.at[1] + 3;
   party.push(new Fig('rafe', sx, sz), new Fig('merrick', sx - 1.3, sz + 0.2), new Fig('edda', sx - 2.6, sz));
@@ -2082,7 +2083,9 @@ function buildHouse(b, zoneData) {
   // the Watchhouse's words and hall (sitting 105; the words are the atlas's, where each is laid on its face is new)
   if (b.plan === 'watchhouse') { const d = b.doors.find((x) => x.outer && x.kind === 'door'), w0 = d && b.walls.find((q) => q.outer && Math.abs(q.a[0] - d.at[0]) < 0.05 && Math.abs(q.b[0] - d.at[0]) < 0.05);
     if (d && w0) { const th = w0.thick, dh = d.h || b.door_h, fx = d.at[0] - (th + 0.08) / 2 - 0.006;
-      decal(b.layers[0], carvedTex(['THE CROWN DID NOT'], 512, 64, 40), d.w + 0.3, 0.19, fx, dh + 0.13, d.at[1], -Math.PI / 2);      // cut under the lintel in S.3
+      { const pnl = box(b.layers[0], th + 0.14, 0.5, d.w + 0.5, mat(stoneCv, 1, 1, 0xa8a39a), d.at[0], dh + 0.56, d.at[1]); b.cut[0].push({ o: pnl, h: 0.5, y1: dh + 0.31, near: false, high: true });      /* the Crown's panel over the lintel (new: a panel of its own) */
+        decal(b.layers[0], carvedTex(["WAYFARER'S WATCHHOUSE", 'CROWN OF ORLEN', 'KEEP THE DOOR. KEEP THE ROAD.'], 512, 192, 34), d.w + 0.4, 0.42, d.at[0] - (th + 0.14) / 2 - 0.006, dh + 0.56, d.at[1], -Math.PI / 2); }
+      decal(b.layers[0], carvedTex(['THE CROWN DID NOT.'], 512, 64, 40, 'rgba(14,12,10,0.95)', 'rgba(250,246,236,0.55)'), d.w + 0.3, 0.19, fx, dh + 0.13, d.at[1], -Math.PI / 2);      // scratched underneath, later and deeper (S.3)
       decal(b.layers[0], carvedTex(['1.35.', 'DO NOT WIDEN.'], 256, 160, 46), th * 0.55, 0.3, d.at[0] + th * 0.22, 1.35, d.at[1] - d.w / 2 + 0.006, 0);      // the inside jamb
       const wx = d.at[0] - 0.47, z0 = d.at[1] + d.w / 2 + 0.42, bd = box(b.layers[0], 0.04, 0.24, 0.62, mat(tile('wood', 64), 1, 1, 0x4a3c30), wx - 0.03, 2.08, z0 + 0.05);
       decal(b.layers[0], carvedTex(['A NAIL FOR AN OPEN DOOR.', 'TAKE ONE AND YOU OWE ONE'], 512, 160, 34, 'rgba(18,14,10,0.92)', 'rgba(200,180,150,0.35)'), 0.6, 0.2, wx - 0.052, 2.08, z0 + 0.05, -Math.PI / 2); }      // the shrine's words on a board over the nails
@@ -2093,6 +2096,13 @@ function buildHouse(b, zoneData) {
       let kq = 19; const kr = () => (kq = (kq * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 10; i++) { const a = i / 10 * Math.PI * 2, st = box(b.layers[0], 0.2, 0.1, 0.16, mat(stoneCv, 1, 1, 0x7a756d), hx + Math.cos(a) * 0.48, 0.5, hz + Math.sin(a) * 0.6, a + (kr() - 0.5) * 0.3); st.rotation.z = (kr() - 0.5) * 0.15; } }      // a kerb of stones round the fire
     { const dz = 4.5, dm = mat(stoneCv, 1, 1, 0x7c776f); for (const sx of [-0.36, 0.36]) box(b.layers[0], 0.22, 0.55, 0.32, dm, d ? d.at[0] + sx : -4 + sx, -0.12, dz + 0.1); box(b.layers[0], 0.98, 0.16, 0.36, dm, d ? d.at[0] : -4, 0.22, dz + 0.1); const hole = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.42), new THREE.MeshBasicMaterial({ color: 0x060505 })); hole.position.set(d ? d.at[0] : -4, -0.06, dz + 0.02); b.layers[0].add(hole); }      // the drain's mouth into the yard ditch (atlas: a crawl wide)
     causewayMarker(ox + 18, oz + 20);
+    { const tc = document.createElement('canvas'); tc.width = 512; tc.height = 256; const g = tc.getContext('2d'); let q = 61; const r = () => (q = (q * 16807) % 2147483647) / 2147483647; g.lineCap = 'round';
+      const cut = (x0, y0, x1, y1, a = 0.92) => { g.strokeStyle = `rgba(20,17,14,${a})`; g.lineWidth = 5; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); g.strokeStyle = 'rgba(226,220,206,0.35)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x0 + 2, y0 + 1); g.lineTo(x1 + 2, y1 + 1); g.stroke(); };
+      for (let i = 0; i < 30; i++) { const row = Math.floor(i / 15), j = i % 15, grp = Math.floor(j / 5), k = j % 5, x = 30 + grp * 160 + k * 22 + (r() - 0.5) * 4, y = 20 + row * 80; if (k === 4) cut(x - 92, y + 50, x + 6, y + 6); else cut(x, y, x + (r() - 0.5) * 6, y + 58); }      // thirty notches in rows of five
+      cut(30 + 3 * 160 + 0, 20, 30 + 3 * 160 + 2, 44, 0.6);      // the thirty-first, scratched and not finished
+      g.textAlign = 'center'; g.font = 'bold 26px Georgia, serif'; g.fillStyle = 'rgba(226,220,206,0.35)'; g.fillText('ONE FOR EACH WINTER. CUT IT WHEN THE THAW COMES.', 257, 228, 490); g.fillStyle = 'rgba(20,17,14,0.92)'; g.fillText('ONE FOR EACH WINTER. CUT IT WHEN THE THAW COMES.', 256, 226, 490);
+      const t = tex(tc, 1, 1); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; decal(b.layers[0], t, 1.5, 0.75, 1.6, 1.35, -b.half[1] + 0.44 + 0.006, 0); }      // the inner wall tally, the north wall by the supply chest (items-and-texts 4.2)
+    if (hf) { const hr = b.areas.find((a) => a.rect && a.k === 'room' && !a.name && Math.abs((a.rect[0][0] + a.rect[1][0]) / 2 - hf.at[0]) < 1.5), hx0 = hr ? hr.rect[0][0] : hf.at[0] - 0.6, hzc = hr ? (hr.rect[0][1] + hr.rect[1][1]) / 2 : hf.at[1]; decal(b.layers[0], carvedTex(['KEEP THE LAST COAL'], 512, 64, 40), 0.9, 0.12, hx0 - 0.006, 0.24, hzc, -Math.PI / 2); }      // the hearthstone (items-and-texts 4.2; on the plinth's face, new)
     const tr = b.areas.find((a) => a.name === 'tally room'); if (tr) { const [[ax, az], [cx, cz]] = tr.rect, wz = cz - 0.44 - 0.005, nc = document.createElement('canvas'); nc.width = 128; nc.height = 96; { const g = nc.getContext('2d'); g.fillStyle = 'rgba(190,182,166,0.22)'; g.fillRect(14, 10, 100, 76); g.fillStyle = 'rgba(14,12,10,0.95)'; for (const [x, y] of [[16, 12], [64, 12], [112, 12], [16, 48], [112, 48], [16, 84], [64, 84], [112, 84], [40, 12], [88, 84]]) { g.beginPath(); g.arc(x, y, 2.2, 0, 7); g.fill(); } }
       const nh = decal(b.layers[0], tex(nc), 1.1, 0.82, (ax + cx) / 2, 1.05, wz, Math.PI); b.cut[0].push({ o: nh, h: 0.82, y1: 0.64, near: true, high: true }); } }      // nail holes, and the paler stone where the salt bin stood (atlas)
   // the clerk's hatch, bricked: small dark brick, low in an inner wall
@@ -2818,6 +2828,19 @@ const SLOTS = { file: [[0, 0], [-1.55, -0.35], [-3.1, 0.3]], wall: [[0, 0], [-0.
 const FKEYS = { z: 'file', x: 'wall', c: 'wedge', v: 'ring' };
 let form = 'file';
 const den = { place: 'z3-22', at: null, orks: {}, spent: false };
+// words on stone and wood round the Watchhouse's ground, as lore/items-and-texts.md 4.2 gives them (where each stands, and its make, new)
+function fenWords() { const P = (id) => R.places.find((q) => q.id === id), word = (lines, w, h, size, x, y, z, ry, ink, lit) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshLambertMaterial({ map: carvedTex(lines, 512, Math.round(512 * h / w), size, ink, lit), transparent: true, depthWrite: false })); m.position.set(x, y, z); m.rotation.y = ry; root.add(m); return m; };
+  const stoneM = new THREE.MeshLambertMaterial({ map: tex(tile('grit', 128), 1, 1), color: 0x948f86 }), woodM = new THREE.MeshLambertMaterial({ map: tex(tile('wood', 64), 1, 2), color: 0x6a5a4a }), boneM = new THREE.MeshLambertMaterial({ color: 0xa89d86 }), add = (geo, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.rotation.y = ry; root.add(o); return o; };
+  { const p = P('z3-22'); if (p) { const [wx, wz] = p.at, z0 = wz - (ROAD_W / 2 + 1.2) - 1.1, x0 = wx - 5.2, h0 = height(x0, z0);      // the choke-point wall: the Watch's own road wall, its words cut on the road side
+    add(new THREE.BoxGeometry(2.6, 1.1, 0.45), stoneM, x0, h0 + 0.5, z0); add(new THREE.BoxGeometry(2.7, 0.14, 0.55), stoneM, x0, h0 + 1.1, z0);
+    word(['CAUSEWAY WATCH', 'HELD S.3 - S.29', 'NO RELIEF CAME. WE HELD IT ANYWAY.'], 2.3, 0.62, 30, x0, h0 + 0.58, z0 + 0.232, 0); } }
+  { const p = P('z3-13'); if (p) { const x = p.at[0] + 9, z = p.at[1] - 1, h0 = height(x, z);      // the Spore Hollow board: a cart-board stuck upright at the Hollow's east edge
+    const bd = add(new THREE.BoxGeometry(1.5, 0.62, 0.06), woodM, x, h0 + 0.8, z, -Math.PI / 2 + 0.15); bd.rotation.z = 0.06; for (const o of [-0.6, 0.6]) add(new THREE.BoxGeometry(0.09, 0.95, 0.09), woodM, x + Math.sin(0.15) * o, h0 + 0.42, z + Math.cos(0.15) * o * -1, 0);
+    word(['SPORE HOLLOW', 'BURN. DO NOT BREATHE.', 'THREE DIED AT THE CART. WE KNOW TWO NAMES.'], 1.42, 0.52, 26, x + 0.035, h0 + 0.8, z, Math.PI / 2 + 0.15, 'rgba(232,228,218,0.92)', 'rgba(10,8,6,0.5)'); } }
+  { const p = P('z3-8'); if (p) { const x = p.at[0] + 10, z = p.at[1] + 9, h0 = height(x, z);      // the feeding-ground stake, a cow skull on it: LEAVE
+    add(new THREE.BoxGeometry(0.12, 1.9, 0.12), woodM, x, h0 + 0.95, z, 0.4); const sk = add(new THREE.SphereGeometry(0.17, 8, 6), boneM, x, h0 + 1.92, z, 0.4); sk.scale.set(0.8, 0.75, 1.5); for (const s2 of [-1, 1]) add(new THREE.SphereGeometry(0.045, 6, 4), new THREE.MeshLambertMaterial({ color: 0x141210 }), x + Math.cos(0.4) * s2 * 0.08 + Math.sin(0.4) * 0.16, h0 + 1.96, z - Math.sin(0.4) * s2 * 0.08 + Math.cos(0.4) * 0.16, 0);      /* the eye sockets */ add(new THREE.BoxGeometry(0.08, 0.1, 0.22), boneM, x, h0 + 1.86, z + 0.2, 0.4);
+    for (const s2 of [-1, 1]) { const hn = add(new THREE.ConeGeometry(0.035, 0.3, 5), boneM, x + s2 * 0.19, h0 + 2.0, z - 0.05, 0.4); hn.rotation.z = -s2 * 1.1; }
+    word(['LEAVE'], 0.42, 0.12, 60, x + Math.sin(0.4) * 0.065, h0 + 1.45, z + Math.cos(0.4) * 0.065, 0.4, 'rgba(232,228,218,0.92)', 'rgba(10,8,6,0.5)'); } } }
 function buildDen() {
   const p = R.places.find((q) => q.id === den.place); if (!p) return; const [wx, wz] = p.at; den.at = [wx, wz];
   const r = makeRng(22), half = ROAD_W / 2 + 1.2, gap = [-3.3, -1.9];

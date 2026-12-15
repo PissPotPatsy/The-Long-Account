@@ -189,6 +189,13 @@ post squared, rotted at the top, its arm's mortise empty and an iron staple left
 seven hollows of pressed pale grass lying out from it; the doorstep due's rag and stick in the low box; the Causeway marker leaning, its
 words cut; the drain's stone mouth at the yard ditch.
 
+### Props, fourth part: the Watch's words (sitting 107)
+
+`fenWords()` stands the three outlying texts of `items-and-texts.md` 4.2 by the places they name: the choke-point wall's three lines on a
+short stretch of dressed road wall west of the orks' rubble, the Spore Hollow board stuck upright on two stakes at the Hollow's east edge,
+the feeding-ground stake with a cow skull and LEAVE on the way up to the Long Stable. In the Watchhouse, the Crown's three lines go on a
+panel over the lintel, the winter tally is cut in the north wall's inner face, and KEEP THE LAST COAL on the hearth plinth's face.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
