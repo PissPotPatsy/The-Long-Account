@@ -196,6 +196,17 @@ is the measure of how full and how finely made the world is; O22 stands, so noth
   Never Rang laid; the keep-walking road travel. W11's sides and the three deaths wait on the owner's word on the proposals put to him.
 - **V1. Ground and relief.** Hills and uneven ground everywhere, as each zone's lore gives it: no flat sheets. Real relief at three scales
   (the land's swells, banks and hollows, stones and ruts), the roads cut into the slope and worn into the ground.
+  - **Handed to this chat by the owner (2026-12-15, 00:39: "tell the game chat to pick it up").** V1's ground is designed and
+    merged (pull request 129): `data/relief/` holds every zone's anchors and forms with their reasons, its rivers, lakes, sea and fen
+    water, and the height of every place; `game/js/relief.js` gives `RELIEF.compile(zone).height(x, y)` and `.water(x, y)` for any
+    point, in the zone sheet's metres (`data/relief/README.md` says how; `tools/gen_relief.js` shows how a zone is compiled). To do,
+    in Z3, Z2 and Z1: draw each country's ground from `relief.js` in place of its own ground (the roads' grading, the 3D filling and
+    the land past the edge (O48) sit on top of it and must follow it); put the water at `water(x, y)`; stand every place, beat and
+    fight spot on the new ground, and move any that lands in water or on a face it should not; then the routes (z1 11/11, z2 and z3
+    16/16), every beat test and its lost try, and stills from the same camera spots before and after. The new ground is higher and
+    steeper than the old in Z1 and Z2 (Z1 about 148 to 314 m, Z2 16 to 150 m in its road, the fen 0 to 16 m), and its eight walked
+    seams meet at one height. Pictures: `docs/relief/` and https://claude.ai/artifact/W5cKSnggPfc2wZFypzzu3X. Nothing in it is
+    ruled on.
 - **V2. Textures.** Every texture redone at a finer grain: ground by biome and wetness, stone (dressed, dry, rubble), wood, slate, thatch,
   turf, cloth, iron. Grime, soot, moss, lichen and ash where they belong.
 - **V3. Lighting and depth.** A real lighting system: the sun and its shadows through the day, light that falls off, fires and lamps
@@ -367,3 +378,4 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
   - **Checks:** the full run, as before.
 - **Sitting 97, second part: the goblin and the ork in 3D; the fen's reeds and sedge in 3D.** `game/js/body.js` (goblin and ork looks, their own heads, the stoop), `game/js/region.js` (reeds and sedge as 3D clumps; an ork's shield taken off when it is split), `game/js/cover.js`. The drawn figures stay behind `?flat`. **Checks:** the full run.
 - 2026-12-14, 20:13, the owner: "look at the entire map and every place in that map and come up with an elevation for everything ... hills, cliffs, rivers, lakes etc." and "visually show me everything". **The lie of the land** (`data/relief/`, new, not ruled on): every zone's ground designed from the lore (`tools/relief_spec.js`: 252 forms, each with its reason), 34 rivers, channels and coombes, 18 lakes, meres, tarns and ponds, the sea and the fen's water, and a height for all 911 places; the eight walked seams meet at one height. `game/js/relief.js` computes it for the game too. Pictures in `docs/relief/` and on one page: https://claude.ai/artifact/W5cKSnggPfc2wZFypzzu3X. Not yet in the game: Z1 to Z3 still draw their old ground; using `relief.js` there is V1's work.
+- 2026-12-15, 00:39, the owner: "tell the game chat to pick it up": the lie of the land goes into the game here, as V1 (see V1 above for what it takes). The chat that made the ground leaves the game to this one.
