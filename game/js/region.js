@@ -3525,7 +3525,14 @@ function figOf(id) { if (IX[id] !== undefined) return party[IX[id]]; if (fight &
 let tac = null, SHEETS = null, tacUI = null; setTimeout(() => loadSheets(), 0);
 const TAC_KINDS = new Set(['greymaw', 'goblin', 'ork', 'troll', 'ogre', 'gravenback', 'boar', 'sinkbreath']);
 const tacOk = (pk) => !pk.beat && !story.run && TAC_KINDS.has(pk.kind || 'greymaw') && !pk.sides;
-async function loadSheets() { if (SHEETS) return SHEETS; for (const b of ['../data/', 'data/']) { try { const r = await fetch(b + 'rules/sheets.json'); if (r.ok) { SHEETS = await r.json(); break; } } catch (e) { /* the next */ } } return SHEETS; }      // from the repository one folder up; published, beside the page
+let WORKS = null;
+async function loadSheets() { if (SHEETS) return SHEETS; for (const b of ['../data/', 'data/']) { try { const r = await fetch(b + 'rules/sheets.json'); if (r.ok) { SHEETS = await r.json(); const w = await fetch(b + 'rules/workings.json'); if (w.ok) WORKS = await w.json(); const c = await fetch(b + 'things/crafts.json'); if (c.ok && WORKS) WORKS.crafts = (await c.json()).workings; break; } } catch (e) { /* the next */ } } return SHEETS; }      // from the repository one folder up; published, beside the page
+// the three's workings (O45: learned by levelling, at 1 and 3, two at most) and their hit dice, kept between fights
+const HD_KEY = 'long-account-hd-1';
+function workingsOf(id, lv) { const t = WORKS && WORKS.the_three[id]; if (!t) return []; return (WORKS.levels || [1, 3]).filter((l) => lv >= l && t[l]).map((l) => t[l]); }
+function hdState() { try { return JSON.parse(localStorage.getItem(HD_KEY) || '{}'); } catch (e) { return {}; } }
+function hdSave(o) { try { localStorage.setItem(HD_KEY, JSON.stringify(o)); } catch (e) { /* this visit only */ } }
+function workingText(name) { const a = WORKS && [...(WORKS.new_workings || []), ...(WORKS.crafts || [])].find((w) => w.name === name); return a ? `${a.name}${a.new ? ' (new)' : ''}: ${a.does} ${a.cost ? 'Cost: ' + a.cost : ''}` : name; }      // from the repository one folder up; published, beside the page
 const amod = (s) => Math.floor(((s || 10) - 10) / 2), sgn = (n) => (n >= 0 ? '+' : '−') + Math.abs(n);
 function partyUnit(id) { const sh = SHEETS && SHEETS[id], base = slice.party.find((u) => u.id === id), gr = levels ? levels.grown(id) : { hp: 0, atk: 0 }, lv = levels ? levels.who[id].level : 3, prof = lv >= 5 ? 3 : 2, f = party[IX[id]];
   const ab = sh ? sh.abilities : { str: 16, dex: base.dex, con: 14, int: 10, wis: 10, cha: 10 }, atkB = base.atk + gr.atk;
@@ -3533,14 +3540,15 @@ function partyUnit(id) { const sh = SHEETS && SHEETS[id], base = slice.party.fin
   const drilled = /Fighter/.test(sh ? sh.way : ''), strong = /Barbarian/.test(sh ? sh.way : '');
   return { id, side: 'party', name: NAMES[id], x: f.pos.x, z: f.pos.z, hp: base.hp + gr.hp, max: base.hp + gr.hp, ac: base.ac, speed: (SHEETS && SHEETS.speed_m) || 9, dexScore: ab.dex, strScore: ab.str, wisScore: ab.wis, level: lv, prof,
     attacks, athletics: amod(ab.str) + prof, acrobatics: amod(ab.dex), critOn: drilled && lv >= 3 ? 19 : 20, secondWind: drilled, surge: drilled && lv >= 2, extraAttacks: lv >= 5 ? 1 : 0,
-    rage: strong ? { left: 2, on: false } : null, recklessOk: strong && lv >= 2, own: base.acts.map((a) => a.id) }; }
+    rage: strong ? { left: 2, on: false } : null, recklessOk: strong && lv >= 2, own: base.acts.map((a) => a.id), chaScore: ab.cha, workings: workingsOf(id, lv), hdMax: lv, hd: (hdState()[id] && hdState()[id].hd != null) ? Math.min(lv, hdState()[id].hd) : lv, exhaustion: (hdState()[id] && hdState()[id].ex) || 0, shield: id === 'rafe' ? 2 : 0 }; }
 function enemyUnit(d, i, kindName) { const kind = rules && [...rules.kinds.values()].find((k) => k.name === (d.data.kindName || kindName)), sp = kind && /(\d+) ft/.exec(kind.block.speed), D = d.data;
   const multi = null;      // each kind keeps the one blow its old fight gave it (the troll's three attacks as one blow of both fists, sitting 66)
   return { id: D.id, side: 'enemy', name: D.name, x: d.fig.pos.x, z: d.fig.pos.z, hp: D.hp, max: D.hp, ac: D.ac + (D.shield || 0), speed: sp ? +sp[1] * 0.3 : 9, dexScore: D.dex || 10, strScore: kind ? kind.block.abilities.str : 12, pack: 'p',
     attacks: [{ id: 'main', name: D.blow || 'Strike', kind: 'melee', atk: D.atk, dmg: D.dmg, reach: /Large/.test(D.size || '') ? 1.5 : 1.5, type: /Bite|bite/.test(D.blow || '') ? 'piercing' : 'slashing' }], multi,
-    noKill: D.noKill, leaves: D.leaves, rageAt: D.rage, withdraw: D.withdraw, breaksAt: D.breaks, fig: d.fig, dog: d }; }
+    beast: true, wisScore: kind ? kind.block.abilities.wis : 10, noKill: D.noKill, leaves: D.leaves, rageAt: D.rage, withdraw: D.withdraw, breaksAt: D.breaks, fig: d.fig, dog: d }; }
 // the field: its ground, where a body can stand, and what stands in a line between two (cover)
-const tacField = { height: (x, z) => height(x, z), canStand: (x, z) => canGo(x, z),
+const tacField = { height: (x, z) => height(x, z), canStand: (x, z) => canGo(x, z), salt: () => state.salt || 0, useSalt: () => { state.salt = Math.max(0, (state.salt || 0) - 1); },
+  doorAt(x, z) { for (const b of houses) for (const d of b.doors || []) { if (!d.at) continue; const dx = b.at[0] + d.at[0], dz = b.at[1] + d.at[1]; if (Math.hypot(dx - x, dz - z) > 2.2 || (d.w || 1.4) > 3) continue; const w = (d.w || 1.4) / 2, along = d.along || (Math.abs(d.at[0]) > Math.abs(d.at[1]) ? 'z' : 'x'); return along === 'z' ? { a: [dx, dz - w], b: [dx, dz + w] } : { a: [dx - w, dz], b: [dx + w, dz] }; } return null; },
   cover(ax, az, ay, bx, bz, by) { let n = 0, wall = 0, ground = 0; for (let i = 1; i < 12; i++) { const t = i / 12, x = ax + (bx - ax) * t, z = az + (bz - az) * t, y = ay + (by - ay) * t; n++; if (clearance(x, z) < 0.15) wall++; else if (height(x, z) > y - 0.2) ground++; }
     const k = (wall + ground) / n; return k >= 0.4 ? 5 : k > 0 ? 2 : 0; } };
 function tacStart(pk) {
@@ -3573,6 +3581,15 @@ function tacOrders() { if (!tac || !tacUI) return; const box = $('orders'); box.
   const h = document.createElement('p'); h.textContent = `${u.name}: ${u.moveLeft.toFixed(1)} m to move · action ${u.actionUsed && !u.attacksLeft ? 'spent' : 'ready'} · bonus ${u.bonusUsed ? 'spent' : 'ready'} · reaction ${u.reactionUsed ? 'spent' : 'ready'}`; box.append(h);
   const btn = (label, fn, title) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (title) b.title = title; b.onclick = () => { fn(); tacTake(); }; box.append(b); };
   const canAct = !u.actionUsed || u.attacksLeft > 0, foes = tac.foes(u);
+  h.textContent += ` · hit dice ${u.hd}/${u.hdMax}${u.exhaustion ? ` · exhaustion ${u.exhaustion}` : ''}`;
+  for (const w of u.workings || []) {
+    if (w === 'The hush' && !u.actionUsed) for (const t of foes) if (t.beast && tac.dist(u, t) <= 6.05) btn(`The hush → ${t.name}`, () => tac.work(u.id, w, t.id), workingText(w));
+    if (w === 'Staunch' && !u.actionUsed) for (const q of tac.units) if (q.side === 'party' && q.dying && tac.dist(u, q) <= 1.55) btn(`Staunch → ${q.name}`, () => tac.work(u.id, w, q.id), workingText(w));
+    if (w === 'The steady hand' && !u.bonusUsed) for (const q of tac.units) if (q.side === 'party' && q !== u && !q.down && !q.dying && tac.dist(u, q) <= 1.55) btn(`The steady hand → ${q.name} (bonus)`, () => tac.work(u.id, w, q.id), workingText(w));
+    if (w === 'The footing' && !u.bonusUsed) btn('The footing (bonus)', () => tac.work(u.id, w), workingText(w));
+    if (w === 'The ward' && !u.actionUsed && tacField.doorAt(u.x, u.z) && (state.salt || 0) > 0) btn('The ward (salt across the doorway)', () => tac.work(u.id, w), workingText(w));
+    if (w === 'Cold light' && !u.actionUsed && !u.holding) btn('Cold light', () => tac.work(u.id, w), workingText(w)); }
+  if (u.holding) btn(`Let the ${u.holding.toLowerCase()} go`, () => tac.letGo(u.id));
   if (canAct) for (const a of u.attacks) for (const t of foes) if (tac.canHit(u, t, a) && (a.id !== 'stake')) btn(`${a.name.split(' (')[0]} → ${t.name} (${tac.dist(u, t).toFixed(1)} m)`, () => tac.act(u.id, 'attack', t.id, { attack: a.id }), `d20 ${sgn(a.atk)} against AC ${t.ac}; ${a.dmg[0]}d${a.dmg[1]}${a.dmg[2] ? sgn(a.dmg[2]) : ''}`);
   if (canAct && u.recklessOk) for (const t of foes) if (tac.canHit(u, t, u.attacks[0])) btn(`The heavy blow → ${t.name}`, () => tac.act(u.id, 'attack', t.id, { attack: u.attacks[0].id, reckless: true }), 'Reckless Attack: advantage on her blows this turn; blows at her have advantage until her next turn.');
   if (!u.actionUsed) { for (const t of foes) { const s = STONE(u); if (tac.canHit(u, t, s) && tac.dist(u, t) > 1.6) btn(`Throw a stone → ${t.name} (${tac.dist(u, t).toFixed(1)} m)`, () => tac.act(u.id, 'throw', t.id), `An improvised weapon: d20 ${sgn(s.atk)}, 1d4${sgn(s.dmg[2])}; 6/18 m. From higher ground: advantage.`); }
@@ -3595,7 +3612,7 @@ function tacStep(dt) { if (mode !== 'tactic' || !tac) return; tac.wait = Math.ma
   const moving = tac.units.some((q) => { const g = tacFig(q); return g && !q.down && !q.runTo && Math.hypot(g.pos.x - q.x, g.pos.z - q.z) > 0.3; });
   if (u && u.side === 'enemy' && !tac.over && !moving && tac.wait <= 0) { tac.ai(u); if (!tac.over) tac.endTurn(u.id); tacTake(); } }
 function tacMoveTo(x, z) { if (!tac || tac.over) return false; const u = tac.current(); if (!u || u.side !== 'party') return false; const ok = tac.move(u.id, x, z); tacTake(); return ok; }
-function tacEnd(e) { const pk = tac.pack; pk.spent = true; for (const u of tac.units) { if (u.side === 'enemy' && u.dog) { if (u.down && !u.fled) u.dog.down = true; } }
+function tacEnd(e) { const pk = tac.pack; { const o = hdState(); for (const q of tac.units) if (q.side === 'party') o[q.id] = { hd: q.hd, ex: q.exhaustion || 0 }; hdSave(o); } pk.spent = true; for (const u of tac.units) { if (u.side === 'enemy' && u.dog) { if (u.down && !u.fled) u.dog.down = true; } }
   for (const id of ['rafe', 'merrick', 'edda']) { const f = party[IX[id]]; f.busy = false; f.ready = false; f.to = null; if (!(f.anim && f.anim.name === 'fall')) f.anim = null; }
   let line; if (e.result === 'won') { const got = levels ? levels.award(levels.worth(pk.dogs.map((d) => d.data.challenge)), tac.units.filter((q) => q.side === 'party').map((q) => q.id)) : null; state.lastTally = got;
     line = `It is over. ${e.costs.join(' ')}${got ? ` Worth ${got.total}, ${got.each} each.` : ''}${got && got.ups.length ? ' ' + got.ups.map((q) => `${NAMES[q.id]} is level ${q.level}.`).join(' ') : ''}`; if (talk) talk.call('won', { every: 0 }); }
@@ -3613,7 +3630,7 @@ async function sheetsPanel() { await loadSheets(); let el = $('sheets'); if (el)
       <p style="margin:6px 0 0"><b>Skills</b>: ${Object.entries(s.skills).map(([k, a]) => `${k} ${sgn(amod(s.abilities[a]) + prof)}`).join(', ')}.</p>
       <p style="margin:6px 0 0"><b>Attacks</b>: ${u.attacks.map((a) => `${a.name}, ${sgn(a.atk)} to hit, ${a.dmg[0]}d${a.dmg[1]}${a.dmg[2] ? sgn(a.dmg[2]) : ''} ${a.type}, reach ${a.reach} m`).join('; ')}; a thrown stone, ${sgn(amod(s.abilities.str))} to hit, 1d4${sgn(amod(s.abilities.str))}, 6/18 m.</p>
       <ul style="margin:6px 0 0;padding-left:18px">${s.features.map((x) => `<li>${x}</li>`).join('')}</ul>
-      <p style="margin:6px 0 0"><b>Workings</b>: none. None of the three speaks one in the lore; a working is learned from someone met on the road.</p>
+      <p style="margin:6px 0 0"><b>Workings</b> (O45: learned at levels 1 and 3, two at most; each costs warmth, paid in hit dice). Hit dice ${u.hd} of ${u.hdMax}${u.exhaustion ? `, exhaustion ${u.exhaustion}` : ''}.</p><ul style="margin:4px 0 0;padding-left:18px">${(u.workings || []).map((w) => `<li>${workingText(w)}</li>`).join('') || '<li>None yet.</li>'}</ul>
       ${s.differs !== 'none' ? `<p style="margin:6px 0 0;font-size:12px;font-style:italic">Waiting on the owner: ${s.differs}</p>` : ''}`; el.append(col); }
   const note = document.createElement('p'); note.style.cssText = 'grid-column:1/-1;margin:0;font-size:12px'; note.textContent = 'On the open rules (SRD 5.1, CC BY 4.0). High ground (new, O44): a ranged attack from 2 m or more above has advantage; one made 2 m or more up has disadvantage. P closes this.'; el.append(note); document.body.append(el); }
 function startFight(pk) {

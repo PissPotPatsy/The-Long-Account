@@ -235,13 +235,23 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
    - The formations become where the three stand when a fight begins.
    - The beats' own counters (lime, the lamp, oil, salt, Let it come) keep working.
    - The special fights move over too: the gallery-crawler, the fluecowl, the clapperhang, the slabfleece.
+3b. **K, the tree and the chains (O46).**
+   - A great tree of skills for each walk, levels 1 to 20, built from the open rules' class features, subclasses, feat,
+     skills and proficiencies, and from this world's own (new).
+   - Chosen at each level-up on a screen of its own.
+   - **Chains:** with the right skills, members standing close together, or any one of them with a ranged weapon, chain
+     their attacks on the same foe. They are written as joint acts on the field.
+   - Nothing of the closed books or any other game's own is copied (O22).
 4. **G1, gear worn and wielded.**
    - Slots: both hands, armour, shield, head, cloak and belt.
    - An inventory (I) with weight and carrying capacity.
-   - The sheets and the turns read the gear: Armour Class from armour and shield, attacks from each weapon's SRD
+   - The sheets and the turns read the gear (O47): Armour Class from armour and shield, a Strength need and stealth disadvantage from heavy armour, attacks from each weapon's SRD
      properties (reach, finesse, heavy, two-handed, versatile, thrown, range, ammunition), and bows, slings and
      crossbows for the high ground.
    - Built from the 1,542-thing catalogue and the 155 named things.
+   - **The weight of a blow (O46):** each weapon is felt as itself, by its SRD properties (heavy, light, two-handed,
+     versatile, reach) and by how it is drawn: the wind-up, the strike, the hit's stop and the recoil, timed to the
+     weapon, with the struck thrown back or staggered by its weight.
 5. **G2, gear found, earned and bought.**
    - Searches (F) find what each place's sheet holds.
    - Hunters and beats leave or reward what the lore gives.
@@ -249,11 +259,16 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
    - A purse, and the books' rewards paid out.
 6. **F, floors.** Every building's inside gets a proper floor: flagstones, boards on joists, beaten earth, matting,
    hearthstones, worn ways, wet cellar stone, and upper floors that read as floors.
+6b. **W, the writing (O47).** Every line the game speaks rewritten to the owner's standard: the cards, the cutscenes,
+   the party's talk on the road and in a fight, the people's lines, the warning book. Each scene is held to the novel and
+   the lore, and each is written so the player feels what the three feel (grief, anger, the small happiness of a fire, a
+   meal, a joke kept between them). New lines are marked new. It is done zone by zone, Z3 first, and the scenes are
+   looked at in play.
 7. **R, the rest of the rulings.**
    - Brackenreach, begun on branch `v-r6`.
    - Low Harrow.
    - Road travel that keeps walking.
-   - W11, once its second side is ruled.
+   - W11, ruled (O47): the boy dies, stabbed, as in the novel, whichever way the player meets it. This is done first, at the head of the next sitting.
 8. **S, one way into the game.**
    - A title page that starts the winter from W0 and plays through every built zone in story order, with saving and
      continuing.
@@ -486,3 +501,13 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
   **Checks:** routes z1 11/11, z2 and z3 16/16 each; W0–W3, W10, W12, W13, W14, W15, W16, W23 (each with its lost try) and W22; a country fight played to its end in the new turns (tac); lan, bank, index; play_fight 296/300; play_tactics 300/300, none stuck; check_lore 0; check_hours agrees.
 
   **New, for the owner:** everything marked new on the page, the ability scores on the sheets, and the slice's numbers that the open rules would set otherwise.
+- **O45 and O46 recorded** (the owner, 19:59 and 20:02), and the road map to play written above (PR 125). O45: the party learns workings by levelling; a vast assortment of gear found, earned and bought; proper floors indoors; the road map worked to the end, then the game put in front of him. O46: every blow has its weapon's weight; a great tree of skills from all the open rules give and this world's own; chained attacks when members stand close or one has a ranged weapon.
+- **Ninety-second sitting (road map step 2, T2): the workings** (`data/rules/workings.md`).
+  - Each of the three learns a working at level 1 and one at level 3 (O45; "two at most" kept). At level 3: Rafe the hush and Staunch, Merrick the steady hand and cold light, Edda the footing and the ward.
+  - Four new workings for ruling: the hush, the steady hand, the footing, the listening.
+  - In the turns: Staunch, the ward (a doorway and salt), cold light (the off hand, no shield), the hush (a Wisdom save, swayed by height), the steady hand and the footing.
+  - Each working costs a hit die; with none left, a level of exhaustion. Hit dice show on the orders and the sheets and are kept between fights.
+
+  **Not done:** hit dice coming back with rest; exhaustion's effects; workings used outside a fight.
+
+  **Checks:** routes z1 11/11, z2 and z3 16/16 each; every beat test with its lost try; tac; lan, bank, index; play_fight 296/300; play_tactics 299/300 (300 troll: 29), none stuck; check_lore 0; check_hours agrees.

@@ -7,11 +7,12 @@ const N = +process.argv[2] || 300, mk = (s) => () => (s = (s * 16807) % 21474836
 const hill = (x, z) => Math.max(0, 3.2 - Math.hypot(x - 6, z + 8) * 0.35);      // a rise 3.2 m high, 8 m off
 const field = { height: hill, canStand: () => true, cover: (ax, az, ay, bx, bz, by) => { let g = 0; for (let i = 1; i < 12; i++) { const t = i / 12; if (hill(ax + (bx - ax) * t, az + (bz - az) * t) > ay + (by - ay) * t - 0.2) g++; } return g >= 5 ? 5 : g ? 2 : 0; } };
 const am = (s) => Math.floor((s - 10) / 2);
-const pu = (id, x, z) => { const s = sheets[id], b = slice.party.find((u) => u.id === id); return { id, side: 'party', name: s.name, x, z, hp: b.hp, ac: b.ac, speed: 9, dexScore: s.abilities.dex, strScore: s.abilities.str, level: 3, attacks: s.attacks.map((a) => ({ ...a, atk: b.atk, reach: a.reach_m })), athletics: am(s.abilities.str) + 2, critOn: id === 'edda' ? 20 : 19, secondWind: id !== 'edda', surge: id !== 'edda', rage: id === 'edda' ? { left: 2 } : null, recklessOk: id === 'edda', own: b.acts.map((a) => a.id) }; };
-const troll = (i) => ({ id: 't' + i, side: 'enemy', name: 'Troll', x: 12, z: 0, hp: 84, ac: 15, speed: 9, dexScore: 13, strScore: 18, multi: [{ id: 'bite', name: 'Bite', kind: 'melee', atk: 7, dmg: [1, 6, 4] }, { id: 'c1', name: 'Claw', kind: 'melee', atk: 7, dmg: [2, 6, 4] }, { id: 'c2', name: 'Claw', kind: 'melee', atk: 7, dmg: [2, 6, 4] }], attacks: [{ id: 'bite', name: 'Bite', kind: 'melee', atk: 7, dmg: [1, 6, 4] }] });
+const W = JSON.parse(fs.readFileSync(R + 'data/rules/workings.json')), works = (id) => [W.the_three[id]['1'], W.the_three[id]['3']];
+const pu = (id, x, z) => { const s = sheets[id], b = slice.party.find((u) => u.id === id); return { workings: works(id), hd: 3, hdMax: 3, chaScore: s.abilities.cha, prof: 2, shield: id === 'rafe' ? 2 : 0, id, side: 'party', name: s.name, x, z, hp: b.hp, ac: b.ac, speed: 9, dexScore: s.abilities.dex, strScore: s.abilities.str, level: 3, attacks: s.attacks.map((a) => ({ ...a, atk: b.atk, reach: a.reach_m })), athletics: am(s.abilities.str) + 2, critOn: id === 'edda' ? 20 : 19, secondWind: id !== 'edda', surge: id !== 'edda', rage: id === 'edda' ? { left: 2 } : null, recklessOk: id === 'edda', own: b.acts.map((a) => a.id) }; };
+const troll = (i) => ({ beast: true, wisScore: 9, id: 't' + i, side: 'enemy', name: 'Troll', x: 12, z: 0, hp: 84, ac: 15, speed: 9, dexScore: 13, strScore: 18, multi: [{ id: 'bite', name: 'Bite', kind: 'melee', atk: 7, dmg: [1, 6, 4] }, { id: 'c1', name: 'Claw', kind: 'melee', atk: 7, dmg: [2, 6, 4] }, { id: 'c2', name: 'Claw', kind: 'melee', atk: 7, dmg: [2, 6, 4] }], attacks: [{ id: 'bite', name: 'Bite', kind: 'melee', atk: 7, dmg: [1, 6, 4] }] });
 const HARD = process.argv[3] === 'troll';
-const dog = (i) => ({ id: 'g' + i, side: 'enemy', name: 'Greymaw', x: 14 + i * 1.5, z: (i % 2) * 2, hp: 11, ac: 13, speed: 12, dexScore: 15, strScore: 12, pack: 'p', breaksAt: true, attacks: [{ id: 'bite', name: 'Bite', kind: 'melee', atk: 4, dmg: [2, 4, 2], type: 'piercing' }] });
-let deathSaves = 0, stabilised = 0, won = 0, lost = 0, stuck = 0, rounds = 0, adv = 0, throws = 0;
+const dog = (i) => ({ beast: true, wisScore: 12, id: 'g' + i, side: 'enemy', name: 'Greymaw', x: 14 + i * 1.5, z: (i % 2) * 2, hp: 11, ac: 13, speed: 12, dexScore: 15, strScore: 12, pack: 'p', breaksAt: true, attacks: [{ id: 'bite', name: 'Bite', kind: 'melee', atk: 4, dmg: [2, 4, 2], type: 'piercing' }] });
+let hushed = 0, hushTried = 0, staunched = 0, steadied = 0, footings = 0, deathSaves = 0, stabilised = 0, won = 0, lost = 0, stuck = 0, rounds = 0, adv = 0, throws = 0;
 for (let f = 0; f < N; f++) {
   const rng = mk(f * 7919 + 13), T = new Tactics({ units: [pu('rafe', 0, 0), pu('merrick', -1.5, 0.8), pu('edda', -1.5, -0.8), ...(HARD ? [troll(0)] : [0, 1, 2, 3].map(dog))], field, packBreaks: rng() < 0.75 }, rng);
   let guard = 0;
@@ -19,15 +20,19 @@ for (let f = 0; f < N; f++) {
     if (u.side === 'enemy') { T.ai(u); if (!T.over) T.endTurn(u.id); continue; }
     if (u.id === 'edda' && u.rage && !u.rage.on && u.rage.left) T.act(u.id, 'rage');
     if (u.secondWind && u.hp < u.max / 2) T.act(u.id, 'second-wind');
+    { const st = T.units.find((q) => q.side === 'party' && q.dying && T.dist(q, u) <= 1.5); if (st && u.workings.includes('Staunch') && T.work(u.id, 'Staunch', st.id)) { T.endTurn(u.id); continue; } }
+    if (u.workings.includes('The steady hand')) { const q = T.units.find((q) => q.side === 'party' && q !== u && !q.dying && !q.down && T.dist(q, u) <= 1.5); if (q && T.work(u.id, 'The steady hand', q.id)) steadied++; }
+    if (u.workings.includes('The footing') && T.work(u.id, 'The footing')) footings++;
+    if (u.workings.includes('The hush') && f % 3 === 0) { const b = T.foes(u).find((q) => T.dist(u, q) <= 6); if (b) { hushTried++; if (T.work(u.id, 'The hush', b.id) && b.frightOf) hushed++; } }
     const fallen = T.units.find((q) => q.side === 'party' && q.dying && T.dist(q, u) < 6); if (fallen && !u.actionUsed) { const L = T.dist(u, fallen); if (L > 1.4) T.move(u.id, fallen.x + (u.x - fallen.x) / L * 1.2, fallen.z + (u.z - fallen.z) / L * 1.2); if (T.act(u.id, 'stabilize', fallen.id)) { T.endTurn(u.id); continue; } }
     const t = T.nearest(u); if (!t) break; const a = u.attacks[0];
     if (f % 2 && u.id === 'rafe' && T.round === 0) { T.move(u.id, 6, -8); const s = STONE(u); if (T.canHit(u, t, s)) { T.act(u.id, 'throw', t.id); throws++; } T.endTurn(u.id); continue; }      // half the fights: Rafe takes the rise and throws
     if (T.dist(u, t) > a.reach_m) { const L = T.dist(u, t), w = L - a.reach_m + 0.3; T.move(u.id, u.x + (t.x - u.x) / L * w, u.z + (t.z - u.z) / L * w); }
     for (let k = 0; k < 2 && !T.over; k++) { const v = T.foes(u).find((q) => T.canHit(u, q, a)); if (v) T.act(u.id, 'attack', v.id, { attack: a.id, reckless: u.recklessOk && u.hp > u.max / 2 }); }
     if (!T.over) T.endTurn(u.id); }
-  for (const e of T.events) { if (e.kind === 'death') deathSaves++; if (e.kind === 'medicine') stabilised++; }
+  for (const e of T.events) { if (e.kind === 'death') deathSaves++; if (e.kind === 'medicine') stabilised++; if (e.t === 'work' && e.name === 'Staunch') staunched++; }
   for (const e of T.events) if (e.t === 'attack' && e.why.some((w) => /higher ground/.test(w))) adv++;
   if (!T.over) stuck++; else if (T.over.result === 'won') won++; else lost++; rounds += T.round + 1;
 }
-console.log(JSON.stringify({ fights: N, won, lost, stuck, avgRounds: +(rounds / N).toFixed(1), stonesThrown: throws, deathSaves, stabilised, rollsSwayedByHeight: adv }));
+console.log(JSON.stringify({ fights: N, won, lost, stuck, avgRounds: +(rounds / N).toFixed(1), stonesThrown: throws, hushTried, hushed, staunched, steadied, footings, deathSaves, stabilised, rollsSwayedByHeight: adv }));
 if (stuck) process.exit(1);

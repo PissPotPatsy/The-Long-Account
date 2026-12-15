@@ -1,0 +1,40 @@
+{
+ "status": "O45 (the owner, 2026-12-14, 19:59): every one of the three learns workings by levelling as well as from people on the road. That sets aside the lore's 'never from levels' (the-round-and-the-long-account.md); 'two at most' is kept, so a working comes at level 1 and at level 3 (new). The eight workings of data/things/crafts.json stand as approved (O39). The four marked new here are new to this game and wait on the owner. Every one keeps the canon limits and the lore's list of what no working does: no harm at range, no wound healed, nothing fed or burned, no lung cleared, nobody raised or spoken with, no future shown, no shut door opened.",
+ "levels": [1, 3],
+ "most": 2,
+ "learned_on_the_road": "As the lore has it: a long rest with someone who has the working and is willing. It counts toward the two.",
+ "back": "Hit dice spent on a working come back as any others do. A night asleep by a fire (the game's short rest) gives one back to each (new); a long rest, half the most, rounded up.",
+ "new_workings": [
+  { "name": "The hush", "new": true, "kept_by": "Drovers and the Watch", "lore": "A low word said at a beast, the way a drover says it at a dog that has forgotten itself.", "time": "one action, at one beast within 20 feet that can hear it", "does": "The beast makes a Wisdom saving throw against the speaker's working DC (8 + proficiency + Charisma). On a failure it is frightened of the speaker until the end of its next turn: its attacks are at disadvantage and it will not come nearer the speaker. People are not touched by it. From clearly higher ground the beast saves at disadvantage; from clearly lower, with advantage (O44).", "heard_at_feet": 20, "cost": "One hit die." },
+  { "name": "The steady hand", "new": true, "kept_by": "Wall serjeants", "lore": "A word said into the ear of the one beside you before they strike, which the old wall-hands swore by.", "time": "a bonus action, at someone within 5 feet", "does": "Their next attack roll or check before the end of their next turn adds 1d4.", "heard_at_feet": 5, "cost": "One hit die." },
+  { "name": "The footing", "new": true, "kept_by": "Stake-hands of the wet", "lore": "Said to the ground under the feet before a charge, so the ground keeps you.", "time": "a bonus action, the speaker only", "does": "Until the start of the speaker's next turn they cannot be knocked prone or moved against their will.", "heard_at_feet": 10, "cost": "One hit die." },
+  { "name": "The listening", "new": true, "kept_by": "Hewers and bell-tenders", "lore": "An ear to stone or water and a word under the breath, to hear what is on the far side.", "time": "one minute, a hand on a wall, a floor or still water", "does": "For a minute the speaker hears through 10 feet of stone or 30 of water as if it were open air. Perception that turns on sound is made with advantage.", "heard_at_feet": 5, "cost": "One hit die." }
+ ],
+ "by_walk": {
+  "drilled": ["The hush", "The steady hand", "Staunch", "Cold light", "The footing", "The ward"],
+  "strong": ["The footing", "The ward", "The hush", "Kindle", "Staunch"],
+  "quick": ["The stilling", "The listening", "Cold light", "Kindle", "The bound word"],
+  "roadwise": ["The hush", "The ward", "Kindle", "Staunch", "The listening", "Wind-knot"],
+  "steadying": ["The steady hand", "The stilling", "Staunch", "The naming", "The bound word", "Cold light"]
+ },
+ "the_three": {
+  "rafe": { "1": "The hush", "3": "Staunch", "why": "The Watch's Front faces the beasts first; a deserter who has carried men off the wall." },
+  "merrick": { "1": "The steady hand", "3": "Cold light", "why": "The Second, whose word is in the Front's ear; twenty-seven years of nights on the wall." },
+  "edda": { "1": "The footing", "3": "The ward", "why": "A stake-hand of the wet, who sets her feet; the ward is the one the owner named for her (O45: 'yes', to Edda learning the ward from Margery)." }
+ },
+ "in_a_fight": {
+  "Staunch": "An action at a dying friend within 1.5 m: stable.",
+  "The ward": "An action within 1.5 m of a doorway no wider than 3 m, with a measure of salt: for twenty rounds no beast crosses the line. People cross freely.",
+  "Cold light": "An action to raise; it is held in the off hand, so no shield while it is held. Let go at will.",
+  "The hush": "An action at one beast within 6 m: a Wisdom save or frightened of the speaker until the end of its next turn.",
+  "The steady hand": "A bonus action at a friend within 1.5 m: 1d4 on their next attack roll.",
+  "The footing": "A bonus action: not knocked prone or moved until the speaker's next turn.",
+  "The stilling": "Not played in a fight yet: it halves how far noise carries, for stealth.",
+  "Kindle": "Not in a fight: it lights only what was laid to burn.",
+  "The listening": "Not in a fight.",
+  "The naming": "Only at an Unnamed, which no fight holds yet.",
+  "Wind-knot": "Not in a fight.",
+  "The bound word": "Not in a fight."
+ },
+ "chill": "A working is paid in hit dice. With none left the speaker takes a level of exhaustion instead (the open rules: at level 1, disadvantage on ability checks; the rest as the SRD gives)."
+}
