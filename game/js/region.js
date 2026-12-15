@@ -623,6 +623,9 @@ function hourLook(dt) {
 function build(zoneData) {
   for (const r of R.routes) if (r.kind !== 'listen') for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i]; segs.push({ ax: a[0], az: a[1], bx: b[0], bz: b[1], L2: (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, kind: r.kind, route: r.id }); }
   COUNTRY = FEN.test(R.zone) ? 'fen' : 'upland'; state.country = COUNTRY;
+  // each country's own grade (sitting 100, O54; new): the Causeway's fen cool and damp, the Bell Road warmer with its stone and its
+  // lime, the highland edge cold and clear. A tint, how much colour, how much contrast, and a lift in the dark
+  { const GR = { z3: [[0.97, 1.0, 1.04], 0.86, 1.05, 0], z2: [[1.05, 1.0, 0.94], 0.94, 1.06, 0.004], z1: [[0.94, 0.99, 1.07], 0.8, 1.12, 0.012] }[R.zone]; if (GR && !/[?&]nograde\b/.test(location.search)) Object.assign(frame.grade, { tint: new THREE.Vector3(...GR[0]), sat: GR[1], con: GR[2], lift: GR[3] }); }
   houses = R.buildings || []; if (R.sites && R.sites[0]) site = { ...R.sites[0], cur: 0, built: false };
   lands = (R.lands || []).map((L) => ({ ...L, cur: 0, floors: 1, roof: true, rooms: {}, people: [] }));
   COUNTRY = FEN.test(R.zone) ? 'fen' : 'upland'; galleryPrep(); damPrep(); if (COUNTRY === 'upland') for (const L of lands) upLandPlane(L);

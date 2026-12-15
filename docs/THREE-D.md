@@ -104,6 +104,12 @@ of black empty space, I dont like that. the space has to be filled in with somet
   the neck instead of sitting as a flat shelf; the arms and the coat's short sleeves start inside the shoulder so their caps no longer
   square it off; the trunk is rounder in section; hands are flat, a palm's breadth front to back, with a thumb. Beastmen keep their own.
 
+- **The light, first part (sitting 100, O54).** `game/js/post.js`: ambient occlusion from the depth at half size (twelve taps, a
+  reach of 0.45 m, so a foot, a stone, a wall's foot and a fold of ground darken where they meet), edge smoothing in the last pass (the
+  frame has no GPU smoothing), and a grade of each country's own laid on after the tone (`frame.grade`, set in `region.js`): the Causeway's
+  fen cool and damp, the Bell Road warmer, the highland edge cold and clear. Brightness is kept within a few per cent of before.
+  `?noao` and `?nograde` show the frame without them. New, not ruled on: all of it.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
