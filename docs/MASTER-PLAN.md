@@ -229,7 +229,7 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
      one, by their own costs in hit dice.
    - Hit dice and warmth on the sheets.
    - The three's first workings at their present level.
-3. **T3, the story's fights on the new turns.** First part done (sitting 93): the special fights. Next: the beats' fights, the joint acts and the formations.
+3. **T3, the story's fights on the new turns. Done (sittings 93 and 94)**, but for W1's and W14's own packs and Lew's last stand, which stay on the old fight.
    - The swarm fights, the Causeway gap, the drains and every beat's fight move over.
    - The joint acts (Floor and Roof, the Crab, the Hang) become acts of two or three standing where the lore puts them.
    - The formations become where the three stand when a fight begins.
@@ -531,3 +531,11 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
   - A beast now finds its way round whoever stands in the line (new).
   - **Not yet:** the story's beat fights, the Causeway gap and the drains (still the old fight); the joint acts and the formations as places on the field.
   - **Checks:** as above, and tacsp (the crawler limed in the country; the ram's charge from behind and a blow on its blind side); play_tactics 300 crawler 300/300 (limed 140, lamp 138), 300 ram 300/300 (charges 195, knocked flat 74, blind-side blows 87); 300 299, 300 troll 29.
+
+- **Sitting 94 (T3, second part): the story's fights on the open rules' turns.** `game/js/tactics.js`, `game/js/region.js` (`tacBeat`), `data/rules/turns-on-the-field.md`.
+  - On the turns now: W0's guardroom passage, W2's yard and passage, W3's yard, hall and ditch, the Causeway gap, Coldbarrow's drains, W12's pipe, W15's third arch and W16's corridor. Each keeps its own end: the book's costs, the cards, and a lost fight starting the beat again.
+  - **Where they stand:** the three begin in the chosen formation's places (in a pipe or a drain, one behind another); foes where they stand, or in front if far off. Narrow ground is as narrow as its walls, so in a pipe only the front strikes and the bill reaches over a shoulder.
+  - **Joint acts on the field** (new: one's action, the others' reactions): Floor and Roof (Rafe flat with the point, Edda's cudgel over his back, both with advantage); the Crab (Rafe and Merrick back to back, each strikes his own side, neither caught between; two bring W16's men out); the Hang (Rafe drags a shield down for two of its turns; the bill and the maul with advantage). Learned acts carry on to later fights.
+  - **Caught between** (W16): a foe in reach in front and another behind gives advantage. In a pipe the maul cannot be swung and no stake set.
+  - **Still on the old fight:** W1's and W14's Greymaw (each beat's own pack) and Lew's last stand (a staged fight of his alone). Guests do not yet stand on the field.
+  - **Checks:** routes z1 11/11, z2 and z3 16/16 each; every beat test played on the new turns (W0, W2, W3, W12 with Floor and Roof twice, W15 limed then oil and fire, W16 with two Crabs, and the lost tries of W12, W15 and W16 starting their beats again); new: den (the Causeway gap, the Hang played) and drains (Coldbarrow's vault, won); tac, tacsp; play_tactics 299/300, troll 29, crawler 300, ram 300; play_fight 296/300 (the old fight, kept for W1, W14 and Lew); check_lore 0; check_hours agrees.

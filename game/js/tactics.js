@@ -37,6 +37,8 @@ export class Tactics {
       u.moveLeft = u.speed; u.actionUsed = false; u.bonusUsed = false; u.reactionUsed = false; u.dodging = false; u.disengaged = false; u.dashed = false; u.attacksLeft = 0; u.readied = u.readied && u.readied.keep ? u.readied : null; u.helped = u.helped || null; u.reckless = false; u.footing = false;
       if (u.rage && u.rage.on) { u.rage.rounds = (u.rage.rounds || 0) + 1; if (!u.rage.hit && u.rage.rounds > 1) { u.rage.on = false; this.emit({ t: 'say', id: u.id, text: `${u.name} lets the anger go: she struck nothing and was struck by nothing.` }); } u.rage && (u.rage.hit = false); }
       if (u.surgeLeft) u.surgeLeft = 0;
+      for (const v of this.units) if (v.crabBy === u.id) { v.crab = false; v.crabBy = null; }      // the Crab holds until the one who called it acts again
+      if (u.shieldLow > 0 && --u.shieldLow === 0) { u.ac += u.shieldVal || 0; this.emit({ t: 'say', id: u.id, text: `${u.name} gets the shield up again.` }); }
       this.emit({ t: 'turn', id: u.id, side: u.side, round: this.round + 1 });
       if (u.prone && !u.down) { u.prone = false; u.moveLeft = Math.max(0, u.moveLeft - u.speed / 2); this.emit({ t: 'say', id: u.id, text: `${u.name} gets up: half the turn's movement.` }); }
       return u;
@@ -94,6 +96,7 @@ export class Tactics {
     if (a.limeEyes && !o.reaction) dis.push(`lime in ${a.name}'s eyes too`);
     if (t.blinded) adv.push(`${t.name} is blinded`); if (a.blinded) dis.push(`${a.name} is blinded`);
     if (t.blind && !ranged && this.onBlindSide(a, t)) adv.push(`on ${t.name}'s blind side`);
+    if (this.extra.between && !ranged && t.side === 'party' && !t.crab && this.caughtBetween(a, t)) adv.push(`${t.name} is caught between front and back`);
     if (a.frightOf) dis.push(`${a.name} is frightened (the hush)`);
     // Rafe's Guard (the Protection style, his drill of the shield): a foe striking someone within 1.5 m of him has disadvantage
     if (!o.reaction) { const g = this.units.find((g) => g.side === t.side && g !== t && !g.down && g.guard && !g.reactionUsed && this.dist(g, t) <= REACH + 0.05);
@@ -140,6 +143,8 @@ export class Tactics {
       const legs = [[[px, pz]]]; const mx = (u.x + px) / 2, mz = (u.z + pz) / 2, L = Math.hypot(px - u.x, pz - u.z) || 1, nx = -(pz - u.z) / L, nz = (px - u.x) / L; for (const o of [2, -2, 3.5, -3.5]) legs.push([[mx + nx * o, mz + nz * o], [px, pz]]);
       for (const w of legs) { let ax = u.x, az = u.z, len = 0, ok = true; for (const [x, z] of w) { if (!this.clearLine(u, ax, az, x, z)) { ok = false; break; } len += Math.hypot(x - ax, z - az); ax = x; az = z; } if (!ok || len > u.moveLeft + 0.01) continue; const sc = len + pen; if (!best || sc < best.sc) best = { sc, w }; } }
     return best ? best.w : null; }
+  // between (W16, new): one of the party with a foe in reach in front and another behind (more than 120 degrees apart) is struck with advantage, unless back to back (the Crab)
+  caughtBetween(a, t) { const ax = a.x - t.x, az = a.z - t.z, La = Math.hypot(ax, az) || 1; return this.foes(t).some((f) => f !== a && this.dist(f, t) <= this.reachOf(f) + 0.05 && ((f.x - t.x) * ax + (f.z - t.z) * az) / ((this.dist(f, t) || 1) * La) < -0.5); }
   // which way a creature faces: the way it last moved or struck, else toward the nearest of the other side
   facing(t) { if (t.fx != null) return [t.fx, t.fz]; const n = this.nearest(t); if (!n) return [1, 0]; const L = this.dist(t, n) || 1; return [(n.x - t.x) / L, (n.z - t.z) / L]; }
   // a blind side (the slabfleece's old ram, one horn grown over its right eye; which eye is new): the side to its right or left as it faces (x east, z south)
@@ -164,10 +169,27 @@ export class Tactics {
       const a = this.d(20), b = this.d(20), ma = u.athletics || 0, mb = Math.max(t.athletics || mod(t.strScore), t.acrobatics || mod(t.dexScore || t.dex)), ok = a + ma >= b + mb;
       if (ok && t.footing) this.emit({ t: 'say', id: t.id, text: `${t.name}'s footing holds: the ground keeps her.` }); if (ok && !t.footing) t.prone = true;
       this.emit({ t: 'roll', kind: 'shove', from: id, to: t.id, text: `${u.name} Hooks (a Shove): Athletics d20 ${a} + ${ma} = ${a + ma} against ${t.name}'s d20 ${b} + ${mb} = ${b + mb}: ${ok ? `${t.name} goes down, prone` : 'it keeps its feet'}.` }); this.check(); return true; }
-    if (kind === 'set') { u.actionUsed = true; u.readied = { name: 'stake', attack: u.attacks.find((a) => a.id === 'stake') || this.mainAttack(u) }; this.emit({ t: 'say', id, text: `${u.name} sets the stake (a Readied attack): the first thing to come into her reach runs onto it.` }); return true; }
+    if (kind === 'set') { if (this.extra.pipe) return false; u.actionUsed = true; u.readied = { name: 'stake', attack: u.attacks.find((a) => a.id === 'stake') || this.mainAttack(u) }; this.emit({ t: 'say', id, text: `${u.name} sets the stake (a Readied attack): the first thing to come into her reach runs onto it.` }); return true; }
     if (kind === 'second-wind') { if (u.bonusUsed || !u.secondWind || u.uses.secondWind) return false; u.bonusUsed = true; u.uses.secondWind = 1; const r = this.d(10), g = r + u.level; u.hp = Math.min(u.max, u.hp + g); this.emit({ t: 'roll', kind: 'heal', from: id, text: `${u.name} gets his breath (Second Wind, a bonus action): d10 ${r} + ${u.level} = ${g} hit points back.` }); return true; }
     if (kind === 'rage') { if (u.bonusUsed || !u.rage || u.rage.on || (u.rage.left || 0) <= 0) return false; u.bonusUsed = true; u.rage.on = true; u.rage.left--; u.rage.rounds = 0; u.rage.hit = true; this.emit({ t: 'say', id, text: `${u.name} puts her back into it (Rage, a bonus action): +2 to her blows, and cuts, stabs and blows do her half harm.` }); return true; }
     if (kind === 'surge') { if (!u.surge || u.uses.surge || !u.actionUsed) return false; u.uses.surge = 1; u.actionUsed = false; u.attacksLeft = 0; this.emit({ t: 'say', id, text: `${u.name}: the second effort (Action Surge). One more action this turn.` }); return true; }
+    // the joint acts (joint-acts.json), as acts of two or three standing where the lore puts them. The one who calls it spends the
+    // action; the others strike with their reactions (new). Floor and Roof: Rafe flat with the point, Edda over his back with the
+    // cudgel (the open rules' club, 1d4), both with advantage. The Crab: Rafe and Merrick back to back, each strikes what is on his own
+    // side, and until Rafe acts again neither is caught between. The Hang: Rafe hangs on a shield's rim, the shield is down for two of its
+    // turns, and the bill and the maul come in with advantage (the maul with 2d6 more, as the old fight had it).
+    if (kind === 'floor') { const e = this.unit('edda'); if (u.id !== 'rafe' || !t || !this.canHit(u, t, this.mainAttack(u)) || !e || e.down || e.dying || e.reactionUsed || this.dist(e, u) > 1.65 || this.dist(e, t) > 3.05) return false;
+      u.actionUsed = true; e.reactionUsed = true; this.joints = (this.joints || 0) + 1; this.emit({ t: 'joint', name: 'Floor and Roof', id, to: t.id, text: `Floor and Roof: ${u.name} goes down flat with the point; ${e.name} rams the cudgel over his back.` });
+      this.attack(u, t, { ...this.mainAttack(u), name: 'The floor' }, { extraAdv: 'from the floor, under its guard' }); if (!t.down && !this.over) this.attack(e, t, { id: 'cudgel', name: 'The roof (the cudgel)', kind: 'melee', atk: (e.attacks[0] || {}).atk || 5, dmg: [1, 4, 3], reach: 3.05, type: 'bludgeoning' }, { extraAdv: 'over his back', reaction: false }); return true; }
+    if (kind === 'crab') { const m = this.unit(u.id === 'rafe' ? 'merrick' : 'rafe'); if (!['rafe', 'merrick'].includes(u.id) || !m || m.down || m.dying || m.reactionUsed || this.dist(m, u) > 1.65) return false;
+      const mine = this.foes(u).filter((f) => this.canHit(u, f, this.mainAttack(u))), theirs = this.foes(m).filter((f) => this.canHit(m, f, this.mainAttack(m))); if (!mine.length && !theirs.length) return false;
+      u.actionUsed = true; m.reactionUsed = true; for (const p of [u, m]) { p.crab = true; p.crabBy = u.id; } this.crabs = (this.crabs || 0) + 1; this.joints = (this.joints || 0) + 1;
+      this.emit({ t: 'joint', name: 'The Crab', id, text: `The Crab: ${u.name} and ${m.name} go back to back, and turn together.` });
+      const a = mine.sort((p, q) => p.hp - q.hp)[0]; if (a) this.attack(u, a, this.mainAttack(u)); const b = theirs.filter((f) => f !== a && !f.down).sort((p, q) => p.hp - q.hp)[0] || (a && !a.down && this.canHit(m, a, this.mainAttack(m)) ? a : null); if (b && !this.over) this.attack(m, b, this.mainAttack(m));
+      if (!this.over && this.extra.crabOut && this.crabs >= this.extra.crabOut && this.foes(u).length) { this.emit({ t: 'say', id, text: 'Back to back, a step at a time, they come out of the corridor with the two.' }); this.out = true; this.finish('won'); } return true; }
+    if (kind === 'hang') { const mates = ['merrick', 'edda'].map((k) => this.unit(k)).filter((v) => v && !v.down && !v.dying && !v.reactionUsed && this.canHit(v, t, this.mainAttack(v))); if (u.id !== 'rafe' || !t || !t.shieldVal || t.shieldLow || !this.canHit(u, t, this.mainAttack(u)) || !mates.length) return false;
+      u.actionUsed = true; t.ac -= t.shieldVal; t.shieldLow = 2; this.joints = (this.joints || 0) + 1; this.emit({ t: 'joint', name: 'The Hang', id, to: t.id, text: `The Hang: ${u.name} hangs on the rim of ${low(t)}'s shield and drags it down.` });
+      for (const v of mates) { if (t.down || this.over) break; v.reactionUsed = true; const atk = this.mainAttack(v); this.attack(v, t, atk, { extraAdv: 'the shield is down (the Hang)', extraDice: v.id === 'edda' ? [2, 6, 0] : null }); } return true; }
     // what the bestiary says drives a kind off (its counter), as actions on the field. New: the reach of each, and what
     // each does in the open rules' terms (the lime as the Blinded condition; the light as being held off, its turns lost)
     if (kind === 'lime') { if (!t || !(t.fears || []).includes('lime') || !this.field.lime || this.field.lime() <= 0 || this.dist(u, t) > 4.55) return false; u.actionUsed = true; this.field.useLime(); u.limeEyes = true;
@@ -206,7 +228,7 @@ export class Tactics {
   letGo(id) { const u = this.unit(id); if (!u || !u.holding) return false; this.emit({ t: 'say', id, text: `${u.name} lets the ${u.holding.toLowerCase()} go.` }); u.holding = null; if (u.shieldDown) { u.ac += u.shield; u.shieldDown = false; } return true; }
   // does a step from a to b cross a ward's line? (two segments crossing)
   crossesWard(ax, az, bx, bz) { for (const w of this.wards || []) { if (w.left <= 0) continue; const [cx, cz] = w.a, [dx, dz] = w.b, d = (bx - ax) * (dz - cz) - (bz - az) * (dx - cx); if (Math.abs(d) < 1e-9) continue; const t = ((cx - ax) * (dz - cz) - (cz - az) * (dx - cx)) / d, s2 = ((cx - ax) * (bz - az) - (cz - az) * (bx - ax)) / d; if (t >= 0 && t <= 1 && s2 >= 0 && s2 <= 1) return true; } return false; }
-  canHit(u, t, atk) { if (!t || t.down) return false; const d = this.dist(u, t); return atk.kind === 'melee' ? d <= (atk.reach || REACH) + 0.05 : d <= (atk.range ? atk.range[1] : 18); }
+  canHit(u, t, atk) { if (!t || t.down) return false; if (this.extra.pipe && atk.heavy) return false; const d = this.dist(u, t); return atk.kind === 'melee' ? d <= (atk.reach || REACH) + 0.05 : d <= (atk.range ? atk.range[1] : 18); }
   endTurn(id) { const u = this.unit(id); if (!u || u !== this.current()) return false; if (u.frightOf) { u.frightLeft--; if (u.frightLeft < 0 || u.frightLeft === 0) { u.frightOf = null; } } u.footing = u.footingKeep ? u.footing : u.footing; if (u.givingGround) u.givingGround = false; this.emit({ t: 'end-turn', id }); this.next(); return true; }
   check() {
     if (this.over) return;

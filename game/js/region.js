@@ -2601,7 +2601,7 @@ function underHunt(dt) { const lead = party[0];
       if (underFloor(tx, tz) !== null) f.to = new THREE.Vector3(tx, 0, tz); f.ready = pk.state !== 'rest'; f.update(dt, pk.state === 'rest' ? 1.2 : 3.4); });
     if (pk.state === 'close' && live.some((d) => d.fig.pos.distanceTo(lead.pos) < 3.0)) {      // the fight is the file in the vault, everyone on its middle line, as in Halwen's pipe
       const wr = under.walk.find((r) => inR(lead.pos.x - under.ox, lead.pos.z - under.oz, r)), axis = wr && wr[1][0] - wr[0][0] < wr[1][1] - wr[0][1] ? 'z' : 'x', g0 = live[0].fig, dir = (axis === 'x' ? Math.sign(g0.pos.x - lead.pos.x) : Math.sign(g0.pos.z - lead.pos.z)) || 1;
-      pk.state = 'fight'; swarmFight(live, true, 'drains', [lead.pos.x, lead.pos.z], dir, axis, `Goblins, ${live.length}. Scratching, everywhere.`, { pipe: true }); fight.drains = pk; } } }
+      pk.state = 'fight'; swarmFight(live, true, 'drains', [lead.pos.x, lead.pos.z], dir, axis, `Goblins, ${live.length}. Scratching, everywhere.`, { pipe: true }).drains = pk; } } }
 function hunt(dt) {
   if (under && under.cur === 1) { underHunt(dt); return; }      // below the ground nothing of the country hunts the party; what lives below does
   if (bank && bank.cur === 1) return;
@@ -2652,7 +2652,12 @@ function denLayout() {
       if (two && q < 2 && !lone) f.to = new THREE.Vector3(fx + ahead + 2.2 - dead * 0.5, 0, z0 + (q === 0 ? -1.0 : 1.0)); else if (two && q >= 2) f.to = new THREE.Vector3(fx + ahead + 4.2 + (q - 2) * 1.9, 0, z0 + 0.2);
       else f.to = new THREE.Vector3(fx + ahead + 2.15 + q * 1.9 - dead * 0.25, 0, z0 + (q ? (q % 2 ? -0.5 : 0.4) : 0) + [0, 1.35, -1.35][Math.min(2, dead)]); q++; } }
 }
-function startDen() {
+function startDen() {      // T3 (sitting 94): the Causeway gap on the open rules' turns; the Hang as a joint act of three
+  const lead = party[0], fx = Math.min(lead.pos.x + 1, den.at[0] - 7.5), orks = slice.enemies.map((d) => ({ fig: den.orks[d.id], data: { ...d, kindName: 'Ork' } })).filter((q) => q.fig);
+  state.fightAt = den.place; return tacBeat(orks, { why: 'den', at: [fx, den.at[1]], dir: 1, form, place: true, line: 'The den has gone quiet. Then they come out of the gap.', tag: 'passage', hang: true,
+    end: (e) => { const won = e.result === 'won'; if (won) e.finds = slice.finds || ''; for (const q of orks) { if (q.fig) q.fig.ready = false; } denEnd({ ...e, costs: e.costs || [] }); } });
+}
+function startDenOld() {
   mode = 'fight'; const lead = party[0]; for (const f of party) { f.to = null; f.ready = true; } for (const f of Object.values(den.orks)) f.ready = true;
   const P = slice.party.filter((u) => present(u.id)).map((u) => { const g = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + g.hp, atk: u.atk + g.atk, gains: levels ? levels.gains(u.id) : [] }; });
   fight = new Fight({ ...slice, party: P, joint: P.length === 3 ? slice.joint : null, form, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind) }, makeRng(Math.floor(tNow * 1000) + 7)); fight.den = true; fight.fx = Math.min(lead.pos.x + 1, den.at[0] - 7.5);
@@ -2660,7 +2665,7 @@ function startDen() {
 }
 function card(html, button, then) { const c = $('card'); c.innerHTML = html + `<button type="button" id="cardgo">${button}</button>`; c.hidden = false; $('cardgo').onclick = () => { c.hidden = true; then && then(); }; $('cardgo').focus(); }
 function denEnd(e) {
-  for (const f of party) f.ready = false; den.spent = e.result === 'won'; form = fight.form;
+  for (const f of party) f.ready = false; den.spent = e.result === 'won'; if (fight && fight.form) form = fight.form;
   if (e.result === 'won') { const got = levels ? levels.award(levels.worth(fight.enemies.map(() => '1/2')), fight.party.map((u) => u.id)) : null; state.lastTally = got;
     card(`<h1>The gap is open</h1><p class="k">What it cost</p>${e.costs.map((x) => `<p>${x}</p>`).join('')}<p class="k">What was found</p><p>${e.finds}</p>` + (got ? `<p class="k">What it was worth</p><p>${got.total} in all, ${got.each} each. ${Object.keys(NAMES).map((id) => `${NAMES[id]}: level ${levels.who[id].level}, ${levels.toNext(id)} to the next`).join('. ')}.</p>` + got.ups.map((u) => `<p class="k">${NAMES[u.id]} is level ${u.level}</p><p>${u.hp} more hit points.${u.own ? ` <b>${u.own.name}.</b> ${u.own.does}` : ''}</p>`).join('') : ''), 'Go on', null); }
   else card('<h1>The road keeps them</h1><p>Nobody is left standing at the pack\'s wall.</p>', 'Back to the Watchhouse yard', () => { const b = houses.find((h) => h.plan === 'watchhouse'); party.forEach((f, i) => { f.pos.set(b.at[0] - 8 - i, 0, b.at[1] + 1.6); f.anim = null; f.to = null; }); for (const [id, f] of Object.entries(den.orks)) { f.pos.set(f.home0[0], 0, f.home0[1]); f.anim = null; f.to = null; f.ready = false; if (id === 'ork3') f.setKind('ork-shield'); } trail.length = 0; });
@@ -2884,12 +2889,12 @@ function stageW12(beat) {
   say(`${beat.title}. Under Halwen's service yard: the Last Gardens' cistern. Sella Morn has stopped selling water; the level is falling.`);
   story.cues = (story.cues || []).concat([{ at: tNow + 3.8, fn: () => say('Scraping, east, past the black water: something digging at the seam.') }]);
 }
-function w12Step(dt) { const run = story.run; if (!run || run.id !== 'W12') return; run.t += dt; for (const q of run.gobs) if (!(mode === 'fight' && fight && fight.swarm)) { if (!q.done) { q.fig.ready = run.step !== 'down'; q.fig.face = -1; } q.fig.update(dt); }
+function w12Step(dt) { const run = story.run; if (!run || run.id !== 'W12') return; run.t += dt; for (const q of run.gobs) if (!inFight(q)) { if (!q.done) { q.fig.ready = run.step !== 'down'; q.fig.face = -1; } q.fig.update(dt); }
   if (mode !== 'walk') return; const lead = party[0], lx = lead.pos.x - run.U.ox, lz = lead.pos.z - run.U.oz, x0 = run.culv.rect[0][0];
   if (run.step === 'down' && Math.hypot(lx - (x0 - 0.6), lz - run.cz) < 3.2) { run.step = 'mouth'; say('The culvert: a crawl a metre wide. Merrick cannot fit. Rafe and Edda go in.'); }
   if ((run.step === 'down' || run.step === 'mouth') && lx > x0 - 0.2 && Math.abs(lz - run.cz) < 0.8) { run.step = 'fight'; const g0 = run.gobs[0].fig;
     swarmFight(run.gobs, true, 'w12', [lead.pos.x, run.U.oz + run.cz], 1, 'x', 'Eyes shine back the lamp. They come along the pipe one at a time.', { pipe: true, joint: run.joint }); g0.face = -1;
-    story.cues = (story.cues || []).concat([{ at: tNow + 2.5, fn: () => { if (fight && fight.swarm && fight.swarm.why === 'w12') say('Floor and Roof: hold Rafe until Edda is ready, then call it.'); } }]); } }
+    story.cues = (story.cues || []).concat([{ at: tNow + 2.5, fn: () => { if (tac && tac.beat && tac.beat.why === 'w12' && !tac.over) say('Floor and Roof: hold Rafe until Edda is ready, then call it.'); } }]); } }
 function w12Hit(id) { const run = story.run; if (!run || run.id !== 'W12' || run.hit[id]) return; if (id === 'rafe') { run.hit.rafe = true; say('A blade along Rafe\'s face: his cheek opened, eye to ear.'); } else if (id === 'edda') { run.hit.edda = true; say('Teeth in Edda\'s calf.'); } }
 function w12End(run, e) {
   for (const f of party) f.ready = false; for (const q of run.gobs) q.fig.ready = false;
@@ -3113,11 +3118,11 @@ function w16Fight(run) { const [hx, hz] = run.W(W16.gap[0] - 0.6, W16.gap[1]);
   if (!orks.length) { const base = slice.enemies; orks = [0, 1, 2].map((i) => { const [x, z] = run.W(-77 - i * 1.4, 0), f = new Fig(i === 2 ? 'ork-shield' : 'ork-cleaver', x, z, 1); f.speed = 1.3; f.update(0); return { fig: f, data: { ...base[i === 2 ? 2 : 0], id: 'w16o' + i } }; }); run.mine = orks; }
   const joint = { id: 'crab', name: 'The Crab', needs: ['rafe', 'merrick'], says: 'Back to back, turning together: neither is taken from behind, and the two give ground together.', out: W16.out };
   swarmFight(orks, true, 'w16', [hx, hz], -1, 'x', 'In the corridor: the den\'s three. The one with the shield goes round by the chapel door to come at their backs. Bring the two out; do not clear it.', { joint });
-  fight.data.between = true; run.orks = orks;
-  story.cues = (story.cues || []).concat([{ at: tNow + 2.5, fn: () => { if (fight && fight.swarm && fight.swarm.why === 'w16') say('The Crab: Rafe and Merrick back to back. Twice, and they are out.'); } }]); }
+  tac.extra.between = true; tac.extra.crabOut = W16.out; run.orks = orks;
+  story.cues = (story.cues || []).concat([{ at: tNow + 2.5, fn: () => { if (tac && tac.beat && tac.beat.why === 'w16' && !tac.over) say('The Crab: Rafe and Merrick back to back. Twice, and they are out.'); } }]); }
 function w16End(run, e) { for (const f of party) f.ready = false; for (const q of run.orks || []) q.fig.ready = false;
   if (e.result !== 'won') { card('<h1>The den keeps them</h1><p>The company is down in the corridor. Begin the beat again.</p>', 'Begin again', () => w16Clear(run, true)); return; }
-  run.step = 'wall'; run.qt = 0; for (const q of run.orks || []) { if (run.pk) { const d = run.pk.dogs.find((x) => x.fig === q.fig); if (d && fight && fight.unit(q.data.id) && fight.unit(q.data.id).down) d.down = true; } }
+  run.step = 'wall'; run.qt = 0; for (const q of run.orks || []) { if (run.pk) { const d = run.pk.dogs.find((x) => x.fig === q.fig); if (d && beatDown(q.data.id)) d.down = true; } }
   const [gx, gz] = run.W(-61.5, 2.2), D = run.folk.dack; storyParty().forEach((id, i) => { const f = party[IX[id]], [px, pz] = run.W(-60 + i * 1.2, -2.4 + (i % 2) * 0.9); f.pos.set(px, 0, pz); f.to = null; f.anim = null; f.update(0); }); trail.length = 0;      // out in the court, clear of where the wall goes D.gone = false; D.f.pos.set(gx, 0, gz); D.f.to = null; D.f.mesh.visible = D.f.shadow.visible = true; D.f.update(0);
   const H = run.folk.harne; H.f.pos.set(gx + 0.4, 0, gz - 1.6); H.f.mesh.visible = H.f.shadow.visible = true; H.f.to = null; H.f.play('fall', 0.01, true); H.f.update(0);
   say('They come out back to back with Dack between them, and Harne. Dack\'s arm is broken; Harne is dead.');
@@ -3125,7 +3130,7 @@ function w16End(run, e) { for (const f of party) f.ready = false; for (const q o
     { at: tNow + 4.5, fn: () => say('Brother Coll Hathe carries one stone.') }]); }
 function w16Wall(run, dt) { if (run.step !== 'wall' || run.rise == null) return; run.rise = Math.min(1, run.rise + dt / 6); foldWall(run.L, run.rise); const C = run.folk.coll.f; if (run.stone) { run.stone.position.set(C.pos.x + 0.25 * C.face, C.pos.y + 1.0, C.pos.z + 0.1); if (!C.to) { root.remove(run.stone); run.stone = null; } }
   if (run.rise >= 1 && !run.stone && !run.carded) { run.carded = true; w16Finish(run); } }
-function w16Finish(run) { const got = levels ? levels.award(levels.worth((run.orks || []).filter((q) => fight && fight.unit(q.data.id) && fight.unit(q.data.id).down).map((q) => q.data.challenge || '1/2')), storyParty()) : null;
+function w16Finish(run) { const got = levels ? levels.award(levels.worth((run.orks || []).filter((q) => beatDown(q.data.id)).map((q) => q.data.challenge || '1/2')), storyParty()) : null;
   card(`<h1>The Fold</h1><p>Harne went first into the den against Rafe's word, and was killed in its corridor. Dack's arm was broken bringing him out.</p><p>The court is walled in front of the packed door, and Brother Coll carried one stone of it.</p><p><b>Cost.</b> Harne. Dack's arm.</p><p><b>Found.</b> In the corridor, by the plunder pile: a hewer's lamp with its wick cut. Cut into it by hand, three strokes and a ring, the same mark as on Rafe's sword. The court walled.</p><p><b>The Crab.</b> Used here for the first time.</p>${got && got.total ? `<p>Worth ${got.total}, ${got.each} each.</p>` : ''}`, 'Go on', () => {
     for (const k in run.folk) { const q = run.folk[k]; q.f.mesh.visible = q.f.shadow.visible = false; } if (run.mine) for (const q of run.mine) q.fig.mesh.visible = q.fig.shadow.visible = false; if (run.pk) run.pk.beat = false;
     story.spent = (story.spent || []).concat(['Harne', "Dack's arm"]); story.finds = (story.finds || []).concat(["a hewer's lamp with its wick cut (three strokes and a ring)", 'the court walled']); story.learned = (story.learned || []).concat(['The Crab']);
@@ -3247,7 +3252,10 @@ function stageW2(beat) {
   story.run = { id: 'W2', b, step: 'yard', gobs: [{ fig: yardG, data: goblinData('gy'), where: 'yard' }, { fig: passG, data: goblinData('gp'), where: 'passage' }] };
   say(`${beat.title}. The house is held. Its people are at the Outside Fire.`);
 }
-function beatFight(g, passage) {
+function beatFight(g, passage) {      // T3 (sitting 94): on the open rules' turns
+  return tacBeat([g], { why: 'beat', form: 'file', line: 'They wait for a turned back and go for a hand or an ankle.', tag: passage ? 'passage' : undefined, shim: (F) => { F.beatFight = g; }, end: (e, F) => beatEnd(e, F) });
+}
+function beatFightOld(g, passage) {
   mode = 'fight'; for (const f of party) { f.to = null; f.ready = true; } g.fig.ready = true;
   const P = slice.party.filter((u) => present(u.id)).map((u) => { const gr = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + gr.hp, atk: u.atk + gr.atk, gains: levels ? levels.gains(u.id) : [] }; });
   fight = new Fight({ ...slice, party: P, joint: P.length === 3 ? slice.joint : null, enemies: [g.data], tell: `Goblin. ${g.data.counter}`, finds: '', form: 'file', passage: !!passage, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind) }, makeRng(Math.floor(tNow * 1000) + 3));
@@ -3259,15 +3267,15 @@ function beatLayout(dt) {
   alive.forEach((u, i) => { party[IX[u.id]].to = new THREE.Vector3(fx - dir * i * 1.3, 0, fz + (i % 2 ? 0.15 : -0.1)); });
   if (!fight.unit(g.data.id).down) g.fig.to = new THREE.Vector3(fx + dir * 1.25, 0, fz); g.fig.update(dt, 3.0);
 }
-function beatEnd(e) {
-  const run = story.run, g = fight.beatFight; for (const f of party) f.ready = false; g.fig.ready = false;
+function beatEnd(e, F = fight) {
+  const run = story.run, g = F.beatFight; for (const f of party) f.ready = false; g.fig.ready = false;
   if (e.result !== 'won') { card('<h1>The house keeps them</h1><p>The goblins hold the Watchhouse.</p>', 'Back to the Outside Fire', () => { const fire = state.places.find((p) => p.id === 'z3-10'); party.forEach((f) => { if (!f.away) { f.pos.set(fire.x + 3, 0, fire.z + 3); f.anim = null; } }); trail.length = 0; for (const q of run.gobs) { if (!q.done) { q.fig.anim = null; } } camAt.set(fire.x, 0, fire.z); }); return; }
   g.done = true; g.fig.play('fall', 0.9, true);
   if (g.where === 'yard') { run.step = 'passage'; say('The one in the yard is down. One more, at the hall end of the passage.'); }
   else { run.step = 'post'; story.wounds.push({ who: 'rafe', where: 'left forearm', beat: 'W2' }); saveStory(); say('A shiv through Rafe\'s left forearm.'); if (talk) talk.call('hit_taken', { who: 'rafe', every: 0 }); }
 }
 function w2Step(dt) {
-  const run = story.run; if (!run || run.id !== 'W2') return; for (const q of run.gobs) if (!(mode === 'fight' && fight && fight.beatFight === q)) q.fig.update(dt);
+  const run = story.run; if (!run || run.id !== 'W2') return; for (const q of run.gobs) if (!inFight(q)) q.fig.update(dt);
   if (mode !== 'walk') return; const lead = party[0], b = run.b;
   if (run.step === 'yard') { const g = run.gobs[0]; g.fig.ready = true; g.fig.face = Math.sign(lead.pos.x - g.fig.pos.x) || 1; if (lead.pos.distanceTo(g.fig.pos) < 4.5) beatFight(g, false); }
   else if (run.step === 'passage') { const g = run.gobs[1]; if (state.room === b.plan + '-4' && lead.pos.distanceTo(g.fig.pos) < 3.2) beatFight(g, true); }
@@ -3335,7 +3343,7 @@ function w3LastStand(run) {
   const seed = standSeed(lu, burst.map((q) => q.data)); run.stand = { f: new Fight({ party: [lu], enemies: burst.map((q) => q.data), tell: '', form: 'file', passage: false }, makeRng(seed)), gobs: burst, acc: 0, seed };
   run.stand.f.events.length = 0; lew.ready = true; lew.face = 1; cue(0.6, () => say('From the yard: the axe.'));
 }
-function w3StandStep(dt, run) { const S = run.stand; if (!S) return; if (S.done) { for (const q of S.gobs) if (!(mode === 'fight' && fight && fight.swarm && fight.swarm.gobs.includes(q))) q.fig.update(dt); lew.update(dt); return; } S.acc += dt; while (S.acc >= 0.05 && !S.f.over) { S.acc -= 0.05; S.f.tick(0.05); }
+function w3StandStep(dt, run) { const S = run.stand; if (!S) return; if (S.done) { for (const q of S.gobs) if (!inFight(q)) q.fig.update(dt); lew.update(dt); return; } S.acc += dt; while (S.acc >= 0.05 && !S.f.over) { S.acc -= 0.05; S.f.tick(0.05); }
   const fig = (id) => id === 'lew' ? lew : (S.gobs.find((q) => q.data.id === id) || {}).fig;
   for (const e of S.f.events.splice(0)) {
     if (e.t === 'attack') { const a = fig(e.from), t = fig(e.to); if (a && t) { a.face = Math.sign(t.pos.x - a.pos.x) || a.face; a.play('attack', 0.55); if (e.hit) setTimeout(() => { if (!(t.anim && t.anim.name === 'fall')) t.play('hurt', 0.5); }, 220); } }
@@ -3346,7 +3354,12 @@ function w3StandStep(dt, run) { const S = run.stand; if (!S) return; if (S.done)
     say(S.left.length ? `Lew Ashby is down at the ditch mouth. ${S.left.length} of them over him.` : 'Lew Ashby is down at the ditch mouth, and so are they.'); }
 }
 // a fight with more than one in it, in the country: the party's numbers, the formation chosen (the File in a passage)
-function swarmFight(gobs, passage, why, at, dir, axis, line, opt = {}) {
+function swarmFight(gobs, passage, why, at, dir, axis, line, opt = {}) {      // T3 (sitting 94): on the open rules' turns
+  const swarm = { gobs, why, axis: axis || 'x' };
+  return tacBeat(gobs, { why, at, dir, axis, pipe: !!opt.pipe, joint: opt.joint || null, form: passage ? 'file' : form, line: line || `Goblins, ${gobs.length}. They wait for a turned back and go for a hand or an ankle.`, tag: passage ? 'passage' : undefined,
+    shim: (F) => { F.swarm = swarm; }, end: (e, F) => { if (why === 'w0' && at && e.result === 'won') party.forEach((f, i) => { if (!f.away) { f.pos.set(at[0] + i * 0.12, 0, at[1] - i * 1.1); f.to = null; f.update(0); } }); swarmEnd(e, F); } /* W0: they fall back to where they held the passage */, onHit: (e) => { if (why === 'w12' && e.hit) w12Hit(e.to); }, onJoint: () => { if (why === 'w12' && story.run) story.run.floorUsed = true; } });
+}
+function swarmFightOld(gobs, passage, why, at, dir, axis, line, opt = {}) {
   mode = 'fight'; const lead = party[0]; for (const f of party) { f.to = null; f.busy = false; f.ready = true; } for (const q of gobs) { q.fig.ready = true; q.fig.to = null; }
   const P = slice.party.filter((u) => present(u.id)).map((u) => { const gr = levels ? levels.grown(u.id) : { hp: 0, atk: 0 }; return { ...u, hp: u.hp + gr.hp, atk: u.atk + gr.atk, gains: levels ? levels.gains(u.id) : [] }; });
   fight = new Fight({ ...slice, party: P, joint: opt.joint || (P.length === 3 ? slice.joint : null), pipe: !!opt.pipe, enemies: gobs.map((q) => q.data), tell: line || `Goblins. ${gobs[0].data.counter}`, finds: '', form: passage ? 'file' : form, passage: !!passage, deaf: !!(wx && wx.deaf), blind: !!(wx && wx.blind) }, makeRng(Math.floor(tNow * 1000) + 7));
@@ -3361,10 +3374,10 @@ function swarmLayout(dt) {
   let k = 0; for (const q of S.gobs) { if (fight.unit(q.data.id).down) { q.fig.update(dt); continue; } const off = 1.3 + k * (pipe ? 1.2 : 0.95); q.fig.to = pt(off, Z ? 0.35 + (k % 2 ? 0.2 : 0) : pipe ? 0 : (k % 2 ? 0.45 : -0.2)); q.fig.update(dt, 3.0); k++; }
   if (Z) { for (const u of alive) party[IX[u.id]].face = 1; for (const q of S.gobs) if (!fight.unit(q.data.id).down) q.fig.face = -1; }
 }
-function swarmEnd(e) {
-  const run = story.run, S = fight.swarm; for (const f of party) f.ready = false; for (const q of S.gobs) q.fig.ready = false;
-  if (S.why === 'drains') { const pk = fight.drains; pk.spent = true; for (const q of S.gobs) if (fight.unit(q.data.id).down) q.down = true;      // a fight in the drains, outside the story
-    if (e.result === 'won') { const got = levels ? levels.award(levels.worth(S.gobs.map((q) => q.data.challenge || '1/4')), fight.party.map((u) => u.id)) : null; state.lastTally = got; say(`It is over.${got ? ` Worth ${got.total}, ${got.each} each.` : ''}`); }
+function swarmEnd(e, F = fight) {
+  const run = story.run, S = F.swarm; for (const f of party) f.ready = false; for (const q of S.gobs) q.fig.ready = false;
+  if (S.why === 'drains') { const pk = F.drains; pk.spent = true; for (const q of S.gobs) if (F.unit(q.data.id).down) q.down = true;      // a fight in the drains, outside the story
+    if (e.result === 'won') { const got = levels ? levels.award(levels.worth(S.gobs.map((q) => q.data.challenge || '1/4')), F.party.map((u) => u.id)) : null; state.lastTally = got; say(`It is over.${got ? ` Worth ${got.total}, ${got.each} each.` : ''}`); }
     else say('The company is down. They come to where they fell, in the dark of the drain.'); return; }
   if (S.why === 'w12') { w12End(run, e); return; }
   if (S.why === 'w16') { w16End(run, e); return; }
@@ -3399,7 +3412,7 @@ function w3After(b, burning) {
 }
 function w3Step(dt) {
   const run = story.run; if (!run || run.id !== 'W3') return; run.t += dt;
-  for (const q of [...run.gobs, ...(run.hall || [])]) if (!(mode === 'fight' && fight && fight.swarm && fight.swarm.gobs.includes(q))) q.fig.update(dt);
+  for (const q of [...run.gobs, ...(run.hall || [])]) if (!inFight(q)) q.fig.update(dt);
   if (run.step !== 'end' && !run.stand) { lew.update(dt); if (run.step === 'yard' || run.step === 'stone') { run.swing = (run.swing || 0) + dt; if (run.swing > 2.6) { run.swing = 0; lew.face = 1; lew.play('attack', 0.6); } } }      // Lew holds the ditch mouth
   if (run.stand) w3StandStep(dt, run);
   if (mode !== 'walk') return; w3Ward(dt, run); const lead = party[0];
@@ -3433,7 +3446,7 @@ function stageW0(beat) {
 }
 function w0Step(dt) {
   const run = story.run; if (!run || run.id !== 'W0') return; run.t += dt;
-  for (const q of run.watch) q.fig.update(dt); for (const q of [...run.orks, ...run.more]) if (!(mode === 'fight' && fight && fight.swarm && fight.swarm.gobs.includes(q))) q.fig.update(dt);
+  for (const q of run.watch) q.fig.update(dt); for (const q of [...run.orks, ...run.more]) if (!inFight(q)) q.fig.update(dt);
   if (mode !== 'walk') return; const lead = party[0];
   if (run.step === 'hold') { const [dx, dz] = run.door; run.orks.forEach((q, i) => { q.fig.to = new THREE.Vector3(dx + 0.3, 0, dz + 0.4 + i * 1.2); });
     if (run.t > 3 && run.orks[0].fig.pos.distanceTo(lead.pos) < 3.2) { const at = [lead.pos.x, lead.pos.z]; swarmFight(run.orks, true, 'w0', at, 1, 'z', 'Orks in the door. In the passage, thrust: one at a time, and Merrick over Rafe\'s shoulder.'); } }
@@ -3587,7 +3600,7 @@ function figOf(id) { if (IX[id] !== undefined) return party[IX[id]]; if (fight &
 let tac = null, SHEETS = null, tacUI = null; setTimeout(() => loadSheets(), 0);
 const TAC_KINDS = new Set(['greymaw', 'goblin', 'ork', 'troll', 'ogre', 'gravenback', 'boar', 'sinkbreath', 'crawler', 'fluecowl', 'clapperhang', 'slabfleece']);      // T3: the special fights too (sitting 93)
 const FLEE_TEXT = { clapperhang: 'It goes back up the rope to its bell.', slabfleece: 'The old ram breaks off and goes back to the flock.', fluecowl: 'It lets go and goes up the flue, fast.' };
-const tacOk = (pk) => !pk.beat && !story.run && TAC_KINDS.has(pk.kind || 'greymaw');
+const tacOk = (pk) => !pk.beat && TAC_KINDS.has(pk.kind || 'greymaw');      // a story run's own fights (W15's crawler) go on the turns too
 let WORKS = null;
 async function loadSheets() { if (SHEETS) return SHEETS; for (const b of ['../data/', 'data/']) { try { const r = await fetch(b + 'rules/sheets.json'); if (r.ok) { SHEETS = await r.json(); const w = await fetch(b + 'rules/workings.json'); if (w.ok) WORKS = await w.json(); const c = await fetch(b + 'things/crafts.json'); if (c.ok && WORKS) WORKS.crafts = (await c.json()).workings; break; } } catch (e) { /* the next */ } } return SHEETS; }      // from the repository one folder up; published, beside the page
 // the three's workings (O45: learned by levelling, at 1 and 3, two at most) and their hit dice, kept between fights
@@ -3599,7 +3612,7 @@ function workingText(name) { const a = WORKS && [...(WORKS.new_workings || []), 
 const amod = (s) => Math.floor(((s || 10) - 10) / 2), sgn = (n) => (n >= 0 ? '+' : '−') + Math.abs(n);
 function partyUnit(id) { const sh = SHEETS && SHEETS[id], base = slice.party.find((u) => u.id === id), gr = levels ? levels.grown(id) : { hp: 0, atk: 0 }, lv = levels ? levels.who[id].level : 3, prof = lv >= 5 ? 3 : 2, f = party[IX[id]];
   const ab = sh ? sh.abilities : { str: 16, dex: base.dex, con: 14, int: 10, wis: 10, cha: 10 }, atkB = base.atk + gr.atk;
-  const attacks = (sh ? sh.attacks : [{ id: 'main', name: 'Strike', kind: 'melee', dmg: base.dmg }]).map((a) => ({ ...a, atk: atkB, reach: a.reach_m || 1.5 }));
+  const attacks = (sh ? sh.attacks : [{ id: 'main', name: 'Strike', kind: 'melee', dmg: base.dmg }]).map((a) => ({ ...a, atk: atkB, reach: a.reach_m || 1.5, heavy: a.id === 'maul' }));
   const drilled = /Fighter/.test(sh ? sh.way : ''), strong = /Barbarian/.test(sh ? sh.way : '');
   return { id, side: 'party', name: NAMES[id], x: f.pos.x, z: f.pos.z, hp: base.hp + gr.hp, max: base.hp + gr.hp, ac: base.ac, speed: (SHEETS && SHEETS.speed_m) || 9, dexScore: ab.dex, strScore: ab.str, wisScore: ab.wis, level: lv, prof,
     attacks, athletics: amod(ab.str) + prof, acrobatics: amod(ab.dex), critOn: drilled && lv >= 3 ? 19 : 20, secondWind: drilled, surge: drilled && lv >= 2, extraAttacks: lv >= 5 ? 1 : 0,
@@ -3622,6 +3635,32 @@ function tacStart(pk) {
   tac = new Tactics({ units, field: tacField, extra: { oil: !!(pk.extra && pk.extra.oil), walled: !!(pk.sides && pk.sides.wall), lampGone: lampGone() || !!(pk.extra && pk.extra.noLamp) }, packBreaks: pk.dogs.some((d) => d.data.breaks) ? makeRng(Math.floor(tNow * 1000) + 3)() < 0.75 : false }, makeRng(pk.dogs.length * 104729 + Math.floor(tNow * 1000)));
   tac.pack = pk; tac.wait = 0.4; fight = null; tacUI = tacUI || tacPanels(); tacUI.log.replaceChildren(); tacUI.wrap.hidden = false;
   say(`${pk.kindName || 'Greymaw'}. ${pk.counter} Roll for initiative.`); if (talk) talk.call('start', { who: 'rafe', every: 0 }); tacTake(); tacOrders(); }
+// T3 (sitting 94): a beat's fight on the open rules' turns. The three stand in the formation's places (in a pipe, one behind
+// another), the foes where they stand, or in front if they are far; each beat keeps its own end, its joint act and its hooks.
+let lastBeatF = null;
+function inFight(q) { return (mode === 'fight' && fight && ((fight.swarm && fight.swarm.gobs.includes(q)) || fight.beatFight === q)) || (mode === 'tactic' && tac && tac.units.some((u) => u.dog === q)); }
+function beatDown(id) { const F = (fight && fight.unit) ? fight : lastBeatF; const u = F && F.unit(id); return !!(u && u.down); }
+function tacBeat(gobs, o) {
+  if (!SHEETS) loadSheets(); mode = 'tactic'; const lead = party[0], ids = ['rafe', 'merrick', 'edda'].filter((id) => present(id));
+  const [fx, fz] = o.at || [lead.pos.x, lead.pos.z], dir = o.dir || Math.sign(gobs[0].fig.pos.x - fx) || 1, Z = o.axis === 'z', pt = (a, c) => Z ? [fx + c, fz + dir * a] : [fx + dir * a, fz + c], slots = SLOTS[o.form] || SLOTS.file;
+  const units = ids.map((id, i) => { const u = partyUnit(id), sl = o.pipe ? [-i * 1.1, 0] : (slots[i] || [-i * 1.4, 0]), [x, z] = pt(Z ? sl[0] * 0.85 : sl[0], Z ? -0.12 * i : sl[1]); if (canGo(x, z)) { u.x = x; u.z = z; } return u; });
+  gobs.forEach((q, k) => { const u = enemyUnit(q, k, q.data.kindName || 'Goblin', null); u.shieldVal = q.data.shield || 0; const far = Math.hypot(q.fig.pos.x - fx, q.fig.pos.z - fz) > 9 || o.place; if (far) { const [x, z] = pt(1.6 + k * (o.pipe ? 1.2 : 0.95), o.pipe ? 0 : (k % 2 ? 0.55 : -0.35)); if (canGo(x, z)) { u.x = x; u.z = z; } } units.push(u); });
+  { const en = units.filter((q) => q.side === 'enemy'), cnt = {}; for (const q of en) cnt[q.name] = (cnt[q.name] || 0) + 1; const k = {}; for (const q of en) if (cnt[q.name] > 1) { k[q.name] = (k[q.name] || 0) + 1; q.name = `${q.name} ${k[q.name]}`; } }
+  { const ed = units.find((q) => q.id === 'edda'); if (ed) ed.lamp = !lampGone(); }
+  for (const id of ids) { const f = party[IX[id]]; f.busy = true; f.to = null; f.ready = true; } for (const q of gobs) { q.fig.ready = true; q.fig.to = null; }
+  const joints = new Set([...(o.joint ? [o.joint.id] : []), ...(o.hang && ids.length === 3 ? ['hang'] : []), ...((story.learned || []).includes('Floor and Roof') ? ['floor'] : []), ...((story.learned || []).includes('The Crab') ? ['crab'] : [])]);
+  tac = new Tactics({ units, field: tacField, extra: { pipe: !!o.pipe, between: !!o.between, crabOut: o.joint && o.joint.out, joints: [...joints], oil: false, lampGone: lampGone() }, packBreaks: gobs.some((q) => q.data.breaks) }, makeRng(Math.floor(tNow * 1000) + 7));
+  tac.beat = o; tac.pack = { kind: 'beat', dogs: gobs, spent: false }; tac.wait = 0.4; fight = null; tacUI = tacUI || tacPanels(); tacUI.log.replaceChildren(); tacUI.wrap.hidden = false;
+  state.log = []; say(`${o.line} Roll for initiative.`); if (talk) talk.call('start', { who: 'rafe', tag: o.tag, every: 0 }); tacTake(); tacOrders(); return o; }
+function tacBeatEnd(e) { const o = tac.beat, T = tac;
+  { const h = hdState(); for (const q of T.units) if (q.side === 'party') h[q.id] = { hd: q.hd, ex: q.exhaustion || 0 }; hdSave(h); }
+  for (const id of ['rafe', 'merrick', 'edda']) { const f = party[IX[id]]; f.busy = false; f.to = null; if (!(f.anim && f.anim.name === 'fall') || e.result === 'won') f.anim = null; }
+  for (const u of T.units) if (u.side === 'enemy' && u.dog && u.down && !u.fled && u.fig) u.fig.play('fall', 0.9, true);
+  const F = { unit: (id) => T.unit(id) || { down: false }, party: T.units.filter((u) => u.side === 'party'), enemies: T.units.filter((u) => u.side === 'enemy'), form: o.form || form, data: {}, over: e }; F.drains = o.drains; if (o.shim) o.shim(F); lastBeatF = F;
+  tacUI.ring.visible = tacUI.reach.visible = false; $('orders').replaceChildren(); mode = 'walk'; state.fights = (state.fights || 0) + 1; state.lastResult = e.result;
+  const line = e.result === 'won' ? 'It is over.' : 'The company is down.'; say(line); const li = document.createElement('li'); li.textContent = line; tacUI.log.append(li);
+  const t0 = tac; setTimeout(() => { if (tac === t0) { tac = null; if (mode === 'walk') tacUI.wrap.hidden = true; } }, 6000);
+  fight = F; o.end(e, F); setTimeout(() => { if (fight === F) fight = null; }, 0); }
 function tacPanels() { const wrap = document.createElement('section'); wrap.id = 'tacwrap'; wrap.setAttribute('aria-label', 'The fight'); wrap.style.cssText = 'position:fixed;left:14px;top:14px;width:min(40vw,430px);max-height:62vh;overflow:auto;background:rgba(14,13,12,.78);color:#e8e1cf;font:13px/1.35 Georgia,serif;padding:10px 12px;border-left:3px solid #8a2b20';
   const order = document.createElement('p'); order.style.cssText = 'margin:0 0 6px;font-size:14px'; const log = document.createElement('ol'); log.style.cssText = 'margin:0;padding-left:18px'; wrap.append(order, log); document.body.append(wrap);
   const ring = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 64), new THREE.MeshBasicMaterial({ color: 0xd8c99a, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.visible = false; root.add(ring);
@@ -3630,11 +3669,14 @@ function tacPanels() { const wrap = document.createElement('section'); wrap.id =
 function tacFig(u) { return u.side === 'party' ? party[IX[u.id]] : u.fig; }
 function tacTake() { if (!tac) return; for (const e of tac.events.splice(0)) {
     if (e.t === 'roll' || e.t === 'attack' || e.t === 'say' || e.t === 'down' || e.t === 'flee') { const li = document.createElement('li'); li.textContent = e.text; if (e.t === 'attack' && e.hit) li.style.color = '#f0d9a8'; tacUI.log.append(li); while (tacUI.log.children.length > 14) tacUI.log.firstChild.remove(); tacUI.wrap.scrollTop = 1e6; }
+    if (e.t === 'attack' && tac.beat && tac.beat.onHit) tac.beat.onHit(e);
+    if (e.t === 'attack' && e.hit && e.to === 'merrick' && story.run && story.run.id === 'W15') w15Hit();
+    if (e.t === 'joint') { const li = document.createElement('li'); li.textContent = e.text; li.style.color = '#cfe0a8'; tacUI.log.append(li); say(e.text); if (tac.beat && tac.beat.onJoint) tac.beat.onJoint(e); }
     if (e.t === 'attack') { const a = tacFig(tac.unit(e.from)), b = tacFig(tac.unit(e.to)); if (a && b) { a.face = Math.sign(b.pos.x - a.pos.x) || a.face; a.play('attack', 0.55); if (e.hit) setTimeout(() => { if (!(b.anim && b.anim.name === 'fall')) b.play('hurt', 0.5); }, 220); } say(e.text); tac.wait = Math.max(tac.wait, 0.9); }
     else if (e.t === 'down') { const f = tacFig(tac.unit(e.id)); if (f) f.play('fall', 0.9, true); }
     if (e.t === 'roll' && e.kind === 'death' && /back, with 1/.test(e.text)) { const f = tacFig(tac.unit(e.from)); if (f) f.anim = null; }
     else if (e.t === 'lime') { if (tac.pack.kind === 'crawler' && gal && gal.cart && !state.lime) gal.cart.sacks.visible = false; say(e.text); const li = document.createElement('li'); li.textContent = e.text; tacUI.log.append(li); }
-    else if (e.t === 'lamp_gone') say(e.text);
+    else if (e.t === 'lamp_gone') { say(e.text); if (story.run && story.run.id === 'W15') story.run.lampGone = true; }
     else if (e.t === 'flee' && ['crawler', 'clapperhang', 'fluecowl', 'slabfleece'].includes(tac.pack.kind)) { const u = tac.unit(e.id), f = tacFig(u); if (u.dog) u.dog.fled = true; if (f) { f.ready = false; f.anim = null; } if (tac.pack.kind === 'crawler') { tac.pack.state = 'home'; tac.pack.t = 0; } if (tac.pack.kind === 'slabfleece' && f && tac.pack.home) f.to = new THREE.Vector3(tac.pack.home[0], 0, tac.pack.home[1]); say(e.text); }
     else if (e.t === 'flee') { const u = tac.unit(e.id), f = tacFig(u); if (u.dog) u.dog.fled = true; if (f) { const ax = f.pos.x - party[0].pos.x || 1, az = f.pos.z - party[0].pos.z, L = Math.hypot(ax, az) || 1; u.runTo = [f.pos.x + ax / L * 40, f.pos.z + az / L * 40]; f.ready = false; } say(e.text); }
     else if (e.t === 'turn') { const u = tac.unit(e.id); tac.wait = Math.max(tac.wait, u.side === 'enemy' ? 0.5 : 0); }
@@ -3656,17 +3698,21 @@ function tacOrders() { if (!tac || !tacUI) return; const box = $('orders'); box.
     if (w === 'The ward' && !u.actionUsed && tacField.doorAt(u.x, u.z) && (state.salt || 0) > 0) btn('The ward (salt across the doorway)', () => tac.work(u.id, w), workingText(w));
     if (w === 'Cold light' && !u.actionUsed && !u.holding) btn('Cold light', () => tac.work(u.id, w), workingText(w)); }
   if (u.holding) btn(`Let the ${u.holding.toLowerCase()} go`, () => tac.letGo(u.id));
+  if (!u.actionUsed) { const J = tac.extra.joints || [];      // the joint acts this fight allows (the beat's own, and those the story has taught)
+    if (J.includes('floor') && u.id === 'rafe') for (const t of foes) if (tac.canHit(u, t, u.attacks[0])) btn(`Floor and Roof → ${t.name}`, () => tac.act(u.id, 'floor', t.id), 'Rafe flat with the point, Edda over his back with the cudgel (her reaction): both with advantage. She must be at his back.');
+    if (J.includes('crab') && (u.id === 'rafe' || u.id === 'merrick')) btn('The Crab', () => tac.act(u.id, 'crab'), 'Back to back with the other (his reaction): each strikes what is on his own side, and neither is caught between until this one acts again.');
+    if (J.includes('hang') && u.id === 'rafe') for (const t of foes) if (t.shieldVal && !t.shieldLow && tac.canHit(u, t, u.attacks[0])) btn(`The Hang → ${t.name}`, () => tac.act(u.id, 'hang', t.id), 'Rafe on the shield rim; the bill and the maul come in with advantage (their reactions) while the shield is down.'); }
   if (!u.actionUsed) for (const t of foes) {      // the bestiary's counters, where a kind fears them
     if ((t.fears || []).includes('lime') && (state.lime || 0) > 0 && tac.dist(u, t) <= 4.55) btn(`Throw lime → ${t.name}`, () => tac.act(u.id, 'lime', t.id), `Split a sack across it (${state.lime} carried). It burns the thrower too: the next blow is at disadvantage.`);
     if (u.lamp && !tac.extra.lampGone && (t.fears || []).includes('light') && tac.dist(u, t) <= 6.05) btn(`The lamp at it → ${t.name}`, () => tac.act(u.id, 'light', t.id), 'Hold the light toward it. It will not come at a flame: two of its turns lost.');
     if (u.lamp && tac.extra.oil && !tac.extra.lampGone && t.limed && tac.dist(u, t) <= 3.05) btn(`Lamp oil and fire → ${t.name}`, () => tac.act(u.id, 'oil', t.id), 'Break the lamp over it and strike fire. The lamp is gone after.'); }
-  if (canAct) for (const a of u.attacks) for (const t of foes) if (tac.canHit(u, t, a) && (a.id !== 'stake')) btn(`${a.name.split(' (')[0]} → ${t.name} (${tac.dist(u, t).toFixed(1)} m)`, () => tac.act(u.id, 'attack', t.id, { attack: a.id }), `d20 ${sgn(a.atk)} against AC ${t.ac}; ${a.dmg[0]}d${a.dmg[1]}${a.dmg[2] ? sgn(a.dmg[2]) : ''}`);
+  if (canAct) for (const a of u.attacks) for (const t of foes) if (tac.canHit(u, t, a) && (a.id !== 'stake' || tac.extra.pipe)) btn(`${a.name.split(' (')[0]} → ${t.name} (${tac.dist(u, t).toFixed(1)} m)`, () => tac.act(u.id, 'attack', t.id, { attack: a.id }), `d20 ${sgn(a.atk)} against AC ${t.ac}; ${a.dmg[0]}d${a.dmg[1]}${a.dmg[2] ? sgn(a.dmg[2]) : ''}`);
   if (canAct && u.recklessOk) for (const t of foes) if (tac.canHit(u, t, u.attacks[0])) btn(`The heavy blow → ${t.name}`, () => tac.act(u.id, 'attack', t.id, { attack: u.attacks[0].id, reckless: true }), 'Reckless Attack: advantage on her blows this turn; blows at her have advantage until her next turn.');
   if (!u.actionUsed) { for (const t of foes) { const s = STONE(u); if (tac.canHit(u, t, s) && tac.dist(u, t) > 1.6) btn(`Throw a stone → ${t.name} (${tac.dist(u, t).toFixed(1)} m)`, () => tac.act(u.id, 'throw', t.id), `An improvised weapon: d20 ${sgn(s.atk)}, 1d4${sgn(s.dmg[2])}; 6/18 m. From higher ground: advantage.`); }
     if (u.own.includes('count')) for (const t of foes) if (tac.dist(u, t) <= 1.55) btn(`Count → ${t.name}`, () => tac.act(u.id, 'help', t.id), 'The Help action: the next blow at it has advantage.');
     if (u.own.includes('guard')) btn('Guard', () => tac.act(u.id, 'guard'), 'The Protection style: one blow at someone beside him is made at disadvantage, his reaction.');
     if (u.own.includes('hook')) for (const t of foes) if (tac.dist(u, t) <= 3.05) btn(`Hook → ${t.name}`, () => tac.act(u.id, 'shove', t.id), 'A Shove with the bill: Athletics against its Athletics or Acrobatics; it goes down prone.');
-    if (u.own.includes('set')) btn('Set the stake', () => tac.act(u.id, 'set'), 'A Readied attack: the first thing to come into her reach runs onto the stake.');
+    if (u.own.includes('set') && !tac.extra.pipe) btn('Set the stake', () => tac.act(u.id, 'set'), 'A Readied attack: the first thing to come into her reach runs onto the stake.');
     btn('Dash', () => tac.act(u.id, 'dash')); btn('Disengage', () => tac.act(u.id, 'disengage')); btn('Dodge', () => tac.act(u.id, 'dodge')); }
   if (!u.actionUsed) for (const q of tac.units) if (q.side === 'party' && q.dying && tac.dist(u, q) <= 1.55) btn(`Stabilise ${q.name}`, () => tac.act(u.id, 'stabilize', q.id), 'Wisdom (Medicine) against 10: stops the dying.');
   if (!u.bonusUsed && u.secondWind && !u.uses.secondWind && u.hp < u.max) btn('Get your breath (bonus)', () => tac.act(u.id, 'second-wind'));
@@ -3682,7 +3728,7 @@ function tacStep(dt) { if (mode !== 'tactic' || !tac) return; tac.wait = Math.ma
   const moving = tac.units.some((q) => { const g = tacFig(q); return g && !q.down && !q.runTo && Math.hypot(g.pos.x - q.x, g.pos.z - q.z) > 0.3; });
   if (u && u.side === 'enemy' && !tac.over && !moving && tac.wait <= 0) { tac.ai(u); if (!tac.over) tac.endTurn(u.id); tacTake(); } }
 function tacMoveTo(x, z) { if (!tac || tac.over) return false; const u = tac.current(); if (!u || u.side !== 'party') return false; const ok = tac.move(u.id, x, z); tacTake(); return ok; }
-function tacEnd(e) { const pk = tac.pack; { const o = hdState(); for (const q of tac.units) if (q.side === 'party') o[q.id] = { hd: q.hd, ex: q.exhaustion || 0 }; hdSave(o); } pk.spent = true; for (const u of tac.units) { if (u.side === 'enemy' && u.dog) { if (u.down && !u.fled) u.dog.down = true; } }
+function tacEnd(e) { if (tac.beat) { tacBeatEnd(e); return; } const pk = tac.pack; { const o = hdState(); for (const q of tac.units) if (q.side === 'party') o[q.id] = { hd: q.hd, ex: q.exhaustion || 0 }; hdSave(o); } pk.spent = true; for (const u of tac.units) { if (u.side === 'enemy' && u.dog) { if (u.down && !u.fled) u.dog.down = true; } }
   for (const id of ['rafe', 'merrick', 'edda']) { const f = party[IX[id]]; f.busy = false; f.ready = false; f.to = null; if (!(f.anim && f.anim.name === 'fall')) f.anim = null; }
   let line; if (e.result === 'won') { const got = levels ? levels.award(levels.worth(pk.dogs.map((d) => d.data.challenge)), tac.units.filter((q) => q.side === 'party').map((q) => q.id)) : null; state.lastTally = got;
     line = `It is over. ${e.costs.join(' ')}${got ? ` Worth ${got.total}, ${got.each} each.` : ''}${got && got.ups.length ? ' ' + got.ups.map((q) => `${NAMES[q.id]} is level ${q.level}.`).join(' ') : ''}`; if (talk) talk.call('won', { every: 0 }); }
@@ -3816,7 +3862,7 @@ addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (mode === 'tactic') { const y0 = tac && tac.current() ? height(tac.current().x, tac.current().z) : 0; if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y0), p)) tacMoveTo(p.x, p.z); return; } if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { get tac() { return tac; }, startFight, tacMoveTo, tacTake, sheetsPanel, loadSheets, w10Stone, w10Boots, w11Choose, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { get tac() { return tac; }, get under() { return under; }, underFloor, startFight, tacMoveTo, tacTake, sheetsPanel, loadSheets, w10Stone, w10Boots, w11Choose, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get ogres() { return ogres; }, get graven() { return graven; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, SCENES, get halwenStones() { return halwenStones; }, halwenMark, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };

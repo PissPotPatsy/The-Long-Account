@@ -56,7 +56,19 @@ The party moves about the field to gain advantage, and takes high ground for ran
 
 Every fight with what hunts in the country: Greymaw, goblins, orks on the road and in their den, the quarry-trolls, the ogre, the gravenback, the peat-boar and the sinkbreath. Since sitting 93 (T3, first part), the special fights too: the gallery-crawler, the fluecowl, the clapperhang and the slabfleece.
 
-Still played the old way until they are moved over: the story's beats (W0 to W23), the Causeway gap and Coldbarrow's drains.
+Since sitting 94 (T3, second part), the story's fights too: W0's guardroom passage, W2's yard and passage, W3's yard, hall and ditch, the Causeway gap, Coldbarrow's drains, W12's pipe, W15's third arch and W16's corridor. Still on the old fight: W1's and W14's Greymaw (the beat's own pack), and Lew Ashby's last stand in W3, which is a staged fight of his alone.
+
+## The beats' fights on the field (T3, second part; new, by rule)
+
+- **Where they stand.** The three begin in the places of the formation chosen (Z X C V: the File, the Wall, the Wedge, the Ring); in a pipe or a drain, one behind another. Foes begin where they stand, or in front of the company if they are far off.
+- **Narrow ground is narrow.** A passage, a pipe or a vault is only as wide as its walls. Nobody passes through another's place, so in the pipe only the front can strike, and the bill reaches over a shoulder because it is 3 m long.
+- **In a pipe** the maul cannot be swung and no stake can be set; the stake can still be thrust.
+- **Floor and Roof** (W12, and after it whenever Rafe and Edda are together): Rafe's action, Edda's reaction. Rafe goes flat with the point and Edda rams the cudgel over his back (the open rules' club, 1d4), both with advantage. She must be at his back, within 1.6 m.
+- **The Crab** (W16, and after it for Rafe and Merrick): one's action, the other's reaction, back to back within 1.6 m. Each strikes what is on his own side, and neither is caught between front and back until the one who called it acts again. In W16, two Crabs bring the two out.
+- **Caught between** (W16's corridor): one of the party with a foe in reach in front and another behind is struck with advantage.
+- **The Hang** (the Causeway gap, all three present): Rafe's action on a foe with a shield; the shield is down for two of its turns (its Armour Class falls by the shield's 2), and Merrick's bill and Edda's maul come in with advantage on their reactions, the maul with 2d6 more.
+- **W15:** the lime only holds the thing in the roof (Blinded, two of its turns), lamp oil and fire then drive it off, and it is never brought below 1 hit point.
+- Every beat keeps its own end: the book's costs said and written however the blows fell, and a lost fight starting the beat again.
 
 ## The special fights on the field (T3, first part; new, by rule)
 
@@ -69,6 +81,5 @@ Still played the old way until they are moved over: the story's beats (W0 to W23
 
 ## Not done yet
 
-- **The workings in a fight.** None of the three knows one in the lore (`levels.json`), so the first that can be shown needs a companion who has one, or the party learning one. That is the owner's call.
-- **The joint acts and the formations** as places on the field: Floor and Roof, the Crab, the Hang, the File, the Wall, the Wedge and the Ring.
-- **The beats' fights**, moved over one at a time with their own counters.
+- W1's and W14's Greymaw (each beat's own pack) are still the old fight, and so is Lew Ashby's last stand in W3.
+- Guests (Lew, the escorts) do not yet stand beside the party on the field.
