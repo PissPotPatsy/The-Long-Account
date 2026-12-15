@@ -29,6 +29,7 @@ const scene = new THREE.Scene(), root = new THREE.Group(); scene.add(root);
 scene.fog = new THREE.FogExp2(0x24282b, 0.0125);
 const camera = new THREE.PerspectiveCamera(31, 16 / 9, 2, 700);
 const frame = new Frame(renderer, scene, root, camera), ash = buildAsh(root);
+let w11Dark = 1;      // W11's dark, 1 when the scene does not hold it
 const hemi = new THREE.HemisphereLight(0x9aa6b3, 0x5d564f, 1.7); root.add(hemi); const sunL = new THREE.DirectionalLight(0xff9a6a, 0.9); sunL.position.set(-21, 25, -50); root.add(sunL);
 const say = (t) => { const e = $('tell'); e.textContent = t; e.classList.add('on'); clearTimeout(say.t); say.t = setTimeout(() => e.classList.remove('on'), 5200); };
 const tex = (cv, rx = 1, rz = 1) => { const t = new THREE.CanvasTexture(cv); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, rz); return t; };
@@ -558,7 +559,7 @@ function weatherLook(dt) {
   ash.uniforms.px.value = (state.indoors ? 0.15 : 1) * 2 * (sh('ashfall') + 0.5 * sh('miasma') + 0.6 * sh('sleet') + 0.8 * sh('squall'));        // nothing falls in the Calm or the frost
   { const out = sh('ashfall') + sh('squall') < 0.5; for (const h of herons) h.visible = out; }      // the lore: herons go to ground in ashfall and in a squall
   moths.visible = sh('sleet') < 0.5; lamp.intensity = 13 * (1 + 0.25 * sh('squall') - 0.3 * sh('sleet'));
-  state.weather = n.id; state.sight = n.sight; hourLook(dt); return n.footing; }        // Edda's lamp, as on the Causeway
+  state.weather = n.id; state.sight = n.sight; hourLook(dt); hemi.intensity *= w11Dark; if (clock.hour == null) sunL.intensity = 0.9; sunL.intensity *= w11Dark; return n.footing; }      // W11: the dark of the service passage        // Edda's lamp, as on the Causeway
 // ---- the hour's light (new, sitting 69). The weather sets the light as it always has; the hour then moves it,
 // so a miasma stays green and a frost blue at every hour. The look every scene was made under is near the dusk's:
 // at dusk it is only warmed and dimmed a little. Night is the open rules' darkness with the ash for a sky: the fog closes, the ground goes blue-black,
@@ -2670,14 +2671,14 @@ const NAMES = { rafe: 'Rafe', merrick: 'Merrick', edda: 'Edda' }, IX = { rafe: 0
 // them. A beat is staged only when everything it needs is drawn. Story state (which beats are done, who walks) is
 // kept in the browser where it can be. region.html?story starts or carries on the winter; without it the country is
 // open to walk with all three (the test country).
-const STORY_KEY = 'long-account-story-1', STAGED = { W0: stageW0, W1: stageW1, W2: stageW2, W3: stageW3, W10: stageW10, W12: stageW12, W13: stageW13, W14: stageW14, W15: stageW15, W16: stageW16, W22: stageW22, W23: stageW23 };
+const STORY_KEY = 'long-account-story-1', STAGED = { W0: stageW0, W1: stageW1, W2: stageW2, W3: stageW3, W10: stageW10, W11: stageW11, W12: stageW12, W13: stageW13, W14: stageW14, W15: stageW15, W16: stageW16, W22: stageW22, W23: stageW23 };
 const story = { on: false, done: [], wounds: [], beat: null, run: null };
 function present(id) { if (!story.on) return true; return storyParty().includes(id); }
 function storyParty() { const next = story.beat || (zoneBook && zoneBook.road || []).find((r) => r.part === 'winter' && !story.done.includes(r.id)); const p = next && next.party ? next.party.toLowerCase() : 'rafe, merrick, edda'; return ['rafe', 'merrick', 'edda'].filter((id) => p.includes(id)); }
-function saveStory() { try { localStorage.setItem(STORY_KEY, JSON.stringify({ done: story.done, wounds: story.wounds, spent: story.spent || [], finds: story.finds || [], chill: story.chill || null, learned: story.learned || [], cough: story.cough || null, warning: story.warning || [] })); } catch (e) { /* no store: this visit only */ } }
+function saveStory() { try { localStorage.setItem(STORY_KEY, JSON.stringify({ done: story.done, wounds: story.wounds, spent: story.spent || [], finds: story.finds || [], chill: story.chill || null, learned: story.learned || [], cough: story.cough || null, warning: story.warning || [], weight: story.weight || [] })); } catch (e) { /* no store: this visit only */ } }
 let zoneBook = null;
 function startStory() {
-  try { const s = JSON.parse(localStorage.getItem(STORY_KEY) || 'null'); if (s) { story.done = s.done || []; story.wounds = s.wounds || []; story.spent = s.spent || []; story.finds = s.finds || []; story.chill = s.chill || null; story.learned = s.learned || []; story.cough = s.cough || null; story.warning = s.warning || []; } } catch (e) { /* none */ }
+  try { const s = JSON.parse(localStorage.getItem(STORY_KEY) || 'null'); if (s) { story.done = s.done || []; story.wounds = s.wounds || []; story.spent = s.spent || []; story.finds = s.finds || []; story.chill = s.chill || null; story.learned = s.learned || []; story.cough = s.cough || null; story.warning = s.warning || []; story.weight = s.weight || []; } } catch (e) { /* none */ }
   if (story.done.includes('W3')) { const b = houses.find((h) => h.plan === 'watchhouse'); if (b && lew) w3After(b, false); }      // Lew is dead, and stays dead
   story.on = true; const beats = (zoneBook.road || []).filter((r) => r.part === 'winter');
   // a beat that cannot be staged yet is passed over, and said so: the winter starts at the first one that can
@@ -2797,6 +2798,67 @@ function w10Finish(run) {
     story.spent = (story.spent || []).concat(['the Watch shield (the book gives it as this beat\'s cost; it is split in the hall in chapter 27, so the game keeps it in hand)']);
     story.finds = (story.finds || []).concat(['half a cart of lime: enough for one ground']); state.limeCart = (state.limeCart || 0) + 0.5;
     const T = run.T; T.beat = false; T.state = 'back'; party[IX.merrick].tied = false; story.done.push('W10'); story.run = null; saveStory(); state.beatDone = 'W10'; $('orders').replaceChildren(); story.nextAt = tNow + 8; }); }
+
+// W11, The Last Gardens (the book; novel chapter 11; O43, O47). Rafe alone in the dark of Halwen's service passage. A
+// starving boy in an old Halwen livery coat that was never his comes for Rafe's boots with a table knife; he is not one of
+// the Remnant. The book's tell ("None. He wants the boots.") and counter ("There is no good counter. This one is a choice.")
+// are the choice the novel-plan sheet asks for: Thrust at the shape, or Wait for the light. The owner's ruling (O47): the
+// boy is stabbed and dies whichever way the player meets it. Thrust, and Rafe kills a shape; wait, and he learns the knife
+// was for the laces, and his hand does it anyway. The cost (Rafe kills a child nobody will name) and finds (clean linen;
+// the Gardens' gate) go into the save, and which way it was met is kept. Then the Gardens' gate, where Bren Tal looks at
+// boots first. By rule (new): that Rafe starts in the service yard and goes down by the grate; that Merrick and Edda are
+// not with him; the dark past the stair's foot and the grate's grey as his eyes take it; where the boy comes from and how
+// far; every line of the scene that is not the book's own; the boy's look (the coat's colour, bare feet, how small); the
+// gate's words. data/rules/the-last-gardens.md.
+const W11 = { meet: 8.5, close: 1.7, beat: 2.6 };
+function stageW11(beat) {
+  const U = under, pas = U && U.areas.find((a) => a.z === 12);
+  if (!U || !U.built || !pas || !U.ox || lands.find((q) => q.plan === 'halwen-house') === undefined) { say('Halwen House and its service passage are not drawn here.'); return; }
+  if (U.cur !== 0) { U.cur = 0; underShow(); } $('orders').replaceChildren(); w11Dark = 1;
+  const st = [U.ox + 0.6, U.oz + 2.2], R0 = party[IX.rafe];
+  R0.pos.set(st[0], 0, st[1]); R0.to = null; R0.anim = null; R0.ready = false; R0.update(0); trail.length = 0; route = null; camAt.set(st[0], 0, st[1]);
+  const [[x0, z0], [x1, z1]] = pas.rect, mz = (z0 + z1) / 2 - 0.4, boy = new Fig('folk-boy', U.ox + x1 - 0.8, U.oz + mz, -1); boy.speed = 3.4; boy.small = 0.74; boy.mesh.visible = boy.shadow.visible = false; boy.update(0);
+  story.run = { id: 'W11', U, pas, mz, boy, step: 'yard', t: 0, side: null, said: {} };
+  say(`${beat.title}. Halwen's service yard. Rafe goes down alone.`);
+  story.cues = (story.cues || []).concat([{ at: tNow + 3.4, fn: () => { if (story.run && story.run.id === 'W11' && story.run.step === 'yard') say('The grate is open. The stair goes down under it, into the service passage.'); } }]);
+}
+function w11Line(run, key, at, text) { if (run.said[key] || run.k < at) return; run.said[key] = true; say(text); }
+function w11Step(dt) { const run = story.run; if (!run || run.id !== 'W11') return; run.t += dt; const U = run.U, R0 = party[IX.rafe], B = run.boy;
+  const lx = R0.pos.x - U.ox, lz = R0.pos.z - U.oz, far = U.cur === 1 ? Math.min(1, Math.max(0, (Math.hypot(lx - U.foot[0], lz - U.foot[1]) - 1.5) / 5)) : 0;
+  const want = run.light ? 0.8 : U.cur === 1 ? 1 - 0.88 * far : 1; w11Dark += (want - w11Dark) * Math.min(1, dt * (run.light ? 0.45 : 2.2));      // past the stair's foot the dark is nearly whole; the grate's grey comes back slowly
+  if (B.mesh.visible) B.update(dt);
+  if (run.step === 'yard') { if (U.cur === 1) { run.step = 'down'; say('No light past the foot of the stair. The feeder channel runs somewhere on his right. He can hear it, not see it.'); } return; }
+  if (run.step === 'down') { if (U.cur !== 1) return; if (Math.hypot(lx - U.foot[0], lz - U.foot[1]) > W11.meet && lx > U.foot[0] + 2) { run.step = 'comes'; run.hold = R0.pos.clone(); run.ct = 0; R0.to = null; $('orders').replaceChildren();
+      B.pos.set(R0.pos.x + 7.5, 0, U.oz + run.mz); B.face = -1; B.mesh.visible = B.shadow.visible = true; B.to = new THREE.Vector3(R0.pos.x + W11.close, 0, R0.pos.z); B.update(0);
+      say('Bare feet on the stone, coming fast. Breathing.'); } return; }
+  if (run.hold && run.step !== 'up') { R0.pos.x = run.hold.x; R0.pos.z = run.hold.z; R0.to = null; R0.face = 1; }      // he stands: the dark has him
+  if (run.step === 'comes') { run.ct += dt; if (!B.to || run.ct > 3) { run.step = 'choose'; R0.ready = true; say('A shape, low, an arm\'s length off. Something at hand height catches what light there is.'); restButtons([['Thrust at the shape', () => w11Choose('thrust')], ['Wait for the light', () => w11Choose('wait')]]); } return; }
+  if (run.step === 'thrust' || run.step === 'wait') { run.k += dt; const T = run.step === 'thrust';
+    if (T) { if (!run.struck && run.k > 0.25) { run.struck = true; R0.play('attack', 0.55); } if (!run.fell && run.k > 0.6) { run.fell = true; B.play('fall', 1.1, true); } w11Line(run, 't1', 0.3, 'Rafe thrusts. The point goes in to the guard, and the shape folds onto it.'); if (run.k > 2.2) run.light = true; w11Line(run, 't2', 2.4, 'Grey comes back to the passage as his eyes take the grate\'s light.'); }
+    else { w11Line(run, 'w1', 0, 'Rafe holds the point low and waits for his eyes.');
+      if (run.k > 1.6 && !run.closed) { run.closed = true; B.to = new THREE.Vector3(R0.pos.x + 0.55, 0, R0.pos.z); } w11Line(run, 'w2', 1.8, 'The shape is down at his feet. Hands on his boot, pulling at the laces.');
+      w11Line(run, 'w3', 4.0, 'A knife comes up between them. His hand finds a wrist, thin as a candle, and the knife turns toward his thigh.');
+      if (!run.struck && run.k > 5.8) { run.struck = true; R0.play('attack', 0.5); } if (!run.fell && run.k > 6.2) { run.fell = true; B.play('fall', 1.1, true); } w11Line(run, 'w4', 5.9, 'The point is in before he has decided anything.');
+      if (run.k > 7.6) run.light = true; w11Line(run, 'w5', 7.8, 'Grey comes back to the passage as his eyes take the grate\'s light.'); }
+    const o = T ? 4.4 : 10.0; if (!run.near && run.k > o - 0.2) { run.near = true; const y = B.pos.y; run.vw0 = window.__region.view || null; window.__region.view = { eye: [B.pos.x + 1.9, y + 3.1, B.pos.z + 3.9], at: [B.pos.x - 0.4, y + 0.4, B.pos.z] }; }      // close on him, now that there is light to see by
+    w11Line(run, 'r1', o, 'A boy.'); w11Line(run, 'r2', o + 2.6, 'An old Halwen livery coat, cut for a grown man. It was never his.'); w11Line(run, 'r3', o + 5.6, 'Bare feet. A table knife from somebody\'s kitchen.');
+    w11Line(run, 'r4', o + 8.4, T ? 'He wanted the boots.' : 'The knife was for the laces. He wanted the boots.'); w11Line(run, 'r5', o + 11.2, 'Rafe stays down by him until there is no reason to.');
+    if (run.k > o + 14.2 && !run.carded) { run.carded = true; R0.ready = false; w11Card(run); } }
+}
+function w11Choose(side) { const run = story.run; if (!run || run.id !== 'W11' || run.step !== 'choose') return false; $('orders').replaceChildren(); run.step = side === 'wait' ? 'wait' : 'thrust'; run.side = run.step; run.k = 0; return true; }
+function w11Card(run) {
+  card(`<h1>The Last Gardens</h1><p>A boy in the dark of Halwen's service passage, in an old livery coat that was never his. He is not one of the Remnant.</p><p>${run.side === 'wait' ? 'Rafe waited for the light. It changed nothing but what he knew.' : 'Rafe thrust at the shape.'}</p><p><b>Cost.</b> Rafe kills a child nobody will name.</p><p><b>Found.</b> Clean linen. The Gardens' gate.</p>`, 'Go on', () => w11Gate(run)); }
+function w11Gate(run) { const U = run.U, R0 = party[IX.rafe], B = run.boy; B.mesh.visible = B.shadow.visible = false; run.hold = null; run.light = false; if (run.near) window.__region.view = run.vw0 || null;
+  if (U.cur !== 0) { U.cur = 0; underShow(); } w11Dark = 1; run.step = 'up';
+  const G = gateAt(), fin = () => { story.finds = (story.finds || []).concat(['clean linen', "the Gardens' gate"]); story.weight = (story.weight || []).concat([{ beat: 'W11', who: 'rafe', what: 'a child nobody will name', side: run.side }]);
+    if (run.bren) { const b = run.bren; if (b.home) { b.f.pos.copy(b.home); b.f.to = null; b.f.update(0); } } story.done.push('W11'); story.run = null; saveStory(); state.beatDone = 'W11'; story.nextAt = tNow + 8; };
+  if (!G) { fin(); return; }
+  const at = [G[0] + 1.2, G[1] + 6.4]; R0.pos.set(at[0], 0, at[1]); R0.face = -1; R0.to = null; R0.anim = null; R0.update(0); trail.length = 0; route = null; camAt.set(at[0], 0, at[1]);
+  const br = allPeople().find((p) => p.name === 'Bren Tal'); if (br) { run.bren = { f: br.fig, home: br.fig.pos.clone() }; br.fig.pos.set(G[0] + 0.9, 0, G[1] + 4.9); br.fig.face = 1; br.fig.to = null; br.fig.mesh.visible = br.fig.shadow.visible = true; br.fig.update(0); }
+  const C = (dt, fn) => { story.cues = (story.cues || []).concat([{ at: tNow + dt, fn }]); };
+  say('The Gardens\' gate, at first light. Bren Tal looks at Rafe\'s boots first.');
+  C(3.2, () => say('Rafe: "There\'s a boy in your service passage. In Halwen\'s coat."')); C(6.4, () => say('Bren Tal: "Not one of ours."')); C(9.2, () => say('Nobody at the gate knows him. Nobody asks to.'));
+  C(12.4, () => say('Bren opens the gate for the Watch. Somebody brings him clean linen, and does not ask what it is for.')); C(15.6, fin); }
 
 // W12, The culvert (the book; novel chapter 12): goblins digging at the cistern seam under Halwen's service yard. The
 // lower cistern is the Last Gardens' water (lore/halwen-house.md: "the larger lower cistern now used by the
@@ -3507,7 +3569,7 @@ function sceneStep(dt) {
 function storyStep(dt) {
   if (story.nextAt && tNow >= story.nextAt) { story.nextAt = 0; nextBeat(); }      // the next beat, in the game's own time
   if (story.cues && story.cues.length) { const due = story.cues.filter((c) => tNow >= c.at); story.cues = story.cues.filter((c) => tNow < c.at); for (const c of due) c.fn(); }
-  w0Step(dt); w2Step(dt); w3Step(dt); w10Step(dt); w12Step(dt); w13Step(dt); w14Step(dt); w15Step(dt); w16Step(dt); if (story.run && story.run.id === 'W16') w16Wall(story.run, dt); w22Step(dt); w23Step(dt);
+  w0Step(dt); w2Step(dt); w3Step(dt); w10Step(dt); w11Step(dt); w12Step(dt); w13Step(dt); w14Step(dt); w15Step(dt); w16Step(dt); if (story.run && story.run.id === 'W16') w16Wall(story.run, dt); w22Step(dt); w23Step(dt);
   const run = story.run; if (!run || run.id !== 'W1' || mode !== 'walk') return; const lead = party[0], pk = run.pk; run.t += dt;
   const d = Math.hypot(lead.pos.x - run.fire[0], lead.pos.z - run.fire[1]);
   if (run.t > 5 && !run.seen) { run.seen = true; say('Greymaw. One comes in low with its tail down. It is not tame.'); setTimeout(() => say('Do not whistle. Keep moving to the fire.'), 3800); }
@@ -3746,7 +3808,7 @@ addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (mode === 'tactic') { const y0 = tac && tac.current() ? height(tac.current().x, tac.current().z) : 0; if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y0), p)) tacMoveTo(p.x, p.z); return; } if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { get tac() { return tac; }, startFight, tacMoveTo, tacTake, sheetsPanel, loadSheets, w10Stone, w10Boots, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { get tac() { return tac; }, startFight, tacMoveTo, tacTake, sheetsPanel, loadSheets, w10Stone, w10Boots, w11Choose, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get ogres() { return ogres; }, get graven() { return graven; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, SCENES, get halwenStones() { return halwenStones; }, halwenMark, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
