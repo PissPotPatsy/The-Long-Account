@@ -207,6 +207,13 @@ is the measure of how full and how finely made the world is; O22 stands, so noth
     steeper than the old in Z1 and Z2 (Z1 about 148 to 314 m, Z2 16 to 150 m in its road, the fen 0 to 16 m), and its eight walked
     seams meet at one height. Pictures: `docs/relief/` and https://claude.ai/artifact/W5cKSnggPfc2wZFypzzu3X. Nothing in it is
     ruled on.
+  - **Where V1 stands (sittings 102 and 103).** Z2 and Z1 take the design's broad lie (sitting 102). Z3 keeps its own water level
+    and the Causeway's: the design's Causeway bank (3.4 m) is the fen's datum, ground the design puts higher rises with it and dries as it
+    climbs, and the Long Stable keeps its reeds and water as the atlas has them, the design's rise set aside along a wet arm from Withy
+    Bottom (sitting 103). **The relief's rivers and lakes are left for V5**: in Z2 and Z1 they would cross the ways at 14 places (9 in Z2,
+    5 in Z1), each needing a ford or a bridge, and come within 30 m of 12 places, among them the Bent Span's gorge (W23), Hollowmere's
+    spillway, Wilmot's Fold, a sinkbreath's dry ditch and the Greymaw's lower track; the design's channels are also softened out by the
+    game's 12 m grid, so each needs its own cut. Hollowmere itself is already drawn by the dam.
 - **V2. Textures.** Every texture redone at a finer grain: ground by biome and wetness, stone (dressed, dry, rubble), wood, slate, thatch,
   turf, cloth, iron. Grime, soot, moss, lichen and ash where they belong.
 - **V3. Lighting and depth.** A real lighting system: the sun and its shadows through the day, light that falls off, fires and lamps
@@ -403,3 +410,5 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
 - **Sitting 101, third part: the novel's wounds, bound.** `game/js/body.js` (`wound`), `game/js/region.js` (Merrick's calf from chapter 6, Edda's thigh from 27). **Checks:** the full run.
 - **Sitting 102: the beasts the right way out.** `game/js/beast.js`: every swept part's walls and caps turned to face out (they had been inside out, as the bodies were). Each beast looked at from the side and three-quarter. **Checks:** the full run; front-only against double-sided renders of every beast.
 - **Sitting 102, second part: V1 begun, the uplands on the lie of the land.** `game/region.html` (loads `relief.js`), `game/js/region.js` (`loadRelief`, `reliefGrid`, `upLow0` from the design's softened heights; `?oldground`). Z2 and Z1 stand at the design's heights; the fen and the relief's water are next. **Checks:** the full run; oblique stills old and new at z2-2, z2-20 and z1-20.
+
+- **Sitting 103: V1, the fen on the lie of the land.** `game/js/region.js` (`fenLift`, `fenLiftF`, `FEN_LOW`; the relief loaded for the fen too). The design's Causeway bank (3.4 m) is the fen's own datum: the water, the Causeway, the drowned inns, the Drowned Lantern and the south keep their levels; ground the design raises (the Watchhouse's rise, Moss Hythe, the burning moss, up to the Bell Road's foot) rises with it and holds no standing wet once it climbs; houses, lands, ways and the Burning Bank take the same lift. The atlas's reeds and water at the Long Stable are kept along a wet arm from Withy Bottom (new: its line and width). The relief's rivers and lakes in the uplands are left for V5 (see V1). **Checks:** the full run; stills of the fen old and new from the same spots.
