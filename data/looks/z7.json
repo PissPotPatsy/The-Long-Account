@@ -1,0 +1,273 @@
+{
+ "zone": "z7",
+ "ruling": "O52 (the owner, 2026-12-15, 01:07). Written by Claude under that ruling. Every fact the lore gives is kept; the rest is new.",
+ "people": [
+  {
+   "name": "Aud",
+   "key": "aud",
+   "age": 26,
+   "female": true,
+   "h": 1.6,
+   "build": "slight",
+   "skin": "#d6b8a0",
+   "hair": "#3a2c22",
+   "hairStyle": "shorn",
+   "eyes": "#5a5a52",
+   "face": {
+    "jaw": 0.92,
+    "brow": 0.95,
+    "nose": 1.0,
+    "cheek": 1.15,
+    "width": 0.94,
+    "lines": 0.2
+   },
+   "dress": "Felt-wrapped layers in pit grey, felt on her boots, a hood.",
+   "carries": "Wrapped tools: a listening rod, a pick, each in felt.",
+   "marks": [
+    "pale from the dark",
+    "speaks in the hand-cant: her name is a hand cupped behind the ear"
+   ],
+   "text": "A slight young woman of about twenty-six, pale from a life in the dark, black hair shorn short under a felt hood, a pointed watchful face and grey eyes that wince at daylight. Felt-wrapped layers in pit grey, felt on her boots so she makes no sound, tools wrapped in felt at her belt. She speaks in the hand-cant; her own name is a sign, a hand cupped behind the ear. She leads the listeners so far as anyone does, refuses to burn, and is Edric Voss's granddaughter.",
+   "manner": "Silent, intent, immovable.",
+   "voice": "Rarely heard; a whisper.",
+   "from": "the lore: a listener who leads the listeners so far as anyone does, refuses to burn, her name a hand cupped behind the ear, Edric Voss's granddaughter, pale from the dark, wrapped tools, felt on her boots, the hand-cant"
+  },
+  {
+   "name": "Dob",
+   "key": "dob",
+   "age": 48,
+   "female": false,
+   "h": 1.55,
+   "build": "small",
+   "skin": "#d8c0aa",
+   "hair": "#b8b4ac",
+   "hairStyle": "shaggy",
+   "eyes": "#6a6a62",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.0,
+    "cheek": 1.0,
+    "width": 0.96,
+    "lines": 0.7
+   },
+   "dress": "A coat of plaited pony-hair rope, felt boots.",
+   "carries": "A pony's halter; a felted lamp.",
+   "marks": [
+    "pale as a root"
+   ],
+   "text": "A small man of about forty-eight, pale as a root, with untidy grey hair and a gentle, creased face, mild grey eyes. A coat of plaited pony-hair rope and felt boots. He leads the listeners' string of roundwalkers in the Low Galleries, is wordless for hours, and stops when the ponies stop.",
+   "manner": "Gentle, stubborn about the ponies' rest.",
+   "voice": "Seldom used; soft.",
+   "from": "the lore: a listener who leads the string of roundwalkers in the Low Galleries, gentle, wordless for hours, stubborn about the ponies' rest, small, pale as a root, felt boots, the coat of pony-hair rope",
+   "stubble": true
+  },
+  {
+   "name": "Ysolt Voss",
+   "key": "ysolt",
+   "age": 46,
+   "female": true,
+   "h": 1.63,
+   "build": "thin",
+   "skin": "#c9a487",
+   "hair": "#6e655a",
+   "hairStyle": "tied",
+   "eyes": "#4a3a2c",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.15,
+    "width": 0.94,
+    "lines": 0.85
+   },
+   "dress": "A hewer's widow's dark hood, a shawl, clogs.",
+   "carries": "A lamp she carries to the shaft head.",
+   "marks": [
+    "a stillness at the shaft head"
+   ],
+   "text": "Edric Voss's daughter, about forty-six, thin, grey-brown hair under a dark hood, a narrow worn face and brown eyes fixed on the shaft head. She has gone there at every change of shift since she was sixteen, with a lamp. Aud's mother.",
+   "manner": "Quiet, faithful, unreachable on the subject.",
+   "voice": "Low.",
+   "from": "the lore: Edric Voss's daughter, Aud's mother, at the shaft head every change of shift since sixteen"
+  },
+  {
+   "name": "Wat Corley",
+   "key": "wat",
+   "age": 74,
+   "female": false,
+   "h": 1.68,
+   "build": "wiry",
+   "skin": "#c4987a",
+   "hair": "#d0ccc4",
+   "hairStyle": "thin",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.05,
+    "nose": 1.1,
+    "cheek": 1.05,
+    "width": 0.95,
+    "lines": 1.0
+   },
+   "dress": "A listener's felt coat, a muffler, felt boots.",
+   "carries": "Wool for the bells; a hand-bell, wrapped.",
+   "marks": [
+    "calloused hands from the belfry ladder"
+   ],
+   "text": "An old wiry man of about seventy-four who lives alone on the Spiral at Hob's Height, white-haired, with a long weathered face and pale blue eyes. A felt coat, a muffler, felt boots. He keeps the bells wrapped as his people swore to and climbs to the belfry every day to check the Mother Bell's chain.",
+   "manner": "Solitary, dutiful, hospitable once trusted.",
+   "voice": "Hoarse, slow.",
+   "from": "the lore: a listener, an old man alone on the Spiral at Hob's Height, keeps the bells wrapped, climbs every day to check the Mother Bell's chain",
+   "beard": "#d0ccc4"
+  },
+  {
+   "name": "The surveyor",
+   "key": "surveyor",
+   "age": 42,
+   "female": false,
+   "h": 1.74,
+   "build": "lean",
+   "skin": "#c9a487",
+   "hair": "#5a4030",
+   "hairStyle": "swept",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 0.95,
+    "brow": 1.0,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 0.95,
+    "lines": 0.45
+   },
+   "dress": "A long coat with too many pockets, a southern hat.",
+   "carries": "A brass sighting-staff.",
+   "marks": [
+    "a cough he blames on the altitude"
+   ],
+   "text": "Lady Maudren's surveyor, a lean man of about forty-two with brown hair combed back, a narrow clean-shaven face and blue-grey eyes forever measuring. A long coat with too many pockets, a brass sighting-staff, a cough he blames on the altitude. He marks the drifts toward the Black Seam for spring and offers to pay the Bloomery Company for Greystair's.",
+   "manner": "Polite, acquisitive, briskly reasonable.",
+   "voice": "A southern drawl, interrupted by the cough.",
+   "from": "the lore: Lady Maudren's surveyor, marks drifts toward the Black Seam for spring, offers to pay for Greystair's drifts, the long coat with too many pockets, the brass sighting-staff, the cough blamed on the altitude"
+  },
+  {
+   "name": "Jed Ketteridge",
+   "key": "jed",
+   "age": 38,
+   "female": false,
+   "h": 1.81,
+   "build": "big",
+   "skin": "#b58460",
+   "hair": "#8a5a34",
+   "hairStyle": "shaggy",
+   "eyes": "#5a6a4a",
+   "face": {
+    "jaw": 1.1,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.0,
+    "width": 1.06,
+    "lines": 0.4
+   },
+   "dress": "A sledge-man's fur-trimmed hide coat, mittens on a cord.",
+   "carries": "A sledge rope; skins.",
+   "marks": [
+    "frost-scarred across both cheeks"
+   ],
+   "text": "A big cheerful man of about thirty-eight with shaggy red-brown hair and a short beard, frost scars across both cheeks, green-brown eyes always laughing. A sledge-man's fur-trimmed hide coat, mittens on a cord. He leads the Sledge-men, who once traded salt for the ice-walkers' skins and now take the skins without the salt, and says he is only saving what would rot.",
+   "manner": "Cheerful, self-excusing.",
+   "voice": "Big and jovial.",
+   "from": "the lore: leader of the Sledge-men, who take the ice-walkers' skins without the salt, cheerful, says he saves what would rot, frost-scarred across both cheeks",
+   "beard": "#8a5a34"
+  },
+  {
+   "name": "Ansel Froude",
+   "key": "froude",
+   "age": 45,
+   "female": false,
+   "h": 1.76,
+   "build": "lean",
+   "skin": "#b88a66",
+   "hair": "#4a3426",
+   "hairStyle": "cropped",
+   "eyes": "#3e3228",
+   "face": {
+    "jaw": 1.05,
+    "brow": 1.05,
+    "nose": 1.05,
+    "cheek": 1.05,
+    "width": 0.98,
+    "lines": 0.6
+   },
+   "dress": "A sledge-master's hide coat, a hood.",
+   "carries": "A block of salt in a cloth.",
+   "marks": [
+    "a quiet face"
+   ],
+   "text": "Jed's sledge-master, about forty-five, lean, dark hair cropped, a short dark beard, a silent, closed face and dark eyes. A hide coat and a hood. He has started leaving a block of salt at each camp they strip.",
+   "manner": "Silent, troubled.",
+   "voice": "Barely heard.",
+   "from": "the lore: Jed Ketteridge's sledge-master, silent, has started leaving a block of salt at each camp they strip",
+   "beard": "#4a3426"
+  },
+  {
+   "name": "Sabra Finch",
+   "key": "sabra",
+   "age": 44,
+   "female": true,
+   "h": 1.68,
+   "build": "wiry",
+   "skin": "#a8714f",
+   "hair": "#5a4030",
+   "hairStyle": "tied",
+   "eyes": "#4a5a3a",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.05,
+    "nose": 1.0,
+    "cheek": 1.15,
+    "width": 0.96,
+    "lines": 0.65
+   },
+   "dress": "A hide coat pieced from three animals, a fur hood.",
+   "carries": "An assayer's touchstone on a cord; a satchel of rock, all so far worthless; a hammer.",
+   "marks": [
+    "a wind-cut face"
+   ],
+   "text": "A wiry woman of about forty-four with a wind-cut face, brown hair tied under a fur hood and green-brown eyes bright with a find that has not happened yet. A hide coat pieced from three animals, an assayer's touchstone on a cord, a satchel of rock that is all, so far, worthless. Tireless, sanguine, and a liar about how close she is.",
+   "manner": "Optimistic, voluble, evasive about results.",
+   "voice": "Quick and warm.",
+   "from": "the lore: prospector on the Cold Edge, tireless, sanguine, lies about how close she is, rebuilds the cairns of one spur each thaw, knows the four spurs into the Scald, the wind-cut face, the hide coat from three animals, the touchstone, the satchel of worthless rock"
+  },
+  {
+   "name": "Mun Addy",
+   "key": "mun",
+   "age": 61,
+   "female": false,
+   "h": 1.66,
+   "build": "bent",
+   "skin": "#c4987a",
+   "hair": "#b8b4ac",
+   "hairStyle": "shaggy",
+   "eyes": "#5a6470",
+   "face": {
+    "jaw": 1.0,
+    "brow": 1.0,
+    "nose": 1.1,
+    "cheek": 1.05,
+    "width": 1.0,
+    "lines": 0.85
+   },
+   "dress": "A coat quilted with down that leaks at every seam, goose grease on everything.",
+   "carries": "A fowling net and a sling.",
+   "marks": [
+    "sheds white down as he walks"
+   ],
+   "text": "A bent, garrulous man of about sixty-one with untidy grey hair and a round red face shining with goose grease, blue-grey eyes. A coat quilted with down that leaks at every seam, so that he sheds white as he walks. A fowling net and a sling. Generous, frightened of bears and unashamed of it.",
+   "manner": "Garrulous, generous, frank about fear.",
+   "voice": "Chatty, high.",
+   "from": "the lore: fowler of the Cold Edge, garrulous, generous, frightened of bears and unashamed, bent, goose-greased, the down coat that sheds white",
+   "beard": "#b8b4ac"
+  }
+ ]
+}

@@ -2329,7 +2329,7 @@ function setCowls() {
   if (clock.hour == null) return; root.updateMatrixWorld(true);
   for (const b of houses) { const hunted = Object.values(b.rooms || {}).some((sh) => (sh.hunts || []).some((h) => /fluecowl/i.test(h.what || '') && /fire is left/i.test(h.when || ''))); if (!hunted) continue;
     const q = (b.lights || []).find((x) => x.fire); if (!q) continue; const at = new THREE.Vector3(); q.fire.getWorldPosition(at);
-    const f = new Fig('fluecowl', at.x, at.z - 0.2, 1); f.speed = 0; f.shadow.visible = false; f.mesh.material.color.set(0xb4b4b4);      // soot black, whatever light falls on it
+    const f = new Fig('fluecowl', at.x, at.z - 0.2, 1); f.speed = 0; f.shadow.visible = false; if (f.mesh.material) f.mesh.material.color.set(0xb4b4b4);      // soot black, whatever light falls on it
     f.mesh.visible = false; f.update(0); f.pos.y = at.y - 0.4; f.mesh.position.y = f.pos.y;
     cowls.push({ b, q, f, at: [at.x, at.z], state: 'away', t: 0, chained: false, salted: false, said: false }); }
 }

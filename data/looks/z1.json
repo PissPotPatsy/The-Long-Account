@@ -155,7 +155,7 @@
   {
    "name": "Tobin Crane",
    "key": "crane",
-   "age": 48,
+   "age": 40,
    "female": false,
    "h": 1.8,
    "build": "heavy",
@@ -176,12 +176,13 @@
    "carries": "A heat-stone in a wrapped iron basket; a tally of his carriers.",
    "marks": [
     "a beard singed short on one side",
-    "shoulders built by carrying-frames"
+    "shoulders built by carrying-frames",
+    "forge-burned forearms"
    ],
-   "text": "A heavy man of about forty-eight with dark brown hair cut short and a beard singed short on the left side from the bloomery. A broad, blunt face with a big nose and steady brown eyes. His shoulders were built by carrying-frames and he still wears the padded harness of one, as if he might pick up a load at any moment. Over a bloomer's scorched leather coat he wears a stove-plate cast with a wheat pattern, strapped on as a breastplate, and gauntlets are tucked into his belt. He leads the Bloomery Company and knows the name of every carrier who walked heat-stones down to Coldbarrow in the winter, and which of them did not come back.",
+   "text": "A heavy man of about forty, a boy in Greystair when it fell, with dark brown hair cut short and a beard singed short on the left side from the bloomery. A broad, blunt face with a big nose and steady brown eyes. His shoulders were built by carrying-frames and he still wears the padded harness of one, as if he might pick up a load at any moment. His forearms are forge-burned. Over a bloomer's scorched leather coat he wears a Greystair stove-plate cast with a wheat pattern, bolted to his chest as armour, and gauntlets are tucked into his belt. He leads the Bloomery Company and knows the name of every carrier who walked heat-stones down to Coldbarrow in the winter, and which of them did not come back.",
    "manner": "Plain, practical, a leader who carries.",
    "voice": "Rough, raised to be heard over bellows.",
-   "from": "the lore: leader of the Bloomery Company at Greystair, whose carriers walked heat-stones between Greystair and Coldbarrow in the winter; the Company walks south in the thaw; the rest new; the novel: wears a stove-plate with a wheat pattern, banked the furnace for three weeks while the packs passed, will not speak to Rafe at the end"
+   "from": "the lore: leader of the Bloomery Company at Greystair, whose carriers walked heat-stones between Greystair and Coldbarrow in the winter; the Company walks south in the thaw; the rest new; the novel: wears a stove-plate with a wheat pattern, banked the furnace for three weeks while the packs passed, will not speak to Rafe at the end; Z7: a boy in Greystair when it fell, leads forty Coldbarrow and Dunmarrow folk who relit the bloomery, forge-burned forearms, the stove-plate bolted to his chest as armour"
   }
  ]
 }

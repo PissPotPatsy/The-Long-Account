@@ -66,6 +66,10 @@ of black empty space, I dont like that. the space has to be filled in with somet
   bone-white face round the bill, ragged feathered thighs, the wings folded along the body when it walks and beating when the flock
   gets up. **Lighter:** every 3D body now draws once per material, not once per part, and the beasts are no longer drawn off the
   screen (a flock is 24 birds; the slabfleece's slabs and the gravenback's plates were dozens of draws each).
+- **The clapperhang and the fluecowl in 3D**, each a chain of seven bones with no legs. The clapperhang: a pale wet body 2 m
+  long hanging from its upper pair of black hooks, the lower pair folded against it, the round mouth and the two hound-ear flaps at
+  its lower end; it sways, inches on the rope, and whips its lower end to strike. The fluecowl: a soot-black wrinkled tube from the
+  flue that flares to 1.4 m over the fire, ribbed underneath with pale gills that pulse.
 - **The depth of field on high ground**: the focus was measured to a point 1 m above sea level, so on the highland (about 95 m up)
   everything near the party was blurred and the beasts showed as pale ghosts. It is measured to the party's own ground now.
 

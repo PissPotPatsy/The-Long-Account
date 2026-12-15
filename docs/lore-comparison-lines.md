@@ -2,7 +2,7 @@
 
 Written by `node tools/check_lore.js --write`. Each line below, from an area sheet, uses a word that the atlas text and plan of its own place do not use. This is a list of lines to read, not a list of faults. **word not in the lore** means the word is in no lore file at all: the line is new detail. **worded differently** means the lore has the word somewhere else (a person's entry, a band, the bestiary, another place), or the sheet says the same thing in other words; some of these lines are new detail too. **rules** is an SRD check. Light, sound and smell are new on every sheet and are not listed. Everything on an area sheet is new work until it is ruled on.
 
-653 of 5466 lines: 11 with a word not in the lore, 632 worded differently, 10 rules.
+653 of 5466 lines: 9 with a word not in the lore, 634 worded differently, 10 rules.
 
 ## z1
 
@@ -468,7 +468,7 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `dry-table-6` The outside boards · find · **worded differently**: today's warnings: the first board
 - `site-z4b-8-2` The garths · hunts · **worded differently**: weir-otters, dawn
 - `site-z4b-14-1` The wall-tops · use · **rules** (dexterity): the wall-tops: the way, single file (Dexterity 10)
-- `long-cut-2` The maintenance walk · find · **word not in the lore** (probe): a gap: probe ahead with a pole
+- `long-cut-2` The maintenance walk · find · **worded differently**: a gap: probe ahead with a pole
 - `long-cut-3` The collapses · hunts · **worded differently**: reed-jaws, always, slowest at dawn and after frost
 - `three-plots-3` The Bent Fence · use · **worded differently**: the neighbourhood's borrowed carrying frame, which is lent and must come back
 - `three-mouths-1` The first mouth · find · **worded differently**: how far it is useful: watch a floating stick
@@ -496,7 +496,7 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `z4b-33` A drowned hedge top in a straight line · use · **worded differently**: a mark to steer by: everything the King's surveyors laid out is straight
 - `z4b-34` Fish and laundry on drying screens · use · **worded differently**: the screens: the post households' fish and laundry
 - `z4b-38` A reed-jaw shape that could be floating timber · find · **worded differently**: whether it is timber: watch whether it drifts: a reed-jaw may lie a week in one place
-- `z4b-39` A gap in the walk hidden by reeds · find · **word not in the lore** (probe): the gap: probe ahead with a pole
+- `z4b-39` A gap in the walk hidden by reeds · find · **worded differently**: the gap: probe ahead with a pole
 - `z4b-41` A carrying frame left at a slide · find · **worded differently**: whose mark is on it: look at the yoke
 - `z4b-44` A dead bank-mender · use · **worded differently**: the dead man should be named or limed
 - `z4b-44` A dead bank-mender · find · **worded differently**: who he was: ask on Milebank

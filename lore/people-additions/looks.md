@@ -2,7 +2,7 @@
 
 Written under **O52** (the owner, 2026-12-15, 01:07: "Come up with a full description of each character that doesn't have one add it to the story somewhere then render their faces and however else they look"). Every fact the lore gives is kept and named under each entry; everything else is Claude's, approved in advance by that ruling. The data the game draws from is `data/looks/`; this page is built from it by `tools/gen_looks.js`.
 
-**117 people.**
+**126 people.**
 
 ## Z3, the Watchhouse and the Causeway
 
@@ -1191,15 +1191,125 @@ A lean man of uncertain age, perhaps forty, with long black hair and a thin blac
 
 ### Tobin Crane
 
-A heavy man of about forty-eight with dark brown hair cut short and a beard singed short on the left side from the bloomery. A broad, blunt face with a big nose and steady brown eyes. His shoulders were built by carrying-frames and he still wears the padded harness of one, as if he might pick up a load at any moment. Over a bloomer's scorched leather coat he wears a stove-plate cast with a wheat pattern, strapped on as a breastplate, and gauntlets are tucked into his belt. He leads the Bloomery Company and knows the name of every carrier who walked heat-stones down to Coldbarrow in the winter, and which of them did not come back.
+A heavy man of about forty, a boy in Greystair when it fell, with dark brown hair cut short and a beard singed short on the left side from the bloomery. A broad, blunt face with a big nose and steady brown eyes. His shoulders were built by carrying-frames and he still wears the padded harness of one, as if he might pick up a load at any moment. His forearms are forge-burned. Over a bloomer's scorched leather coat he wears a Greystair stove-plate cast with a wheat pattern, bolted to his chest as armour, and gauntlets are tucked into his belt. He leads the Bloomery Company and knows the name of every carrier who walked heat-stones down to Coldbarrow in the winter, and which of them did not come back.
 
-- **Age, height, build:** about 48; 1.80 m; heavy.
+- **Age, height, build:** about 40; 1.80 m; heavy.
 - **Dress:** A stove-plate with a wheat pattern worn as a breastplate over a bloomer's scorched leather coat, gauntlets tucked in the belt, a carrying-frame's padded harness worn even when he carries nothing.
 - **Carries:** A heat-stone in a wrapped iron basket; a tally of his carriers.
-- **Marks:** a beard singed short on one side; shoulders built by carrying-frames.
+- **Marks:** a beard singed short on one side; shoulders built by carrying-frames; forge-burned forearms.
 - **Manner:** Plain, practical, a leader who carries.
 - **Voice:** Rough, raised to be heard over bellows.
-- **From the lore:** leader of the Bloomery Company at Greystair, whose carriers walked heat-stones between Greystair and Coldbarrow in the winter; the Company walks south in the thaw; the rest new; the novel: wears a stove-plate with a wheat pattern, banked the furnace for three weeks while the packs passed, will not speak to Rafe at the end.
+- **From the lore:** leader of the Bloomery Company at Greystair, whose carriers walked heat-stones between Greystair and Coldbarrow in the winter; the Company walks south in the thaw; the rest new; the novel: wears a stove-plate with a wheat pattern, banked the furnace for three weeks while the packs passed, will not speak to Rafe at the end; Z7: a boy in Greystair when it fell, leads forty Coldbarrow and Dunmarrow folk who relit the bloomery, forge-burned forearms, the stove-plate bolted to his chest as armour.
+
+## z7
+
+### Aud
+
+A slight young woman of about twenty-six, pale from a life in the dark, black hair shorn short under a felt hood, a pointed watchful face and grey eyes that wince at daylight. Felt-wrapped layers in pit grey, felt on her boots so she makes no sound, tools wrapped in felt at her belt. She speaks in the hand-cant; her own name is a sign, a hand cupped behind the ear. She leads the listeners so far as anyone does, refuses to burn, and is Edric Voss's granddaughter.
+
+- **Age, height, build:** about 26; 1.60 m; slight.
+- **Dress:** Felt-wrapped layers in pit grey, felt on her boots, a hood.
+- **Carries:** Wrapped tools: a listening rod, a pick, each in felt.
+- **Marks:** pale from the dark; speaks in the hand-cant: her name is a hand cupped behind the ear.
+- **Manner:** Silent, intent, immovable.
+- **Voice:** Rarely heard; a whisper.
+- **From the lore:** a listener who leads the listeners so far as anyone does, refuses to burn, her name a hand cupped behind the ear, Edric Voss's granddaughter, pale from the dark, wrapped tools, felt on her boots, the hand-cant.
+
+### Dob
+
+A small man of about forty-eight, pale as a root, with untidy grey hair and a gentle, creased face, mild grey eyes. A coat of plaited pony-hair rope and felt boots. He leads the listeners' string of roundwalkers in the Low Galleries, is wordless for hours, and stops when the ponies stop.
+
+- **Age, height, build:** about 48; 1.55 m; small.
+- **Dress:** A coat of plaited pony-hair rope, felt boots.
+- **Carries:** A pony's halter; a felted lamp.
+- **Marks:** pale as a root.
+- **Manner:** Gentle, stubborn about the ponies' rest.
+- **Voice:** Seldom used; soft.
+- **From the lore:** a listener who leads the string of roundwalkers in the Low Galleries, gentle, wordless for hours, stubborn about the ponies' rest, small, pale as a root, felt boots, the coat of pony-hair rope.
+
+### Ysolt Voss
+
+Edric Voss's daughter, about forty-six, thin, grey-brown hair under a dark hood, a narrow worn face and brown eyes fixed on the shaft head. She has gone there at every change of shift since she was sixteen, with a lamp. Aud's mother.
+
+- **Age, height, build:** about 46; 1.63 m; thin.
+- **Dress:** A hewer's widow's dark hood, a shawl, clogs.
+- **Carries:** A lamp she carries to the shaft head.
+- **Marks:** a stillness at the shaft head.
+- **Manner:** Quiet, faithful, unreachable on the subject.
+- **Voice:** Low.
+- **From the lore:** Edric Voss's daughter, Aud's mother, at the shaft head every change of shift since sixteen.
+
+### Wat Corley
+
+An old wiry man of about seventy-four who lives alone on the Spiral at Hob's Height, white-haired, with a long weathered face and pale blue eyes. A felt coat, a muffler, felt boots. He keeps the bells wrapped as his people swore to and climbs to the belfry every day to check the Mother Bell's chain.
+
+- **Age, height, build:** about 74; 1.68 m; wiry.
+- **Dress:** A listener's felt coat, a muffler, felt boots.
+- **Carries:** Wool for the bells; a hand-bell, wrapped.
+- **Marks:** calloused hands from the belfry ladder.
+- **Manner:** Solitary, dutiful, hospitable once trusted.
+- **Voice:** Hoarse, slow.
+- **From the lore:** a listener, an old man alone on the Spiral at Hob's Height, keeps the bells wrapped, climbs every day to check the Mother Bell's chain.
+
+### The surveyor
+
+Lady Maudren's surveyor, a lean man of about forty-two with brown hair combed back, a narrow clean-shaven face and blue-grey eyes forever measuring. A long coat with too many pockets, a brass sighting-staff, a cough he blames on the altitude. He marks the drifts toward the Black Seam for spring and offers to pay the Bloomery Company for Greystair's.
+
+- **Age, height, build:** about 42; 1.74 m; lean.
+- **Dress:** A long coat with too many pockets, a southern hat.
+- **Carries:** A brass sighting-staff.
+- **Marks:** a cough he blames on the altitude.
+- **Manner:** Polite, acquisitive, briskly reasonable.
+- **Voice:** A southern drawl, interrupted by the cough.
+- **From the lore:** Lady Maudren's surveyor, marks drifts toward the Black Seam for spring, offers to pay for Greystair's drifts, the long coat with too many pockets, the brass sighting-staff, the cough blamed on the altitude.
+
+### Jed Ketteridge
+
+A big cheerful man of about thirty-eight with shaggy red-brown hair and a short beard, frost scars across both cheeks, green-brown eyes always laughing. A sledge-man's fur-trimmed hide coat, mittens on a cord. He leads the Sledge-men, who once traded salt for the ice-walkers' skins and now take the skins without the salt, and says he is only saving what would rot.
+
+- **Age, height, build:** about 38; 1.81 m; big.
+- **Dress:** A sledge-man's fur-trimmed hide coat, mittens on a cord.
+- **Carries:** A sledge rope; skins.
+- **Marks:** frost-scarred across both cheeks.
+- **Manner:** Cheerful, self-excusing.
+- **Voice:** Big and jovial.
+- **From the lore:** leader of the Sledge-men, who take the ice-walkers' skins without the salt, cheerful, says he saves what would rot, frost-scarred across both cheeks.
+
+### Ansel Froude
+
+Jed's sledge-master, about forty-five, lean, dark hair cropped, a short dark beard, a silent, closed face and dark eyes. A hide coat and a hood. He has started leaving a block of salt at each camp they strip.
+
+- **Age, height, build:** about 45; 1.76 m; lean.
+- **Dress:** A sledge-master's hide coat, a hood.
+- **Carries:** A block of salt in a cloth.
+- **Marks:** a quiet face.
+- **Manner:** Silent, troubled.
+- **Voice:** Barely heard.
+- **From the lore:** Jed Ketteridge's sledge-master, silent, has started leaving a block of salt at each camp they strip.
+
+### Sabra Finch
+
+A wiry woman of about forty-four with a wind-cut face, brown hair tied under a fur hood and green-brown eyes bright with a find that has not happened yet. A hide coat pieced from three animals, an assayer's touchstone on a cord, a satchel of rock that is all, so far, worthless. Tireless, sanguine, and a liar about how close she is.
+
+- **Age, height, build:** about 44; 1.68 m; wiry.
+- **Dress:** A hide coat pieced from three animals, a fur hood.
+- **Carries:** An assayer's touchstone on a cord; a satchel of rock, all so far worthless; a hammer.
+- **Marks:** a wind-cut face.
+- **Manner:** Optimistic, voluble, evasive about results.
+- **Voice:** Quick and warm.
+- **From the lore:** prospector on the Cold Edge, tireless, sanguine, lies about how close she is, rebuilds the cairns of one spur each thaw, knows the four spurs into the Scald, the wind-cut face, the hide coat from three animals, the touchstone, the satchel of worthless rock.
+
+### Mun Addy
+
+A bent, garrulous man of about sixty-one with untidy grey hair and a round red face shining with goose grease, blue-grey eyes. A coat quilted with down that leaks at every seam, so that he sheds white as he walks. A fowling net and a sling. Generous, frightened of bears and unashamed of it.
+
+- **Age, height, build:** about 61; 1.66 m; bent.
+- **Dress:** A coat quilted with down that leaks at every seam, goose grease on everything.
+- **Carries:** A fowling net and a sling.
+- **Marks:** sheds white down as he walks.
+- **Manner:** Garrulous, generous, frank about fear.
+- **Voice:** Chatty, high.
+- **From the lore:** fowler of the Cold Edge, garrulous, generous, frightened of bears and unashamed, bent, goose-greased, the down coat that sheds white.
 
 ## People of the novel
 

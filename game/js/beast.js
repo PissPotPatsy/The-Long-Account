@@ -64,7 +64,49 @@ export const BEASTS = {
 // the lych-rook (lore/bestiary-additions/2-birds-lizards.md): a heavy black bird 0.45 m long, a bare bone-white patch round the bill, ragged
 // thighs as if in torn trousers, its black bloomed grey with ash; it walks more than it flies. Its own small skeleton (birds have wings).
 export const BIRDS = { rook: { len: 0.45, coat: '#1e1d1f', bloom: '#8a8884', face: '#d8d2c4', bill: '#2a2826', leg: '#26221f' } };
-export const hasBeast = (k) => !!(BEASTS[k] || BIRDS[k]);
+// the things without legs (lore/bestiary-additions/1-monsters-animals.md), each its own chain of bones:
+// the clapperhang: a long pale body like a wet fleece hung from a hook, boneless-looking, grey-white, the length of a tall man (1.8 to 2.2 m),
+// 0.35 m thick, tapering to a blunt lower end that sways; four short limbs folded against it, each ending in a single black hook, the upper
+// pair gripping; its head is the lower end: no eyes, a round mouth, two flaps like a hound's ears that lift toward sound.
+// the fluecowl: a tube of soft wrinkled skin as wide as the chimney (0.9 m), black with its own soot, no head and no limbs; its lower end opens
+// like the mouth of a sack and spreads flat over the fire to 1.4 m, ribbed inside with pale gills that flutter. Nobody has seen the rest.
+export const ODD = { clapperhang: { len: 2.0, thick: 0.35, skin: '#cfcbc0', hook: '#141210', mouth: '#2a1a1a' }, fluecowl: { len: 2.3, wide: 0.45, flare: 0.7, skin: '#1e1c1b', gill: '#b9b5ac' } };
+export const hasBeast = (k) => !!(BEASTS[k] || BIRDS[k] || ODD[k]);
+function wet(hex) { return canvasTex('wet' + hex, 64, 128, (g, w, h) => { sd = 53; g.fillStyle = hex; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 60; i++) { const y = rnd() * h; g.strokeStyle = shade(hex, 0.78 + rnd() * 0.15); g.lineWidth = 0.8 + rnd() * 1.6; g.beginPath(); for (let x = 0; x <= w; x += 4) g.lineTo(x, y + Math.sin(x * 0.2 + i) * 2); g.stroke(); }
+  for (let i = 0; i < 300; i++) { g.fillStyle = shade(hex, 0.9 + rnd() * 0.2); g.fillRect(rnd() * w, rnd() * h, 1, 1); } }); }
+function soot(hex) { return canvasTex('soot' + hex, 64, 128, (g, w, h) => { sd = 59; g.fillStyle = hex; g.fillRect(0, 0, w, h);
+  for (let i = 0; i < 70; i++) { const y = rnd() * h; g.strokeStyle = shade(hex, 1.3 + rnd() * 0.8); g.lineWidth = 0.6 + rnd() * 1.4; g.beginPath(); for (let x = 0; x <= w; x += 3) g.lineTo(x, y + Math.sin(x * 0.35 + i * 1.7) * 2.5); g.stroke(); }
+  for (let i = 0; i < 500; i++) { g.fillStyle = shade(hex, 0.7 + rnd() * 0.9); g.fillRect(rnd() * w, rnd() * h, 1, 1); } }); }
+function makeOdd(kind) { const S = ODD[kind], n = 7, names = ['root', ...Array.from({ length: n }, (_, i) => 'c' + i)], bones = names.map((nm) => { const b = new THREE.Bone(); b.name = nm; return b; }), J = Object.fromEntries(names.map((nm, i) => [nm, i]));
+  // a chain from the top (the hook, or the flue) down to the lower end, which sits at the figure's own height
+  const seg = S.len / n; bones[0].position.set(0, S.len, 0); for (let i = 1; i <= n; i++) { bones[i].position.set(0, -seg, 0); bones[i - 1].add(bones[i]); }
+  const root = new THREE.Group(); root.add(bones[0]); root.updateMatrixWorld(true); const W = (nm) => bones[J[nm]].getWorldPosition(new THREE.Vector3()), skel = new THREE.Skeleton(bones), b = new Build();
+  const addG = (g, m, bi) => { const pp = g.attributes.position, uu = g.attributes.uv, b0 = b.p.length / 3, st = b.ix.length; for (let i = 0; i < pp.count; i++) { b.p.push(pp.getX(i), pp.getY(i), pp.getZ(i)); b.uv.push(uu ? uu.getX(i) : 0, uu ? uu.getY(i) : 0); b.si.push(bi, 0, 0, 0); b.sw.push(1, 0, 0, 0); } for (const v of g.index.array) b.ix.push(b0 + v); b.groups.push([st, g.index.array.length, b.matIx(m)]); };
+  const wOf = (y) => { const u = (S.len - y) / seg, i = Math.min(n - 1, Math.max(0, Math.floor(u))), f = Math.min(1, Math.max(0, u - i)); return i >= n - 1 ? [[J['c' + i], 1]] : [[J['c' + i], 1 - f], [J['c' + (i + 1)], f]]; };
+  if (kind === 'clapperhang') { const sk = mat('wet' + S.skin, { map: wet(S.skin), roughness: 0.35 }), hk = mat('hook', { color: new THREE.Color(S.hook), roughness: 0.3 }), mo = mat('cmouth', { color: new THREE.Color(S.mouth), roughness: 0.6 });
+    const r = []; for (let i = 0; i <= 24; i++) { const t = i / 24, y = S.len * (1 - t), rr = S.thick / 2 * (t < 0.1 ? 0.45 + t * 5.5 : 1 - Math.pow(Math.max(0, t - 0.55) / 0.45, 1.6) * 0.45) * (1 + Math.sin(t * 31) * 0.05); r.push({ c: [Math.sin(t * 5) * 0.015, y, 0], rx: rr, ry: rr * 0.9, d: [0, -1, 0], w: wOf(y), f: (a) => 1 + Math.sin(a * 3 + t * 9) * 0.06 }); } b.sweep(r, 16, sk, { capA: true, capB: true });
+    // the round mouth at the lower end, and the two flaps
+    { const mg = new THREE.TorusGeometry(0.07, 0.025, 8, 16); mg.rotateX(Math.PI / 2); mg.translate(0, 0.02, 0); addG(mg, sk, J['c' + (n - 1)]); const hole = new THREE.CircleGeometry(0.06, 14); hole.rotateX(Math.PI / 2); hole.translate(0, 0.005, 0); addG(hole, mo, J['c' + (n - 1)]);
+      for (const x of [1, -1]) { const fg = new THREE.SphereGeometry(0.09, 10, 8); fg.scale(0.22, 1, 0.8); fg.translate(x * 0.16, 0.16, 0); fg.rotateZ(x * 0.35); addG(fg, sk, J['c' + (n - 1)]); } }
+    // the four short limbs, each with a single black hook: the upper pair up and gripping, the lower pair folded against the body
+    for (const [y, up] of [[S.len - 0.12, true], [S.len * 0.55, false]]) for (const x of [1, -1]) { const lg = new THREE.CylinderGeometry(0.035, 0.045, 0.28, 8); lg.translate(0, 0.14, 0); lg.rotateZ(x * (up ? 0.5 : 2.5)); lg.translate(x * S.thick * 0.42, y, 0.02); addG(lg, sk, wOf(y)[0][0]);
+      const hg = new THREE.TorusGeometry(0.05, 0.012, 6, 10, Math.PI * 1.2); hg.rotateY(Math.PI / 2); hg.translate(0, 0.3, 0); hg.rotateZ(x * (up ? 0.5 : 2.5)); hg.translate(x * S.thick * 0.42, y, 0.02); addG(hg, hk, wOf(y)[0][0]); } }
+  else { const sk = mat('soot' + S.skin, { map: soot(S.skin), roughness: 1 }), gl = mat('gill' + S.gill, { color: new THREE.Color(S.gill), roughness: 0.8, side: THREE.DoubleSide });
+    const r = []; for (let i = 0; i <= 26; i++) { const t = i / 26, y = S.len * (1 - t), fl = Math.pow(Math.max(0, t - 0.78) / 0.22, 1.8), rr = S.wide * (1 + Math.sin(t * 23) * 0.04) + (S.flare - S.wide) * fl; r.push({ c: [0, y + fl * 0.12, 0], rx: rr, ry: rr, d: [0, -1, 0], w: wOf(y), f: (a) => 1 + Math.sin(a * 7 + t * 17) * 0.05 * (1 - fl) }); } b.sweep(r, 22, sk, { capA: false, capB: false });
+    // the pale gills ribbing the inside of the flare
+    for (let i = 0; i < 28; i++) { const a = i / 28 * Math.PI * 2, g = new THREE.PlaneGeometry(0.06, S.flare * 0.62, 1, 3); const pa = g.attributes.position; for (let v = 0; v < pa.count; v++) pa.setX(v, pa.getX(v) + Math.sin(pa.getY(v) * 18) * 0.012);
+      g.rotateX(-Math.PI / 2); g.rotateZ(0.5); g.translate(0, 0.05, S.flare * 0.31 + 0.12); g.rotateY(a); addG(g, gl, J['c' + (n - 1)]); } }
+  const M = b.mesh(skel); root.add(M);
+  return { group: root, bones: Object.fromEntries(names.map((nm, i) => [nm, bones[i]])), rest: bones.map((q) => q.quaternion.clone()), hipY: S.len, hipZ: 0, kind, H: S.len, odd: true, names, n };
+}
+function poseOdd(body, name, k, t, o) { const B = body.bones, R0 = (nm, x, z = 0) => { const i = body.names.indexOf(nm); q.setFromEuler(e.set(x, 0, z, 'YXZ')); B[nm].quaternion.copy(body.rest[i]).multiply(q); };
+  if (body.kind === 'clapperhang') { const sw = Math.sin(t * 0.9), hit = name === 'attack' ? Math.sin(Math.min(1, k * 1.5) * Math.PI) : 0, hurt = name === 'hurt' ? Math.sin(Math.min(1, k) * Math.PI) : 0, crawl = name === 'walk' ? Math.sin(t * 4) : 0;
+    for (let i = 0; i < body.n; i++) { const u = i / (body.n - 1); R0('c' + i, sw * 0.05 * u + hit * 0.35 * u * u + hurt * -0.3 * u + crawl * 0.08 * Math.sin(u * 6 + t * 4), Math.sin(t * 0.7 + u * 2) * 0.04); }
+    if (name === 'fall') R0('root', 0, 1.4 * Math.min(1, k * 2)); return; }
+  const br = Math.sin(t * 1.4), f = o.ready || name === 'attack' ? 1 : 0.4;
+  for (let i = 0; i < body.n; i++) { const u = i / (body.n - 1); R0('c' + i, Math.sin(t * 0.5 + u * 3) * 0.02, Math.cos(t * 0.4 + u * 3) * 0.02); }
+  const last = B['c' + (body.n - 1)]; last.scale.set(1 + br * 0.04 * f, 1, 1 + br * 0.04 * f); if (name === 'hurt') last.scale.multiplyScalar(0.9); }
 function ash(hex, bloom) { return canvasTex('ash' + hex + bloom, 64, 64, (g, w, h) => { sd = 41; g.fillStyle = hex; g.fillRect(0, 0, w, h);
   for (let i = 0; i < 400; i++) { g.fillStyle = rnd() < 0.35 ? bloom : shade(hex, 0.8 + rnd() * 0.5); g.globalAlpha = 0.25 + rnd() * 0.4; g.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 2, 1); } g.globalAlpha = 1;
   g.strokeStyle = shade(hex, 1.6); g.lineWidth = 0.6; for (let y = 2; y < h; y += 5) { g.beginPath(); for (let x = 0; x <= w; x += 4) g.lineTo(x, y + Math.sin(x * 0.5 + y) * 1.2); g.stroke(); } }); }
@@ -110,7 +152,7 @@ function poseBird(body, name, k, t, o) { const B = body.bones, Rb = (n, x, y = 0
 // the bones: the figure faces +z. Legs: F(ront)/H(ind), L/R
 const BN = ['hips', 'back', 'chest', 'neck', 'head', 'jaw', 'tail1', 'tail2', 'tail3', 'uFL', 'lFL', 'pFL', 'uFR', 'lFR', 'pFR', 'uHL', 'lHL', 'pHL', 'uHR', 'lHR', 'pHR'];
 const I = Object.fromEntries(BN.map((n, i) => [n, i]));
-export function makeBeast(kind) { if (BIRDS[kind]) return makeBird(kind); const S = BEASTS[kind], H = S.sh, L = S.len, bones = BN.map((n) => { const b = new THREE.Bone(); b.name = n; return b; }), P = (n, x, y, z) => bones[I[n]].position.set(x, y, z);
+export function makeBeast(kind) { if (BIRDS[kind]) return makeBird(kind); if (ODD[kind]) return makeOdd(kind); const S = BEASTS[kind], H = S.sh, L = S.len, bones = BN.map((n) => { const b = new THREE.Bone(); b.name = n; return b; }), P = (n, x, y, z) => bones[I[n]].position.set(x, y, z);
   const hipY = H * 0.97 * (S.hindH || 1) * (S.legK ? 0.5 + 0.5 * S.legK : 1), chestY = H * 1.0 * (S.legK ? 0.5 + 0.5 * S.legK : 1), legF = H * 0.95 * (S.legK || 1), legH = H * 0.93 * (S.hindH || 1) * (S.legK || 1), G = S.girth || 1, FK = S.foreK || 1, MZ = S.muzzle || 1, SK = S.skull || 1, KK = H / 0.7;
   P('hips', 0, hipY, -L * 0.42); P('back', 0, 0.02 + (chestY - hipY) * 0.5, L * 0.42); P('chest', 0, (chestY - hipY) * 0.5, L * 0.42); P('neck', 0, 0.06 - (S.headLow || 0) * 0.2, L * 0.12); P('head', 0, 0.16 - (S.headLow || 0) * 0.3, 0.12); P('jaw', 0, -0.03, 0.02);
   P('tail1', 0, 0.02, -0.06); P('tail2', 0, 0, -0.14); P('tail3', 0, 0, -0.14);
@@ -176,7 +218,7 @@ export function makeBeast(kind) { if (BIRDS[kind]) return makeBird(kind); const 
 // the moves: walk (a trot when fast), stalk (head low, hackles up), lunge and bite, hurt, fall
 const q = new THREE.Quaternion(), e = new THREE.Euler();
 function R(body, n, x, y = 0, z = 0) { const i = BN.indexOf(n); q.setFromEuler(e.set(x, y, z, 'YXZ')); body.bones[n].quaternion.copy(body.rest[i]).multiply(q); }
-export function poseBeast(body, name, k, t, o = {}) { if (body.bird) return poseBird(body, name, k, t, o); const B = body.bones; let leg = { FL: [0, 0, 0], FR: [0, 0, 0], HL: [0, 0, 0], HR: [0, 0, 0] }, neck = 0.1, head = 0, jaw = 0.05, back = 0, tail = -0.4, drop = 0, pitch = 0, roll = 0, lunge = 0;
+export function poseBeast(body, name, k, t, o = {}) { if (body.bird) return poseBird(body, name, k, t, o); if (body.odd) return poseOdd(body, name, k, t, o); const B = body.bones; let leg = { FL: [0, 0, 0], FR: [0, 0, 0], HL: [0, 0, 0], HR: [0, 0, 0] }, neck = 0.1, head = 0, jaw = 0.05, back = 0, tail = -0.4, drop = 0, pitch = 0, roll = 0, lunge = 0;
   if (name === 'walk' || name === 'run') { const a = k * Math.PI * 2, A = name === 'run' ? 0.55 : 0.38, s = (p) => Math.sin(a + p), kn = (p) => Math.max(0, Math.cos(a + p)) * (name === 'run' ? 0.9 : 0.6);
     leg = { FL: [A * s(0), kn(0) * 0.5 + 0.05, -kn(0) * 0.6], FR: [A * s(Math.PI), kn(Math.PI) * 0.5 + 0.05, -kn(Math.PI) * 0.6], HL: [A * s(Math.PI / 2), -kn(Math.PI / 2) * 0.9, kn(Math.PI / 2) * 0.6], HR: [A * s(Math.PI * 1.5), -kn(Math.PI * 1.5) * 0.9, kn(Math.PI * 1.5) * 0.6] };
     drop = Math.abs(Math.sin(a * 2)) * 0.015; neck = o.ready ? -0.25 : 0.05; tail = -0.6 + Math.sin(a * 2) * 0.1; back = Math.sin(a * 2) * 0.03; }
