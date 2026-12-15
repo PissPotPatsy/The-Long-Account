@@ -13,6 +13,8 @@ import { loadZone, loadRegion, zoneFor } from './data.js';
 import { openBook } from './book.js';
 import { makeRng, Fight, FORMS } from './fight.js';
 import { Tactics, STONE } from './tactics.js';
+import { Cover } from './cover.js';
+import { makeBody, pose as pose3d, arm as arm3d, has3d, weaponKind } from './body.js';
 import { indexThings, thingsWithKit, kitAt, readGear, wear, canWear, takeOff, slotsFor, kgOf, blowOf, weaponOf, armourOf, SLOTS as GEAR_SLOTS } from './gear.js';
 import { loadSlice, loadRules } from './data.js';
 import { loadLevels } from './levels.js';
@@ -27,7 +29,7 @@ const QS = new URLSearchParams(location.search), clock = { hour: QS.has('hour') 
 const canvas = $('view'), renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference: 'high-performance' });
 renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.setPixelRatio(1);
 const scene = new THREE.Scene(), root = new THREE.Group(); scene.add(root);
-scene.fog = new THREE.FogExp2(0x24282b, 0.0125);
+scene.fog = new THREE.FogExp2(0x24282b, 0.0125); scene.background = scene.fog.color;      // O48: no black anywhere: where nothing stands, the haze
 const camera = new THREE.PerspectiveCamera(31, 16 / 9, 2, 700);
 const frame = new Frame(renderer, scene, root, camera), ash = buildAsh(root);
 let w11Dark = 1;      // W11's dark, 1 when the scene does not hold it
@@ -40,28 +42,37 @@ const base = {}; const texOfKind = (k) => { if (!base[k]) { const s = sheet(k), 
 const STRIDE = { gravenback: 1.8, greymaw: 1.25, 'greymaw-yellow': 1.25, boar: 1.0, rook: 0.24 };      // metres to one walk cycle
 // a blow's phases (O46): the attack frames' wind-up runs to 0.4 of the strip, the strike to 0.6, the stop holds by 0.65, the recoil goes home
 function phaseK(e, [w, s, st, r]) { return e < w ? 0.4 * e / w : e < w + s ? 0.4 + 0.2 * (e - w) / s : e < w + s + st ? 0.6 + 0.05 * (e - w - s) / st : Math.min(1, 0.65 + 0.35 * (e - w - s - st) / r); }
+// O48: who is drawn in 3D (?flat keeps the drawn figures), and what each holds until the gear says otherwise
+const NO3D = /[?&]flat\b/.test(location.search), KIT3D = { rafe: { right: 'sword', left: 'shield' }, merrick: { right: 'glaive' }, edda: { right: 'maul', back: 'stake' } };
 class Fig {
   constructor(kind, x, z, face = 1) {
     const { s, t } = texOfKind(kind); this.kind = kind; this.pos = new THREE.Vector3(x, 0, z); this.to = null; this.face = face; this.t = Math.random() * 3; this.dist = 0; this.speed = 2.3; this.tex = t;
+    if (has3d(kind) && !NO3D) { this.body = makeBody(kind); arm3d(this.body, KIT3D[kind] || {}); this.mesh = this.body.group; this.yaw = face > 0 ? Math.PI / 2 : -Math.PI / 2; root.add(this.mesh); }      // O48: the three in 3D
+    else {
     const g = new THREE.PlaneGeometry(s.fw * PX, s.fh * PX); g.translate(4 * PX, s.fh * PX / 2 - 10 * PX, 0);
-    this.mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide })); this.mesh.rotation.x = -0.2; root.add(this.mesh);
+    this.mesh = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: t, alphaTest: 0.5, side: THREE.DoubleSide })); this.mesh.rotation.x = -0.2; root.add(this.mesh); }
     const sh = new THREE.Mesh(new THREE.CircleGeometry(0.55, 12), new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.4, depthWrite: false })); sh.rotation.x = -Math.PI / 2; sh.scale.y = 0.55; this.shadow = sh; root.add(sh);
   }
-  setKind(kind) { const { s, t } = texOfKind(kind); this.kind = kind; this.tex = t; this.mesh.material.map = t; this.mesh.material.needsUpdate = true; }
+  setKind(kind) { if (this.body) { this.kind = kind; return; } const { s, t } = texOfKind(kind); this.kind = kind; this.tex = t; this.mesh.material.map = t; this.mesh.material.needsUpdate = true; }
   play(name, dur, hold, ph) { this.anim = { name, t0: this.t, dur, hold: !!hold, ph: ph || null }; }
   update(dt, speed) {
     this.t += dt; let moving = false;
     if (this.to) { const d = this.to.clone().sub(this.pos); d.y = 0; const L = d.length(); if (L > 0.05) { const st = Math.min(L, (speed || this.speed) * dt); d.normalize();
       if (this.solid) { const c0 = clearance(this.pos.x, this.pos.z), free = (x, z) => { const c = clearance(x, z); return c > 0.24 || c >= c0 - 0.01; };      // a step is free if it ends clear, or no deeper in a wall than before
         if (!free(this.pos.x + d.x * st, this.pos.z + d.z * st)) { let ok = false; const sg = this.slide || 1; for (const a of [0.5, 1.0, 1.5, 1.57].flatMap((v) => [v * sg, -v * sg])) { const c = Math.cos(a), s = Math.sin(a), rx = d.x * c - d.z * s, rz = d.x * s + d.z * c; if (free(this.pos.x + rx * st, this.pos.z + rz * st)) { d.set(rx, 0, rz); this.slide = Math.sign(a); ok = true; break; } } if (!ok) { this.to = null; return this.update(0); } } }      // the one who walks goes round a wall, never through it
-      this.pos.addScaledVector(d, st); this.dist += st; moving = true; if (Math.abs(d.x) > 0.2) this.face = d.x > 0 ? 1 : -1; } else this.to = null; }
+      this.pos.addScaledVector(d, st); this.dist += st; moving = true; this.lastD = d.clone(); if (Math.abs(d.x) > 0.2) this.face = d.x > 0 ? 1 : -1; } else this.to = null; }
     this.pos.y = height(this.pos.x, this.pos.z) + (this.lift || 0);
     const fr = (name, k) => ANIM[name][0] + Math.min(ANIM[name][1] - 1, Math.floor(k * ANIM[name][1]));
     let col = moving ? fr('walk', (this.dist / (STRIDE[this.kind] || 1.55)) % 1) : fr(this.ready ? 'ready' : 'idle', (this.t * 0.45) % 1);
     if (this.anim) { let k = (this.t - this.anim.t0) / this.anim.dur; if (k >= 1 && !this.anim.hold) this.anim = null; else { if (this.anim.ph) k = phaseK(this.t - this.anim.t0, this.anim.ph); col = fr(this.anim.name, Math.min(0.999, k)); } }
-    this.tex.offset.set((col % SHEET_COLS) / SHEET_COLS, 1 - (Math.floor(col / SHEET_COLS) + 1) / SHEET_ROWS);
+    if (this.body) { let nm = moving ? ((speed || this.speed) > 3.2 ? 'run' : 'walk') : this.ready ? 'ready' : 'idle', k = moving ? (this.dist / ((speed || this.speed) > 3.2 ? 2.6 : 1.55)) % 1 : 0;
+      if (this.anim) { nm = this.anim.name; const e = this.t - this.anim.t0; k = this.anim.ph ? phaseK(e, this.anim.ph) : Math.min(0.999, e / this.anim.dur); if (this.anim.hold && k >= 0.999) k = 0.999; }
+      let want = this.yaw; if (moving && this.lastD) { want = Math.atan2(this.lastD.x, this.lastD.z); this.yawTo = null; } else if (this.yawTo != null) want = this.yawTo; else want = this.face > 0 ? Math.PI / 2 : -Math.PI / 2;
+      let dy = ((want - this.yaw + Math.PI * 3) % (Math.PI * 2)) - Math.PI; this.yaw += dy * Math.min(1, dt * 9); this.mesh.rotation.set(0, this.yaw, 0);
+      pose3d(this.body, nm, k, this.t, { ready: this.ready, speed: moving ? (speed || this.speed) : 0 }); }
+    else this.tex.offset.set((col % SHEET_COLS) / SHEET_COLS, 1 - (Math.floor(col / SHEET_COLS) + 1) / SHEET_ROWS);
     this.mesh.position.copy(this.pos); if (this.knock) { const q = this.knock; q.t += dt; const p = Math.min(1, q.t / q.dur), f = q.slide ? (1 - p) * (1 - p) : p < 0.2 ? Math.sin(p / 0.2 * Math.PI / 2) : (1 - (p - 0.2) / 0.8) ** 2; this.mesh.position.x += q.x * f; this.mesh.position.z += q.z * f; if (p >= 1) this.knock = null; }
-    this.mesh.scale.x = this.face * (this.small || 1) * (this.big || 1); this.mesh.scale.y = (this.big || 1) * (this.small || 1);      // small scales the whole figure, not only its width this.shadow.position.set(this.pos.x, this.pos.y + 0.02, this.pos.z);
+    if (this.body) this.mesh.scale.setScalar((this.small || 1) * (this.big || 1)); else { this.mesh.scale.x = this.face * (this.small || 1) * (this.big || 1); this.mesh.scale.y = (this.big || 1) * (this.small || 1); }      // small scales the whole figure, not only its width this.shadow.position.set(this.pos.x, this.pos.y + 0.02, this.pos.z);
   }
 }
 
@@ -78,6 +89,15 @@ let houses = [];
 // a building and where a point stands against it: local metres, and how far outside its walls (0 inside)
 function houseAt(x, z) { for (const b of houses) { const lx = x - b.at[0], lz = z - b.at[1], ex = Math.max(0, Math.abs(lx) - b.half[0]), ez = Math.max(0, Math.abs(lz) - b.half[1]), d = Math.hypot(ex, ez); if (d < (COUNTRY === 'upland' ? 20 : 10)) return { b, lx, lz, d }; } return null; }
 const PAD = 0.1;
+// O48: the ground around the company filled in 3D (cover.js): nothing on a way, in a land, in a house or in deep water
+let cover = null, segGrid = null; const SG = 32;
+function coverFree(x, z) { const L = segGrid.get(Math.floor(x / SG) + ',' + Math.floor(z / SG)) || []; for (const s of L) { const dx = s.bx - s.ax, dz = s.bz - s.az, t = Math.max(0, Math.min(1, ((x - s.ax) * dx + (z - s.az) * dz) / s.L2)), d = Math.hypot(x - s.ax - t * dx, z - s.az - t * dz); if (d < (s.kind === 'road' ? ROAD_W / 2 + 1.3 : TRACK_W / 2 + 0.45)) return false; }
+  if (inLand(x, z, 1)) return false; const hs = houseAt(x, z); if (hs && hs.d < 1.2) return false; if (COUNTRY === 'fen' && height(x, z) < WATER_Y - 0.35) return false; return true; }
+function coverWet(x, z) { if (COUNTRY === 'fen') return Math.max(0, Math.min(1, (0.15 - height(x, z)) / 0.5)); return Math.max(0, Math.min(1, noise(x * 0.045 + 31, z * 0.045 - 8) * 1.4 - 0.3)); }
+function coverStep() { if (!state.ready || !R || !segs.length || state.noCover) return; if (!cover) { segGrid = new Map(); for (const s of segs) { const pad = 6, a0 = Math.floor((Math.min(s.ax, s.bx) - pad) / SG), a1 = Math.floor((Math.max(s.ax, s.bx) + pad) / SG), b0 = Math.floor((Math.min(s.az, s.bz) - pad) / SG), b1 = Math.floor((Math.max(s.az, s.bz) + pad) / SG); for (let i = a0; i <= a1; i++) for (let j = b0; j <= b1; j++) { const k = i + ',' + j; if (!segGrid.has(k)) segGrid.set(k, []); segGrid.get(k).push(s); } }
+    cover = new Cover(root, { country: COUNTRY, height, free: coverFree, wet: coverWet }); const vis = !(state.surfaceOnly && state.surfaceOnly[0]) || state.surfaceOnly[0].visible; for (const m of cover.mesh) { m.visible = vis; (state.surfaceOnly = state.surfaceOnly || []).push(m); } }
+  cover.update(camAt.x, camAt.z); }
+const sm1 = (t) => { const u = Math.max(0, Math.min(1, t)); return u * u * (3 - 2 * u); };
 function height(x, z) { const sf = siteFloor(x, z); if (sf !== null) return sf; const bf = bank && bank.cur === 1 ? bankFloor(x, z) : null; if (bf !== null) return bf; const uf = under && under.cur === 1 ? underFloor(x, z) : null; if (uf !== null) return uf; const h = ground(x, z), hs = houses.length ? houseAt(x, z) : null; if (!hs) return h; const b = hs.b, pad = b.pad === undefined ? PAD : b.pad;
   if (hs.d === 0 && b.cur > 0) return pad + b.cur * b.floor_h;      // on an upper floor
   if (b.water && hs.d > 0) { const wd = Math.hypot(hs.lx - b.water.at[0], hs.lz - b.water.at[1]); if (wd < 5) { const k = Math.min(1, Math.max(0, (5 - wd) / 3)); return pad + ((WATER_Y - 0.5) - pad) * k; } }      // the culvert's arch stands half in water
@@ -629,6 +649,14 @@ function build(zoneData) {
     for (let i = 0; i < 70; i++) { c.fillStyle = ['#8a8780', '#77746d', '#9a978f'][i % 3]; const x = r() * 250, y = r() * 250; c.beginPath(); c.ellipse(x, y, 1.5 + r() * 3, 1 + r() * 2, r() * 3, 0, 7); c.fill(); }
   }
   { const gm = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(gc), vertexColors: true, polygonOffset: COUNTRY === 'upland', polygonOffsetFactor: 2, polygonOffsetUnits: 2 })); root.add(gm); (state.surfaceOnly = state.surfaceOnly || []).push(gm);
+    // O48: no black past the country's edge. The land goes on under the haze, 1.5 km each way: in the hills it rises into far ridges, in the fen it lies low and wet
+    { const E = 1500, st2 = 30, sx = Math.ceil((x1 - x0 + 2 * E) / st2), sz = Math.ceil((z1 - z0 + 2 * E) / st2), sg = new THREE.PlaneGeometry(sx * st2, sz * st2, sx, sz); sg.rotateX(-Math.PI / 2); sg.translate(x0 - E + sx * st2 / 2, 0, z0 - E + sz * st2 / 2);
+      const sp = sg.attributes.position, sc = new Float32Array(sp.count * 3), ix0 = x0 - M + 8, ix1 = x1 + M - 8, iz0 = z0 - M + 8, iz1 = z1 + M - 8;
+      for (let i = 0; i < sp.count; i++) { const x = sp.getX(i), z = sp.getZ(i), cx = Math.min(ix1, Math.max(ix0, x)), cz = Math.min(iz1, Math.max(iz0, z)), d = Math.hypot(x - cx, z - cz), h0 = height(cx, cz);
+        const far = noise(x * 0.004 + 7, z * 0.004 - 3) * 0.5 + 0.5, ridge = Math.abs(noise(x * 0.0021 - 11, z * 0.0019 + 5)), y = d < 1 ? h0 - 3 : COUNTRY === 'upland' ? h0 + (90 * far + 60 * (1 - ridge)) * sm1(d / 700) + noise(x * 0.03, z * 0.03) * 2.5 * sm1(d / 60) : h0 + (8 * far) * sm1(d / 900) - 0.15 * sm1(d / 40);
+        sp.setY(i, y); paint(x, z, y, sc, i); if (d > 1) { const k = Math.min(1, d / 900); sc[i * 3] *= 1 - k * 0.25; sc[i * 3 + 1] *= 1 - k * 0.22; sc[i * 3 + 2] *= 1 - k * 0.15; } }
+      sg.setAttribute('color', new THREE.BufferAttribute(sc, 3)); sg.computeVertexNormals(); const su = sg.attributes.uv; for (let i = 0; i < su.count; i++) su.setXY(i, sp.getX(i) / 7, sp.getZ(i) / 7);
+      const sk = new THREE.Mesh(sg, gm.material.clone()); sk.material.polygonOffset = true; sk.material.polygonOffsetFactor = 6; sk.material.polygonOffsetUnits = 6; root.add(sk); state.surfaceOnly.push(sk); }
     // in the hills each land has its own finer ground laid over the country's, so a gorge, a kiln's yard or a fold's lanes are drawn true
     for (const [ax0, az0, ax1, az1] of patches) { const w = ax1 - ax0, d = az1 - az0, st = Math.max(w, d) > 200 ? 1.6 : 1.0, px = Math.ceil(w / st), pz = Math.ceil(d / st);
       const pg = new THREE.PlaneGeometry(px * st, pz * st, px, pz); pg.rotateX(-Math.PI / 2); pg.translate(ax0 + px * st / 2, 0, az0 + pz * st / 2);
@@ -3621,7 +3649,11 @@ const amod = (s) => Math.floor(((s || 10) - 10) / 2), sgn = (n) => (n >= 0 ? '+'
 const GEAR_KEY = 'long-account-gear-1';
 function gearChapter() { const n = (x) => +String(x || '').replace(/^W/, ''); if (story.beat && !isNaN(n(story.beat.id))) return n(story.beat.id); const d = (story.done || []).map(n).filter((v) => !isNaN(v)); return d.length ? Math.max(3, Math.max(...d) + 1) : 3; }
 const kitKeys = (K) => [K.main, K.off, K.armour, K.head, K.cloak, K.belt, ...(K.pack || [])].filter(Boolean);
-function gearSave() { try { localStorage.setItem(GEAR_KEY, JSON.stringify(GEAR_S)); } catch (e) { /* this visit only */ } }
+function gearSave() { try { localStorage.setItem(GEAR_KEY, JSON.stringify(GEAR_S)); } catch (e) { /* this visit only */ } dress3d(); }
+// O48: what the 3D figures hold follows the gear: the right hand, the left (a shield or a weapon), and the weapon carried at the back
+function dress3d() { if (!GEAR_S || !THINGS) return; for (const id of ['rafe', 'merrick', 'edda']) { const f = party[IX[id]], K = GEAR_S.kits[id]; if (!f || !f.body || !K) continue;
+  const kd = (key) => { const t = key && THINGS.get(key); if (!t) return null; if (t.class === 'shield') return 'shield'; const r = t.rule || {}; const k = weaponKind(r.srd); return key === 'edda-stake' ? 'stake' : k; };
+  arm3d(f.body, { right: kd(K.main), left: kd(K.off), back: kd(K.belt) || (K.off ? null : (K.pack || []).map(kd).find((k) => k === 'shield') || null) }); } }
 function gearNow() { if (!GEAR) return null; const ch = gearChapter(); if (GEAR_S && GEAR_S.ch === ch) return GEAR_S; let s = GEAR_S; if (!s) try { s = JSON.parse(localStorage.getItem(GEAR_KEY) || 'null'); } catch (e) { s = null; }
   const out = { ch, kits: {} };
   for (const id of ['rafe', 'merrick', 'edda']) { const want = kitAt(GEAR, id, ch), line = new Set(GEAR.the_three[id].kit.map((e) => e.key || e.thing)), have = new Set(kitKeys(want));
@@ -3769,7 +3801,7 @@ function tacPanels() { const wrap = document.createElement('section'); wrap.id =
 function tacFig(u) { return u.side === 'party' ? party[IX[u.id]] : u.fig; }
 // the weight of a blow (O46): the wind-up, the strike, the stop and the recoil timed to the weapon; the struck thrown back by its weight
 let shake = 0;
-function blowPlay(a, b, e) { a.face = Math.sign(b.pos.x - a.pos.x) || a.face; const B = e.blow;
+function blowPlay(a, b, e) { a.face = Math.sign(b.pos.x - a.pos.x) || a.face; a.yawTo = Math.atan2(b.pos.x - a.pos.x, b.pos.z - a.pos.z); b.yawTo = Math.atan2(a.pos.x - b.pos.x, a.pos.z - b.pos.z); const B = e.blow;
   if (!B) { a.play('attack', 0.55); if (e.hit) setTimeout(() => hurtOf(b, e, null, a), 220); if (tac) tac.lastLand = 0.22; return 0.9; }
   const T = B.wind + B.strike + B.stop + B.recoil; a.play('attack', T, false, [B.wind, B.strike, B.stop, B.recoil]); if (tac) tac.lastLand = B.wind + B.strike;
   if (e.hit) setTimeout(() => hurtOf(b, e, B, a), (B.wind + B.strike) * 1000); return Math.max(0.9, T + 0.3); }
@@ -3957,6 +3989,7 @@ function step(dt) {
   hunt(dt); restStep(dt); fightStep(dt); tacStep(dt); storyStep(dt); sceneStep(dt);
   if (den.at) { if (mode === 'walk') for (const f of Object.values(den.orks)) f.update(dt);
     if (mode === 'walk' && !den.spent && slice && Math.abs(lead.pos.z - den.at[1]) < 9 && lead.pos.x > den.at[0] - 13.5 && lead.pos.x < den.at[0] + 8) startDen(); }
+  coverStep();
   for (const pk of packs) if (pk.spent) for (const d of pk.dogs) { if (d.fled && !d.gone) { d.fig.update(dt, 5); if (d.fig.pos.distanceTo(party[0].pos) > 35) d.gone = true; } else if (d.down) d.fig.update(dt); }
   { const cu = mode === 'tactic' && tac && tac.current(), cf = (cu && tacFig(cu)) || lead; camAt.lerp(new THREE.Vector3(cf.pos.x + 2.5 * (cf === lead ? lead.face : 0), 0, cf.pos.z * 1), Math.min(1, dt * 2.2)); }
   for (const c of cutaways) { const occ = c.z > lead.pos.z - 1 && c.z - lead.pos.z < 13 && Math.abs(camAt.x - c.x) < c.r + 3.5, t = occ ? 0.2 : 1; c.g.scale.y += (t - c.g.scale.y) * Math.min(1, dt * 6); }
@@ -3978,7 +4011,7 @@ addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (mode === 'tactic') { const y0 = tac && tac.current() ? height(tac.current().x, tac.current().z) : 0; if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y0), p)) tacMoveTo(p.x, p.z); return; } if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { get tac() { return tac; }, gearPanel, gearKit, gearGive, gearWear, gearTakeOff, gearHand, gearNow, get GEAR() { return GEAR; }, treePanel, treeChoose, treeOptions, treePending, treeChosen, partyUnit, get under() { return under; }, underFloor, startFight, tacMoveTo, tacTake, sheetsPanel, loadSheets, w10Stone, w10Boots, w11Choose, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { get tac() { return tac; }, get cover() { return cover; }, gearPanel, gearKit, gearGive, gearWear, gearTakeOff, gearHand, gearNow, get GEAR() { return GEAR; }, treePanel, treeChoose, treeOptions, treePending, treeChosen, partyUnit, get under() { return under; }, underFloor, startFight, tacMoveTo, tacTake, sheetsPanel, loadSheets, w10Stone, w10Boots, w11Choose, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get ogres() { return ogres; }, get graven() { return graven; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, SCENES, get halwenStones() { return halwenStones; }, halwenMark, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
