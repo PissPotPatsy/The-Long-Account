@@ -100,6 +100,10 @@ of black empty space, I dont like that. the space has to be filled in with somet
   beards grow along the jaw with a moustache, short, ordinary or long. Undyed cloth is drawn from the sheep's own shades and the common
   dyes, a different one for each person. `three.html?front` lights a portrait from in front. New, not ruled on: every shape and colour.
 
+- **The deep polish, second part: shoulders and hands (sitting 100).** A person's shoulders now round over the deltoid and slope up to
+  the neck instead of sitting as a flat shelf; the arms and the coat's short sleeves start inside the shoulder so their caps no longer
+  square it off; the trunk is rounder in section; hands are flat, a palm's breadth front to back, with a thumb. Beastmen keep their own.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
