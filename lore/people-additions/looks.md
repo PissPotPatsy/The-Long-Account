@@ -13,7 +13,7 @@ A lean man in his middle thirties, taller than most, carried like someone who ex
 - **Age, height, build:** about 34; 1.79 m; lean.
 - **Dress:** The Watch's grey cloak worn to the weave, a ringed coat over the grey under-tunic, dark breeches, boots resoled twice.
 - **Carries:** The sword he was issued; the wooden targe on his back or his arm.
-- **Marks:** a healed nick through the left eyebrow; the story's wounds when the beats give them: the ribs and the cheek.
+- **Marks:** a healed nick through the left eyebrow.
 - **Manner:** Quiet; answers a question with a shorter one; keeps his hands still.
 - **Voice:** Low and flat, a Causeway vowel he tries to lose.
 - **From the lore:** lean, the grey cloak, the targe, the issued sword (Z3 book); the rest new.
@@ -25,7 +25,7 @@ A big man of about forty-five, broad through the chest and heavier in the arm th
 - **Age, height, build:** about 45; 1.86 m; big.
 - **Dress:** A scale coat over brown wool, then Crown mail when the story gives it; a rust-red scarf over his mouth from the second chapter on.
 - **Carries:** The bill on its long pole, later the short re-hafted bill; T. Gale's helmet when found.
-- **Marks:** smith's burns on the backs of both hands; a forearm thick as a fence post; the story's wound: the arm, when the beats give it.
+- **Marks:** smith's burns on the backs of both hands; a forearm thick as a fence post; the eel's bite in his calf from chapter 6, a ring of holes, no flesh lost (the novel).
 - **Manner:** Loud, quick to laugh, quicker to put himself between a door and whoever is behind it.
 - **Voice:** Big; carries across the hall without his meaning it to.
 - **From the lore:** big, loud, the bill, the scarf from chapter 2, about forty-five, a smith's boy in Brackenreach, twenty-seven years on the wall; the rest new.
@@ -37,7 +37,7 @@ A woman of about thirty-three, middling tall and built for lifting: wide shoulde
 - **Age, height, build:** about 33; 1.68 m; strong.
 - **Dress:** A grey-green wool coat to the knee, a stake-hand's leather apron, an ochre kerchief over her hair, boots wrapped with cord.
 - **Carries:** The oak stake on her back; the fence-maul from W3.
-- **Marks:** rope burns round both wrists from the hall post; a stake-hand's calloused palms; the story's wound: the calf, when the beats give it.
+- **Marks:** rope burns round both wrists from the hall post; a stake-hand's calloused palms; the wound in her thigh from chapter 27, after which she does not walk again in the book (the novel).
 - **Manner:** Slow to warm, then steady; speaks of the ground as if it might be listening.
 - **Voice:** Dry, Stakeby-flat, short sentences.
 - **From the lore:** the stake-hand, about thirty-three, tied to the hall post, the oak stake, Col's aunt; the rest new.
