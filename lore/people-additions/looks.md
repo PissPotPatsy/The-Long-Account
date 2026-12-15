@@ -2,7 +2,7 @@
 
 Written under **O52** (the owner, 2026-12-15, 01:07: "Come up with a full description of each character that doesn't have one add it to the story somewhere then render their faces and however else they look"). Every fact the lore gives is kept and named under each entry; everything else is Claude's, approved in advance by that ruling. The data the game draws from is `data/looks/`; this page is built from it by `tools/gen_looks.js`.
 
-**59 people.**
+**77 people.**
 
 ## Z3, the Watchhouse and the Causeway
 
@@ -707,12 +707,223 @@ A lean man of uncertain age, perhaps forty, with long black hair and a thin blac
 
 ### Tobin Crane
 
-A heavy man of about forty-eight with dark brown hair cut short and a beard singed short on the left side from the bloomery. A broad, blunt face with a big nose and steady brown eyes. His shoulders were built by carrying-frames and he still wears the padded harness of one, as if he might pick up a load at any moment. A bloomer's scorched leather coat, gauntlets tucked into his belt. He leads the Bloomery Company and knows the name of every carrier who walked heat-stones down to Coldbarrow in the winter, and which of them did not come back.
+A heavy man of about forty-eight with dark brown hair cut short and a beard singed short on the left side from the bloomery. A broad, blunt face with a big nose and steady brown eyes. His shoulders were built by carrying-frames and he still wears the padded harness of one, as if he might pick up a load at any moment. Over a bloomer's scorched leather coat he wears a stove-plate cast with a wheat pattern, strapped on as a breastplate, and gauntlets are tucked into his belt. He leads the Bloomery Company and knows the name of every carrier who walked heat-stones down to Coldbarrow in the winter, and which of them did not come back.
 
 - **Age, height, build:** about 48; 1.80 m; heavy.
-- **Dress:** A bloomer's scorched leather coat, gauntlets tucked in the belt, a carrying-frame's padded harness worn even when he carries nothing.
+- **Dress:** A stove-plate with a wheat pattern worn as a breastplate over a bloomer's scorched leather coat, gauntlets tucked in the belt, a carrying-frame's padded harness worn even when he carries nothing.
 - **Carries:** A heat-stone in a wrapped iron basket; a tally of his carriers.
 - **Marks:** a beard singed short on one side; shoulders built by carrying-frames.
 - **Manner:** Plain, practical, a leader who carries.
 - **Voice:** Rough, raised to be heard over bellows.
-- **From the lore:** leader of the Bloomery Company at Greystair, whose carriers walked heat-stones between Greystair and Coldbarrow in the winter; the Company walks south in the thaw; the rest new.
+- **From the lore:** leader of the Bloomery Company at Greystair, whose carriers walked heat-stones between Greystair and Coldbarrow in the winter; the Company walks south in the thaw; the rest new; the novel: wears a stove-plate with a wheat pattern, banked the furnace for three weeks while the packs passed, will not speak to Rafe at the end.
+
+## People of the novel
+
+### Osgar
+
+A hard man in his forties, from nobody knows where; he says the south, and laughs. Black hair cropped close, a black beard trimmed to a point, a heavy brow, a face that has decided what everything is worth. Dark eyes that do not blink at a price. A southern leather coat studded at the shoulders, a belt of mismatched pouches, the band's wrap round his face when they move. He is the one who scratched the mark, and the one who argued to leave Edda tied to sell her guiding at the thaw. He does not kill for pleasure and does not stop for anything else.
+
+- **Age, height, build:** about 44; 1.81 m; hard.
+- **Dress:** The band's face-wrap, a southern leather coat studded at the shoulders, a belt of mismatched pouches.
+- **Carries:** A long knife; a marking awl.
+- **Marks:** a laugh-line on one side only.
+- **Manner:** Amused, cold, practical.
+- **Voice:** A southern burr, unhurried.
+- **From the lore:** forties, from nobody knows where, says the south and laughs, the Doleman's second, decides worth, argued to leave Edda tied, scratched the mark; dies in chapter 18 (L5), drowned by Edda in the Drowned Lantern's brew-cellar; the rest new.
+
+### Cuddy
+
+A soft, round-shouldered man of thirty, a carter's son, with untidy sandy-brown hair, a fair stubble and a pleasant, worried face flushed high on the cheeks with the cough. Hazel eyes that slide away. A carter's smock under the band's rags and a cord belt hung with lengths of rope, for he ties the band's knots. He tied Edda to the ring, put the cup by her foot, and told the Doleman she would be dead by thaw so nobody would come back for her.
+
+- **Age, height, build:** about 30; 1.72 m; soft.
+- **Dress:** A carter's smock under the band's rags, a knotted cord belt hung with lengths of rope.
+- **Carries:** Rope, cord and twine; a cup.
+- **Marks:** a cougher's flush; rope-hardened fingers.
+- **Manner:** Kind in small ways, cowardly in large ones.
+- **Voice:** Gentle, interrupted by the cough.
+- **From the lore:** thirty, a carter's son, ties the band's knots, coughs, tied Edda to the ring, the cup by her foot, the lie to the Doleman; the rest new.
+
+### Wynn Carrow
+
+A lean man in his middle thirties with brown hair tied at the neck, stubble, and an archer's uneven shoulders, the right heavier than the left. A narrow, watchful face and green-grey eyes that rest on distances. A Watch archer's jack with the badge cut off, a hood, a bracer, and a great bow nobody else in the band can draw. He left the tower in S.25 and the muster book names him among the deserters as faithfully as it names the dead. He knew Rafe on the wall.
+
+- **Age, height, build:** about 34; 1.78 m; lean.
+- **Dress:** A Watch archer's jack with the badge cut off, a hood, a bracer, the band's face-wrap.
+- **Carries:** A great bow nobody else can draw; a quiver of goose-fletched arrows.
+- **Marks:** shoulders uneven from the draw; a string-callus on three fingers.
+- **Manner:** Detached, ironic, reluctant to be on anyone's side.
+- **Voice:** Quiet, a Watch man's clipped speech.
+- **From the lore:** thirties, a Watch archer who left the tower in S.25, named among the deserters in the muster book, knew the Watch Deserter on the wall, watches from high ground with a bow nobody else can draw; the rest new.
+
+### Pim Haddow
+
+A thin young man of about twenty-four with red-brown hair grown long and freckles showing under the grime. One ear is split from a Greymaw. A thin, honest face, blue-grey eyes. A Watch coat gone black, a muffler, hands bound in rags. He shared Rafe's watch for six years, brought the muster book to the Watchhouse and wrote its last entry, and is found in the lookout he cut at the White Trees, dying of a wound gone bad, saying Kemble gave the order.
+
+- **Age, height, build:** about 24; 1.74 m; thin.
+- **Dress:** A Watch coat gone black with grime, a muffler, rag-bound hands.
+- **Carries:** A torch; once, the muster book.
+- **Marks:** freckled under the grime; a split ear from a Greymaw; a wound gone bad (chapter 21).
+- **Manner:** Earnest, glad to see a Watch face, fading.
+- **Voice:** Young; hoarse with fever at the end.
+- **From the lore:** shared the Watch Deserter's watch six years, brought the muster book and wrote its last entry, went east, dies in chapter 21 at the White Trees of a wound gone bad, young, freckled under the grime, a split ear from a Greymaw; the rest new.
+
+### Dunstan Kerr
+
+A stocky man of about forty-one with black hair cropped and a short black beard, a square face and steady dark eyes. A Bloomery Company leather coat, a lamp-helmet, a coil of line over his shoulder and a bloomery hammer at his belt. He leads Tobin Crane's advance party into the Slagcrown and is found dead at the drift-head with their lamps, line and hammer about him.
+
+- **Age, height, build:** about 41; 1.79 m; stocky.
+- **Dress:** A Bloomery Company leather coat, a lamp-helmet, a coil of line over one shoulder.
+- **Carries:** A lamp, line, a bloomery hammer.
+- **Manner:** Dependable, quiet, first through every door.
+- **Voice:** Low.
+- **From the lore:** leads the Bloomery Company's advance party, found dead at the Slagcrown's drift-head (chapter 27), the party's lamps, line and bloomery hammer; the rest new.
+
+### Nessa Lowde
+
+A strong woman of about thirty-six with rust-red hair tied under a scarf against the sparks and forearms pitted with small burns. A broad, cheerful, sweat-shining face and brown eyes narrowed against the glow. A bloomer's leather apron and sleeves, tongs and a striking hammer. Her hammer song, Strike it while it's white, turn it to the light, keeps the Company's time at the furnace. She dies on the furnace night at Greystair.
+
+- **Age, height, build:** about 36; 1.70 m; strong.
+- **Dress:** A bloomer's leather apron and sleeves, a scarf over the hair against sparks.
+- **Carries:** Tongs and a striking hammer.
+- **Marks:** spark-pitted forearms.
+- **Manner:** Loud, warm, singing.
+- **Voice:** A big singing voice.
+- **From the lore:** of the Bloomery Company, her hammer song (chapter 24), dies on the furnace night at Greystair; the rest new.
+
+### Ned Parr
+
+A wiry man of about thirty-nine with cropped brown hair and stubble, a long nose and quick brown eyes. He walks with a carrier's stoop even without the frame. A cinder-grey smock under the frame's harness, the Cinder Factors' mark at the shoulder, puttees wound to the knee. He carries for whoever pays, between the Bell Road and the fen, and remembers who owes him.
+
+- **Age, height, build:** about 39; 1.73 m; wiry.
+- **Dress:** A carrier's frame-harness over a cinder-grey smock with the Factors' bound-coal mark at the shoulder, puttees.
+- **Carries:** A carrying frame of goods; a tally of what he carries for whom.
+- **Marks:** a stoop from the frame.
+- **Manner:** Talkative, shrewd, friendly to anyone with coin or news.
+- **Voice:** Chatty, a road accent.
+- **From the lore:** a Cinder Factors carrier on the Bell Road and the fen (chapter 21); the rest new.
+
+### Aldith
+
+A sinewy woman of about fifty-five with grey hair tied back under a stone-grey hood, stone dust worked into the lines of her hands. A lean, lined face and grey eyes that look at a wall the way a farrier looks at a hoof. A mason's canvas apron, sleeves bound with cord, a hammer and bolster at her belt. She speaks for the Fold's people, and walls the court after Harne dies.
+
+- **Age, height, build:** about 55; 1.64 m; sinewy.
+- **Dress:** A mason's canvas apron, a stone-grey hood, sleeves bound with cord.
+- **Carries:** A mason's hammer and a bolster chisel.
+- **Marks:** stone dust in the lines of the hands.
+- **Manner:** Grave, few words, no deference to the claimant.
+- **Voice:** Deep for a woman's, steady.
+- **From the lore:** mason who speaks for the Fold's people (chapter 16); the masons wall the court (W16); the rest new.
+
+### Jude Marle
+
+A rangy young man of about twenty-seven, hired by the week by Oren Vale, with shaggy brown hair and a careless stubble, a hungry, impatient face and grey eyes that look for the quickest way. A road hand's hooded smock, a borrowed Halwen armband, broken boots, a shovel and a club. He runs at the Kin's trench in the dark and meets the wire set at throat height.
+
+- **Age, height, build:** about 27; 1.76 m; rangy.
+- **Dress:** A road hand's hooded smock, a borrowed Halwen armband, broken boots.
+- **Carries:** A shovel; a club.
+- **Manner:** Reckless, resentful of waiting.
+- **Voice:** Loud, a lower-roads twang.
+- **From the lore:** a road hand Oren Vale hired by the week; dies in chapter 13, the throat wire at the Kin's trench (O42); the rest new.
+
+### Harne
+
+A heavy, fair man of about thirty-five with a sandy beard and cropped sandy hair under a steel cap, a confident broad face and pale blue eyes. A mail shirt under a southern surcoat, a spear and a long knife. One of Brother Coll's two hired escorts, who wants a raid when the den goes quiet and goes in first, against Rafe's word, and is killed.
+
+- **Age, height, build:** about 35; 1.82 m; heavy.
+- **Dress:** A hired escort's mail shirt under a southern surcoat, a steel cap.
+- **Carries:** A spear and a long knife.
+- **Manner:** Bold, scornful of caution.
+- **Voice:** Loud, southern.
+- **From the lore:** one of Brother Coll Hathe's hired escorts; goes first into the den against Rafe's word and dies (chapter 16, O42); the rest new.
+
+### Dack
+
+A wiry man of about twenty-nine with black hair cropped short and dark stubble, a guarded face and black eyes. A padded escort's jack under a southern surcoat, a short sword, and Brother Coll's travelling desk on his back. He goes into the den after Harne and comes out with Rafe and Merrick's Crab between him and the dark, his arm hurt.
+
+- **Age, height, build:** about 29; 1.75 m; wiry.
+- **Dress:** A padded escort's jack, a southern surcoat, an arm in a sling after the den.
+- **Carries:** A short sword; the travelling desk on his back.
+- **Marks:** his arm hurt in the den (chapter 16).
+- **Manner:** Loyal, silent, shaken after the Fold.
+- **Voice:** Quiet.
+- **From the lore:** one of Brother Coll Hathe's hired escorts, goes after Harne, alive with his arm hurt (chapter 16); the desk on an escort's back (Z2 book); the rest new.
+
+### Tansy
+
+A thin girl of about sixteen from Coldbarrow, dark-haired, with a fine-boned face flushed high on the cheeks and blue-grey eyes that are frightened of the cough and more frightened of being sent outside for it. A quilted highland jacket too big for her, a blanket worn over her head. She coughs into a cloth and keeps it hidden.
+
+- **Age, height, build:** about 16; 1.58 m; thin.
+- **Dress:** A highland girl's quilted jacket too big for her, a blanket over the head.
+- **Carries:** A cloth she coughs into.
+- **Marks:** the cough's flush.
+- **Manner:** Shy, apologetic, quietly brave.
+- **Voice:** Soft, a highland lilt, broken by coughing.
+- **From the lore:** a Coldbarrow refugee who coughs, alive at the Watchhouse (chapter 22); the rest new.
+
+### Bryce
+
+A big highland smith of about forty-seven with a brown beard, a broad face and a smith's arms, come down from Coldbarrow with his wife, a small dark woman in a grey highland shawl who never leaves his side. A leather apron over a quilted coat, a smith's hammer always at hand. He dies in the siege.
+
+- **Age, height, build:** about 47; 1.79 m; big.
+- **Dress:** A smith's leather apron over a highland quilted coat; his wife in a grey highland shawl beside him.
+- **Carries:** A smith's hammer.
+- **Marks:** a smith's arms.
+- **Manner:** Steady, willing, slow to speak.
+- **Voice:** Deep, highland.
+- **From the lore:** a Coldbarrow refugee, a smith, and his wife; dies in the siege (chapter 22); the rest new.
+
+### Hob Carr
+
+A stout man of about fifty with grey-brown hair thinning under a woollen hat, a red-veined nose and a kindly, worried face. A patched farmer's coat and wooden clogs. He heads a Watchhouse household and on the lending night carries his coal home in a clay dish as if it were an egg.
+
+- **Age, height, build:** about 50; 1.71 m; stout.
+- **Dress:** A patched farmer's coat, a woollen hat, wooden clogs.
+- **Carries:** A clay dish for the lending-night coal.
+- **Manner:** Fussy, decent, grateful.
+- **Voice:** Fen-soft.
+- **From the lore:** head of a Watchhouse household on the lending night (chapter 17); the rest new.
+
+### Sayer, the widow
+
+A thin widow of about fifty-eight with grey hair under a dark hood, a narrow face and pale blue eyes. A shawl crossed over her chest and tied behind. She heads a Watchhouse household on the lending night and takes her coal in a tin, and thanks Ottor by name.
+
+- **Age, height, build:** about 58; 1.60 m; thin.
+- **Dress:** A widow's dark hood, a shawl crossed and tied behind.
+- **Carries:** A tin for the lending-night coal.
+- **Manner:** Upright, polite, proud.
+- **Voice:** Clear, a little formal.
+- **From the lore:** head of a Watchhouse household on the lending night (chapter 17); the rest new.
+
+### Ansel
+
+A lean fen man of about thirty-one with cropped dark hair and stubble, a plain face and grey eyes, a sheepskin vest over wool and a hood. A man of the house who takes his turn on the roof in the siege, with Dunn, and dies there.
+
+- **Age, height, build:** about 31; 1.76 m; lean.
+- **Dress:** A fen man's sheepskin vest over wool, a hood.
+- **Carries:** A pitchfork, then a spear on the roof.
+- **Manner:** Steady, unremarkable, brave when it counts.
+- **Voice:** Fen-flat.
+- **From the lore:** a man of the Watchhouse (chapter 3), dies on the roof in the siege (chapter 22); the rest new.
+
+### Dunn
+
+A solid man of about forty-five with grey-brown hair and a short grey beard, a weathered square face, brown eyes. A drover's coat, a felt hat, leather leggings and a quarterstaff he knows how to use. A man of the house who goes up on the roof in the siege with Ansel, and dies there.
+
+- **Age, height, build:** about 45; 1.73 m; solid.
+- **Dress:** A drover's coat, a felt hat, leather leggings.
+- **Carries:** A quarterstaff, then a spear on the roof.
+- **Manner:** Gruff, protective of the young.
+- **Voice:** Gruff.
+- **From the lore:** a man of the Watchhouse (chapter 3), dies on the roof in the siege (chapter 22); the rest new.
+
+### Edric Voss
+
+A broad breaker of about thirty-eight on the Slagcrown's wall crew, with black hair cropped, black stubble and a heavy patient face, as he is shown on the drawn tag and in his children's telling: Ysolt and Ham. A breaker's leather, a maul, an iron tag stamped 412 on a cord. His tag ends chapter 27; he did not answer.
+
+- **Age, height, build:** about 38; 1.76 m; broad.
+- **Dress:** A Slagcrown wall-crew breaker's leather and an iron tag stamped 412 on a cord.
+- **Carries:** A breaker's maul.
+- **Marks:** tag 412.
+- **Manner:** As remembered: patient, proud of his children.
+- **Voice:** Not heard.
+- **From the lore:** breaker on the Slagcrown's wall crew, tag 412, father of Ysolt and Ham, did not answer the Seam Roll (chapter 27); drawn as remembered; the rest new.

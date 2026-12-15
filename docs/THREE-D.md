@@ -59,6 +59,9 @@ of black empty space, I dont like that. the space has to be filled in with somet
 - **The slabfleece in 3D**, from the bestiary additions: a ram 0.9 m at the shoulder under a fleece felted into grey slabs a hand
   thick that fall from the spine and hang to the ground, thin black legs, a dark face, and pale horns grown round twice and in toward
   the skull, the right one closed over the right eye (its blind side in the turns). The ewes use the same body smaller.
+- **The gravenback in 3D** (it was a baked sprite): long and low on four thick upright legs, the shoulders above the hips, a ridge
+  of eleven pale horn plates each cut with three grooves, two short grasping forelimbs folded under the chest, a short thick tail,
+  and O43's head: larger, the jaw muscles bulging behind the eyes, large teeth.
 - **The depth of field on high ground**: the focus was measured to a point 1 m above sea level, so on the highland (about 95 m up)
   everything near the party was blurred and the beasts showed as pale ghosts. It is measured to the party's own ground now.
 
