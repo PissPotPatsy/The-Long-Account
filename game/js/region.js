@@ -74,7 +74,7 @@ class Fig {
       if (this.beast) poseBeast(this.body, nm, nm === 'walk' || nm === 'run' ? (this.dist / ((speed || this.speed) > 3.2 ? 1.9 : 1.25)) % 1 : k, this.t, { ready: this.ready }); else pose3d(this.body, nm, k, this.t, { ready: this.ready, speed: moving ? (speed || this.speed) : 0 }); }
     else this.tex.offset.set((col % SHEET_COLS) / SHEET_COLS, 1 - (Math.floor(col / SHEET_COLS) + 1) / SHEET_ROWS);
     this.mesh.position.copy(this.pos); if (this.knock) { const q = this.knock; q.t += dt; const p = Math.min(1, q.t / q.dur), f = q.slide ? (1 - p) * (1 - p) : p < 0.2 ? Math.sin(p / 0.2 * Math.PI / 2) : (1 - (p - 0.2) / 0.8) ** 2; this.mesh.position.x += q.x * f; this.mesh.position.z += q.z * f; if (p >= 1) this.knock = null; }
-    if (this.body) this.mesh.scale.setScalar((this.small || 1) * (this.big || 1)); else { this.mesh.scale.x = this.face * (this.small || 1) * (this.big || 1); this.mesh.scale.y = (this.big || 1) * (this.small || 1); }      // small scales the whole figure, not only its width this.shadow.position.set(this.pos.x, this.pos.y + 0.02, this.pos.z);
+    if (this.body) this.mesh.scale.setScalar((this.small || 1) * (this.body.look && this.body.look.h > 2.2 ? 1 : (this.big || 1)));      // a body built at the bestiary's height (troll, ogre) is not scaled again else { this.mesh.scale.x = this.face * (this.small || 1) * (this.big || 1); this.mesh.scale.y = (this.big || 1) * (this.small || 1); }      // small scales the whole figure, not only its width this.shadow.position.set(this.pos.x, this.pos.y + 0.02, this.pos.z);
   }
 }
 
@@ -4004,7 +4004,7 @@ function step(dt) {
   { const a = moths.geometry.attributes.position, e = party[2]; for (let i = 0; i < 14; i++) { const ph = tNow * (1.3 + i * 0.17) + i * 2.4, rr = 0.35 + 0.3 * Math.sin(tNow * 0.7 + i); a.setXYZ(i, e.pos.x + 0.5 + Math.cos(ph) * rr, e.pos.y + 1.5 + Math.sin(ph * 1.7 + i) * 0.35, e.pos.z + 0.4 + Math.sin(ph) * rr); } a.needsUpdate = true; }
   if (talk) { talk.walk(dt, lead.dist !== talk.seen && !(wx && (wx.quiet || wx.deaf)), state.onWay ? (state.near && state.near.d < 45 ? 'near' : 'road') : 'off'); talk.seen = lead.dist; talk.frame(dt); }
   ash.uniforms.t.value = tNow; ash.uniforms.c.value.copy(camAt);
-  if (window.__region.draw !== false) frame.render(tNow, camera.position.distanceTo(new THREE.Vector3(camAt.x, 1, camAt.z)), 0);
+  if (window.__region.draw !== false) frame.render(tNow, camera.position.distanceTo(new THREE.Vector3(camAt.x, camY + 1, camAt.z)), 0);      // held on the party at its own ground (the highland stands ~95 m up)
   const r = canvas.getBoundingClientRect(), v = new THREE.Vector3();
   for (const p of state.places) { const show = p.d < Math.min(45, (state.sight || 24) * 1.9); p.tag.hidden = !show; if (show) { v.set(p.x, 3.2, p.z - 2.5); v.project(camera); p.tag.style.left = Math.max(90, Math.min(r.width - 90, (v.x + 1) / 2 * r.width)) + 'px'; p.tag.style.top = ((1 - v.y) / 2 * r.height) + 'px'; } }
   $('where').textContent = `${Math.round(state.walked)} m walked · ${state.onWay ? 'on the ' + state.onWay : 'off the ways'}${state.near ? ' · nearest: ' + state.near.name : ''}`;
