@@ -24,6 +24,7 @@ const S = new THREE.Scene(); S.background = new THREE.Color(0x2a2e31); S.fog = n
 const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 100); cam.position.set(0.7, 1.55, 7.2); cam.lookAt(0.7, 0.85, 0);
 S.add(new THREE.HemisphereLight(0x9aa6b3, 0x4d463f, 1.4)); const sun = new THREE.DirectionalLight(0xffc49a, 2.2); sun.position.set(-3, 6, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -4; sun.shadow.camera.right = 4; sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -2; sun.shadow.bias = -0.0004; S.add(sun);
 const rim = new THREE.DirectionalLight(0x8fb0d0, 0.9); rim.position.set(2, 3, -5); S.add(rim);
+if (/front/.test(location.search)) { const fl = new THREE.DirectionalLight(0xfff0e0, 1.1); fl.position.set(0.3, 2.2, 6); S.add(fl); }      // portraits: a light from in front, so a face can be read (sitting 100)
 const ground = new THREE.Mesh(new THREE.CircleGeometry(12, 48), new THREE.MeshStandardMaterial({ color: 0x4a463f, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; S.add(ground);
 const KIT = { rafe: { right: 'sword', left: 'shield' }, merrick: { right: 'glaive' }, edda: { right: 'maul', back: 'stake' } };
 const bodies = ['rafe', 'merrick', 'edda'].map((id, i) => { const b = makeBody(id); arm(b, KIT[id]); b.group.position.x = (i - 1) * 1.35; b.group.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(b.group); return b; });

@@ -14,3 +14,10 @@ Coast, and does not use the names or marks of its products.
 
 The world, its places, people, creatures, things, words and pictures are the owner's own. Nothing is taken from
 any other game or story, and nothing is meant to look like one (ruling O22 in `lore/CANON.md`).
+
+## MakeHuman (the human head)
+
+The human head in `game/js/head-mesh.js` is cut from MakeHuman's base mesh and shaped by MakeHuman's targets
+(https://github.com/makehumancommunity/makehuman, `makehuman/data/3dobjs/base.obj` and `makehuman/data/targets/`). These assets were
+released under CC0 1.0 (public domain dedication) in September 2020; credit is given here anyway. `tools/bake_head.py` makes the file
+from them. Every person's face is then shaped in the game from their own description.
