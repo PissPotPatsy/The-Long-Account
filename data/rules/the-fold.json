@@ -1,0 +1,28 @@
+{
+ "beat": "W16",
+ "title": "The Fold",
+ "place": "saint-veys-fold-2 (the court) and saint-veys-fold-5 (the rear range)",
+ "from": [
+  "data/books/z2.json road W16",
+  "lore/held-the-gate.md (16: Aldith, Harne and Dack; the Crab; Coll Hathe carries one stone; the cut-wick hewer's lamp and its glim mark)",
+  "lore/CANON.md O42",
+  "data/areas/z2-rooms.json saint-veys-fold-2, saint-veys-fold-5",
+  "data/rules/joint-acts.json (The Crab)"
+ ],
+ "rule": {
+  "den_goes_quiet_at_m": 22,
+  "raid_asked_by": "Harne",
+  "choice": ["Refuse the raid", "Go in first (the try starts again)"],
+  "corridor_fight": { "orks": "the den's three: two cleavers and the shield", "shield": "goes round by the chapel door", "between": "caught between front and back, whoever is not back to back is struck with advantage" },
+  "crab": { "who": ["rafe", "merrick"], "does": "each strikes what is on his own side, and until they act again neither is struck with advantage from behind", "out_after": 2 },
+  "wall": { "local_x": -65.5, "length_m": 24, "height_m": 2.2, "build": "drystone, rough courses, a cope of stones on edge" }
+ },
+ "saved": {
+  "spent": ["Harne", "Dack's arm"],
+  "finds": ["a hewer's lamp with its wick cut (three strokes and a ring)", "the court walled"],
+  "learned": ["The Crab"]
+ },
+ "follows": "The hewer's lamp gives Edda a light again: the lamp lost in W15 is made good. After this, Brother Coll Hathe stands with one escort, not two.",
+ "new": "Everything under rule is new, and so are where everyone stands, Harne putting the raid, the lines not in the book, where the lamp lies, and the looks of Harne, Dack and Aldith (common folk looks).",
+ "page": "the-fold.md"
+}

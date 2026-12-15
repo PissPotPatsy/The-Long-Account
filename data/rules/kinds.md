@@ -1,6 +1,6 @@
 # Rules blocks for every kind and band
 
-Built by `tools/gen_kinds.js` from `kinds.src.txt` and `data/bands.json`. 91 kinds (46 that fight, the rest signs and hazards) and 14 bands. The kinds, tiers and counters are the lore's. Each footing is a creature of the open rules (SRD 5.1) used for its numbers only; the creature keeps the bestiary's own look and ways. Numbers are the SRD 5.1's, checked line by line against two web copies of it in sitting 60 (Armour Class, hit points, hit dice, speed, abilities, challenge, every attack); three speeds were corrected (the Priest, the Black bear, the Crocodile). New to this game, approved by the owner (O39).
+Built by `tools/gen_kinds.js` from `kinds.src.txt` and `data/bands.json`. 92 kinds (47 that fight, the rest signs and hazards) and 14 bands. The kinds, tiers and counters are the lore's. Each footing is a creature of the open rules (SRD 5.1) used for its numbers only; the creature keeps the bestiary's own look and ways. Numbers are the SRD 5.1's, checked line by line against two web copies of it in sitting 60 (Armour Class, hit points, hit dice, speed, abilities, challenge, every attack); three speeds were corrected (the Priest, the Black bear, the Crocodile). New to this game, approved by the owner (O39).
 
 **What the orks fled** has no block. That door stays shut.
 
@@ -97,6 +97,7 @@ Built by `tools/gen_kinds.js` from `kinds.src.txt` and `data/bands.json`. 91 kin
 | Cinder-ant | I | Tiny | None. It is a sign or a hazard, not a fight. |  |  |  | none | Its bite burns for a day: 1 fire damage and disadvantage on tests with that hand. | A shovel, not a hand. |
 | Barrow-blue | I | Tiny | None. It is a sign or a hazard, not a fight. |  |  |  | none | A butterfly. It does nothing. | None needed. |
 | Rime-flea | I | Tiny | None. It is a sign or a hazard, not a fight. |  |  |  | none | A sign: it blackens rotten snow that will not bear a sledge. | None needed. |
+| Gravenback | IV | Large | SRD 5.1: Giant crocodile | 14 | 110 | 30 ft | Bite +8, 2d8+4 piercing | The lore's own numbers stand over the footing's (O41): 110 hit points, Armour Class 14, one bite at +8 for 2d8+4, 9 m, every save +6. No tail and no grapple. Four weight-bearing legs and two short grasping forelimbs. It withdraws by the lore's own rules rather than fighting to the death. | Leave it the kill, and do not stand in its way out. |
 
 ## The bands
 

@@ -35,11 +35,11 @@
    "kind": "Gravenback",
    "where": "z2-51, ranging out of the quarry",
    "as": "drawn",
-   "why": "The bestiary has no entry for it (the additions left it as it was). The lore gives it four weight-bearing legs and two short grasping forelimbs, a kill-thief that takes what the troll leaves (the atlas), and a withdrawal procedure with numbers on a custom footing (lore/rooks-stair-quarry-supplement.md), not the SRD's. Its look, its size and an SRD footing are unwritten. It is not invented here; it waits for the owner or a bestiary entry.",
+   "why": "The bestiary has no entry for it. The lore gives four weight-bearing legs and two short grasping forelimbs, a kill-thief that takes what the troll leaves (the atlas), and numbers and a withdrawal procedure of its own (lore/rooks-stair-quarry-supplement.md). O41 set its look and an SRD 5.1 footing for everything else.",
    "drawn": "game/art/baked/gravenback.png, baked in tools/bake (Godot) from O41's look",
    "numbers": "the lore's: 110 hit points, Armour Class 14, +8 for 2d8+4, 9 m, saves +6 (O41)",
    "placed": "ranges at z2-51 on a round of six points 10 to 16 m out; wary within 15 m, keeps 9 m (new)",
-   "not_yet": "its fight and its giving ground"
+   "fights": "Pressed within 5 m it stands and fights (new). kinds.json gives it the lore's numbers on the SRD 5.1 Giant crocodile's footing (abilities, challenge 5). It withdraws by the lore's rules: at 55 hit points or below it lets go and backs off; at 27 or below it escapes; after 22 lost between its turns it gives ground and loses that turn (new: one turn). There are no parting blows. Once withdrawn it keeps away and ranges again later, and is not drawn into a second fight that visit (new)."
   }
  ]
 }
