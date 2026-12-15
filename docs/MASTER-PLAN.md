@@ -359,3 +359,9 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
   - **Next (4b):** the three refined (faces, hands, cloth, wounds, the fall); the folk on one body with many looks, then the named people; the beasts one at a time, the Greymaw first.
 
 - **Sitting 96, third part: the Greymaw in 3D.** `game/js/beast.js`: a four-footed skeleton of twenty-one bones, swept skin, the bestiary's look (a hound gone rangy, the matted grey coat, one torn ear, the collar grown into the neck; the yellow dog with the near forefoot white), walk and trot, the stalk, the lunge and bite with the jaw opening, hurt, and the fall. In every country and fight where the Greymaw hunts. The people's fall now lies on the ground. **Checks:** run in full, as above. **Next (4b):** the three refined; the folk; the goblin and the ork.
+
+- **Sitting 97 (15 Dec 2026, early): 4b, the three refined and the folk in 3D.** `game/js/body.js`, `game/three.html` (`?folk` shows ten of the folk), `docs/THREE-D.md`.
+  - **Faces sculpted** for every body: skull, jaw and chin, brow, sockets, nose, cheekbones, lips, skin warmed and shadowed, a short beard's shadow, eyes with iris, pupil and lids, brows, ears, hair with its own line; fuller shoulders and neck.
+  - **The folk in 3D:** every drawn folk figure made a body from its own colours and marks (art.js's table, from their entries), with what they carry: Old Edrin's beard and bib, the runner's staff, Sere's stick, Brik's frame, Sella's rod, Luke's spear, Oren's mail, the queue's pails and jars, W11's boy, Lew Ashby's axe. Heights, builds and hair are new where an entry gives none.
+  - **Lighter:** figures off the screen are not drawn and each head is three draws (a crowd of 3D folk had lost the page's drawing in the software check).
+  - **Checks:** the full run, as before.
