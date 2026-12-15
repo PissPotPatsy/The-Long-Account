@@ -94,3 +94,7 @@
 ## The almanac
 
 `almanac.json` is the game's year day by day (372 days from 8 Sowing S.30, day 0): date, season by both counts, moon, the sun's face as the game's day number gives it, and feast days, with the novel's dates. It is built in the first repository by `tools/lore/almanac.js` from `lore/the-calendar.md` (approved as O36) and copied here. Nothing loads it yet.
+
+## The lie of the land
+
+`relief/` holds the ground of every zone (new, 2026-12-14, not ruled on): its anchors and forms, its rivers and lakes, and the height of every one of the 911 places, built by `tools/gen_relief.js` from `tools/relief_spec.js`. `game/js/relief.js` gives the height and the water of any point of any zone. The readable page is `relief/README.md`; the pictures are in `docs/relief/`.
