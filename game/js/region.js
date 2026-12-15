@@ -4,6 +4,7 @@
 // a walker off the road. Address: region.html#<zone> or region.html#<place id> to start at a place.
 import * as THREE from '../vendor/three.module.js';
 import { sheet, tile, reedTuft, heronPic, ANIM, SHEET_COLS, SHEET_ROWS, loadBaked } from './art.js';
+import { groundMaps, groundMaterial } from './ground.js';
 import { Talk, loadTalk, TALK_CSS, voiceFor } from './talk.js';
 import { Weather, loadWeather } from './weather.js';
 import { face as sunFace, part as dayPart, holds as whenHolds } from './sun.js';
@@ -833,15 +834,27 @@ function build(zoneData) {
   const nx = Math.ceil((x1 - x0 + 2 * M) / step), nz = Math.ceil((z1 - z0 + 2 * M) / step);
   // the ground, a height at every six metres, tinted by wetness and by a slow patchwork so no two fields look alike
   const g = new THREE.PlaneGeometry(nx * step, nz * step, nx, nz); g.rotateX(-Math.PI / 2); g.translate(x0 - M + nx * step / 2, 0, z0 - M + nz * step / 2);
-  const pos = g.attributes.position, col = new Float32Array(pos.count * 3);
+  const pos = g.attributes.position, col = new Float32Array(pos.count * 3), gmx = new Float32Array(pos.count * 3);
   const patches = COUNTRY !== 'upland' ? [] : [...lands.map((L) => [L.at[0] + L.bounds[0][0] - 30, L.at[1] + L.bounds[0][1] - 30, L.at[0] + L.bounds[1][0] + 30, L.at[1] + L.bounds[1][1] + 30]), ...(gal ? [gal.box] : [])];
   const under = (x, z) => patches.some((P) => x > P[0] + 6 && x < P[2] - 6 && z > P[1] + 6 && z < P[3] - 6);
   const paint = (x, z, h, col, i) => { const n = noise(x * 2.3 + 40, z * 2.3 - 17), wet = COUNTRY === 'fen' ? Math.max(0, Math.min(1, (0.05 - h) / 0.6)) : 0, v = 0.95 + n * 0.3 - wet * 0.35; col[i * 3] = v * (1 - wet * 0.1); col[i * 3 + 1] = v * (1 + n * 0.05); col[i * 3 + 2] = v * (0.96 + wet * 0.12);
     if (COUNTRY === 'upland') { const top = Math.max(0, Math.min(1, (h - upLow(x, z)) * 0.25 + 0.5)), ash = Math.max(0, noise(x * 0.9 - 30, z * 0.9 + 12)), sx = height(x + 3, z) - height(x - 3, z), sz = height(x, z + 3) - height(x, z - 3), lit = Math.max(0.55, Math.min(1.3, 1 + (-sx - sz) * 0.09)), vv = v * lit;      // hill-shade, the light from the north-west
       col[i * 3] = vv * (0.86 + top * 0.12 + ash * 0.18); col[i * 3 + 1] = vv * (0.92 + top * 0.08 + ash * 0.1); col[i * 3 + 2] = vv * (0.8 + ash * 0.2); } const tn = lands.length ? landTint(x, z) : null; if (tn) { col[i * 3] *= tn[0]; col[i * 3 + 1] *= tn[1]; col[i * 3 + 2] *= tn[2]; } };
+  // V2 (sitting 115): how much of each of the country's four ground tiles lies here: [wet or stone, ash, reed, lime or cinder]
+  const GMIX = { lime: (R.places || []).filter((p) => /kiln|lime/i.test(p.name)).map((p) => p.at), slag: (R.places || []).filter((p) => /slag|cinder|vent/i.test(p.name)).map((p) => p.at) };
+  const sst = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const gCache = new Map(), gmixAt = (x, z, h, out, i) => { const gx = Math.round(x / 3), gz = Math.round(z / 3), key = gx * 100003 + gz, hit = gCache.get(key); if (hit) { out[i * 3] = hit[0]; out[i * 3 + 1] = hit[1]; out[i * 3 + 2] = hit[2]; return; } x = gx * 3; z = gz * 3; h = height(x, z);      /* worked on a three-metre lattice and kept, so the fine land patches cost nothing more */
+    const n1 = noise(x * 0.9 + 13, z * 0.9 - 41), n2 = noise(x * 0.37 - 7, z * 0.41 + 19), n3 = noise(x * 2.1 + 3, z * 1.9 + 77);
+    const hol = (height(x + 8, z) + height(x - 8, z) + height(x, z + 8) + height(x, z - 8)) / 4 - h;      // a hollow lies lower than the ground round it
+    let a = 0, b = 0, c = 0;
+    if (COUNTRY === 'fen') { const wet = Math.max(0, Math.min(1, (0.05 - h) / 0.6)); a = sst(0.05, 0.6, wet + n3 * 0.15); b = (sst(0.35, 0.9, n1) * 0.35 + sst(0.08, 0.5, hol) * 0.4) * (1 - a); c = sst(0.3, 0.8, n2 + (wet > 0.05 && wet < 0.5 ? 0.3 : 0)) * 0.45 * (1 - a); }      /* the fen stays peat-dark: ash only in drifts and hollows, reed litter in patches and at the wet's edge */
+    else { const sx = height(x + 3, z) - height(x - 3, z), sz = height(x, z + 3) - height(x, z - 3), sl = Math.hypot(sx, sz) / 6; a = sst(0.16, 0.5, sl + n3 * 0.08) * 0.95 + sst(0.45, 0.8, n1) * 0.35; b = sst(0.15, 1.1, hol) * 0.85 + sst(0.3, 0.9, n2) * 0.25;
+      const near = (L, r) => L.reduce((m, q) => Math.max(m, sst(r, r * 0.3, Math.hypot(x - q[0], z - q[1]))), 0);
+      c = R.zone === 'z1' ? Math.max(sst(0.35, 0.75, n2 * 0.7 + n3 * 0.3) * 0.75, near(GMIX.slag, 60) * 0.8) : Math.max(near(GMIX.lime, 32) * 0.7, sst(0.55, 0.9, n3) * 0.2); }
+    const sum = a + b + c; if (sum > 1) { a /= sum; b /= sum; c /= sum; } gCache.set(key, [a, b, c]); out[i * 3] = a; out[i * 3 + 1] = b; out[i * 3 + 2] = c; };
   const galLow = (x, z, h, r = 20) => { const g2 = gal ? galAt(x, z) : null; return g2 && g2.s > -30 && g2.s < gal.L + 30 && Math.abs(g2.d) < r ? Math.min(h, upLow(g2.qx, g2.qz)) : h; };      // sitting 108: under the Roofed Mile the coarse ground drops to the gallery's floor first, so its six-metre slopes off the hill cannot cut through the arcade
-  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i), h = height(x, z); pos.setY(i, under(x, z) ? galLow(x, z, h) - 2.5 : h); paint(x, z, h, col, i); }
-  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.computeVertexNormals();
+  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i), h = height(x, z); pos.setY(i, under(x, z) ? galLow(x, z, h) - 2.5 : h); paint(x, z, h, col, i); gmixAt(x, z, h, gmx, i); }
+  g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('gmix', new THREE.BufferAttribute(gmx, 3)); g.computeVertexNormals();
   const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / 7, pos.getZ(i) / 7);
   // fen ground, drawn for this country: black peat, dead grass laid flat by the wind, standing wet in the hollows
   const gc = document.createElement('canvas'); gc.width = gc.height = 256; { const c = gc.getContext('2d'); c.fillStyle = '#3a3528'; c.fillRect(0, 0, 256, 256); let q = 7; const r = () => (q = (q * 16807) % 2147483647) / 2147483647;
@@ -853,21 +866,22 @@ function build(zoneData) {
     for (let i = 0; i < 1800; i++) { c.strokeStyle = ['#8a8a62', '#767c54', '#98946a', '#6a6e4c'][i % 4]; c.lineWidth = 1; const x = r() * 256, y = r() * 256, l = 2 + r() * 4, a = -1.9 + r() * 0.6; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
     for (let i = 0; i < 70; i++) { c.fillStyle = ['#8a8780', '#77746d', '#9a978f'][i % 3]; const x = r() * 250, y = r() * 250; c.beginPath(); c.ellipse(x, y, 1.5 + r() * 3, 1 + r() * 2, r() * 3, 0, 7); c.fill(); }
   }
-  { const gm = new THREE.Mesh(g, new THREE.MeshLambertMaterial({ map: tex(gc), vertexColors: true, polygonOffset: COUNTRY === 'upland', polygonOffsetFactor: 2, polygonOffsetUnits: 2 })); root.add(gm); (state.surfaceOnly = state.surfaceOnly || []).push(gm);
+  const gMaps = /[?&]oldground\b|[?&]flatground\b/.test(location.search) ? null : groundMaps(COUNTRY === 'fen' ? 'fen' : R.zone, renderer.capabilities.getMaxAnisotropy ? Math.min(4, renderer.capabilities.getMaxAnisotropy()) : 4), gMat = (o) => gMaps ? groundMaterial(gMaps, o) : new THREE.MeshLambertMaterial({ map: tex(gc), vertexColors: true, ...o });      /* V2 (sitting 115): four tiles blended; ?flatground keeps the old single tile */
+  { const gm = new THREE.Mesh(g, gMat({ polygonOffset: COUNTRY === 'upland', polygonOffsetFactor: 2, polygonOffsetUnits: 2 })); root.add(gm); (state.surfaceOnly = state.surfaceOnly || []).push(gm);
     // O48: no black past the country's edge. The land goes on under the haze, 1.5 km each way: in the hills it rises into far ridges, in the fen it lies low and wet
     { const E = 1500, st2 = 30, sx = Math.ceil((x1 - x0 + 2 * E) / st2), sz = Math.ceil((z1 - z0 + 2 * E) / st2), sg = new THREE.PlaneGeometry(sx * st2, sz * st2, sx, sz); sg.rotateX(-Math.PI / 2); sg.translate(x0 - E + sx * st2 / 2, 0, z0 - E + sz * st2 / 2);
-      const sp = sg.attributes.position, sc = new Float32Array(sp.count * 3), ix0 = x0 - M + 8, ix1 = x1 + M - 8, iz0 = z0 - M + 8, iz1 = z1 + M - 8;
+      const sp = sg.attributes.position, sc = new Float32Array(sp.count * 3), sgx = new Float32Array(sp.count * 3), ix0 = x0 - M + 8, ix1 = x1 + M - 8, iz0 = z0 - M + 8, iz1 = z1 + M - 8;
       for (let i = 0; i < sp.count; i++) { const x = sp.getX(i), z = sp.getZ(i), cx = Math.min(ix1, Math.max(ix0, x)), cz = Math.min(iz1, Math.max(iz0, z)), d = Math.hypot(x - cx, z - cz), h0 = d < 1 ? galLow(cx, cz, height(cx, cz), 45) : height(cx, cz);      /* sitting 108: the far skirt's thirty-metre cells kept under the Roofed Mile too */
         const far = noise(x * 0.004 + 7, z * 0.004 - 3) * 0.5 + 0.5, ridge = Math.abs(noise(x * 0.0021 - 11, z * 0.0019 + 5)), y = d < 1 ? h0 - 3 : COUNTRY === 'upland' ? h0 + (90 * far + 60 * (1 - ridge)) * sm1(d / 700) + noise(x * 0.03, z * 0.03) * 2.5 * sm1(d / 60) : h0 + (8 * far) * sm1(d / 900) - 0.15 * sm1(d / 40);
-        sp.setY(i, y); paint(x, z, y, sc, i); if (d > 1) { const k = Math.min(1, d / 900); sc[i * 3] *= 1 - k * 0.25; sc[i * 3 + 1] *= 1 - k * 0.22; sc[i * 3 + 2] *= 1 - k * 0.15; } }
-      sg.setAttribute('color', new THREE.BufferAttribute(sc, 3)); sg.computeVertexNormals(); const su = sg.attributes.uv; for (let i = 0; i < su.count; i++) su.setXY(i, sp.getX(i) / 7, sp.getZ(i) / 7);
-      const sk = new THREE.Mesh(sg, gm.material.clone()); sk.material.polygonOffset = true; sk.material.polygonOffsetFactor = 6; sk.material.polygonOffsetUnits = 6; root.add(sk); state.surfaceOnly.push(sk); }
+        sp.setY(i, y); paint(x, z, y, sc, i); gmixAt(x, z, y, sgx, i); if (d > 1) { const k = Math.min(1, d / 900); sc[i * 3] *= 1 - k * 0.25; sc[i * 3 + 1] *= 1 - k * 0.22; sc[i * 3 + 2] *= 1 - k * 0.15; } }
+      sg.setAttribute('color', new THREE.BufferAttribute(sc, 3)); sg.setAttribute('gmix', new THREE.BufferAttribute(sgx, 3)); sg.computeVertexNormals(); const su = sg.attributes.uv; for (let i = 0; i < su.count; i++) su.setXY(i, sp.getX(i) / 7, sp.getZ(i) / 7);
+      const sk = new THREE.Mesh(sg, gMat({ polygonOffset: true, polygonOffsetFactor: 6, polygonOffsetUnits: 6 })); root.add(sk); state.surfaceOnly.push(sk); }
     // in the hills each land has its own finer ground laid over the country's, so a gorge, a kiln's yard or a fold's lanes are drawn true
     for (const [ax0, az0, ax1, az1] of patches) { const w = ax1 - ax0, d = az1 - az0, st = Math.max(w, d) > 200 ? 1.6 : 1.0, px = Math.ceil(w / st), pz = Math.ceil(d / st);
       const pg = new THREE.PlaneGeometry(px * st, pz * st, px, pz); pg.rotateX(-Math.PI / 2); pg.translate(ax0 + px * st / 2, 0, az0 + pz * st / 2);
-      const pp = pg.attributes.position, pc = new Float32Array(pp.count * 3); for (let i = 0; i < pp.count; i++) { const x = pp.getX(i), z = pp.getZ(i), h = height(x, z); pp.setY(i, h); paint(x, z, h, pc, i); }
-      pg.setAttribute('color', new THREE.BufferAttribute(pc, 3)); pg.computeVertexNormals(); const pu = pg.attributes.uv; for (let i = 0; i < pu.count; i++) pu.setXY(i, pp.getX(i) / 7, pp.getZ(i) / 7);
-      const pm = new THREE.Mesh(pg, gm.material.clone()); pm.material.polygonOffset = false; root.add(pm); state.surfaceOnly.push(pm); } }
+      const pp = pg.attributes.position, pc = new Float32Array(pp.count * 3), pgx = new Float32Array(pp.count * 3); for (let i = 0; i < pp.count; i++) { const x = pp.getX(i), z = pp.getZ(i), h = height(x, z); pp.setY(i, h); paint(x, z, h, pc, i); gmixAt(x, z, h, pgx, i); }
+      pg.setAttribute('color', new THREE.BufferAttribute(pc, 3)); pg.setAttribute('gmix', new THREE.BufferAttribute(pgx, 3)); pg.computeVertexNormals(); const pu = pg.attributes.uv; for (let i = 0; i < pu.count; i++) pu.setXY(i, pp.getX(i) / 7, pp.getZ(i) / 7);
+      const pm = new THREE.Mesh(pg, gMat({ polygonOffset: false })); root.add(pm); state.surfaceOnly.push(pm); } }
   frame.water.scale.set(5, 5, 1); frame.water.position.set((x0 + x1) / 2, WATER_Y, (z0 + z1) / 2); if (COUNTRY === 'upland') { frame.water.visible = false; frame.noWater = true; }
   // the ways: a ribbon along each drawn line. A road is paved and stands a little proud on its bank; a track is worn earth.
   const roadM = new THREE.MeshLambertMaterial({ map: tex(tile('road', 256)) }), bankM = new THREE.MeshLambertMaterial({ map: tex(tile('rubble', 128)) }), trackM = new THREE.MeshLambertMaterial({ map: tex(tile('mud', 128)), color: 0xb9a184 });

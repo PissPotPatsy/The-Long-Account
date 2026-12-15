@@ -350,6 +350,30 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
   Brackenreach (R) and Kell Tor's tarn (K). Next is the look pass, V2 (textures) first.
 - **New:** every size, count, colour and place above, and the tags' numbers.
 
+### The look pass, V2, first part: the ground by biome and wetness (sitting 115)
+
+- **`game/js/ground.js` (new).** Each country paints four ground tiles in code, 512 pixels each, mipmapped and repeating
+  without a seam (O22: nothing imported).
+  - **The fen:** peat and dead grass laid flat by the wind; black wet peat with water standing grey in the cuts; grey ash
+    lying in drifts; last year's reed broken and laid every way.
+  - **The Bell Road:** sheep-turf over grey stone; grey stone breaking through as slabs and scree; grey ash and dust in the
+    hollows; pale lime-white ground where lime has been spilt and trodden.
+  - **The highland:** short grey turf; scree and grey stone; grey dust like snow; black cinder and slag, glassy where it caught
+    the light.
+- **Blended per vertex** by a weight on the ground mesh (`gmix`). In the fen it follows the wetness, which is drawn from the water
+  level as before, with ash only in drifts and hollows and reed litter in patches and at the wet's edge. In the uplands, slope
+  brings the stone through, hollows hold the ash, and the fourth tile follows its ground: lime within about 30 m of the kilns and
+  the Lime Fall, cinder in patches and round the slag and the vents. The same weights lie on the far skirt and on the lands' finer
+  patches.
+- **No repeat to read.** The base tile is read twice, the second time larger and at a slant, and each tile is read only where it
+  lies. The old vertex tints (hill-shade, wetness, the lands' own colours) still lie over the tiles.
+- **Kept where they were:** every place, way, route and beat. `?flatground` shows the old single tile.
+- **Cost, measured on the software GPU:**
+  - four 512-pixel tiles in place of one 256-pixel tile, about 5.6 MB of texture with mipmaps;
+  - ten render steps took 115 ms against 110 ms before;
+  - an upland page loads in about 22 to 28 s here against 16 to 20 s, mostly working out the weights (kept on a 3 m lattice).
+- **New:** every tile's colours, strokes and counts, every weight's threshold, and the lime and cinder reaches.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
