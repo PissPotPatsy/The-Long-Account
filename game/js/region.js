@@ -14,6 +14,7 @@ import { openBook } from './book.js';
 import { makeRng, Fight, FORMS } from './fight.js';
 import { Tactics, STONE } from './tactics.js';
 import { Cover, bladeClump } from './cover.js';
+import { shadeWall, quoins, driftGeo } from './masonry.js';
 import { makeBeast, poseBeast, hasBeast } from './beast.js';
 import { makeBody, pose as pose3d, arm as arm3d, wound as wound3d, has3d, weaponKind, kitOf as makeLookKit, personByName } from './body.js';
 import { indexThings, thingsWithKit, kitAt, readGear, wear, canWear, takeOff, slotsFor, kgOf, blowOf, weaponOf, armourOf, SLOTS as GEAR_SLOTS } from './gear.js';
@@ -1983,7 +1984,8 @@ function buildHouse(b, zoneData) {
     const dx = c[0] - a[0], dz = c[1] - a[1], Lw = Math.hypot(dx, dz), ux = dx / Lw, uz = dz / Lw, len = to - from; if (len <= 0.01) return;
     const ragged = !b.roof && k === top && y1 < 0.5, cuts = [0]; if (ragged) { let t = 0; while (t < len - 0.3) { t = Math.min(len, t + 0.35 + rnd() * 1.1); cuts.push(t); } if (cuts[cuts.length - 1] < len) cuts.push(len); } else cuts.push(len); const n = cuts.length - 1;
     let hPrev = 0.7; for (let i = 0; i < n; i++) { const f0 = from + cuts[i], f1 = from + cuts[i + 1], l = f1 - f0, mx = a[0] + ux * (f0 + f1) / 2, mz = a[1] + uz * (f0 + f1) / 2, yt = ragged ? y1 + (y2 - y1) * (hPrev = Math.max(0.3, Math.min(1, hPrev + (rnd() - 0.5) * 0.45))) : y2, h = yt - y1;
-      const o = box(b.layers[k], l + 0.002, h, thick, mat(cv, l / 2, h / 2), mx, y1 + h / 2, mz, -Math.atan2(uz, ux)); b.cut[k].push({ o, h, y1, near: !!cut, high: y1 >= 0.5 }); }
+      const wm = mat(cv, l / 2, h / 2); wm.vertexColors = true; const o = new THREE.Mesh(shadeWall(new THREE.BoxGeometry(l + 0.002, h, thick), { y0: k * fh + y1 + h / 2, tint: 0.9 + rnd() * 0.14, head: b.roof ? 0 : 1, top: b.floors * fh }), wm); o.position.set(mx, y1 + h / 2, mz); o.rotation.y = -Math.atan2(uz, ux); b.layers[k].add(o);      // the damp foot, the weathered head (masonry.js)
+      b.cut[k].push({ o, h, y1, near: !!cut, high: y1 >= 0.5 }); }
     if (block && y1 < 0.5 && k === 0) solid.push({ ax: ox + a[0] + ux * from, az: oz + a[1] + uz * from, bx: ox + a[0] + ux * to, bz: oz + a[1] + uz * to, r: thick / 2, k: 0, b });
     else if (block && y1 < 0.5) solid.push({ ax: ox + a[0] + ux * from, az: oz + a[1] + uz * from, bx: ox + a[0] + ux * to, bz: oz + a[1] + uz * to, r: thick / 2, k, b }); };
   for (const w of b.walls) {
@@ -2001,6 +2003,21 @@ function buildHouse(b, zoneData) {
       t = g1; }
     wallPiece(k, w.a, w.b, t, Lw + ext, 0, w.h, w.thick, cv, cut, true);
   }
+  // masonry (sitting 103, new by rule): a plinth course along the outer walls' foot, dressed quoins at the corners, ash drifted against
+  // the walls, deepest on the north-west (the atlas: "ash drifts against every wall")
+  { const outer0 = b.walls.filter((w) => w.outer && w.stands && !(w.floor || 0)), plM = mat(stoneCv, 1, 1, 0x8f8a82), qM = mat(stoneCv, 1, 1, 0xb9b4aa), ashM = new THREE.MeshLambertMaterial({ color: 0x77736c, vertexColors: true });
+    plM.vertexColors = qM.vertexColors = true;
+    for (const w of outer0) { const dx = w.b[0] - w.a[0], dz = w.b[1] - w.a[1], Lw = Math.hypot(dx, dz), ux = dx / Lw, uz = dz / Lw, mx0 = (w.a[0] + w.b[0]) / 2, mz0 = (w.a[1] + w.b[1]) / 2;
+      let nx = -uz, nz = ux; if (nx * mx0 + nz * mz0 < 0) { nx = -nx; nz = -nz; }      // outward, away from the house's middle
+      const ext = w.thick / 2, near = Math.abs(dz) < 0.01 && mz0 > -0.5, gaps = b.doors.filter((d) => !(d.floor || 0) && d.kind !== 'sealed').map((d) => { const al = (d.at[0] - w.a[0]) * ux + (d.at[1] - w.a[1]) * uz, off = Math.abs((d.at[0] - w.a[0]) * uz - (d.at[1] - w.a[1]) * ux); return off < 0.05 && al > 0 && al < Lw ? [al - d.w / 2 - 0.05, al + d.w / 2 + 0.05] : null; }).filter(Boolean).sort((p, q) => p[0] - q[0]);
+      const runs = []; let t0 = -ext; for (const [g0, g1] of gaps) { if (g0 > t0) runs.push([t0, g0]); t0 = Math.max(t0, g1); } if (Lw + ext > t0) runs.push([t0, Lw + ext]);
+      const wind = 0.65 + 0.55 * Math.max(0, (-nx - nz) * 0.7071);      // the north-west face lies deepest in ash
+      for (const [f0, f1] of runs) { const len = f1 - f0; if (len < 0.25) continue; const cx = w.a[0] + ux * (f0 + f1) / 2, cz = w.a[1] + uz * (f0 + f1) / 2;
+        const pg = shadeWall(new THREE.BoxGeometry(len, 0.32, w.thick + 0.14), { y0: 0.16, tint: 0.88 + rnd() * 0.08 }), po = new THREE.Mesh(pg, plM); po.position.set(cx, 0.16, cz); po.rotation.y = -Math.atan2(uz, ux); b.layers[0].add(po); b.cut[0].push({ o: po, h: 0.32, y1: 0, near, high: false });
+        if (!b.astride && len > 0.8) { const s = nx * -uz + nz * ux > 0 ? 1 : -1, dm = new THREE.Mesh(driftGeo(len, rnd, wind, s), ashM); dm.position.set(cx + nx * (ext + 0.07), 0, cz + nz * (ext + 0.07)); dm.rotation.y = -Math.atan2(uz, ux); b.layers[0].add(dm); } } }
+    for (let k = 0; k < b.floors; k++) { const ow = b.walls.filter((w) => w.outer && w.stands && (w.floor || 0) === k); if (ow.length < 2) continue; const tt = Math.max(...ow.map((w) => w.thick)), H = Math.max(...ow.map((w) => w.h)) * (!b.roof && k === top ? 0.55 : 1);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const cx = sx * b.half[0], cz = sz * b.half[1]; if (!ow.some((w) => [w.a, w.b].some((q) => Math.abs(q[0] - cx) < 0.1 && Math.abs(q[1] - cz) < 0.1))) continue;
+        const qo = new THREE.Mesh(shadeWall(quoins(H, -sx, -sz, rnd), { y0: k * fh + H / 2, tint: 0.95 + rnd() * 0.06, head: b.roof ? 0 : 1, top: b.floors * fh }), qM); qo.position.set(cx + sx * tt / 2, H / 2, cz + sz * tt / 2); b.layers[k].add(qo); b.cut[k].push({ o: qo, h: H, y1: 0, near: sz > 0, high: false }); } } }
   // the clerk's hatch, bricked: small dark brick, low in an inner wall
   for (const d of b.doors.filter((x) => x.kind === 'sealed' && !x.outer)) { const bc = document.createElement('canvas'); bc.width = bc.height = 32; const c = bc.getContext('2d'); c.fillStyle = '#2b2522'; c.fillRect(0, 0, 32, 32); for (let j = 0; j < 8; j++) for (let i = 0; i < 4; i++) { c.fillStyle = ['#5b4a40', '#4c3e36', '#66544a'][(i + j) % 3]; c.fillRect(i * 8 + (j % 2) * 4 + 1, j * 4 + 1, 6, 3); } box(b.layers[d.floor || 0], d.w, 0.62, 0.44, mat(bc, 1, 1), d.at[0], 0.42, d.at[1]); }
   // an iron door in a gate: the leaf stands open against the wall
