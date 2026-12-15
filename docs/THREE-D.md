@@ -181,6 +181,14 @@ Words the lore gives are cut into the faces it names, as decals of grooved lette
 gap for the missing year. The hearth has a soot-black fireback, a soot stain up the east wall and a kerb of stones on its plinth; the tally
 room keeps the nail holes and paler stone where the salt bin stood. Decals on walls the camera cuts go with the wall.
 
+### Props, third part: the Watchhouse's yard (sitting 106)
+
+Each yard thing is drawn from what the lore says of it, at the spot its place already gave its prop: the Naming Stone a flat slab on three
+footing stones with a pale worn top and the three new names scratched in three hands over older ones worn past reading; the gallows
+post squared, rotted at the top, its arm's mortise empty and an iron staple left; the Outside Fire a ring of fourteen dark stones and
+seven hollows of pressed pale grass lying out from it; the doorstep due's rag and stick in the low box; the Causeway marker leaning, its
+words cut; the drain's stone mouth at the yard ditch.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
