@@ -229,7 +229,7 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
      one, by their own costs in hit dice.
    - Hit dice and warmth on the sheets.
    - The three's first workings at their present level.
-3. **T3, the story's fights on the new turns.**
+3. **T3, the story's fights on the new turns.** First part done (sitting 93): the special fights. Next: the beats' fights, the joint acts and the formations.
    - The swarm fights, the Causeway gap, the drains and every beat's fight move over.
    - The joint acts (Floor and Roof, the Crab, the Hang) become acts of two or three standing where the lore puts them.
    - The formations become where the three stand when a fight begins.
@@ -521,3 +521,13 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
   - The later beats' tests now count W11 among the done.
   - **New, waiting on the owner:** everything under rule in the page, among it every line not the book's own and Bren Tal's words.
   - **Checks:** routes z1 11/11, z2 and z3 16/16 each; W11 both sides to the gate; every beat test with its lost try; tac; lan, bank, index; play_fight 296/300; play_tactics 299/300 (300 troll: 29), none stuck; check_lore 0; check_hours agrees.
+
+- **Sitting 93, second part: T3 begun, the special fights on the open rules' turns.** `game/js/tactics.js`, `data/rules/turns-on-the-field.md`.
+  - The gallery-crawler, the fluecowl, the clapperhang and the slabfleece now fight on the field, with initiative and every roll shown, like the country's other hunters.
+  - **Throw lime** (an action, within 4.5 m): the crawler goes home; where a beat says lime only holds it, it is Blinded for two of its turns. The thrower's next blow is at disadvantage.
+  - **The lamp at it** (Edda, within 6 m): two of its turns lost sidling out of the light. **Lamp oil and fire** after the lime, where the beat gives it.
+  - **The old ram's blind side** (its right as it faces): blows from there have advantage. **The charge** (SRD 5.1 Giant goat): it runs round the others at the farthest, from behind, unless a wall or a drop is at the company's side; 2d4 more and a Strength save against 13 or prone, now rolled with each one's own Strength.
+  - Each breaks off with its own line: up the rope, up the flue, back to the flock.
+  - A beast now finds its way round whoever stands in the line (new).
+  - **Not yet:** the story's beat fights, the Causeway gap and the drains (still the old fight); the joint acts and the formations as places on the field.
+  - **Checks:** as above, and tacsp (the crawler limed in the country; the ram's charge from behind and a blow on its blind side); play_tactics 300 crawler 300/300 (limed 140, lamp 138), 300 ram 300/300 (charges 195, knocked flat 74, blind-side blows 87); 300 299, 300 troll 29.

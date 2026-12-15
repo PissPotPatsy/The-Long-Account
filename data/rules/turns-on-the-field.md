@@ -54,9 +54,18 @@ The party moves about the field to gain advantage, and takes high ground for ran
 
 ## Which fights play this way
 
-Every fight with what hunts in the country: Greymaw, goblins, orks on the road and in their den, the quarry-trolls, the ogre, the gravenback, the peat-boar and the sinkbreath.
+Every fight with what hunts in the country: Greymaw, goblins, orks on the road and in their den, the quarry-trolls, the ogre, the gravenback, the peat-boar and the sinkbreath. Since sitting 93 (T3, first part), the special fights too: the gallery-crawler, the fluecowl, the clapperhang and the slabfleece.
 
-Still played the old way until they are moved over: the story's beats (W0 to W23), the Causeway gap, Coldbarrow's drains, the gallery-crawler (lime and the lamp), the fluecowl, the clapperhang and the slabfleece (sides and the charge).
+Still played the old way until they are moved over: the story's beats (W0 to W23), the Causeway gap and Coldbarrow's drains.
+
+## The special fights on the field (T3, first part; new, by rule)
+
+- **Throw lime** (an action, at a kind the bestiary says fears it, within 4.5 m, one sack of what is carried). The thrower's next blow is at disadvantage: lime burns the thrower's eyes too. The gallery-crawler goes home. Where a beat says lime only holds it (W15), it is Blinded for two of its turns instead: its blows at disadvantage, blows at it with advantage.
+- **The lamp at it** (an action, by whoever carries the lamp, Edda, within 6 m, at a kind that fears light). It loses its next two turns sidling out of the light.
+- **Lamp oil and fire** (W15 only, after the lime, within 3 m). The lamp is gone; it goes up into the roof, burning.
+- **A blind side.** Blows at the old ram from its right side, as it faces, have advantage. It faces the way it last moved or struck.
+- **The charge** (SRD 5.1 Giant goat). On its first turn the ram runs (a Dash) at the nearest if a wall or a drop is at the company's side, and otherwise round the others at the farthest, from behind and with advantage. If it ran 6 m (20 feet), or came out of the run it began in the country, the ram does 2d4 more and the one it hits makes a Strength saving throw against 13 or is knocked prone. Edda's footing keeps her up.
+- **Breaking off.** The clapperhang goes back up its rope, the fluecowl up the flue and the old ram back to the flock, each with its own line, when it breaks as a pack does.
 
 ## Not done yet
 

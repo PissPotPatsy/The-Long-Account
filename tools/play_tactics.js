@@ -10,14 +10,21 @@ const am = (s) => Math.floor((s - 10) / 2);
 const W = JSON.parse(fs.readFileSync(R + 'data/rules/workings.json')), works = (id) => [W.the_three[id]['1'], W.the_three[id]['3']];
 const pu = (id, x, z) => { const s = sheets[id], b = slice.party.find((u) => u.id === id); return { workings: works(id), hd: 3, hdMax: 3, chaScore: s.abilities.cha, prof: 2, shield: id === 'rafe' ? 2 : 0, id, side: 'party', name: s.name, x, z, hp: b.hp, ac: b.ac, speed: 9, dexScore: s.abilities.dex, strScore: s.abilities.str, level: 3, attacks: s.attacks.map((a) => ({ ...a, atk: b.atk, reach: a.reach_m })), athletics: am(s.abilities.str) + 2, critOn: id === 'edda' ? 20 : 19, secondWind: id !== 'edda', surge: id !== 'edda', rage: id === 'edda' ? { left: 2 } : null, recklessOk: id === 'edda', own: b.acts.map((a) => a.id) }; };
 const troll = (i) => ({ beast: true, wisScore: 9, id: 't' + i, side: 'enemy', name: 'Troll', x: 12, z: 0, hp: 84, ac: 15, speed: 9, dexScore: 13, strScore: 18, multi: [{ id: 'bite', name: 'Bite', kind: 'melee', atk: 7, dmg: [1, 6, 4] }, { id: 'c1', name: 'Claw', kind: 'melee', atk: 7, dmg: [2, 6, 4] }, { id: 'c2', name: 'Claw', kind: 'melee', atk: 7, dmg: [2, 6, 4] }], attacks: [{ id: 'bite', name: 'Bite', kind: 'melee', atk: 7, dmg: [1, 6, 4] }] });
-const HARD = process.argv[3] === 'troll';
+const MODE = process.argv[3] || '', HARD = MODE === 'troll';
+// T3 (sitting 93): the special fights. The Roofed Mile animal (its kinds.json block) fears lime and light; the old ram (the Slabfleece block, AC 14
+// for the felt) charges, with one blind side. Half the ram's fights have a wall at the company's side.
+const crawler = () => ({ beast: true, wisScore: 13, id: 'cr', side: 'enemy', name: 'The gallery-crawler', x: 9, z: 0, hp: 34, ac: 11, speed: 12, dexScore: 10, strScore: 19, fears: ['lime', 'light'], attacks: [{ id: 'claws', name: 'Forelegs and bite', kind: 'melee', atk: 5, dmg: [2, 6, 4] }] });
+const ram = () => ({ beast: true, wisScore: 12, id: 'ram', side: 'enemy', name: 'The old ram', x: 0, z: -14, hp: 19, ac: 14, speed: 12, dexScore: 11, strScore: 17, pack: 'p', breaksAt: true, charge: true, blind: 'right', fleeText: 'The old ram breaks off and goes back to the flock.', attacks: [{ id: 'ram', name: 'Ram', kind: 'melee', atk: 5, dmg: [2, 4, 3] }] });
 const dog = (i) => ({ beast: true, wisScore: 12, id: 'g' + i, side: 'enemy', name: 'Greymaw', x: 14 + i * 1.5, z: (i % 2) * 2, hp: 11, ac: 13, speed: 12, dexScore: 15, strScore: 12, pack: 'p', breaksAt: true, attacks: [{ id: 'bite', name: 'Bite', kind: 'melee', atk: 4, dmg: [2, 4, 2], type: 'piercing' }] });
-let hushed = 0, hushTried = 0, staunched = 0, steadied = 0, footings = 0, deathSaves = 0, stabilised = 0, won = 0, lost = 0, stuck = 0, rounds = 0, adv = 0, throws = 0;
+let limed = 0, litOff = 0, charges = 0, flattened = 0, blindSide = 0, crawlerGone = 0, hushed = 0, hushTried = 0, staunched = 0, steadied = 0, footings = 0, deathSaves = 0, stabilised = 0, won = 0, lost = 0, stuck = 0, rounds = 0, adv = 0, throws = 0;
 for (let f = 0; f < N; f++) {
-  const rng = mk(f * 7919 + 13), T = new Tactics({ units: [pu('rafe', 0, 0), pu('merrick', -1.5, 0.8), pu('edda', -1.5, -0.8), ...(HARD ? [troll(0)] : [0, 1, 2, 3].map(dog))], field, packBreaks: rng() < 0.75 }, rng);
+  let lime = 2, litOff_f = 0; const fld = { ...field, lime: () => lime, useLime: () => { lime--; } };
+  const foes = HARD ? [troll(0)] : MODE === 'crawler' ? [crawler()] : MODE === 'ram' ? [ram()] : [0, 1, 2, 3].map(dog);
+  const rng = mk(f * 7919 + 13), T = new Tactics({ units: [pu('rafe', 0, 0), pu('merrick', -1.5, 0.8), { ...pu('edda', -1.5, -0.8), lamp: true }, ...foes], field: fld, extra: { walled: MODE === 'ram' && f % 2 === 0 }, packBreaks: MODE === 'ram' ? true : rng() < 0.75 }, rng);
   let guard = 0;
   while (!T.over && guard++ < 400) { const u = T.current(); if (!u) break;
     if (u.side === 'enemy') { T.ai(u); if (!T.over) T.endTurn(u.id); continue; }
+    if (MODE === 'crawler') { const c = T.foes(u)[0]; if (c && f % 2 === 0 && u.id === 'edda' && !litOff_f && T.act(u.id, 'light', c.id) && (litOff_f = 1)) { litOff++; T.endTurn(u.id); continue; } if (c && f % 2 && T.dist(u, c) <= 4.5 && T.act(u.id, 'lime', c.id)) { limed++; T.endTurn(u.id); continue; } }
     if (u.id === 'edda' && u.rage && !u.rage.on && u.rage.left) T.act(u.id, 'rage');
     if (u.secondWind && u.hp < u.max / 2) T.act(u.id, 'second-wind');
     { const st = T.units.find((q) => q.side === 'party' && q.dying && T.dist(q, u) <= 1.5); if (st && u.workings.includes('Staunch') && T.work(u.id, 'Staunch', st.id)) { T.endTurn(u.id); continue; } }
@@ -32,7 +39,8 @@ for (let f = 0; f < N; f++) {
     if (!T.over) T.endTurn(u.id); }
   for (const e of T.events) { if (e.kind === 'death') deathSaves++; if (e.kind === 'medicine') stabilised++; if (e.t === 'work' && e.name === 'Staunch') staunched++; }
   for (const e of T.events) if (e.t === 'attack' && e.why.some((w) => /higher ground/.test(w))) adv++;
+  for (const e of T.events) { if (e.t === 'attack' && e.name === 'The charge') charges++; if (e.kind === 'save' && /prone/.test(e.text)) flattened++; if (e.t === 'attack' && e.why.some((w) => /blind side/.test(w))) blindSide++; if (e.t === 'flee' && e.id === 'cr') crawlerGone++; }
   if (!T.over) stuck++; else if (T.over.result === 'won') won++; else lost++; rounds += T.round + 1;
 }
-console.log(JSON.stringify({ fights: N, won, lost, stuck, avgRounds: +(rounds / N).toFixed(1), stonesThrown: throws, hushTried, hushed, staunched, steadied, footings, deathSaves, stabilised, rollsSwayedByHeight: adv }));
+console.log(JSON.stringify({ fights: N, won, lost, stuck, avgRounds: +(rounds / N).toFixed(1), stonesThrown: throws, hushTried, hushed, staunched, steadied, footings, deathSaves, stabilised, rollsSwayedByHeight: adv, ...(MODE === 'crawler' ? { limed, litOff, crawlerGone } : {}), ...(MODE === 'ram' ? { charges, flattened, blindSide } : {}) }));
 if (stuck) process.exit(1);
