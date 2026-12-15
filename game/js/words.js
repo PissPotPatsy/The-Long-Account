@@ -201,3 +201,13 @@ export function coachTimetable() { const W = 384, Hh = 512, c = document.createE
   g.fillRect(30, 430, W - 60, 2); g.textAlign = 'center'; g.font = font('italic', 17); g.fillText('Horses changed at Darnel Cross.', W / 2, 460); g.fillText('Up the same, the day after.', W / 2, 484);
   g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.moveTo(W, Hh); g.lineTo(W - 70, Hh); g.lineTo(W - 30, Hh - 40); g.lineTo(W, Hh - 90); g.fill(); g.globalCompositeOperation = 'source-over';      // a corner torn away
   g.fillStyle = '#4a4440'; g.beginPath(); g.arc(W / 2, 14, 6, 0, 6.28); g.fill(); return c; }
+
+// sitting 114: a hewer's brass tally tag from the Bloom drifts (atlas: "each stamped with a number and a Citadel's mark";
+// the novel: "Company tags are a stair of three steps over a number"). Brass gone brown, the stamping bright where a thumb has
+// rubbed it, a hole for the thong. The numbers are new.
+export function brassTag(n) { const W = 128, c = document.createElement('canvas'); c.width = c.height = W; const g = c.getContext('2d'), r = rng(4400 + n);
+  g.fillStyle = '#6a5228'; g.beginPath(); g.arc(64, 64, 62, 0, 6.283); g.fill(); const gr = g.createRadialGradient(54, 52, 4, 64, 64, 62); gr.addColorStop(0, 'rgba(230,196,110,0.85)'); gr.addColorStop(0.6, 'rgba(170,128,58,0.6)'); gr.addColorStop(1, 'rgba(70,52,26,0.4)'); g.fillStyle = gr; g.fill();
+  for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(60,70,40,${0.1 + r() * 0.2})`; g.beginPath(); g.arc(r() * W, r() * W, 2 + r() * 6, 0, 6.283); g.fill(); }      // verdigris and dirt
+  g.strokeStyle = 'rgba(40,28,12,0.9)'; g.lineWidth = 5; g.lineJoin = 'miter'; g.beginPath(); g.moveTo(34, 60); g.lineTo(34, 50); g.lineTo(54, 50); g.lineTo(54, 40); g.lineTo(74, 40); g.lineTo(74, 30); g.lineTo(94, 30); g.stroke();      // the stair of three steps
+  g.font = font('sans', 30); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(40,28,12,0.92)'; g.fillText(String(n), 64, 88);
+  g.fillStyle = '#1a140c'; g.beginPath(); g.arc(64, 12, 6, 0, 6.283); g.fill(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(64, 12, 4, 0, 6.283); g.fill(); return c; }
