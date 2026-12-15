@@ -12,6 +12,7 @@ import { WATER_Y, buildAsh } from './world.js';
 import { loadZone, loadRegion, zoneFor } from './data.js';
 import { openBook } from './book.js';
 import { makeRng, Fight, FORMS } from './fight.js';
+import { Tactics, STONE } from './tactics.js';
 import { loadSlice, loadRules } from './data.js';
 import { loadLevels } from './levels.js';
 
@@ -3516,7 +3517,107 @@ function storyStep(dt) {
 }
 
 function figOf(id) { if (IX[id] !== undefined) return party[IX[id]]; if (fight && fight.swarm) { const q = fight.swarm.gobs.find((g) => g.data.id === id); if (q) return q.fig; } if (den.orks[id]) return den.orks[id]; if (fight && fight.beatFight && fight.beatFight.data.id === id) return fight.beatFight.fig; if (fight && fight.pack) for (const d of fight.pack.dogs) if (d.data.id === id) return d.fig; for (const pk of packs) for (const d of pk.dogs) if (d.data.id === id) return d.fig; return null; }
+// ---- fights as the open rules' turns on an open field (O44; game/js/tactics.js). A fight with what hunts in the
+// country is now played this way: each fighter in initiative order, the party's turns given by the player (press the
+// ground to move within the ring, then an action, a bonus action, End turn), the others' by their own minds. Every
+// roll is written out in the rolls panel. P opens the three's sheets at any time. The beats' fights, the crawler's,
+// the fluecowl's, the clapperhang's and the slabfleece's still play the old way until they are moved over (new).
+let tac = null, SHEETS = null, tacUI = null; setTimeout(() => loadSheets(), 0);
+const TAC_KINDS = new Set(['greymaw', 'goblin', 'ork', 'troll', 'ogre', 'gravenback', 'boar', 'sinkbreath']);
+const tacOk = (pk) => !pk.beat && !story.run && TAC_KINDS.has(pk.kind || 'greymaw') && !pk.sides;
+async function loadSheets() { if (SHEETS) return SHEETS; for (const b of ['../data/', 'data/']) { try { const r = await fetch(b + 'rules/sheets.json'); if (r.ok) { SHEETS = await r.json(); break; } } catch (e) { /* the next */ } } return SHEETS; }      // from the repository one folder up; published, beside the page
+const amod = (s) => Math.floor(((s || 10) - 10) / 2), sgn = (n) => (n >= 0 ? '+' : '−') + Math.abs(n);
+function partyUnit(id) { const sh = SHEETS && SHEETS[id], base = slice.party.find((u) => u.id === id), gr = levels ? levels.grown(id) : { hp: 0, atk: 0 }, lv = levels ? levels.who[id].level : 3, prof = lv >= 5 ? 3 : 2, f = party[IX[id]];
+  const ab = sh ? sh.abilities : { str: 16, dex: base.dex, con: 14, int: 10, wis: 10, cha: 10 }, atkB = base.atk + gr.atk;
+  const attacks = (sh ? sh.attacks : [{ id: 'main', name: 'Strike', kind: 'melee', dmg: base.dmg }]).map((a) => ({ ...a, atk: atkB, reach: a.reach_m || 1.5 }));
+  const drilled = /Fighter/.test(sh ? sh.way : ''), strong = /Barbarian/.test(sh ? sh.way : '');
+  return { id, side: 'party', name: NAMES[id], x: f.pos.x, z: f.pos.z, hp: base.hp + gr.hp, max: base.hp + gr.hp, ac: base.ac, speed: (SHEETS && SHEETS.speed_m) || 9, dexScore: ab.dex, strScore: ab.str, wisScore: ab.wis, level: lv, prof,
+    attacks, athletics: amod(ab.str) + prof, acrobatics: amod(ab.dex), critOn: drilled && lv >= 3 ? 19 : 20, secondWind: drilled, surge: drilled && lv >= 2, extraAttacks: lv >= 5 ? 1 : 0,
+    rage: strong ? { left: 2, on: false } : null, recklessOk: strong && lv >= 2, own: base.acts.map((a) => a.id) }; }
+function enemyUnit(d, i, kindName) { const kind = rules && [...rules.kinds.values()].find((k) => k.name === (d.data.kindName || kindName)), sp = kind && /(\d+) ft/.exec(kind.block.speed), D = d.data;
+  const multi = null;      // each kind keeps the one blow its old fight gave it (the troll's three attacks as one blow of both fists, sitting 66)
+  return { id: D.id, side: 'enemy', name: D.name, x: d.fig.pos.x, z: d.fig.pos.z, hp: D.hp, max: D.hp, ac: D.ac + (D.shield || 0), speed: sp ? +sp[1] * 0.3 : 9, dexScore: D.dex || 10, strScore: kind ? kind.block.abilities.str : 12, pack: 'p',
+    attacks: [{ id: 'main', name: D.blow || 'Strike', kind: 'melee', atk: D.atk, dmg: D.dmg, reach: /Large/.test(D.size || '') ? 1.5 : 1.5, type: /Bite|bite/.test(D.blow || '') ? 'piercing' : 'slashing' }], multi,
+    noKill: D.noKill, leaves: D.leaves, rageAt: D.rage, withdraw: D.withdraw, breaksAt: D.breaks, fig: d.fig, dog: d }; }
+// the field: its ground, where a body can stand, and what stands in a line between two (cover)
+const tacField = { height: (x, z) => height(x, z), canStand: (x, z) => canGo(x, z),
+  cover(ax, az, ay, bx, bz, by) { let n = 0, wall = 0, ground = 0; for (let i = 1; i < 12; i++) { const t = i / 12, x = ax + (bx - ax) * t, z = az + (bz - az) * t, y = ay + (by - ay) * t; n++; if (clearance(x, z) < 0.15) wall++; else if (height(x, z) > y - 0.2) ground++; }
+    const k = (wall + ground) / n; return k >= 0.4 ? 5 : k > 0 ? 2 : 0; } };
+function tacStart(pk) {
+  if (!SHEETS) loadSheets(); mode = 'tactic'; state.fightAt = pk.place; const ids = ['rafe', 'merrick', 'edda'].filter((id) => present(id));
+  const units = [...ids.map(partyUnit), ...pk.dogs.filter((d) => !d.down && !d.gone).map((d, i) => enemyUnit(d, i, pk.kindName))];
+  { const en = units.filter((q) => q.side === 'enemy'), cnt = {}; for (const q of en) cnt[q.name] = (cnt[q.name] || 0) + 1; const k = {}; for (const q of en) if (cnt[q.name] > 1) { k[q.name] = (k[q.name] || 0) + 1; q.name = `${q.name} ${k[q.name]}`; } }      // two of a kind are told apart by number
+  for (const id of ids) { const f = party[IX[id]]; f.busy = true; f.to = null; f.ready = true; }
+  tac = new Tactics({ units, field: tacField, packBreaks: pk.dogs.some((d) => d.data.breaks) ? makeRng(Math.floor(tNow * 1000) + 3)() < 0.75 : false }, makeRng(pk.dogs.length * 104729 + Math.floor(tNow * 1000)));
+  tac.pack = pk; tac.wait = 0.4; fight = null; tacUI = tacUI || tacPanels(); tacUI.log.replaceChildren(); tacUI.wrap.hidden = false;
+  say(`${pk.kindName || 'Greymaw'}. ${pk.counter} Roll for initiative.`); if (talk) talk.call('start', { who: 'rafe', every: 0 }); tacTake(); tacOrders(); }
+function tacPanels() { const wrap = document.createElement('section'); wrap.id = 'tacwrap'; wrap.setAttribute('aria-label', 'The fight'); wrap.style.cssText = 'position:fixed;left:14px;top:14px;width:min(40vw,430px);max-height:62vh;overflow:auto;background:rgba(14,13,12,.78);color:#e8e1cf;font:13px/1.35 Georgia,serif;padding:10px 12px;border-left:3px solid #8a2b20';
+  const order = document.createElement('p'); order.style.cssText = 'margin:0 0 6px;font-size:14px'; const log = document.createElement('ol'); log.style.cssText = 'margin:0;padding-left:18px'; wrap.append(order, log); document.body.append(wrap);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 64), new THREE.MeshBasicMaterial({ color: 0xd8c99a, transparent: true, opacity: 0.55, depthWrite: false, side: THREE.DoubleSide })); ring.rotation.x = -Math.PI / 2; ring.visible = false; root.add(ring);
+  const reach = new THREE.Mesh(new THREE.RingGeometry(0.97, 1, 48), new THREE.MeshBasicMaterial({ color: 0xa33a2c, transparent: true, opacity: 0.45, depthWrite: false, side: THREE.DoubleSide })); reach.rotation.x = -Math.PI / 2; reach.visible = false; root.add(reach);
+  return { wrap, order, log, ring, reach }; }
+function tacFig(u) { return u.side === 'party' ? party[IX[u.id]] : u.fig; }
+function tacTake() { if (!tac) return; for (const e of tac.events.splice(0)) {
+    if (e.t === 'roll' || e.t === 'attack' || e.t === 'say' || e.t === 'down' || e.t === 'flee') { const li = document.createElement('li'); li.textContent = e.text; if (e.t === 'attack' && e.hit) li.style.color = '#f0d9a8'; tacUI.log.append(li); while (tacUI.log.children.length > 14) tacUI.log.firstChild.remove(); tacUI.wrap.scrollTop = 1e6; }
+    if (e.t === 'attack') { const a = tacFig(tac.unit(e.from)), b = tacFig(tac.unit(e.to)); if (a && b) { a.face = Math.sign(b.pos.x - a.pos.x) || a.face; a.play('attack', 0.55); if (e.hit) setTimeout(() => { if (!(b.anim && b.anim.name === 'fall')) b.play('hurt', 0.5); }, 220); } say(e.text); tac.wait = Math.max(tac.wait, 0.9); }
+    else if (e.t === 'down') { const f = tacFig(tac.unit(e.id)); if (f) f.play('fall', 0.9, true); }
+    if (e.t === 'roll' && e.kind === 'death' && /back, with 1/.test(e.text)) { const f = tacFig(tac.unit(e.from)); if (f) f.anim = null; }
+    else if (e.t === 'flee') { const u = tac.unit(e.id), f = tacFig(u); if (u.dog) u.dog.fled = true; if (f) { const ax = f.pos.x - party[0].pos.x || 1, az = f.pos.z - party[0].pos.z, L = Math.hypot(ax, az) || 1; u.runTo = [f.pos.x + ax / L * 40, f.pos.z + az / L * 40]; f.ready = false; } say(e.text); }
+    else if (e.t === 'turn') { const u = tac.unit(e.id); tac.wait = Math.max(tac.wait, u.side === 'enemy' ? 0.5 : 0); }
+    else if (e.t === 'end') tacEnd(e);
+    else if (e.t === 'say') say(e.text); }
+  tacOrders(); }
+function tacOrders() { if (!tac || !tacUI) return; const box = $('orders'); box.replaceChildren(); const u = tac.current();
+  tacUI.order.innerHTML = `Round ${tac.round + 1}. ` + tac.order.map((id) => { const v = tac.unit(id); return `<span style="${v === u ? 'color:#f0d9a8;text-decoration:underline' : v.down ? 'opacity:.4;text-decoration:line-through' : ''}">${v.name} ${v.init} (${v.hp}/${v.max})</span>`; }).join(' · ');
+  if (tac.over || !u || u.side !== 'party') return;
+  const h = document.createElement('p'); h.textContent = `${u.name}: ${u.moveLeft.toFixed(1)} m to move · action ${u.actionUsed && !u.attacksLeft ? 'spent' : 'ready'} · bonus ${u.bonusUsed ? 'spent' : 'ready'} · reaction ${u.reactionUsed ? 'spent' : 'ready'}`; box.append(h);
+  const btn = (label, fn, title) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = label; if (title) b.title = title; b.onclick = () => { fn(); tacTake(); }; box.append(b); };
+  const canAct = !u.actionUsed || u.attacksLeft > 0, foes = tac.foes(u);
+  if (canAct) for (const a of u.attacks) for (const t of foes) if (tac.canHit(u, t, a) && (a.id !== 'stake')) btn(`${a.name.split(' (')[0]} → ${t.name} (${tac.dist(u, t).toFixed(1)} m)`, () => tac.act(u.id, 'attack', t.id, { attack: a.id }), `d20 ${sgn(a.atk)} against AC ${t.ac}; ${a.dmg[0]}d${a.dmg[1]}${a.dmg[2] ? sgn(a.dmg[2]) : ''}`);
+  if (canAct && u.recklessOk) for (const t of foes) if (tac.canHit(u, t, u.attacks[0])) btn(`The heavy blow → ${t.name}`, () => tac.act(u.id, 'attack', t.id, { attack: u.attacks[0].id, reckless: true }), 'Reckless Attack: advantage on her blows this turn; blows at her have advantage until her next turn.');
+  if (!u.actionUsed) { for (const t of foes) { const s = STONE(u); if (tac.canHit(u, t, s) && tac.dist(u, t) > 1.6) btn(`Throw a stone → ${t.name} (${tac.dist(u, t).toFixed(1)} m)`, () => tac.act(u.id, 'throw', t.id), `An improvised weapon: d20 ${sgn(s.atk)}, 1d4${sgn(s.dmg[2])}; 6/18 m. From higher ground: advantage.`); }
+    if (u.own.includes('count')) for (const t of foes) if (tac.dist(u, t) <= 1.55) btn(`Count → ${t.name}`, () => tac.act(u.id, 'help', t.id), 'The Help action: the next blow at it has advantage.');
+    if (u.own.includes('guard')) btn('Guard', () => tac.act(u.id, 'guard'), 'The Protection style: one blow at someone beside him is made at disadvantage, his reaction.');
+    if (u.own.includes('hook')) for (const t of foes) if (tac.dist(u, t) <= 3.05) btn(`Hook → ${t.name}`, () => tac.act(u.id, 'shove', t.id), 'A Shove with the bill: Athletics against its Athletics or Acrobatics; it goes down prone.');
+    if (u.own.includes('set')) btn('Set the stake', () => tac.act(u.id, 'set'), 'A Readied attack: the first thing to come into her reach runs onto the stake.');
+    btn('Dash', () => tac.act(u.id, 'dash')); btn('Disengage', () => tac.act(u.id, 'disengage')); btn('Dodge', () => tac.act(u.id, 'dodge')); }
+  if (!u.actionUsed) for (const q of tac.units) if (q.side === 'party' && q.dying && tac.dist(u, q) <= 1.55) btn(`Stabilise ${q.name}`, () => tac.act(u.id, 'stabilize', q.id), 'Wisdom (Medicine) against 10: stops the dying.');
+  if (!u.bonusUsed && u.secondWind && !u.uses.secondWind && u.hp < u.max) btn('Get your breath (bonus)', () => tac.act(u.id, 'second-wind'));
+  if (!u.bonusUsed && u.rage && !u.rage.on && u.rage.left > 0) btn('Put your back into it (bonus)', () => tac.act(u.id, 'rage'));
+  if (u.surge && !u.uses.surge && u.actionUsed && !u.attacksLeft) btn('The second effort', () => tac.act(u.id, 'surge'));
+  btn('End turn', () => tac.endTurn(u.id)); }
+function tacStep(dt) { if (mode !== 'tactic' || !tac) return; tac.wait = Math.max(0, (tac.wait || 0) - dt);
+  for (const u of tac.units) { const f = tacFig(u); if (!f) continue; if (u.runTo) { f.to = new THREE.Vector3(u.runTo[0], 0, u.runTo[1]); f.update(dt, 5); continue; } if (u.down) { f.update(dt); continue; }
+    if (Math.hypot(f.pos.x - u.x, f.pos.z - u.z) > 0.08) { f.to = new THREE.Vector3(u.x, 0, u.z); f.busy = u.side === 'party'; } else f.to = null; if (u.side === 'enemy') f.update(dt, 4.5); f.ready = true; }
+  const u = tac.current(), f = u && tacFig(u);
+  if (u && f && !tac.over) { tacUI.ring.visible = u.side === 'party'; tacUI.ring.scale.set(Math.max(0.1, u.moveLeft), Math.max(0.1, u.moveLeft), 1); tacUI.ring.position.set(u.x, height(u.x, u.z) + 0.08, u.z);
+    const r = tac.reachOf(u); tacUI.reach.visible = true; tacUI.reach.scale.set(r, r, 1); tacUI.reach.position.set(u.x, height(u.x, u.z) + 0.1, u.z); }
+  const moving = tac.units.some((q) => { const g = tacFig(q); return g && !q.down && !q.runTo && Math.hypot(g.pos.x - q.x, g.pos.z - q.z) > 0.3; });
+  if (u && u.side === 'enemy' && !tac.over && !moving && tac.wait <= 0) { tac.ai(u); if (!tac.over) tac.endTurn(u.id); tacTake(); } }
+function tacMoveTo(x, z) { if (!tac || tac.over) return false; const u = tac.current(); if (!u || u.side !== 'party') return false; const ok = tac.move(u.id, x, z); tacTake(); return ok; }
+function tacEnd(e) { const pk = tac.pack; pk.spent = true; for (const u of tac.units) { if (u.side === 'enemy' && u.dog) { if (u.down && !u.fled) u.dog.down = true; } }
+  for (const id of ['rafe', 'merrick', 'edda']) { const f = party[IX[id]]; f.busy = false; f.ready = false; f.to = null; if (!(f.anim && f.anim.name === 'fall')) f.anim = null; }
+  let line; if (e.result === 'won') { const got = levels ? levels.award(levels.worth(pk.dogs.map((d) => d.data.challenge)), tac.units.filter((q) => q.side === 'party').map((q) => q.id)) : null; state.lastTally = got;
+    line = `It is over. ${e.costs.join(' ')}${got ? ` Worth ${got.total}, ${got.each} each.` : ''}${got && got.ups.length ? ' ' + got.ups.map((q) => `${NAMES[q.id]} is level ${q.level}.`).join(' ') : ''}`; if (talk) talk.call('won', { every: 0 }); }
+  else { line = 'The company is down. They come to where they fell.'; for (const f of party) f.anim = null; }
+  say(line); const li = document.createElement('li'); li.textContent = line; tacUI.log.append(li); state.fights = (state.fights || 0) + 1; state.lastResult = e.result;
+  tacUI.ring.visible = tacUI.reach.visible = false; $('orders').replaceChildren(); mode = 'walk'; const t0 = tac; setTimeout(() => { if (tac === t0) { tac = null; if (mode === 'walk') tacUI.wrap.hidden = true; } }, 6000); }
+// the three's sheets (P): abilities, saves, skills, Armour Class, hit points, speed, attacks and what each walk gives
+async function sheetsPanel() { await loadSheets(); let el = $('sheets'); if (el) { el.hidden = !el.hidden; return; }
+  el = document.createElement('section'); el.id = 'sheets'; el.setAttribute('aria-label', 'Character sheets'); el.style.cssText = 'position:fixed;inset:4vh 4vw;overflow:auto;background:linear-gradient(#d9d2bf,#cfc7b2);color:#1d1a16;font:14px/1.4 Georgia,serif;padding:18px 22px;border-left:4px solid #8a2b20;z-index:20;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px';
+  const AB = ['str', 'dex', 'con', 'int', 'wis', 'cha'], NAMESA = { str: 'Strength', dex: 'Dexterity', con: 'Constitution', int: 'Intelligence', wis: 'Wisdom', cha: 'Charisma' };
+  for (const id of ['rafe', 'merrick', 'edda']) { const s = SHEETS[id], u = partyUnit(id), lv = u.level, prof = u.prof, col = document.createElement('div');
+    col.innerHTML = `<h2 style="margin:0;font-weight:normal;font-size:24px">${s.name}</h2><p style="margin:2px 0 8px;font-style:italic">${s.way}, level ${lv}. Proficiency ${sgn(prof)}.</p>
+      <table style="border-collapse:collapse;width:100%;margin-bottom:8px">${AB.map((k) => `<tr><td>${NAMESA[k]}</td><td style="text-align:right">${s.abilities[k]}</td><td style="text-align:right;width:3em">${sgn(amod(s.abilities[k]))}</td><td style="text-align:right;width:6em;font-size:12px">save ${sgn(amod(s.abilities[k]) + (s.saves.includes(k) ? prof : 0))}${s.saves.includes(k) ? ' •' : ''}</td></tr>`).join('')}</table>
+      <p style="margin:0">Armour Class ${u.ac} (${s.armour}). Hit points ${u.max}. Hit dice ${lv}${s.hit_die}. Speed ${u.speed} m (30 feet). Initiative ${sgn(amod(s.abilities.dex))}.</p>
+      <p style="margin:6px 0 0"><b>Skills</b>: ${Object.entries(s.skills).map(([k, a]) => `${k} ${sgn(amod(s.abilities[a]) + prof)}`).join(', ')}.</p>
+      <p style="margin:6px 0 0"><b>Attacks</b>: ${u.attacks.map((a) => `${a.name}, ${sgn(a.atk)} to hit, ${a.dmg[0]}d${a.dmg[1]}${a.dmg[2] ? sgn(a.dmg[2]) : ''} ${a.type}, reach ${a.reach} m`).join('; ')}; a thrown stone, ${sgn(amod(s.abilities.str))} to hit, 1d4${sgn(amod(s.abilities.str))}, 6/18 m.</p>
+      <ul style="margin:6px 0 0;padding-left:18px">${s.features.map((x) => `<li>${x}</li>`).join('')}</ul>
+      <p style="margin:6px 0 0"><b>Workings</b>: none. None of the three speaks one in the lore; a working is learned from someone met on the road.</p>
+      ${s.differs !== 'none' ? `<p style="margin:6px 0 0;font-size:12px;font-style:italic">Waiting on the owner: ${s.differs}</p>` : ''}`; el.append(col); }
+  const note = document.createElement('p'); note.style.cssText = 'grid-column:1/-1;margin:0;font-size:12px'; note.textContent = 'On the open rules (SRD 5.1, CC BY 4.0). High ground (new, O44): a ranged attack from 2 m or more above has advantage; one made 2 m or more up has disadvantage. P closes this.'; el.append(note); document.body.append(el); }
 function startFight(pk) {
+  if (tacOk(pk)) { tacStart(pk); return; }      // O44: the open rules' turns on the open field
   mode = 'fight'; state.fightAt = pk.place; const lead = party[0];
   for (const f of party) { f.to = null; f.ready = true; }
   pk.dogs.forEach((d, i) => { const f = d.fig, side = f.pos.x >= lead.pos.x ? 1 : -1; f.to = new THREE.Vector3(lead.pos.x + side * ((pk.kind === 'troll' || pk.kind === 'ogre' || pk.kind === 'gravenback' ? 3.2 : 2.2) + (i % 2) * 0.9), 0, lead.pos.z + (i - 1.5) * 0.7); f.ready = true; });
@@ -3573,6 +3674,7 @@ function step(dt) {
   const lead = party[0]; let dx = 0, dz = 0;
   if (keys.arrowleft || keys.a) dx -= 1; if (keys.arrowright || keys.d) dx += 1; if (keys.arrowup || keys.w) dz -= 1; if (keys.arrowdown || keys.s) dz += 1;
   if (mode === 'fight') { dx = dz = 0; lead.to = null; }
+  if (mode === 'tactic') { dx = dz = 0; }
   if (dx || dz) { route = null; const L = Math.hypot(dx, dz), nx = lead.pos.x + dx / L * 0.8, nz = lead.pos.z + dz / L * 0.8; if (canGo(nx, nz)) lead.to = new THREE.Vector3(nx, 0, nz); else if (canGo(nx, lead.pos.z)) lead.to = new THREE.Vector3(nx, 0, lead.pos.z); else if (canGo(lead.pos.x, nz)) lead.to = new THREE.Vector3(lead.pos.x, 0, nz); else lead.to = null; }
   if (route && !lead.to && mode === 'walk') { while (route.pts[route.i] && route.i < route.pts.length - 1 && clearance(route.pts[route.i][0], route.pts[route.i][1]) < 0.3) route.i++;      // a route point under a wall is passed over
     const p = route.pts[route.i++]; if (p) lead.to = new THREE.Vector3(p[0], 0, p[1]); else { state.routeDone = route.id; route = null; } }
@@ -3603,11 +3705,11 @@ function step(dt) {
   for (const p of state.places) if (p.d < 70) for (const q of p.people) q.fig.update(dt);
   if (lew && !(story.run && story.run.id === 'W3') && lew.pos.distanceTo(lead.pos) < 70) lew.update(dt);
   for (const m of smoke) { const u = m.userData, t = (tNow * 0.25 + u.k * 0.25) % 1; m.position.y = u.y0 - u.k * 0.9 + t * 3.6; m.material.rotation += dt * 0.1; }
-  hunt(dt); restStep(dt); fightStep(dt); storyStep(dt); sceneStep(dt);
+  hunt(dt); restStep(dt); fightStep(dt); tacStep(dt); storyStep(dt); sceneStep(dt);
   if (den.at) { if (mode === 'walk') for (const f of Object.values(den.orks)) f.update(dt);
     if (mode === 'walk' && !den.spent && slice && Math.abs(lead.pos.z - den.at[1]) < 9 && lead.pos.x > den.at[0] - 13.5 && lead.pos.x < den.at[0] + 8) startDen(); }
   for (const pk of packs) if (pk.spent) for (const d of pk.dogs) { if (d.fled && !d.gone) { d.fig.update(dt, 5); if (d.fig.pos.distanceTo(party[0].pos) > 35) d.gone = true; } else if (d.down) d.fig.update(dt); }
-  camAt.lerp(new THREE.Vector3(lead.pos.x + 2.5 * lead.face, 0, lead.pos.z * 1), Math.min(1, dt * 2.2));
+  { const cu = mode === 'tactic' && tac && tac.current(), cf = (cu && tacFig(cu)) || lead; camAt.lerp(new THREE.Vector3(cf.pos.x + 2.5 * (cf === lead ? lead.face : 0), 0, cf.pos.z * 1), Math.min(1, dt * 2.2)); }
   for (const c of cutaways) { const occ = c.z > lead.pos.z - 1 && c.z - lead.pos.z < 13 && Math.abs(camAt.x - c.x) < c.r + 3.5, t = occ ? 0.2 : 1; c.g.scale.y += (t - c.g.scale.y) * Math.min(1, dt * 6); }
   camY += ((Math.abs(lead.pos.y) > 1 ? lead.pos.y : 0) - camY) * Math.min(1, dt * 4);
   { const vw = window.__region.view; if (vw && vw.eye) { camera.position.set(...vw.eye); camera.lookAt(...vw.at); } else { camera.position.set(camAt.x, (vw ? vw.h : 10.2) + camY, camAt.z + (vw ? vw.d : 14.5)); camera.lookAt(camAt.x, 1.0 + camY, camAt.z - 0.6); } }      // view: a higher look, or a fixed eye and target, for the stills only
@@ -3622,12 +3724,12 @@ function step(dt) {
 }
 function resize() { const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(1, 1280 / w); const W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); frame.size(W, H); }
 addEventListener('resize', resize);
-addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (FKEYS[k] && mode === 'walk' && state.ready) { form = FKEYS[k]; say(`${FORMS[form].name}. ${FORMS[form].says}`); } if (!keys[k] && (k === 'e' || k === 'q') && state.ready && mode === 'walk') climb(k === 'e' ? 1 : -1); if (!keys[k] && k === 'r' && state.ready && mode === 'walk') restMenu(); if (!keys[k] && k === 'g' && state.ready && mode === 'walk') w10Boots(); if (!keys[k] && k === 't' && state.ready && mode === 'walk') w10Stone(); if (!keys[k] && k === 'f' && state.ready && mode === 'walk') { if (!w13Read() && !w14Set() && !takeLime() && !cowlAct() && !taper() && !clapRing()) lightFire(); } keys[k] = true; });
+addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (k === 'p' && state.ready && !e.repeat) sheetsPanel(); if (FKEYS[k] && mode === 'walk' && state.ready) { form = FKEYS[k]; say(`${FORMS[form].name}. ${FORMS[form].says}`); } if (!keys[k] && (k === 'e' || k === 'q') && state.ready && mode === 'walk') climb(k === 'e' ? 1 : -1); if (!keys[k] && k === 'r' && state.ready && mode === 'walk') restMenu(); if (!keys[k] && k === 'g' && state.ready && mode === 'walk') w10Boots(); if (!keys[k] && k === 't' && state.ready && mode === 'walk') w10Stone(); if (!keys[k] && k === 'f' && state.ready && mode === 'walk') { if (!w13Read() && !w14Set() && !takeLime() && !cowlAct() && !taper() && !clapRing()) lightFire(); } keys[k] = true; });
 addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
-canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
+canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (mode === 'tactic') { const y0 = tac && tac.current() ? height(tac.current().x, tac.current().z) : 0; if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y0), p)) tacMoveTo(p.x, p.z); return; } if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { w10Stone, w10Boots, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { get tac() { return tac; }, startFight, tacMoveTo, tacTake, sheetsPanel, loadSheets, w10Stone, w10Boots, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get ogres() { return ogres; }, get graven() { return graven; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, SCENES, get halwenStones() { return halwenStones; }, halwenMark, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };

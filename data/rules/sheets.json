@@ -1,0 +1,48 @@
+{
+ "status": "New to this game (O44), waiting on the owner. The three's sheets on the open rules (SRD 5.1, CC BY 4.0, see NOTICE.md). Their walks, skills, levels and own turns are levels.json's and walks.json's (approved, O39). Hit points, Armour Class, attack bonus and damage are the Causeway slice's, which every fight has used since F2. The abilities are the open rules' standard set with the human's one more in each (walks.json: 16, 15, 14, 13, 11, 9), placed to fit those numbers as near as they go; where they cannot fit, 'differs' says so.",
+ "speed_m": 9,
+ "rafe": {
+  "name": "Rafe Sedley", "way": "Drilled (SRD 5.1 Fighter, the Champion)", "level": 3,
+  "abilities": { "str": 16, "dex": 14, "con": 15, "int": 11, "wis": 13, "cha": 9 },
+  "saves": ["str", "con"], "skills": { "Athletics": "str", "Perception": "wis", "Insight": "wis" },
+  "armour": "ring mail and the Watch shield", "ac": 16, "hp": 28, "hit_die": "d10",
+  "attacks": [ { "id": "point", "name": "The point (longsword)", "kind": "melee", "dmg": [1, 8, 3], "type": "slashing", "reach_m": 1.5 } ],
+  "features": [
+   "The drill of the shield (the Protection style): Guard sets the shield, and one blow at someone beside him is made at disadvantage, his reaction.",
+   "Getting your breath (Second Wind): a bonus action, d10 + his level back, once between rests.",
+   "The second effort (Action Surge): one more action, once between rests.",
+   "The practised blow (Improved Critical): a 19 or 20 is a critical hit.",
+   "Count (the Help action): the next blow at the one he counts has advantage."
+  ],
+  "differs": "none"
+ },
+ "merrick": {
+  "name": "Merrick", "way": "Drilled (SRD 5.1 Fighter, the Champion)", "level": 3,
+  "abilities": { "str": 16, "dex": 11, "con": 15, "int": 13, "wis": 14, "cha": 9 },
+  "saves": ["str", "con"], "skills": { "Athletics": "str", "Perception": "wis", "History": "int" },
+  "armour": "scale mail", "ac": 14, "hp": 31, "hit_die": "d10",
+  "attacks": [ { "id": "bill", "name": "The bill (a glaive)", "kind": "melee", "dmg": [1, 10, 3], "type": "slashing", "reach_m": 3 } ],
+  "features": [
+   "The drill of the long weapon: the bill reaches 3 m, so he strikes past the one in front.",
+   "Getting your breath (Second Wind); the second effort (Action Surge); the practised blow (Improved Critical), as Rafe.",
+   "Hook (a Shove, with the bill's reach): Athletics against the foe's Athletics or Acrobatics; it goes down prone.",
+   "The cough (lore): his flaw."
+  ],
+  "differs": "The slice gives him 31 hit points; the open rules give a level 3 Drilled with Constitution 15 28. The slice's 31 is kept until the owner rules."
+ },
+ "edda": {
+  "name": "Edda", "way": "Strong-backed (SRD 5.1 Barbarian, the Berserker)", "level": 3,
+  "abilities": { "str": 16, "dex": 9, "con": 15, "int": 11, "wis": 13, "cha": 14 },
+  "saves": ["str", "con"], "skills": { "Athletics": "str", "Nature": "int", "Survival": "wis" },
+  "armour": "none: Hard to kill (Unarmored Defense)", "ac": 12, "hp": 30, "hit_die": "d12",
+  "attacks": [ { "id": "maul", "name": "The fence-maul (a maul)", "kind": "melee", "dmg": [2, 6, 3], "type": "bludgeoning", "reach_m": 1.5 },
+               { "id": "stake", "name": "The oak stake (a spear)", "kind": "melee", "dmg": [1, 6, 3], "type": "piercing", "reach_m": 1.5 } ],
+  "features": [
+   "Putting your back into it (Rage): a bonus action, twice between long rests: +2 to her blows, and cuts, stabs and blows do her half harm.",
+   "The heavy blow (Reckless Attack): her blows have advantage this turn, and blows at her have advantage until her next.",
+   "Set (a Readied attack with the stake): the first thing to come into her reach runs onto it.",
+   "Danger Sense and Frenzy are on her sheet, not yet played."
+  ],
+  "differs": "Hard to kill gives 10 + Dexterity (−1) + Constitution (+2) = 11; the slice gives 12, kept until the owner rules. The open rules give a level 3 Strong-backed 32 hit points; the slice's 30 is kept."
+ }
+}

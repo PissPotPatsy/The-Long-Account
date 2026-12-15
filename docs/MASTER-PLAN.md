@@ -419,3 +419,24 @@ is the measure of how full and how finely made the world is; O22 stands, so noth
   **Not reached:** W11 (its second side waits on the owner); Brackenreach and Low Harrow laid as lands; the keep-walking road travel.
 
   **Checks:** routes z1 11/11, z2 and z3 16/16 each; W0–W3, W10, W12, W13, W14, W15, W16, W23 (each with its lost try) and W22; lan, bank, index; play_fight 296/300; check_lore 0; check_hours agrees. PR 122; game artifact version 1797294142-4b36.
+- **O44 recorded** (the owner, 19:32): fights become the open rules' turns on an open field (initiative; speed, action, bonus action, reaction), with high ground for ranged blows and workings, the three's sheets, every roll on screen, actions and reactions, and the workings in a fight. This comes before everything else, as **T** (the turns): T1 the turns, the sheets and the rolls; T2 the workings and death in a fight; T3 the beats' fights, the joint acts and the formations moved over; then back to R (Brackenreach, begun on branch `v-r6`, then Low Harrow and the road travel that keeps walking).
+- **Ninety-first sitting (T1): fights as the open rules' turns on an open field** (`data/rules/turns-on-the-field.md`).
+  - **The rules** (`game/js/tactics.js`):
+    - initiative;
+    - movement by speed, with opportunity attacks;
+    - the action, the bonus action and the reaction;
+    - Attack, a thrown stone (the open rules' improvised weapon), Dash, Disengage, Dodge, Help (Count), Shove (Hook), a Readied stake (Set), Guard (the Protection style), Stabilise;
+    - Second Wind, Action Surge, Rage and Reckless Attack;
+    - critical hits, with 19 for the Champion;
+    - cover from walls, the ground and bodies;
+    - range;
+    - high ground (O44: 2 m, new);
+    - death saving throws.
+  - **The sheets** (`data/rules/sheets.json`, P in the game): abilities on the standard set, saves, skills, Armour Class, hit points, attacks and each walk's gains. Where the slice's numbers differ, the sheet says so.
+  - **On screen:** a rolls panel with every roll written out, the initiative order, a ring for movement and one for reach, and the turn's orders as buttons.
+  - **Which fights:** every country hunter's fight now plays this way. The beats and the special fights keep the old way until T3.
+  - `node tools/play_tactics.js 300` checks the rules. Against four Greymaw: 300 won, none stuck, the stone from the rise swayed by height 132 times. Against a troll: 35 won, 265 lost, 693 death saving throws.
+
+  **Checks:** routes z1 11/11, z2 and z3 16/16 each; W0–W3, W10, W12, W13, W14, W15, W16, W23 (each with its lost try) and W22; a country fight played to its end in the new turns (tac); lan, bank, index; play_fight 296/300; play_tactics 300/300, none stuck; check_lore 0; check_hours agrees.
+
+  **New, for the owner:** everything marked new on the page, the ability scores on the sheets, and the slice's numbers that the open rules would set otherwise.
