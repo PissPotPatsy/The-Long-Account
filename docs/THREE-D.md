@@ -116,6 +116,12 @@ of black empty space, I dont like that. the space has to be filled in with somet
   (1.7 and 0.9 to 1.45 and 1.4), so shapes model from the sun's side at the same overall brightness. Near the party Edda's lamp still
   carries most of the light, as it should. `?noshadow` leaves only the round shadows underfoot. No cost to be measured on the software GPU.
 
+- **Coats, and every limb turned the right way out (sitting 101).** The sweep builder wound a part's faces outward only when its rings
+  ran upward, so arms, legs, hands, boots and aprons (all swept downward) had been drawn inside out, showing the far wall's inside and
+  lit wrongly: every part now faces out, and limbs, the troll's and the ogre's bulk among them, are shaded as solids. A wool coat now has
+  sleeves to the wrist, a little open at the cuff (mail, scale and rings keep the short sleeve); its skirt falls by the description's
+  length (a short coat to the knee, a gown or robe to the calf, flaring); aprons show. Beastmen keep their own cut.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
