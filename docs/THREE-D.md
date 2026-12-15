@@ -237,6 +237,26 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
 - Edrin's bell in its frame with its tongue bound in felt, Rook's Stair's inspection board and chalk marks, and Coldbarrow's smithies'
   tools and gate words were already drawn; the lore gives none of them words beyond what is there.
 
+### Props, seventh part: the Bell Road's rooms (sitting 110)
+
+- **Halwen House:** the dining table's surviving half is still laid. Plates are set along it, each with the cleaner wood where its knife
+  and fork lay and were taken: the atlas's "the dining table still laid for a last meal, the silver gone and the plates left", put on
+  `halwen-house.md`'s table cut in half and wedged under the beam. One of the narrow cabinet's chipped cups holds hardened candle grease,
+  with a spoon worn thin beside it. The remaining stair rail has USE BACK STAIR scratched on its underside. The room nobody claims has its
+  door unlocked, with a latch and no lock, standing a hand's width open on the dark; nothing is drawn behind it, because what is inside is
+  the owner's to decide.
+- **The Last Gardens' storage shed:** a trestle where each sack is slit, probed and tied again. A slit sack lies with its grain spilled,
+  with an iron probe and a sieve beside it, and the inspected sacks stand along the wall with a chalk stroke on each.
+- **Darnel Cross's common room:** seven households' spaces either side of an aisle under the split beam, behind dark grey blankets hung
+  in folds on cords and half drawn across their fronts. Each space has a pot and a bed-roll. The one shared hearth is at the aisle's east
+  end, and the stair to the upper floor has boards nailed across it.
+- **The Bell-Tender's House:** the roof drain's spout under the eave, choked with ash and moss, with the rods and hook Edrin cannot use
+  leaning under it, and his father's stroke-book on a stool by the warm room's fire.
+- New: how many places are laid; the trestle, the tools and the chalk strokes; the spaces' plan; the hearth's and the stair's places;
+  where the book and the rods are.
+- The drawing room and the garden office's swollen door are left as they were: the lore names nothing more in the drawing room, and the
+  office's door has no wall of its own in the built wing.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
