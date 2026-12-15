@@ -31,13 +31,14 @@ of black empty space, I dont like that. the space has to be filled in with somet
 
 - Rafe, Merrick and Edda in 3D, in the country, the fights and the beats (`?flat` keeps the drawn figures, for comparison).
 - The ground cover in every country; the land past the edges; the haze for a background.
+- The Greymaw and the yellow dog in 3D (`game/js/beast.js`): a four-footed skeleton of twenty-one bones (hips, back, chest, neck, head, jaw, a three-bone tail, three bones and a paw to each leg), a deep chest and a tucked belly, the long muzzle and the jaw that opens on the bite, one ear up and one torn and folded, the collar grown into the neck, a matted coat painted here; walk, trot, stalk with the head low, the lunge and bite, hurt, and the fall onto its side. The yellow dog's near forefoot is white.
 
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
    wounds the story gives them (Merrick's arm, Rafe's ribs and cheek, Edda's calf) shown, and the fall and the death made whole.
 2. The people: one body with many looks (age, build, clothes, hair) for the folk; then each named person from their entry.
-3. The beasts, one at a time, each from the bestiary alone: the Greymaw first, then the goblin, the ork, the troll, the ogre, the
+3. The beasts, one at a time, each from the bestiary alone (the Greymaw done): the goblin, the ork, the troll, the ogre, the
    gallery-crawler, the boar, the slabfleece, the clapperhang, the fluecowl, the sinkbreath and the gravenback. Each gets its own
    skeleton (four legs, six, or a long low body) and its own moves.
 4. Props and buildings finished to the same standard, then the look pass (V) in 3D: light and shadow, weather that moves the
