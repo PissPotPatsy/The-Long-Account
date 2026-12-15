@@ -235,7 +235,7 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
    - The formations become where the three stand when a fight begins.
    - The beats' own counters (lime, the lamp, oil, salt, Let it come) keep working.
    - The special fights move over too: the gallery-crawler, the fluecowl, the clapperhang, the slabfleece.
-3b. **K, the tree and the chains (O46).**
+3b. **K, the tree and the chains (O46). Done (sitting 95).**
    - A great tree of skills for each walk, levels 1 to 20, built from the open rules' class features, subclasses, feat,
      skills and proficiencies, and from this world's own (new).
    - Chosen at each level-up on a screen of its own.
@@ -539,3 +539,11 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
   - **Caught between** (W16): a foe in reach in front and another behind gives advantage. In a pipe the maul cannot be swung and no stake set.
   - **Still on the old fight:** W1's and W14's Greymaw (each beat's own pack) and Lew's last stand (a staged fight of his alone). Guests do not yet stand on the field.
   - **Checks:** routes z1 11/11, z2 and z3 16/16 each; every beat test played on the new turns (W0, W2, W3, W12 with Floor and Roof twice, W15 limed then oil and fire, W16 with two Crabs, and the lost tries of W12, W15 and W16 starting their beats again); new: den (the Causeway gap, the Hang played) and drains (Coldbarrow's vault, won); tac, tacsp; play_tactics 299/300, troll 29, crawler 300, ram 300; play_fight 296/300 (the old fight, kept for W1, W14 and Lew); check_lore 0; check_hours agrees.
+
+- **Sitting 95 (K): the tree of skills and the chains (O46).** `tools/gen_tree.js` writes `data/rules/tree.json` and `.md`; read by `game/js/region.js` (the tree, K, and the sheets) and `game/js/tactics.js`.
+  - **The tree:** for the drilled (Rafe, Merrick) and the strong-backed (Edda), levels 1 to 20, 169 nodes. At each level the SRD 5.1 gives its own (Second Wind, Action Surge, Improved and Superior Critical, Extra Attack to four blows, Indomitable, Remarkable Athlete, Survivor; Rage, Reckless Attack, Danger Sense, Frenzy, Fast Movement, Feral Instinct, Brutal Critical, Relentless and Persistent Rage, Retaliation, Indomitable Might, Primal Champion), renamed in this world's words, and one choice is made: an ability gain or the feat Grappler where the SRD gives one, a fighting style where it gives one, each one's own gain at 4 (O39), and otherwise this world's own talents and chains (new). Levels 1 to 3 are already chosen for the three (new).
+  - **The screen:** K opens it, and it opens by itself when a level is reached; a choice is a button, kept in the browser. The sheets (P) and the hint name it.
+  - **In the turns:** the choices change the numbers (Strength, Constitution, Armour Class, speed, initiative, critical range, extra blows, hit points) and add acts: Grapple (the close hold), Frenzy, Retaliation, Relentless Rage, Survivor, Indomitable on death saves, Holding fast, the last word, Driven home, Old hand, Great Weapon Fighting, Dueling, a better thrown stone.
+  - **Chains** (new): Call the mark starts one; Close in behind (within 1.6 m of the caller) and Loose on the turn (a stone from anywhere in range) join it with their reactions; a miss breaks it; Each blow on the last gives each link after a hit advantage and 1d6 more. Every roll is shown.
+  - **Checks:** routes z1 11/11, z2 and z3 16/16 each; every beat test and its lost try; den, drains, tac, tacsp; new: tree (three level up to 5, choose, a chain played on Greymaw); play_tactics 300 tree 299/300 (1,046 chains called, 94 ringed links, 151 broken), 299/300, troll 29, crawler 300, ram 300; play_fight 296/300; check_lore 0; check_hours agrees.
+  - **New, waiting on the owner:** every talent and chain, the names given to the SRD's features, and the three's choices at levels 1 to 3.

@@ -15,7 +15,7 @@ export class Tactics {
   constructor(data, rng) {
     this.rng = rng || Math.random; this.field = data.field; this.extra = data.extra || {}; this.events = []; this.round = 0; this.over = null; this.turnIx = -1;
     this.units = data.units.map((u) => ({ reactionUsed: false, prone: false, dodging: false, conditions: [], uses: {}, ...u, max: u.max || u.hp }));
-    for (const u of this.units) { const r = this.d(20), m = mod(u.dexScore || u.dex); u.init = r + m + (u.initPlus || 0); u.initRoll = r; this.emit({ t: 'roll', kind: 'initiative', from: u.id, text: `${u.name}: initiative d20 ${r} ${m >= 0 ? '+' : '−'} ${Math.abs(m)} (Dexterity) = ${u.init}` }); }
+    for (const u of this.units) { const r1 = this.d(20), r = u.initAdv ? Math.max(r1, this.d(20)) : r1, m = mod(u.dexScore || u.dex); u.init = r + m + (u.initPlus || 0); u.initRoll = r; this.emit({ t: 'roll', kind: 'initiative', from: u.id, text: `${u.name}: initiative d20 ${r} ${m >= 0 ? '+' : '−'} ${Math.abs(m)} (Dexterity) = ${u.init}` }); }
     this.order = this.units.slice().sort((a, b) => b.init - a.init || (b.dexScore || b.dex) - (a.dexScore || a.dex)).map((u) => u.id);
     this.next();
   }
@@ -35,9 +35,12 @@ export class Tactics {
       const u = this.current(); if (u.down || u.stable) continue;
       if (u.dying) { this.deathSave(u); if (this.over) return null; continue; }      // the open rules' death saving throw, on the dying one's own turn
       u.moveLeft = u.speed; u.actionUsed = false; u.bonusUsed = false; u.reactionUsed = false; u.dodging = false; u.disengaged = false; u.dashed = false; u.attacksLeft = 0; u.readied = u.readied && u.readied.keep ? u.readied : null; u.helped = u.helped || null; u.reckless = false; u.footing = false;
-      if (u.rage && u.rage.on) { u.rage.rounds = (u.rage.rounds || 0) + 1; if (!u.rage.hit && u.rage.rounds > 1) { u.rage.on = false; this.emit({ t: 'say', id: u.id, text: `${u.name} lets the anger go: she struck nothing and was struck by nothing.` }); } u.rage && (u.rage.hit = false); }
+      if (u.rage && u.rage.on) { u.rage.rounds = (u.rage.rounds || 0) + 1; if (!u.rage.hit && u.rage.rounds > 1 && !u.persistent) { u.rage.on = false; this.emit({ t: 'say', id: u.id, text: `${u.name} lets the anger go: she struck nothing and was struck by nothing.` }); if (u.frenzied) { u.frenzied = false; u.exhaustion = (u.exhaustion || 0) + 1; this.emit({ t: 'say', id: u.id, text: `The frenzy leaves ${u.name} spent: a level of exhaustion (${u.exhaustion}).` }); } } u.rage && (u.rage.hit = false); }
       if (u.surgeLeft) u.surgeLeft = 0;
-      for (const v of this.units) if (v.crabBy === u.id) { v.crab = false; v.crabBy = null; }      // the Crab holds until the one who called it acts again
+      for (const v of this.units) if (v.crabBy === u.id) { v.crab = false; v.crabBy = null; }
+      u.turnAt = [u.x, u.z]; if (u.pinned) { u.pinned = false; u.moveLeft = 0; this.emit({ t: 'say', id: u.id, text: `${u.name} hangs on the stake and cannot move this turn.` }); }
+      if (u.grappledBy) { const g = this.unit(u.grappledBy); if (!g || g.down || g.dying || this.dist(g, u) > 1.65) u.grappledBy = null; else u.moveLeft = 0; }
+      if (u.survivor && u.hp > 0 && u.hp <= u.max / 2) { const g = 5 + mod(u.conScore); u.hp = Math.min(u.max, u.hp + g); this.emit({ t: 'roll', kind: 'heal', from: u.id, text: `${u.name} is hard to finish (Survivor): ${g} hit points back.` }); }      // the Crab holds until the one who called it acts again
       if (u.shieldLow > 0 && --u.shieldLow === 0) { u.ac += u.shieldVal || 0; this.emit({ t: 'say', id: u.id, text: `${u.name} gets the shield up again.` }); }
       this.emit({ t: 'turn', id: u.id, side: u.side, round: this.round + 1 });
       if (u.prone && !u.down) { u.prone = false; u.moveLeft = Math.max(0, u.moveLeft - u.speed / 2); this.emit({ t: 'say', id: u.id, text: `${u.name} gets up: half the turn's movement.` }); }
@@ -48,9 +51,9 @@ export class Tactics {
   // the open rules: at 0 hit points one of the party falls unconscious and is dying; each turn a death saving throw,
   // 10 or more a success, three successes and they are stable, three failures and they die; a 1 counts two failures,
   // a 20 brings them back with 1 hit point
-  deathSave(u) { const r = this.d(20); let text;
+  deathSave(u) { let r = this.d(20), text, re = ''; if (r < 10 && (u.indomitable || 0) > (u.indUsed || 0)) { u.indUsed = (u.indUsed || 0) + 1; const r2 = this.d(20); re = ` (not to be put down: ${r}, rolled again)`; r = r2; }
     if (r === 20) { u.dying = false; u.hp = 1; u.prone = true; u.deathS = u.deathF = 0; text = `${u.name}: death saving throw, d20 20: back, with 1 hit point.`; }
-    else { if (r >= 10) u.deathS++; else u.deathF += r === 1 ? 2 : 1; text = `${u.name}: death saving throw, d20 ${r}: ${r >= 10 ? 'a success' : r === 1 ? 'two failures' : 'a failure'} (${u.deathS} of 3 successes, ${Math.min(3, u.deathF)} of 3 failures).`;
+    else { if (r >= 10) u.deathS++; else u.deathF += r === 1 ? 2 : 1; text = `${u.name}: death saving throw${re}, d20 ${r}: ${r >= 10 ? 'a success' : r === 1 ? 'two failures' : 'a failure'} (${u.deathS} of 3 successes, ${Math.min(3, u.deathF)} of 3 failures).`;
       if (u.deathF >= 3) { u.dying = false; u.dead = true; u.down = true; text += ` ${u.name} is dead.`; } else if (u.deathS >= 3) { u.dying = false; u.stable = true; text += ` ${u.name} is stable.`; } }
     this.emit({ t: 'roll', kind: 'death', from: u.id, text }); this.check(); }
   // a move in a straight line, a half metre at a time: it stops where the ground stops it, and it draws an
@@ -69,7 +72,7 @@ export class Tactics {
         f.reactionUsed = true; this.emit({ t: 'say', id: f.id, text: `${u.name} leaves ${f.name}'s reach: an opportunity attack (its reaction).` });
         this.attack(f, u, this.mainAttack(f), { reaction: true, fromAt: [ox, oz] }); if (u.down || this.over) return true; }
       // a foe Readied to strike what comes into its reach (Edda's Set)
-      for (const f of this.foes(u)) if (f.readied && !f.reactionUsed && this.dist(f, u) <= this.reachOf(f) + 0.05) { f.reactionUsed = true; const rd = f.readied; f.readied = null; this.emit({ t: 'say', id: f.id, text: `${u.name} comes onto ${f.name}'s ${rd.name}: the readied blow (her reaction).` }); this.attack(f, u, rd.attack, { reaction: true }); if (u.down || this.over) return true; }
+      for (const f of this.foes(u)) if (f.readied && !f.reactionUsed && this.dist(f, u) <= this.reachOf(f) + 0.05) { f.reactionUsed = true; const rd = f.readied; f.readied = null; this.emit({ t: 'say', id: f.id, text: `${u.name} comes onto ${f.name}'s ${rd.name}: the readied blow (her reaction).` }); const hitS = this.attack(f, u, rd.attack, { reaction: true }); if (hitS && f.drivenHome && !u.down) { u.pinned = true; u.moveLeft = 0; this.emit({ t: 'say', id: f.id, text: `Driven home: ${u.name} hangs on the stake.` }); return true; } if (u.down || this.over) return true; }
     }
     this.emit({ t: 'move', id, x: u.x, z: u.z, left: u.moveLeft }); return went > 0;
   }
@@ -96,6 +99,7 @@ export class Tactics {
     if (a.limeEyes && !o.reaction) dis.push(`lime in ${a.name}'s eyes too`);
     if (t.blinded) adv.push(`${t.name} is blinded`); if (a.blinded) dis.push(`${a.name} is blinded`);
     if (t.blind && !ranged && this.onBlindSide(a, t)) adv.push(`on ${t.name}'s blind side`);
+    if (a.grappler && t.grappledBy === a.id) adv.push(`${a.name} has ${t.name} in the close hold`);
     if (this.extra.between && !ranged && t.side === 'party' && !t.crab && this.caughtBetween(a, t)) adv.push(`${t.name} is caught between front and back`);
     if (a.frightOf) dis.push(`${a.name} is frightened (the hush)`);
     // Rafe's Guard (the Protection style, his drill of the shield): a foe striking someone within 1.5 m of him has disadvantage
@@ -108,11 +112,11 @@ export class Tactics {
     const d = this.dist(a, t), ranged = atk.kind !== 'melee';
     if (!ranged && d > (atk.reach || REACH) + 0.05) return false; if (ranged && atk.range && d > atk.range[1]) return false;
     const sw = this.sway(a, t, atk, o), r1 = this.d(20), r2 = sw.mode === 'plain' ? null : this.d(20), r = sw.mode === 'adv' ? Math.max(r1, r2) : sw.mode === 'dis' ? Math.min(r1, r2) : r1;
-    const cover = ranged ? this.coverOf(a, t) : 0, ac = t.ac + cover; let bonus = atk.atk, steadyRoll = 0; if (a.steady && !o.reaction) { steadyRoll = this.d(4); a.steady = false; } const total = r + bonus + steadyRoll;
+    const cover = ranged ? this.coverOf(a, t) : 0, held = t.holdAc && t.turnAt && Math.hypot(t.x - t.turnAt[0], t.z - t.turnAt[1]) < 0.3 ? t.holdAc : 0, ac = t.ac + cover + held; let bonus = atk.atk, steadyRoll = 0; if (a.steady && !o.reaction) { steadyRoll = this.d(4); a.steady = false; } const total = r + bonus + steadyRoll;
     const critOn = a.critOn || 20, crit = r >= critOn, hit = r !== 1 && (crit || total >= ac);
     if (t.helpedBy && t.helpedBy.side === a.side) t.helpedBy = null; if (a.limeEyes && !o.reaction) a.limeEyes = false; if (a.side === 'enemy') { const L = this.dist(a, t) || 1; a.fx = (t.x - a.x) / L; a.fz = (t.z - a.z) / L; }
     let dmg = 0, dice = [], plus = 0;
-    if (hit) { const n = atk.dmg[0] * (crit ? 2 : 1); for (let i = 0; i < n; i++) dice.push(this.d(atk.dmg[1])); if (o.extraDice) for (let i = 0; i < o.extraDice[0] * (crit ? 2 : 1); i++) dice.push(this.d(o.extraDice[1])); plus = atk.dmg[2] || 0;
+    if (hit) { const n = atk.dmg[0] * (crit ? 2 : 1) + (crit && !ranged && a.brutal ? a.brutal : 0); for (let i = 0; i < n; i++) { let r0 = this.d(atk.dmg[1]); if (a.gwf && atk.twoHanded && !ranged && r0 <= 2) r0 = this.d(atk.dmg[1]); dice.push(r0); } if (o.extraDice) for (let i = 0; i < o.extraDice[0] * (crit ? 2 : 1); i++) dice.push(this.d(o.extraDice[1])); plus = atk.dmg[2] || 0;
       if (a.rage && a.rage.on && !ranged && atk.str !== false) { plus += 2; a.rage.hit = true; }
       dmg = Math.max(0, dice.reduce((s, x) => s + x, 0) + plus);
       if (t.rage && t.rage.on && /slash|pierc|bludg/.test(atk.type || 'bludgeoning')) { dmg = Math.floor(dmg / 2); t.rage.hit = true; }
@@ -120,17 +124,19 @@ export class Tactics {
     const why = [...sw.adv.map((x) => '+ ' + x), ...sw.dis.map((x) => '− ' + x)];
     this.emit({ t: 'attack', from: a.id, to: t.id, name: atk.name, ranged, roll: r, rolls: r2 == null ? [r1] : [r1, r2], mode: sw.mode, why, bonus, total, ac: t.ac, cover, hit, crit, dice, plus, dmg, dmgText: fmtDice(atk.dmg), reaction: !!o.reaction,
       text: `${a.name}, ${atk.name}, at ${t.name}: d20 ${r2 == null ? r : `${r1} and ${r2}, ${sw.mode === 'adv' ? 'the better' : 'the worse'} ${r}`} + ${bonus}${steadyRoll ? ` + d4 ${steadyRoll} (the steady hand)` : ''} = ${total} against AC ${t.ac}${cover ? ` + ${cover} cover` : ''} (${ac}): ${crit ? 'a critical hit' : hit ? 'a hit' : 'a miss'}${hit ? `, ${dice.join(' + ')}${plus ? ` + ${plus}` : ''} = ${dmg} damage` : ''}.${why.length ? ' ' + why.join('; ') + '.' : ''}` });
-    if (hit) this.afterHit(t, dmg);
+    if (hit) { t.struck = true; this.afterHit(t, dmg, a, atk); }
     this.check(); return hit;
   }
-  afterHit(t, dmg) {
+  afterHit(t, dmg, a, atk) {
+    if (t.hp === 0 && t.side === 'party' && t.relentless && t.rage && t.rage.on && !t.dying) { const dc = 10 + 5 * (t.relentUsed || 0), r = this.d(20), m = mod(t.conScore), ok = r + m >= dc; t.relentUsed = (t.relentUsed || 0) + 1; if (ok) t.hp = 1; this.emit({ t: 'roll', kind: 'save', from: t.id, text: `${t.name}: not done yet (Relentless Rage), Constitution save d20 ${r} ${m >= 0 ? '+' : '−'} ${Math.abs(m)} = ${r + m} against ${dc}: ${ok ? 'she stands, at 1' : 'she goes down'}.` }); }
+    if (a && t.retaliate && t.hp > 0 && !t.reactionUsed && atk && atk.kind === 'melee' && this.dist(a, t) <= REACH + 0.05 && !a.down) { t.reactionUsed = true; this.emit({ t: 'say', id: t.id, text: `${t.name} pays it back (Retaliation, her reaction).` }); this.attack(t, a, this.mainAttack(t), { reaction: true }); }
     if (t.withdraw && !t.down && t.hp > 0) { const w = t.withdraw; t.lostSince = (t.lostSince || 0) + dmg;      // the gravenback's own rules (the lore)
       if (t.hp <= w.escape_at) { this.flee(t, 'It drops everything and goes for its way out, fast, and is gone.'); return; }
       if (t.hp <= w.controlled_at) { this.flee(t, 'It lets go, turns its body toward its way out and backs off, watching, until it is gone.'); return; }
       if (t.lostSince >= w.gives_ground_after && !t.givingGround) { t.givingGround = true; this.emit({ t: 'say', id: t.id, text: 'It gives ground, keeping the company in front of it.' }); } }
     if (t.rageAt && !t.raged && t.hp > 0 && t.hp <= t.max / 2) { t.raged = true; t.attacks = t.attacks.map((a) => ({ ...a, atk: a.atk + 2 })); t.dexScore = (t.dexScore || 10) + 4; this.emit({ t: 'say', id: t.id, text: 'Wounded, it grows faster and angrier, not weaker.' }); }
     if (t.leaves && t.noKill && t.hp === 1) { this.flee(t, t.leaves); return; }
-    if (t.hp === 0 && !t.down && !t.dying) { if (t.side === 'party' && !t.dead) { t.dying = true; t.prone = true; t.deathS = 0; t.deathF = 0; t.readied = null; t.guard = false; if (t.rage) t.rage.on = false; this.emit({ t: 'down', id: t.id, dying: true, text: `${t.name} falls, unconscious and dying.` }); } else { t.down = true; this.emit({ t: 'down', id: t.id, text: `${t.name} is down.` }); } }
+    if (t.hp === 0 && !t.down && !t.dying) { if (t.side === 'party' && !t.dead) { t.dying = true; t.prone = true; t.deathS = 0; t.deathF = 0; t.readied = null; t.guard = false; if (t.rage) t.rage.on = false; this.emit({ t: 'down', id: t.id, dying: true, text: `${t.name} falls, unconscious and dying.` }); } else { t.down = true; this.emit({ t: 'down', id: t.id, text: `${t.name} is down.` }); for (const v of this.units) if (v.side !== t.side && v.lastWord && !v.lastWordUsed && !v.down && !v.dying && this.dist(v, t) <= REACH + 0.05) { v.lastWordUsed = true; const g = v.level || 1; v.hp = Math.min(v.max, v.hp + g); this.emit({ t: 'roll', kind: 'heal', from: v.id, text: `${v.name} has the last word: ${g} hit points back.` }); } } }
     if (t.breaksAt && t.side === 'enemy' && !t.down && t.hp <= t.max / 2 && this.packBreaks) this.breakPack(t);
     if (t.side === 'enemy' && t.down && this.packBreaks) this.breakPack(t);
   }
@@ -145,6 +151,8 @@ export class Tactics {
     return best ? best.w : null; }
   // between (W16, new): one of the party with a foe in reach in front and another behind (more than 120 degrees apart) is struck with advantage, unless back to back (the Crab)
   caughtBetween(a, t) { const ax = a.x - t.x, az = a.z - t.z, La = Math.hypot(ax, az) || 1; return this.foes(t).some((f) => f !== a && this.dist(f, t) <= this.reachOf(f) + 0.05 && ((f.x - t.x) * ax + (f.z - t.z) * az) / ((this.dist(f, t) || 1) * La) < -0.5); }
+  // who can take up a chain on t that u started: each of the company with a chain skill and a reaction left, in the order of the turns
+  links(u, t) { return this.order.map((id) => this.unit(id)).filter((v) => v && v !== u && v.side === u.side && !v.down && !v.dying && !v.reactionUsed && (v.chain || []).length && (((v.chain.includes('close')) && this.dist(v, u) <= 1.65 && this.canHit(v, t, this.mainAttack(v))) || (v.chain.includes('range') && this.canHit(v, t, STONE(v))))); }
   // which way a creature faces: the way it last moved or struck, else toward the nearest of the other side
   facing(t) { if (t.fx != null) return [t.fx, t.fz]; const n = this.nearest(t); if (!n) return [1, 0]; const L = this.dist(t, n) || 1; return [(n.x - t.x) / L, (n.z - t.z) / L]; }
   // a blind side (the slabfleece's old ram, one horn grown over its right eye; which eye is new): the side to its right or left as it faces (x east, z south)
@@ -166,13 +174,27 @@ export class Tactics {
       this.emit({ t: 'roll', kind: 'medicine', from: id, to: t.id, text: `${u.name} stabilises ${t.name}: Wisdom (Medicine) d20 ${r} ${m >= 0 ? '+' : '−'} ${Math.abs(m)} = ${r + m} against 10: ${ok ? `${t.name} is stable` : 'not yet'}.` }); return true; }
     if (kind === 'guard') { u.actionUsed = true; u.guard = true; this.emit({ t: 'say', id, text: `${u.name} sets the shield (Guard): one blow at someone beside him is made at disadvantage, his reaction.` }); return true; }
     if (kind === 'shove') { const atk = this.mainAttack(u); if (!t || this.dist(u, t) > (atk.reach || REACH) + 0.05) return false; u.actionUsed = true;
-      const a = this.d(20), b = this.d(20), ma = u.athletics || 0, mb = Math.max(t.athletics || mod(t.strScore), t.acrobatics || mod(t.dexScore || t.dex)), ok = a + ma >= b + mb;
+      const a = u.hookAdv && t.shieldVal && t.struck ? Math.max(this.d(20), this.d(20)) : this.d(20), b = this.d(20), ma = u.athletics || 0, mb = Math.max(t.athletics || mod(t.strScore), t.acrobatics || mod(t.dexScore || t.dex)), ok = a + ma >= b + mb;
       if (ok && t.footing) this.emit({ t: 'say', id: t.id, text: `${t.name}'s footing holds: the ground keeps her.` }); if (ok && !t.footing) t.prone = true;
       this.emit({ t: 'roll', kind: 'shove', from: id, to: t.id, text: `${u.name} Hooks (a Shove): Athletics d20 ${a} + ${ma} = ${a + ma} against ${t.name}'s d20 ${b} + ${mb} = ${b + mb}: ${ok ? `${t.name} goes down, prone` : 'it keeps its feet'}.` }); this.check(); return true; }
     if (kind === 'set') { if (this.extra.pipe) return false; u.actionUsed = true; u.readied = { name: 'stake', attack: u.attacks.find((a) => a.id === 'stake') || this.mainAttack(u) }; this.emit({ t: 'say', id, text: `${u.name} sets the stake (a Readied attack): the first thing to come into her reach runs onto it.` }); return true; }
     if (kind === 'second-wind') { if (u.bonusUsed || !u.secondWind || u.uses.secondWind) return false; u.bonusUsed = true; u.uses.secondWind = 1; const r = this.d(10), g = r + u.level; u.hp = Math.min(u.max, u.hp + g); this.emit({ t: 'roll', kind: 'heal', from: id, text: `${u.name} gets his breath (Second Wind, a bonus action): d10 ${r} + ${u.level} = ${g} hit points back.` }); return true; }
     if (kind === 'rage') { if (u.bonusUsed || !u.rage || u.rage.on || (u.rage.left || 0) <= 0) return false; u.bonusUsed = true; u.rage.on = true; u.rage.left--; u.rage.rounds = 0; u.rage.hit = true; this.emit({ t: 'say', id, text: `${u.name} puts her back into it (Rage, a bonus action): +2 to her blows, and cuts, stabs and blows do her half harm.` }); return true; }
     if (kind === 'surge') { if (!u.surge || u.uses.surge || !u.actionUsed) return false; u.uses.surge = 1; u.actionUsed = false; u.attacksLeft = 0; this.emit({ t: 'say', id, text: `${u.name}: the second effort (Action Surge). One more action this turn.` }); return true; }
+    // the tree's acts (K, O46; data/rules/tree.json). Grapple (the SRD's, for the feat Grappler): Athletics against its Athletics or
+    // Acrobatics; held, it cannot move while he stays within 1.5 m. Frenzy (the Berserker's): one more blow as a bonus action while raging.
+    if (kind === 'grapple') { if (!u.grappler || !t || this.dist(u, t) > REACH + 0.05) return false; u.actionUsed = true; const a = this.d(20), b = this.d(20), ma = u.athletics || 0, mb = Math.max(t.athletics || mod(t.strScore), t.acrobatics || mod(t.dexScore || t.dex)), ok = a + ma >= b + mb; if (ok) { t.grappledBy = u.id; t.moveLeft = 0; }
+      this.emit({ t: 'roll', kind: 'grapple', from: id, to: t.id, text: `${u.name} takes hold (a Grapple): Athletics d20 ${a} + ${ma} = ${a + ma} against ${t.name}'s d20 ${b} + ${mb} = ${b + mb}: ${ok ? `${t.name} is held` : 'it twists free'}.` }); return true; }
+    if (kind === 'frenzy') { if (!u.frenzy || !u.rage || !u.rage.on || u.bonusUsed || !t || !this.canHit(u, t, this.mainAttack(u))) return false; u.bonusUsed = true; u.frenzied = true; this.emit({ t: 'say', id, text: `${u.name} is past caring (Frenzy, a bonus action).` }); this.attack(u, t, this.mainAttack(u)); return true; }
+    // a chain (O46, new; tree.json chains): the one who calls the mark strikes; while the chain holds, each of the company with a chain
+    // skill and a reaction strikes the same foe in turn, close in behind (within 1.6 m of the caller, the foe in reach) or from afar with a
+    // stone. A link that misses breaks it. Each blow on the last: a link after a hit strikes with advantage, and its own hit does 1d6 more.
+    if (kind === 'chain') { if (!(u.chain || []).includes('start') || !t) return false; const first = this.canHit(u, t, this.mainAttack(u)) ? this.mainAttack(u) : (this.canHit(u, t, STONE(u)) ? STONE(u) : null); if (!first) return false;
+      u.actionUsed = true; u.attacksLeft = 0; this.chains = (this.chains || 0) + 1; this.emit({ t: 'joint', name: 'The chain', id, to: t.id, text: `${u.name} calls the mark: ${t.name}.` });
+      let held = this.attack(u, t, first), links = 0;
+      for (const v of this.links(u, t)) { if (!held || t.down || this.over) break; const atk = this.canHit(v, t, this.mainAttack(v)) && (v.chain || []).includes('close') && this.dist(v, u) <= 1.65 ? this.mainAttack(v) : STONE(v); v.reactionUsed = true; links++;
+        const ring = (v.chain || []).includes('ring'); held = this.attack(v, t, atk, { extraAdv: ring ? 'each blow on the last' : null, extraDice: ring ? [1, 6, 0] : null }); if (!held && !t.down) this.emit({ t: 'say', id: v.id, text: `${v.name} misses: the chain breaks.` }); }
+      this.emit({ t: 'say', id, text: links ? `The chain: ${links + 1} blows on ${t.name}.` : `Nobody to take up the chain.` }); this.check(); return true; }
     // the joint acts (joint-acts.json), as acts of two or three standing where the lore puts them. The one who calls it spends the
     // action; the others strike with their reactions (new). Floor and Roof: Rafe flat with the point, Edda over his back with the
     // cudgel (the open rules' club, 1d4), both with advantage. The Crab: Rafe and Merrick back to back, each strikes what is on his own
@@ -268,5 +290,5 @@ export class Tactics {
   nearest(u) { return this.foes(u).sort((a, b) => this.dist(u, a) - this.dist(u, b))[0]; }
 }
 // a stone thrown: the open rules' improvised weapon, 1d4, range 20/60 feet; no proficiency
-export const STONE = (u) => ({ id: 'stone', name: 'A thrown stone', kind: 'thrown', atk: mod(u.strScore), dmg: [1, 4, mod(u.strScore)], range: [20 * M_PER_FT, 60 * M_PER_FT], type: 'bludgeoning' });
+export const STONE = (u) => { const b = u.stone || { atk: 0, dmg: 0 }; return { id: 'stone', name: 'A thrown stone', kind: 'thrown', atk: mod(u.strScore) + b.atk, dmg: [1, 4, mod(u.strScore) + b.dmg], range: b.range || [20 * M_PER_FT, 60 * M_PER_FT], type: 'bludgeoning' }; };      // the tree's A stone in the hand (new) betters it
 export const abilityMod = mod;
