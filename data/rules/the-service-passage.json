@@ -1,0 +1,28 @@
+{
+ "beat": "W11",
+ "title": "The Last Gardens",
+ "place": "halwen-house-12 (the service passage, under the service yard) and last-gardens-1 (the waiting gates)",
+ "from": [
+  "data/books/z2.json road W11 and its choice 'In the dark of the service passage'",
+  "claude/held-the-gate-rpg-sheet.md (11; the lead's choices: 'The game should let the player make the same mistake.')",
+  "claude/novel-plan.md (the lore review: the boy wears an old Halwen livery coat that was never his; he is not one of the Remnant)",
+  "lore/CANON.md O43, O47",
+  "lore/the-last-gardens.md (Bren Tal, the gate attendant)"
+ ],
+ "rule": {
+  "party": ["rafe"],
+  "start": "the service yard, at the grate; down by the stair (Q)",
+  "dark": "past the stair's foot the light falls to an eighth; the grate's grey comes back as Rafe's eyes take it",
+  "meets_at_m": 8.5,
+  "boy_comes_from": "the east end of the passage, toward the cistern vault, 7.5 m off, barefoot",
+  "choice": ["Thrust at the shape", "Wait for the light"],
+  "either_way": "the boy is stabbed and dies (O47)",
+  "wait": "he comes to Rafe's feet and pulls at the laces; a knife comes up between them; Rafe's hand finds the wrist and the point is in before he has decided anything; the knife was for the laces",
+  "gate": "Bren Tal looks at Rafe's boots first; 'Not one of ours.'; nobody at the gate knows him; the gate opens for the Watch; clean linen is brought"
+ },
+ "saved": {
+  "finds": ["clean linen", "the Gardens' gate"],
+  "weight": { "beat": "W11", "who": "rafe", "what": "a child nobody will name", "side": "thrust or wait, as played" }
+ },
+ "new": "Everything under rule is new: where Rafe starts and that he goes alone into the yard; the dark and its numbers; where the boy comes from and how near; the wait side's play; every line said in the passage and at the gate that is not the book's own; the boy's look (a faded madder coat, cut for a grown man and hanging below the knee, tarnished buttons with one gone, bare feet, smaller than the grown); Bren Tal's words; who brings the linen."
+}

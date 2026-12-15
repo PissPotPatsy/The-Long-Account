@@ -268,7 +268,7 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
    - Brackenreach, begun on branch `v-r6`.
    - Low Harrow.
    - Road travel that keeps walking.
-   - W11, ruled (O47): the boy dies, stabbed, as in the novel, whichever way the player meets it. This is done first, at the head of the next sitting.
+   - W11, ruled (O47): the boy dies, stabbed, as in the novel, whichever way the player meets it. **Done (sitting 93).**
 8. **S, one way into the game.**
    - A title page that starts the winter from W0 and plays through every built zone in story order, with saving and
      continuing.
@@ -511,3 +511,13 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
   **Not done:** hit dice coming back with rest; exhaustion's effects; workings used outside a fight.
 
   **Checks:** routes z1 11/11, z2 and z3 16/16 each; every beat test with its lost try; tac; lan, bank, index; play_fight 296/300; play_tactics 299/300 (300 troll: 29), none stuck; check_lore 0; check_hours agrees.
+
+- **Sitting 93 (2026-12-14, Detroit evening): W11 "The Last Gardens", staged as ruled (O43, O47).** `data/rules/the-service-passage.json` and `.md`.
+  - Rafe alone goes down the stair under the grate in Halwen's service yard. Past the stair's foot the dark is nearly whole.
+  - 8.5 m along the passage, bare feet come fast, and a low shape stops an arm's length off. The book's choice: *Thrust at the shape* or *Wait for the light*.
+  - Thrust: the point goes in to the guard. Wait: the shape pulls at his laces, a knife comes up between them, and the point is in before he has decided anything; the knife was for the laces. Either way the boy dies (O47).
+  - The grate's grey comes back and the camera comes close: a boy, an old Halwen livery coat cut for a grown man that was never his, bare feet, a table knife. He wanted the boots. Then the card (the book's cost and finds) and the Gardens' gate: Bren Tal looks at Rafe's boots first, "Not one of ours", the gate opens for the Watch, clean linen.
+  - Saved: the finds, and the beat's weight (who, what, which side) for the writing pass. The boy is drawn (new): a faded madder livery coat hanging below the knee, a button gone, bare feet, smaller than the grown.
+  - The later beats' tests now count W11 among the done.
+  - **New, waiting on the owner:** everything under rule in the page, among it every line not the book's own and Bren Tal's words.
+  - **Checks:** routes z1 11/11, z2 and z3 16/16 each; W11 both sides to the gate; every beat test with its lost try; tac; lan, bank, index; play_fight 296/300; play_tactics 299/300 (300 troll: 29), none stuck; check_lore 0; check_hours agrees.
