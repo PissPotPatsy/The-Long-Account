@@ -2,7 +2,7 @@
 
 Written by `node tools/check_lore.js --write`. Each line below, from an area sheet, uses a word that the atlas text and plan of its own place do not use. This is a list of lines to read, not a list of faults. **word not in the lore** means the word is in no lore file at all: the line is new detail. **worded differently** means the lore has the word somewhere else (a person's entry, a band, the bestiary, another place), or the sheet says the same thing in other words; some of these lines are new detail too. **rules** is an SRD check. Light, sound and smell are new on every sheet and are not listed. Everything on an area sheet is new work until it is ruled on.
 
-653 of 5466 lines: 11 with a word not in the lore, 629 worded differently, 13 rules.
+653 of 5466 lines: 11 with a word not in the lore, 632 worded differently, 10 rules.
 
 ## z1
 
@@ -210,7 +210,7 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `watchhouse-11` The Causeway Delph · hunts · **worded differently**: the blind quarry-troll, always, it hunts by sound: keep still
 - `watchhouse-12` The Roofed Gallery · use · **worded differently**: the posts: the only dry standing in the yard in sleet
 - `watchhouse-12` The Roofed Gallery · find · **worded differently**: scratches low on the posts: crouch
-- `watchhouse-13` The East Choke Point · use · **rules** (athletics): the rubble: can be climbed (Athletics 15), loudly
+- `watchhouse-13` The East Choke Point · use · **worded differently**: the rubble: can be climbed (Athletics 15), loudly
 - `watchhouse-13` The East Choke Point · find · **worded differently**: the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron: it is in plain sight, and it is bait
 - `watchhouse-13` The East Choke Point · hunts · **worded differently**: the ork pack and its old grey-jawed leader, always, they hold the gap in silence
 - `moss-hythe-2` The cut banks · use · **worded differently**: bog-oak: black trunks, hard as iron, a day's work to free one
@@ -226,7 +226,7 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `corpseway-6` Saint Ebbe's nave · use · **worded differently**: chapel pitch and tallow torches may be taken, and are meant to be replaced
 - `corpseway-8` Saint Leof's chapel · use · **worded differently**: the doors, nailed shut from the outside: opening them is a choice (tools, noise)
 - `corpseway-9` Crake Ford · find · **worded differently**: the wear of hands on the ford-stone: look
-- `causeway-1` The East Choke Point · use · **rules** (athletics): the rubble: can be climbed (Athletics 15), loudly
+- `causeway-1` The East Choke Point · use · **worded differently**: the rubble: can be climbed (Athletics 15), loudly
 - `causeway-1` The East Choke Point · find · **worded differently**: the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron: it is in plain sight, and it is bait
 - `causeway-1` The East Choke Point · find · **worded differently**: a second way round: see Edda's way
 - `causeway-1` The East Choke Point · hunts · **worded differently**: the ork pack and its old grey-jawed leader, always, they hold the gap in silence
@@ -239,7 +239,7 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `low-harrow-1` The embankment · find · **worded differently**: where the roof road begins: a plank laid to the first ridge
 - `low-harrow-2` The roof road · use · **rules** (dexterity): the planks, ridge to ridge and sill to sill: one at a time (Dexterity 10, 15 in rain)
 - `low-harrow-2` The roof road · find · **worded differently**: whose the eel lines are: the knots
-- `low-harrow-3` The stone mouth · use · **rules** (athletics): the rope through the stone mouth and across open water: a crossing, hand over hand (Athletics 12)
+- `low-harrow-3` The stone mouth · use · **rules**: the rope through the stone mouth and across open water: a crossing, hand over hand (Athletics 12)
 - `low-harrow-4` The market cross · find · **worded differently**: that it was bailed today: look
 - `low-harrow-5` The drowned lanes · use · **word not in the lore** (chest-deep): the drowned lanes: wading, chest-deep
 - `low-harrow-5` The drowned lanes · find · **worded differently**: what the handcart carried: wade to it
@@ -264,7 +264,7 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `brackenreach-4` The Lower Market · use · **rules** (dexterity): the roofless stores: salvage, on floors that give way (Dexterity 13)
 - `brackenreach-4` The Lower Market · find · **worded differently**: which floors hold: test each
 - `brackenreach-6` The wheelwright's yard · find · **worded differently**: a safe order to draw the timber: prop first
-- `brackenreach-7` The bridge · use · **rules** (athletics): the one rope joining the piers: a crossing, pier to pier (Athletics 13)
+- `brackenreach-7` The bridge · use · **rules**: the one rope joining the piers: a crossing, pier to pier (Athletics 13)
 - `brackenreach-7` The bridge · find · **worded differently**: the rope's wear: look at the knots
 - `burning-bank-1` The cutters' banks · hunts · **worded differently**: rustlings in the tools, always
 - `burning-bank-3` The Warm Rows · find · **worded differently**: peat-bricks and bog-oak carvings: offered in trade
@@ -318,7 +318,7 @@ Written by `node tools/check_lore.js --write`. Each line below, from an area she
 - `z3-19` The first pair of benches · use · **worded differently**: the two flat stones: a load can be set down here, and it is the custom to
 - `z3-19` The first pair of benches · find · **worded differently**: wear in the stones from the biers: look
 - `z3-20` The second pair, a warning cut in it · find · **worded differently**: the warning, a hand and a line under it: look: its meaning is not written
-- `z3-22` The Fen Gate (the East Choke Point) and the plunde · use · **rules** (athletics): the rubble: can be climbed (Athletics 15), loudly
+- `z3-22` The Fen Gate (the East Choke Point) and the plunde · use · **worded differently**: the rubble: can be climbed (Athletics 15), loudly
 - `z3-22` The Fen Gate (the East Choke Point) and the plunde · find · **worded differently**: the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron: it is in plain sight, and it is bait
 - `z3-22` The Fen Gate (the East Choke Point) and the plunde · hunts · **worded differently**: the ork pack and its old grey-jawed leader, always, they hold the gap in silence
 - `z3-23` Edda's way round the ork wall · use · **worded differently**: the line of stake-heads: a way round the ork wall, at low water, single file
