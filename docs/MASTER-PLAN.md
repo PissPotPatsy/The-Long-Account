@@ -215,6 +215,52 @@ is the measure of how full and how finely made the world is; O22 stands, so noth
 - **P. The deep polish run.** Every zone walked end to end, every place looked at, every seam, error and slow frame fixed, and the
   game measured on a laptop's budget throughout.
 
+## The road map to play (O44, O45: the owner, 2026-12-14, 19:32 and 19:59)
+
+The owner: "set up a road map and proceed until its complete then pull up the game so that I can play it". Worked in this
+order, one or more sittings each. Each step is done when its checks pass, it is merged and published, and its line is
+written under "Sittings". The look pass (V) and the polish (P) below stay as written and follow step 9.
+
+1. **T1, fights as the open rules' turns. Done (sitting 91).**
+2. **T2, the workings.** Every one of the three learns workings by levelling as well as from people on the road (O45).
+   - A table of which working each walk can learn at which level, written for this world. It keeps the canon limits:
+     small, spoken, costs warmth, no fire thrown, nobody raised.
+   - The eight workings of `data/things/crafts.json`, and any new ones the table needs, played in a fight and out of
+     one, by their own costs in hit dice.
+   - Hit dice and warmth on the sheets.
+   - The three's first workings at their present level.
+3. **T3, the story's fights on the new turns.**
+   - The swarm fights, the Causeway gap, the drains and every beat's fight move over.
+   - The joint acts (Floor and Roof, the Crab, the Hang) become acts of two or three standing where the lore puts them.
+   - The formations become where the three stand when a fight begins.
+   - The beats' own counters (lime, the lamp, oil, salt, Let it come) keep working.
+   - The special fights move over too: the gallery-crawler, the fluecowl, the clapperhang, the slabfleece.
+4. **G1, gear worn and wielded.**
+   - Slots: both hands, armour, shield, head, cloak and belt.
+   - An inventory (I) with weight and carrying capacity.
+   - The sheets and the turns read the gear: Armour Class from armour and shield, attacks from each weapon's SRD
+     properties (reach, finesse, heavy, two-handed, versatile, thrown, range, ammunition), and bows, slings and
+     crossbows for the high ground.
+   - Built from the 1,542-thing catalogue and the 155 named things.
+5. **G2, gear found, earned and bought.**
+   - Searches (F) find what each place's sheet holds.
+   - Hunters and beats leave or reward what the lore gives.
+   - The area books' shops sell at their own prices in each country's money, and buy back.
+   - A purse, and the books' rewards paid out.
+6. **F, floors.** Every building's inside gets a proper floor: flagstones, boards on joists, beaten earth, matting,
+   hearthstones, worn ways, wet cellar stone, and upper floors that read as floors.
+7. **R, the rest of the rulings.**
+   - Brackenreach, begun on branch `v-r6`.
+   - Low Harrow.
+   - Road travel that keeps walking.
+   - W11, once its second side is ruled.
+8. **S, one way into the game.**
+   - A title page that starts the winter from W0 and plays through every built zone in story order, with saving and
+     continuing.
+   - The sheets, the inventory, the book and the map reachable from it.
+9. **Play.** A full pass from W0 to the last built beat, played by script and looked at, the page published, and the
+   game put in front of the owner with how to play it. Then V and P continue.
+
 ## Each sitting
 
 1. Read this page and the last sitting's note at its foot.
