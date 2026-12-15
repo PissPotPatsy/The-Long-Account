@@ -175,3 +175,29 @@ export function reedMat(i = 0) { const W = 256, c = document.createElement('canv
   const gr = g.createRadialGradient(W * (0.3 + r() * 0.4), W * (0.5 + r() * 0.3), 4, W * 0.5, W * 0.6, W * 0.35); gr.addColorStop(0, 'rgba(200,186,150,0.28)'); gr.addColorStop(1, 'rgba(200,186,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, W, W);      // worn where hands push it aside
   g.fillStyle = '#2c241a'; g.fillRect(0, 0, W, 7); g.fillRect(0, W - 7, W, 7); g.fillStyle = '#3d3222'; for (let x = 0; x < W; x += 8) { g.fillRect(x, 1, 5, 2); g.fillRect(x + 3, W - 4, 5, 2); }      // the twined edge
   return c; }
+
+// sitting 113: the Carriers' Pit's board of names (atlas: "a board of names nailed over it"; the sheet: "every body that went
+// in has a line"). Lines added year by year in different hands, the oldest weathered faint. Every name, line and year is new;
+// each name was checked against the lore.
+export const PIT_NAMES = [['ALARD HULME, CARRIER', 'S.9'], ['BETTRIS, HIS WIFE', 'S.9'], ['A MAN FROM THE FEN, NAME NOT GIVEN', 'S.11'], ['COBB, CARRIER', 'S.12'], ['GETHIN RUDGE, KILN HAND', 'S.14'], ['TWO CHILDREN OF THE DROVE ROAD', 'S.16'], ['ISOLT CORDER', 'S.17'], ['HAMO, CARRIER', 'S.19'], ['ELFA TOLLEY', 'S.20'], ['KITT, ELFA\'S BOY', 'S.20'], ['DUNNET FENN, CARRIER', 'S.22'], ['A CARRIER FOUND AT THE MILE, NOT KNOWN', 'S.24'], ['SIBB ASHDOWN', 'S.25'], ['FULKE', 'S.26'], ['ULF GARNET, LIME CARRIER', 'S.27'], ['NELL', 'S.28'], ['ROWAN COBB', 'S.29'], ['A WOMAN IN A GREY COAT, NOT KNOWN', 'S.30']];
+export function pitBoard() { const W = 1024, Hh = 640, c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d'), r = rng(2513);
+  g.fillStyle = '#7a6a52'; g.fillRect(0, 0, W, Hh); for (let i = 0; i < 700; i++) { g.fillStyle = r() < 0.5 ? 'rgba(40,32,22,0.14)' : 'rgba(210,196,160,0.08)'; g.fillRect(r() * W, r() * Hh, 10 + r() * 120, 1); }
+  for (const y of [212, 426]) { g.fillStyle = 'rgba(28,22,16,0.6)'; g.fillRect(0, y, W, 3); }      // three planks
+  const hands = ['serif', 'thin', 'sans', 'italic'], n = PIT_NAMES.length, rows = Math.ceil(n / 2);
+  PIT_NAMES.forEach(([who, yr], i) => { const col = i < rows ? 0 : 1, row = i % rows, x = 36 + col * (W / 2), y = 54 + row * ((Hh - 80) / rows), age = 1 - i / n, h = hands[Math.floor(r() * 4)], s = 26 + Math.floor(r() * 5);
+    g.font = font(h, s); g.textAlign = 'left'; g.textBaseline = 'middle'; const t = `${who}  ${yr}`; g.save(); g.translate(x, y); g.rotate((r() - 0.5) * 0.03);
+    g.fillStyle = `rgba(226,220,204,${0.25 * (1 - age * 0.6)})`; g.fillText(t, 1.5, 2, W / 2 - 60); g.fillStyle = `rgba(24,18,12,${0.95 - age * 0.55})`; g.fillText(t, 0, 0, W / 2 - 60); g.restore(); });
+  g.fillStyle = 'rgba(236,232,222,0.18)'; for (let i = 0; i < 40; i++) { g.beginPath(); g.arc(r() * W, Hh - r() * 90, 2 + r() * 10, 0, 6.28); g.fill(); }      // lime splashed up its foot
+  for (const [x, yy] of [[16, 16], [W - 16, 16], [16, Hh - 16], [W - 16, Hh - 16], [W / 2, 16], [W / 2, Hh - 16]]) { g.fillStyle = '#2e2218'; g.beginPath(); g.arc(x, yy, 6, 0, Math.PI * 2); g.fill(); }
+  return c; }
+// sitting 113: the Last Coach's timetable (atlas: "a coaching timetable on the wall for a road nobody coaches"; the sheet: it
+// matches Darnel Cross's). Printed, foxed, a corner torn, pinned at the top. The stages are the Bell Road's own places in road
+// order; the hours, days and the line about horses are new.
+export function coachTimetable() { const W = 384, Hh = 512, c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d'), r = rng(3120);
+  g.fillStyle = '#cfc2a0'; g.fillRect(0, 0, W, Hh); for (let i = 0; i < 260; i++) { g.fillStyle = `rgba(120,92,52,${0.05 + r() * 0.12})`; g.beginPath(); g.arc(r() * W, r() * Hh, 2 + r() * 14, 0, 6.28); g.fill(); }      // foxing
+  g.fillStyle = '#2a2016'; g.textAlign = 'center'; g.font = font('serif', 30); g.fillText('THE BELL ROAD COACH', W / 2, 46); g.font = font('thin', 18); g.fillText('Down, every second day', W / 2, 74);
+  g.fillRect(30, 86, W - 60, 2); const st = [['Coldbarrow', 'dep. 6'], ['The Bent Span', '9'], ["Saint Vey's Fold", '11'], ['The Roofed Mile', '1'], ["The Bell-Tender's", '3'], ['Darnel Cross', 'arr. 5, lies'], ['Darnel Cross', 'dep. 6'], ['Halwen', '9'], ["The Wayfarer's Watchhouse", 'arr. 12']];
+  g.font = font('thin', 19); st.forEach(([a, b], i) => { const y = 118 + i * 34; g.textAlign = 'left'; g.fillText(a, 34, y); g.textAlign = 'right'; g.fillText(b, W - 34, y); g.fillStyle = 'rgba(42,32,22,0.35)'; for (let x = 40 + g.measureText(a).width * 0 + 220; x < W - 90; x += 8) g.fillRect(x - 40, y - 4, 2, 2); g.fillStyle = '#2a2016'; });
+  g.fillRect(30, 430, W - 60, 2); g.textAlign = 'center'; g.font = font('italic', 17); g.fillText('Horses changed at Darnel Cross.', W / 2, 460); g.fillText('Up the same, the day after.', W / 2, 484);
+  g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.moveTo(W, Hh); g.lineTo(W - 70, Hh); g.lineTo(W - 30, Hh - 40); g.lineTo(W, Hh - 90); g.fill(); g.globalCompositeOperation = 'source-over';      // a corner torn away
+  g.fillStyle = '#4a4440'; g.beginPath(); g.arc(W / 2, 14, 6, 0, 6.28); g.fill(); return c; }

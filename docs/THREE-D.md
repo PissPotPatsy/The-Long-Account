@@ -300,6 +300,37 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
 - **New:** every count, place, shape and colour above that is not quoted from the atlas or a sheet. Also new: the broom, the tuns, the
   horse's look and its broken leg, the tracks' count and curve, and the weave of the matting.
 
+### Props, tenth part: the Bell Road's small sites; door frames retired (sitting 113)
+
+- **The sweep (Z1 and Z2).** Every place whose props were empty, only a way-mark or only a door frame was checked against what
+  stands near it. Most are drawn by their own land or house (Marget's peat bank, the Warm Skeps, the Boiling Stone, the Slag Fall,
+  the Warm Shieling, the Downhill Den, the Dropping Place, the Ponies' Shelf, Wilmot's Fold, Coldbarrow; Saint Vey's Fold, the Split
+  Kiln, the Old Charcoal Lodge, the Last Gardens, the Bent Span, the Spiral Fold, Hollowmere Dam, Halwen House, Rook's Stair, the
+  Bell-Tender's House, Darnel Cross). Others are hunters' grounds, where the beast is what stands, or views of distant places.
+  Five small sites of the Bell Road (atlas 10-zones, "new small sites") had nothing drawn: only a black door frame stood for each.
+- **The Wether Bield (z2-5):** a curved dry-stone windbreak open to the south, each stone its own size and tone. In its lee lie the
+  bones of a flock close together, wool gone grey and flat in the grass, and a bell-wether's collar with its bell-strap empty.
+- **The Lime Fall (z2-9):** the road white for a hundred paces and spilt onto the verge. The carrier's wagon is down on its broken
+  axle, with one wheel off and lying flat and sacks still in the bed. Split sacks lie beside it, and the scrapings are small hollows
+  where carriers knelt.
+- **The Moth Barn (z2-19):** stone walls under a sound slate roof, its long side and door to the road. The tie-beams and the ridge are
+  grey with ash-moths, wings shut, close as scales, and a few sit on the door's head outside.
+- **The Carriers' Pit (z2-25):** the pit white with every spring's lime, with spoil heaped round its lip. The board of names on two
+  posts faces the road, a line for every body (`pitBoard()` in `words.js`), in different hands, the oldest weathered faint. This
+  spring's lime is heaped ready beside it with its sacks and a shovel.
+- **The Last Coach (z2-31):** the road in a rock cutting. The coach lies on its side, roof to the rock, its upper wheels flat on
+  their axles and its two door holes open to the sky. The timetable is pinned inside, face up under a door hole (`coachTimetable()`).
+  The coach's two doors stand up round a cold hearth of road stones, and the horses' picked bones lie by the shafts.
+- **Door frames retired** where the place's own builder already draws it: the Bell Road's towers (z1-24, z2-4, z2-8, z2-17, z2-26,
+  z2-32, z2-38), the Hewers' Cross, the Stone Ruts, the Halwen Stones, the Roll Stone, the Spent Beacon, the Eel Weir, the cutters'
+  banks, and the five sites above. The frames that stay mark plans not yet built: Low Harrow, Brackenreach, the venting slopes and
+  the upper road's fork and edge, and Kell Tor's tarn.
+- **Not yet drawn, for the next sitting:** Z1's venting slopes (the Bloom drifts east and west, the flower ground, the vent line,
+  the edge of the venting slopes) and the Greystair fork, from `venting-slopes` and `upper-road`.
+- **New:** every size, shape, count, colour and place above. Also new: the board's eighteen lines (names, what each was, the year)
+  and the timetable's hours and its two lines about horses. Each name was checked against the lore. The timetable's stages are the
+  Bell Road's own places in road order.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
