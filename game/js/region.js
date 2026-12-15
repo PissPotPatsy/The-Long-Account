@@ -314,6 +314,18 @@ function reliefGrid(rl) { const S = 12, M = 160, x0 = R.bounds.x[0] - M, z0 = R.
   return { S, x0, z0, nx, nz, g }; }
 const reliefAt = (x, z) => { const G = RLF.grid, fx = Math.max(0, Math.min(G.nx - 1.001, (x - G.x0) / G.S)), fz = Math.max(0, Math.min(G.nz - 1.001, (z - G.z0) / G.S)), i = Math.floor(fx), j = Math.floor(fz), u = fx - i, w = fz - j, g = G.g, n = G.nx;
   return (g[j * n + i] * (1 - u) + g[j * n + i + 1] * u) * (1 - w) + (g[(j + 1) * n + i] * (1 - u) + g[(j + 1) * n + i + 1] * u) * w; };
+// V1 in the fen: the design's Causeway bank (3.4 m) is the fen's own datum, so the water, the Causeway and everything at or below it
+// keep the levels every beat was built on; ground the design puts higher rises with it, by a soft knee, and dries as it climbs (new).
+const LIFT0 = 3.4;
+// Where the atlas keeps water on ground the design raises, the fen's level is kept: the Long Stable's piers "going off into the reeds to
+// the north-west", "open ground near water" (atlas, Act One), joined to Withy Bottom's wet (new: the arm's line and width).
+const FEN_LOW = { z3: [['z3-13', 'z3-8', 42, 40]] };
+let fenLow = null;
+const lowK = (x, z) => { if (!fenLow) { fenLow = []; for (const [a, b, r, past] of FEN_LOW[R.zone] || []) { const A = R.places.find((p) => p.id === a), B = R.places.find((p) => p.id === b); if (!A || !B) continue; const dx = B.at[0] - A.at[0], dz = B.at[1] - A.at[1], l = Math.hypot(dx, dz); fenLow.push({ ax: A.at[0], az: A.at[1], ux: dx / l, uz: dz / l, l: l + past, r }); } }
+  let k = 1; for (const q of fenLow) { const t = Math.max(0, Math.min(q.l, (x - q.ax) * q.ux + (z - q.az) * q.uz)), d = Math.hypot(x - q.ax - q.ux * t, z - q.az - q.uz * t), u = Math.max(0, Math.min(1, (d - q.r) / 45)); k = Math.min(k, u * u * (3 - 2 * u)); } return k; };
+const fenLiftF = (x, z) => { if (COUNTRY !== 'fen' || !RLF || !RLF.grid) return 0; const d = reliefAt(x, z) - LIFT0; return d <= 0 ? 0 : d * d / (d + 1.2) * lowK(x, z); };
+const landLift = (L) => { if (L.lift === undefined) { const [[x0, z0], [x1, z1]] = L.bounds; L.lift = fenLiftF(L.at[0] + (x0 + x1) / 2, L.at[1] + (z0 + z1) / 2); } return L.lift; };
+function fenLift(x, z) { if (COUNTRY !== 'fen' || !RLF || !RLF.grid) return 0; const f = fenLiftF(x, z), la = lands.length ? landAt(x, z, 30) : null; if (!la) return f; const { L, lx, lz } = la, [[x0, z0], [x1, z1]] = L.bounds, d = Math.hypot(Math.max(0, x0 - lx, lx - x1), Math.max(0, z0 - lz, lz - z1)), k = Math.max(0, Math.min(1, 1 - (d - 4) / 26)); return f + (landLift(L) - f) * k; }
 const upLow0 = (x, z) => RLF && RLF.grid ? reliefAt(x, z) + 3.5 * noise(x * 1.3 + 50, z * 1.3) : (ZRISE[R.zone] || [4, 52])[0] + (1 - z / (R.bounds.y[1] || 1)) * (ZRISE[R.zone] || [4, 52])[1] + 9 * (noise(x * 0.35 + 211, z * 0.35 - 97) + 1) / 2 + 3.5 * noise(x * 1.3 + 50, z * 1.3);
 const upHigh = (x, z) => upLow(x, z) + 4.5 * noise(x * 2.6 - 300, z * 2.6 + 140) + 1.2 * noise(x * 7 + 13, z * 7 - 7) + 0.25 * noise(x * 23, z * 19);
 function upland(x, z) { const gg = gal ? galAt(x, z) : null; if (gg && gg.in && Math.abs(gg.d) < 4.75) return upLow(gg.qx, gg.qz) + 0.04;
@@ -546,15 +558,15 @@ function buildUpland(sheets) {
 function ground(x, z) {
   if (COUNTRY === 'upland') return lands.length ? upLand(x, z, upland(x, z)) : upland(x, z);
   let mere = null; if (site) { const lx = x - site.at[0], lz = z - site.at[1]; if (Math.abs(lx) < 60 && Math.abs(lz) < 50 && inPoly(lx / 1.12, lz / 1.12, site.ground)) return -7; const sp = spurAt(x, z); if (sp !== null) return sp; const r = Math.hypot(lx / 52, lz / 44); if (r < 2.4) mere = { deep: WATER_Y - 1.4 - (r < 1.6 ? 0 : 0), t: Math.max(0, Math.min(1, (r - 1.7) / 0.7)) }; }      // the site's island stands on its own; round it the mere is deep (its fabric: everything else is water)      // the site's island stands on its own; under it the mere is deep
-  let lg = null, lk = 0; const la = lands.length ? landAt(x, z, 30) : null;
-  if (la) { const { L, lx, lz } = la, f = landFloor(L, lx, lz, x, z); if (f !== null && f.only) return f.y; if (f !== null) { lg = f.y; lk = 1; }
-    else { const [[x0, z0], [x1, z1]] = L.bounds, d = Math.hypot(Math.max(0, x0 - lx, lx - x1), Math.max(0, z0 - lz, lz - z1)); lg = 0.1 + noise(x * 3.1, z * 3.1) * 0.04; lk = Math.max(0, Math.min(1, 1 - (d - 4) / 26)); } }      // a land's own ground: dry turf on the plan's ground, its cuts, ponds and reed as the plan draws them, falling to the country round it
+  let lg = null, lk = 0; const la = lands.length ? landAt(x, z, 30) : null, lf0 = fenLiftF(x, z); let lift = lf0;
+  if (la) { const { L, lx, lz } = la, f = landFloor(L, lx, lz, x, z), LL = landLift(L); if (f !== null && f.only) return f.y + LL; if (f !== null) { lg = f.y; lk = 1; lift = LL; }
+    else { const [[x0, z0], [x1, z1]] = L.bounds, d = Math.hypot(Math.max(0, x0 - lx, lx - x1), Math.max(0, z0 - lz, lz - z1)); lg = 0.1 + noise(x * 3.1, z * 3.1) * 0.04; lk = Math.max(0, Math.min(1, 1 - (d - 4) / 26)); lift = lf0 + (LL - lf0) * lk; } }      // a land's own ground: dry turf on the plan's ground, its cuts, ponds and reed as the plan draws them, falling to the country round it
   const w = nearWay(x, z); const half = w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2;
-  if (w.d <= half + 0.3) return w.kind === 'road' ? 0.22 : lk >= 1 ? Math.max(0.06, lg) : 0.06;
+  if (w.d <= half + 0.3) return (w.kind === 'road' ? 0.22 : lk >= 1 ? Math.max(0.06, lg) : 0.06) + lift;
   const n = noise(x, z), pl = nearPlace(x, z).d;
   const firm = Math.min(1, Math.max(0, (w.d - half - (w.kind === 'road' ? 1.4 : 2)) / (w.kind === 'road' ? 3.5 : 9))), keep = Math.min(1, Math.max(0, (pl - 14) / 16));        // the ground falls away from a way over nine metres, and holds up round a place
-  const wet = n > -0.05 ? Math.min(1, (n + 0.05) / 0.3) : 0;
-  let g0 = 0.05 - firm * 0.12 + n * 0.1 - wet * firm * keep * 3.6; if (lk) g0 = lg * lk + g0 * (1 - lk); return mere ? Math.min(g0, mere.deep + (g0 - mere.deep) * mere.t) : g0;
+  const wet = (n > -0.05 ? Math.min(1, (n + 0.05) / 0.3) : 0) * Math.max(0, 1 - lift / 2);      // the firm ground the design raises holds no standing wet
+  let g0 = 0.05 - firm * 0.12 + n * 0.1 - wet * firm * keep * 3.6; if (lk) g0 = lg * lk + g0 * (1 - lk); return (mere ? Math.min(g0, mere.deep + (g0 - mere.deep) * mere.t) : g0) + lift;
 }
 const dry = (x, z) => height(x, z) > waterY(x, z) + 0.15;
 
@@ -698,8 +710,9 @@ function build(zoneData) {
   if (COUNTRY === 'upland') { roadM.map = tex(paleRoad()); trackM.map = tex(paleRoad()); trackM.color.set(0xa89e88); const vergeM = new THREE.MeshLambertMaterial({ map: tex(paleRoad()), color: 0x8e8a7c }); const up = (o) => (p) => height(p[0], p[1]) + o - 0.2;      // the pale road between its walls, laid on the hills
     for (const r of R.routes) { if (r.kind === 'listen') continue; const d = dense(r.pts); if (r.kind === 'road') { ribbon(d, ROAD_W + 0.9, up(0.12), vergeM, 2.4); ribbon(d, ROAD_W, up(0.235), roadM, 5); } else ribbon(d, TRACK_W, up(0.225), trackM, 2.4); }
     buildUpland(zoneData.sheets); buildTowers(zoneData.sheets); if (R.zone === 'z2') buildHalwenStones(); if (R.zone === 'z1') { buildFrostLine(); buildZ1Ruled(); } }
-  else for (const r of R.routes) { if (r.kind === 'listen') continue; const d = dense(r.pts); if (r.kind === 'road') { ribbon(d, ROAD_W + 2.4, 0.12, bankM, 2.4); ribbon(d, ROAD_W, 0.23, roadM, 4); } else ribbon(d, TRACK_W, 0.09, trackM, 2.4); }
-  for (const L of lands) for (const r of L.routes.filter((q) => COUNTRY !== 'upland' || q.k === 'track' || q.k === 'road')) ribbon(dense(r.pts.map((q) => [L.at[0] + q[0], L.at[1] + q[1]]), COUNTRY === 'upland' ? 1.5 : 6), TRACK_W, COUNTRY === 'upland' ? (p) => height(p[0], p[1]) + 0.03 : 0.09, trackM, 2.4);
+  const fl = (o) => (p) => o + fenLift(p[0], p[1]);
+  if (COUNTRY !== 'upland') for (const r of R.routes) { if (r.kind === 'listen') continue; const d = dense(r.pts); if (r.kind === 'road') { ribbon(d, ROAD_W + 2.4, fl(0.12), bankM, 2.4); ribbon(d, ROAD_W, fl(0.23), roadM, 4); } else ribbon(d, TRACK_W, fl(0.09), trackM, 2.4); }
+  for (const L of lands) for (const r of L.routes.filter((q) => COUNTRY !== 'upland' || q.k === 'track' || q.k === 'road')) ribbon(dense(r.pts.map((q) => [L.at[0] + q[0], L.at[1] + q[1]]), COUNTRY === 'upland' ? 1.5 : 6), TRACK_W, COUNTRY === 'upland' ? (p) => height(p[0], p[1]) + 0.03 : fl(0.09), trackM, 2.4);
   // reed, by rule: thick where the ground goes under water, thin along the verges, none on the ways
   const reedAreas = lands.flatMap((L) => L.areas.filter((a) => a.k === 'reed' && a.rect).map((a) => [L, a.rect]));
   const spot = () => { if (reedAreas.length && rnd() < 0.06) { const [L, [[ax, az], [cx, cz]]] = reedAreas[Math.floor(rnd() * reedAreas.length)]; return [L.at[0] + ax + rnd() * (cx - ax), L.at[1] + az + rnd() * (cz - az)]; } if (rnd() < 0.6) { const sg = segs[Math.floor(rnd() * segs.length)], t = rnd(), a = rnd() * 6.283, d = 3 + rnd() * rnd() * 60; return [sg.ax + (sg.bx - sg.ax) * t + Math.cos(a) * d, sg.az + (sg.bz - sg.az) * t + Math.sin(a) * d]; } return [x0 - 40 + rnd() * (x1 - x0 + 80), z0 - 40 + rnd() * (z1 - z0 + 80)]; };
@@ -710,7 +723,7 @@ function build(zoneData) {
   if (reed3) reedM = reed3.map(() => new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
   let sd = 20261214; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const lists = [[], [], [], []];
-  let reedN = 0; for (let i = 0; i < (COUNTRY === 'fen' ? 60000 : 0) && reedN < 20000; i++) { const [x, z] = spot(), h = height(x, z); if (h > -0.05 || h < WATER_Y - 0.5) continue; if (h < WATER_Y + 0.1 && rnd() < 0.75) continue; lists[i % 4].push([x, Math.max(h, WATER_Y), z, 0.8 + rnd() * 0.9]); reedN++; }
+  let reedN = 0; for (let i = 0; i < (COUNTRY === 'fen' ? 60000 : 0) && reedN < 20000; i++) { const [x, z] = spot(), lf = fenLift(x, z), h = height(x, z) - lf; if (h > -0.05 || h < WATER_Y - 0.5) continue; if (h < WATER_Y + 0.1 && rnd() < 0.75) continue; lists[i % 4].push([x, Math.max(h, WATER_Y) + lf, z, 0.8 + rnd() * 0.9]); reedN++; }      // reed by the ground's own wet, on risen ground too
   lists.forEach((l, k) => { const im = new THREE.InstancedMesh(reed3 ? reed3[k] : reedG, reedM[k], l.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)), q3 = new THREE.Quaternion(), e3 = new THREE.Euler(); l.forEach((p, i) => { if (reed3) q3.setFromEuler(e3.set(0, (p[0] * 7.3 + p[2] * 3.1) % 6.283, 0)); m4.compose(new THREE.Vector3(p[0], p[1], p[2]), reed3 ? q3 : q, reed3 ? new THREE.Vector3(p[3], p[3] * 1.1, p[3]) : new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); state.surfaceOnly.push(im); });
   state.reeds = lists.flat().length;
   // more of what grows and lives in a fen, each by rule and each from the lore: sedge tussocks on the wet ground,
@@ -1824,7 +1837,7 @@ function bankFloor(x, z) {
 const bankPool = (lx, lz) => bank.pools.some((p) => Math.hypot(lx - p[0], lz - p[1]) < p[2]);
 function buildBank(B, zoneData) {
   const up = state.places.find((p) => p.id === B.under), fw = up && up.anchors && up.anchors['the fire-well'];
-  const b = bank = { ...B, cur: 0, built: false, rooms: {}, people: [], cut: [], lights: [], pools: [], roof: true, floors: 2, at: fw ? [fw[0], fw[1]] : [up.x, up.z] };
+  const b = bank = { ...B, cur: 0, built: false, rooms: {}, people: [], cut: [], lights: [], pools: [], roof: true, floors: 2, at: fw ? [fw[0], fw[1]] : [up.x, up.z] }; b.y += fenLift(b.at[0], b.at[1]);      // the Burning Bank lies as deep under the risen ground as under the old
   const G = new THREE.Group(); G.position.set(b.at[0], 0, b.at[1]); G.visible = false; root.add(G); b.group = G; BANK_KEEP.add(G);
   const rnd = makeRng(4049), box = (w, h, d, m, x, y, z, ry = 0) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m); o.position.set(x, y, z); o.rotation.y = ry; G.add(o); return o; };
   const mat = (cv, rx, ry, color) => new THREE.MeshLambertMaterial({ map: tex(cv, rx, ry), color: color || 0xffffff });
@@ -1956,7 +1969,7 @@ function buildYard(b, box, mat, stoneCv, wood, wool, dark) {
     b.salt = box(L, 0.07, 0.025, 0.95, new THREE.MeshBasicMaterial({ color: 0xe9e5d8 }), gr.at[0] - 0.5, 0.05, gr.at[1]); b.salt.visible = false; }
 }
 function buildHouse(b, zoneData) {
-  const [ox, oz] = b.at; b.pad = COUNTRY === 'upland' ? [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 0]].reduce((s, [a, c]) => s + ground(ox + a * b.half[0], oz + c * b.half[1]), 0) / 5 + 0.15 : b.astride ? 0.22 : PAD; b.cur = 0; b.inside = false; b.layers = []; b.cut = []; b.lights = [];
+  const [ox, oz] = b.at; b.pad = COUNTRY === 'upland' ? [[-1, -1], [1, -1], [-1, 1], [1, 1], [0, 0]].reduce((s, [a, c]) => s + ground(ox + a * b.half[0], oz + c * b.half[1]), 0) / 5 + 0.15 : (b.astride ? 0.22 : PAD) + fenLift(ox, oz); b.cur = 0; b.inside = false; b.layers = []; b.cut = []; b.lights = [];
   const g = new THREE.Group(); g.position.set(ox, b.pad, oz); root.add(g); b.group = g;
   const fh = b.floor_h, top = b.floors - 1;
   for (let k = 0; k < b.floors; k++) { const L = new THREE.Group(); L.position.y = k * fh; g.add(L); b.layers.push(L); b.cut.push([]); }
@@ -4063,7 +4076,7 @@ window.__region = { get tac() { return tac; }, get cover() { return cover; }, ge
 (async () => {
   const zone = /^z\d+[a-z]?$/.test(hash) ? hash : await zoneFor(hash) || 'z3';
   state.baked = await loadBaked(); R = await loadRegion(zone); const z = await loadZone(zone);
-  if (R && !FEN.test(R.zone)) { RLF = await loadRelief(zone); if (RLF) { const t1 = performance.now(); RLF.grid = reliefGrid(RLF); state.reliefMs = Math.round(performance.now() - t1); } }
+  if (R) { RLF = await loadRelief(zone); if (RLF) { const t1 = performance.now(); RLF.grid = reliefGrid(RLF); state.reliefMs = Math.round(performance.now() - t1); } }
   if (!R || !z) { say(`No region is built for ${zone}.`); $('title').textContent = 'No such country'; return; }
   state.zone = zone; const t0 = performance.now(); build(z); state.buildMs = Math.round(performance.now() - t0); resize();
   const still = location.search.includes('still'); for (let i = 0; i < 3; i++) step(0.016);

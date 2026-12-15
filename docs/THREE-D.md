@@ -140,6 +140,16 @@ of black empty space, I dont like that. the space has to be filled in with somet
   Coldbarrow at about 150 m. The relief's rivers, lakes and pads are softened away for now (the country draws its own water). Cost: 0.35
   to 0.5 s at load on the software GPU. `?oldground` shows the old straight fall. The fen (Z3) is next.
 
+### The fen on the lie of the land (sitting 103)
+
+Z3 takes the design too, without moving its water: the design's Causeway bank, 3.4 m, is the fen's own level, so everything at or
+below it (the water at the fen's old level, the Causeway, the drowned inns, the Lantern's mere, the south) stays as the beats were built
+on it. Ground the design puts higher rises by the difference, softly at first: the Watchhouse's rise about 3.5 m over the Causeway,
+Moss Hythe and the burning moss 6 to 8 m, the Bell Road's foot about 11 m. As it climbs the standing wet dries out, as the atlas's
+"firmer ground" of the north edge has it. The atlas keeps the Long Stable's piers going off into the reeds near water, so a wet arm
+from Withy Bottom to the stable keeps the fen's level there (new). Houses, lands, ways and the Burning Bank (as deep under the risen
+ground as before) take the same lift; reed grows by the ground's own wet. `?oldground` shows the old fen.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
