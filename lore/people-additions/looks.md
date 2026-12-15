@@ -2,7 +2,7 @@
 
 Written under **O52** (the owner, 2026-12-15, 01:07: "Come up with a full description of each character that doesn't have one add it to the story somewhere then render their faces and however else they look"). Every fact the lore gives is kept and named under each entry; everything else is Claude's, approved in advance by that ruling. The data the game draws from is `data/looks/`; this page is built from it by `tools/gen_looks.js`.
 
-**126 people.**
+**150 people.**
 
 ## Z3, the Watchhouse and the Causeway
 
@@ -1311,6 +1311,178 @@ A bent, garrulous man of about sixty-one with untidy grey hair and a round red f
 - **Voice:** Chatty, high.
 - **From the lore:** fowler of the Cold Edge, garrulous, generous, frightened of bears and unashamed, bent, goose-greased, the down coat that sheds white.
 
+## z5
+
+### Ambrose Fell
+
+The steward of Whitlow Grange, about sixty, spare and upright, thin grey hair, a long fine-boned face and pale blue eyes that do the Downs' arithmetic of hunger. A steward's long black gown with a fur collar worn bald, the march-lord's seal on a chain at his breast. He believes he is the only thing between the Downs and starvation, which may be true.
+
+- **Age, height, build:** about 60; 1.74 m; spare.
+- **Dress:** A steward's long black gown, a fur collar worn bald, a chain with the march-lord's seal.
+- **Carries:** The march-lord's seal on its chain; a ledger.
+- **Marks:** ink on the right cuff.
+- **Manner:** Courteous, burdened, controlling.
+- **Voice:** Dry, cultivated.
+- **From the lore:** the steward of Whitlow Grange, about sixty, keeps the march-lord's seal, believes he is the only thing between the Downs and starvation.
+
+### Gideon Pask
+
+The captain of Whitlow Grange's wintermen, about forty, heavy and deliberate, brown hair cropped under a helmet beaten from a stove lid, a square slow face and steady brown eyes. A jack faced with boiled leather, a bill, and a bag of rye at his belt, for he pays in rye. Loyal, unimaginative, fair to those inside the wall.
+
+- **Age, height, build:** about 40; 1.82 m; heavy.
+- **Dress:** A jack faced with boiled leather, a helmet beaten from a stove lid.
+- **Carries:** A bill; a bag of rye for wages.
+- **Marks:** a deliberate way of turning his whole body.
+- **Manner:** Deliberate, loyal, literal.
+- **Voice:** Slow and heavy.
+- **From the lore:** captain of Whitlow Grange's wintermen, about forty, loyal, unimaginative, fair to those inside the wall, hires a company for a week and pays in rye, heavy, deliberate, the jack faced with boiled leather, the helmet from a stove lid.
+
+### Garrick Hollin
+
+The last warden of the Kings' Barrows, about seventy, bent, long white hair under a hood, a lined grieving face, pale eyes that keep going to the grange wall where the stones went. A faded green warden's coat and a staff with a bronze ferrule. He saw the robbers and could not stop them.
+
+- **Age, height, build:** about 70; 1.70 m; bent.
+- **Dress:** A warden's faded green coat, a hood, a staff.
+- **Carries:** A warden's staff with a bronze ferrule.
+- **Marks:** eyes that go to the grange wall.
+- **Manner:** Mournful, precise about the barrows.
+- **Voice:** Quiet.
+- **From the lore:** the last warden of the Kings' Barrows, about seventy, saw the robbers and could not stop them, knows which grange wall the stones went into.
+
+### Bram Otley
+
+The leader of the Unhired, about forty-four, long-jawed and hard, clean-shaven with a knife every morning, brown hair cropped. Blue-grey eyes, cold and level. A winterman's jack, a grey hood, a serjeant's sash he never earned the pay for, a bill. A serjeant in all but the paying, holding a mile of the Trace.
+
+- **Age, height, build:** about 44; 1.84 m; hard.
+- **Dress:** A winterman's jack, a grey hood, a serjeant's sash he never earned the pay for.
+- **Carries:** A bill; a tally of the Trace's mile.
+- **Marks:** long-jawed; clean-shaven with a knife every morning.
+- **Manner:** Disciplined, aggrieved, orderly.
+- **Voice:** A drill voice.
+- **From the lore:** leader of the Unhired, wintermen turned off at the thaw who kept their bills and took a mile of the Trace, a serjeant in all but the paying, long-jawed, clean-shaven with a knife every morning.
+
+### Cass Dunnock
+
+The youngest of the Unhired, about nineteen, wiry, with shaggy red-brown hair, a freckled, angry face and green-brown eyes. A winterman's jack too big for him and a bill. Quick and angry; he wants to take a hold rather than serve one.
+
+- **Age, height, build:** about 19; 1.75 m; wiry.
+- **Dress:** A winterman's jack too big for him, a scarf.
+- **Carries:** A bill.
+- **Marks:** a scowl.
+- **Manner:** Hot-tempered, impatient.
+- **Voice:** Quick and loud.
+- **From the lore:** the youngest of the Unhired, quick and angry, wants to take a hold rather than serve one.
+
+### Collector Ishar
+
+A tall, stooped register-priest of Sephar of about fifty-seven, dark-skinned, black hair cropped close, a long ascetic face with a hooked nose and black eyes. A Collector's register-robe of saffron gone brown with northern dust, a scholar's hood, a register in a cedar case. He has a scholar's cough, can light tinder with kindle, and has not since the Dowsing.
+
+- **Age, height, build:** about 57; 1.88 m; tall, stooped.
+- **Dress:** A Collector of the Debt's register-robe, dusty saffron gone brown, a scholar's hood.
+- **Carries:** A register in a cedar case; tinder he does not light.
+- **Marks:** a scholar's cough.
+- **Manner:** Courtly, sorrowful, exacting.
+- **Voice:** Soft, a southern cadence.
+- **From the lore:** leader of the Debt's Hands, Collectors of the Debt sent north in L.28 who did not go home, a register-priest with a scholar's cough, can kindle and has not since, tall, stooped.
+
+### Tamesh
+
+Called the Glass-Bearer, about thirty-six, lean and dark, long black hair tied back, squint lines at the eyes from looking at noon. A Collector's robe girded for walking, a sun-hood, and a smoked glass in a padded case he never lets from his hand. He takes a sighting of noon on every clear day and will not say which temple's glass it is.
+
+- **Age, height, build:** about 36; 1.74 m; lean.
+- **Dress:** A Collector's robe girded for walking, a sun-hood.
+- **Carries:** A smoked glass in a padded case.
+- **Marks:** squint lines from looking at noon.
+- **Manner:** Reserved, devout, secretive.
+- **Voice:** Quiet.
+- **From the lore:** called the Glass-Bearer, second of the Debt's Hands, takes a sighting of noon every clear day, will not say which temple's glass, carries a smoked glass in a padded case.
+
+## z6
+
+### Gytha Marrin
+
+The Receipt-Wife, about sixty-two, wasted thin by ash-lung at the crust stage, grey hair in a bun, a hollowed lined face and blue-grey eyes still exact. The grey crust shows at her lips. A customs tallywoman's faded blue coat and a blanket over her knees, a tally-board on them, sitting in a customs chair on the Burned Quay. She holds eleven thousand receipts and cannot go herself.
+
+- **Age, height, build:** about 62; 1.58 m; wasted.
+- **Dress:** A customs tallywoman's faded blue coat, a blanket.
+- **Carries:** A tally-board on her knees; receipts in a chest.
+- **Marks:** the crust at her lips.
+- **Manner:** Exact, implacable, gentle with the dying.
+- **Voice:** Thin, breathy, precise.
+- **From the lore:** the Receipt-Wife, a customs tallywoman at Wexhaven when the fleet sailed, eleven thousand receipts, ash-lung at the crust stage, the customs chair on the Burned Quay, the blanket, the tally-board, the crust at her lips.
+
+### Wat Hebble
+
+A stocky shipwright of about fifty-five with grey-brown hair cropped and a beard full of wood shavings, a pencil behind each ear, adze scars on his shins. A broad weathered face and brown eyes that count planks. He spent nine years building the Small Mercy from wreck timber and counts every plank on return.
+
+- **Age, height, build:** about 55; 1.76 m; stocky.
+- **Dress:** A shipwright's leather apron, rolled sleeves.
+- **Carries:** An adze; a pencil behind each ear.
+- **Marks:** adze-scarred shins; wood shavings in his beard.
+- **Manner:** Gruff, proud, meticulous.
+- **Voice:** Rough, salty.
+- **From the lore:** shipwright, nine years building the Small Mercy from wreck timber, counts every plank on return, adze-scarred shins, a pencil behind each ear, shavings in his beard.
+
+### Corvin Hale
+
+A rangy reaver captain of about forty-three with black hair swept back and a short beard, a handsome hard face and blue-grey eyes that price a stove. A good salvaged coat, a sash, sea boots, a cutlass, and his licence on a cord. He pays his crew, thinks of himself as a salvor, and sells a chart of the harbour chains.
+
+- **Age, height, build:** about 43; 1.80 m; rangy.
+- **Dress:** A reaver captain's good salvaged coat, a sash, sea boots.
+- **Carries:** A cutlass; a chart of the harbour chains.
+- **Marks:** a salvor's licence on a cord.
+- **Manner:** Businesslike, charming, unscrupulous.
+- **Voice:** Easy, a harbour accent.
+- **From the lore:** reaver captain stripping Wexhaven's upper town for stoves, licensed, pays his crew, thinks himself a salvor, sells a chart of the harbour chains.
+
+### Mother Grice
+
+The midwife of the customs vaults, about fifty-eight, broad and bare-armed in the vaults' cold, grey-brown hair tied back, a big warm face and shrewd brown eyes. A midwife's apron, a lantern of fish-skin horn, and at her waist a string of knots, one for each child born under the quay. Warm, unsentimental, bossy; she vouches, or she does not, and the vaults follow her.
+
+- **Age, height, build:** about 58; 1.66 m; broad.
+- **Dress:** A midwife's apron, bare arms in the vaults' cold, a string of knots at her waist.
+- **Carries:** A lantern of fish-skin horn.
+- **Marks:** a knot at her waist for each child born under the quay.
+- **Manner:** Warm, bossy, decisive.
+- **Voice:** Big and kind.
+- **From the lore:** midwife of the customs vaults, warm, unsentimental, bossy, vouches or does not, broad, bare-armed, the fish-skin horn lantern, the string of knots, one per child born under the quay.
+
+### Enoch Crowder
+
+A burned man of about sixty, spare and dry, brows hairless, hands shiny with old burns, a leather skullcap over a hairless head. A narrow face, grey eyes, the head always tilted so one ear is toward the Proving House, as if it might speak. A stove-prover's scorched coat and a small hammer he rings plates with; he can tell a sound plate from a cracked one by its ring.
+
+- **Age, height, build:** about 60; 1.72 m; spare.
+- **Dress:** A leather skullcap, a stove-prover's scorched coat.
+- **Carries:** A small hammer for ringing plates.
+- **Marks:** hairless brows; shiny burned hands; one ear always toward the Proving House.
+- **Manner:** Dry, secretive, bitter.
+- **Voice:** Thin and dry.
+- **From the lore:** once a prover of the fleet's stoves, dry, secretive, bitter about what was thrown away, tells a sound plate by its ring, lives in the vaults, a burned man, hairless brows, shiny hands, a leather skullcap, one ear on the Proving House.
+
+### Siskin
+
+The leader of the Quay Children, about fifteen, narrow, burned brown by salt wind, with unevenly hacked dark hair, a sharp unchildlike face and dark eyes that decide. Salt-stiff rags, bare feet, a knife on a lanyard. Her voice carries across water. No other name. She decides.
+
+- **Age, height, build:** about 15; 1.56 m; narrow.
+- **Dress:** Salt-stiff rags, a knife on a lanyard, bare feet.
+- **Carries:** A knife; a coil of line.
+- **Marks:** burned brown by salt wind.
+- **Manner:** Fierce, decisive, protective.
+- **Voice:** Carries across water.
+- **From the lore:** leader of the Quay Children, orphans of the customs vaults who cut the reavers' lines and rob their boats, no other name, she decides, narrow, burned brown by salt wind, a voice that carries across water.
+
+### Pip Stave
+
+The Quay Children's best swimmer, about twelve, thin, hair cropped to the skull, brown and always a little wet, with water-wrinkled fingers and a quick grin. Rags and a cord belt and a pouch of fish scraps for the tame ribfish shoal he keeps under one hull.
+
+- **Age, height, build:** about 12; 1.42 m; thin.
+- **Dress:** A swimmer's rags, a cord belt.
+- **Carries:** A pouch of fish scraps for the ribfish.
+- **Marks:** water-wrinkled fingers.
+- **Manner:** Cheeky, fearless in water.
+- **Voice:** High and quick.
+- **From the lore:** the Quay Children's best swimmer, keeps a tame ribfish shoal fed under one hull to tell when a conger has moved in.
+
 ## People of the novel
 
 ### Osgar
@@ -1521,3 +1693,125 @@ A broad breaker of about thirty-eight on the Slagcrown's wall crew, with black h
 - **Manner:** As remembered: patient, proud of his children.
 - **Voice:** Not heard.
 - **From the lore:** breaker on the Slagcrown's wall crew, tag 412, father of Ysolt and Ham, did not answer the Seam Roll (chapter 27); drawn as remembered; the rest new.
+
+## z8a
+
+### Bryde Hallam
+
+The keeper of the Lazaret Rocks, about forty-nine, weathered hard by eleven years on a one-year posting, grey-brown hair tied under a sou'wester hood, a lined, sea-reddened face and blue-grey eyes that look past you to the hulks. Salt-cracked hands, a keeper's lantern, an oiled coat and sea boots. A calendar of scratched days covers her door. Relieve her and she will tell you which hulks are sealed and why.
+
+- **Age, height, build:** about 49; 1.68 m; weathered.
+- **Dress:** A keeper's oiled coat, a sou'wester hood, sea boots.
+- **Carries:** A keeper's lantern.
+- **Marks:** salt-cracked hands.
+- **Manner:** Tired, dutiful, sardonic about the posting.
+- **Voice:** Hoarse from wind.
+- **From the lore:** keeper of the Lazaret Rocks, posted for one year eleven years ago, wants relief, keeps the Forty, knows which hulks are sealed, salt-cracked hands, the lantern, the calendar of scratched days.
+
+### Lucan Daw
+
+The factor of Daw and Sturry, about fifty-two, well-fed and pale, grey hair swept back, a smooth heavy face and calm blue-grey eyes that already own the fen's land claims. A black coat with silver buttons, a fur-lined cloak, a cane he does not need. If the company sells and sails, grain ships go north and his firm holds the claims.
+
+- **Age, height, build:** about 52; 1.79 m; well-fed.
+- **Dress:** A factor's black coat with silver buttons, a fur-lined cloak, good boots.
+- **Carries:** A ledger of land claims; a cane.
+- **Marks:** soft white hands.
+- **Manner:** Smooth, reasonable, patient.
+- **Voice:** Warm, persuasive.
+- **From the lore:** factor of Daw and Sturry; if the company sells and sails, grain ships go north, the fen eats a winter, and Daw and Sturry hold its land claims.
+
+### Tamsyn Goss
+
+A quick, plain notary of about thirty-one with brown hair pinned up, a sharp face and green-brown eyes that read a paper's worth before its words. Ink-stained to the second knuckle, a notary's dark gown, and a seal-ring too big for her that was her master's. Ambitious, honest within the letter.
+
+- **Age, height, build:** about 31; 1.62 m; quick.
+- **Dress:** A notary's dark gown, plain linen.
+- **Carries:** A seal-ring too big for her that was her master's; a writing case.
+- **Marks:** ink-stained to the second knuckle.
+- **Manner:** Brisk, honest within the letter.
+- **Voice:** Quick and clear.
+- **From the lore:** a notary of Port Sable, ambitious, honest within the letter, tells a company what any paper is worth and who would buy it, quick, plain, ink-stained to the second knuckle, the master's seal-ring too big for her.
+
+### Joran Tey
+
+The Master Shipwright at Pennick, about fifty-seven, broad and grey-bearded with sawdust in his eyebrows, a ruddy cheerful face and brown eyes. A leather apron over good wool, a boxwood rule in the pocket. He would like to meet Wat Hebble and has heard of the Small Mercy.
+
+- **Age, height, build:** about 57; 1.77 m; broad.
+- **Dress:** A master shipwright's leather apron over good wool, a cap.
+- **Carries:** A boxwood rule; an adze.
+- **Marks:** sawdust in the eyebrows.
+- **Manner:** Hearty, curious, generous to craftsmen.
+- **Voice:** Big and warm.
+- **From the lore:** Master Shipwright at Pennick, would like to meet Wat Hebble, has heard of the Small Mercy.
+
+### Bastien Holm
+
+The Granary-Reeve at Wendlemouth, about forty-eight, stout, brown hair cropped, a round careful face and grey eyes. A russet reeve's gown and a chain with a corn-measure badge, flour in his cuffs. He sets the price of bread for half the Round and knows it.
+
+- **Age, height, build:** about 48; 1.75 m; stout.
+- **Dress:** A reeve's russet gown, a chain with a corn-measure badge.
+- **Carries:** A brass corn-measure.
+- **Marks:** flour in the cuffs.
+- **Manner:** Careful, weighty, aware of his power.
+- **Voice:** Measured.
+- **From the lore:** Granary-Reeve at Wendlemouth, sets the price of bread for half the Round.
+
+### Enoder Kitto
+
+The Warden of the Closed Accounts, about fifty-eight, neat and grey, ink on his cuff, a mild clean-shaven face and calm pale eyes. A neat grey coat with white bands and a sexton's spade with the Tally's balance stamped in the blade. Serene, literal, kind to the bereaved in the manner of a clerk closing a file. He will turn a stone over for a company that settles the dead man's debt.
+
+- **Age, height, build:** about 58; 1.72 m; neat.
+- **Dress:** A warden's neat grey coat, white bands.
+- **Carries:** A sexton's spade with the Tally's balance stamped in the blade.
+- **Marks:** ink on the cuff.
+- **Manner:** Serene, literal, kind.
+- **Voice:** Soft and level.
+- **From the lore:** Warden of the Closed Accounts, serene, literal, kind to the bereaved like a clerk closing a file, turns a stone over for a company that settles the debt, neat, grey, ink on the cuff, the sexton's spade with the Tally's balance.
+
+### Clemmow Rosevear
+
+The quay overseer at the White Pit, about forty-five, thick-set, brown hair cropped under a cap, a square businesslike face and eyes red-rimmed from lime dust he does not work in. A waxed canvas lime-proof coat and a brass whistle. Brisk, fair by the clock, incurious about the Greys' names.
+
+- **Age, height, build:** about 45; 1.74 m; thick-set.
+- **Dress:** A lime-proof coat of waxed canvas, a cap.
+- **Carries:** A brass whistle.
+- **Marks:** eyes red-rimmed from the dust he does not work in.
+- **Manner:** Brisk, fair by the clock, incurious.
+- **Voice:** Sharp, a whistle-blower's bark.
+- **From the lore:** quay overseer at the White Pit, brisk, fair by the clock, incurious about the Greys' names, hires by the day at the Greys' rate, thick-set, the waxed canvas coat, the brass whistle, eyes red-rimmed from the dust.
+
+### Petrok Nance
+
+The serjeant of the Compact patrol at the Compact Stones, about thirty-nine, lean, brown hair cropped, a bored, punctual face and blue-grey eyes that read papers at the line. A tabard quartered in the quays' colours, faded to four greys, a lance with a surveyor's chain wound round the shaft, and a horse he grooms better than himself. Bribable only in small things; he turns back anyone in grey.
+
+- **Age, height, build:** about 39; 1.80 m; lean.
+- **Dress:** A tabard quartered in the quays' colours faded to four greys, riding boots.
+- **Carries:** A lance with a surveyor's chain wound round the shaft; a horse.
+- **Marks:** a horse groomed better than himself.
+- **Manner:** Bored, punctual, petty.
+- **Voice:** Flat.
+- **From the lore:** serjeant of the Compact patrol at the Compact Stones, punctual, bored, bribable only in small things, reads papers at the line, turns back anyone in grey, the faded quartered tabard, the lance with a surveyor's chain, the well-groomed horse.
+
+### Marta Lowick
+
+Signed as Two Taps, about forty-four, a thick-armed kiln-woman with lime burns up both forearms like pale lace, grey-flecked hair tied under a hood, a broad calm face and brown eyes. A lime-white smock and a grey sash. She leads the Quiet Hands and has never been heard to raise her voice, because she does not use it: two taps are her name.
+
+- **Age, height, build:** about 44; 1.67 m; thick-armed.
+- **Dress:** A kiln-woman's lime-white smock, a hood, a grey sash.
+- **Carries:** Nothing visible: what the Quiet Hands take rides under the dead.
+- **Marks:** lime burns up both forearms like pale lace.
+- **Manner:** Silent, commanding, calm.
+- **Voice:** None: she signs.
+- **From the lore:** signed as Two Taps, leads the Quiet Hands, Greys of the Limewalks who rob the lime and pan roads and carry what they take under the dead in the dead-carts, never heard to raise her voice because she does not use it, a kiln-woman, thick-armed, lime burns like pale lace.
+
+### Jem Carraway
+
+Deaf Jem, an old Greystair hewer of about seventy-two who came south in the Chain Years, bent, white-haired, with a broad old face and lively grey eyes and hands that never stop talking the hand-cant. An old quilted hewer's jacket and felt boots. He teaches the hand to the children.
+
+- **Age, height, build:** about 72; 1.68 m; bent.
+- **Dress:** An old hewer's quilted jacket, felt boots.
+- **Carries:** Nothing; his hands are his teaching.
+- **Marks:** deaf; hands that talk.
+- **Manner:** Merry, patient, animated.
+- **Voice:** Not used: the hand.
+- **From the lore:** Deaf Jem, an old Greystair hewer who came south in the Chain Years, teaches the hand to the children.

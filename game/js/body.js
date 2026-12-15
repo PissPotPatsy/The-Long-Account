@@ -86,8 +86,14 @@ const FOLK = {
   qa: { cloth: C0.cloak, pants: C0.wool, hair: C0.hairGrey, kerchief: C0.rust, skin: C0.pale, female: true, age: 60, right: 'jar' }, qb: { cloth: '#5a5244', pants: C0.hide, hair: C0.hairDark, age: 35, right: 'pail' },
   qc: { cloth: C0.wool, pants: '#4a443c', hair: '#6b4a30', scarf: '#7a6a50', skin: C0.pale, female: true, age: 30, right: 'jar' },
   lew: { cloth: C0.hide, pants: C0.wool, hair: C0.hairDark, scarf: '#8e897c', skin: C0.pale, h: 1.84, thin: true, age: 50, right: 'axe' } };
+import { PEOPLE } from './people-looks.js';
 function hash(s) { let h = 7; for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
-export function lookOf(kind) { if (LOOKS[kind]) return LOOKS[kind]; const key = kind === 'lew' || kind === 'lew-bare' ? 'lew' : kind.replace(/^folk-/, ''), F = FOLK[key]; if (!F) return null; const h = hash(key), fem = !!F.female, young = (F.age || 30) < 16;
+export function lookOf(kind) { if (LOOKS[kind]) return LOOKS[kind];
+  if (kind.startsWith('person-')) { const P = PEOPLE[kind.slice(7)]; if (!P) return null; const w = P.wear, fem = !!P.female, young = P.age < 16, t = w.thin * (young ? 0.88 : 1), H = P.h;
+    return { h: H, sh: (fem ? 0.18 : 0.205) * t, hip: fem ? 0.165 : 0.15, chest: [(fem ? 0.155 : 0.17) * t, (fem ? 0.115 : 0.12) * t], waist: [(fem ? 0.135 : 0.15) * t * (t > 1 ? 1.06 : 1), (fem ? 0.105 : 0.11) * t * (t > 1 ? 1.08 : 1)], limb: t * (young ? 0.85 : 1),
+      skin: P.skin, hair: P.hair, hairStyle: P.hairStyle, beard: P.beard || null, stubble: !!P.stubble, eyes: P.eyes, age: P.age, female: fem, jaw: P.face.jaw, brow: P.face.brow, nose: P.face.nose, cheek: P.face.cheek, width: P.face.width, hunch: w.stoop || 0,
+      coat: { tex: w.mail ? 'mail' : 'wool', col: w.mail ? '#7d8388' : w.coat, base: w.coat, len: w.coatLen || (fem ? 0.82 : 0.64) }, under: w.under, legs: w.legs, boots: '#3a2e27', belt: '#4a3a2c',
+      kerchief: w.kerchief, scarf: w.scarf, apron: w.apron, cloak: w.cloak ? { col: w.cloak, len: 0.6 } : null, kit: w.kit, person: P.name }; } const key = kind === 'lew' || kind === 'lew-bare' ? 'lew' : kind.replace(/^folk-/, ''), F = FOLK[key]; if (!F) return null; const h = hash(key), fem = !!F.female, young = (F.age || 30) < 16;
   const H = F.h || (fem ? 1.6 + (h % 9) / 100 : 1.7 + (h % 13) / 100), thin = F.thin ? 0.85 : F.broad ? 1.15 : 1;
   return { h: H, sh: (fem ? 0.18 : 0.205) * thin * (young ? 0.88 : 1), hip: fem ? 0.165 : 0.15, chest: [(fem ? 0.155 : 0.17) * thin, (fem ? 0.115 : 0.12) * thin], waist: [(fem ? 0.135 : 0.15) * thin, (fem ? 0.105 : 0.11) * thin], limb: thin * (young ? 0.85 : 1),
     skin: F.skin || C0.skin, hair: F.hair, hairStyle: F.hairStyle || (fem ? 'tied' : (F.age || 30) > 50 ? 'thin' : 'cropped'), stubble: !fem && !young && !F.beard, age: F.age || 30, female: fem,
@@ -113,6 +119,8 @@ BEASTMEN.ogre = { h: 3.05, sh: 0.56, hip: 0.35, chest: [0.5, 0.42], waist: [0.46
   coat: { tex: 'none', col: '#7e7a72', len: 0 }, under: '#5a554c', legs: '#5a554c', boots: '#4e4a42', belt: null, kit: { right: 'club' } };
 BEASTMEN['ork-cleaver'] = BEASTMEN.ork; BEASTMEN['ork-bare'] = { ...BEASTMEN.ork, kit: { right: 'axe' } };
 export const has3d = (kind) => !!(BEASTMEN[kind] || lookOf(kind));
+export const hasPerson = (key) => !!PEOPLE[key];
+export const personByName = (nm) => { for (const [k, P] of Object.entries(PEOPLE)) { const first = P.name.split(',')[0]; if (nm === P.name || nm === first || nm.startsWith(first + ',') || nm.startsWith(first + ' (')) return k; } return null; };
 export const kitOf = (kind) => { const L = BEASTMEN[kind] || lookOf(kind); return L ? L.kit || {} : null; };
 
 // ---- the bones: hips is the root; the figure faces +z, its left is +x
@@ -185,7 +193,8 @@ export function makeBody(kind, opts = {}) {
     const by = hipY + 0.07 * k, br = []; for (let i = 0; i <= 1; i++) br.push({ c: [0, by + i * 0.045, -0.014], rx: L.waist[0] * 1.17 + 0.012, rz: L.waist[1] * 1.17 + 0.012, sq: 0.85, w: [[B.hips, 0.6], [B.spine, 0.4]] }); b.sweep(br, 20, M.belt);
     if (L.apron) { const am = mat('wool' + L.apron, { map: wool(L.apron) }), ar = []; for (let i = 0; i <= 6; i++) { const t = i / 6; ar.push({ c: [0, by - t * 0.4, 0.02], rx: 0.17, rz: 0.15 + t * 0.03, w: [[B.hips, 1 - t * 0.5], [B.thighL, t * 0.25], [B.thighR, t * 0.25]], f: (a) => (Math.sin(a) > 0.15 ? 1.02 : 0.96) }); } b.sweep(ar, 16, am); } }
   // a scarf over the mouth (Merrick, the lore), a kerchief over the hair (Edda)
-  if (L.scarf) { const Hc = W('head'), sm2 = mat('wool' + L.scarf, { map: wool(L.scarf) }), r = []; for (let i = 0; i <= 3; i++) { const t = i / 3; r.push({ c: [0, Hc[1] - 0.04 + t * 0.09, Hc[2] + 0.012], rx: 0.088 * k - t * 0.004, rz: 0.098 * k + (t > 0.3 ? 0.012 : 0), w: [[B.neck, 1 - t], [B.head, t]] }); } b.sweep(r, 18, sm2); }
+  if (L.scarf && L.person) { const N0 = W('neck'), Ch = W('chest'), sm2 = mat('wool' + L.scarf, { map: wool(L.scarf) }), r = []; for (let i = 0; i <= 4; i++) { const t = i / 4, y = lerp(Ch[1] + 0.05 * k, N0[1] + 0.03 * k, t); r.push({ c: [0, y, lerp(Ch[2], N0[2], t) + 0.01], rx: lerp(L.sh * 0.95, 0.075 * k, t), rz: lerp(L.chest[1] * 1.05, 0.08 * k, t), w: [[B.chest, 1 - t], [B.neck, t]] }); } b.sweep(r, 18, sm2); }      // a person's shawl or muffler lies round the neck and shoulders
+  else if (L.scarf) { const Hc = W('head'), sm2 = mat('wool' + L.scarf, { map: wool(L.scarf) }), r = []; for (let i = 0; i <= 3; i++) { const t = i / 3; r.push({ c: [0, Hc[1] - 0.04 + t * 0.09, Hc[2] + 0.012], rx: 0.088 * k - t * 0.004, rz: 0.098 * k + (t > 0.3 ? 0.012 : 0), w: [[B.neck, 1 - t], [B.head, t]] }); } b.sweep(r, 18, sm2); }
   if (L.kerchief) { const Hc = W('head'), km = mat('wool' + L.kerchief, { map: wool(L.kerchief) }), r = []; for (let i = 0; i <= 5; i++) { const t = i / 5, yy = Hc[1] + (0.13 + t * 0.095) * k; r.push({ c: [0, yy, Hc[2] - 0.012], rx: (0.093 - t * t * 0.07) * k, rz: (0.104 - t * t * 0.075) * k, w: [[B.head, 1]], f: (a) => (Math.sin(a) > 0.8 && t < 0.4 ? 0.86 : 1) }); } b.sweep(r, 20, km, { capTop: true }); }
   const skin = b.mesh(skel); root.add(skin);
   { const hk = k * (L.headK || 1), hd = makeHead(L, hk); hd.position.set(0, -0.03 * k - (L.neckSink || 0) * k, 0.012 * k + (L.headFwd || 0) * k); bones[B.head].add(hd); }
@@ -241,7 +250,7 @@ function sculpt(nx, ny, nz, L) { const age = clamp(((L.age || 30) - 25) / 30, 0,
   const noseW = bump(nx, 0.12), noseL = smth(0.14, -0.02, ny) * smth(-0.3, -0.12, ny);
   z += front * noseW * (0.005 + 0.022 * noseL * (L.nose || 1)) * (ny < 0.14 && ny > -0.3 ? 1 : 0);      // the bridge and the nose to its tip
   z += front * bump(nx, 0.08) * bump(ny + 0.3, 0.05) * 0.004;      // under the nose
-  const cheek = bump(Math.hypot(cx - 0.55, ny + 0.02), 0.22); x += Math.sign(nx) * cheek * 0.006; z += cheek * front * 0.004 * (1 - age * 0.5);
+  const cheek = bump(Math.hypot(cx - 0.55, ny + 0.02), 0.22) * (L.cheek || 1); x += Math.sign(nx) * cheek * 0.006; z += cheek * front * 0.004 * (1 - age * 0.5); x *= L.width || 1;
   z += front * bump(nx, 0.22) * (bump(ny + 0.4, 0.04) * 0.004 + bump(ny + 0.48, 0.05) * 0.003) - front * bump(nx, 0.25) * bump(ny + 0.44, 0.015) * 0.003;      // the lips, and the line between
   z -= front * age * 0.004 * bump(Math.hypot(cx - 0.42, ny + 0.25), 0.12);      // hollow under the cheekbone, with age
   return [x, y + 0.11, z]; }
@@ -278,14 +287,18 @@ export function makeHead(L, k) { const G = new THREE.Group(), W = 48, H = 34, P 
     const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(Pm, 3)); mg.setAttribute('color', new THREE.BufferAttribute(Cm, 3)); mg.setAttribute('uv', new THREE.BufferAttribute(Um, 2)); mg.setAttribute('normal', new THREE.BufferAttribute(Nm, 3)); G.add(new THREE.Mesh(mg, skinM)); }
   // the hair: the head's own sphere a little larger, drawn back inside the skull below the hairline; thinning at the front with age
   if (L.hairStyle === 'none') { G.traverse((o) => { if (o.isMesh) o.castShadow = true; }); return G; }
-  const line = L.hairStyle === 'thin' ? 0.42 : L.hairStyle === 'tied' ? 0.2 : 0.28, HP = [];
+  const HS = L.hairStyle, tiedish = ['tied', 'bun', 'braid', 'long', 'loose'].includes(HS), line = HS === 'thin' || HS === 'tonsure' ? 0.42 : tiedish ? 0.2 : HS === 'shorn' ? 0.32 : HS === 'shaggy' || HS === 'uneven' ? 0.22 : 0.28, HP = [];
   for (let i = 0; i <= H; i++) { const v = i / H, th = v * Math.PI; for (let j = 0; j <= W; j++) { const ph = j / W * Math.PI * 2, nx = Math.sin(th) * Math.sin(ph), ny = Math.cos(th), nz = Math.sin(th) * Math.cos(ph), p = sculpt(nx, ny, nz, L);
-      const hl = nz > 0 ? line + nz * 0.1 : -0.35 + Math.max(0, Math.abs(nx) - 0.6) * 0.6, edgeY = Math.abs(nx) > 0.7 && nz > -0.2 ? Math.max(hl, 0.12) : hl, inside = smth(edgeY - 0.04, edgeY + 0.02, ny), grow = L.hairStyle === 'thin' ? 0.004 : L.hairStyle === 'cropped' ? 0.007 : 0.011;
-      const r = Math.hypot(p[0], p[1] - 0.11, p[2]) || 1, n = [p[0] / r, (p[1] - 0.11) / r, p[2] / r], d = -0.012 * (1 - inside) + grow * inside + (L.hairStyle === 'tied' ? 0.003 * Math.sin(ph * 30) * inside : 0.002 * Math.sin(ph * 40 + th * 20) * inside);
+      const hl = nz > 0 ? line + nz * 0.1 : -0.35 + Math.max(0, Math.abs(nx) - 0.6) * 0.6, edgeY = Math.abs(nx) > 0.7 && nz > -0.2 ? Math.max(hl, 0.12) : hl, inside = smth(edgeY - 0.04, edgeY + 0.02, ny) * (HS === 'tonsure' ? 1 - smth(0.78, 0.9, ny) : 1), grow = HS === 'thin' || HS === 'tonsure' ? 0.004 : HS === 'cropped' || HS === 'swept' ? 0.007 : HS === 'shorn' ? 0.003 : HS === 'shaggy' || HS === 'uneven' ? 0.016 : HS === 'long' || HS === 'loose' ? 0.013 : 0.011;
+      const r = Math.hypot(p[0], p[1] - 0.11, p[2]) || 1, n = [p[0] / r, (p[1] - 0.11) / r, p[2] / r], d = -0.012 * (1 - inside) + grow * inside + (tiedish ? 0.003 * Math.sin(ph * 30) * inside : (HS === 'shaggy' || HS === 'uneven' ? 0.006 * Math.sin(ph * 23 + th * 17) * Math.sin(ph * 7) : 0.002 * Math.sin(ph * 40 + th * 20)) * inside);
       HP.push((p[0] + n[0] * d) * k, (p[1] + n[1] * d) * k, (p[2] + n[2] * d) * k); } }
   const hg = g.clone(); hg.setAttribute('position', new THREE.Float32BufferAttribute(HP, 3)); hg.deleteAttribute('color'); hg.computeVertexNormals(); G.add(new THREE.Mesh(hg, mat('hair' + L.hair, { map: hairTex(L.hair), roughness: 0.9 })));
   if (L.beard) { const bg = new THREE.SphereGeometry(0.07 * k, 18, 14, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.45), bp = bg.attributes.position; for (let i = 0; i < bp.count; i++) { const y = bp.getY(i); bp.setY(i, y * 1.6); bp.setZ(i, bp.getZ(i) * 1.05 + (y < 0 ? -y * 0.25 : 0)); } bg.computeVertexNormals(); const bd = new THREE.Mesh(bg, mat('hair' + L.beard, { map: hairTex(L.beard) })); bd.position.set(0, 0.075 * k, 0.03 * k); G.add(bd); }
-  if (L.hairStyle === 'tied') { const bn = new THREE.Mesh(new THREE.SphereGeometry(0.03 * k, 12, 10), mat('hair' + L.hair, { map: hairTex(L.hair) })); bn.scale.set(1, 0.85, 0.9); bn.position.set(0, 0.12 * k, -0.115 * k); G.add(bn); }
+  const hm = mat('hair' + L.hair, { map: hairTex(L.hair) });
+  if (HS === 'tied' || HS === 'braid') { const bn = new THREE.Mesh(new THREE.SphereGeometry(0.03 * k, 12, 10), hm); bn.scale.set(1, 0.85, 0.9); bn.position.set(0, 0.12 * k, -0.115 * k); G.add(bn); }
+  if (HS === 'bun') { const bn = new THREE.Mesh(new THREE.SphereGeometry(0.038 * k, 12, 10), hm); bn.scale.set(1, 0.8, 0.9); bn.position.set(0, 0.17 * k, -0.1 * k); G.add(bn); }
+  if (HS === 'braid') for (let i = 0; i < 7; i++) { const s2 = new THREE.Mesh(new THREE.SphereGeometry((0.022 - i * 0.0018) * k, 8, 6), hm); s2.scale.set(1, 1.4, 0.9); s2.position.set(Math.sin(i * 1.7) * 0.004 * k, (0.09 - i * 0.04) * k, (-0.13 - i * 0.004) * k); G.add(s2); }
+  if (HS === 'long' || HS === 'loose') { const cg = new THREE.CylinderGeometry(0.088 * k, HS === 'loose' ? 0.105 * k : 0.09 * k, 0.17 * k, 16, 3, true, Math.PI * 0.55, Math.PI * 0.9); const cp = cg.attributes.position; for (let i = 0; i < cp.count; i++) cp.setX(i, cp.getX(i) + Math.sin(cp.getY(i) * 90 + i) * 0.002 * k); cg.computeVertexNormals(); const cu = new THREE.Mesh(cg, mat('hairside' + L.hair, { map: hairTex(L.hair), side: THREE.DoubleSide })); cu.position.set(0, 0.035 * k, -0.01 * k); G.add(cu); }
   G.traverse((o) => { if (o.isMesh) { o.castShadow = true; } }); return G; }
 
 // ---- weapons and shields, built here and hung in the hand. Kinds from the SRD row: sword, glaive, maul, spear, dagger, axe, crossbow, bow, sling, shield

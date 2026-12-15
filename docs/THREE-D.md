@@ -70,6 +70,14 @@ of black empty space, I dont like that. the space has to be filled in with somet
   long hanging from its upper pair of black hooks, the lower pair folded against it, the round mouth and the two hound-ear flaps at
   its lower end; it sways, inches on the rope, and whips its lower end to strike. The fluecowl: a soot-black wrinkled tube from the
   flue that flares to 1.4 m over the fire, ribbed underneath with pale gills that pulse.
+- **The described people drawn as themselves (O52), first pass.** `tools/gen_looks.js` reads each description's dress and what they
+  carry into colours, garments and kit for the 3D builder (`game/js/people-looks.js`; an explicit `wear` in the data wins); a person
+  the looks describe is built from them (`person-<key>`): height, build, skin, hair and its style (new: bun, braid, shorn, shaggy,
+  long, loose, tonsure), beard, eyes, jaw, brow, nose, cheek and skull width, the coat's length, apron, shawl round the shoulders,
+  kerchief, cloak, mail, and what they hold. In the game every named person with a description is now drawn as them (seven at the
+  Watchhouse alone). `three.html?people=a,b,c` shows a lineup; `?solo=person-<key>` one. **Still to do (the deep polish, O53):** faces
+  told apart more strongly, hair shapes beyond the one cap, and the marks drawn (scars, burns, the Ring-Drawer's dots, Ottor's
+  missing brows, Gil's wooden leg).
 - **The depth of field on high ground**: the focus was measured to a point 1 m above sea level, so on the highland (about 95 m up)
   everything near the party was blurred and the beasts showed as pale ghosts. It is measured to the party's own ground now.
 

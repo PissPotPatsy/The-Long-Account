@@ -15,7 +15,7 @@ import { makeRng, Fight, FORMS } from './fight.js';
 import { Tactics, STONE } from './tactics.js';
 import { Cover, bladeClump } from './cover.js';
 import { makeBeast, poseBeast, hasBeast } from './beast.js';
-import { makeBody, pose as pose3d, arm as arm3d, has3d, weaponKind, kitOf as makeLookKit } from './body.js';
+import { makeBody, pose as pose3d, arm as arm3d, has3d, weaponKind, kitOf as makeLookKit, personByName } from './body.js';
 import { indexThings, thingsWithKit, kitAt, readGear, wear, canWear, takeOff, slotsFor, kgOf, blowOf, weaponOf, armourOf, SLOTS as GEAR_SLOTS } from './gear.js';
 import { loadSlice, loadRules } from './data.js';
 import { loadLevels } from './levels.js';
@@ -39,7 +39,7 @@ const say = (t) => { const e = $('tell'); e.textContent = t; e.classList.add('on
 const tex = (cv, rx = 1, rz = 1) => { const t = new THREE.CanvasTexture(cv); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(rx, rz); return t; };
 
 // ---- figures: one drawing per kind, shared by everyone of that kind
-const base = {}; const texOfKind = (k) => { if (!base[k]) { const s = sheet(k), t = new THREE.CanvasTexture(s.canvas); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; base[k] = { s, t }; } const b = base[k], t = b.t.clone(); t.repeat.set(1 / SHEET_COLS, 1 / SHEET_ROWS); t.needsUpdate = true; return { s: b.s, t }; };
+const base = {}; const texOfKind = (k) => { if (k.startsWith('person-')) k = 'folk-a';      /* a described person's drawn stand-in: the 3D body is what is seen */ if (!base[k]) { const s = sheet(k), t = new THREE.CanvasTexture(s.canvas); t.magFilter = t.minFilter = THREE.NearestFilter; t.generateMipmaps = false; t.colorSpace = THREE.SRGBColorSpace; base[k] = { s, t }; } const b = base[k], t = b.t.clone(); t.repeat.set(1 / SHEET_COLS, 1 / SHEET_ROWS); t.needsUpdate = true; return { s: b.s, t }; };
 const STRIDE = { gravenback: 1.8, greymaw: 1.25, 'greymaw-yellow': 1.25, boar: 1.0, rook: 0.24 };      // metres to one walk cycle
 // a blow's phases (O46): the attack frames' wind-up runs to 0.4 of the strip, the strike to 0.6, the stop holds by 0.65, the recoil goes home
 function phaseK(e, [w, s, st, r]) { return e < w ? 0.4 * e / w : e < w + s ? 0.4 + 0.2 * (e - w) / s : e < w + s + st ? 0.6 + 0.05 * (e - w - s) / st : Math.min(1, 0.65 + 0.35 * (e - w - s - st) / r); }
@@ -1777,7 +1777,7 @@ function standPeople() {
       if (storyHas('W16') && names.filter((q) => /hired escorts/.test(q)).length > 1) names.splice(names.map((q) => /hired escorts/.test(q)).lastIndexOf(true), 1);      // after W16 Brother Coll has one escort left (Harne died in the Fold's rear range; Dack, his arm broken, stays)
       names.forEach((nm, i) => { let h = 0; for (const c of nm + i) h = (h * 31 + c.charCodeAt(0)) >>> 0; const band = /Doleman|band/i.test(w.who);
         for (let tr = 0; tr < 10; tr++) { const a = i * 2.2 + tr * 0.7 + p.n * 0.37, fx = at[0] + Math.cos(a) * r * (1 + tr * 0.12), fz = at[1] + Math.sin(a) * r * (r > 2.4 ? 1 : 0.75) * (1 + tr * 0.12); if (!dry(fx, fz) || blocked(fx, fz)) continue;
-          const f = new Fig(band ? 'folk-e' : kin ? KIN_KIND[nm] : kindFor(nm, names.indexOf(nm) === i ? 0 : 1, h), fx, fz, fx < at[0] ? 1 : -1); f.speed = 0; if (/child/i.test(nm)) f.small = 0.72; f.update(0); people.push({ fig: f, name: nm, who: w.who, where: w.where, when: w.when }); stood++; (state.peopleAt = state.peopleAt || []).push([nm, Math.round(fx), Math.round(fz)]); break; } });
+          const f = new Fig(band ? 'folk-e' : kin ? (!NO3D && personByName(nm) ? 'person-' + personByName(nm) : KIN_KIND[nm]) : kindFor(nm, names.indexOf(nm) === i ? 0 : 1, h), fx, fz, fx < at[0] ? 1 : -1); f.speed = 0; if (/child/i.test(nm)) f.small = 0.72; f.update(0); people.push({ fig: f, name: nm, who: w.who, where: w.where, when: w.when }); stood++; (state.peopleAt = state.peopleAt || []).push([nm, Math.round(fx), Math.round(fz)]); break; } });
       if (!crowd) held.add(name); } }
   state.people = { stood, skipped };
 }
@@ -2284,7 +2284,7 @@ function setCrawler() {
 // kept or left.
 const hourFor = (pk) => clock.hour == null || whenHolds(pk.when, clock.part || dayPart(clock.hour));
 const PERSON_KIND = [[/Edrin/, 'folk-edrin'], [/Ossa Denn/, 'folk-ossa'], [/Sabeth Rill/, 'folk-sabeth'], [/Coll Hathe/, 'folk-coll'], [/^Reuben\b/, 'folk-reuben'], [/^Luke\b/, 'folk-luke'], [/Sella Morn/, 'folk-sella'], [/Bren Tal/, 'folk-bren'], [/Oren Vale/, 'folk-oren']];      // people the lore gives a look to, drawn as themselves (art.js FOLKS)
-const kindFor = (nm, i, h) => { for (const [re, k] of PERSON_KIND) if (re.test(nm)) return k; if (/hired escorts/.test(nm) && i === 0) return 'folk-desk'; return 'folk-' + 'abcd'[h % 4]; };      // the first of Brother Coll's escorts carries his travelling desk
+const kindFor = (nm, i, h) => { if (!NO3D && i === 0) { const pk = personByName(nm); if (pk) return 'person-' + pk; } for (const [re, k] of PERSON_KIND) if (re.test(nm)) return k; if (/hired escorts/.test(nm) && i === 0) return 'folk-desk'; return 'folk-' + 'abcd'[h % 4]; };      // the first of Brother Coll's escorts carries his travelling desk
 const NUMS = { two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7 };
 const KIN = ['Hesh Split-Lip', 'Sere', 'Kett', 'Brik', 'Iss', 'Moth'], KIN_KIND = { 'Hesh Split-Lip': 'folk-hesh', Sere: 'folk-sere', Kett: 'folk-kett', Brik: 'folk-brik', Iss: 'folk-iss', Moth: 'folk-moth' };
 const storyHas = (id) => { try { const s = JSON.parse(localStorage.getItem('long-account-story-1') || 'null'); return !!(s && (s.done || []).includes(id)); } catch (e) { return false; } };
