@@ -267,9 +267,11 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
    - No empty black in any view (O48, 21:59): the sky, the far country and the land's edges always drawn, on the Bell Road first.
    - Every person and beast a real 3D model, rigged and animated in the browser, in place of the flat drawn figures: the three first, then the people, then the beasts. Built in the Godot workshop (`tools/bake/`) or in three.js from the game's own shapes, never imported from elsewhere (O22), and checked from the game's own camera.
    - The weight of a blow (O46) carried into the 3D animation: the wind-up, strike, stop and recoil per weapon, and each weapon drawn as itself in the hand.
+   - **Every named person described and drawn (O52):** a full description (looks, face, build, dress, age, manner) for each named person who has none, written into `lore/people-additions/looks.md`, then each rendered in 3D from it, face first. Taken after the beasts.
+   - **A deep polish over every person and beast (O53)** once all are in 3D; then on down the road map.
    - The ground (V1; the owner, 15 Dec 00:39, through the chat that designed it: "tell the game chat to pick it up"): taken after the beasts and before the props and buildings, because they stand on it. What it takes is under V1.
    - Props and buildings finished to the same standard, then the look pass (V) in 3D.
-4c. **Companions (O50).** The thaw's roster of six to ten, found and recruited, from the five ways and new ways built on more SRD 5.1 classes with their spells taken out (the workings stay the only magic); in the winter the lore's own people fight beside the three for a beat as guests. Who they are is put to the owner before it is written.
+4c. **Companions (O50).** The thaw's roster of six to ten, found and recruited, from the five ways and new ways built on more SRD 5.1 classes with their spells taken out (the workings stay the only magic); in the winter the lore's own people fight beside the three for a beat as guests. Who they are is left to Claude (O52); the owner is told what was chosen.
 5. **G2, gear found, earned and bought.**
    - Searches (F) find what each place's sheet holds.
    - Hunters and beats leave or reward what the lore gives.
@@ -382,3 +384,5 @@ written under "Sittings". The look pass (V) and the polish (P) below stay as wri
 - 2026-12-15, 00:39, the owner: "tell the game chat to pick it up": the lie of the land goes into the game here, as V1 (see V1 above for what it takes). The chat that made the ground leaves the game to this one.
 - **Sitting 97, third part: the quarry-troll and the ogre in 3D; the highland's depth of field mended.** `game/js/body.js` (troll and ogre looks and heads, crust textures, the two-fist pound, big-frame controls), `game/js/region.js` (bodies built at the bestiary's height are not scaled again; the focus measured to the party's own ground), `game/three.html` (`?big`, `?solo=`). **Checks:** the full run.
 - **Sitting 97, fourth part: the gallery-crawler in 3D (first pass).** `game/js/beast.js` (the crawler from the bestiary's witnessed traits; the builder's new controls), `game/three.html` (`?solo=` takes beasts). **Checks:** the full run.
+- 2026-12-15, 01:07 and 01:08, the owner: O52 (the proposals approved; the rest, the companions and V1's timing, left to Claude; every named person described and drawn) and O53 (a deep polish on every person and beast when all are done, then on down the list). In `lore/CANON.md` and 4b above.
+- **Sitting 98: the peat-boar in 3D; the beasts' leg tops tucked in; O52 and O53 recorded.** `game/js/beast.js`, `lore/CANON.md`, `docs/THREE-D.md`. **Checks:** the full run.

@@ -52,6 +52,10 @@ of black empty space, I dont like that. the space has to be filled in with somet
   hindquarters crouched low, claws, a wet nose, and a head that turns on its own while the body waits. No tail, ears or eye colour
   are witnessed; it has none of the first and small flat ears and dark eyes (new). The beast builder now takes girth, foreleg
   weight, hind height, muzzle and skull size, ears, tail, claws and a hairless hide. Still to do: the upper legs read as flat panels.
+- **The peat-boar in 3D**, from the bestiary: 0.88 m at the shoulder, a deep barrel on short legs, the head carried low, a long
+  snout ending in a blunt disc, tusks, a bristle crest down the spine, a thin tail, and a hide caked in peat. Small pricked ears and
+  small dark eyes are a pig's own (approved under O52). The beasts' leg tops now tuck into the body (no flat panels on the crawler
+  or the Greymaw), and a long muzzle is scaled with the animal's size.
 - **The depth of field on high ground**: the focus was measured to a point 1 m above sea level, so on the highland (about 95 m up)
   everything near the party was blurred and the beasts showed as pale ghosts. It is measured to the party's own ground now.
 
