@@ -1,5 +1,5 @@
 {
- "status": "New to this game (O44), waiting on the owner. The three's sheets on the open rules (SRD 5.1, CC BY 4.0, see NOTICE.md). Their walks, skills, levels and own turns are levels.json's and walks.json's (approved, O39). Hit points, Armour Class, attack bonus and damage are the Causeway slice's, which every fight has used since F2. The abilities are the open rules' standard set with the human's one more in each (walks.json: 16, 15, 14, 13, 11, 9), placed to fit those numbers as near as they go; where they cannot fit, 'differs' says so.",
+ "status": "New to this game (O44), waiting on the owner. The three's sheets on the open rules (SRD 5.1, CC BY 4.0, see NOTICE.md). Their walks, skills, levels and own turns are levels.json's and walks.json's (approved, O39). Hit points, Armour Class, attack bonus and damage are the Causeway slice's, which every fight has used since F2. The abilities are the open rules' standard set with the human's one more in each (walks.json: 16, 15, 14, 13, 11, 9), placed to fit those numbers as near as they go; where they cannot fit, 'differs' says so. From G1 (sitting 96), Armour Class, the attacks and their dice come from what each wears and wields (data/rules/gear.json, game/js/gear.js); the numbers here are what the kit gives at chapter 3, but for Edda's Armour Class (see 'differs').",
  "speed_m": 9,
  "rafe": {
   "name": "Rafe Sedley", "way": "Drilled (SRD 5.1 Fighter, the Champion)", "level": 3,
@@ -34,7 +34,7 @@
   "name": "Edda", "way": "Strong-backed (SRD 5.1 Barbarian, the Berserker)", "level": 3,
   "abilities": { "str": 16, "dex": 9, "con": 15, "int": 11, "wis": 13, "cha": 14 },
   "saves": ["str", "con"], "skills": { "Athletics": "str", "Nature": "int", "Survival": "wis" },
-  "armour": "none: Hard to kill (Unarmored Defense)", "ac": 12, "hp": 30, "hit_die": "d12",
+  "armour": "none: Hard to kill (Unarmored Defense)", "ac": 11, "hp": 30, "hit_die": "d12",
   "attacks": [ { "id": "maul", "name": "The fence-maul (a maul)", "kind": "melee", "dmg": [2, 6, 3], "type": "bludgeoning", "reach_m": 1.5 },
                { "id": "stake", "name": "The oak stake (a spear)", "kind": "melee", "dmg": [1, 6, 3], "type": "piercing", "reach_m": 1.5 } ],
   "features": [
@@ -43,6 +43,6 @@
    "Set (a Readied attack with the stake): the first thing to come into her reach runs onto it.",
    "Danger Sense and Frenzy are on her sheet, not yet played."
   ],
-  "differs": "Hard to kill gives 10 + Dexterity (−1) + Constitution (+2) = 11; the slice gives 12, kept until the owner rules. The open rules give a level 3 Strong-backed 32 hit points; the slice's 30 is kept."
+  "differs": "From G1 (sitting 96) the gear sets Armour Class by the open rules: Hard to kill gives 10 + Dexterity (−1) + Constitution (+2) = 11, so 11 is played; the Causeway slice's 12 is no longer used. The open rules give a level 3 Strong-backed 32 hit points; the slice's 30 is kept."
  }
 }

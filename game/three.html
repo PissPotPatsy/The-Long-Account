@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Account: the three in 3D</title>
+<style>
+html,body{margin:0;height:100%;background:#1b1d1f;color:#e8e1cf;font:14px/1.4 Georgia,serif;overflow:hidden}
+#ui{position:fixed;left:14px;bottom:14px;display:flex;gap:6px;flex-wrap:wrap;max-width:90vw}
+#ui button{font:13px Georgia,serif;padding:3px 9px;background:#d9d2bf;border:0;border-left:3px solid #8a2b20;cursor:pointer}
+#cap{position:fixed;left:14px;top:12px;margin:0;max-width:60vw}
+#cap b{font-weight:normal;font-size:22px;display:block}
+</style>
+</head>
+<body>
+<p id="cap"><b>The three, in three dimensions</b>Rafe, Merrick and Edda as they are built for the game (O48). Drag to turn them. New, waiting on the owner.</p>
+<div id="ui"></div>
+<script type="module">
+import * as THREE from './vendor/three.module.js';
+import { makeBody, pose, arm } from './js/body.js';
+import { makeBeast, poseBeast } from './js/beast.js';
+const R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); R.setPixelRatio(Math.min(2, devicePixelRatio)); R.setSize(innerWidth, innerHeight); R.outputColorSpace = THREE.SRGBColorSpace; R.toneMapping = THREE.ACESFilmicToneMapping; R.toneMappingExposure = 1.05; R.shadowMap.enabled = true; R.shadowMap.type = THREE.PCFSoftShadowMap; document.body.prepend(R.domElement);
+const S = new THREE.Scene(); S.background = new THREE.Color(0x2a2e31); S.fog = new THREE.Fog(0x2a2e31, 9, 30);
+const cam = new THREE.PerspectiveCamera(32, innerWidth / innerHeight, 0.1, 100); cam.position.set(0.7, 1.55, 7.2); cam.lookAt(0.7, 0.85, 0);
+S.add(new THREE.HemisphereLight(0x9aa6b3, 0x4d463f, 1.4)); const sun = new THREE.DirectionalLight(0xffc49a, 2.2); sun.position.set(-3, 6, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.camera.left = -4; sun.shadow.camera.right = 4; sun.shadow.camera.top = 4; sun.shadow.camera.bottom = -2; sun.shadow.bias = -0.0004; S.add(sun);
+const rim = new THREE.DirectionalLight(0x8fb0d0, 0.9); rim.position.set(2, 3, -5); S.add(rim);
+const ground = new THREE.Mesh(new THREE.CircleGeometry(12, 48), new THREE.MeshStandardMaterial({ color: 0x4a463f, roughness: 1 })); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; S.add(ground);
+const KIT = { rafe: { right: 'sword', left: 'shield' }, merrick: { right: 'glaive' }, edda: { right: 'maul', back: 'stake' } };
+const bodies = ['rafe', 'merrick', 'edda'].map((id, i) => { const b = makeBody(id); arm(b, KIT[id]); b.group.position.x = (i - 1) * 1.35; b.group.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(b.group); return b; });
+const dogs = ['greymaw', 'greymaw-yellow'].map((k, i) => { const d = makeBeast(k); d.group.position.set(2.5 + i * 0.2, 0, -0.6 + i * 1.3); d.group.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } }); S.add(d.group); return d; });
+const folkShow = ['goblin', 'ork-cleaver', 'folk-edrin', 'folk-r', 'folk-ossa', 'folk-boy', 'folk-hesh', 'folk-sere', 'folk-brik', 'folk-qb', 'lew', 'folk-oren'].map((k, i) => { const b = makeBody(k); arm(b, b.look.kit || {}); b.group.position.set(-4.4 + (i % 5) * 1.1, 0, -3 - Math.floor(i / 5) * 1.6); b.group.traverse((o) => { if (o.isMesh) o.castShadow = true; }); b.group.visible = /folk/.test(location.search); S.add(b.group); return b; });
+const V = { anim: 'ready', k: 0, t: 0, yaw: 0.35, playing: true };
+window.__view = { set(o) { Object.assign(V, o); if (o.cam) { cam.position.set(...o.cam); cam.lookAt(...(o.at || [0, 1, 0])); } draw(); }, bodies, R, S, cam };
+const ui = document.getElementById('ui'); for (const a of ['idle', 'ready', 'walk', 'run', 'attack', 'hurt', 'fall']) { const b = document.createElement('button'); b.textContent = a; b.onclick = () => { V.anim = a; V.t0 = performance.now(); V.playing = true; }; ui.append(b); }
+let drag = null; addEventListener('pointerdown', (e) => { drag = e.clientX; }); addEventListener('pointerup', () => { drag = null; }); addEventListener('pointermove', (e) => { if (drag != null) { V.yaw += (e.clientX - drag) * 0.01; drag = e.clientX; } });
+addEventListener('resize', () => { R.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; cam.updateProjectionMatrix(); });
+const DUR = { walk: 1.1, run: 0.7, attack: 1.0, hurt: 0.6, fall: 1.4 };
+function draw() { for (const b of bodies) { b.group.rotation.y = V.yaw; pose(b, V.anim, V.k, V.t, { ready: V.anim !== 'idle', speed: V.anim === 'run' ? 4.5 : V.anim === 'walk' ? 2.3 : 0 }); } for (const b of folkShow) { b.group.rotation.y = V.yaw * 0.6; pose(b, V.anim, V.k, V.t, { ready: false }); }
+  for (const d of dogs) { d.group.rotation.y = V.yaw - 0.6; poseBeast(d, V.anim === 'run' ? 'run' : V.anim, V.k, V.t, { ready: V.anim !== 'idle' }); } R.render(S, cam); }
+function loop(ms) { if (V.playing) { V.t = ms / 1000; const d = DUR[V.anim]; if (d) { const e = (ms - (V.t0 || 0)) / 1000; V.k = V.anim === 'walk' || V.anim === 'run' ? (e / d) % 1 : Math.min(0.999, (e / d) % (d + 0.8) / d); } } draw(); requestAnimationFrame(loop); }
+if (!/still/.test(location.search)) requestAnimationFrame(loop); else { V.playing = false; draw(); }
+</script>
+</body>
+</html>

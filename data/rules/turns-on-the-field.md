@@ -56,7 +56,19 @@ The party moves about the field to gain advantage, and takes high ground for ran
 
 Every fight with what hunts in the country: Greymaw, goblins, orks on the road and in their den, the quarry-trolls, the ogre, the gravenback, the peat-boar and the sinkbreath. Since sitting 93 (T3, first part), the special fights too: the gallery-crawler, the fluecowl, the clapperhang and the slabfleece.
 
-Still played the old way until they are moved over: the story's beats (W0 to W23), the Causeway gap and Coldbarrow's drains.
+Since sitting 94 (T3, second part), the story's fights too: W0's guardroom passage, W2's yard and passage, W3's yard, hall and ditch, the Causeway gap, Coldbarrow's drains, W12's pipe, W15's third arch and W16's corridor. Still on the old fight: W1's and W14's Greymaw (the beat's own pack), and Lew Ashby's last stand in W3, which is a staged fight of his alone.
+
+## The beats' fights on the field (T3, second part; new, by rule)
+
+- **Where they stand.** The three begin in the places of the formation chosen (Z X C V: the File, the Wall, the Wedge, the Ring); in a pipe or a drain, one behind another. Foes begin where they stand, or in front of the company if they are far off.
+- **Narrow ground is narrow.** A passage, a pipe or a vault is only as wide as its walls. Nobody passes through another's place, so in the pipe only the front can strike, and the bill reaches over a shoulder because it is 3 m long.
+- **In a pipe** the maul cannot be swung and no stake can be set; the stake can still be thrust.
+- **Floor and Roof** (W12, and after it whenever Rafe and Edda are together): Rafe's action, Edda's reaction. Rafe goes flat with the point and Edda rams the cudgel over his back (the open rules' club, 1d4), both with advantage. She must be at his back, within 1.6 m.
+- **The Crab** (W16, and after it for Rafe and Merrick): one's action, the other's reaction, back to back within 1.6 m. Each strikes what is on his own side, and neither is caught between front and back until the one who called it acts again. In W16, two Crabs bring the two out.
+- **Caught between** (W16's corridor): one of the party with a foe in reach in front and another behind is struck with advantage.
+- **The Hang** (the Causeway gap, all three present): Rafe's action on a foe with a shield; the shield is down for two of its turns (its Armour Class falls by the shield's 2), and Merrick's bill and Edda's maul come in with advantage on their reactions, the maul with 2d6 more.
+- **W15:** the lime only holds the thing in the roof (Blinded, two of its turns), lamp oil and fire then drive it off, and it is never brought below 1 hit point.
+- Every beat keeps its own end: the book's costs said and written however the blows fell, and a lost fight starting the beat again.
 
 ## The special fights on the field (T3, first part; new, by rule)
 
@@ -67,8 +79,25 @@ Still played the old way until they are moved over: the story's beats (W0 to W23
 - **The charge** (SRD 5.1 Giant goat). On its first turn the ram runs (a Dash) at the nearest if a wall or a drop is at the company's side, and otherwise round the others at the farthest, from behind and with advantage. If it ran 6 m (20 feet), or came out of the run it began in the country, the ram does 2d4 more and the one it hits makes a Strength saving throw against 13 or is knocked prone. Edda's footing keeps her up.
 - **Breaking off.** The clapperhang goes back up its rope, the fluecowl up the flue and the old ram back to the flock, each with its own line, when it breaks as a pack does.
 
+## Gear in the turns (G1, sitting 96)
+
+- Armour Class, each attack's bonus and die, and reach or range now come from what each person wears and wields (`data/rules/gear.json`, `game/js/gear.js`), on the SRD 5.1's own rows: armour's base and the Dexterity it allows, a shield's +2, finesse, light, heavy, two-handed, versatile, reach, thrown, ammunition and loading. Edda's Armour Class is the open rules' 11 (Hard to kill), not the slice's 12.
+- Bows, crossbows and slings shoot with Dexterity, at their own ranges, and from 2 m or more above with advantage (O44). A shot spends one piece of ammunition; half are found again after the fight. A loading weapon shoots once a turn, whatever the number of blows.
+- A thrown weapon (the stake, a knife) lies where it fell until the fight is over.
+- Two-weapon fighting: after a blow with a light weapon in the right hand, a bonus action blow with a light weapon in the left.
+- **The weight of a blow** (O46, new): a hit with a heavy weapon that is swung (the maul, the greataxe, the greatsword) can throw the struck one back 1.5 m: a Strength save against 8 + the striker's proficiency + Strength modifier, if the ground behind is clear; Huge and larger are not moved. In the drawing every blow has its wind-up, strike, stop and recoil timed to the weapon, and the struck is thrown back by its weight.
+- In a pipe or a drain a heavy weapon without reach cannot be swung (this replaces the rule written for the maul alone).
+
+## Shared turns and follow-ups (O49, sitting 96)
+
+The owner (22:01): "find out how the chain attacks work in baldurs gate 3 and lets do it that way. It cant be an overplayed thing." That game has no separate chain system: party members next to each other in the turn order share a turn and act in it in any order, and one sets up what the next follows up. So, new here:
+
+- **Shared turns.** When two or three of the company stand next to each other in the initiative order, they take one turn between them, acting in any order and coming back ("Act with ..."). Each still has their own movement, action, bonus action and reaction.
+- **Openings.** A foe is opened when one of the company knocks it down (Hook), throws it back (a heavy blow), holds it (the close hold), blinds it (lime), drags its shield down (the Hang), counts it (Help) or calls the mark on it. It stays open until the one who opened it acts again.
+- **Follow-ups**, once a turn each, only on a foe a companion opened: Close in behind, a blow in reach does 1d4 more; Loose on the turn, a ranged or thrown blow does 1d4 more; Each blow on the last, the follow-up has advantage. Call the mark is a bonus action, once a fight.
+- The free reaction strikes of sitting 95's chains are gone. In 300 tree-mode fights: 300 marks called and 220 follow-ups, against 1,046 chains before.
+
 ## Not done yet
 
-- **The workings in a fight.** None of the three knows one in the lore (`levels.json`), so the first that can be shown needs a companion who has one, or the party learning one. That is the owner's call.
-- **The joint acts and the formations** as places on the field: Floor and Roof, the Crab, the Hang, the File, the Wall, the Wedge and the Ring.
-- **The beats' fights**, moved over one at a time with their own counters.
+- W1's and W14's Greymaw (each beat's own pack) are still the old fight, and so is Lew Ashby's last stand in W3.
+- Guests (Lew, the escorts) do not yet stand beside the party on the field.

@@ -1,0 +1,58 @@
+# Everyone and everything in 3D (road map 4b; O48, O51)
+
+The owner, 14 Dec 2026, 22:05 Detroit time: "I do want everyone and everything to be 3D. spend as much time working on all the 3D
+assets that you possibly can. I want this too look really really good." And at 21:59: "the image of the bell road country has a lot
+of black empty space, I dont like that. the space has to be filled in with something."
+
+## How it is built
+
+- **No imported models, no build step (O22).** Every figure is built in the browser by the game's own code, from its own shapes, with
+  its own textures painted on canvases. three.js draws it, as it draws the rest of the world.
+- **People** (`game/js/body.js`): a skeleton of nineteen bones (hips, spine, chest, neck, head, both shoulders, arms, forearms, hands,
+  thighs, shins and feet). The skin is swept ring by ring along the bones and bound to them, so knees, elbows and the waist bend as
+  one surface. Over the skin: the under-tunic, the coat (ring mail, scale, mail or wool, with its skirt over the thighs), the belt,
+  an apron, a scarf or a kerchief, boots, and a cloak hung from the shoulders on bones of its own that swing behind a walk. The head
+  is modelled from its profile: jaw, cheeks, brow and nose shaped into each ring, eyes, brows, ears, mouth and hair (cropped,
+  thinning or tied back).
+- **What they hold** follows the gear (G1): the right hand, the left (a shield on the forearm, or a weapon), and the weapon carried
+  at the back. Swords, the bill, the maul, spears and stakes, knives, axes, crossbows, bows, slings and the round targe are each
+  made here. On a two-handed weapon the left hand reaches for the haft by itself (two-bone reach from the shoulder).
+- **The moves** are posed from the same phases the drawn figures used: idle with breath, ready, walk, run, attack, hurt and fall. A
+  blow is shaped by its weapon: an overhead swing for the maul, a thrust for the bill and the stake, a cut for the sword, an aim and
+  a loose for a crossbow or bow. Its wind-up, strike, stop and recoil are timed to the weapon's weight (O46, `gear.json` "blows").
+- **The ground** (`game/js/cover.js`): the country is cut into 16 m squares. Each square near the camera is filled by its own seed,
+  the same each visit: in the hills winter moor-grass in clumps, short grass, heather, dead bracken, rushes in the wet, stones,
+  scree and moss; in the fen sedge, rush, peat hags and water-moss. Nothing grows on a way, in a land, in a house or in deep water.
+- **No black anywhere (O48):** where nothing stands the view is the weather's haze, and the land goes on 1.5 km past the country's
+  edge under it, rising into far ridges in the hills and lying low and wet in the fen.
+- `game/three.html` shows the three side by side under a game light, turning, with every move on a button.
+
+## Done (sitting 96)
+
+- Rafe, Merrick and Edda in 3D, in the country, the fights and the beats (`?flat` keeps the drawn figures, for comparison).
+- The ground cover in every country; the land past the edges; the haze for a background.
+- The Greymaw and the yellow dog in 3D (`game/js/beast.js`): a four-footed skeleton of twenty-one bones (hips, back, chest, neck, head, jaw, a three-bone tail, three bones and a paw to each leg), a deep chest and a tucked belly, the long muzzle and the jaw that opens on the bite, one ear up and one torn and folded, the collar grown into the neck, a matted coat painted here; walk, trot, stalk with the head low, the lunge and bite, hurt, and the fall onto its side. The yellow dog's near forefoot is white.
+
+## Done (sitting 97)
+
+- **The three refined:** the head is now sculpted (`makeHead` in `body.js`): a skull with a jaw that squares before it narrows to the chin, a brow ridge, eye sockets, the bridge and tip of the nose, cheekbones, lips; warmer at the cheeks, nose and lips, darker in the sockets, and the short beard's shadow on Rafe and Merrick; eyes with an iris, a pupil and both lids; brows; ears with their rims; hair as a second skin over the skull with its own line (cropped, thinning, tied back with a knot). The trunk now has the breadth of the shoulders and their slope to a fuller neck; the shards at the shoulders are gone. On a two-handed weapon the left hand takes the haft only when ready or striking.
+- **The folk in 3D:** every drawn folk figure whose look the game holds (the Watchhouse's and the Bell Road's people, the Gutter Kin, Old Edrin with his white beard and bib, his runner with her staff, Ossa Denn's apron, Sere's stick, Brik's frame, Sella Morn's rod, Luke Hesketh's spear, Oren Vale's mail, the queue's pails and jars, W11's boy small and barefoot with the table knife, Lew Ashby with his axe) is a body built from its own colours and marks. Off-screen figures are no longer drawn, and each head is three draws, so a crowd stays light.
+
+- **The goblin and the ork in 3D**, built on the people's skeleton because they stand and carry, from the bestiary alone: the goblin small, narrow, stooped, long in the forearm, grey-green, its eyes large and gold where they take the light, one ear tall and swept back and the other torn and folded, a rag and a stolen knife; the ork tall, heavy-boned and deep-chested, grey, a wide jaw with heavy lower teeth, a heavy brow and small eyes, a Watch shield and a cleaver (the shield gone when it is split).
+- **The fen's reeds and sedge in 3D** in place of the drawn tufts: twenty thousand reed clumps and eighteen thousand sedge, each turned its own way.
+
+## Next, in order
+
+1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
+   wounds the story gives them (Merrick's arm, Rafe's ribs and cheek, Edda's calf) shown, and the fall and the death made whole.
+2. The people: done for every drawn look; still to come, faces and clothes told apart person by person from their entries.
+3. The beasts, one at a time, each from the bestiary alone (the Greymaw, the goblin and the ork done): the ork, the troll, the ogre, the
+   gallery-crawler, the boar, the slabfleece, the clapperhang, the fluecowl, the sinkbreath and the gravenback. Each gets its own
+   skeleton (four legs, six, or a long low body) and its own moves.
+4. Props and buildings finished to the same standard, then the look pass (V) in 3D: light and shadow, weather that moves the
+   grass and the cloth, water, and the deep polish.
+
+## New, waiting on the owner
+
+Every proportion, colour, shape and move of the three; their hair and faces (the lore gives Rafe lean, Merrick big and Edda's age,
+not their faces); every plant and stone of the ground cover and how thick it grows; the far ridges.
