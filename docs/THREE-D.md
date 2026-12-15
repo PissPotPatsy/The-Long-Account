@@ -257,6 +257,21 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
 - The drawing room and the garden office's swollen door are left as they were: the lore names nothing more in the drawing room, and the
   office's door has no wall of its own in the built wing.
 
+### Props, eighth part: the highland edge's marks, the drovers' benches (sitting 111)
+
+- **The Hewers' Cross (z1-23)** had not been drawn: the place-props rule looked for "stone cross" and its sheet says "the cross". It now
+  stands where the road meets the hewers' old track (atlas). Its cold-light mark is worn into its face, three short strokes and a ring
+  (the Z1 book, Q15), drawn pale enough to show in poor light.
+- **The Charter Stones' first post:** the lead seal let into its top, stamped with the Crown's mark (site-z1-59-1).
+- **Coldbarrow:** the best tools in the smithies' racks carry a glim-wright's mark, shown as a faint cold sheen where it is cut (atlas).
+  The blood channels are now red-brown, as the atlas says they still are after thirty years.
+- **Bellwether Yard's drovers' hall (Z3):** the three benches carry the drovers' marks and their dogs' names, cut by different knives
+  (atlas). The names (Gyp, Ranter, Fly, Jess, Shep, Wisp, Floss, Corrie, Bess) and the marks are new; each name was checked against the
+  lore.
+- Already there and left as they were: the fortified store's troughs, stores and five beds, the fixed anvil, the working hoist and its
+  chain, the slaughter quarter's roofs and hanging racks, the Warm Skeps' house marks, Wilmot's gatepost notches, and the gate's SOUTH.
+- New: the mark's strokes and wear, which tools are marked, the seal's size, the dogs' names and the marks.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
