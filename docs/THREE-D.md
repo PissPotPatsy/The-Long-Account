@@ -331,6 +331,25 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
   and the timetable's hours and its two lines about horses. Each name was checked against the lore. The timetable's stages are the
   Bell Road's own places in road order.
 
+### Props, eleventh part: the venting slopes; the props pass closed for the built country (sitting 114)
+
+- **The Bloom drifts (z1-6, z1-13):** still hollows with grey dust lying like snow, white threads in the soil, and the spores
+  hanging still (they do not rise like the vents' steam). The miners' dead lie there, three in the east hollow and two in the west.
+  Corpse-caps fruit from each body, and each has a brass tag on a thong at the neck: a stair of three steps over a number
+  (`brassTag()` in `words.js`; the novel's Company tag). The numbers are new.
+- **The flower ground (z1-7):** green turf in a grey season, in soft patches. Primroses lie low among their leaves, and coltsfoot
+  stands on scaly stalks with no leaf yet. Steam curls off the warm stones, and bees are out a month early (atlas).
+- **The vent line (z1-14):** seven cracks across the hill with sulphur and salt crusting their lips, a fumarole's low cone at every
+  other crack, and steam. There is a pool hot enough to boil. On the warm rock above one crack, a row of slagskinks lie chins-up
+  (the sheet's "small black lizards"; the bestiary: a row on a wall means a live flue behind it).
+- **The edge of the venting slopes (z1-19):** the warm turf beginning at the road's edge, greener, with the first steam.
+- **The Greystair fork (z1-5):** a fork stone with two arrows cut, one worn almost away, so you must know which arm is which.
+- Each place's door frame is retired. A place that stands on its own way is now set off to the side that leaves the way fastest;
+  a place off its way stays where the sheet puts it.
+- **The props pass is closed for the built country.** The only frames left stand for plans not yet built: Low Harrow and
+  Brackenreach (R) and Kell Tor's tarn (K). Next is the look pass, V2 (textures) first.
+- **New:** every size, count, colour and place above, and the tags' numbers.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
