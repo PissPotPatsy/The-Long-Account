@@ -122,6 +122,10 @@ of black empty space, I dont like that. the space has to be filled in with somet
   sleeves to the wrist, a little open at the cuff (mail, scale and rings keep the short sleeve); its skirt falls by the description's
   length (a short coat to the knee, a gown or robe to the calf, flaring); aprons show. Beastmen keep their own cut.
 
+- **The novel's wounds, bound (sitting 101).** `body.js` `wound()`: a linen wrap with the old stain through it, tied to the limb's
+  bone. Merrick's eel bite in the calf from chapter 6 and Edda's thigh from chapter 27, the only wounds the novel gives the three; the
+  game puts them on from the chapter the story has reached (`region.js` `dress3d`). The left leg is new.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the

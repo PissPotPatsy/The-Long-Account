@@ -512,6 +512,15 @@ export function weaponMesh(kind) { const g = new THREE.Group(), add = (geo, m, x
   return g; }
 export function weaponKind(srd) { const s = (srd || '').toLowerCase(); if (!s) return null; if (s === 'shield') return 'shield'; if (/crossbow/.test(s)) return 'crossbow'; if (/bow/.test(s)) return 'bow'; if (/sling/.test(s)) return 'sling'; if (/glaive|halberd|pike|lance/.test(s)) return 'glaive'; if (/maul|warhammer|greatclub|club|mace|morningstar|flail/.test(s)) return /maul|greatclub/.test(s) ? 'maul' : 'axe'; if (/axe|pick|sickle/.test(s)) return 'axe'; if (/spear|javelin|trident|quarterstaff/.test(s)) return 'spear'; if (/dagger|dart/.test(s)) return 'dagger'; return 'sword'; }
 // put things in the hands: right (main), left (shield or off-hand), back (a weapon carried ready, or the shield slung)
+// the story's wounds, bound (sitting 101): a linen wrap on the limb, tied to its bone, with the old stain coming through. Only the
+// novel's own: Merrick's eel bite in the calf from chapter 6 (held-the-gate.md) and Edda's thigh from chapter 27 (STORY-CONSTRAINTS.md).
+// Which leg is not written: the left is new.
+export function wound(body, where) { if (body.wound) { body.wound.parent && body.wound.parent.remove(body.wound); body.wound = null; } if (!where) return;
+  const bone = body.bones[where === 'thigh' ? 'thighL' : 'shinL'], L = body.look, k = L.h / 1.78, len = where === 'thigh' ? 0.13 : 0.11, r = (where === 'thigh' ? 0.078 : 0.054) * (L.limb || 1) * (where === 'thigh' ? (L.thigh || 1) : 1) + 0.006;
+  const g = new THREE.CylinderGeometry(r, r * 1.03, len * k, 14, 3, true), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const a = Math.atan2(p.getZ(i), p.getX(i)); p.setX(i, p.getX(i) * (1 + 0.04 * Math.sin(a * 3 + p.getY(i) * 60))); } g.computeVertexNormals();
+  const t = canvasTex('bandage' + where, 64, 64, (c, w, h) => { seed = 53; c.fillStyle = '#cfc6ae'; c.fillRect(0, 0, w, h); c.strokeStyle = 'rgba(120,108,88,0.5)'; for (let y = 0; y < h; y += 9) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y + 5); c.stroke(); }
+    c.fillStyle = 'rgba(110,52,38,0.42)'; c.beginPath(); c.ellipse(w * 0.5, h * 0.55, w * 0.18, h * 0.16, 0, 0, 7); c.fill(); for (let i = 0; i < 200; i++) { c.fillStyle = `rgba(90,80,64,${0.15 + rnd() * 0.2})`; c.fillRect(rnd() * w, rnd() * h, 1, 1); } });
+  const m = new THREE.Mesh(g, mat('bandage' + where, { map: t, roughness: 0.95, side: THREE.DoubleSide })); m.position.set(0, -(where === 'thigh' ? 0.45 : 0.5) * (L.h * 0.49 * (L.legK || 1) * 0.5), where === 'thigh' ? 0.004 : 0.006); m.castShadow = true; bone.add(m); body.wound = m; }
 export function arm(body, kit) { for (const k of ['right', 'left', 'back']) { if (body.kit[k]) { body.kit[k].parent && body.kit[k].parent.remove(body.kit[k]); body.kit[k] = null; } }
   const hang = (where, kind) => { if (!kind) return; const m = weaponMesh(kind); body.kit[where] = m; m.userData.kind = kind; if (body.look && body.look.wscale) m.scale.setScalar(body.look.wscale);
     if (where === 'right') { body.bones.handR.add(m); m.position.set(0, -0.08, 0.035); m.rotation.set(Math.PI / 2, 0, 0); }

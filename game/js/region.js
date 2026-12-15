@@ -15,7 +15,7 @@ import { makeRng, Fight, FORMS } from './fight.js';
 import { Tactics, STONE } from './tactics.js';
 import { Cover, bladeClump } from './cover.js';
 import { makeBeast, poseBeast, hasBeast } from './beast.js';
-import { makeBody, pose as pose3d, arm as arm3d, has3d, weaponKind, kitOf as makeLookKit, personByName } from './body.js';
+import { makeBody, pose as pose3d, arm as arm3d, wound as wound3d, has3d, weaponKind, kitOf as makeLookKit, personByName } from './body.js';
 import { indexThings, thingsWithKit, kitAt, readGear, wear, canWear, takeOff, slotsFor, kgOf, blowOf, weaponOf, armourOf, SLOTS as GEAR_SLOTS } from './gear.js';
 import { loadSlice, loadRules } from './data.js';
 import { loadLevels } from './levels.js';
@@ -3683,7 +3683,8 @@ function gearSave() { try { localStorage.setItem(GEAR_KEY, JSON.stringify(GEAR_S
 // O48: what the 3D figures hold follows the gear: the right hand, the left (a shield or a weapon), and the weapon carried at the back
 function dress3d() { if (!GEAR_S || !THINGS) return; for (const id of ['rafe', 'merrick', 'edda']) { const f = party[IX[id]], K = GEAR_S.kits[id]; if (!f || !f.body || !K) continue;
   const kd = (key) => { const t = key && THINGS.get(key); if (!t) return null; if (t.class === 'shield') return 'shield'; const r = t.rule || {}; const k = weaponKind(r.srd); return key === 'edda-stake' ? 'stake' : k; };
-  arm3d(f.body, { right: kd(K.main), left: kd(K.off), back: kd(K.belt) || (K.off ? null : (K.pack || []).map(kd).find((k) => k === 'shield') || null) }); } }
+  arm3d(f.body, { right: kd(K.main), left: kd(K.off), back: kd(K.belt) || (K.off ? null : (K.pack || []).map(kd).find((k) => k === 'shield') || null) });
+  const ch = GEAR_S.ch || 0, w = id === 'merrick' && ch >= 6 ? 'calf' : id === 'edda' && ch >= 27 ? 'thigh' : null; if ((f.body.wound && f.body.wound.userData.w) !== w) { wound3d(f.body, w); if (f.body.wound) f.body.wound.userData.w = w; } } }      // the novel's wounds, bound, from their chapters (sitting 101)
 function gearNow() { if (!GEAR) return null; const ch = gearChapter(); if (GEAR_S && GEAR_S.ch === ch) return GEAR_S; let s = GEAR_S; if (!s) try { s = JSON.parse(localStorage.getItem(GEAR_KEY) || 'null'); } catch (e) { s = null; }
   const out = { ch, kits: {} };
   for (const id of ['rafe', 'merrick', 'edda']) { const want = kitAt(GEAR, id, ch), line = new Set(GEAR.the_three[id].kit.map((e) => e.key || e.thing)), have = new Set(kitKeys(want));
