@@ -31,10 +31,10 @@ export class Tactics {
   next() {
     if (this.over) return null;
     for (let k = 0; k < this.order.length; k++) {
-      this.turnIx++; if (this.turnIx >= this.order.length) { this.turnIx = 0; this.round++; this.emit({ t: 'round', n: this.round + 1 }); }
+      this.turnIx++; if (this.turnIx >= this.order.length) { this.turnIx = 0; this.round++; for (const w of this.wards || []) w.left--; this.emit({ t: 'round', n: this.round + 1 }); }
       const u = this.current(); if (u.down || u.stable) continue;
       if (u.dying) { this.deathSave(u); if (this.over) return null; continue; }      // the open rules' death saving throw, on the dying one's own turn
-      u.moveLeft = u.speed; u.actionUsed = false; u.bonusUsed = false; u.reactionUsed = false; u.dodging = false; u.disengaged = false; u.dashed = false; u.attacksLeft = 0; u.readied = u.readied && u.readied.keep ? u.readied : null; u.helped = u.helped || null; u.reckless = false;
+      u.moveLeft = u.speed; u.actionUsed = false; u.bonusUsed = false; u.reactionUsed = false; u.dodging = false; u.disengaged = false; u.dashed = false; u.attacksLeft = 0; u.readied = u.readied && u.readied.keep ? u.readied : null; u.helped = u.helped || null; u.reckless = false; u.footing = false;
       if (u.rage && u.rage.on) { u.rage.rounds = (u.rage.rounds || 0) + 1; if (!u.rage.hit && u.rage.rounds > 1) { u.rage.on = false; this.emit({ t: 'say', id: u.id, text: `${u.name} lets the anger go: she struck nothing and was struck by nothing.` }); } u.rage && (u.rage.hit = false); }
       if (u.surgeLeft) u.surgeLeft = 0;
       this.emit({ t: 'turn', id: u.id, side: u.side, round: this.round + 1 });
@@ -59,6 +59,8 @@ export class Tactics {
     const n = Math.ceil(can / 0.5), dx = (x - u.x) / L, dz = (z - u.z) / L; let went = 0;
     for (let i = 1; i <= n; i++) { const s = Math.min(can, i * 0.5), nx = u.x + dx * (s - went), nz = u.z + dz * (s - went);
       if (!this.field.canStand(nx, nz) || this.units.some((v) => v !== u && !v.down && Math.hypot(v.x - nx, v.z - nz) < 0.7)) break;
+      if (u.beast && this.crossesWard(u.x, u.z, nx, nz)) { this.emit({ t: 'say', id: u.id, text: `${u.name} comes to the salt line and will not cross it.` }); break; }
+      if (u.frightOf) { const f = this.unit(u.frightOf); if (f && Math.hypot(f.x - nx, f.z - nz) < Math.hypot(f.x - u.x, f.z - u.z) - 0.01) break; }      // frightened: it will not come nearer
       const before = this.foes(u).filter((f) => !f.reactionUsed && this.dist(f, u) <= this.reachOf(f) + 0.05);
       const ox = u.x, oz = u.z; u.x = nx; u.z = nz; u.moveLeft -= s - went; went = s;
       if (!u.disengaged) for (const f of before) if (this.dist(f, u) > this.reachOf(f) + 0.05 && !f.reactionUsed && !f.down && !f.prone) {      // left its reach
@@ -89,6 +91,7 @@ export class Tactics {
     if (a.reckless && !ranged) adv.push('the heavy blow (Reckless Attack)');
     if (t.reckless) adv.push(`${t.name} struck recklessly`);
     if (o.extraAdv) adv.push(o.extraAdv);
+    if (a.frightOf) dis.push(`${a.name} is frightened (the hush)`);
     // Rafe's Guard (the Protection style, his drill of the shield): a foe striking someone within 1.5 m of him has disadvantage
     if (!o.reaction) { const g = this.units.find((g) => g.side === t.side && g !== t && !g.down && g.guard && !g.reactionUsed && this.dist(g, t) <= REACH + 0.05);
       if (g && !ranged) { g.reactionUsed = true; dis.push(`${g.name}'s shield across (Guard, his reaction)`); } }
@@ -99,7 +102,7 @@ export class Tactics {
     const d = this.dist(a, t), ranged = atk.kind !== 'melee';
     if (!ranged && d > (atk.reach || REACH) + 0.05) return false; if (ranged && atk.range && d > atk.range[1]) return false;
     const sw = this.sway(a, t, atk, o), r1 = this.d(20), r2 = sw.mode === 'plain' ? null : this.d(20), r = sw.mode === 'adv' ? Math.max(r1, r2) : sw.mode === 'dis' ? Math.min(r1, r2) : r1;
-    const cover = ranged ? this.coverOf(a, t) : 0, ac = t.ac + cover, bonus = atk.atk, total = r + bonus;
+    const cover = ranged ? this.coverOf(a, t) : 0, ac = t.ac + cover; let bonus = atk.atk, steadyRoll = 0; if (a.steady && !o.reaction) { steadyRoll = this.d(4); a.steady = false; } const total = r + bonus + steadyRoll;
     const critOn = a.critOn || 20, crit = r >= critOn, hit = r !== 1 && (crit || total >= ac);
     if (t.helpedBy && t.helpedBy.side === a.side) t.helpedBy = null;
     let dmg = 0, dice = [], plus = 0;
@@ -110,7 +113,7 @@ export class Tactics {
       t.hp = Math.max(t.noKill ? 1 : 0, t.hp - dmg); }
     const why = [...sw.adv.map((x) => '+ ' + x), ...sw.dis.map((x) => '− ' + x)];
     this.emit({ t: 'attack', from: a.id, to: t.id, name: atk.name, ranged, roll: r, rolls: r2 == null ? [r1] : [r1, r2], mode: sw.mode, why, bonus, total, ac: t.ac, cover, hit, crit, dice, plus, dmg, dmgText: fmtDice(atk.dmg), reaction: !!o.reaction,
-      text: `${a.name}, ${atk.name}, at ${t.name}: d20 ${r2 == null ? r : `${r1} and ${r2}, ${sw.mode === 'adv' ? 'the better' : 'the worse'} ${r}`} + ${bonus} = ${total} against AC ${t.ac}${cover ? ` + ${cover} cover` : ''} (${ac}): ${crit ? 'a critical hit' : hit ? 'a hit' : 'a miss'}${hit ? `, ${dice.join(' + ')}${plus ? ` + ${plus}` : ''} = ${dmg} damage` : ''}.${why.length ? ' ' + why.join('; ') + '.' : ''}` });
+      text: `${a.name}, ${atk.name}, at ${t.name}: d20 ${r2 == null ? r : `${r1} and ${r2}, ${sw.mode === 'adv' ? 'the better' : 'the worse'} ${r}`} + ${bonus}${steadyRoll ? ` + d4 ${steadyRoll} (the steady hand)` : ''} = ${total} against AC ${t.ac}${cover ? ` + ${cover} cover` : ''} (${ac}): ${crit ? 'a critical hit' : hit ? 'a hit' : 'a miss'}${hit ? `, ${dice.join(' + ')}${plus ? ` + ${plus}` : ''} = ${dmg} damage` : ''}.${why.length ? ' ' + why.join('; ') + '.' : ''}` });
     if (hit) this.afterHit(t, dmg);
     this.check(); return hit;
   }
@@ -136,7 +139,7 @@ export class Tactics {
       if (!u.actionUsed) { u.actionUsed = true; u.attacksLeft = (u.extraAttacks || 0); } else u.attacksLeft--;
       if (extra.reckless && u.recklessOk) { u.reckless = true; }
       this.attack(u, t, atk); if (kind === 'throw') u.attacksLeft = 0; return true; }
-    if (kind === 'dash') { u.actionUsed = true; u.moveLeft += u.speed; this.emit({ t: 'say', id, text: `${u.name} Dashes: ${u.speed.toFixed(1)} m more to move.` }); return true; }
+    if (kind === 'dash') { if (u.noDash) return false; u.actionUsed = true; u.moveLeft += u.speed; this.emit({ t: 'say', id, text: `${u.name} Dashes: ${u.speed.toFixed(1)} m more to move.` }); return true; }
     if (kind === 'disengage') { u.actionUsed = true; u.disengaged = true; this.emit({ t: 'say', id, text: `${u.name} Disengages: moving draws no opportunity attack this turn.` }); return true; }
     if (kind === 'dodge') { u.actionUsed = true; u.dodging = true; this.emit({ t: 'say', id, text: `${u.name} Dodges: attacks at ${u.name} are at disadvantage until the next turn.` }); return true; }
     if (kind === 'help') { if (!t || this.dist(u, t) > REACH + 0.05) return false; u.actionUsed = true; t.helpedBy = u; this.emit({ t: 'say', id, text: `${u.name} Counts it (the Help action): the next blow at ${t.name} by the company has advantage.` }); return true; }
@@ -145,7 +148,7 @@ export class Tactics {
     if (kind === 'guard') { u.actionUsed = true; u.guard = true; this.emit({ t: 'say', id, text: `${u.name} sets the shield (Guard): one blow at someone beside him is made at disadvantage, his reaction.` }); return true; }
     if (kind === 'shove') { const atk = this.mainAttack(u); if (!t || this.dist(u, t) > (atk.reach || REACH) + 0.05) return false; u.actionUsed = true;
       const a = this.d(20), b = this.d(20), ma = u.athletics || 0, mb = Math.max(t.athletics || mod(t.strScore), t.acrobatics || mod(t.dexScore || t.dex)), ok = a + ma >= b + mb;
-      if (ok) t.prone = true;
+      if (ok && t.footing) this.emit({ t: 'say', id: t.id, text: `${t.name}'s footing holds: the ground keeps her.` }); if (ok && !t.footing) t.prone = true;
       this.emit({ t: 'roll', kind: 'shove', from: id, to: t.id, text: `${u.name} Hooks (a Shove): Athletics d20 ${a} + ${ma} = ${a + ma} against ${t.name}'s d20 ${b} + ${mb} = ${b + mb}: ${ok ? `${t.name} goes down, prone` : 'it keeps its feet'}.` }); this.check(); return true; }
     if (kind === 'set') { u.actionUsed = true; u.readied = { name: 'stake', attack: u.attacks.find((a) => a.id === 'stake') || this.mainAttack(u) }; this.emit({ t: 'say', id, text: `${u.name} sets the stake (a Readied attack): the first thing to come into her reach runs onto it.` }); return true; }
     if (kind === 'second-wind') { if (u.bonusUsed || !u.secondWind || u.uses.secondWind) return false; u.bonusUsed = true; u.uses.secondWind = 1; const r = this.d(10), g = r + u.level; u.hp = Math.min(u.max, u.hp + g); this.emit({ t: 'roll', kind: 'heal', from: id, text: `${u.name} gets his breath (Second Wind, a bonus action): d10 ${r} + ${u.level} = ${g} hit points back.` }); return true; }
@@ -153,8 +156,33 @@ export class Tactics {
     if (kind === 'surge') { if (!u.surge || u.uses.surge || !u.actionUsed) return false; u.uses.surge = 1; u.actionUsed = false; u.attacksLeft = 0; this.emit({ t: 'say', id, text: `${u.name}: the second effort (Action Surge). One more action this turn.` }); return true; }
     return false;
   }
+  // the chill (the lore): a working is paid in hit dice; with none left, a level of exhaustion
+  chill(u, what) { if ((u.hd || 0) > 0) { u.hd--; this.emit({ t: 'say', id: u.id, text: `${what} chills ${u.name}: one hit die spent (${u.hd} of ${u.hdMax} left).` }); } else { u.exhaustion = (u.exhaustion || 0) + 1; this.emit({ t: 'say', id: u.id, text: `${what} chills ${u.name}, who has no hit dice left: a level of exhaustion (${u.exhaustion}).` }); } }
+  workDC(u) { return 8 + (u.prof || 2) + mod(u.chaScore); }
+  // the workings in a fight (data/rules/workings.json, data/things/crafts.json): spoken, so heard; paid in warmth
+  work(id, name, targetId) {
+    const u = this.unit(id); if (!u || u !== this.current() || this.over || !(u.workings || []).includes(name)) return false; const t = targetId ? this.unit(targetId) : null;
+    const heard = { 'The hush': 6, 'The steady hand': 1.5, 'The footing': 3, Staunch: 6, 'The ward': 7.5, 'Cold light': 3 }[name] || 3;
+    if (name === 'The steady hand' || name === 'The footing') { if (u.bonusUsed) return false;
+      if (name === 'The steady hand') { if (!t || t.side !== u.side || t === u || this.dist(u, t) > REACH + 0.05) return false; t.steady = true; }
+      else { u.footing = true; }
+      u.bonusUsed = true; this.emit({ t: 'work', id, name, to: t && t.id, text: name === 'The footing' ? `${u.name} speaks the footing to the ground (a bonus action): not knocked down or moved until the next turn. Heard at ${heard} m.` : `${u.name} speaks the steady hand into ${t.name}'s ear (a bonus action): 1d4 on the next attack. Heard at ${heard} m.` }); this.chill(u, name); return true; }
+    if (u.actionUsed) return false;
+    if (name === 'Staunch') { if (!t || !t.dying || this.dist(u, t) > REACH + 0.05) return false; u.actionUsed = true; t.dying = false; t.stable = true; u.noDash = true; this.emit({ t: 'work', id, name, to: t.id, text: `${u.name} speaks Staunch over ${t.name}: the bleeding stops, and ${t.name} is stable. Heard at ${heard} m. ${u.name} cannot Dash again before a long rest.` }); this.chill(u, name); return true; }
+    if (name === 'The hush') { if (!t || t.side === u.side || !t.beast || this.dist(u, t) > 6.05) return false; u.actionUsed = true;
+      const dh = this.height(u) - this.height(t), md = dh >= HIGH ? 'dis' : dh <= -HIGH ? 'adv' : 'plain', r1 = this.d(20), r2 = md === 'plain' ? null : this.d(20), r = md === 'dis' ? Math.min(r1, r2) : md === 'adv' ? Math.max(r1, r2) : r1, sv = t.wisSave != null ? t.wisSave : mod(t.wisScore), dc = this.workDC(u), ok = r + sv >= dc;
+      if (!ok) { t.frightOf = u.id; t.frightLeft = 1; }
+      this.emit({ t: 'work', id, name, to: t.id, text: `${u.name} says the hush at ${t.name}: its Wisdom save d20 ${r2 == null ? r : `${r1} and ${r2}, ${md === 'dis' ? 'the worse' : 'the better'} ${r}`} ${sv >= 0 ? '+' : '−'} ${Math.abs(sv)} = ${r + sv} against ${dc}${md === 'dis' ? ' (from higher ground)' : md === 'adv' ? ' (from lower ground)' : ''}: ${ok ? 'it shakes it off' : `it is frightened of ${u.name} until the end of its next turn`}. Heard at ${heard} m.` }); this.chill(u, name); return true; }
+    if (name === 'The ward') { const door = this.field.doorAt && this.field.doorAt(u.x, u.z); if (!door || !(this.field.salt && this.field.salt() > 0)) return false; u.actionUsed = true; this.field.useSalt && this.field.useSalt(); (this.wards = this.wards || []).push({ a: door.a, b: door.b, left: 20 });
+      this.emit({ t: 'work', id, name, text: `${u.name} speaks the ward over a line of salt across the doorway: for twenty rounds no beast crosses it. People can. Heard at ${heard} m.` }); this.chill(u, name); return true; }
+    if (name === 'Cold light') { if (u.holding) return false; u.actionUsed = true; u.holding = 'Cold light'; if (u.shield) { u.ac -= u.shield; u.shieldDown = true; }
+      this.emit({ t: 'work', id, name, text: `${u.name} raises cold light in the left hand: dim blue light for 6 m, and no shield while it is held. Heard at ${heard} m.` }); this.chill(u, name); return true; }
+    return false; }
+  letGo(id) { const u = this.unit(id); if (!u || !u.holding) return false; this.emit({ t: 'say', id, text: `${u.name} lets the ${u.holding.toLowerCase()} go.` }); u.holding = null; if (u.shieldDown) { u.ac += u.shield; u.shieldDown = false; } return true; }
+  // does a step from a to b cross a ward's line? (two segments crossing)
+  crossesWard(ax, az, bx, bz) { for (const w of this.wards || []) { if (w.left <= 0) continue; const [cx, cz] = w.a, [dx, dz] = w.b, d = (bx - ax) * (dz - cz) - (bz - az) * (dx - cx); if (Math.abs(d) < 1e-9) continue; const t = ((cx - ax) * (dz - cz) - (cz - az) * (dx - cx)) / d, s2 = ((cx - ax) * (bz - az) - (cz - az) * (bx - ax)) / d; if (t >= 0 && t <= 1 && s2 >= 0 && s2 <= 1) return true; } return false; }
   canHit(u, t, atk) { if (!t || t.down) return false; const d = this.dist(u, t); return atk.kind === 'melee' ? d <= (atk.reach || REACH) + 0.05 : d <= (atk.range ? atk.range[1] : 18); }
-  endTurn(id) { const u = this.unit(id); if (!u || u !== this.current()) return false; if (u.givingGround) u.givingGround = false; this.emit({ t: 'end-turn', id }); this.next(); return true; }
+  endTurn(id) { const u = this.unit(id); if (!u || u !== this.current()) return false; if (u.frightOf) { u.frightLeft--; if (u.frightLeft < 0 || u.frightLeft === 0) { u.frightOf = null; } } u.footing = u.footingKeep ? u.footing : u.footing; if (u.givingGround) u.givingGround = false; this.emit({ t: 'end-turn', id }); this.next(); return true; }
   check() {
     if (this.over) return;
     const pe = this.live('enemy'), pp = this.live('party');
