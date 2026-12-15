@@ -221,6 +221,22 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
   archive gives them.
 - Coldbarrow's gate already carries SOUTH and its line (an earlier sitting); the fifth pier has no words of its own in the lore beyond the board's.
 
+### Props, sixth part: the chapel's figures, the kiln's dead man (sitting 109)
+
+- **Halwen's Chapel of the Kept Hand, inside** (`keptHandChapel`; `lore/halwen-house-private-chapel.md`, which calls itself proposed
+  lore): five carved figures in shallow niches, each with a strip of cloth tied over its eyes, nose and mouth. Saint Edras stands
+  behind the altar with his closed hand raised and a flame above it. The woman with the water vessel and the watcher with the
+  shuttered lamp are on the uphill wall; the kneeling soldier with his shield and the child holding an adult's empty glove are on the
+  east wall. The rail is sawn away but for the gate's two uprights, one with the pale scar where a hand rested, and its posts' pale-cut
+  stubs. The family's padded kneelers are there, the altar's corners are worn pale, its lamp hollow is empty, and a patch of its base
+  has been broken open and put back. Behind it lie two pins, a bead, a folded cloth, a child's cup handle, bent nails, and one cleaner
+  nail wrapped in pale thread. New: where each niche is, every shape and size, the cloths' colours.
+- **The Split Kiln:** the dead man's place (the atlas's own new site), his long draw-rake, shovel, riddle and bar under a low heap of
+  lime by the working kiln's draw-hole, the oldest layers crusted, lumps and dust where each year's lime was thrown; and sea-shells in
+  the chalk cut's faces (atlas). New: which side of the draw-hole, the tools, the shells' kinds and count.
+- Edrin's bell in its frame with its tongue bound in felt, Rook's Stair's inspection board and chalk marks, and Coldbarrow's smithies'
+  tools and gate words were already drawn; the lore gives none of them words beyond what is there.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the

@@ -131,3 +131,14 @@ export function mileBoard() { const W = 512, Hh = 384, c = document.createElemen
   let y = 62; lines.forEach(([t, s]) => { g.font = font(s > 36 ? 'serif' : 'thin', s); g.textAlign = 'center'; g.fillStyle = 'rgba(22,18,14,0.9)'; g.fillText(t, W / 2 + (r() - 0.5) * 4, y, W - 40); y += s * 1.5 + 6; });
   for (const [x, yy] of [[18, 18], [W - 18, 18], [18, Hh - 18], [W - 18, Hh - 18]]) { g.fillStyle = '#3a2a1e'; g.beginPath(); g.arc(x, yy, 5, 0, Math.PI * 2); g.fill(); }
   return c; }
+
+// ---- the Split Kiln's chalk (atlas: "Sea-shells show in the chalk"): the chalk's own speckle with a few small shells in it, fanned
+// and ribbed, some broken, as a tile for the cut's faces. Their kinds and count are new.
+export function shellChalk() { const W = 128, c = document.createElement('canvas'); c.width = c.height = W; const g = c.getContext('2d'), r = rng(3612);
+  g.fillStyle = '#d8d6cc'; g.fillRect(0, 0, W, W); const cols = ['#e8e6dc', '#c8c4b6', '#f0eee6', '#bcb8aa', '#d0ccbc'];
+  for (let i = 0; i < 1800; i++) { g.fillStyle = cols[Math.floor(r() * cols.length)]; g.fillRect(Math.floor(r() * W), Math.floor(r() * W), 1 + Math.floor(r() * 4), 1 + Math.floor(r() * 2)); }
+  for (let i = 0; i < 3; i++) { const x = 14 + r() * 100, y = 14 + r() * 100, s = 5 + r() * 4, a = r() * Math.PI * 2, broken = r() < 0.35; g.save(); g.translate(x, y); g.rotate(a);
+    g.fillStyle = '#c6c0ae'; g.beginPath(); g.moveTo(0, s * 0.4); g.arc(0, s * 0.4, s, -Math.PI * 0.85, broken ? -Math.PI * 0.4 : -Math.PI * 0.15); g.closePath(); g.fill();      // a fanned shell, or half of one
+    g.strokeStyle = '#a49e8e'; g.lineWidth = 1; for (let k = -3; k <= 3; k++) { const t = -Math.PI / 2 + k * 0.22; if (broken && t > -Math.PI * 0.4) continue; g.beginPath(); g.moveTo(0, s * 0.4); g.lineTo(Math.cos(t) * s, s * 0.4 + Math.sin(t) * s); g.stroke(); }
+    g.fillStyle = '#a49e8c'; g.fillRect(-2, s * 0.3, 4, 2); g.restore(); }
+  return c; }
