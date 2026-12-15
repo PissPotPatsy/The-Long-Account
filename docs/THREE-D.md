@@ -40,13 +40,22 @@ of black empty space, I dont like that. the space has to be filled in with somet
 
 - **The goblin and the ork in 3D**, built on the people's skeleton because they stand and carry, from the bestiary alone: the goblin small, narrow, stooped, long in the forearm, grey-green, its eyes large and gold where they take the light, one ear tall and swept back and the other torn and folded, a rag and a stolen knife; the ork tall, heavy-boned and deep-chested, grey, a wide jaw with heavy lower teeth, a heavy brow and small eyes, a Watch shield and a cleaver (the shield gone when it is split).
 - **The fen's reeds and sedge in 3D** in place of the drawn tufts: twenty thousand reed clumps and eighteen thousand sedge, each turned its own way.
+- **The Blind Quarry-Troll and the Blackfen Ogre in 3D**, from the bestiary alone and built at its heights (the troll 2.60 m hunched,
+  the ogre 3.05 m stooped; neither is scaled again in the game). The troll: huge forearms and fists, short thick legs, a hump of
+  shoulder round a low broad skull with a brow like a ledge, two shallow pits and no eyes, wide folded ear-flaps, and a hide caked
+  in plates of stone dust and lime; it pounds with both fists. The ogre: long arms, short bowed legs, the head low between the
+  shoulders, a sloping brow, a broad flat nose, small deep eyes, an underslung jaw, folded grey hide crusted with ash and mud, nothing
+  worn, and a stripped tree limb that hangs from its fist. New body controls for big frames: head size and sink, neck, hump, arm
+  and thigh girth, fists, leg length, crust textures, and weapon scale. `three.html?solo=troll` (or any kind) shows one alone.
+- **The depth of field on high ground**: the focus was measured to a point 1 m above sea level, so on the highland (about 95 m up)
+  everything near the party was blurred and the beasts showed as pale ghosts. It is measured to the party's own ground now.
 
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
    wounds the story gives them (Merrick's arm, Rafe's ribs and cheek, Edda's calf) shown, and the fall and the death made whole.
 2. The people: done for every drawn look; still to come, faces and clothes told apart person by person from their entries.
-3. The beasts, one at a time, each from the bestiary alone (the Greymaw, the goblin and the ork done): the ork, the troll, the ogre, the
+3. The beasts, one at a time, each from the bestiary alone (the Greymaw, the goblin, the ork, the troll and the ogre done): the
    gallery-crawler, the boar, the slabfleece, the clapperhang, the fluecowl, the sinkbreath and the gravenback. Each gets its own
    skeleton (four legs, six, or a long low body) and its own moves.
 4. Props and buildings finished to the same standard, then the look pass (V) in 3D: light and shadow, weather that moves the
