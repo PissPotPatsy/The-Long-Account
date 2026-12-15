@@ -196,6 +196,31 @@ short stretch of dressed road wall west of the orks' rubble, the Spore Hollow bo
 the feeding-ground stake with a cow skull and LEAVE on the way up to the Long Stable. In the Watchhouse, the Crown's three lines go on a
 panel over the lintel, the winter tally is cut in the north wall's inner face, and KEEP THE LAST COAL on the hearth plinth's face.
 
+### Props, fifth part: the Bell Road's words, and the Roofed Mile mended (sitting 108)
+
+`game/js/words.js` (new) paints each text or picture on a canvas with its own dice; `region.js` lays it where the lore puts it.
+
+- **The Roofed Mile's travellers' walls:** four recesses by z2-11 carry readable cuts in several hands over a ground of worn initials and
+  strokes: the atlas's boat, hand, a family's children with their ages (the Barrowby children) and cart, with names, dates and lines that
+  are all new. The old cuts date by the quays' years of the Compact (Y.), the later ones by S.
+- **The Roofed Mile mended.** Every piece of the gallery had been laid a quarter-turn out (`B` passed the road's heading where a box's
+  length needed the heading less a right angle), so the recesses' back walls stood edge-on and the arch rings and vault lay across the
+  road. The ground's six-metre grid and the far skirt's thirty-metre grid also sloped up through the arcade from the hill, burying the
+  inner wall. Now the walls, arches and vault run along the road, the hill starts a ground cell behind the inner wall, and the coarse
+  grounds under the gallery drop to its floor first.
+- **Halwen House's chapel:** the carved hand over the outer door redrawn as a relief, the fist closed round the flame's foot, the fingers
+  polished pale by touching, the flame's tip chipped (atlas; `halwen-house-private-chapel.md`). Inside, from that file's own words: the
+  covenant recess beside the altar, its upper promise almost untouched and its lower scratched through to the stone, with the easily
+  missed line at the foot; the memorial wall on the servants' side with MERET - LAUNDRY, OLD TAV - CARTER, a name struck past reading,
+  HE CAME BACK and NOT FOR US, crowded with initials (new).
+- **Darnel Cross:** the sign painted, a yellow sheaf and a white horse whose head and neck have gone to the bare boards; Ossa Denn's
+  charcoal on the split beam, a stroke across the crack and a date for each year from S.24 (the years after S.24 new); the beam a paler oak.
+- **Saint Vey's Fold:** the painted sky drawn to the ceiling's own shape (it had been one small picture stretched over 79 m of planks): blue,
+  clouds, swallows, one gold sun with a face over the middle of the room, flaking, the plank seams along the room.
+- **The Watchhouse:** the Roofed Mile board's copy nailed up inside on the north wall beside the winter tally, its five lines as the
+  archive gives them.
+- Coldbarrow's gate already carries SOUTH and its line (an earlier sitting); the fifth pier has no words of its own in the lore beyond the board's.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
