@@ -85,16 +85,28 @@ export function lookOf(kind) { if (LOOKS[kind]) return LOOKS[kind]; const key = 
     skin: F.skin || C0.skin, hair: F.hair, hairStyle: F.hairStyle || (fem ? 'tied' : (F.age || 30) > 50 ? 'thin' : 'cropped'), stubble: !fem && !young && !F.beard, age: F.age || 30, female: fem,
     coat: { tex: F.mail ? 'mail' : 'wool', col: F.mail ? '#7d8388' : F.cloth, base: F.cloth, len: F.coatLen || (fem ? 0.78 : 0.62) }, under: F.cloth, legs: F.pants, boots: F.bare ? (F.skin || C0.pale) : '#3a2e27', belt: '#4a3a2c',
     kerchief: F.kerchief, scarf: F.scarf, apron: F.apron || (F.bib ? '#5c4331' : null), cloak: F.cloak ? { col: F.cloak, len: 0.55 } : null, beard: F.beard, kit: { right: F.right || null, left: F.left || null, back: F.back || null } }; }
-export const has3d = (kind) => !!lookOf(kind);
+// the goblin and the ork (lore/bestiary.md): beasts, not people, built on the people's skeleton because they stand and carry. The goblin:
+// 1.20 to 1.40 m, narrow, long in the fingers and forearm, large mobile ears that fold when damaged and stay folded, grey to grey-green
+// skin that takes ash, large eyes that shine back torchlight; knives taken from the dead. The ork: 1.80 to 2.05 m, heavy-boned and deep-
+// chested, thick hide over the shoulders and forearms, a wide jaw with heavy lower teeth, grey to ash-brown; Watch shields and cleavers
+// it cannot make or mend. New: how each is shaped and coloured, the rag and the straps, the stoop.
+const BEASTMEN = {
+  goblin: { h: 1.3, sh: 0.15, hip: 0.12, chest: [0.12, 0.09], waist: [0.1, 0.08], limb: 0.78, arms: 1.22, skin: '#7a8070', hair: '#3a3a30', hairStyle: 'none', age: 30, head: 'goblin', hunch: 0.42, eyes: '#c8a24a',
+    coat: { tex: 'wool', col: '#4a463c', len: 0.3 }, under: '#7a8070', legs: '#7a8070', boots: '#6a7062', belt: '#3a2e24', kit: { right: 'dagger' } },
+  ork: { h: 1.95, sh: 0.27, hip: 0.19, chest: [0.235, 0.175], waist: [0.205, 0.155], limb: 1.38, arms: 1.06, skin: '#737066', hair: '#4a4640', hairStyle: 'none', age: 40, head: 'ork', hunch: 0.18, eyes: '#3a2a18',
+    coat: { tex: 'wool', col: '#584f43', len: 0.5 }, under: '#737066', legs: '#4a443a', boots: '#3a3028', belt: '#3a2e24', kit: { right: 'axe', left: 'shield' } } };
+BEASTMEN['ork-cleaver'] = BEASTMEN.ork; BEASTMEN['ork-bare'] = { ...BEASTMEN.ork, kit: { right: 'axe' } };
+export const has3d = (kind) => !!(BEASTMEN[kind] || lookOf(kind));
+export const kitOf = (kind) => { const L = BEASTMEN[kind] || lookOf(kind); return L ? L.kit || {} : null; };
 
 // ---- the bones: hips is the root; the figure faces +z, its left is +x
 const BONES = ['hips', 'spine', 'chest', 'neck', 'head', 'shL', 'armL', 'foreL', 'handL', 'shR', 'armR', 'foreR', 'handR', 'thighL', 'shinL', 'footL', 'thighR', 'shinR', 'footR'];
 const B = Object.fromEntries(BONES.map((b, i) => [b, i]));
 
 export function makeBody(kind, opts = {}) {
-  const L = { ...lookOf(kind), ...(opts.look || {}) }, H = L.h, k = H / 1.78, sh = L.sh, hipW = L.hip, lm = L.limb || 1;
+  const L = { ...(BEASTMEN[kind] || lookOf(kind)), ...(opts.look || {}) }, H = L.h, k = H / 1.78, sh = L.sh, hipW = L.hip, lm = L.limb || 1;
   const legLen = 0.49 * H, hipY = legLen + 0.045 * k, thighL = legLen * 0.5, shinL = legLen * 0.5 - 0.02, chestY = hipY + 0.25 * H * 0.98, neckY = hipY + 0.335 * H, headY = neckY + 0.06 * k;
-  const armTop = neckY - 0.035 * k, upperL = 0.175 * H, foreL = 0.155 * H;
+  const armTop = neckY - 0.035 * k, upperL = 0.175 * H * (L.arms || 1), foreL = 0.155 * H * (L.arms || 1);
   // the skeleton in its rest pose (arms hanging a little out from the body)
   const bones = BONES.map((n) => { const b = new THREE.Bone(); b.name = n; return b; }), P = (b, x, y, z) => bones[B[b]].position.set(x, y, z);
   P('hips', 0, hipY, 0); P('spine', 0, 0.12 * k, -0.005); P('chest', 0, chestY - hipY - 0.12 * k, -0.005); P('neck', 0, neckY - chestY, 0.005); P('head', 0, 0.06 * k, 0.01);
@@ -176,6 +188,11 @@ export function makeBody(kind, opts = {}) {
 const smth = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const bump = (d, r) => Math.max(0, 1 - (d / r) ** 2) ** 2;
 function sculpt(nx, ny, nz, L) { const age = clamp(((L.age || 30) - 25) / 30, 0, 1), fem = L.female ? 1 : 0;
+  if (L.head === 'goblin') { let x = nx * 0.07, y = ny * 0.1, z = nz * (nz > 0 ? 0.095 : 0.1); x *= 1 - smth(-0.1, -0.95, ny) * 0.55; z += smth(-0.3, -0.95, ny) * Math.max(0, nz) * 0.02; const front = smth(0.3, 0.95, nz), cx = Math.abs(nx);
+    z -= front * 0.02 * bump(Math.hypot(cx - 0.38, ny - 0.12), 0.26); z += front * bump(nx, 0.1) * smth(0.05, -0.1, ny) * smth(-0.35, -0.15, ny) * 0.012; z += front * 0.01 * bump(ny - 0.32, 0.12); return [x, y + 0.1, z]; }
+  if (L.head === 'ork') { let x = nx * 0.088, y = ny * (ny < 0 ? 0.122 : 0.11), z = nz * (nz > 0 ? 0.1 : 0.11); x *= 1 - smth(-0.6, -1, ny) * 0.25; const front = smth(0.3, 0.95, nz), cx = Math.abs(nx);
+    z += smth(-0.35, -0.9, ny) * Math.max(0, nz) * 0.03; z += front * 0.022 * bump(ny - 0.2, 0.13); z -= front * 0.012 * bump(Math.hypot(cx - 0.36, ny - 0.08), 0.16); z += front * bump(nx, 0.2) * bump(ny + 0.08, 0.18) * 0.014; x += Math.sign(nx) * 0.012 * bump(Math.hypot(cx - 0.7, ny + 0.45), 0.35);
+    return [x, y + 0.11, z]; }
   // the base: wider at the cheekbones than the jaw, a long skull behind, a flat face in front
   let rx = 0.074, ry = 0.118, rz = 0.1; if (nz < 0) rz = 0.108; if (ny < 0) ry = 0.112;
   let x = nx * rx, y = ny * ry, z = nz * rz;
@@ -205,19 +222,23 @@ export function makeHead(L, k) { const G = new THREE.Group(), W = 48, H = 34, P 
   const skinM = mat('headskin', { map: skinTex('#ffffff'), vertexColors: true, roughness: 0.62 }), parts = [g];
   const add = (geo, col, x, y, z, rx = 0, ry = 0, rz = 0) => { geo.computeVertexNormals(); geo = geo.index ? geo.toNonIndexed() : geo; geo.rotateX(rx); geo.rotateY(ry); geo.rotateZ(rz); geo.translate(x, y, z); const c = new THREE.Color(col), n = geo.attributes.position.count, C = new Float32Array(n * 3); for (let i = 0; i < n; i++) { C[i * 3] = c.r; C[i * 3 + 1] = c.g; C[i * 3 + 2] = c.b; } geo.setAttribute('color', new THREE.BufferAttribute(C, 3)); if (!geo.attributes.uv) geo.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(n * 2), 2)); parts.push(geo); };
   // the eyes, set in the sockets, with an upper and a lower lid over each
-  const lidC = new THREE.Color(L.skin).multiplyScalar(0.9), irisC = L.eyes || '#4a3a28';
-  for (const s2 of [1, -1]) { const ex = s2 * 0.03 * k, ey = (0.11 + 0.012) * k, ez = 0.074 * k;
+  const lidC = new THREE.Color(L.skin).multiplyScalar(0.9), irisC = L.eyes || '#4a3a28', gob = L.head === 'goblin', ork = L.head === 'ork', er = gob ? 0.017 : ork ? 0.0095 : 0.0108;
+  for (const s2 of [1, -1]) { const ex = s2 * (gob ? 0.034 : 0.03) * k, ey = (gob ? 0.115 : ork ? 0.12 : 0.122) * k, ez = (gob ? 0.07 : ork ? 0.088 : 0.074) * k;
+    if (gob || ork) { add(new THREE.SphereGeometry(er * k, 14, 10), gob ? '#c8a24a' : '#5a4a2a', ex, ey, ez); add(new THREE.CircleGeometry(er * 0.45 * k, 10), '#0a0806', ex, ey, ez + er * 0.98 * k); add(new THREE.SphereGeometry(er * 1.1 * k, 14, 6, 0, Math.PI * 2, 0, Math.PI * 0.3), lidC, ex, ey, ez, 0.4); continue; }
     add(new THREE.SphereGeometry(0.0108 * k, 14, 10), '#d8d0c0', ex, ey, ez); add(new THREE.CircleGeometry(0.0055 * k, 12), irisC, ex, ey, ez + 0.0106 * k); add(new THREE.CircleGeometry(0.0024 * k, 8), '#0a0806', ex, ey, ez + 0.0108 * k);
     add(new THREE.SphereGeometry(0.0118 * k, 14, 6, 0, Math.PI * 2, 0, Math.PI * 0.36), lidC, ex, ey, ez, 0.35); add(new THREE.SphereGeometry(0.0116 * k, 14, 5, 0, Math.PI * 2, Math.PI * 0.7, Math.PI * 0.3), lidC, ex, ey, ez, -0.25); }
   // the brows: short bars following the ridge
   const browC = new THREE.Color(L.hair).multiplyScalar(0.75);
   for (const s2 of [1, -1]) { add(new THREE.CapsuleGeometry(0.0032 * k * (L.brow || 1), 0.024 * k, 3, 6), browC, s2 * 0.032 * k, 0.141 * k, 0.094 * k, 0, s2 * 0.3, Math.PI / 2 + s2 * 0.12); }
-  // the ears: a flattened shell with its rim, set back on the sides at the eyes' height
+  // the ears: a flattened shell with its rim, set back on the sides at the eyes' height (the goblin's large, swept back; one torn and folded)
   const earC = new THREE.Color(L.skin).multiplyScalar(0.95);
-  for (const s2 of [1, -1]) { const eg = new THREE.SphereGeometry(0.03 * k, 10, 8); eg.scale(0.32, 1, 0.62); add(eg, earC, s2 * 0.073 * k, 0.095 * k, -0.005 * k, 0, s2 * 0.35, 0); add(new THREE.TorusGeometry(0.019 * k, 0.0042 * k, 5, 12, Math.PI * 1.4), earC, s2 * 0.077 * k, 0.1 * k, -0.006 * k, 0, s2 * Math.PI / 2, -Math.PI * 0.2); }
+  if (gob) for (const s2 of [1, -1]) { const eg = new THREE.ConeGeometry(0.042 * k, s2 > 0 ? 0.17 * k : 0.08 * k, 6); eg.scale(1, 1, 0.28); add(eg, earC, s2 * 0.09 * k, (s2 > 0 ? 0.135 : 0.09) * k, -0.02 * k, s2 > 0 ? -0.55 : -1.9, 0, -s2 * (s2 > 0 ? 1.25 : 2.0)); }
+  if (ork) for (const s2 of [1, -1]) add(new THREE.ConeGeometry(0.008 * k, 0.03 * k, 5), '#d9d3bf', s2 * 0.035 * k, 0.03 * k, 0.1 * k, 0, 0, 0);      // the heavy lower teeth
+  if (!gob) for (const s2 of [1, -1]) { const eg = new THREE.SphereGeometry(0.03 * k, 10, 8); eg.scale(0.32, 1, 0.62); add(eg, earC, s2 * 0.073 * k, 0.095 * k, -0.005 * k, 0, s2 * 0.35, 0); add(new THREE.TorusGeometry(0.019 * k, 0.0042 * k, 5, 12, Math.PI * 1.4), earC, s2 * 0.077 * k, 0.1 * k, -0.006 * k, 0, s2 * Math.PI / 2, -Math.PI * 0.2); }
   { let n = 0; const ok = parts.map((q) => (q.index ? q.toNonIndexed() : q)); for (const q of ok) n += q.attributes.position.count; const Pm = new Float32Array(n * 3), Cm = new Float32Array(n * 3), Nm = new Float32Array(n * 3), Um = new Float32Array(n * 2); let o = 0; for (const q of ok) { Pm.set(q.attributes.position.array, o * 3); Nm.set(q.attributes.normal.array, o * 3); Cm.set(q.attributes.color.array, o * 3); Um.set(q.attributes.uv.array, o * 2); o += q.attributes.position.count; }
     const mg = new THREE.BufferGeometry(); mg.setAttribute('position', new THREE.BufferAttribute(Pm, 3)); mg.setAttribute('color', new THREE.BufferAttribute(Cm, 3)); mg.setAttribute('uv', new THREE.BufferAttribute(Um, 2)); mg.setAttribute('normal', new THREE.BufferAttribute(Nm, 3)); G.add(new THREE.Mesh(mg, skinM)); }
   // the hair: the head's own sphere a little larger, drawn back inside the skull below the hairline; thinning at the front with age
+  if (L.hairStyle === 'none') { G.traverse((o) => { if (o.isMesh) o.castShadow = true; }); return G; }
   const line = L.hairStyle === 'thin' ? 0.42 : L.hairStyle === 'tied' ? 0.2 : 0.28, HP = [];
   for (let i = 0; i <= H; i++) { const v = i / H, th = v * Math.PI; for (let j = 0; j <= W; j++) { const ph = j / W * Math.PI * 2, nx = Math.sin(th) * Math.sin(ph), ny = Math.cos(th), nz = Math.sin(th) * Math.cos(ph), p = sculpt(nx, ny, nz, L);
       const hl = nz > 0 ? line + nz * 0.1 : -0.35 + Math.max(0, Math.abs(nx) - 0.6) * 0.6, edgeY = Math.abs(nx) > 0.7 && nz > -0.2 ? Math.max(hl, 0.12) : hl, inside = smth(edgeY - 0.04, edgeY + 0.02, ny), grow = L.hairStyle === 'thin' ? 0.004 : L.hairStyle === 'cropped' ? 0.007 : 0.011;
@@ -296,7 +317,7 @@ function setRot(body, name, x, y, z) { const i = BONES.indexOf(name); e.set(x, y
 export function pose(body, name, k, t, o = {}) {
   let p; if (name === 'walk' || name === 'run') p = walk(body, k, o.ready, name === 'run'); else if (name === 'attack') p = between(attackKeys(body), k); else if (name === 'hurt') p = between(hurtKeys(body), k); else if (name === 'fall') p = between(fallKeys(body), k);
   else { p = stance(body, name === 'ready'); const br = Math.sin(t * 1.7) * 0.5 + 0.5; p.chX = -br * 0.025; p.shLX -= br * 0.03; p.shRX -= br * 0.03; p.hdX = Math.sin(t * 0.37) * 0.04; p.hdY = Math.sin(t * 0.23) * 0.12; }
-  setRot(body, 'hips', p.pitch * 0 + 0, 0, p.roll); setRot(body, 'spine', p.spX * 0.45, p.chY * 0.4, 0); setRot(body, 'chest', p.spX * 0.55 + p.chX, p.chY * 0.6, 0); setRot(body, 'neck', -p.spX * 0.35, 0, 0); setRot(body, 'head', p.hdX - p.spX * 0.25, p.hdY - p.chY * 0.6, 0);
+  setRot(body, 'hips', p.pitch * 0 + 0, 0, p.roll); const hu = (body.look && body.look.hunch) || 0; setRot(body, 'spine', p.spX * 0.45 + hu * 0.5, p.chY * 0.4, 0); setRot(body, 'chest', p.spX * 0.55 + p.chX + hu * 0.5, p.chY * 0.6, 0); setRot(body, 'neck', -p.spX * 0.35 - hu * 0.7, 0, 0); setRot(body, 'head', p.hdX - p.spX * 0.25, p.hdY - p.chY * 0.6, 0);
   setRot(body, 'armL', p.shLX, 0, p.shLZ); setRot(body, 'foreL', -p.elL, 0, 0); setRot(body, 'handL', p.wrL, 0, 0);
   const wrR = -p.aim - p.shRX + p.elR - (p.spX || 0); setRot(body, 'armR', p.shRX, 0, p.shRZ); setRot(body, 'foreR', -p.elR, 0, 0); setRot(body, 'handR', wrR, 0, 0);
   setRot(body, 'thighL', p.hiLX, 0, 0.02); setRot(body, 'shinL', p.knL, 0, 0); setRot(body, 'footL', -p.knL * 0.3 + p.hiLX * 0.2 + p.ftL, 0, 0);
