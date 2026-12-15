@@ -16,15 +16,17 @@ const MODE = process.argv[3] || '', HARD = MODE === 'troll';
 const crawler = () => ({ beast: true, wisScore: 13, id: 'cr', side: 'enemy', name: 'The gallery-crawler', x: 9, z: 0, hp: 34, ac: 11, speed: 12, dexScore: 10, strScore: 19, fears: ['lime', 'light'], attacks: [{ id: 'claws', name: 'Forelegs and bite', kind: 'melee', atk: 5, dmg: [2, 6, 4] }] });
 const ram = () => ({ beast: true, wisScore: 12, id: 'ram', side: 'enemy', name: 'The old ram', x: 0, z: -14, hp: 19, ac: 14, speed: 12, dexScore: 11, strScore: 17, pack: 'p', breaksAt: true, charge: true, blind: 'right', fleeText: 'The old ram breaks off and goes back to the flock.', attacks: [{ id: 'ram', name: 'Ram', kind: 'melee', atk: 5, dmg: [2, 4, 3] }] });
 const dog = (i) => ({ beast: true, wisScore: 12, id: 'g' + i, side: 'enemy', name: 'Greymaw', x: 14 + i * 1.5, z: (i % 2) * 2, hp: 11, ac: 13, speed: 12, dexScore: 15, strScore: 12, pack: 'p', breaksAt: true, attacks: [{ id: 'bite', name: 'Bite', kind: 'melee', atk: 4, dmg: [2, 4, 2], type: 'piercing' }] });
-let limed = 0, litOff = 0, charges = 0, flattened = 0, blindSide = 0, crawlerGone = 0, hushed = 0, hushTried = 0, staunched = 0, steadied = 0, footings = 0, deathSaves = 0, stabilised = 0, won = 0, lost = 0, stuck = 0, rounds = 0, adv = 0, throws = 0;
+let chainsCalled = 0, chainLinks = 0, chainBroken = 0, limed = 0, litOff = 0, charges = 0, flattened = 0, blindSide = 0, crawlerGone = 0, hushed = 0, hushTried = 0, staunched = 0, steadied = 0, footings = 0, deathSaves = 0, stabilised = 0, won = 0, lost = 0, stuck = 0, rounds = 0, adv = 0, throws = 0;
 for (let f = 0; f < N; f++) {
   let lime = 2, litOff_f = 0; const fld = { ...field, lime: () => lime, useLime: () => { lime--; } };
   const foes = HARD ? [troll(0)] : MODE === 'crawler' ? [crawler()] : MODE === 'ram' ? [ram()] : [0, 1, 2, 3].map(dog);
-  const rng = mk(f * 7919 + 13), T = new Tactics({ units: [pu('rafe', 0, 0), pu('merrick', -1.5, 0.8), { ...pu('edda', -1.5, -0.8), lamp: true }, ...foes], field: fld, extra: { walled: MODE === 'ram' && f % 2 === 0 }, packBreaks: MODE === 'ram' ? true : rng() < 0.75 }, rng);
+  const TR = MODE === 'tree' ? { rafe: { chain: ['start', 'ring'], stone: { atk: 2, dmg: 1, range: [9, 27] } }, merrick: { chain: ['close', 'ring'], gwf: true }, edda: { chain: ['close', 'range'], stone: { atk: 2, dmg: 1, range: [9, 27] } } } : {};      // K: the three as the tree test chooses them (sitting 95)
+  const rng = mk(f * 7919 + 13), T = new Tactics({ units: [{ ...pu('rafe', 0, 0), ...TR.rafe }, { ...pu('merrick', -1.5, 0.8), ...TR.merrick }, { ...pu('edda', -1.5, -0.8), lamp: true, ...TR.edda }, ...foes], field: fld, extra: { walled: MODE === 'ram' && f % 2 === 0 }, packBreaks: MODE === 'ram' ? true : rng() < 0.75 }, rng);
   let guard = 0;
   while (!T.over && guard++ < 400) { const u = T.current(); if (!u) break;
     if (u.side === 'enemy') { T.ai(u); if (!T.over) T.endTurn(u.id); continue; }
     if (MODE === 'crawler') { const c = T.foes(u)[0]; if (c && f % 2 === 0 && u.id === 'edda' && !litOff_f && T.act(u.id, 'light', c.id) && (litOff_f = 1)) { litOff++; T.endTurn(u.id); continue; } if (c && f % 2 && T.dist(u, c) <= 4.5 && T.act(u.id, 'lime', c.id)) { limed++; T.endTurn(u.id); continue; } }
+    if (MODE === 'tree' && (u.chain || []).includes('start')) { const c = T.nearest(u); if (c) { const L = T.dist(u, c), a0 = u.attacks[0]; if (L > a0.reach_m) T.move(u.id, u.x + (c.x - u.x) / L * (L - a0.reach_m + 0.3), u.z + (c.z - u.z) / L * (L - a0.reach_m + 0.3)); if (T.act(u.id, 'chain', c.id)) { chainsCalled++; T.endTurn(u.id); continue; } } }
     if (u.id === 'edda' && u.rage && !u.rage.on && u.rage.left) T.act(u.id, 'rage');
     if (u.secondWind && u.hp < u.max / 2) T.act(u.id, 'second-wind');
     { const st = T.units.find((q) => q.side === 'party' && q.dying && T.dist(q, u) <= 1.5); if (st && u.workings.includes('Staunch') && T.work(u.id, 'Staunch', st.id)) { T.endTurn(u.id); continue; } }
@@ -39,8 +41,9 @@ for (let f = 0; f < N; f++) {
     if (!T.over) T.endTurn(u.id); }
   for (const e of T.events) { if (e.kind === 'death') deathSaves++; if (e.kind === 'medicine') stabilised++; if (e.t === 'work' && e.name === 'Staunch') staunched++; }
   for (const e of T.events) if (e.t === 'attack' && e.why.some((w) => /higher ground/.test(w))) adv++;
+  for (const e of T.events) { if (e.t === 'attack' && e.reaction === false && e.why && e.why.some((w) => /each blow/.test(w))) chainLinks++; if (/the chain breaks/.test(e.text || '')) chainBroken++; }
   for (const e of T.events) { if (e.t === 'attack' && e.name === 'The charge') charges++; if (e.kind === 'save' && /prone/.test(e.text)) flattened++; if (e.t === 'attack' && e.why.some((w) => /blind side/.test(w))) blindSide++; if (e.t === 'flee' && e.id === 'cr') crawlerGone++; }
   if (!T.over) stuck++; else if (T.over.result === 'won') won++; else lost++; rounds += T.round + 1;
 }
-console.log(JSON.stringify({ fights: N, won, lost, stuck, avgRounds: +(rounds / N).toFixed(1), stonesThrown: throws, hushTried, hushed, staunched, steadied, footings, deathSaves, stabilised, rollsSwayedByHeight: adv, ...(MODE === 'crawler' ? { limed, litOff, crawlerGone } : {}), ...(MODE === 'ram' ? { charges, flattened, blindSide } : {}) }));
+console.log(JSON.stringify({ fights: N, won, lost, stuck, avgRounds: +(rounds / N).toFixed(1), stonesThrown: throws, hushTried, hushed, staunched, steadied, footings, deathSaves, stabilised, rollsSwayedByHeight: adv, ...(MODE === 'crawler' ? { limed, litOff, crawlerGone } : {}), ...(MODE === 'ram' ? { charges, flattened, blindSide } : {}), ...(MODE === 'tree' ? { chainsCalled, ringLinks: chainLinks, chainBroken } : {}) }));
 if (stuck) process.exit(1);
