@@ -1,0 +1,342 @@
+{
+ "made": "tools/gen_props.js",
+ "status": "The words here are the sheets' and the lore's own, found by search. A sheet line the region's own prop rules already draw is left out.",
+ "sheet_called": [
+  {
+   "zone": "z3",
+   "place": "z3-13",
+   "name": "Withy Bottom (the Spore Hollow)",
+   "kind": "lime",
+   "form": "sacks-lime",
+   "words": "the lime pit: lime for the dead"
+  },
+  {
+   "zone": "z3",
+   "place": "z3-22",
+   "name": "The Fen Gate (the East Choke Point) and the plunder pile",
+   "kind": "salt",
+   "form": "sacks-salt",
+   "words": "the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron"
+  },
+  {
+   "zone": "z3",
+   "place": "z3-25",
+   "name": "The Cold Passing",
+   "kind": "salt",
+   "form": "sacks-salt",
+   "words": "the Watch's salt, if the band has left any"
+  },
+  {
+   "zone": "z3",
+   "place": "z3-48",
+   "name": "The cutters' banks of the burning east",
+   "kind": "tools",
+   "form": "tools",
+   "words": "cutters' tools with iron beetles in them"
+  },
+  {
+   "zone": "z3",
+   "place": "z3-63",
+   "name": "A peat sledge with a broken runner",
+   "kind": "tools",
+   "form": "tools",
+   "words": "the runner can be mended (tools, an hour)"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-8",
+   "name": "The seventh tower",
+   "kind": "rope",
+   "form": "rope",
+   "words": "the seventh tower: ring only from the foot, with a long rope"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-9",
+   "name": "The Lime Fall",
+   "kind": "lime",
+   "form": "sacks-lime",
+   "words": "the lime: carriers stop to scrape it up"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-21",
+   "name": "The Stone Ruts",
+   "kind": "wheel",
+   "form": "wheel",
+   "words": "the ruts: they hold a wheel and break an ankle"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-25",
+   "name": "The Carriers' Pit",
+   "kind": "lime",
+   "form": "sacks-lime",
+   "words": "lime is thrown on every spring"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-28",
+   "name": "A carrier's handcart on the dam track",
+   "kind": "lantern",
+   "form": "lantern",
+   "words": "its load of lamp oil is still aboard, and was going to Hollowmere"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-35",
+   "name": "A drovers' bield on the drove road",
+   "kind": "lantern",
+   "form": "lantern",
+   "words": "the lantern peg"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-58",
+   "name": "A stray ewe's fleece on the wire of an old fold",
+   "kind": "wool",
+   "form": "bale",
+   "words": "a sign: something took the ewe and left the wool, which Greymaw do not"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-68",
+   "name": "A cairn with a lantern in it",
+   "kind": "lantern",
+   "form": "lantern",
+   "words": "the horn lantern inside: its candle is burned to nothing"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-75",
+   "name": "The Stray Mark",
+   "kind": "tools",
+   "form": "tools",
+   "words": "that it is the mark on the centre stone of the Spiral Fold, cut with a different tool"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-76",
+   "name": "A clapperhang in the seventh tower's bell",
+   "kind": "rope",
+   "form": "rope",
+   "words": "the bell rope: ring from the foot of the tower with a long rope"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-2",
+   "name": "Marget Sayle's bothy (la_bothy)",
+   "kind": "lantern",
+   "form": "lantern",
+   "words": "lamp oil"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-22",
+   "name": "The Listeners' Cairn",
+   "kind": "wool",
+   "form": "bale",
+   "words": "felt is left under it for whoever needs it"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-29",
+   "name": "A cairn with a cache under it",
+   "kind": "salt",
+   "form": "sacks-salt",
+   "words": "tinder, a heel of candle, a twist of salt"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-36",
+   "name": "The Iron Stair's Foot (Z7)",
+   "kind": "bones",
+   "form": "bones",
+   "words": "shattered bone on the flat rock, and a stove tile among it"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-40",
+   "name": "A dead pony still in its pack-straps",
+   "kind": "lantern",
+   "form": "lantern",
+   "words": "what they could not use: lamp oil, a ledger"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-51",
+   "name": "A goblin's cache of bright scraps under a stone",
+   "kind": "pot",
+   "form": "pot",
+   "words": "buttons, a spoon bowl, glass, a brass tag"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-52",
+   "name": "Bones of a sheep that sat down in a hollow",
+   "kind": "bones",
+   "form": "bones",
+   "words": "the bones of a sheep, lying whole"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-58",
+   "name": "A dead carrier with his frame still on",
+   "kind": "rope",
+   "form": "rope",
+   "words": "a coil of rope"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-59",
+   "name": "The Charter Stones",
+   "kind": "tools",
+   "form": "tools",
+   "words": "the pick and the crown"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-66",
+   "name": "Marrowkites over the Iron Stair's foot",
+   "kind": "bones",
+   "form": "bones",
+   "words": "shattered bone, and a stove tile among it"
+  }
+ ],
+ "roads": {
+  "z3": {
+   "who": "the peat-cutters and the Watch",
+   "lore": [
+    {
+     "file": "lore/CANON.md",
+     "line": 240,
+     "text": "deserters, Cinder Factors (road carriers), chapel cleaners, peat-cutters, the Gutter-kin"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 316,
+     "text": "That is what it is for.*). Two left names: Hildy Coyle, a healer, and Odo Starke, a peat-cutter of the"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 414,
+     "text": "| 4 | The Moss Hythe turning, a peat sledge on its side | 390, 420 | way |"
+    }
+   ]
+  },
+  "z2": {
+   "who": "the road's carriers (the Cinder Factors) and the lime trade",
+   "lore": [
+    {
+     "file": "lore/CANON.md",
+     "line": 36,
+     "text": "| O11 | The open questions, ruled (\"lets go with D ... I will go with your recommendations\"), 2026-11-19. Mara Venn and Harl (Q2): the faction bible is lost (it is in no branch or history of Ashen-Wilds or Grim-Dark-Ashe"
+    },
+    {
+     "file": "lore/CANON.md",
+     "line": 66,
+     "text": "| O41 | Claude's decisions under O40 (2026-12-14). The Bent Span (W23): the tell is the bank's turf splitting in a line along the gorge with water seeping through the cracks before it moves; the fallen tree's debris lets"
+    },
+    {
+     "file": "lore/CANON.md",
+     "line": 187,
+     "text": "animal, which carriers call the gallery-crawler *(in game: one waits on the wall of the Roofed"
+    },
+    {
+     "file": "lore/CANON.md",
+     "line": 220,
+     "text": "walks. Every wound puffs spores and death bursts the whole crop at once. Carriers call them"
+    },
+    {
+     "file": "lore/CANON.md",
+     "line": 66,
+     "text": "| O41 | Claude's decisions under O40 (2026-12-14). The Bent Span (W23): the tell is the bank's turf splitting in a line along the gorge with water seeping through the cracks before it moves; the fallen tree's debris lets"
+    },
+    {
+     "file": "lore/acts-two-and-three.md",
+     "line": 44,
+     "text": "*Needs:* dialogue with choices; a quest log that records promises in plain words; a lime item (spread on a body or a corpse-cap patch with E; thrown as a short white cloud); a handcart (a moving container, loud on stone,"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 370,
+     "text": "kiln's worth of spilled lime to lick and salt-bearing rock to gnaw (`bestiary.md`). It is the quietest ground"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 384,
+     "text": "kit. The carrier was bringing a message (note 17: *Six sacks of lime are yours at thaw for two flasks of oil"
+    }
+   ]
+  },
+  "z1": {
+   "who": "the hewers, miners and drovers of the upper road",
+   "lore": [
+    {
+     "file": "lore/atlas/0-how-to-read.md",
+     "line": 36,
+     "text": "| Holding | The Hewers' Lodge of the five Citadels | Marks cut into living rock so a roof would stand where it had no right to. The great galleries and halls under the hills have spans no pillar could carry. | The marks "
+    },
+    {
+     "file": "lore/atlas/0-how-to-read.md",
+     "line": 37,
+     "text": "| Cold light (glim) | The Hewers' Lodge | A spoken working: a pale blue light in the hand with no flame, made for bad air where a lamp kills the crew. The old hewers also cut it into lintels as marks. | Old marks wake fo"
+    },
+    {
+     "file": "lore/atlas/0-how-to-read.md",
+     "line": 48,
+     "text": "Three explanations of every craft. Hewers say the marks *remind the rock*. The Keeping says the words are *debts owed and paid*. Smiths say *it is only a better way of doing the work*. The atlas never says which is right"
+    },
+    {
+     "file": "lore/CANON.md",
+     "line": 164,
+     "text": "miners said *the Tenant*, fen folk say *below*. Lore files may add evidence and guesses, never"
+    },
+    {
+     "file": "lore/acts-two-and-three.md",
+     "line": 26,
+     "text": "Act III: the Citadels (late winter into the thaw). The survivor goes north past Coldbarrow to fallen Greystair, where a company of smelters has relit a furnace and the noise carries for miles. Past Greystair lie the vent"
+    }
+   ]
+  }
+ },
+ "materials": {
+  "z3": [
+   "bog-pine",
+   "seasoned ash",
+   "re-forged scrap iron",
+   "Citadel steel",
+   "re-forged scrap iron on bog-pine",
+   "Citadel steel on seasoned ash",
+   "Citadel steel and seasoned ash",
+   "peat-boar hide",
+   "fen linen",
+   "issue linen",
+   "oiled leather",
+   "eel-bone"
+  ],
+  "z2": [
+   "belfry oak",
+   "bell-bronze",
+   "bell-bronze on belfry oak",
+   "bell-rope hide",
+   "slabfleece felt",
+   "tallow",
+   "chalk",
+   "horn and wood",
+   "wood and horn",
+   "scraped skin",
+   "fat and ash",
+   "quarry stone"
+  ],
+  "z1": [
+   "pit-prop oak",
+   "slag-iron",
+   "Black Seam slag-iron",
+   "slag-iron on pit-prop oak",
+   "slag-iron and pit-prop oak",
+   "hewers' wool",
+   "oiled leather"
+  ]
+ }
+}

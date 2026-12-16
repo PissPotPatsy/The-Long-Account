@@ -1,0 +1,369 @@
+{
+ "made": "tools/gen_props.js",
+ "status": "All new and unruled: every form, size, colour, count and placing.",
+ "called": [
+  {
+   "zone": "z3",
+   "place": "z3-13",
+   "name": "Withy Bottom (the Spore Hollow)",
+   "kind": "lime",
+   "form": "sacks-lime",
+   "words": "the lime pit: lime for the dead"
+  },
+  {
+   "zone": "z3",
+   "place": "z3-22",
+   "name": "The Fen Gate (the East Choke Point) and the plunder pile",
+   "kind": "salt",
+   "form": "sacks-salt",
+   "words": "the plunder pile: Crown mail, Callow's broadaxe and waybill, salt and iron"
+  },
+  {
+   "zone": "z3",
+   "place": "z3-25",
+   "name": "The Cold Passing",
+   "kind": "salt",
+   "form": "sacks-salt",
+   "words": "the Watch's salt, if the band has left any"
+  },
+  {
+   "zone": "z3",
+   "place": "z3-48",
+   "name": "The cutters' banks of the burning east",
+   "kind": "tools",
+   "form": "tools",
+   "words": "cutters' tools with iron beetles in them"
+  },
+  {
+   "zone": "z3",
+   "place": "z3-63",
+   "name": "A peat sledge with a broken runner",
+   "kind": "tools",
+   "form": "tools",
+   "words": "the runner can be mended (tools, an hour)"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-8",
+   "name": "The seventh tower",
+   "kind": "rope",
+   "form": "rope",
+   "words": "the seventh tower: ring only from the foot, with a long rope"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-9",
+   "name": "The Lime Fall",
+   "kind": "lime",
+   "form": "sacks-lime",
+   "words": "the lime: carriers stop to scrape it up"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-21",
+   "name": "The Stone Ruts",
+   "kind": "wheel",
+   "form": "wheel",
+   "words": "the ruts: they hold a wheel and break an ankle"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-25",
+   "name": "The Carriers' Pit",
+   "kind": "lime",
+   "form": "sacks-lime",
+   "words": "lime is thrown on every spring"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-28",
+   "name": "A carrier's handcart on the dam track",
+   "kind": "lantern",
+   "form": "lantern",
+   "words": "its load of lamp oil is still aboard, and was going to Hollowmere"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-35",
+   "name": "A drovers' bield on the drove road",
+   "kind": "lantern",
+   "form": "lantern",
+   "words": "the lantern peg"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-58",
+   "name": "A stray ewe's fleece on the wire of an old fold",
+   "kind": "wool",
+   "form": "bale",
+   "words": "a sign: something took the ewe and left the wool, which Greymaw do not"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-68",
+   "name": "A cairn with a lantern in it",
+   "kind": "lantern",
+   "form": "lantern",
+   "words": "the horn lantern inside: its candle is burned to nothing"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-75",
+   "name": "The Stray Mark",
+   "kind": "tools",
+   "form": "tools",
+   "words": "that it is the mark on the centre stone of the Spiral Fold, cut with a different tool"
+  },
+  {
+   "zone": "z2",
+   "place": "z2-76",
+   "name": "A clapperhang in the seventh tower's bell",
+   "kind": "rope",
+   "form": "rope",
+   "words": "the bell rope: ring from the foot of the tower with a long rope"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-2",
+   "name": "Marget Sayle's bothy (la_bothy)",
+   "kind": "lantern",
+   "form": "lantern",
+   "words": "lamp oil"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-22",
+   "name": "The Listeners' Cairn",
+   "kind": "wool",
+   "form": "bale",
+   "words": "felt is left under it for whoever needs it"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-29",
+   "name": "A cairn with a cache under it",
+   "kind": "salt",
+   "form": "sacks-salt",
+   "words": "tinder, a heel of candle, a twist of salt"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-36",
+   "name": "The Iron Stair's Foot (Z7)",
+   "kind": "bones",
+   "form": "bones",
+   "words": "shattered bone on the flat rock, and a stove tile among it"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-40",
+   "name": "A dead pony still in its pack-straps",
+   "kind": "lantern",
+   "form": "lantern",
+   "words": "what they could not use: lamp oil, a ledger"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-51",
+   "name": "A goblin's cache of bright scraps under a stone",
+   "kind": "pot",
+   "form": "pot",
+   "words": "buttons, a spoon bowl, glass, a brass tag"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-52",
+   "name": "Bones of a sheep that sat down in a hollow",
+   "kind": "bones",
+   "form": "bones",
+   "words": "the bones of a sheep, lying whole"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-58",
+   "name": "A dead carrier with his frame still on",
+   "kind": "rope",
+   "form": "rope",
+   "words": "a coil of rope"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-59",
+   "name": "The Charter Stones",
+   "kind": "tools",
+   "form": "tools",
+   "words": "the pick and the crown"
+  },
+  {
+   "zone": "z1",
+   "place": "z1-66",
+   "name": "Marrowkites over the Iron Stair's foot",
+   "kind": "bones",
+   "form": "bones",
+   "words": "shattered bone, and a stove tile among it"
+  }
+ ],
+ "roads": {
+  "z3": {
+   "who": "the peat-cutters and the Watch",
+   "props": [
+    {
+     "what": "a peat sledge's spilled load",
+     "form": "peat-spill"
+    },
+    {
+     "what": "a withy basket, dropped",
+     "form": "basket"
+    },
+    {
+     "what": "a staked withy marking soft ground",
+     "form": "stake"
+    },
+    {
+     "what": "a rotted eel trap",
+     "form": "basket"
+    },
+    {
+     "what": "a coil of rope, left",
+     "form": "rope"
+    }
+   ],
+   "every_m": [
+    80,
+    140
+   ]
+  },
+  "z2": {
+   "who": "the road's carriers (the Cinder Factors) and the lime trade",
+   "props": [
+    {
+     "what": "a carrier's lime sacks, one split",
+     "form": "sacks-lime"
+    },
+    {
+     "what": "a handcart left tipped forward on its shafts",
+     "form": "cart"
+    },
+    {
+     "what": "a barrel dropped on its side",
+     "form": "barrel"
+    },
+    {
+     "what": "a pack saddle thrown down",
+     "form": "saddle"
+    },
+    {
+     "what": "a stake with a rag tied on, a carriers' mark",
+     "form": "stake"
+    }
+   ],
+   "every_m": [
+    80,
+    140
+   ]
+  },
+  "z1": {
+   "who": "the hewers, miners and drovers of the upper road",
+   "props": [
+    {
+     "what": "a dropped pick",
+     "form": "tools"
+    },
+    {
+     "what": "a coil of rope",
+     "form": "rope"
+    },
+    {
+     "what": "a broken lantern",
+     "form": "lantern"
+    },
+    {
+     "what": "three stones set as a waymark",
+     "form": "cairn3"
+    },
+    {
+     "what": "a slag-iron bar, fallen from a load",
+     "form": "ingot"
+    }
+   ],
+   "every_m": [
+    80,
+    140
+   ]
+  }
+ },
+ "yards": {
+  "per_house": [
+   3,
+   6
+  ],
+  "by_zone": {
+   "z3": [
+    "barrel",
+    "sacks-peat",
+    "crate",
+    "bench",
+    "hides",
+    "basket",
+    "pot"
+   ],
+   "z2": [
+    "barrel",
+    "sacks-lime",
+    "crate",
+    "bench",
+    "bale",
+    "pot",
+    "lantern"
+   ],
+   "z1": [
+    "barrel",
+    "sacks-salt",
+    "crate",
+    "bench",
+    "bale",
+    "tools",
+    "lantern"
+   ]
+  }
+ },
+ "materials": {
+  "z3": [
+   "bog-pine",
+   "seasoned ash",
+   "re-forged scrap iron",
+   "Citadel steel",
+   "re-forged scrap iron on bog-pine",
+   "Citadel steel on seasoned ash",
+   "Citadel steel and seasoned ash",
+   "peat-boar hide",
+   "fen linen",
+   "issue linen",
+   "oiled leather",
+   "eel-bone"
+  ],
+  "z2": [
+   "belfry oak",
+   "bell-bronze",
+   "bell-bronze on belfry oak",
+   "bell-rope hide",
+   "slabfleece felt",
+   "tallow",
+   "chalk",
+   "horn and wood",
+   "wood and horn",
+   "scraped skin",
+   "fat and ash",
+   "quarry stone"
+  ],
+  "z1": [
+   "pit-prop oak",
+   "slag-iron",
+   "Black Seam slag-iron",
+   "slag-iron on pit-prop oak",
+   "slag-iron and pit-prop oak",
+   "hewers' wool",
+   "oiled leather"
+  ]
+ }
+}
