@@ -74,9 +74,12 @@ export function groundMaterial(maps, opts = {}) { const [t0, t1, t2, t3] = maps,
 // GROUND_HOL: how much each tile (1 to 3) is a hollow, per country. New.
 export const GROUND_HOL = { value: new THREE.Vector3(0, 1, 0) };
 export const GROUND_HOL_BY = { fen: [1, 0.6, 0.2], z2: [0, 1, 0], z1: [0, 1, 0.3] };
-function groundWx(sh) { for (const k in WXU) sh.uniforms[k] = WXU[k]; sh.uniforms.uHol = GROUND_HOL;
+// V5 (sitting 122): the bank at the water's edge: wet and dark a hand or two above the water, a scum line at it. The level and the
+// box it holds in (x0, z0, x1, z1) are set per country (the fen's water; Hollowmere's lake in the uplands).
+export const GROUND_WATER = { lv: { value: -1e4 }, box: { value: new THREE.Vector4(-1e6, -1e6, 1e6, 1e6) } };
+function groundWx(sh) { for (const k in WXU) sh.uniforms[k] = WXU[k]; sh.uniforms.uHol = GROUND_HOL; sh.uniforms.uWLv = GROUND_WATER.lv; sh.uniforms.uWBox = GROUND_WATER.box;
   sh.vertexShader = 'varying vec3 vGwP;\nvarying float vGwN;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvGwP = (modelMatrix * vec4(transformed, 1.0)).xyz; vGwN = normalize(mat3(modelMatrix) * objectNormal).y;');
-  sh.fragmentShader = UNI + 'uniform vec3 uHol;\nvarying vec3 vGwP;\nvarying float vGwN;\n' + WX_NOISE
+  sh.fragmentShader = UNI + 'uniform vec3 uHol;\nuniform float uWLv;\nuniform vec4 uWBox;\nvarying vec3 vGwP;\nvarying float vGwN;\n' + WX_NOISE
     + sh.fragmentShader.replace('diffuseColor *= gcol;', `diffuseColor *= gcol;
       float gPud = 0.0;
       {
@@ -89,9 +92,12 @@ function groundWx(sh) { for (const k in WXU) sh.uniforms[k] = WXU[k]; sh.uniform
         float lv = 0.74 - 0.1 * hol - 0.04 * uWet;
         gPud = uWet * fl * (0.25 + 0.75 * hol) * smoothstep(lv, lv + 0.03, pn);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.03, 0.034, 0.038), gPud * 0.88);      /* standing water */
+        if (vGwP.x > uWBox.x && vGwP.x < uWBox.z && vGwP.z > uWBox.y && vGwP.z < uWBox.w) { float above = vGwP.y - uWLv;
+          diffuseColor.rgb *= 1.0 - 0.38 * smoothstep(0.75, 0.0, above) * step(-0.3, above);      /* the wet bank */
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.27, 0.26, 0.21), smoothstep(0.09, 0.0, abs(above - 0.03)) * (0.45 + 0.35 * wxN(vGwP.xz * 1.6 + 2.0))); }      /* the scum line */
       }`).replace('#include <opaque_fragment>', `{
         float fr = pow(1.0 - clamp(dot(normalize(vViewPosition), normalize(normal)), 0.0, 1.0), 3.0);
         float rip = 0.7 + 0.6 * wxN(vGwP.xz * (2.0 + 2.0 * uWind.z) + uWind.xy * uWxT * (0.6 + 2.5 * uWind.z));      /* ruffled by the wind */
-        outgoingLight = mix(outgoingLight, uSky * rip, gPud * (0.38 + 0.6 * fr));
+        outgoingLight = mix(outgoingLight, uSky * rip, gPud * (0.3 + 0.45 * fr));
       }
       #include <opaque_fragment>`); }

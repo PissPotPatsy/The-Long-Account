@@ -84,7 +84,7 @@ function patchScene(m) {
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.03, 0.034, 0.038), wPud * 0.85); }`).replace('#include <opaque_fragment>', `{
         float fr = pow(1.0 - clamp(dot(normalize(vViewPosition), normalize(normal)), 0.0, 1.0), 3.0);
         float rip = 0.7 + 0.6 * wxN(vHfP.xz * (2.0 + 2.0 * uWind.z) + uWind.xy * uWxT * (0.6 + 2.5 * uWind.z));
-        outgoingLight = mix(outgoingLight, uSky * rip, wPud * (0.38 + 0.6 * fr)); }
+        outgoingLight = mix(outgoingLight, uSky * rip, wPud * (0.3 + 0.45 * fr)); }
       #include <opaque_fragment>`);
     sh.fragmentShader = f; };
   const key0 = m.customProgramCacheKey ? m.customProgramCacheKey.bind(m) : () => '';
@@ -114,7 +114,7 @@ export class WxState {
     // the level the mist lies under: the ground about the party, so it fills what is lower; smoothed so it does not jump
     if (groundAt && (this.base === null || t - this.baseT > 0.5)) { this.baseT = t; const g = groundAt(); if (g != null) this.base = this.base === null || Math.abs(g - this.base) > 6 ? g : this.base + (g - this.base) * 0.25; }
     WXU.uHf.value.set(indoors ? 0 : Math.max(0, m), (this.base || 0) + 0.3 + 0.9 * sh('miasma'), 4 + 5 * sh('miasma'), 0);
-    if (fogCol) { WXU.uHfC.value.copy(fogCol).lerp(new THREE.Color(0xa4a8a8), 0.35); WXU.uSky.value.copy(fogCol).multiplyScalar(1.7).lerp(new THREE.Color(0x8a9096), 0.3); }
+    if (fogCol) { WXU.uHfC.value.copy(fogCol).lerp(new THREE.Color(0xa4a8a8), 0.35); WXU.uSky.value.copy(fogCol).multiplyScalar(1.15).lerp(new THREE.Color(0x5c6268), 0.3); }
     if (typeof window !== 'undefined' && window.__wxdbg) window.__wxdbg(WXU);      // for the stills: hold a value
   }
 }
