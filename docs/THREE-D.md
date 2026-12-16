@@ -481,6 +481,20 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
   longer; ten steps within the spread. `?oldplants` shows the old.
 - **New:** every kind past the lore's names, every form, colour, height, wetness, thickness and stand.
 
+## Sitting 124: the look pass, V7, small life and the signs of people
+
+- **From the lore** (`data/life/`, new): 15 kinds, each from its bestiary entry's own ground or habitat line, drawn only in the
+  countries and places it gives. The fen: gallows herons in flight, eels rising, mere-striders, moth-hawks, fogmidge clouds in still
+  weather, weir-otters, tar-toads, ash-rats, lychflies, ash-moths at the fires. The Bell Road: ash-rats, lychflies, ash-moths,
+  eave-bats at dusk, mothowls. The highland edge: those, with stack-cranes on Coldbarrow's roofs, ventlarks and vent-adders on the
+  venting slopes. Each gets out of the party's way; none acts as a person (`game/js/life.js`, new).
+- **The signs of people:** by each house that keeps a fire, a midden, its fuel (peat in the fen, split birch elsewhere), washing,
+  a tool left out, a path worn to the nearest way and footprints in soft ground. Plants keep off the paths.
+- **Between the places:** a small sight (a cairn, a peat stack, a fallen wall, bones, a cartwheel, a boundary stone, an eel trap, a
+  shepherd's ring) wherever a point is more than 69 m from a place or a lived-in house: every country now within that reach.
+- **Cost:** within the spread; built in 0.6 to 2.2 s. `?oldlife` shows the old.
+- **New:** every form, size, colour, count, hour and placing; the cranes on roofs (the lore says cold chimneys).
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
