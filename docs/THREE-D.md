@@ -449,6 +449,21 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
 - **Kept where they were:** every place, way and beat. `?oldwx` shows the weather as it was.
 - **New:** every amount, rate, colour and threshold.
 
+## Sitting 122: the look pass, V5, water
+
+- **The ground's heights from above** (`game/js/water.js`, new): drawn once at load into a texture, so any water knows how deep it is at
+  any point.
+- **The fen's meres** keep their mirror (`post.js`) and now take the wind's ripples from `wxlook.js` (a mirror in the Calm, choppy in
+  the red wind, so the water and the reeds agree), peat-brown in the shallows and black where deep, a dark scum line where they meet
+  the bank, sleet rings while it falls, and the low sun's glitter dulled in sleet.
+- **The upland waters** (Hollowmere and Rook's Stair's sump) had flat see-through planes. They now have a still-water material: the sky
+  by the angle, the banks behind them shown dimly from the heights, ripples by the wind, grey-green by depth, the scum line, sleet rings.
+- **The banks** (`ground.js`): wet and dark a hand or two above the water, with a scum line at it, along the fen's water and Hollowmere.
+- **Not done:** the relief's rivers in Z2 and Z1 (14 crossings of the ways, each needing a ford or a bridge, and 12 places within 30 m).
+  They wait for a sitting of their own.
+- `?oldwater` shows the old. **Cost:** within the spread; loading about the same.
+- **New:** every colour, depth, width and rate.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the

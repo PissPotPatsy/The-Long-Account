@@ -4,6 +4,8 @@
 // is less), edge smoothing (the frame is drawn without the GPU's own), and a grade of each country's own. ?noao turns the first off.
 import * as THREE from '../vendor/three.module.js';
 import { WATER_Y } from './world.js';
+import { WATERU, WATER_GLSL, OLDWATER } from './water.js';
+import { WXU } from './wxlook.js';
 
 const quadGeo = new THREE.PlaneGeometry(2, 2), VS = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }';
 function pass(fs, uniforms) { const m = new THREE.ShaderMaterial({ vertexShader: VS, fragmentShader: fs, uniforms, depthTest: false, depthWrite: false }); const q = new THREE.Mesh(quadGeo, m); q.frustumCulled = false; const s = new THREE.Scene(); s.add(q); return { s, u: uniforms }; }
@@ -14,7 +16,8 @@ export class Frame {
     const rt = (w, h, depth) => { const t = new THREE.WebGLRenderTarget(w, h, { minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter, depthBuffer: !!depth }); if (depth) { t.depthTexture = new THREE.DepthTexture(w, h); t.depthTexture.type = THREE.UnsignedIntType; } return t; };
     this.mk = rt; this.size(2, 2);
     // the meres: both are mirrors. A little wind on them, and the sky's own colour where nothing stands.
-    this.water = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.ShaderMaterial({ uniforms: { tRefl: { value: null }, res: { value: new THREE.Vector2() }, t: { value: 0 }, fogC: { value: new THREE.Color(0x24282b) }, skyLo: { value: new THREE.Vector3(.050, .062, .072) }, skyHi: { value: new THREE.Vector3(.30, .19, .13) }, glitC: { value: new THREE.Vector3(.50, .33, .20) } },
+    const wU = { tRefl: { value: null }, res: { value: new THREE.Vector2() }, t: { value: 0 }, fogC: { value: new THREE.Color(0x24282b) }, skyLo: WATERU.skyLo, skyHi: WATERU.skyHi, glitC: { value: new THREE.Vector3(.50, .33, .20) }, hMap: WATERU.hMap, hBox: WATERU.hBox, hOn: WATERU.hOn, uSleet: WATERU.uSleet, uWind: WXU.uWind };
+    this.water = new THREE.Mesh(new THREE.PlaneGeometry(900, 900), new THREE.ShaderMaterial({ uniforms: wU,
       vertexShader: 'varying vec3 w; varying float dist; void main(){ vec4 p = modelMatrix * vec4(position,1.); w = p.xyz; vec4 mv = viewMatrix * p; dist = -mv.z; gl_Position = projectionMatrix * mv; }',
       // Water that reads as water: the world mirrored and broken by two trains of ripples, darker and clearer underfoot,
       // brighter and more mirror-like toward the horizon (the way still water takes the sky at a low angle), a low
@@ -37,6 +40,17 @@ export class Frame {
           vec2 cell = floor(w.xz/7.), f = fract(w.xz/7.) - .5; float hh = hsh(cell), ph = fract(t*.11 + hh), ring = abs(length(f + (vec2(hsh(cell+3.1), hsh(cell+7.7)) - .5)*.5) - ph*.42);
           col += vec3(.06,.07,.07) * smoothstep(.016, .0, ring) * (1. - ph) * step(.78, hh);
           float fg = 1. - exp(-dist*dist*.00016); gl_FragColor = vec4(mix(col, fogC, fg*.8), 1.); }` }));
+    if (!OLDWATER) { const m = this.water.material, f = m.fragmentShader;      // V5 (sitting 122, water.js): the wind's ripples, colour by depth, the scum line, sleet rings
+      m.fragmentShader = f.replace('uniform sampler2D tRefl;', WATER_GLSL + 'uniform vec3 uWind; uniform sampler2D tRefl;')
+        .replace('vec2 q = w.xz; float r1 = vn(q*.55 + vec2(t*.22, t*.09))*2.-1., r2 = vn(q*1.3 - vec2(t*.17, -t*.26))*2.-1., r3 = vn(q*3.4 + vec2(-t*.4, t*.31))*2.-1.;',
+          'vec2 q = w.xz; vec2 adv = uWind.xy * t * (.2 + 1.4*uWind.z); float r1 = vn(q*.55 - adv*.6 + vec2(t*.05, t*.03))*2.-1., r2 = vn(q*1.3 - adv - vec2(t*.04, -t*.06))*2.-1., r3 = vn(q*3.4 - adv*1.8)*2.-1.; float wk = .3 + 1.7*uWind.z + .8*uSleet;')
+        .replace('* (16./max(dist,8.));', '* (16./max(dist,8.)) * wk;')
+        .replace('vec3 deep = vec3(.012,.026,.030) + vec3(.008,.014,.012)*r2;', `float gh = wHgt(w.xz), dep = gh > -50. ? max(0., w.y - gh) : 3.;
+          vec3 deep = mix(vec3(.028,.02,.011), vec3(.010,.013,.012), smoothstep(.04, 1.1, dep)) + vec3(.008,.010,.008)*r2;      /* peat-brown in the shallows, black where it is deep */
+          fres *= mix(.78, 1., smoothstep(.0, .6, dep));`)
+        .replace('col += glitC * glit * .22;', `col += glitC * glit * .22 * (1. - .7*uSleet);
+          float scum = smoothstep(.07, .0, dep) * (.4 + .6*vn(q*1.6 + 2.)); col = mix(col, vec3(.12,.115,.09), scum * .5);      /* scum where it meets the bank */
+          col += vec3(.06,.065,.07) * wRings(q, t) * uSleet;`); }
     this.water.rotation.x = -Math.PI / 2; this.water.position.y = WATER_Y; scene.add(this.water);
     this.clip = new THREE.Plane(new THREE.Vector3(0, -1, 0), WATER_Y + 0.02);
     this.dof = pass(`uniform sampler2D tC, tD; uniform vec2 px; uniform float near, far, focus, range; varying vec2 v;
