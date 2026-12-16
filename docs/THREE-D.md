@@ -510,6 +510,19 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
   lines say so).
 - **New:** every state read from a search, every amount of wear, the coping height.
 
+## Sitting 126: the look pass, V9, more props
+
+- **W13's timeout looked into:** at W13's end the software GPU takes about 0.5 s a frame (0.35 s without the plants, life and
+  wear of sittings 123 to 125). One frame is far short of the 30 s the screenshot waited, so the game has no single slow frame
+  there. The full run's last picture can still time out under load. The check's screenshot wait is raised to 90 s.
+- **Props from what calls for them** (`data/props/`, new): things a place's sheet names that no earlier rule draws; each road's
+  users' leavings, from the lore (the fen's peat-cutters, the Bell Road's carriers and lime trade, the upper road's hewers and
+  miners) every 80 to 140 m; and the yards of the houses that keep a fire. Each is coloured by its country's makers' stuff from
+  `data/things/` (`game/js/props.js`, new).
+- **Counts:** 78 in the fen, 162 on the Bell Road, 92 on the highland edge, all merged into one draw a country.
+- **Cost:** within the spread. `?oldprops` shows the old.
+- **New:** every form, size, colour, count and placing.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
