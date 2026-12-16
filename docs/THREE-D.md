@@ -419,6 +419,19 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
 - **Kept where they were:** every roof, wall, door and solid. `?oldsurf` shows the old surfaces.
 - **New:** every colour, size, amount and threshold.
 
+## Sitting 118: the look pass, V3, the fires' light
+
+- **A light for every fire, at the cost of four** (`game/js/firelight.js`, new). Every lit open fire on the sheets, the drovers' hall's
+  fire, the doorway of every house that keeps a fire and of every land house that smokes is a source. The four nearest the eye are
+  given a real light, flickering and falling off; the rest go dark but keep their glow. Every source lays a warm glow on the ground and,
+  for a flame, a halo, both one draw for all of them, faint by day and strong at night. The sheets' fires had each carried a light of
+  their own; they now share the four.
+- **Already there, kept:** the sun and its shadows through the day, the hour's light and sky, ambient light by weather and hour, the haze
+  thickening with the weather, and `post.js`'s ambient occlusion where things meet.
+- **Kept where they were:** every fire, place, way and beat. `?oldlight` shows the old lights.
+- **Cost:** within the run-to-run spread (ten render steps by the Outside Fire at night 107 to 119 ms against 103 to 155).
+- **New:** every colour, power, reach and glow.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
