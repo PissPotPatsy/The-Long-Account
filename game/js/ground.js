@@ -5,6 +5,7 @@
 //   Bell Road (Z2):  sheep-turf over grey stone; grey stone breaking through; grey ash and dust in hollows; pale lime-white ground
 //   highland (Z1):   short grey turf; scree and grey stone; grey dust like snow; black cinder and slag
 import * as THREE from '../vendor/three.module.js';
+import { WXU, WX_NOISE, WX_OFF, UNI } from './wxlook.js';
 
 const rng = (seed) => { let q = seed % 2147483647 || 7; return () => (q = (q * 16807) % 2147483647) / 2147483647; };
 const S = 512;
@@ -54,7 +55,7 @@ const SETS = {
 export function groundMaps(key, aniso = 4) { const set = (SETS[key] || SETS.z2)(); return set.map((cv) => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.anisotropy = aniso; return t; }); }
 // a Lambert material that blends the four tiles by a per-vertex weight (attribute gmix: tiles 1 to 3; tile 0 takes what is left).
 // A second, larger scale of the base tile is laid over it at a slant, so the repeat cannot be read across a field.
-export function groundMaterial(maps, opts = {}) { const [t0, t1, t2, t3] = maps, m = new THREE.MeshLambertMaterial({ map: t0, vertexColors: true, ...opts });
+export function groundMaterial(maps, opts = {}) { const [t0, t1, t2, t3] = maps, m = new THREE.MeshLambertMaterial({ map: t0, vertexColors: true, ...opts }); m.userData.ground = true;
   m.onBeforeCompile = (sh) => { sh.uniforms.gm1 = { value: t1 }; sh.uniforms.gm2 = { value: t2 }; sh.uniforms.gm3 = { value: t3 };
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 gmix;\nvarying vec3 vGmix;').replace('#include <uv_vertex>', '#include <uv_vertex>\nvGmix = gmix;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D gm1;\nuniform sampler2D gm2;\nuniform sampler2D gm3;\nvarying vec3 vGmix;')
@@ -65,5 +66,32 @@ export function groundMaterial(maps, opts = {}) { const [t0, t1, t2, t3] = maps,
         'if (w0 > 0.01) c0 = texture2D(map, gu) * 0.7 + texture2D(map, gu2) * 0.3;',
         'if (w.x > 0.01) c1 = texture2D(gm1, gu); if (w.y > 0.01) c2 = texture2D(gm2, gu2 * 1.7); if (w.z > 0.01) c3 = texture2D(gm3, gu);',
         'vec4 gcol = (c0 * w0 + c1 * w.x + c2 * w.y + c3 * w.z) / max(0.001, w0 + w.x + w.y + w.z);',
-        'diffuseColor *= gcol;'].join('\n')); };
-  m.customProgramCacheKey = () => 'ground4'; return m; }
+        'diffuseColor *= gcol;'].join('\n'));
+    if (!WX_OFF) groundWx(sh); };
+  m.customProgramCacheKey = () => WX_OFF ? 'ground4' : 'ground5'; return m; }
+// V4 (sitting 119): the weather on the ground. Wet darkens it; standing water gathers where it is level and low (the fen's
+// wet ground, the hollows' ash and dust) and shows the sky, broken by the wind; ash settles on what is level and is washed off.
+// GROUND_HOL: how much each tile (1 to 3) is a hollow, per country. New.
+export const GROUND_HOL = { value: new THREE.Vector3(0, 1, 0) };
+export const GROUND_HOL_BY = { fen: [1, 0.6, 0.2], z2: [0, 1, 0], z1: [0, 1, 0.3] };
+function groundWx(sh) { for (const k in WXU) sh.uniforms[k] = WXU[k]; sh.uniforms.uHol = GROUND_HOL;
+  sh.vertexShader = 'varying vec3 vGwP;\nvarying float vGwN;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvGwP = (modelMatrix * vec4(transformed, 1.0)).xyz; vGwN = normalize(mat3(modelMatrix) * objectNormal).y;');
+  sh.fragmentShader = UNI + 'uniform vec3 uHol;\nvarying vec3 vGwP;\nvarying float vGwN;\n' + WX_NOISE
+    + sh.fragmentShader.replace('diffuseColor *= gcol;', `diffuseColor *= gcol;
+      float gPud = 0.0;
+      {
+        float fl = smoothstep(0.9, 0.985, vGwN), hol = clamp(dot(w, uHol), 0.0, 1.0);
+        float an = wxN(vGwP.xz * 0.21 + 3.1) * 0.6 + wxN(vGwP.xz * 0.83 + 11.7) * 0.4;
+        float ak = uAshS * smoothstep(0.55, 0.9, vGwN) * smoothstep(0.68 - 0.1 * uAshS - 0.08 * hol, 0.86 - 0.1 * uAshS - 0.08 * hol, an);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.34, 0.335, 0.32) * (1.0 - 0.45 * uWet), ak * 0.36);      /* ash lying */
+        diffuseColor.rgb *= 1.0 - uWet * (0.28 + 0.14 * hol);      /* wet ground is darker */
+        float pn = wxN(vGwP.xz * 0.09) * 0.55 + wxN(vGwP.xz * 0.31 + 7.0) * 0.3 + wxN(vGwP.xz * 1.3 + 2.0) * 0.15;
+        float lv = 0.74 - 0.1 * hol - 0.04 * uWet;
+        gPud = uWet * fl * (0.25 + 0.75 * hol) * smoothstep(lv, lv + 0.03, pn);
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.03, 0.034, 0.038), gPud * 0.88);      /* standing water */
+      }`).replace('#include <opaque_fragment>', `{
+        float fr = pow(1.0 - clamp(dot(normalize(vViewPosition), normalize(normal)), 0.0, 1.0), 3.0);
+        float rip = 0.7 + 0.6 * wxN(vGwP.xz * (2.0 + 2.0 * uWind.z) + uWind.xy * uWxT * (0.6 + 2.5 * uWind.z));      /* ruffled by the wind */
+        outgoingLight = mix(outgoingLight, uSky * rip, gPud * (0.38 + 0.6 * fr));
+      }
+      #include <opaque_fragment>`); }

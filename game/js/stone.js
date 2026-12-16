@@ -9,6 +9,7 @@
 // The courses keep the old tiles' sizes, so every wall shows the same number of stones as before; only the grain is finer.
 
 import * as THREE from '../vendor/three.module.js';
+import { WXU, WX_OFF, UNI } from './wxlook.js';
 
 const N = 256;
 export const rng = (seed) => { let q = seed; return () => (q = (q * 16807) % 2147483647) / 2147483647; };
@@ -96,6 +97,7 @@ export function weatherMaterial(m) {
   m.defaultAttributeValues = Object.assign({}, m.defaultAttributeValues || {}, { wIn: [0] });
   const prev = m.onBeforeCompile;
   m.onBeforeCompile = (sh, rd) => { if (prev) prev(sh, rd); sh.uniforms.uW = WEATHER; sh.uniforms.uK = KIND_W[m.map.image._stone] || KIND_W.stone; const per = WORLD_UV[m.map.image._stone];
+    if (!WX_OFF) { for (const k in WXU) sh.uniforms[k] = WXU[k]; sh.fragmentShader = '#define WX_ON\n' + UNI + sh.fragmentShader; }
     sh.vertexShader = 'attribute float wIn;\nvarying vec3 vWsP;\nvarying vec3 vWsN;\nvarying float vWsIn;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
       vec4 wsq = vec4(transformed, 1.0); vec3 wsn = objectNormal;
       #ifdef USE_INSTANCING
@@ -130,10 +132,16 @@ export function weatherMaterial(m) {
         }
         if (up > 0.01) { float ak = up * smoothstep(0.5, 0.7, wsF(q * 1.8 + 5.0) + W3.z * 0.12) * W3.z * (0.5 + 0.5 * outs);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.3, 0.295, 0.275), ak * 0.7); }      /* ash lying on what is level */
+        #ifdef WX_ON
+        { float roof = smoothstep(0.42, 0.8, n.y) * outs, sa = uAshS * roof * smoothstep(0.66 - 0.32 * uAshS, 0.74 - 0.32 * uAshS, wsF(q * 1.3 + 21.0) + W3.z * 0.1);
+          diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.36, 0.355, 0.335) * (1.0 - 0.4 * uWet), sa * 0.6);      /* V4: ash settling while it falls, on wall tops and roofs */
+          float wf = side * max(0.0, dot(normalize(n.xz + vec2(1e-4)), vec2(-0.7071, -0.7071)));
+          diffuseColor.rgb *= 1.0 - uWet * outs * (0.2 + 0.16 * wf + 0.12 * up); }      /* and wet: darker, the weather side most */
+        #endif
       }`);
   };
   const key0 = m.customProgramCacheKey ? m.customProgramCacheKey.bind(m) : () => '';
-  m.customProgramCacheKey = () => key0() + '|stoneW5|' + (WORLD_UV[m.map.image._stone] ? 'w' : ''); m.needsUpdate = true; return true; }
+  m.customProgramCacheKey = () => key0() + (WX_OFF ? '|stoneW5|' : '|stoneW6|') + (WORLD_UV[m.map.image._stone] ? 'w' : ''); m.needsUpdate = true; return true; }
 export function weatherScene(root) { let n = 0; root.traverse((o) => { if (!o.isMesh) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m && weatherMaterial(m)) n++; }); return n; }
 
 // mark every face of a box-like geometry that looks toward (cx, cz) in its parent's coordinates as inside. `mesh` gives the position

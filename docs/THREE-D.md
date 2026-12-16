@@ -432,6 +432,23 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
 - **Cost:** within the run-to-run spread (ten render steps by the Outside Fire at night 107 to 119 ms against 103 to 155).
 - **New:** every colour, power, reach and glow.
 
+## Sitting 119: the look pass, V4, the weather on the ground
+
+- **Wind** (`game/js/wxlook.js`, new): the reeds, sedges, tufts, the trees' twigs and the ferns bend in their vertex shaders, the tips
+  most, each clump on its own beat with gusts running across the field down the wind. The wind comes from the north-west, as the
+  drifts lie, backing and veering a little; strongest in the red wind, steady in sleet, light in ashfall, nearly still in the Calm.
+- **Wet:** while sleet falls the ground, the stone, the roofs, the wood and the people darken, the weather side of a wall most, and
+  water stands in the hollows, on the fen's wet ground and in the ways' ruts and dips, showing the sky and ruffled by the wind. After
+  the sleet it dries: slowly in the frost, fast in the red wind. A scene opens on the weather as it already is.
+- **Ash settling:** while ash falls it gathers on level ground, wall tops and roofs, and the wet and the wind take it off again.
+- **Mist that lies low:** a height fog that fills the ground lower than where the party stands, drifting down the wind; thick in the
+  miasma and at dawn, thin in ashfall, gone in the red wind, and thinned near the eye.
+- **Already there, kept:** the six weathers following one another by the old rhyme every four to nine minutes, with their fog, light,
+  sleet and cinder streaks, ash fall and the beasts and birds each keeps in or out.
+- **Not done:** cloth that moves. The built country has almost no hanging cloth (the rags lie on the ground); it waits on V9's props.
+- **Kept where they were:** every place, way and beat. `?oldwx` shows the weather as it was.
+- **New:** every amount, rate, colour and threshold.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
