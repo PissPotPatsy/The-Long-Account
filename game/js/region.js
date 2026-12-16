@@ -4,7 +4,7 @@
 // a walker off the road. Address: region.html#<zone> or region.html#<place id> to start at a place.
 import * as THREE from '../vendor/three.module.js';
 import { sheet, tile, reedTuft, heronPic, ANIM, SHEET_COLS, SHEET_ROWS, loadBaked } from './art.js';
-import { groundMaps, groundMaterial } from './ground.js';
+import { groundMaps, groundMaterial, GROUND_HOL, GROUND_HOL_BY } from './ground.js';
 import { Talk, loadTalk, TALK_CSS, voiceFor } from './talk.js';
 import { Weather, loadWeather } from './weather.js';
 import { face as sunFace, part as dayPart, holds as whenHolds } from './sun.js';
@@ -18,6 +18,7 @@ import { Cover, bladeClump } from './cover.js';
 import { shadeWall, quoins, driftGeo, dress, roofPanel, mergeBoxes } from './masonry.js';
 import { surfTile } from './surface.js';
 import { makeFireLight } from './firelight.js';
+import { sway, wxScene, WxState, WX_OFF } from './wxlook.js';
 import { stoneTile, stoneLike, weatherScene, markInside, sootFilm as sootFilm0, sootCrown as sootCrown0, WEATHER, WEATHER_BY_ZONE } from './stone.js';
 import { mileWall, keptHand, covenant, memorialWall, darnelSign, beamDates, paintedSky, mileBoard, shellChalk, benchCuts, coldMark, reedMat, pitBoard, PIT_NAMES, coachTimetable, brassTag } from './words.js';
 import { makeBeast, poseBeast, hasBeast } from './beast.js';
@@ -712,7 +713,7 @@ function buildUpland(sheets) {
   const tG = new THREE.PlaneGeometry(1.1, 0.8); tG.translate(0, 0.36, 0); const tufts = [], rocks = [], [x0, x1] = R.bounds.x, [z0, z1] = R.bounds.y;
   const near = () => { const sg = segs[Math.floor(r() * segs.length)], t = r(), a = r() * 6.283, d = 4 + r() * r() * 90; return [sg.ax + (sg.bx - sg.ax) * t + Math.cos(a) * d, sg.az + (sg.bz - sg.az) * t + Math.sin(a) * d]; };
   for (let i = 0; i < 26000 && tufts.length < 16000; i++) { const [x, z] = r() < 0.65 ? near() : [x0 - 60 + r() * (x1 - x0 + 120), z0 - 60 + r() * (z1 - z0 + 120)], w = nearWay(x, z); if (w.d < (w.kind === 'road' ? ROAD_W / 2 + 2.8 : TRACK_W / 2 + 0.6) || inLand(x, z)) continue; tufts.push([x, height(x, z), z, 0.6 + r() * 0.9]); }
-  { const im = new THREE.InstancedMesh(tG, new THREE.MeshLambertMaterial({ map: tex(tuft), alphaTest: 0.5, side: THREE.DoubleSide }), tufts.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)); tufts.forEach((p, i) => { m4.compose(new THREE.Vector3(p[0], p[1], p[2]), q, new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); state.surfaceOnly.push(im); }
+  { const im = new THREE.InstancedMesh(tG, sway(new THREE.MeshLambertMaterial({ map: tex(tuft), alphaTest: 0.5, side: THREE.DoubleSide }), 1.2), tufts.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)); tufts.forEach((p, i) => { m4.compose(new THREE.Vector3(p[0], p[1], p[2]), q, new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); state.surfaceOnly.push(im); }
   for (let i = 0; i < 4000 && rocks.length < 700; i++) { const [x, z] = r() < 0.5 ? near() : [x0 - 60 + r() * (x1 - x0 + 120), z0 - 60 + r() * (z1 - z0 + 120)], w = nearWay(x, z); if (w.d < (w.kind === 'road' ? ROAD_W / 2 + 3 : 2) || inLand(x, z)) continue; rocks.push([x, height(x, z), z, 0.25 + r() * r() * 1.3, r() * 6]); }
   { const im = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(1, 0), stoneM, rocks.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(); rocks.forEach(([x, y, z, s, a], i) => { q.setFromEuler(e.set(a, a * 1.7, a * 0.3)); m4.compose(new THREE.Vector3(x, y + s * 0.3, z), q, new THREE.Vector3(s, s * 0.7, s * 0.9)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); state.surfaceOnly.push(im); for (const [x, , z, s] of rocks) if (s > 0.8) solid.push({ ax: x, az: z, bx: x, bz: z, r: s * 0.8 }); }
   // birch, bare for the winter, only where a place's own sheet names birch
@@ -726,7 +727,7 @@ function buildUpland(sheets) {
   if (trunks.length) { const bark = document.createElement('canvas'); bark.width = 8; bark.height = 32; { const c = bark.getContext('2d'); c.fillStyle = '#d9d6cc'; c.fillRect(0, 0, 8, 32); for (let i = 0; i < 14; i++) { c.fillStyle = '#2b2925'; c.fillRect((i * 3) % 8, (i * 7) % 32, 2 + (i % 3), 1); } }
     const tg = new THREE.CylinderGeometry(0.07, 0.13, 1, 6); tg.translate(0, 0.5, 0); const im = new THREE.InstancedMesh(tg, new THREE.MeshLambertMaterial({ map: tex(bark, 1, 4) }), trunks.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
     trunks.forEach(([x, y, z, h, lean], i) => { q.setFromEuler(e.set(lean, 0, lean * 0.7)); m4.compose(new THREE.Vector3(x, y - 0.1, z), q, new THREE.Vector3(1, h, 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); state.surfaceOnly.push(im);
-    const bg = new THREE.CylinderGeometry(0.01, 0.03, 1, 4); bg.translate(0, 0.5, 0); const bm = new THREE.InstancedMesh(bg, new THREE.MeshLambertMaterial({ color: 0x3a3029 }), twigs.length);
+    const bg = new THREE.CylinderGeometry(0.01, 0.03, 1, 4); bg.translate(0, 0.5, 0); const bm = new THREE.InstancedMesh(bg, sway(new THREE.MeshLambertMaterial({ color: 0x3a3029 }), 3), twigs.length);
     twigs.forEach(([x, y, z, l, a], i) => { q.setFromEuler(e.set(Math.cos(a) * 0.8, 0, Math.sin(a) * 0.8)); m4.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(1, l, 1)); bm.setMatrixAt(i, m4); }); bm.frustumCulled = false; root.add(bm); state.surfaceOnly.push(bm); }
   state.upland = { walls: pieces.length, fieldWalls: fw, tufts: tufts.length, rocks: rocks.length, birch: trunks.length };
 }
@@ -753,7 +754,7 @@ const lamp = new THREE.PointLight(0xffa860, 13, 22, 1.5); root.add(lamp);
 const OLDLIGHT = /[?&]oldlight\b/.test(location.search), fireL = OLDLIGHT ? null : makeFireLight(root); let fireDark = 0.55;
 // ash-moths: the bestiary has them anywhere a flame burns, so a few turn round Edda's lamp
 const moths = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(14 * 3), 3)), new THREE.PointsMaterial({ color: 0xd8d2c4, size: 0.07, transparent: true, opacity: 0.85 })); moths.frustumCulled = false; root.add(moths);
-let talk = null, wx = null;
+let talk = null, wx = null; const wxs = new WxState(); let wxScan = 0;
 const herons = [], trail = []; let camY = 0;
 const WADE = 0.75, WADE_PACE = 0.4;          // new: water to the thigh can be waded at 40 parts in 100; deeper, the mere takes a walker
 const canGo = (x, z) => { if (under && under.cur === 1) return underFloor(x, z) !== null; if (bank && bank.cur === 1) return bankFloor(x, z) !== null && !blocked(x, z); if (site && site.cur > 0) { const f = siteFloor(x, z), lx = x - site.at[0], lz = z - site.at[1]; if (f === null || (site.cur === 2 && !inR(lx, lz, site.steps))) { if (site.cur === 2 && tNow - (state.wadeSaid || -99) > 6) { state.wadeSaid = tNow; say('The steps down: do not wade. Eels.'); } return false; } return !blocked(x, z); } return height(x, z) > waterY(x, z) - WADE && !blocked(x, z); };
@@ -784,6 +785,8 @@ const streakM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
       col = cin > .5 ? vec4(1., .45 + .35*fract(seed*7.), .1, on * (1. - tail*.6) * (.75 + .25*sin(t*9. + seed*50.))) : vec4(.6, .66, .72, on * .5 * (1. - tail*.7)); }`,
   fragmentShader: 'varying vec4 col; void main(){ gl_FragColor = col; }' });
 { const ls = new THREE.LineSegments(streakG, streakM); ls.frustumCulled = false; root.add(ls); }
+// the level about the party: the lowest of where they stand and the mean of a ring 30 m out (water counts as its surface)
+function wxGround() { const v = window.__region && window.__region.view, c = v && v.at ? { x: v.at[0], z: v.at[2] } : camAt; if (!c) return null; const hw = (x, z) => Math.max(height(x, z), waterY(x, z)); let m = 0; for (let i = 0; i < 10; i++) { const a = i * 0.628; m += hw(c.x + Math.cos(a) * 30, c.z + Math.sin(a) * 30); } return Math.min(hw(c.x, c.z), m / 10); }
 function weatherLook(dt) {
   if (!wx) return 1; wx.tick(dt); const n = wx.now(), sh = (id) => wx.share(id);
   scene.fog.density = 0.0125 * Math.pow(24 / n.sight, 0.62);
@@ -793,7 +796,8 @@ function weatherLook(dt) {
   ash.uniforms.px.value = (state.indoors ? 0.15 : 1) * 2 * (sh('ashfall') + 0.5 * sh('miasma') + 0.6 * sh('sleet') + 0.8 * sh('squall'));        // nothing falls in the Calm or the frost
   { const out = sh('ashfall') + sh('squall') < 0.5; for (const h of herons) h.visible = out; }      // the lore: herons go to ground in ashfall and in a squall
   moths.visible = sh('sleet') < 0.5; lamp.intensity = 13 * (1 + 0.25 * sh('squall') - 0.3 * sh('sleet'));
-  state.weather = n.id; state.sight = n.sight; hourLook(dt); hemi.intensity *= w11Dark; if (clock.hour == null) sunL.intensity = SHADOWS ? 1.4 : 0.9; sunL.intensity *= w11Dark; return n.footing; }      // W11: the dark of the service passage        // Edda's lamp, as on the Causeway
+  state.weather = n.id; state.sight = n.sight; hourLook(dt);
+  if (!WX_OFF) { wxs.update(dt, tNow, sh, clock.hour, state.indoors, wxGround, scene.fog.color); state.wet = Math.round(wxs.wet * 100) / 100; state.ashLying = Math.round(wxs.ash * 100) / 100; if (tNow - wxScan > 4) { wxScan = tNow; state.wxPatched += wxScene(root); } } hemi.intensity *= w11Dark; if (clock.hour == null) sunL.intensity = SHADOWS ? 1.4 : 0.9; sunL.intensity *= w11Dark; return n.footing; }      // W11: the dark of the service passage        // Edda's lamp, as on the Causeway
 // ---- the hour's light (new, sitting 69). The weather sets the light as it always has; the hour then moves it,
 // so a miasma stays green and a frost blue at every hour. The look every scene was made under is near the dusk's:
 // at dusk it is only warmed and dimmed a little. Night is the open rules' darkness with the ash for a sky: the fog closes, the ground goes blue-black,
@@ -874,7 +878,7 @@ function build(zoneData) {
     for (let i = 0; i < 1800; i++) { c.strokeStyle = ['#8a8a62', '#767c54', '#98946a', '#6a6e4c'][i % 4]; c.lineWidth = 1; const x = r() * 256, y = r() * 256, l = 2 + r() * 4, a = -1.9 + r() * 0.6; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
     for (let i = 0; i < 70; i++) { c.fillStyle = ['#8a8780', '#77746d', '#9a978f'][i % 3]; const x = r() * 250, y = r() * 250; c.beginPath(); c.ellipse(x, y, 1.5 + r() * 3, 1 + r() * 2, r() * 3, 0, 7); c.fill(); }
   }
-  const gMaps = /[?&]oldground\b|[?&]flatground\b/.test(location.search) ? null : groundMaps(COUNTRY === 'fen' ? 'fen' : R.zone, renderer.capabilities.getMaxAnisotropy ? Math.min(4, renderer.capabilities.getMaxAnisotropy()) : 4), gMat = (o) => gMaps ? groundMaterial(gMaps, o) : new THREE.MeshLambertMaterial({ map: tex(gc), vertexColors: true, ...o });      /* V2 (sitting 115): four tiles blended; ?flatground keeps the old single tile */
+  GROUND_HOL.value.set(...(GROUND_HOL_BY[COUNTRY === 'fen' ? 'fen' : R.zone] || [0, 1, 0])); const gMaps = /[?&]oldground\b|[?&]flatground\b/.test(location.search) ? null : groundMaps(COUNTRY === 'fen' ? 'fen' : R.zone, renderer.capabilities.getMaxAnisotropy ? Math.min(4, renderer.capabilities.getMaxAnisotropy()) : 4), gMat = (o) => gMaps ? groundMaterial(gMaps, o) : new THREE.MeshLambertMaterial({ map: tex(gc), vertexColors: true, ...o });      /* V2 (sitting 115): four tiles blended; ?flatground keeps the old single tile */
   { const gm = new THREE.Mesh(g, gMat({ polygonOffset: COUNTRY === 'upland', polygonOffsetFactor: 2, polygonOffsetUnits: 2 })); root.add(gm); (state.surfaceOnly = state.surfaceOnly || []).push(gm);
     // O48: no black past the country's edge. The land goes on under the haze, 1.5 km each way: in the hills it rises into far ridges, in the fen it lies low and wet
     { const E = 1500, st2 = 30, sx = Math.ceil((x1 - x0 + 2 * E) / st2), sz = Math.ceil((z1 - z0 + 2 * E) / st2), sg = new THREE.PlaneGeometry(sx * st2, sz * st2, sx, sz); sg.rotateX(-Math.PI / 2); sg.translate(x0 - E + sx * st2 / 2, 0, z0 - E + sz * st2 / 2);
@@ -893,6 +897,7 @@ function build(zoneData) {
   frame.water.scale.set(5, 5, 1); frame.water.position.set((x0 + x1) / 2, WATER_Y, (z0 + z1) / 2); if (COUNTRY === 'upland') { frame.water.visible = false; frame.noWater = true; }
   // the ways: a ribbon along each drawn line. A road is paved and stands a little proud on its bank; a track is worn earth.
   const roadM = new THREE.MeshLambertMaterial({ map: tex(tile('road', 256)) }), bankM = new THREE.MeshLambertMaterial({ map: tex(rubbleTile()) }), trackM = new THREE.MeshLambertMaterial({ map: tex(tile('mud', 128)), color: 0xb9a184 });
+  roadM.userData.puddle = 1; trackM.userData.puddle = 2;      // V4: water stands on the ways after sleet, most on the tracks
   const ribbon = (pts, w, y, mat, vScale) => { const P = [], UV = [], I = []; let run = 0;
     for (let i = 0; i < pts.length; i++) { const a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)]; let dx = b[0] - a[0], dz = b[1] - a[1]; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L; if (i) run += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
       const Y = typeof y === 'function' ? y(pts[i]) : y; P.push(pts[i][0] - dz * w / 2, Y, pts[i][1] + dx * w / 2, pts[i][0] + dz * w / 2, Y, pts[i][1] - dx * w / 2); UV.push(0, run / vScale, w / vScale, run / vScale); if (i) { const k = i * 2; I.push(k - 2, k, k - 1, k - 1, k, k + 1); } }
@@ -912,6 +917,7 @@ function build(zoneData) {
   let reedM = [1, 2, 3, 4].map((i) => new THREE.MeshLambertMaterial({ map: tex(reedTuft(i)), alphaTest: 0.5, side: THREE.DoubleSide }));
   const reed3 = !NO3D ? [11, 23, 37, 53].map((sd2) => bladeClump(7, 1.05, 0.03, ['#3a3424', '#8a7a52', '#a8966a', '#6e6446', '#b8a67a'], 0.35, sd2)) : null;
   if (reed3) reedM = reed3.map(() => new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }));
+  reedM = reedM.map((m) => sway(m, 0.9));      /* V4: the reeds move in the wind */
   let sd = 20261214; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
   const lists = [[], [], [], []];
   let reedN = 0; for (let i = 0; i < (COUNTRY === 'fen' ? 60000 : 0) && reedN < 20000; i++) { const [x, z] = spot(), lf = fenLift(x, z), h = height(x, z) - lf; if (h > -0.05 || h < WATER_Y - 0.5) continue; if (h < WATER_Y + 0.1 && rnd() < 0.75) continue; lists[i % 4].push([x, Math.max(h, WATER_Y) + lf, z, 0.8 + rnd() * 0.9]); reedN++; }      // reed by the ground's own wet, on risen ground too
@@ -923,7 +929,7 @@ function build(zoneData) {
   const sedgeC = document.createElement('canvas'); sedgeC.width = 24; sedgeC.height = 16; { const c = sedgeC.getContext('2d'); for (let i = 0; i < 26; i++) { c.fillStyle = ['#5d6238', '#4a5230', '#767a48', '#3a4127'][i % 4]; const x = 2 + (i * 7) % 20, h = 5 + (i * 5) % 10; c.fillRect(x + (i % 3) - 1, 16 - h, 1, h); } }
   const sedgeG = new THREE.PlaneGeometry(0.9, 0.6); sedgeG.translate(0, 0.28, 0); const sedge = [];
   for (let i = 0; i < (COUNTRY === 'fen' ? 60000 : 0) && sedge.length < 18000; i++) { const [x, z] = spot(), h = height(x, z); if (h > 0.02 || h < -0.7) continue; sedge.push([x, h, z, 0.7 + rnd() * 0.8]); }
-  { const s3 = !NO3D ? bladeClump(6, 0.55, 0.035, ['#2a2e1e', '#5d6238', '#767a48', '#4a5230'], 0.6, 71) : null, im = new THREE.InstancedMesh(s3 || sedgeG, s3 ? new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }) : new THREE.MeshLambertMaterial({ map: tex(sedgeC), alphaTest: 0.5, side: THREE.DoubleSide }), sedge.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)), q3 = new THREE.Quaternion(), e3 = new THREE.Euler(); sedge.forEach((p, i) => { if (s3) q3.setFromEuler(e3.set(0, (p[0] * 5.1 + p[2] * 2.3) % 6.283, 0)); m4.compose(new THREE.Vector3(p[0], p[1], p[2]), s3 ? q3 : q, s3 ? new THREE.Vector3(p[3], p[3], p[3]) : new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); }
+  { const s3 = !NO3D ? bladeClump(6, 0.55, 0.035, ['#2a2e1e', '#5d6238', '#767a48', '#4a5230'], 0.6, 71) : null, im = new THREE.InstancedMesh(s3 || sedgeG, sway(s3 ? new THREE.MeshLambertMaterial({ vertexColors: true, side: THREE.DoubleSide }) : new THREE.MeshLambertMaterial({ map: tex(sedgeC), alphaTest: 0.5, side: THREE.DoubleSide }), 1.1), sedge.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.15, 0, 0)), q3 = new THREE.Quaternion(), e3 = new THREE.Euler(); sedge.forEach((p, i) => { if (s3) q3.setFromEuler(e3.set(0, (p[0] * 5.1 + p[2] * 2.3) % 6.283, 0)); m4.compose(new THREE.Vector3(p[0], p[1], p[2]), s3 ? q3 : q, s3 ? new THREE.Vector3(p[3], p[3], p[3]) : new THREE.Vector3(p[3], p[3], 1)); im.setMatrixAt(i, m4); }); im.frustumCulled = false; root.add(im); }
   const snagM = new THREE.MeshLambertMaterial({ color: 0x1f1e1e }); let snags = 0;
   for (let i = 0; i < (COUNTRY === 'fen' ? 14000 : 0) && snags < 700; i++) { const [x, z] = spot(), h = height(x, z); if (h > WATER_Y - 0.1) continue; const hh = 1.6 + rnd() * 3.2, m = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.16 + rnd() * 0.1, hh, 5), snagM); m.position.set(x, WATER_Y + hh / 2 - 0.3, z); m.rotation.z = (rnd() - 0.5) * 0.35; m.rotation.x = (rnd() - 0.5) * 0.2; root.add(m); if (rnd() < 0.5) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.05, 0.9, 4), snagM); b.position.set(x + 0.3, WATER_Y + hh * 0.7, z); b.rotation.z = 1.0; root.add(b); } snags++; }
   state.sedge = sedge.length; state.snags = snags; state.herons = 0; state.heronTex = tex(heronPic());
@@ -973,6 +979,7 @@ function build(zoneData) {
   buildDen();
   if (R.zone === 'z3') fenWords();      // the Watch's words on the fen's north edge (sitting 107)
   if (!OLDSTONE && !/[?&]noweather\b/.test(location.search)) { WEATHER.value.set(...(WEATHER_BY_ZONE[R.zone] || [0.7, 0.7, 0.7])); state.weathered = weatherScene(root); }      // moss, lichen, run-off and ash on the stone (sitting 116: stone.js)
+  state.wxPatched = wxScene(root);      // V4 (sitting 119): low mist and a general wetness on everything else (wxlook.js)
   const start = R.places.find((p) => p.id === hash) || R.places[0];
   const sx = start.at[0], sz = start.at[1] + 3;
   party.push(new Fig('rafe', sx, sz), new Fig('merrick', sx - 1.3, sz + 0.2), new Fig('edda', sx - 2.6, sz));
@@ -1700,7 +1707,7 @@ function buildUpLand(L, zoneData) {
     const [[bx0, bz0], [bx1, bz1]] = L.bounds, trunks = [], clear = (x, z) => A('void').some((a) => Math.hypot(x - a.circle[0], z - a.circle[1]) < a.circle[2] + 3) || inR(x, z, lodge.rect, 4) || inR(x, z, bay.rect, 4) || nearWay(ox + x, oz + z).d < 2.4;
     for (let i = 0; i < 6000 && trunks.length < 1100; i++) { const x = bx0 - 28 + rnd() * (bx1 - bx0 + 56), z = bz0 - 28 + rnd() * (bz1 - bz0 + 56); if (clear(x, z)) continue; const inside = inR(x, z, L.bounds); if (inside && rnd() < 0.55) continue; trunks.push([x, H(x, z), z, 6 + rnd() * 5]); }
     { const bark = document.createElement('canvas'); bark.width = 8; bark.height = 32; const c = bark.getContext('2d'); c.fillStyle = '#ddd9cf'; c.fillRect(0, 0, 8, 32); for (let i = 0; i < 14; i++) { c.fillStyle = '#2b2925'; c.fillRect((i * 3) % 8, (i * 7) % 32, 2 + (i % 3), 1); }
-      const tg = new THREE.CylinderGeometry(0.08, 0.14, 1, 6); tg.translate(0, 0.5, 0); const im = new THREE.InstancedMesh(tg, new THREE.MeshLambertMaterial({ map: tex(bark, 1, 4) }), trunks.length), tw = new THREE.InstancedMesh(twigCrown(), new THREE.MeshLambertMaterial({ map: tex(twigCanvas()), alphaTest: 0.4, side: THREE.DoubleSide, color: 0xb8a8a4 }), trunks.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
+      const tg = new THREE.CylinderGeometry(0.08, 0.14, 1, 6); tg.translate(0, 0.5, 0); const im = new THREE.InstancedMesh(tg, new THREE.MeshLambertMaterial({ map: tex(bark, 1, 4) }), trunks.length), tw = new THREE.InstancedMesh(twigCrown(), sway(new THREE.MeshLambertMaterial({ map: tex(twigCanvas()), alphaTest: 0.4, side: THREE.DoubleSide, color: 0xb8a8a4 }), 5, 6), trunks.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
       trunks.forEach(([x, y, z, h], i) => { q.setFromEuler(e.set((rnd() - 0.5) * 0.1, 0, (rnd() - 0.5) * 0.1)); m4.compose(new THREE.Vector3(ox + x, y - 0.1, oz + z), q, new THREE.Vector3(1, h, 1)); im.setMatrixAt(i, m4); m4.compose(new THREE.Vector3(ox + x, y + h * 0.45, oz + z), q.setFromEuler(e.set(0, rnd() * 3, 0)), new THREE.Vector3(1, h * 0.17, 1)); tw.setMatrixAt(i, m4); if (inR(x, z, L.bounds, 12)) solid.push({ ax: ox + x, az: oz + z, bx: ox + x, bz: oz + z, r: 0.25 }); });      // the twigs a purple haze at the top, bare for the winter
       for (const o of [im, tw]) { o.frustumCulled = false; root.add(o); state.surfaceOnly.push(o); } }
     S.lodge = [xs - 2, z1 + 2]; S.track = S.lodge; S.fire = [(xs + x1) / 2, (z0 + z1) / 2]; L.birch = trunks.length; }
@@ -1739,7 +1746,7 @@ function buildUpLand(L, zoneData) {
       for (let i = 0; i < 26; i++) { const x = L.bounds[0][0] + rnd() * (L.bounds[1][0] - L.bounds[0][0]), w = polySpanZ(g.water, x); if (!w) continue; const z = w[0] + rnd() * (w[1] - w[0]), sm = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex(), transparent: true, depthWrite: false, color: 0xf2efe8, opacity: 0.3 })); sm.position.set(ox + x, y0(x, z) - g.depth + 1.6 + (i % 3) * 1.4, oz + z); sm.scale.set(7 + rnd() * 4, 5, 1); sm.userData = { y0: sm.position.y, k: i % 4 }; root.add(sm); smoke.push(sm); }
       const fern = document.createElement('canvas'); fern.width = 24; fern.height = 16; { const c = fern.getContext('2d'); for (let i = 0; i < 9; i++) { c.strokeStyle = ['#4f7a3a', '#3e6a30', '#5e8a44'][i % 3]; c.lineWidth = 1.5; c.beginPath(); c.moveTo(12, 16); c.quadraticCurveTo(12 + (i - 4) * 1.5, 8, 12 + (i - 4) * 2.6, 2 + Math.abs(i - 4)); c.stroke(); } }
       const fm = new THREE.MeshLambertMaterial({ map: tex(fern), alphaTest: 0.5, side: THREE.DoubleSide }), fgeo = new THREE.PlaneGeometry(1.2, 0.8); fgeo.translate(0, 0.35, 0); const fl = []; for (let i = 0; i < 3000 && fl.length < 900; i++) { const x = L.bounds[0][0] + rnd() * (L.bounds[1][0] - L.bounds[0][0]), z = L.bounds[0][1] + rnd() * (L.bounds[1][1] - L.bounds[0][1]), gg = gorgeAt(L, x, z); if (gg === null || gg < -g.depth + 0.4 || gg > -0.8 || Math.abs(x) < 4) continue; fl.push([x, H(x, z), z, 0.7 + rnd() * 0.8]); }
-      const fi = new THREE.InstancedMesh(fgeo, fm, fl.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(); fl.forEach(([x, y, z, s2], i) => { q.setFromEuler(new THREE.Euler(0, rnd() * 3, 0)); m4.compose(new THREE.Vector3(ox + x, y, oz + z), q, new THREE.Vector3(s2, s2, s2)); fi.setMatrixAt(i, m4); }); fi.frustumCulled = false; root.add(fi); L.ferns = fl.length; }
+      const fi = new THREE.InstancedMesh(fgeo, sway(fm, 1.6), fl.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(); fl.forEach(([x, y, z, s2], i) => { q.setFromEuler(new THREE.Euler(0, rnd() * 3, 0)); m4.compose(new THREE.Vector3(ox + x, y, oz + z), q, new THREE.Vector3(s2, s2, s2)); fi.setMatrixAt(i, m4); }); fi.frustumCulled = false; root.add(fi); L.ferns = fl.length; }
     const shelter = L.areas.find((a) => a.z === 2); if (shelter) house(shelter, { h: 2.4, roof: 'slate', doorToward: [0, mid(shelter)[1]] });
     for (const m of L.marks) { const [mx, mz] = m.at, y = H(mx, mz);
       if (m.t === 'lift') { for (const s of [-1, 1]) box(0.25, 2.2, 0.25, woodM, mx + s * 0.9, y + 1.1, mz); const dr = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.32, 1.7, 10), woodM); dr.rotation.z = Math.PI / 2; dr.position.set(mx, y + 1.4, mz); G.add(dr); const rp = new THREE.Mesh(new THREE.TorusGeometry(0.34, 0.06, 6, 14), new THREE.MeshLambertMaterial({ color: 0x8a7a5a })); rp.rotation.y = Math.PI / 2; rp.position.set(mx + 0.3, y + 1.4, mz); G.add(rp); blockAt(mx, mz, 1.0); S.winch = [mx - 1.6, mz + 1]; }
