@@ -53,6 +53,34 @@ for the checks and the listening file. Every pitch, length, loudness and rate is
 
 ## Not yet
 
-- The music (sitting 121).
 - The people's voices: none. The game's words are read, not spoken.
 - Beasts that have no fight of their own yet are heard only when they fight.
+
+# The score (sitting 121)
+
+`game/js/score.js`: music made in code with the Web Audio API, from a reed, bowed strings, plucked strings, a low drone, a skin
+drum and a struck-metal colour used sparingly. It is generative: short phrases are built from each country's own cell and varied
+(moved up or down the mode, reversed, mirrored, cut short, stretched), with long rests between them, so it never loops. The drone
+breathes with the phrases and all but stops in the rests. Nothing is copied from any game, film or song (O22). Every cell, mode,
+tempo, instrument and rate is new and is the owner's to rule.
+
+| Country | Key and mode | Lead | Under it | Tempo |
+|---|---|---|---|---|
+| The fen (Z3) | D, aeolian | a reed | low drone, bowed strings | slow (50) |
+| The Bell Road (Z2) | A, dorian | plucked strings | bowed fifths; no bells, because the lore rings none | walking (66) |
+| The highland edge (Z1) | E, aeolian, high | bowed harmonics | sparse; now and then struck metal, a hammer on a wedge rather than a bell | 56 |
+
+- **Night** is slower and darker, with longer rests.
+- **The weathers turn it:** thin in ashfall; low and close in the miasma; high and sparse in the frost; driven in the red wind; and
+  almost nothing in the Calm, because the Calm is when everything is heard.
+- **A fight** adds a dry drum and a low ostinato that rise with the threat: a small pack, a big pack or a set fight, and a troll,
+  ogre, gravenback or the roof-thing. It falls away after.
+- **Each staged chapter** has its own colour (`BEATS` in `score.js`). Two are silent on purpose: Lime, where the troll hunts by sound,
+  and the Fold, where the ork den goes quiet. The Last Gardens is lower and slower. The third arch has a wrong high cluster.
+- **A chapter's end** has a slow close. **The title page** states the fen's cell once, then turns it.
+- **Quieter** in a room; quieter still below in the Burning Bank.
+- **Kept out on purpose:** no two-note whistle anywhere in the music. The whistler's two notes are a sign in the story (chapters 1, 9
+  and 10) that stays open.
+- The music volume is on the title page; M mutes everything; `?nomusic` turns only the music off.
+- **Checks:** a four-minute tour rendered offline from the game's code (no NaN, peak 0.33); W15 played to the same end with music on;
+  the cost of ten render steps is within the spread.
