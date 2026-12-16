@@ -80,7 +80,7 @@ h1{font-weight:normal;font-size:clamp(46px,7vw,76px);line-height:.95;margin:0;le
       <dt>Formation</dt><dd>Z X C V choose how the three walk and stand.</dd>
       <dt>Sheets</dt><dd>P the sheets, I the gear, K the tree of skills.</dd>
       <dt>A fight</dt><dd>Turns go by initiative. On yours, move, then choose an act; the dice are shown. High ground gives advantage.</dd>
-      <dt>Sound</dt><dd>M turns it off and on. It wakes at your first key or click.</dd>
+      <dt>Sound</dt><dd>M turns it off and on, music and all. It wakes at your first key or click.</dd>
     </dl>
     <div class="vols" aria-label="Sound">
       <label>All <input type="range" min="0" max="1" step="0.05" id="v-master"></label>
@@ -122,9 +122,10 @@ Promise.all(['z3', 'z2'].map(book)).then((books) => { for (const b of books) if 
 <script type="module">
 // sound (sitting 120): the volumes, kept in this browser, and the title's quiet: only the ash falling, very low, from the first key or click
 import { Sound, NOSOUND } from './js/sound.js';
+import { Score, NOMUSIC } from './js/score.js';
 const snd = new Sound();
 for (const k of ['master', 'sfx', 'music']) { const el = document.getElementById('v-' + k); el.value = snd.v[k]; el.oninput = () => snd.set(k, +el.value); }
-if (!NOSOUND) { const wake = () => { if (snd.ctx) return; snd.start(); let last = performance.now(); const tick = () => { const now = performance.now(), dt = (now - last) / 1000; last = now; snd.bed.update(dt, (id) => (id === 'ashfall' ? 0.45 : 0)); setTimeout(tick, 250); }; tick(); }; addEventListener('pointerdown', wake, { once: true }); addEventListener('keydown', wake, { once: true }); }
+if (!NOSOUND) { const wake = () => { if (snd.ctx) return; snd.start(); const sco = NOMUSIC ? null : new Score(snd.ctx, snd.music); if (sco) sco.set({ title: true, theme: 'fen' }); let last = performance.now(); const tick = () => { const now = performance.now(), dt = (now - last) / 1000; last = now; snd.bed.update(dt, (id) => (id === 'ashfall' ? 0.45 : 0)); if (sco) sco.update(); setTimeout(tick, 200); }; tick(); };      /* the title's music: the fen's cell stated once, then turned */ addEventListener('pointerdown', wake, { once: true }); addEventListener('keydown', wake, { once: true }); }
 addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'm' && snd.ctx) snd.toggleMute(); });
 </script>
 </body>

@@ -19,6 +19,7 @@ import { shadeWall, quoins, driftGeo, dress, roofPanel, mergeBoxes } from './mas
 import { surfTile } from './surface.js';
 import { makeFireLight } from './firelight.js';
 import { sway, wxScene, WxState, WX_OFF } from './wxlook.js';
+import { Score, NOMUSIC, BEATS as SCORE_BEATS } from './score.js';
 import { Sound, NOSOUND, step as sStep, swing as sSwing, impact as sImpact, body as sBody, bow as sBow, sling as sSling, beast as sBeast, working as sWorking, levelUp as sLevel, page as sPage, door as sDoor, stair as sStair, drownedBell } from './sound.js';
 import { stoneTile, stoneLike, weatherScene, markInside, sootFilm as sootFilm0, sootCrown as sootCrown0, WEATHER, WEATHER_BY_ZONE } from './stone.js';
 import { mileWall, keptHand, covenant, memorialWall, darnelSign, beamDates, paintedSky, mileBoard, shellChalk, benchCuts, coldMark, reedMat, pitBoard, PIT_NAMES, coachTimetable, brassTag } from './words.js';
@@ -772,7 +773,15 @@ function groundKind(x, z) { const wet = WX_OFF ? 0 : wxs.wet;
   if (w.kind === 'road' && w.d < ROAD_W / 2 + 0.2) return { kind: up ? 'gravel' : 'stone', wet };
   if (w.kind && w.d < TRACK_W / 2 + 0.3) return { kind: up ? 'gravel' : 'peat', wet: up ? wet : Math.max(wet, 0.3) };
   return { kind: !up ? 'peat' : R.zone === 'z1' ? 'scree' : 'turf', wet: !up ? Math.max(wet, 0.25) : wet }; }
-function soundStep(dt) { if (!snd.on || !wx) return; const sh = (id) => wx.share(id), n = wx.now(), run = !!(keys.shift || state.run);
+// the score (sitting 121: score.js): the country's theme, turned by the hour and the weather; a fight's pulse by its threat;
+// a staged chapter's own colour; a close at a chapter's end. Quieter in a room, quieter still in the Bank.
+let sco = null, scoT = 0, scoDone = -1, scoRun = null;
+function threatNow() { if (!(mode === 'tactic' || mode === 'fight') || !tac) return 0; const k = (tac.pack && tac.pack.kind) || '', foes = (tac.units || []).filter((u) => u.side === 'enemy' && !u.down).length; if (!foes) return 0;
+  let t = /troll|ogre|gravenback|crawler|clapperhang/.test(k) ? 3 : foes >= 4 ? 2 : 1; if (tac.beat) t = Math.min(3, t + 1); return t; }
+function scoreStep(dt) { if (NOMUSIC || !snd.on) return; if (!sco) sco = new Score(snd.ctx, snd.music); scoT -= dt; if (scoT > 0) return; scoT = 0.1;
+  const run = story && story.run, done = story && story.done ? story.done.length : 0; if (run) scoRun = run.id; if (scoDone >= 0 && done > scoDone && scoRun) { sco.close(snd.ctx.currentTime + 0.3); scoRun = null; } scoDone = done;      /* a close only when a chapter being played ends */
+  sco.set({ theme: COUNTRY === 'fen' ? 'fen' : R.zone === 'z1' ? 'high' : 'bell', night: state.part === 'night', wx: wx ? wx.id : 'ashfall', indoors: bank && bank.cur === 1 ? 2 : state.indoors ? 1 : 0, fight: threatNow(), beat: run && SCORE_BEATS[run.id] ? run.id : null, title: false }); sco.update(); }
+function soundStep(dt) { scoreStep(dt); if (!snd.on || !wx) return; const sh = (id) => wx.share(id), n = wx.now(), run = !!(keys.shift || state.run);
   snd.ears(n.hearing, !!state.indoors || !!(bank && bank.cur === 1), sh('miasma'));
   for (const f of party) { if (!f.mesh || !f.mesh.visible) continue; const p = f.pos, s = f.sndS || (f.sndS = { x: p.x, z: p.z, acc: sndR() }); const d = Math.hypot(p.x - s.x, p.z - s.z); s.x = p.x; s.z = p.z;
     if (d > 3 || mode === 'fight' && !f.to) { s.acc = 0; continue; } s.acc += d; const stride = run ? 1.3 : 0.76;
