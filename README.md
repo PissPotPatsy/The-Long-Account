@@ -5,10 +5,23 @@ the Smothering. A company of three walks out from the Watchhouse at the thaw of 
 
 - **How it plays:** a party on the field, enemies seen before they are met, fights where you stand, and acts that two
   companions make together. Rules built on the fifth edition's open reference document.
-- **How it looks:** pixel-art figures in a lit three-dimensional world.
+- **How it looks:** a lit three-dimensional world, every figure, stone and plank drawn in code.
 - **Where it runs:** a web browser. No installation.
 
-**State: planning.** Nothing here is playable yet. The world is planned in full; the game is not built.
+**State: playable, and growing every sitting.** Three countries are built (the Watchhouse and the Causeway, the Bell Road, the
+highland edge) with the winter's first chapters staged in them. The world is planned in full; the rest is built zone by zone.
+
+## Play it
+
+- **The live page:** https://claude.ai/artifact/9rKGgRs9YkjZt2ef5z36ww opens on the title page: Continue, Begin the winter,
+  Chapters, Walk the country, How to play. It is updated at the end of every sitting.
+- **From this repository on your own computer:** the game is plain files, but a browser will only load them from a web address,
+  not straight from the disk. From the repository's top folder run `python -m http.server 8000` (or `py -m http.server 8000` on
+  Windows) and open http://localhost:8000/game/ in your browser.
+- **Saving:** the game saves in the browser at the end of every chapter (finished chapters, gear, skills, wounds, finds). Closing
+  the window keeps it. A chapter left half-way starts again from its beginning. The save belongs to that browser on that computer.
+- **Keys:** arrow keys or W A S D to walk (Shift to run), B the book, F search, E and Q stairs, Z X C V formation, P the sheets,
+  I the gear, K the tree of skills.
 
 ## What is here
 
@@ -18,7 +31,7 @@ the Smothering. A company of three walks out from the Watchhouse at the thaw of 
 | [`lore/`](lore/) | The world bible: the canon rulings, the atlas, the bestiary, the people, the map design pass |
 | [`design/floor-plans/`](design/floor-plans/) | A floor plan and full detail for each of 257 places. Open `index.html` |
 | `data/` | Things, quests, lines and scenes, as data (being written) |
-| `game/` | The game (not started) |
+| [`game/`](game/) | The game: `index.html` the title page, `region.html` a country, `causeway.html` the first test scene |
 
 ## Counts (2026-12-13)
 

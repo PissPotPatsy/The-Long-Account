@@ -3,92 +3,114 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Long Account: the Old Causeway</title>
-<meta name="claude:search" content="A playable test scene for the game The Long Account. A party of three walks a raised stone road between two mirror-still meres under an ash sky, meets three orks at a wall of rubble, and fights them on the spot with turn gauges and dice. Pixel-art figures in a lit three-dimensional scene with depth of field. A vertical slice, a look test, an HD-2D style prototype.">
+<title>The Long Account</title>
+<meta name="claude:search" content="The Long Account, a party role-playing game of the winter of S.30: begin the winter, continue a saved road, play any built chapter, or walk the fen, the Bell Road and the highland edge.">
 <style>
-/* Plan: the picture is the page. The only chrome is a ledger, like the house's warning book: ruled lines, ink, a hand's width of paper at the foot.
-   ink #15161b, paper #d9d2bf, rule #8a8271, ash #9aa0a3, ember #e08a3c, blood #a8402c. One serif family throughout. */
-:root{--ink:#15161b;--paper:#d9d2bf;--rule:#8a8271;--ash:#9aa0a3;--ember:#e08a3c;--blood:#a8402c;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
-*{box-sizing:border-box}html,body{height:100%;margin:0;background:#0d0f11;color:var(--paper);font:16px/1.45 var(--serif);overflow:hidden}
-#view{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:auto;touch-action:none;cursor:crosshair}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* The way in (S, sitting 117). The game's own ledger: ink, paper, a ruled hand's width, the blood rule down its edge. The country behind
+   it is the game's own picture, drawn by the game. ink #15161b, paper #d9d2bf, rule #8a8271, ash #9aa0a3, ember #e08a3c, blood #a8402c. */
+:root{--ink:#15161b;--paper:#d9d2bf;--paper2:#cfc7b2;--rule:#8a8271;--ash:#9aa0a3;--ember:#e08a3c;--blood:#a8402c;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+*{box-sizing:border-box}
+html,body{min-height:100%;margin:0;background:#0d0f11;color:var(--paper);font:17px/1.5 var(--serif)}
+body{background:#0d0f11 url(art/title.jpg) center/cover fixed no-repeat}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(90deg,#0d0f11f2 0,#0d0f11c8 34%,#0d0f1130 70%,#0d0f1100 100%);pointer-events:none}
+main{position:relative;max-width:520px;margin:0 0 0 clamp(16px,7vw,110px);padding:clamp(36px,10vh,110px) 0 48px}
+h1{font-weight:normal;font-size:clamp(46px,7vw,76px);line-height:.95;margin:0;letter-spacing:.01em}
+.season{margin:12px 0 34px;font-style:italic;color:var(--ash);font-size:19px}
+.ledger{background:linear-gradient(var(--paper),var(--paper2));color:var(--ink);border-left:4px solid var(--blood);box-shadow:0 14px 50px #000d;padding:6px 0}
+.row{display:block;width:100%;text-align:left;font:inherit;background:none;border:0;border-bottom:1px solid #8a827166;padding:13px 22px 12px;color:var(--ink);cursor:pointer;text-decoration:none}
+.row:last-child{border-bottom:0}
+.row:hover{background:#15161b0d}.row:focus-visible{outline:2px solid var(--blood);outline-offset:-2px}
+.row b{display:block;font-weight:normal;font-size:22px}
+.row span{display:block;font-style:italic;font-size:15px;color:#4a4638}
+.row[disabled]{cursor:default;opacity:.55}
+.panel{margin-top:22px;background:linear-gradient(var(--paper),var(--paper2));color:var(--ink);border-left:4px solid var(--rule);padding:16px 22px 18px;box-shadow:0 14px 50px #000d}
+.panel h2{font-weight:normal;font-size:24px;margin:0 0 10px}
+.panel ol{margin:0;padding:0;list-style:none}
+.panel li{border-top:1px solid #8a827155}
+.panel li button,.panel li a{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;font:inherit;background:none;border:0;padding:8px 0;color:var(--ink);cursor:pointer;text-decoration:none}
+.panel li button:hover,.panel li a:hover{color:var(--blood)}.panel li button:focus-visible,.panel li a:focus-visible{outline:2px solid var(--blood)}
+.panel .n{min-width:3.2em;font-variant-numeric:oldstyle-nums;color:#5d5647}
+.panel .where{margin-left:auto;font-style:italic;font-size:14px;color:#5d5647;white-space:nowrap}
+.panel .done{color:#5d5647}.panel .done .t::after{content:"  \2014 played";font-style:italic;font-size:14px}
+.panel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}.panel dt{font-weight:bold;white-space:nowrap}.panel dd{margin:0}
+.panel p{margin:0 0 8px}
+.foot{margin-top:26px;font-size:14px;color:var(--ash)}.foot a{color:var(--paper)}
+[hidden]{display:none!important}
+@media (max-width:640px){body::before{background:#0d0f11d8}main{margin:0 12px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<canvas id="view" aria-label="The Old Causeway"></canvas>
+<main>
+  <h1>The Long Account</h1>
+  <p class="season">Part One: the winter of S.30.</p>
 
-<style>
-#tell{position:fixed;left:50%;top:18px;transform:translateX(-50%);max-width:min(88vw,620px);text-align:center;font-style:italic;font-size:17px;color:var(--paper);text-shadow:0 1px 0 #000,0 0 14px #000;opacity:0;transition:opacity .6s}
-#tell.on{opacity:.92}
-#hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);text-align:center;font-size:15px;color:var(--ash);text-shadow:0 1px 0 #000,0 0 12px #000}
-#hint b{font-weight:normal;color:var(--paper)}
-#hint .t{display:block;font-size:26px;color:var(--paper);letter-spacing:.01em;margin-bottom:2px}
-</style>
-<p id="tell" role="status"></p>
-<p id="hint"><span class="t">The Old Causeway</span>Walk east, toward the wall. <b>Arrow keys</b> or <b>W A S D</b>, or press on the road. <b>Z X C V</b> change the formation. <b>B</b> opens the book, <b>F</b> searches. <a href="place.html#watchhouse-5" style="color:var(--ember);pointer-events:auto">Go to the Watchhouse hall</a></p>
+  <nav class="ledger" aria-label="The way in">
+    <a class="row" id="go-on" hidden><b>Continue</b><span id="go-on-where"></span></a>
+    <button class="row" id="begin" type="button"><b>Begin the winter</b><span>From the prologue: the Squall, and the tower.</span></button>
+    <button class="row" id="show-chapters" type="button" aria-expanded="false" aria-controls="chapters"><b>Chapters</b><span>Play any part of the winter built so far.</span></button>
+    <button class="row" id="show-walk" type="button" aria-expanded="false" aria-controls="walk"><b>Walk the country</b><span>No story: the fen, the Bell Road, the highland edge.</span></button>
+    <button class="row" id="show-help" type="button" aria-expanded="false" aria-controls="help"><b>How to play</b><span>The keys, the book, the turns.</span></button>
+  </nav>
 
-<style>
-#book{position:fixed;left:16px;bottom:14px;width:min(46vw,430px);pointer-events:none}
-#note p{margin:0 0 2px;font-size:14px;line-height:1.3;color:var(--paper);text-shadow:0 1px 0 #000,0 0 10px #000;opacity:.5}
-#note p:first-child{opacity:1}#note p.enemy{color:#d6a58f}#note p.joint{color:var(--ember)}#note p.cough,#note p.down{font-style:italic}
-#ledger{margin-top:8px;background:linear-gradient(#d9d2bfee,#cfc7b2ee);color:var(--ink);border-left:3px solid var(--blood);box-shadow:0 6px 24px #000a}
-#ledger:empty{display:none}
-#ledger .row{display:grid;grid-template-columns:8.6em 4.6em 1fr 5.4em;gap:10px;align-items:center;padding:5px 12px 4px;border-bottom:1px solid var(--rule);font-size:15px}
-#ledger .row:last-child{border-bottom:0}
-#ledger .nm{font-size:17px}#ledger .hp{font-variant-numeric:tabular-nums}#ledger .st{font-style:italic;font-size:13px;text-align:right}
-#ledger .g{height:5px;border-bottom:1px solid var(--rule);position:relative}
-#ledger .g i{position:absolute;left:0;bottom:-1px;height:3px;background:var(--ink)}
-#ledger .ready{background:#efe9d6}#ledger .ready .g i{background:var(--blood)}#ledger .ready .nm::after{content:" is ready";font-size:13px;font-style:italic;color:var(--blood)}
-#ledger .down{opacity:.5;text-decoration:line-through}
-</style>
-<div id="book"><div id="note" aria-live="polite"></div><div id="ledger"></div></div>
+  <section class="panel" id="chapters" hidden aria-label="Chapters">
+    <h2>The winter, as far as it is built</h2>
+    <p id="ch-note">Starting a chapter counts the ones before it as played. Your gear and wounds go on as they are.</p>
+    <ol id="ch-list"></ol>
+  </section>
 
-<style>
-#orders{position:fixed;right:16px;bottom:14px;width:min(44vw,360px);background:#15161bf2;border-top:3px solid var(--blood);padding:10px 12px 8px;box-shadow:0 6px 24px #000a}
-#orders h2{margin:0;font-size:21px;font-weight:normal}#orders .role{margin:0 0 6px;font-size:13px;font-style:italic;color:var(--ash)}
-#orders button{display:block;width:100%;text-align:left;font:16px/1.25 var(--serif);color:var(--paper);background:none;border:0;border-top:1px solid #3a3b40;padding:6px 4px 6px 26px;position:relative;cursor:pointer}
-#orders button b{position:absolute;left:4px;top:6px;font-weight:normal;color:var(--rule)}
-#orders button small{display:block;font-size:12.5px;color:var(--ash)}
-#orders button:hover:not(:disabled),#orders button:focus-visible{background:#2a2b31;outline:0}#orders button:focus-visible{box-shadow:inset 3px 0 var(--ember)}
-#forms{position:fixed;left:16px;top:14px;width:min(40vw,300px);background:#15161bd9;border-top:3px solid var(--rule);padding:8px 10px 6px;box-shadow:0 6px 24px #0008}
-#forms h2{margin:0 0 2px;font-size:15px;font-weight:normal;color:var(--ash)}#forms p{margin:4px 0 0;font-size:12px;font-style:italic;color:var(--ash)}
-#forms button{display:block;width:100%;text-align:left;font:15px/1.25 var(--serif);color:var(--paper);background:none;border:0;border-top:1px solid #3a3b40;padding:5px 4px 5px 24px;position:relative;cursor:pointer}
-#forms button b{position:absolute;left:4px;top:5px;font-weight:normal;color:var(--rule)}#forms button small{display:none;font-size:12px;color:var(--ash)}#forms button.on small,#forms button:hover small,#forms button:focus-visible small{display:block}
-#forms button.on{box-shadow:inset 3px 0 var(--ember);background:#2a2b3188}#forms button:hover:not(:disabled),#forms button:focus-visible{background:#2a2b31;outline:0}#forms button:disabled{cursor:default}#forms .suits{font-style:italic}
-@media (max-width:700px){#forms{width:46vw}#forms button small{display:none!important}}
-#orders button:disabled{opacity:.42;cursor:default}#orders button.joint{color:var(--ember)}
-</style>
-<div id="orders" hidden></div>
-<div id="forms"></div>
+  <section class="panel" id="walk" hidden aria-label="Walk the country">
+    <h2>Walk the country</h2>
+    <ol>
+      <li><a href="region.html#z3"><span class="t">The Watchhouse and the Causeway</span><span class="where">the fen</span></a></li>
+      <li><a href="region.html#z2"><span class="t">The Bell Road</span><span class="where">towers, kilns, Halwen</span></a></li>
+      <li><a href="region.html#z1"><span class="t">The highland edge</span><span class="where">Coldbarrow, the vents</span></a></li>
+      <li><a href="causeway.html"><span class="t">The Old Causeway</span><span class="where">the first test scene</span></a></li>
+    </ol>
+  </section>
 
-<style>
-#marks{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.fl{position:absolute;transform:translate(-50%,-100%);font-size:22px;color:#f4efe2;text-shadow:0 1px 0 #000,0 0 8px #000;white-space:nowrap}
-.fl.miss{font-size:15px;font-style:italic;color:var(--ash)}.fl.crit{font-size:30px;color:var(--ember)}
-.fl.intent{font-size:14px;font-style:italic;background:#15161bd9;padding:2px 8px;border-left:2px solid var(--ember);max-width:220px;white-space:normal}
-.bar{position:absolute;width:44px;height:4px;transform:translate(-50%,0);background:#000a;outline:1px solid #000}
-.bar i{display:block;height:100%;background:#b9b39f}.bar.counted{outline-color:var(--ember)}
-#card{position:fixed;right:16px;top:16px;width:min(86vw,420px);background:linear-gradient(#d9d2bf,#cfc7b2);color:var(--ink);padding:18px 22px 16px;border-left:4px solid var(--blood);box-shadow:0 10px 40px #000c}
-#card h1{margin:0 0 8px;font-size:30px;font-weight:normal;line-height:1.1}#card p{margin:0 0 4px}#card .k{font-style:italic;font-size:13px;color:#5d5647;margin-top:10px;border-bottom:1px solid var(--rule)}
-#card button{margin-top:14px;font:17px var(--serif);background:var(--ink);color:var(--paper);border:0;padding:8px 16px;cursor:pointer}#card button:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
-</style>
-<div id="marks"></div>
-<div id="card" hidden></div>
+  <section class="panel" id="help" hidden aria-label="How to play">
+    <h2>How to play</h2>
+    <dl>
+      <dt>Walk</dt><dd>Arrow keys or W A S D, or press on the ground. Hold Shift to run.</dd>
+      <dt>The book</dt><dd>B opens it on where you stand: here, people, quests, trade, found.</dd>
+      <dt>Search</dt><dd>F searches a place, one try each.</dd>
+      <dt>Stairs</dt><dd>E and Q take a stair up and down.</dd>
+      <dt>Formation</dt><dd>Z X C V choose how the three walk and stand.</dd>
+      <dt>Sheets</dt><dd>P the sheets, I the gear, K the tree of skills.</dd>
+      <dt>A fight</dt><dd>Turns go by initiative. On yours, move, then choose an act; the dice are shown. High ground gives advantage.</dd>
+    </dl>
+    <p style="margin-top:10px">The game saves as you go, in this browser.</p>
+  </section>
 
-<script type="module" src="js/main.js"></script>
-
-<style>
-#acct{position:fixed;right:16px;top:16px;bottom:16px;width:min(44vw,460px);overflow:auto;background:linear-gradient(#d9d2bff2,#cfc7b2f2);color:var(--ink);border-left:3px solid var(--blood);box-shadow:0 6px 28px #000c;padding:14px 18px 18px;font-size:15px;line-height:1.4}
-#acct h2{margin:0;font-size:24px;font-weight:normal}#acct .sub{margin:0 0 8px;font-style:italic;color:#4a4638}
-#acct nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-bottom:10px}
-#acct nav button{font:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:4px 9px;color:#4a4638;cursor:pointer}
-#acct nav button.on{color:var(--ink);border-bottom-color:var(--blood)}
-#acct button:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
-#acct p{margin:0 0 8px}#acct .say{font-style:italic;margin-left:14px}#acct .none,#acct .hunts{font-style:italic;color:#4a4638}
-#acct .road{border-left:2px solid var(--rule);padding-left:10px}
-#acct ol,#acct ul{margin:0 0 10px;padding-left:22px}
-#acct .act{font:inherit;background:var(--ink);color:var(--paper);border:0;padding:7px 12px;margin:4px 0 10px;cursor:pointer}#acct .act:disabled{background:none;color:#4a4638;border:1px solid var(--rule);cursor:default}
-@media (max-width:760px){#acct{left:10px;right:10px;width:auto;top:auto;height:56vh}}
-</style>
+  <p class="foot">Built so far: three countries and the winter's first chapters. It grows every sitting. <a href="#" id="forget">Forget this browser's save</a></p>
+</main>
+<script>
+// The winter's staged beats, in story order, and where each is played: kept with region.js's STORY_ZONE.
+const STORY_ZONE = { W0: 'z3', W1: 'z3', W2: 'z3', W3: 'z3', W10: 'z2', W11: 'z2', W12: 'z2', W13: 'z2', W14: 'z2', W15: 'z2', W16: 'z2', W22: 'z2', W23: 'z2' };
+const ZONE = { z3: 'the fen', z2: 'the Bell Road', z1: 'the highland edge' };
+const KEYS = ['long-account-story-1', 'long-account-gear-1', 'long-account-hd-1', 'long-account-scenes-1', 'long-account-tree-1'], SKEY = KEYS[0];
+const $ = (id) => document.getElementById(id);
+const load = () => { try { return JSON.parse(localStorage.getItem(SKEY) || 'null'); } catch (e) { return null; } };
+const save = (s) => { try { localStorage.setItem(SKEY, JSON.stringify(s)); } catch (e) { /* this visit only */ } };
+const order = Object.keys(STORY_ZONE);
+let titles = {};
+const go = (id) => { location.href = 'region.html?story#' + (STORY_ZONE[id] || 'z3'); };
+function refresh() {
+  const s = load(), done = (s && s.done) || [], next = order.find((id) => !done.includes(id));
+  if (s && done.length) { $('go-on').hidden = false; $('go-on').href = next ? 'region.html?story#' + STORY_ZONE[next] : 'region.html#z2';
+    $('go-on-where').textContent = next ? `Next: ${titles[next] || next}, on ${ZONE[STORY_ZONE[next]]}.` : 'Every built chapter is played. Walk on.'; }
+  else $('go-on').hidden = true;
+  const ol = $('ch-list'); ol.replaceChildren();
+  for (const id of order) { const li = document.createElement('li'), b = document.createElement('button'); b.type = 'button'; if (done.includes(id)) li.className = 'done';
+    b.innerHTML = `<span class="n">${id.slice(1) === '0' ? 'Prologue' : id.slice(1)}</span><span class="t"></span><span class="where"></span>`; b.querySelector('.t').textContent = titles[id] || id; b.querySelector('.where').textContent = ZONE[STORY_ZONE[id]];
+    b.onclick = () => { const cur = load() || {}; cur.done = order.slice(0, order.indexOf(id)); save(cur); go(id); }; li.appendChild(b); ol.appendChild(li); } }
+for (const [btn, pan] of [['show-chapters', 'chapters'], ['show-walk', 'walk'], ['show-help', 'help']]) $(btn).onclick = () => { const open = $(pan).hidden; for (const p of ['chapters', 'walk', 'help']) { $(p).hidden = true; } for (const b of ['show-chapters', 'show-walk', 'show-help']) $(b).setAttribute('aria-expanded', 'false'); $(pan).hidden = !open; $(btn).setAttribute('aria-expanded', String(open)); };
+$('begin').onclick = () => { const s = load(); if (s && (s.done || []).length && !confirm('Begin the winter again? This browser\'s saved road, gear and choices are forgotten.')) return; for (const k of KEYS) try { localStorage.removeItem(k); } catch (e) { /* none */ } go('W0'); };
+$('forget').onclick = (e) => { e.preventDefault(); if (!confirm('Forget everything this browser has saved of The Long Account?')) return; for (const k of KEYS) try { localStorage.removeItem(k); } catch (e2) { /* none */ } refresh(); };
+refresh();
+const book = async (z) => { for (const b of ['../data/', 'data/']) { try { const r = await fetch(`${b}books/${z}.json`); if (r.ok) return await r.json(); } catch (e) { /* the next */ } } return null; };      // one folder up in the repository, beside the page when published
+Promise.all(['z3', 'z2'].map(book)).then((books) => { for (const b of books) if (b) for (const r of b.road || []) if (r.part === 'winter' && !titles[r.id]) titles[r.id] = r.title; refresh(); });
+</script>
 </body>
 </html>

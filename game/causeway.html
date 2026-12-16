@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Long Account: the Old Causeway</title>
+<meta name="claude:search" content="A playable test scene for the game The Long Account. A party of three walks a raised stone road between two mirror-still meres under an ash sky, meets three orks at a wall of rubble, and fights them on the spot with turn gauges and dice. Pixel-art figures in a lit three-dimensional scene with depth of field. A vertical slice, a look test, an HD-2D style prototype.">
+<style>
+/* Plan: the picture is the page. The only chrome is a ledger, like the house's warning book: ruled lines, ink, a hand's width of paper at the foot.
+   ink #15161b, paper #d9d2bf, rule #8a8271, ash #9aa0a3, ember #e08a3c, blood #a8402c. One serif family throughout. */
+:root{--ink:#15161b;--paper:#d9d2bf;--rule:#8a8271;--ash:#9aa0a3;--ember:#e08a3c;--blood:#a8402c;--serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif}
+*{box-sizing:border-box}html,body{height:100%;margin:0;background:#0d0f11;color:var(--paper);font:16px/1.45 var(--serif);overflow:hidden}
+#view{position:fixed;inset:0;width:100%;height:100%;display:block;image-rendering:auto;touch-action:none;cursor:crosshair}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="The Old Causeway"></canvas>
+
+<style>
+#tell{position:fixed;left:50%;top:18px;transform:translateX(-50%);max-width:min(88vw,620px);text-align:center;font-style:italic;font-size:17px;color:var(--paper);text-shadow:0 1px 0 #000,0 0 14px #000;opacity:0;transition:opacity .6s}
+#tell.on{opacity:.92}
+#hint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);text-align:center;font-size:15px;color:var(--ash);text-shadow:0 1px 0 #000,0 0 12px #000}
+#hint b{font-weight:normal;color:var(--paper)}
+#hint .t{display:block;font-size:26px;color:var(--paper);letter-spacing:.01em;margin-bottom:2px}
+</style>
+<p id="tell" role="status"></p>
+<p id="hint"><span class="t">The Old Causeway</span>Walk east, toward the wall. <b>Arrow keys</b> or <b>W A S D</b>, or press on the road. <b>Z X C V</b> change the formation. <b>B</b> opens the book, <b>F</b> searches. <a href="place.html#watchhouse-5" style="color:var(--ember);pointer-events:auto">Go to the Watchhouse hall</a></p>
+
+<style>
+#book{position:fixed;left:16px;bottom:14px;width:min(46vw,430px);pointer-events:none}
+#note p{margin:0 0 2px;font-size:14px;line-height:1.3;color:var(--paper);text-shadow:0 1px 0 #000,0 0 10px #000;opacity:.5}
+#note p:first-child{opacity:1}#note p.enemy{color:#d6a58f}#note p.joint{color:var(--ember)}#note p.cough,#note p.down{font-style:italic}
+#ledger{margin-top:8px;background:linear-gradient(#d9d2bfee,#cfc7b2ee);color:var(--ink);border-left:3px solid var(--blood);box-shadow:0 6px 24px #000a}
+#ledger:empty{display:none}
+#ledger .row{display:grid;grid-template-columns:8.6em 4.6em 1fr 5.4em;gap:10px;align-items:center;padding:5px 12px 4px;border-bottom:1px solid var(--rule);font-size:15px}
+#ledger .row:last-child{border-bottom:0}
+#ledger .nm{font-size:17px}#ledger .hp{font-variant-numeric:tabular-nums}#ledger .st{font-style:italic;font-size:13px;text-align:right}
+#ledger .g{height:5px;border-bottom:1px solid var(--rule);position:relative}
+#ledger .g i{position:absolute;left:0;bottom:-1px;height:3px;background:var(--ink)}
+#ledger .ready{background:#efe9d6}#ledger .ready .g i{background:var(--blood)}#ledger .ready .nm::after{content:" is ready";font-size:13px;font-style:italic;color:var(--blood)}
+#ledger .down{opacity:.5;text-decoration:line-through}
+</style>
+<div id="book"><div id="note" aria-live="polite"></div><div id="ledger"></div></div>
+
+<style>
+#orders{position:fixed;right:16px;bottom:14px;width:min(44vw,360px);background:#15161bf2;border-top:3px solid var(--blood);padding:10px 12px 8px;box-shadow:0 6px 24px #000a}
+#orders h2{margin:0;font-size:21px;font-weight:normal}#orders .role{margin:0 0 6px;font-size:13px;font-style:italic;color:var(--ash)}
+#orders button{display:block;width:100%;text-align:left;font:16px/1.25 var(--serif);color:var(--paper);background:none;border:0;border-top:1px solid #3a3b40;padding:6px 4px 6px 26px;position:relative;cursor:pointer}
+#orders button b{position:absolute;left:4px;top:6px;font-weight:normal;color:var(--rule)}
+#orders button small{display:block;font-size:12.5px;color:var(--ash)}
+#orders button:hover:not(:disabled),#orders button:focus-visible{background:#2a2b31;outline:0}#orders button:focus-visible{box-shadow:inset 3px 0 var(--ember)}
+#forms{position:fixed;left:16px;top:14px;width:min(40vw,300px);background:#15161bd9;border-top:3px solid var(--rule);padding:8px 10px 6px;box-shadow:0 6px 24px #0008}
+#forms h2{margin:0 0 2px;font-size:15px;font-weight:normal;color:var(--ash)}#forms p{margin:4px 0 0;font-size:12px;font-style:italic;color:var(--ash)}
+#forms button{display:block;width:100%;text-align:left;font:15px/1.25 var(--serif);color:var(--paper);background:none;border:0;border-top:1px solid #3a3b40;padding:5px 4px 5px 24px;position:relative;cursor:pointer}
+#forms button b{position:absolute;left:4px;top:5px;font-weight:normal;color:var(--rule)}#forms button small{display:none;font-size:12px;color:var(--ash)}#forms button.on small,#forms button:hover small,#forms button:focus-visible small{display:block}
+#forms button.on{box-shadow:inset 3px 0 var(--ember);background:#2a2b3188}#forms button:hover:not(:disabled),#forms button:focus-visible{background:#2a2b31;outline:0}#forms button:disabled{cursor:default}#forms .suits{font-style:italic}
+@media (max-width:700px){#forms{width:46vw}#forms button small{display:none!important}}
+#orders button:disabled{opacity:.42;cursor:default}#orders button.joint{color:var(--ember)}
+</style>
+<div id="orders" hidden></div>
+<div id="forms"></div>
+
+<style>
+#marks{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.fl{position:absolute;transform:translate(-50%,-100%);font-size:22px;color:#f4efe2;text-shadow:0 1px 0 #000,0 0 8px #000;white-space:nowrap}
+.fl.miss{font-size:15px;font-style:italic;color:var(--ash)}.fl.crit{font-size:30px;color:var(--ember)}
+.fl.intent{font-size:14px;font-style:italic;background:#15161bd9;padding:2px 8px;border-left:2px solid var(--ember);max-width:220px;white-space:normal}
+.bar{position:absolute;width:44px;height:4px;transform:translate(-50%,0);background:#000a;outline:1px solid #000}
+.bar i{display:block;height:100%;background:#b9b39f}.bar.counted{outline-color:var(--ember)}
+#card{position:fixed;right:16px;top:16px;width:min(86vw,420px);background:linear-gradient(#d9d2bf,#cfc7b2);color:var(--ink);padding:18px 22px 16px;border-left:4px solid var(--blood);box-shadow:0 10px 40px #000c}
+#card h1{margin:0 0 8px;font-size:30px;font-weight:normal;line-height:1.1}#card p{margin:0 0 4px}#card .k{font-style:italic;font-size:13px;color:#5d5647;margin-top:10px;border-bottom:1px solid var(--rule)}
+#card button{margin-top:14px;font:17px var(--serif);background:var(--ink);color:var(--paper);border:0;padding:8px 16px;cursor:pointer}#card button:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+</style>
+<div id="marks"></div>
+<div id="card" hidden></div>
+
+<script type="module" src="js/main.js"></script>
+
+<style>
+#acct{position:fixed;right:16px;top:16px;bottom:16px;width:min(44vw,460px);overflow:auto;background:linear-gradient(#d9d2bff2,#cfc7b2f2);color:var(--ink);border-left:3px solid var(--blood);box-shadow:0 6px 28px #000c;padding:14px 18px 18px;font-size:15px;line-height:1.4}
+#acct h2{margin:0;font-size:24px;font-weight:normal}#acct .sub{margin:0 0 8px;font-style:italic;color:#4a4638}
+#acct nav{display:flex;gap:2px;border-bottom:1px solid var(--rule);margin-bottom:10px}
+#acct nav button{font:inherit;background:none;border:0;border-bottom:2px solid transparent;padding:4px 9px;color:#4a4638;cursor:pointer}
+#acct nav button.on{color:var(--ink);border-bottom-color:var(--blood)}
+#acct button:focus-visible{outline:2px solid var(--blood);outline-offset:2px}
+#acct p{margin:0 0 8px}#acct .say{font-style:italic;margin-left:14px}#acct .none,#acct .hunts{font-style:italic;color:#4a4638}
+#acct .road{border-left:2px solid var(--rule);padding-left:10px}
+#acct ol,#acct ul{margin:0 0 10px;padding-left:22px}
+#acct .act{font:inherit;background:var(--ink);color:var(--paper);border:0;padding:7px 12px;margin:4px 0 10px;cursor:pointer}#acct .act:disabled{background:none;color:#4a4638;border:1px solid var(--rule);cursor:default}
+@media (max-width:760px){#acct{left:10px;right:10px;width:auto;top:auto;height:56vh}}
+</style>
+</body>
+</html>
