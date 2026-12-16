@@ -401,6 +401,24 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
   they were within the spread. The measurements here vary a good deal from run to run.
 - **New:** every colour, size, amount and threshold of the stone and the weathering, and where the soot lies.
 
+## Sitting 117: the look pass, V2, third part: wood, roofs, iron and cloth
+
+- **Painted in code at 256 px** (`game/js/surface.js`, new), each wrapping without a seam and keeping the old tile's scale and
+  brightness, so every material that tints it keeps its colour:
+  - **wood:** boards with dark late-wood lines, rays, knots that bend the grain, checks, butt joints and nails, silvered by the weather;
+  - **roof boards:** narrower boards under a streaked skin of ash, for the houses' plank roofs;
+  - **slate:** slates in courses, each its own shade, riven, the lap's shadow under every course, a slipped one showing the batten;
+  - **thatch:** reed in courses, the cut butts ragged and shadowed along each course's foot, grey where it is old;
+  - **turf** and **heather:** strands over soil, dead grass and dry flower among them;
+  - **iron:** wrought and hammered, rust blooming and pitted;
+  - **cloth:** a plain weave near white, worn and softly stained, so any colour laid over it stays that colour.
+- **Weathering in each one's own measure** (`KIND_W` in `stone.js`): wood greys and takes little moss, roof boards take ash, slate
+  takes lichen, thatch takes moss; turf and heather take only ash.
+- **Roofs laid by where they lie** (`WORLD_UV`): slate, thatch, turf and heather are mapped along the eaves and down the slope in the
+  shader, so a slate is a slate's size on any roof, whether a plane, a box or one of Coldbarrow's instanced roofs.
+- **Kept where they were:** every roof, wall, door and solid. `?oldsurf` shows the old surfaces.
+- **New:** every colour, size, amount and threshold.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the

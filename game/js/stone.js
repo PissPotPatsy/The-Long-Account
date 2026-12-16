@@ -11,20 +11,20 @@
 import * as THREE from '../vendor/three.module.js';
 
 const N = 256;
-const rng = (seed) => { let q = seed; return () => (q = (q * 16807) % 2147483647) / 2147483647; };
+export const rng = (seed) => { let q = seed; return () => (q = (q * 16807) % 2147483647) / 2147483647; };
 // value noise on a lattice of `per` cells across the tile, so it wraps
-const latt = (seed, per) => { const r = rng(seed), v = new Float32Array(per * per); for (let i = 0; i < v.length; i++) v[i] = r(); return (x, y) => {
+export const latt = (seed, per) => { const r = rng(seed), v = new Float32Array(per * per); for (let i = 0; i < v.length; i++) v[i] = r(); return (x, y) => {
   const fx = x / N * per, fy = y / N * per, ix = Math.floor(fx), iy = Math.floor(fy), tx = fx - ix, ty = fy - iy, sx = tx * tx * (3 - 2 * tx), sy = ty * ty * (3 - 2 * ty);
   const g = (i, j) => v[(((j % per) + per) % per) * per + (((i % per) + per) % per)];
   return (g(ix, iy) * (1 - sx) + g(ix + 1, iy) * sx) * (1 - sy) + (g(ix, iy + 1) * (1 - sx) + g(ix + 1, iy + 1) * sx) * sy; }; };
-const fbmOf = (seed) => { const o = [latt(seed, 8), latt(seed + 1, 16), latt(seed + 2, 32), latt(seed + 3, 64)]; return (x, y) => o[0](x, y) * 0.4 + o[1](x, y) * 0.3 + o[2](x, y) * 0.2 + o[3](x, y) * 0.1; };
+export const fbmOf = (seed) => { const o = [latt(seed, 8), latt(seed + 1, 16), latt(seed + 2, 32), latt(seed + 3, 64)]; return (x, y) => o[0](x, y) * 0.4 + o[1](x, y) * 0.3 + o[2](x, y) * 0.2 + o[3](x, y) * 0.1; };
 
 // courses: rows of blocks, each block {x0, x1, y0, y1, c: colour, ...}. Heights come from `hs` (cycled) and fill the tile.
-function courses(r, hs, wMin, wMax, pal) { const rows = []; let y = 0, i = 0; while (y < N) { let h = hs[i++ % hs.length]; if (N - y - h < Math.min(...hs) * 0.6) h = N - y; rows.push({ y0: y, y1: y + h, blocks: [] }); y += h; }
+export function courses(r, hs, wMin, wMax, pal) { const rows = []; let y = 0, i = 0; while (y < N) { let h = hs[i++ % hs.length]; if (N - y - h < Math.min(...hs) * 0.6) h = N - y; rows.push({ y0: y, y1: y + h, blocks: [] }); y += h; }
   for (const row of rows) { const start = Math.floor(r() * wMax); let x = start; while (x < start + N) { let w = wMin + Math.floor(r() * (wMax - wMin)); if (start + N - (x + w) < wMin) w = start + N - x;
     const c = pal[Math.floor(r() * pal.length)], k = 0.88 + r() * 0.24; row.blocks.push({ x0: x, x1: x + w, y0: row.y0, y1: row.y1, c: [c[0] * k, c[1] * k * (0.99 + r() * 0.02), c[2] * k * (0.98 + r() * 0.04)], worn: r() < 0.3, spall: r() < 0.14 ? Math.floor(r() * 4) : -1, ph: r() * 6.28, stain: r() < 0.12 }); x += w; } row.start = start; }
   return rows; }
-const blockAt = (rows, x, y) => { for (const row of rows) if (y >= row.y0 && y < row.y1) { const xx = x < row.start ? x + N : x; for (const b of row.blocks) if (xx >= b.x0 && xx < b.x1) return [b, xx]; return [row.blocks[0], x]; } return [rows[0].blocks[0], x]; };
+export const blockAt = (rows, x, y) => { for (const row of rows) if (y >= row.y0 && y < row.y1) { const xx = x < row.start ? x + N : x; for (const b of row.blocks) if (xx >= b.x0 && xx < b.x1) return [b, xx]; return [row.blocks[0], x]; } return [rows[0].blocks[0], x]; };
 
 function paint(kind) {
   const c = document.createElement('canvas'); c.width = c.height = N; const g = c.getContext('2d'), im = g.createImageData(N, N), D = im.data;
@@ -80,6 +80,11 @@ export const stoneLike = (cv, kind) => { cv._stone = kind; cv._fine = true; retu
 // uW: x moss, y lichen, z ash, per country (the fen is damp; the highland is cold and ash-grey). The weather comes from the north-west,
 // as the drifts do (masonry.js). A face marked inside (the attribute wIn, 1) keeps its stone clean: roofed rooms grow nothing.
 export const WEATHER = { value: new THREE.Vector3(0.8, 0.7, 0.7) };
+// how much of each the surface takes, as a multiple of the country's: wood greys and takes little moss, slate takes lichen, thatch moss
+const KV = (a, b, c) => ({ value: new THREE.Vector3(a, b, c) });
+export const KIND_W = { stone: KV(1, 1, 1), wood: KV(0.12, 0.35, 0.6), roofboard: KV(0.35, 0.4, 0.45), slate: KV(0.8, 1.15, 0.9), thatch: KV(1.15, 0.12, 0.6), turf: KV(0, 0, 0.35), heather: KV(0, 0, 0.35) };
+// roofs laid by where they lie, not by their faces' own UVs, so a slate is a slate's size on any roof however it was built: metres a tile
+const WORLD_UV = { slate: 1.6, thatch: 2.0, turf: 2.4, heather: 2.4 };
 export const WEATHER_BY_ZONE = { z3: [0.85, 0.6, 0.55], z2: [0.6, 0.8, 0.7], z1: [0.3, 0.9, 0.85] };
 const NOISE = `
 float wsH(vec2 p) { p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
@@ -90,39 +95,45 @@ export function weatherMaterial(m) {
   if (m.userData.weathered || !m.map || !m.map.image || !m.map.image._stone) return false; m.userData.weathered = true;
   m.defaultAttributeValues = Object.assign({}, m.defaultAttributeValues || {}, { wIn: [0] });
   const prev = m.onBeforeCompile;
-  m.onBeforeCompile = (sh, rd) => { if (prev) prev(sh, rd); sh.uniforms.uW = WEATHER;
+  m.onBeforeCompile = (sh, rd) => { if (prev) prev(sh, rd); sh.uniforms.uW = WEATHER; sh.uniforms.uK = KIND_W[m.map.image._stone] || KIND_W.stone; const per = WORLD_UV[m.map.image._stone];
     sh.vertexShader = 'attribute float wIn;\nvarying vec3 vWsP;\nvarying vec3 vWsN;\nvarying float vWsIn;\n' + sh.vertexShader.replace('#include <project_vertex>', `#include <project_vertex>
       vec4 wsq = vec4(transformed, 1.0); vec3 wsn = objectNormal;
       #ifdef USE_INSTANCING
         wsq = instanceMatrix * wsq; wsn = mat3(instanceMatrix) * wsn;
       #endif
       wsq = modelMatrix * wsq; vWsP = wsq.xyz; vWsN = normalize(mat3(modelMatrix) * wsn); vWsIn = wIn;`);
-    sh.fragmentShader = 'uniform vec3 uW;\nvarying vec3 vWsP;\nvarying vec3 vWsN;\nvarying float vWsIn;\n' + NOISE + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
+    if (per) { sh.uniforms.uPer = { value: per }; sh.fragmentShader = sh.fragmentShader.replace('#include <map_fragment>', `
+      vec3 wn0 = normalize(vWsN); float wl = length(wn0.xz); vec2 wdir = wl > 0.05 ? wn0.xz / wl : vec2(0.0, 1.0);
+      vec3 wsv = normalize(vec3(wdir.x * wn0.y, -wl, wdir.y * wn0.y) + vec3(0.0, 0.0, 1e-4));
+      vec4 sampledDiffuseColor = texture2D(map, vec2(dot(vWsP.xz, vec2(-wdir.y, wdir.x)), dot(vWsP, wsv)) / uPer);      /* along the eaves and down the slope */
+      diffuseColor *= sampledDiffuseColor;`); }
+    sh.fragmentShader = 'uniform vec3 uW;\nuniform vec3 uK;\n' + (per ? 'uniform float uPer;\n' : '') + 'varying vec3 vWsP;\nvarying vec3 vWsN;\nvarying float vWsIn;\n' + NOISE + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       {
+        vec3 W3 = uW * uK;
         vec3 n = normalize(vWsN); vec3 p = vWsP; float outs = 1.0 - clamp(vWsIn, 0.0, 1.0); if (!gl_FrontFacing) outs = 0.0;
         vec2 q = abs(n.y) > 0.7 ? p.xz : (abs(n.x) > abs(n.z) ? p.zy : p.xy);
         float side = 1.0 - smoothstep(0.55, 0.85, abs(n.y)), up = smoothstep(0.6, 0.92, n.y);
         if (outs > 0.01) {
           float wet = side * max(0.0, dot(normalize(n.xz + vec2(1e-4)), vec2(-0.7071, -0.7071)));      /* the weather side */
           float st = wsN(vec2(q.x * 6.0, p.y * 0.55));      /* run-off down the faces */
-          diffuseColor.rgb *= (1.0 - side * outs * 0.14 * smoothstep(0.58, 0.85, st)) * mix(vec3(1.0), vec3(0.86, 0.98, 0.8), wet * uW.x * outs * 0.45);      /* and a green stain on the weather side */
+          diffuseColor.rgb *= (1.0 - side * outs * 0.14 * smoothstep(0.58, 0.85, st)) * mix(vec3(1.0), vec3(0.86, 0.98, 0.8), wet * W3.x * outs * 0.45);      /* and a green stain on the weather side */
           float lum = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)), joint = 1.0 - smoothstep(0.025, 0.09, lum), sp = wsN(q * 30.0);
-          float ma = uW.x * outs * (wet * 0.9 + up * 0.6 + 0.08);
+          float ma = W3.x * outs * (wet * 0.9 + up * 0.6 + 0.08);
           if (ma > 0.02) { float m = wsN(q * 1.4 + 3.0) * 0.62 + wsN(q * 2.9 + 16.1) * 0.38 + joint * 0.14 + (sp - 0.5) * 0.1;
             float mk = smoothstep(0.8 - ma * 0.28, 0.82 - ma * 0.28, m);
             diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.05, 0.072, 0.02) * (0.6 + 0.8 * sp), mk * 0.92); }      /* moss, from the joints out */
-          float la = uW.y * outs * (0.35 + wet * 0.45 + up * 0.35);
+          float la = W3.y * outs * (0.35 + wet * 0.45 + up * 0.35);
           if (la > 0.02) { float reg = wsN(q * 1.9 + 9.0); la *= smoothstep(0.35, 0.65, reg);
             float l = wsN(q * 15.0 + 17.0) * 0.6 + wsN(q * 38.0 + 3.0) * 0.4, lk = smoothstep(0.8, 0.82, l + la * 0.06) * min(1.0, la * 1.4);
             vec3 lc = mix(vec3(0.34, 0.15, 0.035), vec3(0.24, 0.25, 0.19), step(0.5, fract(reg * 7.0)));
             diffuseColor.rgb = mix(diffuseColor.rgb, lc * (0.8 + 0.4 * sp), clamp(lk, 0.0, 0.9)); }      /* lichen: small orange and grey-green crusts */
         }
-        if (up > 0.01) { float ak = up * smoothstep(0.5, 0.7, wsF(q * 1.8 + 5.0) + uW.z * 0.12) * uW.z * (0.5 + 0.5 * outs);
+        if (up > 0.01) { float ak = up * smoothstep(0.5, 0.7, wsF(q * 1.8 + 5.0) + W3.z * 0.12) * W3.z * (0.5 + 0.5 * outs);
           diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.3, 0.295, 0.275), ak * 0.7); }      /* ash lying on what is level */
       }`);
   };
   const key0 = m.customProgramCacheKey ? m.customProgramCacheKey.bind(m) : () => '';
-  m.customProgramCacheKey = () => key0() + '|stoneW3'; m.needsUpdate = true; return true; }
+  m.customProgramCacheKey = () => key0() + '|stoneW5|' + (WORLD_UV[m.map.image._stone] ? 'w' : ''); m.needsUpdate = true; return true; }
 export function weatherScene(root) { let n = 0; root.traverse((o) => { if (!o.isMesh) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m && weatherMaterial(m)) n++; }); return n; }
 
 // mark every face of a box-like geometry that looks toward (cx, cz) in its parent's coordinates as inside. `mesh` gives the position
