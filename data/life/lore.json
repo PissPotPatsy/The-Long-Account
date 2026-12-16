@@ -1,0 +1,1419 @@
+{
+ "made": "tools/gen_life.js",
+ "status": "The lines here are the lore's own and the sheets' own, found by search. The \"why\" and \"placed\" fields say which placements are new.",
+ "kinds": [
+  {
+   "id": "gallows-heron",
+   "name": "Gallows Herons",
+   "file": "lore/bestiary.md",
+   "line": 476,
+   "lines": [
+    {
+     "line": 482,
+     "text": "| Measures | 1.20 m tall, 1.8 m wingspan, 1.5–2.5 kg |"
+    },
+    {
+     "line": 483,
+     "text": "| Body | Tall, ash-grey, with a dagger bill that takes eyes first |"
+    },
+    {
+     "line": 485,
+     "text": "| Habitat | Meres, rivers, flooded towns, and the dead trees they nest in; the White Trees on the Salt Trace are a rookery |"
+    },
+    {
+     "line": 486,
+     "text": "| Sleep | At night, standing in shallow water or roosting in dead trunks |"
+    },
+    {
+     "line": 488,
+     "text": "| Temperament | Patient and unafraid of people. They do not attack the healthy. When anything bleeds, they cry out |"
+    }
+   ],
+   "zones": [
+    "z3"
+   ],
+   "placed": "sky over water",
+   "why": "Habitat: meres, rivers, flooded towns. Already drawn standing where a sheet names them; flying across the fen is new.",
+   "sheets_naming": [
+    "z3-43",
+    "z3-48",
+    "z3-58",
+    "causeway-5",
+    "low-harrow-2",
+    "burning-bank-1",
+    "site-z3-58-1"
+   ],
+   "sheet_count": 7
+  },
+  {
+   "id": "harrow-eel",
+   "name": "Harrow eels",
+   "file": "lore/bestiary.md",
+   "line": 494,
+   "lines": [
+    {
+     "line": 500,
+     "text": "| Measures | 1.0–1.6 m long, 4–9 kg; the largest reported was \"as long as the boat\" |"
+    },
+    {
+     "line": 501,
+     "text": "| Body | Thick, slime-black, with a grip like a vice and many small teeth set backward |"
+    },
+    {
+     "line": 503,
+     "text": "| Habitat | Flooded cellars, sluices, millponds, meres, drowned carts |"
+    },
+    {
+     "line": 504,
+     "text": "| Sleep | By day in mud and under sunk timbers; they feed at night |"
+    },
+    {
+     "line": 506,
+     "text": "| Temperament | Hidden, then sudden. An eel bites and rolls, dragging a leg under |"
+    }
+   ],
+   "zones": [
+    "z3"
+   ],
+   "placed": "rises in water",
+   "why": "Habitat: meres, sluices. Seen only as a ring on still water at dusk and night (new).",
+   "sheets_naming": [
+    "z3-23",
+    "z3-27",
+    "z3-29",
+    "z3-34",
+    "z3-38",
+    "z3-42",
+    "z3-58",
+    "z3-65",
+    "causeway-4",
+    "causeway-8",
+    "low-harrow-2",
+    "low-harrow-3",
+    "low-harrow-5",
+    "low-harrow-6",
+    "low-harrow-7",
+    "low-harrow-d2",
+    "low-harrow-d5",
+    "drowned-lantern-7",
+    "brackenreach-4",
+    "site-z3-58-2",
+    "site-z3-42-1",
+    "site-z3-42-2",
+    "site-z3-42-3"
+   ],
+   "sheet_count": 23
+  },
+  {
+   "id": "mere-strider",
+   "name": "Mere-strider",
+   "file": "lore/bestiary-additions/3-fish-insects.md",
+   "line": 327,
+   "lines": [
+    {
+     "line": 331,
+     "text": "- How it looks. A bronze insect as wide as a spread hand, standing on the water on four long legs with its two"
+    },
+    {
+     "line": 333,
+     "text": "- Measures. 15 cm across."
+    },
+    {
+     "line": 335,
+     "text": "- Ground. Meres, delphs, the Measures."
+    },
+    {
+     "line": 336,
+     "text": "- Sleep and diet. Drowned insects, fogmidge."
+    },
+    {
+     "line": 337,
+     "text": "- Temperament. Skittish."
+    }
+   ],
+   "zones": [
+    "z3"
+   ],
+   "placed": "on still water",
+   "why": "Ground: meres, delphs, the Measures.",
+   "sheets_naming": [],
+   "sheet_count": 0
+  },
+  {
+   "id": "moth-hawk",
+   "name": "Moth-hawk",
+   "file": "lore/bestiary-additions/3-fish-insects.md",
+   "line": 419,
+   "lines": [
+    {
+     "line": 423,
+     "text": "- How it looks. A dragonfly as long as a hand, slate-blue with smoke-brown wings that rattle. It hawks along a"
+    },
+    {
+     "line": 425,
+     "text": "- Measures. 12 cm."
+    },
+    {
+     "line": 427,
+     "text": "- Ground. Meres, the Causeway, the Measures."
+    },
+    {
+     "line": 428,
+     "text": "- Sleep and diet. Ash-moths, fogmidge."
+    },
+    {
+     "line": 429,
+     "text": "- Temperament. Bold."
+    }
+   ],
+   "zones": [
+    "z3"
+   ],
+   "placed": "over water",
+   "why": "Ground: meres, the Causeway, the Measures.",
+   "sheets_naming": [],
+   "sheet_count": 0
+  },
+  {
+   "id": "fogmidge",
+   "name": "Fogmidge",
+   "file": "lore/bestiary-additions/3-fish-insects.md",
+   "line": 237,
+   "lines": [
+    {
+     "line": 241,
+     "text": "- How it looks. Too small to see singly. A swarm is a column of smoke that leans against the wind."
+    },
+    {
+     "line": 242,
+     "text": "- Measures. 1 mm."
+    },
+    {
+     "line": 244,
+     "text": "- Ground. The whole fen in still weather."
+    },
+    {
+     "line": 245,
+     "text": "- Sleep and diet. Blood."
+    },
+    {
+     "line": 246,
+     "text": "- Temperament. None."
+    }
+   ],
+   "zones": [
+    "z3"
+   ],
+   "placed": "over wet ground in still weather",
+   "why": "Ground: the whole fen in still weather.",
+   "sheets_naming": [],
+   "sheet_count": 0
+  },
+  {
+   "id": "weir-otter",
+   "name": "Weir-otter",
+   "file": "lore/bestiary-additions/1-monsters-animals.md",
+   "line": 272,
+   "lines": [
+    {
+     "line": 276,
+     "text": "- How it looks. A long brown animal the length of a man's leg, grey at the muzzle, with a tail like an oar and"
+    },
+    {
+     "line": 278,
+     "text": "- Measures. 1.2 m with the tail, 10 to 14 kg. Family rafts of four to six."
+    },
+    {
+     "line": 280,
+     "text": "- Ground. Weirs, sluices, eel garths, the Causeway's delphs."
+    },
+    {
+     "line": 281,
+     "text": "- Sleep and diet. In holts under banks by day. Eels, fish, frogs, trapped eels above all."
+    },
+    {
+     "line": 282,
+     "text": "- Temperament. Bold thieves. They open a trap, eat the middle out of every eel and leave the heads."
+    }
+   ],
+   "zones": [
+    "z3"
+   ],
+   "placed": "where a sheet names otters",
+   "why": "Ground: weirs, sluices, eel garths, the Causeway's delphs; z3 sheets name otters.",
+   "sheets_naming": [
+    "z3-42",
+    "site-z3-42-3"
+   ],
+   "sheet_count": 2
+  },
+  {
+   "id": "tar-toad",
+   "name": "Tar-toad",
+   "file": "lore/bestiary-additions/2-birds-lizards.md",
+   "line": 281,
+   "lines": [
+    {
+     "line": 285,
+     "text": "- How it looks. A toad the size of two fists, black and wet as fresh-cut peat, warted, with eyes like brass"
+    },
+    {
+     "line": 287,
+     "text": "- Measures. 0.15 m, 400 g."
+    },
+    {
+     "line": 289,
+     "text": "- Ground. Peat cuttings, turf stacks, cellars."
+    },
+    {
+     "line": 290,
+     "text": "- Sleep and diet. In the stack through the frost. Bloodwicks, slugs, fogmidge."
+    },
+    {
+     "line": 291,
+     "text": "- Temperament. Placid."
+    }
+   ],
+   "zones": [
+    "z3"
+   ],
+   "placed": "at peat cuttings and turf stacks",
+   "why": "Ground: peat cuttings, turf stacks, cellars.",
+   "sheets_naming": [
+    "z3-1",
+    "z3-2",
+    "z3-4",
+    "z3-5",
+    "z3-6",
+    "z3-10",
+    "z3-11",
+    "z3-47",
+    "z3-48",
+    "z3-49",
+    "z3-55",
+    "z3-57",
+    "z3-62",
+    "z3-63",
+    "z3-64",
+    "watchhouse-2",
+    "watchhouse-3",
+    "watchhouse-5",
+    "moss-hythe-1",
+    "moss-hythe-2",
+    "moss-hythe-3",
+    "burning-bank-1",
+    "burning-bank-3",
+    "burning-bank-4",
+    "burning-bank-5",
+    "burning-bank-6",
+    "burning-bank-7",
+    "site-z3-64-1",
+    "z2-43",
+    "z2-45"
+   ],
+   "sheet_count": 42
+  },
+  {
+   "id": "ash-rat",
+   "name": "Ash-rats",
+   "file": "lore/bestiary.md",
+   "line": 530,
+   "lines": [
+    {
+     "line": 536,
+     "text": "| Measures | 25–40 cm with tail, 0.3–0.6 kg; colonies of dozens to hundreds |"
+    },
+    {
+     "line": 537,
+     "text": "| Body | Ordinary rat, ash-grey, bold |"
+    },
+    {
+     "line": 539,
+     "text": "| Habitat | Drains, granaries, stores, sheds, the Watchhouse cellar, any common grave |"
+    },
+    {
+     "line": 540,
+     "text": "| Sleep | By day in nests in walls and under floors |"
+    },
+    {
+     "line": 542,
+     "text": "| Temperament | Bold in numbers, quick to flee alone, vicious cornered |"
+    }
+   ],
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "placed": "at houses with a fire and at stores",
+   "why": "Habitat: drains, granaries, stores, sheds, the Watchhouse cellar.",
+   "sheets_naming": [
+    "z3-5",
+    "z3-49",
+    "z3-55",
+    "z3-60",
+    "z3-64",
+    "watchhouse-5",
+    "watchhouse-6",
+    "corpseway-7",
+    "low-harrow-7",
+    "drowned-lantern-6",
+    "drowned-lantern-7",
+    "brackenreach-4",
+    "burning-bank-2",
+    "site-z3-64-1",
+    "site-z3-64-2",
+    "hollowmere-dam-3",
+    "last-gardens-4",
+    "site-z2-69-3",
+    "bell-tender-5",
+    "kell-tor-5",
+    "coldbarrow-2",
+    "coldbarrow-4",
+    "coldbarrow-5",
+    "coldbarrow-6"
+   ],
+   "sheet_count": 24
+  },
+  {
+   "id": "lychfly",
+   "name": "Lychfly",
+   "file": "lore/bestiary-additions/3-fish-insects.md",
+   "line": 219,
+   "lines": [
+    {
+     "line": 223,
+     "text": "- How it looks. A heavy fly, bottle-green shading to copper, with rust-red eyes. On a wall they sit in a patch"
+    },
+    {
+     "line": 225,
+     "text": "- Measures. 1.2 cm."
+    },
+    {
+     "line": 227,
+     "text": "- Ground. Pits, drains, folds, shut houses."
+    },
+    {
+     "line": 228,
+     "text": "- Sleep and diet. The dead."
+    },
+    {
+     "line": 229,
+     "text": "- Temperament. None."
+    }
+   ],
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "placed": "at pits and folds",
+   "why": "Ground: pits, drains, folds, shut houses.",
+   "sheets_naming": [
+    "z3-13",
+    "z3-48",
+    "z3-57",
+    "z3-58",
+    "watchhouse-9",
+    "bellwether-yard-7",
+    "burning-bank-1",
+    "z2-7",
+    "z2-25",
+    "z2-34",
+    "z2-36",
+    "z2-58",
+    "z2-66",
+    "z2-75",
+    "saint-veys-fold-2",
+    "saint-veys-fold-6",
+    "site-z2-25-1",
+    "site-z2-25-2",
+    "site-z2-25-3",
+    "site-z2-75-1",
+    "site-z2-75-3",
+    "rooks-stair-J",
+    "z1-39",
+    "site-z1-22-3",
+    "site-z1-39-1",
+    "site-z1-61-2"
+   ],
+   "sheet_count": 26
+  },
+  {
+   "id": "ash-moth",
+   "name": "Ash-moths",
+   "file": "lore/bestiary.md",
+   "line": 418,
+   "lines": [
+    {
+     "line": 424,
+     "text": "| Measures | 10–14 cm wingspan, about 2 g; swarms of hundreds in an ashfall |"
+    },
+    {
+     "line": 425,
+     "text": "| Body | Soft, thick-bodied, dusted with fine grey scale that sheds like ash. The dust makes people cough and stings the eyes |"
+    },
+    {
+     "line": 427,
+     "text": "| Habitat | Anywhere a fire burns. They rest by day under eaves, in chimney mouths and in the folds of hung cloth |"
+    },
+    {
+     "line": 428,
+     "text": "| Sleep | By day, clustered in grey drifts that look like ash until touched |"
+    },
+    {
+     "line": 430,
+     "text": "| Temperament | Mindless. A swarm smothers a torch by sheer weight and dust, then disperses |"
+    }
+   ],
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "placed": "round every lit fire at night",
+   "why": "Habitat: anywhere a fire burns.",
+   "sheets_naming": [
+    "z2-19",
+    "roofed-mile-7",
+    "site-z2-19-2"
+   ],
+   "sheet_count": 3
+  },
+  {
+   "id": "eave-bat",
+   "name": "Eave-bat",
+   "file": "lore/bestiary-additions/1-monsters-animals.md",
+   "line": 326,
+   "lines": [
+    {
+     "line": 330,
+     "text": "- How it looks. A bat that fits in a closed hand, with fur the grey of dust and ears nearly as long as its body."
+    },
+    {
+     "line": 332,
+     "text": "- Measures. 6 g. Colonies of hundreds."
+    },
+    {
+     "line": 334,
+     "text": "- Ground. Towers, barns, the Roofed Mile, the Moth Barn."
+    },
+    {
+     "line": 335,
+     "text": "- Sleep and diet. By day, hanging in roofs. Ash-moths, midges."
+    },
+    {
+     "line": 336,
+     "text": "- Temperament. None toward people."
+    }
+   ],
+   "zones": [
+    "z2",
+    "z1"
+   ],
+   "placed": "round towers and barns",
+   "why": "Ground: towers, barns, the Roofed Mile, the Moth Barn.",
+   "sheets_naming": [
+    "z3-24",
+    "z3-41",
+    "z3-51",
+    "causeway-2",
+    "causeway-3",
+    "low-harrow-6",
+    "drowned-lantern-5",
+    "site-z3-62-3",
+    "site-z3-35-2",
+    "site-z3-35-3",
+    "z2-4",
+    "z2-8",
+    "z2-10",
+    "z2-15",
+    "z2-17",
+    "z2-19",
+    "z2-20",
+    "z2-26",
+    "z2-27",
+    "z2-30",
+    "z2-32",
+    "z2-38",
+    "z2-44",
+    "z2-76",
+    "z2-80",
+    "split-kiln-2",
+    "split-kiln-3",
+    "hollowmere-dam-5",
+    "site-z2-19-1",
+    "site-z2-19-2"
+   ],
+   "sheet_count": 37
+  },
+  {
+   "id": "mothowl",
+   "name": "Mothowl",
+   "file": "lore/bestiary-additions/2-birds-lizards.md",
+   "line": 70,
+   "lines": [
+    {
+     "line": 74,
+     "text": "- How it looks. An owl the size of a fist with a flat pale face stained yellow-grey by moth dust, feathers the"
+    },
+    {
+     "line": 77,
+     "text": "- Measures. 0.2 m, 150 g."
+    },
+    {
+     "line": 79,
+     "text": "- Ground. Wherever people burn a light: waystations, bothies, the towers."
+    },
+    {
+     "line": 80,
+     "text": "- Sleep and diet. By day in eaves and wall holes. Ash-moths, eave-bats, glimflies."
+    },
+    {
+     "line": 81,
+     "text": "- Temperament. Fearless near a flame. It works a swarm from the outside in."
+    }
+   ],
+   "zones": [
+    "z2",
+    "z1"
+   ],
+   "placed": "near houses that burn a light",
+   "why": "Ground: wherever people burn a light: waystations, bothies, the towers.",
+   "sheets_naming": [],
+   "sheet_count": 0
+  },
+  {
+   "id": "stack-crane",
+   "name": "Stack-crane",
+   "file": "lore/bestiary-additions/2-birds-lizards.md",
+   "line": 11,
+   "lines": [
+    {
+     "line": 15,
+     "text": "- How it looks. As tall as a child, the colour of cold ash, with black wingtips, a bare slate-blue face and a"
+    },
+    {
+     "line": 18,
+     "text": "- Measures. 1.2 m tall, 2 m across the wings, 4 kg. A pair to a stack; forty pairs on Dunmarrow's chimneys."
+    },
+    {
+     "line": 20,
+     "text": "- Ground. Cold chimneys: Dunmarrow, Coldbarrow, Wexhaven's upper town, Brackenreach's tannery."
+    },
+    {
+     "line": 21,
+     "text": "- Sleep and diet. It roosts on the nest. Frogs, eels, ash-rats, tar-toads."
+    },
+    {
+     "line": 22,
+     "text": "- Temperament. Aloof. It clatters its bill at anything that climbs toward the nest and stabs at the face."
+    }
+   ],
+   "zones": [
+    "z1"
+   ],
+   "placed": "on Coldbarrow's roofs",
+   "why": "Ground: cold chimneys: Coldbarrow among them. Standing on its roofs (no cold chimney is drawn) is new.",
+   "sheets_naming": [
+    "z2-1",
+    "z2-46",
+    "z1-5",
+    "z1-30",
+    "z1-31",
+    "z1-43",
+    "upper-road-1",
+    "upper-road-5"
+   ],
+   "sheet_count": 8
+  },
+  {
+   "id": "ventlark",
+   "name": "Ventlark",
+   "file": "lore/bestiary-additions/2-birds-lizards.md",
+   "line": 109,
+   "lines": [
+    {
+     "line": 113,
+     "text": "- How it looks. A sparrow-sized lark, sooty brown above with a throat the dull orange of a banked coal, and long"
+    },
+    {
+     "line": 115,
+     "text": "- Measures. 0.15 m, 30 g."
+    },
+    {
+     "line": 117,
+     "text": "- Ground. The venting slopes, warm slag, the Scald's southern edge, the Bald Hills."
+    },
+    {
+     "line": 118,
+     "text": "- Sleep and diet. In a scrape on warm earth. Seeds, cinder-ants."
+    },
+    {
+     "line": 119,
+     "text": "- Temperament. Tame on its ground."
+    }
+   ],
+   "zones": [
+    "z1"
+   ],
+   "placed": "over the venting slopes",
+   "why": "Ground: the venting slopes, warm slag; z1 sheets name the lark.",
+   "sheets_naming": [
+    "z1-19",
+    "upper-road-3",
+    "site-z1-8-3"
+   ],
+   "sheet_count": 3
+  },
+  {
+   "id": "vent-adder",
+   "name": "Vent-adder",
+   "file": "lore/bestiary-additions/2-birds-lizards.md",
+   "line": 262,
+   "lines": [
+    {
+     "line": 266,
+     "text": "- How it looks. A thick, short snake, soot-grey with a zigzag of dull orange down the back like a seam of"
+    },
+    {
+     "line": 268,
+     "text": "- Measures. 0.6 m, 150 g."
+    },
+    {
+     "line": 270,
+     "text": "- Ground. The venting slopes, the flower ground, warm scree, the Warm Skeps' walls."
+    },
+    {
+     "line": 271,
+     "text": "- Sleep and diet. In the knot from first frost. Slagskinks, larks' eggs, mice."
+    },
+    {
+     "line": 272,
+     "text": "- Temperament. Slow to strike alone. A knot disturbed strikes as one."
+    }
+   ],
+   "zones": [
+    "z1"
+   ],
+   "placed": "on warm stone of the venting slopes and the flower ground",
+   "why": "Ground: the venting slopes, the flower ground, warm scree; z1 sheets name adders.",
+   "sheets_naming": [
+    "z1-4",
+    "z1-63",
+    "site-z1-4-1"
+   ],
+   "sheet_count": 3
+  }
+ ],
+ "signs": [
+  {
+   "what": "smoke",
+   "sheets": [
+    {
+     "id": "z3-1",
+     "z": "z3",
+     "name": "The foot of the Bell Road: from Z2",
+     "text": "cold stone giving way to peat smoke"
+    },
+    {
+     "id": "z3-2",
+     "z": "z3",
+     "name": "The Watchhouse's smoke first seen",
+     "text": "The Watchhouse's smoke first seen"
+    },
+    {
+     "id": "z3-5",
+     "z": "z3",
+     "name": "A peat stack nobody burns",
+     "text": "old peat, no smoke"
+    },
+    {
+     "id": "z3-7",
+     "z": "z3",
+     "name": "The gallows stump and the hard standing",
+     "text": "rammed stone, wood smoke"
+    },
+    {
+     "id": "z3-10",
+     "z": "z3",
+     "name": "The Outside Fire",
+     "text": "peat smoke, sickness, wet wool"
+    },
+    {
+     "id": "z3-11",
+     "z": "z3",
+     "name": "The Wayfarer's Watchhouse",
+     "text": "peat smoke, wet wool, tallow"
+    },
+    {
+     "id": "z3-41",
+     "z": "z3",
+     "name": "The Drowned Lantern",
+     "text": "wet stone, wood smoke when the band is home"
+    },
+    {
+     "id": "z3-45",
+     "z": "z3",
+     "name": "Brackenreach, the Causeway's end and the old toll post",
+     "text": "tan-bark, lime, smoke"
+    },
+    {
+     "id": "z3-47",
+     "z": "z3",
+     "name": "Smoke out of the moss",
+     "text": "Smoke out of the moss"
+    },
+    {
+     "id": "z3-48",
+     "z": "z3",
+     "name": "The cutters' banks of the burning east",
+     "text": "peat smoke, thick"
+    },
+    {
+     "id": "z3-67",
+     "z": "z3",
+     "name": "A fluecowl in the toll house flue",
+     "text": "[{\"what\":\"the cowl's first sign\",\"dc\":15,\"how\":\"no smoke rising\",\"note\":\"a cat leaving\"}]"
+    },
+    {
+     "id": "watchhouse-1",
+     "z": "z3",
+     "name": "The gallows stump and the hard standing",
+     "text": "rammed stone, wood smoke"
+    },
+    {
+     "id": "watchhouse-2",
+     "z": "z3",
+     "name": "The Outside Fire",
+     "text": "peat smoke, sickness, wet wool"
+    },
+    {
+     "id": "watchhouse-3",
+     "z": "z3",
+     "name": "The yard",
+     "text": "peat smoke, wet ash"
+    },
+    {
+     "id": "watchhouse-5",
+     "z": "z3",
+     "name": "The hall",
+     "text": "peat smoke, wet wool, tallow"
+    },
+    {
+     "id": "moss-hythe-3",
+     "z": "z3",
+     "name": "The hut and the last stack",
+     "text": "the hut's fire; smoke in the roof"
+    },
+    {
+     "id": "bellwether-yard-5",
+     "z": "z3",
+     "name": "The drovers’ hall",
+     "text": "wood smoke, dog, salt"
+    },
+    {
+     "id": "corpseway-9",
+     "z": "z3",
+     "name": "Crake Ford",
+     "text": "none: no dog, no smoke"
+    },
+    {
+     "id": "low-harrow-d4",
+     "z": "z3",
+     "name": "Stakeby",
+     "text": "marsh, wood smoke"
+    },
+    {
+     "id": "drowned-lantern-3",
+     "z": "z3",
+     "name": "The taproom",
+     "text": "wood smoke, wet wool, stew"
+    },
+    {
+     "id": "brackenreach-2",
+     "z": "z3",
+     "name": "The Upper Row",
+     "text": "smoke, cooking, tan-bark"
+    },
+    {
+     "id": "burning-bank-1",
+     "z": "z3",
+     "name": "The cutters' banks",
+     "text": "peat smoke, thick"
+    },
+    {
+     "id": "site-z3-64-1",
+     "z": "z3",
+     "name": "The smoking yard",
+     "text": "a yard a storey below the fields; smoke"
+    },
+    {
+     "id": "z2-7",
+     "z": "z2",
+     "name": "Saint Vey's Fold",
+     "text": "wood smoke, tallow"
+    },
+    {
+     "id": "z2-20",
+     "z": "z2",
+     "name": "The Bell-Tender's House: the fifth tower, the quarry junction",
+     "text": "wood smoke"
+    },
+    {
+     "id": "z2-33",
+     "z": "z2",
+     "name": "Darnel Cross",
+     "text": "wood smoke, hot iron"
+    },
+    {
+     "id": "z2-42",
+     "z": "z2",
+     "name": "Halwen House, the carriage drive",
+     "text": "smoke, damp plaster"
+    },
+    {
+     "id": "z2-43",
+     "z": "z2",
+     "name": "The fen seen from the last rise",
+     "text": "peat smoke, faint"
+    },
+    {
+     "id": "z2-45",
+     "z": "z2",
+     "name": "The foot of the Bell Road: on into Z3",
+     "text": "peat smoke"
+    },
+    {
+     "id": "z2-72",
+     "z": "z2",
+     "name": "The scarp seen from the moor",
+     "text": "the scarp to the north, a dark wall under cloud; one thread of smoke"
+    },
+    {
+     "id": "saint-veys-fold-2",
+     "z": "z2",
+     "name": "The court",
+     "text": "wet cobble, smoke"
+    },
+    {
+     "id": "saint-veys-fold-6",
+     "z": "z2",
+     "name": "The Fold's houses",
+     "text": "smoke, hot metal, bone dust"
+    },
+    {
+     "id": "hollowmere-dam-3",
+     "z": "z2",
+     "name": "The warden’s house",
+     "text": "wood smoke"
+    },
+    {
+     "id": "darnel-cross-2",
+     "z": "z2",
+     "name": "The common room",
+     "text": "smoke, wool, cooking"
+    },
+    {
+     "id": "spiral-fold-4",
+     "z": "z2",
+     "name": "The centre",
+     "text": "peat smoke, fleece"
+    },
+    {
+     "id": "last-gardens-3",
+     "z": "z2",
+     "name": "The two inhabited houses",
+     "text": "two cottages with smoke"
+    },
+    {
+     "id": "charcoal-lodge-3",
+     "z": "z2",
+     "name": "The lodge",
+     "text": "smoke, damp turf"
+    },
+    {
+     "id": "bell-tender-3",
+     "z": "z2",
+     "name": "The warm room",
+     "text": "wood smoke"
+    },
+    {
+     "id": "rooks-stair-C",
+     "z": "z2",
+     "name": "The middle bench",
+     "text": "smoke, stone dust"
+    },
+    {
+     "id": "bent-span-2",
+     "z": "z2",
+     "name": "The bridge shelter and its winch",
+     "text": "smoke, tarred rope"
+    }
+   ],
+   "count": 49
+  },
+  {
+   "what": "washing",
+   "sheets": [
+    {
+     "id": "bellwether-yard-6",
+     "z": "z3",
+     "name": "The wash",
+     "text": "[\"the stone tank: steps down one side\",\"the washing pole\"]"
+    }
+   ],
+   "count": 1
+  },
+  {
+   "what": "dung, middens",
+   "sheets": [
+    {
+     "id": "z3-16",
+     "z": "z3",
+     "name": "The drove's walled track and a hurdle gate",
+     "text": "sheep, old dung, nettles"
+    },
+    {
+     "id": "bellwether-yard-2",
+     "z": "z3",
+     "name": "The great ring",
+     "text": "old dung, nettles"
+    },
+    {
+     "id": "bellwether-yard-3",
+     "z": "z3",
+     "name": "The sale pens",
+     "text": "dung, lanolin"
+    },
+    {
+     "id": "roofed-mile-2",
+     "z": "z2",
+     "name": "The arch recesses",
+     "text": "old dung"
+    },
+    {
+     "id": "darnel-cross-4",
+     "z": "z2",
+     "name": "The stable yard",
+     "text": "horse, dung"
+    },
+    {
+     "id": "z1-47",
+     "z": "z1",
+     "name": "Troll dung and a split boulder",
+     "text": "Troll dung and a split boulder"
+    }
+   ],
+   "count": 6
+  },
+  {
+   "what": "footprints, prints",
+   "sheets": [
+    {
+     "id": "bellwether-yard-7",
+     "z": "z3",
+     "name": "The strays’ fold",
+     "text": "[{\"what\":\"goblin sign: gnawed hurdle, small footprints\",\"dc\":12,\"how\":\"look low\"},{\"what\":\"whatever strayed in\",\"dc\":12,\"how\":\"search the pen\"}]"
+    },
+    {
+     "id": "burning-bank-2",
+     "z": "z3",
+     "name": "The Ash Halls",
+     "text": "[\"the cold halls: floors of soft ash that take a footprint and keep it\"]"
+    },
+    {
+     "id": "z2-6",
+     "z": "z2",
+     "name": "Ork packs coming south in silence",
+     "text": "[{\"what\":\"that they have passed today\",\"dc\":12,\"how\":\"prints all one way, none straggling\"}]"
+    },
+    {
+     "id": "z1-34",
+     "z": "z1",
+     "name": "Ork packs on the Greystair road",
+     "text": "[{\"what\":\"their crossing place\",\"dc\":12,\"how\":\"prints all one way\"}]"
+    }
+   ],
+   "count": 4
+  },
+  {
+   "what": "tools left",
+   "sheets": [
+    {
+     "id": "z3-48",
+     "z": "z3",
+     "name": "The cutters' banks of the burning east",
+     "text": "[{\"what\":\"peat-bricks for fuel\",\"dc\":10,\"how\":\"the stacks\"},{\"what\":\"cutters' tools with iron beetles in them\",\"dc\":12,\"how\":\"the huts\"}]"
+    },
+    {
+     "id": "z3-58",
+     "z": "z3",
+     "name": "The Causeway Pit",
+     "text": "[{\"what\":\"the road's stone, cut here\",\"dc\":10,\"how\":\"tool marks\"}]"
+    },
+    {
+     "id": "z3-63",
+     "z": "z3",
+     "name": "A peat sledge with a broken runner",
+     "text": "[\"the sledge: its load is dry fuel\",\"the runner can be mended (tools, an hour)\"]"
+    },
+    {
+     "id": "corpseway-8",
+     "z": "z3",
+     "name": "Saint Leof's chapel",
+     "text": "[\"the doors, nailed shut from the outside: opening them is a choice (tools, noise)\",\"the nave: untouched since S.2\"]"
+    },
+    {
+     "id": "brackenreach-2",
+     "z": "z3",
+     "name": "The Upper Row",
+     "text": "[{\"what\":\"tools and cart parts\",\"dc\":12,\"how\":\"ask, and pay\"}]"
+    },
+    {
+     "id": "burning-bank-1",
+     "z": "z3",
+     "name": "The cutters' banks",
+     "text": "[{\"what\":\"peat-bricks for fuel\",\"dc\":10,\"how\":\"the stacks\"},{\"what\":\"cutters' tools with iron beetles in them\",\"dc\":12,\"how\":\"the huts\"}]"
+    },
+    {
+     "id": "burning-bank-4",
+     "z": "z3",
+     "name": "The Black Wood",
+     "text": "[{\"what\":\"a trunk that has been worked\",\"dc\":12,\"how\":\"tool marks\"}]"
+    },
+    {
+     "id": "z2-75",
+     "z": "z2",
+     "name": "The Stray Mark",
+     "text": "[{\"what\":\"the mark\",\"dc\":10,\"how\":\"look\"},{\"what\":\"that it is the mark on the centre stone of the Spiral Fold, cut with a different tool\",\"dc\":15,\"how\":\"only if you have seen the Fold's\"}]"
+    },
+    {
+     "id": "split-kiln-3",
+     "z": "z2",
+     "name": "The split kiln",
+     "text": "[{\"what\":\"the dead man's tools, a draw-hook and a pair of leather gauntlets, which nobody here will touch\",\"dc\":10,\"how\":\"inside the crack\"}]"
+    },
+    {
+     "id": "site-z2-75-3",
+     "z": "z2",
+     "name": "The stone",
+     "text": "[{\"what\":\"the mark\",\"dc\":10,\"how\":\"look\"},{\"what\":\"that it is the mark on the centre stone of the Spiral Fold, cut with a different tool\",\"dc\":15,\"how\":\"only if you have seen the Fold's\"}]"
+    },
+    {
+     "id": "charcoal-lodge-2",
+     "z": "z2",
+     "name": "The burning floors",
+     "text": "[{\"what\":\"a burner's long-handled rake and turf spade\",\"dc\":10,\"how\":\"by a floor\"}]"
+    },
+    {
+     "id": "coldbarrow-3",
+     "z": "z1",
+     "name": "The smithies' row",
+     "text": "[\"the fixed anvil: it can be used but not taken\",\"marked tools in the racks\"]"
+    }
+   ],
+   "count": 12
+  },
+  {
+   "what": "carts",
+   "sheets": [
+    {
+     "id": "z3-13",
+     "z": "z3",
+     "name": "Withy Bottom (the Spore Hollow)",
+     "text": "[\"the pool: the only clean water\",\"the lime pit: lime for the dead\",\"the cart: do not touch\"]"
+    },
+    {
+     "id": "z3-25",
+     "z": "z3",
+     "name": "The Cold Passing",
+     "text": "a cart's canvas snapping"
+    },
+    {
+     "id": "z3-31",
+     "z": "z3",
+     "name": "The Wick Hollow turning",
+     "text": "[{\"what\":\"where three unnamed dead lay by a cart\",\"dc\":12,\"how\":\"the cart's ruts stop\"}]"
+    },
+    {
+     "id": "z3-46",
+     "z": "z3",
+     "name": "The Salt Trace's mouth: the Chart (C1)",
+     "text": "[{\"what\":\"fresh cart ruts\",\"dc\":12,\"how\":\"look\"}]"
+    },
+    {
+     "id": "watchhouse-9",
+     "z": "z3",
+     "name": "Withy Bottom (the Spore Hollow)",
+     "text": "[\"the pool: the only clean water\",\"the lime pit: lime for the dead\",\"the cart: do not touch\"]"
+    },
+    {
+     "id": "low-harrow-9",
+     "z": "z3",
+     "name": "The drowned end",
+     "text": "[\"none: the cart stands in the lane with the ox upright in the traces, kept by the cold\"]"
+    },
+    {
+     "id": "low-harrow-d3",
+     "z": "z3",
+     "name": "The Cold Passing",
+     "text": "a cart's canvas snapping"
+    },
+    {
+     "id": "brackenreach-2",
+     "z": "z3",
+     "name": "The Upper Row",
+     "text": "[{\"what\":\"tools and cart parts\",\"dc\":12,\"how\":\"ask, and pay\"}]"
+    },
+    {
+     "id": "site-z3-58-1",
+     "z": "z3",
+     "name": "The cart ramp",
+     "text": "The cart ramp"
+    },
+    {
+     "id": "site-z3-62-2",
+     "z": "z3",
+     "name": "The row",
+     "text": "[{\"what\":\"one cut for every cart that paid, as the cutters say\",\"dc\":10,\"how\":\"ask a cutter\"}]"
+    },
+    {
+     "id": "site-z3-64-1",
+     "z": "z3",
+     "name": "The smoking yard",
+     "text": "[{\"what\":\"a cart sunk to its bed\",\"dc\":10,\"how\":\"look\"}]"
+    },
+    {
+     "id": "z2-11",
+     "z": "z2",
+     "name": "The travellers' walls",
+     "text": "[{\"what\":\"a boat, a hand, a family's children with their ages, a cart\",\"dc\":10,\"how\":\"read\"},{\"what\":\"a mark you know\",\"dc\":15,\"how\":\"read the whole wall\"}]"
+    },
+    {
+     "id": "z2-21",
+     "z": "z2",
+     "name": "The Stone Ruts",
+     "text": "[\"the ruts: they hold a wheel and break an ankle\",\"a dressed block left in them where a cart failed\"]"
+    },
+    {
+     "id": "z2-28",
+     "z": "z2",
+     "name": "A carrier's handcart on the dam track",
+     "text": "[{\"what\":\"the lamp oil\",\"dc\":10,\"how\":\"the cart\"}]"
+    },
+    {
+     "id": "z2-65",
+     "z": "z2",
+     "name": "A broken ore cart",
+     "text": "A broken ore cart"
+    },
+    {
+     "id": "roofed-mile-4",
+     "z": "z2",
+     "name": "The travellers' walls",
+     "text": "[{\"what\":\"a boat, a hand, a family's children with their ages, a cart\",\"dc\":10,\"how\":\"read\"},{\"what\":\"a mark you know\",\"dc\":15,\"how\":\"read the whole wall\"}]"
+    },
+    {
+     "id": "roofed-mile-9",
+     "z": "z2",
+     "name": "The sheep-track detour",
+     "text": "[\"the sheep-track detour: exposed, and not safe for a loaded cart\"]"
+    },
+    {
+     "id": "split-kiln-1",
+     "z": "z2",
+     "name": "The yard and the cottages",
+     "text": "a cart; a child"
+    },
+    {
+     "id": "darnel-cross-3",
+     "z": "z2",
+     "name": "The nailed upper floor and the split beam",
+     "text": "dim overhead: an oak trunk split along its length and propped with a cart-shaft"
+    },
+    {
+     "id": "site-z2-21-1",
+     "z": "z2",
+     "name": "The ruts",
+     "text": "[\"the ruts: they hold a wheel and break an ankle\",\"a dressed block left in them where a cart failed\"]"
+    },
+    {
+     "id": "site-z2-21-3",
+     "z": "z2",
+     "name": "The cart’s place",
+     "text": "The cart’s place"
+    },
+    {
+     "id": "bell-road--",
+     "z": "z2",
+     "name": "The road",
+     "text": "wind; a cart, rarely"
+    },
+    {
+     "id": "bent-span-6",
+     "z": "z2",
+     "name": "The fallen tree and the moving bank",
+     "text": "[{\"what\":\"driftwood: a cart wheel, a coffin lid, a Watch targe with a name burned in it\",\"dc\":12,\"how\":\"search the catch\"}]"
+    }
+   ],
+   "count": 23
+  },
+  {
+   "what": "cairns",
+   "sheets": [
+    {
+     "id": "z3-3",
+     "z": "z3",
+     "name": "A Watch signal cairn, cold, a cache under it",
+     "text": "A Watch signal cairn, cold, a cache under it"
+    },
+    {
+     "id": "z3-56",
+     "z": "z3",
+     "name": "A cairn with a cache under it",
+     "text": "A cairn with a cache under it"
+    },
+    {
+     "id": "moss-hythe-5",
+     "z": "z3",
+     "name": "The cutters’ cairn",
+     "text": "The cutters’ cairn"
+    },
+    {
+     "id": "site-z3-37-1",
+     "z": "z3",
+     "name": "The cairn",
+     "text": "The cairn"
+    },
+    {
+     "id": "z2-59",
+     "z": "z2",
+     "name": "A cairn with a cache under it",
+     "text": "A cairn with a cache under it"
+    },
+    {
+     "id": "z2-68",
+     "z": "z2",
+     "name": "A cairn with a lantern in it",
+     "text": "A cairn with a lantern in it"
+    },
+    {
+     "id": "z1-22",
+     "z": "z1",
+     "name": "The Listeners' Cairn",
+     "text": "The Listeners' Cairn"
+    },
+    {
+     "id": "z1-29",
+     "z": "z1",
+     "name": "A cairn with a cache under it",
+     "text": "A cairn with a cache under it"
+    },
+    {
+     "id": "z1-57",
+     "z": "z1",
+     "name": "A cairn with a cache under it",
+     "text": "A cairn with a cache under it"
+    },
+    {
+     "id": "site-z1-22-1",
+     "z": "z1",
+     "name": "The cairn",
+     "text": "The cairn"
+    },
+    {
+     "id": "site-z1-22-3",
+     "z": "z1",
+     "name": "The felt",
+     "text": "a fold of felt under the cairn"
+    }
+   ],
+   "count": 11
+  },
+  {
+   "what": "graves",
+   "sheets": [
+    {
+     "id": "z3-15",
+     "z": "z3",
+     "name": "The Drowned Graves",
+     "text": "The Drowned Graves"
+    },
+    {
+     "id": "watchhouse-8",
+     "z": "z3",
+     "name": "The Drowned Graves",
+     "text": "The Drowned Graves"
+    },
+    {
+     "id": "z2-64",
+     "z": "z2",
+     "name": "The Greystair Camp",
+     "text": "[{\"what\":\"what the plates are\",\"dc\":12,\"how\":\"shards of stove plate, set as grave markers\"}]"
+    },
+    {
+     "id": "split-kiln-2",
+     "z": "z2",
+     "name": "The working kiln",
+     "text": "[\"the working kiln: lime is made here, for graves and chimneys\"]"
+    },
+    {
+     "id": "site-z2-64-1",
+     "z": "z2",
+     "name": "The hut rings",
+     "text": "[{\"what\":\"what the plates are\",\"dc\":12,\"how\":\"shards of stove plate, set as grave markers\"}]"
+    },
+    {
+     "id": "site-z2-64-3",
+     "z": "z2",
+     "name": "The last row",
+     "text": "[\"the last row: plates with no scratches at all, and three graves with none\"]"
+    }
+   ],
+   "count": 6
+  },
+  {
+   "what": "tracks in the ground",
+   "sheets": [
+    {
+     "id": "z3-52",
+     "z": "z3",
+     "name": "Greymaw tracks on the hollow's rim",
+     "text": "Greymaw tracks on the hollow's rim"
+    },
+    {
+     "id": "brackenreach-8",
+     "z": "z3",
+     "name": "The Far Bank",
+     "text": "[{\"what\":\"the ropewalk's cable\",\"dc\":10,\"how\":\"the long shed\"},{\"what\":\"that the shed is a den\",\"dc\":12,\"how\":\"tracks at the door\"}]"
+    },
+    {
+     "id": "burning-bank-2",
+     "z": "z3",
+     "name": "The Ash Halls",
+     "text": "[{\"what\":\"tracks in the ash\",\"dc\":10,\"how\":\"read them\"},{\"what\":\"where the ork pack dens in winter\",\"dc\":12,\"how\":\"the north halls\"}]"
+    },
+    {
+     "id": "z2-51",
+     "z": "z2",
+     "name": "The gravenback, ranging out of the quarry",
+     "text": "[{\"what\":\"its tracks beside the troll's\",\"dc\":12,\"how\":\"four feet, the fore ones short\"}]"
+    },
+    {
+     "id": "z2-61",
+     "z": "z2",
+     "name": "The Lambing Chapel",
+     "text": "[{\"what\":\"that Greymaw have never been seen to cross the sill\",\"dc\":12,\"how\":\"tracks stop at the door\"}]"
+    },
+    {
+     "id": "site-z2-61-2",
+     "z": "z2",
+     "name": "The nave",
+     "text": "[{\"what\":\"that Greymaw have never been seen to cross the sill\",\"dc\":12,\"how\":\"tracks stop at the door\"}]"
+    }
+   ],
+   "count": 6
+  }
+ ]
+}

@@ -1,0 +1,526 @@
+{
+ "made": "tools/gen_life.js",
+ "status": "All new and unruled, but for the kinds themselves and the grounds the lore gives them (lore.json).",
+ "count": 15,
+ "kinds": [
+  {
+   "id": "gallows-heron",
+   "name": "Gallows Herons",
+   "form": "heron",
+   "zones": [
+    "z3"
+   ],
+   "when": [
+    "day"
+   ],
+   "sheet_words": "heron",
+   "size": 1.2,
+   "colour": "#8b8f8c",
+   "sites": "water",
+   "per": [
+    1,
+    1
+   ],
+   "count": {
+    "z3": 14
+   },
+   "flee": 0,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "harrow-eel",
+   "name": "Harrow eels",
+   "form": "rise",
+   "zones": [
+    "z3"
+   ],
+   "when": [
+    "night",
+    "dusk"
+   ],
+   "sheet_words": "\\beels?\\b",
+   "size": 0.6,
+   "colour": "#1a1c1a",
+   "sites": "water",
+   "per": [
+    1,
+    1
+   ],
+   "count": {
+    "z3": 70
+   },
+   "flee": 0,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "mere-strider",
+   "name": "Mere-strider",
+   "form": "strider",
+   "zones": [
+    "z3"
+   ],
+   "when": [
+    "day"
+   ],
+   "sheet_words": "strider",
+   "size": 0.15,
+   "colour": "#2a2620",
+   "sites": "water",
+   "per": [
+    4,
+    9
+   ],
+   "count": {
+    "z3": 40
+   },
+   "flee": 3,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "moth-hawk",
+   "name": "Moth-hawk",
+   "form": "darter",
+   "zones": [
+    "z3"
+   ],
+   "when": [
+    "day"
+   ],
+   "sheet_words": "moth-hawk",
+   "size": 0.12,
+   "colour": "#4a5a52",
+   "sites": "water",
+   "per": [
+    1,
+    3
+   ],
+   "count": {
+    "z3": 40
+   },
+   "flee": 2,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "fogmidge",
+   "name": "Fogmidge",
+   "form": "swarm",
+   "zones": [
+    "z3"
+   ],
+   "when": [
+    "still"
+   ],
+   "sheet_words": "midge",
+   "size": 0.004,
+   "colour": "#77766a",
+   "sites": "wet",
+   "per": [
+    1,
+    1
+   ],
+   "count": {
+    "z3": 60
+   },
+   "flee": 0,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "weir-otter",
+   "name": "Weir-otter",
+   "form": "swimmer",
+   "zones": [
+    "z3"
+   ],
+   "when": [
+    "dusk",
+    "night",
+    "day"
+   ],
+   "sheet_words": "otters?",
+   "size": 1.2,
+   "colour": "#2b241c",
+   "sites": "sheet",
+   "per": [
+    1,
+    3
+   ],
+   "count": {
+    "z3": 12
+   },
+   "flee": 9,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "tar-toad",
+   "name": "Tar-toad",
+   "form": "hopper",
+   "zones": [
+    "z3"
+   ],
+   "when": [
+    "dusk",
+    "night"
+   ],
+   "sheet_words": "\\btoads?\\b|\\bpeat\\b|turf stack",
+   "size": 0.15,
+   "colour": "#2c241a",
+   "sites": "sheet+wet",
+   "per": [
+    2,
+    5
+   ],
+   "count": {
+    "z3": 40
+   },
+   "flee": 2.5,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "ash-rat",
+   "name": "Ash-rats",
+   "form": "rat",
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "when": [
+    "any"
+   ],
+   "sheet_words": "\\brats?\\b|\\bstores?\\b|granar|cellar|\\bdrains?\\b",
+   "size": 0.3,
+   "colour": "#5a5650",
+   "sites": "houses+sheet",
+   "per": [
+    2,
+    5
+   ],
+   "count": {
+    "z3": 40,
+    "z2": 60,
+    "z1": 40
+   },
+   "flee": 5,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "lychfly",
+   "name": "Lychfly",
+   "form": "flies",
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "when": [
+    "day"
+   ],
+   "sheet_words": "\\bflies\\b|\\bpit\\b|\\bfold\\b",
+   "size": 0.012,
+   "colour": "#2f5a34",
+   "sites": "sheet",
+   "per": [
+    1,
+    1
+   ],
+   "count": {
+    "z3": 10,
+    "z2": 12,
+    "z1": 6
+   },
+   "flee": 0,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "ash-moth",
+   "name": "Ash-moths",
+   "form": "moths",
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "when": [
+    "night",
+    "dusk"
+   ],
+   "sheet_words": "moths?",
+   "size": 0.12,
+   "colour": "#9a968c",
+   "sites": "fires",
+   "per": [
+    1,
+    1
+   ],
+   "count": {
+    "z3": 40,
+    "z2": 60,
+    "z1": 40
+   },
+   "flee": 0,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "eave-bat",
+   "name": "Eave-bat",
+   "form": "bat",
+   "zones": [
+    "z2",
+    "z1"
+   ],
+   "when": [
+    "dusk",
+    "night"
+   ],
+   "sheet_words": "\\bbats?\\b|\\btower\\b|\\bbarn\\b|Roofed Mile",
+   "size": 0.12,
+   "colour": "#211c1a",
+   "sites": "sheet",
+   "per": [
+    5,
+    12
+   ],
+   "count": {
+    "z2": 20,
+    "z1": 8
+   },
+   "flee": 0,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "mothowl",
+   "name": "Mothowl",
+   "form": "owl",
+   "zones": [
+    "z2",
+    "z1"
+   ],
+   "when": [
+    "night"
+   ],
+   "sheet_words": "\\bowls?\\b",
+   "size": 0.2,
+   "colour": "#8a7a64",
+   "sites": "houses",
+   "per": [
+    1,
+    1
+   ],
+   "count": {
+    "z2": 10,
+    "z1": 6
+   },
+   "flee": 6,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "stack-crane",
+   "name": "Stack-crane",
+   "form": "crane",
+   "zones": [
+    "z1"
+   ],
+   "when": [
+    "day"
+   ],
+   "sheet_words": "Coldbarrow",
+   "size": 1.2,
+   "colour": "#bdbab2",
+   "sites": "roofs",
+   "per": [
+    1,
+    1
+   ],
+   "count": {
+    "z1": 12
+   },
+   "flee": 0,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "ventlark",
+   "name": "Ventlark",
+   "form": "lark",
+   "zones": [
+    "z1"
+   ],
+   "when": [
+    "day"
+   ],
+   "sheet_words": "\\blarks?\\b",
+   "size": 0.15,
+   "colour": "#6a5e4a",
+   "sites": "sheet",
+   "per": [
+    2,
+    5
+   ],
+   "count": {
+    "z1": 16
+   },
+   "flee": 7,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "vent-adder",
+   "name": "Vent-adder",
+   "form": "adder",
+   "zones": [
+    "z1"
+   ],
+   "when": [
+    "day"
+   ],
+   "sheet_words": "\\badders?\\b",
+   "size": 0.6,
+   "colour": "#2c2a22",
+   "sites": "sheet",
+   "per": [
+    1,
+    2
+   ],
+   "count": {
+    "z1": 10
+   },
+   "flee": 2.5,
+   "status": "new: form, size, colour, count, sites and when"
+  }
+ ],
+ "signs": [
+  {
+   "id": "midden",
+   "what": "a midden by a house that keeps a fire: ash, bones, shells, broken crock",
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "near": "smoke",
+   "share": 1
+  },
+  {
+   "id": "fuel",
+   "what": "the fuel by the door: a stack of peat turves in the fen (its fuel), split birch elsewhere (the Smothering's dead woods)",
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "near": "smoke",
+   "share": 0.85
+  },
+  {
+   "id": "washing",
+   "what": "a line between two posts with cloths on it",
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "near": "smoke",
+   "share": 0.6
+  },
+  {
+   "id": "tools",
+   "what": "a spade, a bucket, a barrow, a stool, left out by a door",
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "near": "smoke",
+   "share": 0.8
+  },
+  {
+   "id": "path",
+   "what": "a path worn bare from a house with a fire to the nearest way",
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "near": "smoke",
+   "share": 1
+  },
+  {
+   "id": "footprints",
+   "what": "footprints in soft ground along the ways near the houses",
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "near": "smoke+soft",
+   "share": 1
+  }
+ ],
+ "sights": {
+  "z3": [
+   [
+    "peat-stack",
+    "an old peat stack, half fallen, the turves grey (the tar-toad's ground)"
+   ],
+   [
+    "hurdle",
+    "a withy hurdle down in the grass"
+   ],
+   [
+    "cairn",
+    "a cairn of stones (the sheets name cairns)"
+   ],
+   [
+    "eel-trap",
+    "a rotted wicker eel trap on the bank"
+   ],
+   [
+    "bones",
+    "a beast's bones picked clean"
+   ]
+  ],
+  "z2": [
+   [
+    "cairn",
+    "a cairn of stones"
+   ],
+   [
+    "wall-run",
+    "a run of fallen drystone wall"
+   ],
+   [
+    "bones",
+    "a sheep's bones in the lee of a stone (the Wether Bield's kind)"
+   ],
+   [
+    "cartwheel",
+    "a cartwheel, spokes broken"
+   ],
+   [
+    "marker",
+    "a boundary stone, its cut worn"
+   ]
+  ],
+  "z1": [
+   [
+    "cairn",
+    "a cairn of stones"
+   ],
+   [
+    "ring",
+    "a low ring of stones, a shepherd's lie-up"
+   ],
+   [
+    "bones",
+    "bones in the scree"
+   ],
+   [
+    "marker",
+    "a boundary stone, its cut worn"
+   ],
+   [
+    "wall-run",
+    "a run of fallen drystone wall"
+   ]
+  ]
+ },
+ "reach_m": 69
+}
