@@ -19,6 +19,7 @@ import { shadeWall, quoins, driftGeo, dress, roofPanel, mergeBoxes } from './mas
 import { surfTile } from './surface.js';
 import { makeFireLight } from './firelight.js';
 import { sway, wxScene, WxState, WX_OFF } from './wxlook.js';
+import { Sound, NOSOUND, step as sStep, swing as sSwing, impact as sImpact, body as sBody, bow as sBow, sling as sSling, beast as sBeast, working as sWorking, levelUp as sLevel, page as sPage, door as sDoor, stair as sStair, drownedBell } from './sound.js';
 import { stoneTile, stoneLike, weatherScene, markInside, sootFilm as sootFilm0, sootCrown as sootCrown0, WEATHER, WEATHER_BY_ZONE } from './stone.js';
 import { mileWall, keptHand, covenant, memorialWall, darnelSign, beamDates, paintedSky, mileBoard, shellChalk, benchCuts, coldMark, reedMat, pitBoard, PIT_NAMES, coachTimetable, brassTag } from './words.js';
 import { makeBeast, poseBeast, hasBeast } from './beast.js';
@@ -755,6 +756,39 @@ const OLDLIGHT = /[?&]oldlight\b/.test(location.search), fireL = OLDLIGHT ? null
 // ash-moths: the bestiary has them anywhere a flame burns, so a few turn round Edda's lamp
 const moths = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(14 * 3), 3)), new THREE.PointsMaterial({ color: 0xd8d2c4, size: 0.07, transparent: true, opacity: 0.85 })); moths.frustumCulled = false; root.add(moths);
 let talk = null, wx = null; const wxs = new WxState(); let wxScan = 0;
+// ---- sound (sitting 120: sound.js). It wakes on the first key or click, as browsers require; M mutes; ?nosound has none.
+const snd = new Sound(); window.__sound = snd; const sndR = makeRng(12001), sndV = new THREE.Vector3(); let sndWas = { indoors: false, floor: 0, room: null }, sndLap = 0, sndLapT = 0, sndHowl = 40, sndBell = 30;
+snd.where = (x, z) => { sndV.set(x, camY + 1, z).applyMatrix4(camera.matrixWorldInverse); return { d: Math.hypot(x - camAt.x, z - camAt.z), pan: Math.max(-1, Math.min(1, sndV.x / Math.max(6, -sndV.z) * 1.4)) }; };
+if (!NOSOUND) { const wake = () => { snd.start(); }; addEventListener('pointerdown', wake, { once: true }); addEventListener('keydown', wake, { once: true }); }
+addEventListener('keydown', (e) => { if (e.repeat || e.target && /INPUT|TEXTAREA/.test(e.target.tagName)) return; const k = e.key.toLowerCase(); if (k === 'm' && snd.ctx) say(snd.toggleMute() ? 'Sound off (M).' : 'Sound on (M).'); if (k === 'b' && snd.on) snd.play(sPage); });
+// what the ground is under a foot: the fen's peat, the Causeway's stone, boards and flags indoors, the uplands' turf, scree and gravel, water
+function groundKind(x, z) { const wet = WX_OFF ? 0 : wxs.wet;
+  if (bank && bank.cur === 1) return { kind: 'turf', wet: 0, soft: 0.45 };      // knee-deep ash: sound dies in it (the sheet)
+  if (under && under.cur === 1) return { kind: 'flags', wet: 0.3, soft: 0.9 };
+  if (site && site.cur > 0 && siteFloor(x, z) !== null) return { kind: 'boards', wet: 0 };
+  if (state.indoors) return { kind: state.floor > 0 ? 'boards' : 'flags', wet: 0 };
+  if (height(x, z) < waterY(x, z) - 0.05) return { kind: 'splash', wet };
+  const w = nearWay(x, z), up = COUNTRY === 'upland';
+  if (w.kind === 'road' && w.d < ROAD_W / 2 + 0.2) return { kind: up ? 'gravel' : 'stone', wet };
+  if (w.kind && w.d < TRACK_W / 2 + 0.3) return { kind: up ? 'gravel' : 'peat', wet: up ? wet : Math.max(wet, 0.3) };
+  return { kind: !up ? 'peat' : R.zone === 'z1' ? 'scree' : 'turf', wet: !up ? Math.max(wet, 0.25) : wet }; }
+function soundStep(dt) { if (!snd.on || !wx) return; const sh = (id) => wx.share(id), n = wx.now(), run = !!(keys.shift || state.run);
+  snd.ears(n.hearing, !!state.indoors || !!(bank && bank.cur === 1), sh('miasma'));
+  for (const f of party) { if (!f.mesh || !f.mesh.visible) continue; const p = f.pos, s = f.sndS || (f.sndS = { x: p.x, z: p.z, acc: sndR() }); const d = Math.hypot(p.x - s.x, p.z - s.z); s.x = p.x; s.z = p.z;
+    if (d > 3 || mode === 'fight' && !f.to) { s.acc = 0; continue; } s.acc += d; const stride = run ? 1.3 : 0.76;
+    if (s.acc >= stride) { s.acc -= stride; const g = groundKind(p.x, p.z); const kind = g.kind !== 'splash' && g.wet > 0.5 && (g.kind === 'stone' || g.kind === 'gravel' || g.kind === 'peat') && sndR() < g.wet * 0.18 ? 'splash' : g.kind; snd.play(sStep, p.x, p.z, 8, kind, { run, wet: g.wet, soft: (g.soft || 1) * 0.75 }); } }      // now and then a foot finds a puddle
+  if (state.indoors !== sndWas.indoors) { snd.play(sDoor, party[0].pos.x, party[0].pos.z, 10, { open: true }); sndWas.indoors = state.indoors; }
+  if ((state.floor || 0) !== sndWas.floor) { snd.play(sStair, party[0].pos.x, party[0].pos.z, 10); sndWas.floor = state.floor || 0; }
+  // the water at the edge: how much of a ring about the lead is water, looked at twice a second
+  sndLapT -= dt; if (sndLapT <= 0) { sndLapT = 0.5; const L = party[0].pos; let w = 0; for (let i = 0; i < 8; i++) { const a = i * 0.785, x = L.x + Math.cos(a) * 6, z = L.z + Math.sin(a) * 6; if (height(x, z) < waterY(x, z) - 0.1) w++; } sndLap = (state.indoors || (bank && bank.cur === 1)) ? 0 : w / 8; }
+  const fire = fireL && fireL.nearest ? fireL.nearest(camAt.x, camAt.z) : null, fk = fire ? Math.max(0, 1 - fire.d / (14 * n.hearing)) : 0, fw = fire ? snd.where(fire.x, fire.z) : null;
+  snd.bed.update(dt, sh, { indoors: !!state.indoors, lap: sndLap * (1 - 0.6 * sh('hoarfrost')), fire: fk * fk, firePan: fw ? fw.pan : 0 });
+  // the Greymaw's sign: a howl answered from two directions (bestiary), far off, at night and in the frost, on the open fen and road
+  const night = state.part === 'night' || state.part === 'dusk'; sndHowl -= dt;
+  if (sndHowl <= 0) { sndHowl = 120 + sndR() * 200; if (!state.indoors && !(bank && bank.cur === 1) && (night || sh('hoarfrost') > 0.5) && sh('squall') < 0.3 && R.zone !== 'z1') { const a = sndR() * 6.28, b = a + 1.6 + sndR() * 2.4, L = party[0].pos; snd.play(sBeast, L.x + Math.cos(a) * 70, L.z + Math.sin(a) * 70, 45, 'greymaw', 'howl'); setTimeout(() => { if (snd.on) snd.play(sBeast, L.x + Math.cos(b) * 85, L.z + Math.sin(b) * 85, 45, 'greymaw', 'howl'); }, 2600 + sndR() * 1800); } }
+  // the Bell Pool: on still nights a bell sounds from under the water (atlas). Heard only below, in the Bank
+  sndBell -= dt; if (sndBell <= 0) { sndBell = 50 + sndR() * 70; if (bank && bank.cur === 1 && sh('calm') > 0.5 && night) { const pool = (bank.areas || []).find((a) => a.k === 'water' && /Bell Pool/.test(a.name || '')); const x = pool && pool.circle ? bank.at[0] + pool.circle[0] : null, z = pool && pool.circle ? bank.at[1] + pool.circle[1] : null; snd.play(drownedBell, x, z, 60, 0.12); } }
+}
 const herons = [], trail = []; let camY = 0;
 const WADE = 0.75, WADE_PACE = 0.4;          // new: water to the thigh can be waded at 40 parts in 100; deeper, the mere takes a walker
 const canGo = (x, z) => { if (under && under.cur === 1) return underFloor(x, z) !== null; if (bank && bank.cur === 1) return bankFloor(x, z) !== null && !blocked(x, z); if (site && site.cur > 0) { const f = siteFloor(x, z), lx = x - site.at[0], lz = z - site.at[1]; if (f === null || (site.cur === 2 && !inR(lx, lz, site.steps))) { if (site.cur === 2 && tNow - (state.wadeSaid || -99) > 6) { state.wadeSaid = tNow; say('The steps down: do not wade. Eels.'); } return false; } return !blocked(x, z); } return height(x, z) > waterY(x, z) - WADE && !blocked(x, z); };
@@ -4395,7 +4429,17 @@ function blowPlay(a, b, e) { a.face = Math.sign(b.pos.x - a.pos.x) || a.face; a.
   if (e.hit) setTimeout(() => hurtOf(b, e, B, a), (B.wind + B.strike) * 1000); return Math.max(0.9, T + 0.3); }
 function hurtOf(b, e, B, a) { if (b.anim && b.anim.name === 'fall') return; const amt = (B ? B.stagger : 0.22) * (e.crit ? 1.5 : 1), dx = b.pos.x - a.pos.x, dz = b.pos.z - a.pos.z, L = Math.hypot(dx, dz) || 1;
   b.play('hurt', 0.38 + (B ? Math.min(0.4, B.kg * 0.07) : 0.12)); b.knock = { x: dx / L * amt, z: dz / L * amt, t: 0, dur: 0.2 + amt * 0.6 }; if (B && B.shake) shake = Math.max(shake, 0.1 + Math.min(0.18, B.kg * 0.025)); }
-function tacTake() { if (!tac) return; for (const e of tac.events.splice(0)) {
+// the fight's sounds: the swing's air by the weapon's weight, the hit (on a shield, iron and wood), the beasts by their entries, a body
+// falling, and in the fen the herons' scream when anything is dying (bestiary). The workings: a breath drawn and given up, no words.
+function sndTac(e) { if (!snd.on || !tac) return; const u = (id) => tac.unit(id), kind = tac.pack && tac.pack.kind;
+  if (e.t === 'attack') { const A = u(e.from), T = u(e.to), a = A && tacFig(A), b = T && tacFig(T); if (!a || !b) return; const B = e.blow, nm = String(e.name || '').toLowerCase(), ranged = !!(B && B.strike === 0.06), wind = B ? B.wind : 0.1, land = B ? B.wind + B.strike : 0.22, beastSide = A.side === 'enemy' && kind && !/ork|goblin/.test(kind);
+    setTimeout(() => { if (!snd.on) return; if (ranged) snd.play(/sling/.test(nm) ? sSling : sBow, a.pos.x, a.pos.z, 12); else if (beastSide) snd.play(sBeast, a.pos.x, a.pos.z, 12, kind, 'attack'); else { snd.play(sSwing, a.pos.x, a.pos.z, 10, B); if (A.side === 'enemy' && kind) snd.play(sBeast, a.pos.x, a.pos.z, 12, kind, 'attack'); } }, Math.max(0, (ranged && /sling/.test(nm) ? wind - 0.5 : wind - 0.05)) * 1000);
+    setTimeout(() => { if (!snd.on) return; snd.play(sImpact, b.pos.x, b.pos.z, 11, { kg: B ? B.kg : 1, shield: !!(T.shield && !T.shieldBroken), crit: !!e.crit, miss: !e.hit }); if (e.hit && T.side === 'enemy' && kind) snd.play(sBeast, b.pos.x, b.pos.z, 12, kind, 'hurt'); }, land * 1000); }
+  else if (e.t === 'down') { const T = u(e.id), b = T && tacFig(T); if (!b) return; setTimeout(() => { if (snd.on) snd.play(sBody, b.pos.x, b.pos.z, 10); }, 450);
+    if (COUNTRY === 'fen' && herons.some((h) => h.visible)) { const h = herons.find((q) => q.visible); setTimeout(() => { if (snd.on) snd.play(sBeast, h.position ? h.position.x : b.pos.x + 30, h.position ? h.position.z : b.pos.z, 40, 'heron'); }, 900); } }
+  else if (e.t === 'work') { const U = u(e.id || e.from), f = U && tacFig(U); if (f) snd.play(sWorking, f.pos.x, f.pos.z, 10); }
+  else if (e.t === 'flee' && kind === 'crawler' && (e.oiled || /cries out/.test(e.text || ''))) { const T = u(e.id), b = T && tacFig(T); if (b) snd.play(sBeast, b.pos.x, b.pos.z, 25, 'crawler', 'cry'); } }
+function tacTake() { if (!tac) return; for (const e of tac.events.splice(0)) { sndTac(e);
     if (e.t === 'roll' || e.t === 'attack' || e.t === 'say' || e.t === 'down' || e.t === 'flee' || e.t === 'shared') { const li = document.createElement('li'); li.textContent = e.text; if (e.t === 'attack' && e.hit) li.style.color = '#f0d9a8'; tacUI.log.append(li); while (tacUI.log.children.length > 14) tacUI.log.firstChild.remove(); tacUI.wrap.scrollTop = 1e6; }
     if (e.t === 'attack' && tac.beat && tac.beat.onHit) tac.beat.onHit(e);
     if (e.t === 'attack' && e.hit && e.to === 'merrick' && story.run && story.run.id === 'W15') w15Hit();
@@ -4548,7 +4592,7 @@ function step(dt) {
   if (route && !lead.to && mode === 'walk') { while (route.pts[route.i] && route.i < route.pts.length - 1 && clearance(route.pts[route.i][0], route.pts[route.i][1]) < 0.3) route.i++;      // a route point under a wall is passed over
     const p = route.pts[route.i++]; if (p) lead.to = new THREE.Vector3(p[0], 0, p[1]); else { state.routeDone = route.id; route = null; } }
   const w = nearWay(lead.pos.x, lead.pos.z), on = w.d <= (w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2) + 0.4;
-  const foot = weatherLook(dt), deep = siteFloor(lead.pos.x, lead.pos.z) === null && !(bank && bank.cur === 1) && !(under && under.cur === 1) && height(lead.pos.x, lead.pos.z) < waterY(lead.pos.x, lead.pos.z) - 0.05; state.wading = deep;
+  const foot = weatherLook(dt); soundStep(dt); const deep = siteFloor(lead.pos.x, lead.pos.z) === null && !(bank && bank.cur === 1) && !(under && under.cur === 1) && height(lead.pos.x, lead.pos.z) < waterY(lead.pos.x, lead.pos.z) - 0.05; state.wading = deep;
   const sp = 2.3 * (deep ? WADE_PACE : on ? 1 : OFF_ROAD) * (keys.shift || state.run ? (deep ? 1 : RUN) : 1) * foot; state.onWay = on ? w.kind : null;
   const before = lead.dist; lead.update(dt, sp); state.walked += lead.dist - before;
   if (lead.to && !(site && site.cur > 0) && !(bank && bank.cur === 1) && !(under && under.cur === 1) && height(lead.pos.x + Math.sign(lead.to.x - lead.pos.x) * 0.4, lead.pos.z + Math.sign(lead.to.z - lead.pos.z) * 0.4) <= waterY(lead.pos.x, lead.pos.z) - WADE && !route) { lead.to = null; if (tNow - (state.deepSaid || -99) > 12) { state.deepSaid = tNow; say('Too deep. The mere takes a walker here: go round, or find where it shallows.'); } }
@@ -4614,7 +4658,7 @@ window.__region = { get tac() { return tac; }, ground(x, z) { return height(x, z
   const still = location.search.includes('still'); for (let i = 0; i < 3; i++) step(0.016);
   if (!still) requestAnimationFrame(loop);
   [rules, slice, levels, guests] = await Promise.all([loadRules(), loadSlice(), loadLevels(), (async () => { for (const b of ['../data/', 'data/']) { try { const r = await fetch(b + 'rules/guests.json'); if (r.ok) return await r.json(); } catch (e) { /* next */ } } return null; })()]); setHunters(z); window.__region.levels = levels;
-  if (levels) { const aw = levels.award.bind(levels); levels.award = (t, ids) => { const r = aw(t, ids); if (r && r.ups && r.ups.length) state.treeDue = true; return r; }; }      // K: a new level asks for its choice
+  if (levels) { const aw = levels.award.bind(levels); levels.award = (t, ids) => { const r = aw(t, ids); if (r && r.ups && r.ups.length) { state.treeDue = true; if (snd.on) snd.play(sLevel); } return r; }; }      // K: a new level asks for its choice
   const wd = await loadWeather();
   if (wd) { const q = new URLSearchParams(location.search); wx = new Weather(wd, makeRng(1203), q.get('wx')); wx.on.change = (w) => say(w.banner); wx.on.cue = (w) => say(w.cue); window.__region.weather = wx; say(wd.weathers[wx.id].banner); }
   zoneBook = z.book;

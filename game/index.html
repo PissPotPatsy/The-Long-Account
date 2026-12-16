@@ -25,6 +25,7 @@ h1{font-weight:normal;font-size:clamp(46px,7vw,76px);line-height:.95;margin:0;le
 .row[disabled]{cursor:default;opacity:.55}
 .panel{margin-top:22px;background:linear-gradient(var(--paper),var(--paper2));color:var(--ink);border-left:4px solid var(--rule);padding:16px 22px 18px;box-shadow:0 14px 50px #000d}
 .panel h2{font-weight:normal;font-size:24px;margin:0 0 10px}
+.vols{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:12px}.vols label{font-style:italic;font-size:15px;display:flex;align-items:center;gap:8px}.vols input{accent-color:var(--blood);width:120px}
 .panel ol{margin:0;padding:0;list-style:none}
 .panel li{border-top:1px solid #8a827155}
 .panel li button,.panel li a{display:flex;gap:14px;align-items:baseline;width:100%;text-align:left;font:inherit;background:none;border:0;padding:8px 0;color:var(--ink);cursor:pointer;text-decoration:none}
@@ -79,7 +80,13 @@ h1{font-weight:normal;font-size:clamp(46px,7vw,76px);line-height:.95;margin:0;le
       <dt>Formation</dt><dd>Z X C V choose how the three walk and stand.</dd>
       <dt>Sheets</dt><dd>P the sheets, I the gear, K the tree of skills.</dd>
       <dt>A fight</dt><dd>Turns go by initiative. On yours, move, then choose an act; the dice are shown. High ground gives advantage.</dd>
+      <dt>Sound</dt><dd>M turns it off and on. It wakes at your first key or click.</dd>
     </dl>
+    <div class="vols" aria-label="Sound">
+      <label>All <input type="range" min="0" max="1" step="0.05" id="v-master"></label>
+      <label>Sounds <input type="range" min="0" max="1" step="0.05" id="v-sfx"></label>
+      <label>Music <input type="range" min="0" max="1" step="0.05" id="v-music"></label>
+    </div>
     <p style="margin-top:10px">The game saves as you go, in this browser.</p>
   </section>
 
@@ -111,6 +118,14 @@ $('forget').onclick = (e) => { e.preventDefault(); if (!confirm('Forget everythi
 refresh();
 const book = async (z) => { for (const b of ['../data/', 'data/']) { try { const r = await fetch(`${b}books/${z}.json`); if (r.ok) return await r.json(); } catch (e) { /* the next */ } } return null; };      // one folder up in the repository, beside the page when published
 Promise.all(['z3', 'z2'].map(book)).then((books) => { for (const b of books) if (b) for (const r of b.road || []) if (r.part === 'winter' && !titles[r.id]) titles[r.id] = r.title; refresh(); });
+</script>
+<script type="module">
+// sound (sitting 120): the volumes, kept in this browser, and the title's quiet: only the ash falling, very low, from the first key or click
+import { Sound, NOSOUND } from './js/sound.js';
+const snd = new Sound();
+for (const k of ['master', 'sfx', 'music']) { const el = document.getElementById('v-' + k); el.value = snd.v[k]; el.oninput = () => snd.set(k, +el.value); }
+if (!NOSOUND) { const wake = () => { if (snd.ctx) return; snd.start(); let last = performance.now(); const tick = () => { const now = performance.now(), dt = (now - last) / 1000; last = now; snd.bed.update(dt, (id) => (id === 'ashfall' ? 0.45 : 0)); setTimeout(tick, 250); }; tick(); }; addEventListener('pointerdown', wake, { once: true }); addEventListener('keydown', wake, { once: true }); }
+addEventListener('keydown', (e) => { if (e.key.toLowerCase() === 'm' && snd.ctx) snd.toggleMute(); });
 </script>
 </body>
 </html>

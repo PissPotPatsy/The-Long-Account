@@ -43,5 +43,7 @@ export function makeFireLight(root, { pool = 4, reach = 70 } = {}) {
     near.sort((a, b) => a.d - b.d);
     lights.forEach((l, i) => { const f = near[i]; if (!f) { l.intensity = 0; return; } const fade = Math.min(1, (reach - f.d) / 15);
       l.position.set(f.x + Math.sin(t * 5 + f.seed) * 0.04, f.y, f.z + Math.cos(t * 4 + f.seed) * 0.04); l.color.copy(f.color); l.distance = f.dist; l.intensity = f.power * (f.fl / 0.82) * (0.9 + 0.35 * dark) * fade;      /* never weaker than a fire's own light was */ }); }
-  return { add, update, get count() { return src.length; } };
+  // the nearest open fire (not a doorway) to a point, for the sound (sitting 120)
+  function nearest(x, z) { let best = null, bd = 1e9; for (const s of src) { if (s.kind === 'door') continue; const d = Math.hypot(s.x - x, s.z - z); if (d < bd) { bd = d; best = s; } } return best ? { x: best.x, z: best.z, d: bd, power: best.power } : null; }
+  return { add, update, nearest, get count() { return src.length; } };
 }
