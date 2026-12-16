@@ -464,6 +464,23 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
 - `?oldwater` shows the old. **Cost:** within the spread; loading about the same.
 - **New:** every colour, depth, width and rate.
 
+## Sitting 123: the look pass, V6, plants
+
+- **A catalogue from the lore** (`data/plants/`, new): the 29 plants the lore names, each with the line it stands on; from them 325
+  kinds (Z3 125, Z2 116, Z1 84) in their turns (ash-laden, dying, young, old, dead, frost-bitten, trampled), and 12 stands of kinds that
+  grow together. See `data/plants/README.md`.
+- **Drawn by rule** (`game/js/plants.js`, new): fifteen forms built in code (blades, reed, tussock, fern, heather, cushion, crust,
+  caps, rosette, flower, sapling, snag, stump, log, shrub). Each spot takes a kind that fits its wetness and slope; growth comes in
+  patches and clumps; nothing on the ways and their verges, the places, walls, yards or site floors. They sway with the weather's wind.
+- **No bare stretch:** wherever a point lies more than about 30 s' walk (69 m) from a place or another stand, a stand is set. The
+  share of each country within that reach went from 0.23 to 0.98 (Z3), 0.21 to 0.995 (Z2) and 0.25 to 0.86 (Z1; the rest is yards,
+  sites and water).
+- **The carpet near the eye:** within 42 m, small growth is scattered afresh on a 1.1 m grid as the party walks, and nothing close
+  is drawn too small to read.
+- **Cost:** 0.4 to 0.7 million plants per country in 160 m chunks, only those within 250 m shown; built in 1 to 2 s; loading 1 to 2 s
+  longer; ten steps within the spread. `?oldplants` shows the old.
+- **New:** every kind past the lore's names, every form, colour, height, wetness, thickness and stand.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
@@ -478,4 +495,4 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
 ## New, waiting on the owner
 
 Every proportion, colour, shape and move of the three; their hair and faces (the lore gives Rafe lean, Merrick big and Edda's age,
-not their faces); every plant and stone of the ground cover and how thick it grows; the far ridges.
+not their faces); every plant and stone of the ground cover and how thick it grows (the 325 kinds and 12 stands of sitting 123); the far ridges.

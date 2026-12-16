@@ -1,0 +1,8937 @@
+{
+ "made": "tools/gen_plants.js",
+ "status": "New, by rule, for the owner to rule on. Each kind stands on a plant the lore names (stands_on, in lore.json); its looks, sizes, colours, places and thickness are new.",
+ "count": 325,
+ "kinds": [
+  {
+   "id": "fen-reed",
+   "name": "reed",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "reed",
+   "height": [
+    1.2,
+    2.4
+   ],
+   "colours": [
+    "#8a7a52",
+    "#a8966a",
+    "#6e6446",
+    "#3a3424"
+   ],
+   "wet": [
+    0.75,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.6,
+   "thick": 0.75,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-reed-ash-laden",
+   "name": "ash-laden reed",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "reed",
+   "height": [
+    1.2,
+    2.4
+   ],
+   "colours": [
+    "#8a7e5e",
+    "#a19370",
+    "#756d55",
+    "#4e493c"
+   ],
+   "wet": [
+    0.75,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.87,
+   "thick": 0.26,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-reed-dying",
+   "name": "dying reed",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "reed",
+   "height": [
+    1.02,
+    2.04
+   ],
+   "colours": [
+    "#847656",
+    "#968664",
+    "#74694f",
+    "#564d3b"
+   ],
+   "wet": [
+    0.75,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.72,
+   "thick": 0.34,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-reed-young",
+   "name": "young reed",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "reed",
+   "height": [
+    0.72,
+    1.44
+   ],
+   "colours": [
+    "#8a7a52",
+    "#a8966a",
+    "#6e6446",
+    "#3a3424"
+   ],
+   "wet": [
+    0.75,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.6,
+   "thick": 0.36,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-reed-old",
+   "name": "old reed",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "reed",
+   "height": [
+    1.5,
+    3
+   ],
+   "colours": [
+    "#887855",
+    "#9f8f67",
+    "#72674a",
+    "#47402f"
+   ],
+   "wet": [
+    0.75,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.66,
+   "thick": 0.32,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-reed-dead",
+   "name": "dead reed",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "reed",
+   "height": [
+    1.14,
+    2.28
+   ],
+   "colours": [
+    "#7d6e53",
+    "#827258",
+    "#786a51",
+    "#6f624b"
+   ],
+   "wet": [
+    0.75,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.75,
+   "thick": 0.3,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-reed-frost-bitten",
+   "name": "frost-bitten reed",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "reed",
+   "height": [
+    1.08,
+    2.16
+   ],
+   "colours": [
+    "#857655",
+    "#998864",
+    "#73684d",
+    "#524937"
+   ],
+   "wet": [
+    0.75,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.69,
+   "thick": 0.34,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-reed-trampled",
+   "name": "trampled reed",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "reed",
+   "height": [
+    0.66,
+    1.32
+   ],
+   "colours": [
+    "#877857",
+    "#9c8c68",
+    "#73684e",
+    "#4e4636"
+   ],
+   "wet": [
+    0.75,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.72,
+   "thick": 0.34,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bulrush",
+   "name": "bulrush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "bulrush (reedroot)",
+   "height": [
+    1.4,
+    2.2
+   ],
+   "colours": [
+    "#5d5a3a",
+    "#7a6e48",
+    "#3b2f22"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.15,
+   "near_water": true,
+   "ash": 0.5,
+   "thick": 0.41,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bulrush-ash-laden",
+   "name": "ash-laden bulrush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "bulrush (reedroot)",
+   "height": [
+    1.4,
+    2.2
+   ],
+   "colours": [
+    "#68664c",
+    "#7e7557",
+    "#4f463a"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.15,
+   "near_water": true,
+   "ash": 0.72,
+   "thick": 0.19,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bulrush-dying",
+   "name": "dying bulrush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "bulrush (reedroot)",
+   "height": [
+    1.19,
+    1.87
+   ],
+   "colours": [
+    "#6a6348",
+    "#7b6f50",
+    "#574a3a"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.15,
+   "near_water": true,
+   "ash": 0.6,
+   "thick": 0.17,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bulrush-young",
+   "name": "young bulrush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "bulrush (reedroot)",
+   "height": [
+    0.84,
+    1.32
+   ],
+   "colours": [
+    "#5d5a3a",
+    "#7a6e48",
+    "#3b2f22"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.15,
+   "near_water": true,
+   "ash": 0.5,
+   "thick": 0.16,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bulrush-old",
+   "name": "old bulrush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "bulrush (reedroot)",
+   "height": [
+    1.75,
+    2.75
+   ],
+   "colours": [
+    "#635f41",
+    "#7b6f4c",
+    "#483c2d"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.15,
+   "near_water": true,
+   "ash": 0.55,
+   "thick": 0.19,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bulrush-dead",
+   "name": "dead bulrush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "bulrush (reedroot)",
+   "height": [
+    1.33,
+    2.09
+   ],
+   "colours": [
+    "#75684f",
+    "#7a6c52",
+    "#70614b"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.15,
+   "near_water": true,
+   "ash": 0.63,
+   "thick": 0.16,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-bulrush-frost-bitten",
+   "name": "frost-bitten bulrush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "bulrush (reedroot)",
+   "height": [
+    1.26,
+    1.98
+   ],
+   "colours": [
+    "#696245",
+    "#7b6e4f",
+    "#534636"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.15,
+   "near_water": true,
+   "ash": 0.57,
+   "thick": 0.18,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bulrush-trampled",
+   "name": "trampled bulrush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "reed",
+   "stands_on": "bulrush (reedroot)",
+   "height": [
+    0.77,
+    1.21
+   ],
+   "colours": [
+    "#676145",
+    "#7c7050",
+    "#4f4334"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.15,
+   "near_water": true,
+   "ash": 0.6,
+   "thick": 0.2,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-rush",
+   "name": "rush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.5,
+    0.9
+   ],
+   "colours": [
+    "#4a5230",
+    "#5d6238",
+    "#2a2e1e"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.5,
+   "thick": 0.79,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-rush-ash-laden",
+   "name": "ash-laden rush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.5,
+    0.9
+   ],
+   "colours": [
+    "#5a6045",
+    "#686c4b",
+    "#424537"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.72,
+   "thick": 0.26,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-rush-dying",
+   "name": "dying rush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.42,
+    0.77
+   ],
+   "colours": [
+    "#5f5e42",
+    "#6a6746",
+    "#4d4a37"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.6,
+   "thick": 0.23,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-rush-young",
+   "name": "young rush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.3,
+    0.54
+   ],
+   "colours": [
+    "#4a5230",
+    "#5d6238",
+    "#2a2e1e"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.5,
+   "thick": 0.22,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-rush-old",
+   "name": "old rush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.63,
+    1.13
+   ],
+   "colours": [
+    "#555839",
+    "#63653f",
+    "#3a3b2b"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.55,
+   "thick": 0.24,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-rush-dead",
+   "name": "dead rush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.47,
+    0.85
+   ],
+   "colours": [
+    "#72674e",
+    "#756a4f",
+    "#6d614a"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.63,
+   "thick": 0.29,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-rush-frost-bitten",
+   "name": "frost-bitten rush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.45,
+    0.81
+   ],
+   "colours": [
+    "#5c5d3f",
+    "#696744",
+    "#484633"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.57,
+   "thick": 0.2,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-rush-trampled",
+   "name": "trampled rush",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.28,
+    0.5
+   ],
+   "colours": [
+    "#595c3e",
+    "#676744",
+    "#434231"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.6,
+   "thick": 0.23,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-rush",
+   "name": "rush",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.5,
+    0.9
+   ],
+   "colours": [
+    "#4a5230",
+    "#5d6238",
+    "#2a2e1e"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.5,
+   "thick": 0.76,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-rush-ash-laden",
+   "name": "ash-laden rush",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.5,
+    0.9
+   ],
+   "colours": [
+    "#585f43",
+    "#676b49",
+    "#404335"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.72,
+   "thick": 0.27,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-rush-dying",
+   "name": "dying rush",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.42,
+    0.77
+   ],
+   "colours": [
+    "#5f5e41",
+    "#6a6746",
+    "#4d4937"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.6,
+   "thick": 0.22,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-rush-young",
+   "name": "young rush",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.3,
+    0.54
+   ],
+   "colours": [
+    "#4a5230",
+    "#5d6238",
+    "#2a2e1e"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.5,
+   "thick": 0.28,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-rush-old",
+   "name": "old rush",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.63,
+    1.13
+   ],
+   "colours": [
+    "#545839",
+    "#63653f",
+    "#3a3b2a"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.55,
+   "thick": 0.22,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-rush-dead",
+   "name": "dead rush",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.47,
+    0.85
+   ],
+   "colours": [
+    "#72674d",
+    "#75694f",
+    "#6c604a"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.63,
+   "thick": 0.23,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-rush-frost-bitten",
+   "name": "frost-bitten rush",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.45,
+    0.81
+   ],
+   "colours": [
+    "#5c5c3e",
+    "#686744",
+    "#474533"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.57,
+   "thick": 0.28,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-rush-trampled",
+   "name": "trampled rush",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "rushes",
+   "height": [
+    0.28,
+    0.5
+   ],
+   "colours": [
+    "#585c3d",
+    "#676744",
+    "#424130"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.6,
+   "thick": 0.27,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-sedge",
+   "name": "sedge",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.3,
+    0.6
+   ],
+   "colours": [
+    "#5d6238",
+    "#767a48",
+    "#4a5230"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.78,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-sedge-ash-laden",
+   "name": "ash-laden sedge",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.3,
+    0.6
+   ],
+   "colours": [
+    "#686c4b",
+    "#7b7e57",
+    "#5a6045"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.87,
+   "thick": 0.32,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-sedge-dying",
+   "name": "dying sedge",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.26,
+    0.51
+   ],
+   "colours": [
+    "#6a6746",
+    "#797650",
+    "#5f5e42"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.28,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-sedge-young",
+   "name": "young sedge",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.18,
+    0.36
+   ],
+   "colours": [
+    "#5d6238",
+    "#767a48",
+    "#4a5230"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.29,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-sedge-old",
+   "name": "old sedge",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.38,
+    0.75
+   ],
+   "colours": [
+    "#63653f",
+    "#77784c",
+    "#555839"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.66,
+   "thick": 0.23,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-sedge-dead",
+   "name": "dead sedge",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.28,
+    0.57
+   ],
+   "colours": [
+    "#756a4f",
+    "#7a6e52",
+    "#72674e"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.75,
+   "thick": 0.29,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-sedge-frost-bitten",
+   "name": "frost-bitten sedge",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.27,
+    0.54
+   ],
+   "colours": [
+    "#696744",
+    "#79764f",
+    "#5c5d3f"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.69,
+   "thick": 0.31,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-sedge-trampled",
+   "name": "trampled sedge",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.17,
+    0.33
+   ],
+   "colours": [
+    "#676744",
+    "#787850",
+    "#595c3e"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.23,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-sedge",
+   "name": "sedge",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.3,
+    0.6
+   ],
+   "colours": [
+    "#5d6238",
+    "#767a48",
+    "#4a5230"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.9,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-sedge-ash-laden",
+   "name": "ash-laden sedge",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.3,
+    0.6
+   ],
+   "colours": [
+    "#676b49",
+    "#7b7e56",
+    "#585f43"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.87,
+   "thick": 0.26,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-sedge-dying",
+   "name": "dying sedge",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.26,
+    0.51
+   ],
+   "colours": [
+    "#6a6746",
+    "#79764f",
+    "#5f5e41"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.27,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-sedge-young",
+   "name": "young sedge",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.18,
+    0.36
+   ],
+   "colours": [
+    "#5d6238",
+    "#767a48",
+    "#4a5230"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.23,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-sedge-old",
+   "name": "old sedge",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.38,
+    0.75
+   ],
+   "colours": [
+    "#63653f",
+    "#77784c",
+    "#545839"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.66,
+   "thick": 0.26,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-sedge-dead",
+   "name": "dead sedge",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.28,
+    0.57
+   ],
+   "colours": [
+    "#75694f",
+    "#7a6e52",
+    "#72674d"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.75,
+   "thick": 0.24,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-sedge-frost-bitten",
+   "name": "frost-bitten sedge",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.27,
+    0.54
+   ],
+   "colours": [
+    "#686744",
+    "#79764f",
+    "#5c5c3e"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.69,
+   "thick": 0.31,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-sedge-trampled",
+   "name": "trampled sedge",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "sedge",
+   "height": [
+    0.17,
+    0.33
+   ],
+   "colours": [
+    "#676744",
+    "#78784f",
+    "#585c3d"
+   ],
+   "wet": [
+    0.45,
+    0.95
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.31,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-dead-grass",
+   "name": "dead grass",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.2,
+    0.55
+   ],
+   "colours": [
+    "#8a8462",
+    "#6e6a4a",
+    "#9a9070",
+    "#5c5a44"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1,
+   "thick": 1.04,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-dead-grass-ash-laden",
+   "name": "ash-laden dead grass",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.2,
+    0.55
+   ],
+   "colours": [
+    "#8a856a",
+    "#757258",
+    "#968f75",
+    "#676654"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.45,
+   "thick": 0.32,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-dead-grass-dying",
+   "name": "dying dead grass",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.17,
+    0.47
+   ],
+   "colours": [
+    "#847c5f",
+    "#746d51",
+    "#8e8267",
+    "#6a634d"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.37,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-dead-grass-old",
+   "name": "old dead grass",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.25,
+    0.69
+   ],
+   "colours": [
+    "#888061",
+    "#726c4e",
+    "#948a6c",
+    "#635f4a"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.1,
+   "thick": 0.36,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-dead-grass-frost-bitten",
+   "name": "frost-bitten dead grass",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.18,
+    0.5
+   ],
+   "colours": [
+    "#857c5f",
+    "#736c50",
+    "#908568",
+    "#68624c"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.15,
+   "thick": 0.4,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-dead-grass-trampled",
+   "name": "trampled dead grass",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.11,
+    0.3
+   ],
+   "colours": [
+    "#878062",
+    "#736d50",
+    "#92886c",
+    "#66614c"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.37,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-dead-grass",
+   "name": "dead grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.2,
+    0.55
+   ],
+   "colours": [
+    "#8a8462",
+    "#6e6a4a",
+    "#9a9070",
+    "#5c5a44"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.93,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-dead-grass-ash-laden",
+   "name": "ash-laden dead grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.2,
+    0.55
+   ],
+   "colours": [
+    "#8a856a",
+    "#747157",
+    "#968f75",
+    "#666552"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.45,
+   "thick": 0.31,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-dead-grass-dying",
+   "name": "dying dead grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.17,
+    0.47
+   ],
+   "colours": [
+    "#847c5e",
+    "#746c51",
+    "#8e8267",
+    "#6a634d"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.37,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-dead-grass-old",
+   "name": "old dead grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.25,
+    0.69
+   ],
+   "colours": [
+    "#888061",
+    "#716c4e",
+    "#948a6c",
+    "#625e49"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.1,
+   "thick": 0.29,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-dead-grass-frost-bitten",
+   "name": "frost-bitten dead grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.18,
+    0.5
+   ],
+   "colours": [
+    "#857c5f",
+    "#736b4f",
+    "#908568",
+    "#67624c"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.15,
+   "thick": 0.3,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-dead-grass-trampled",
+   "name": "trampled dead grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.11,
+    0.3
+   ],
+   "colours": [
+    "#878061",
+    "#736c50",
+    "#92886c",
+    "#66614c"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.28,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-dead-grass",
+   "name": "dead grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.2,
+    0.55
+   ],
+   "colours": [
+    "#8a8462",
+    "#6e6a4a",
+    "#9a9070",
+    "#5c5a44"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.86,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-dead-grass-ash-laden",
+   "name": "ash-laden dead grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.2,
+    0.55
+   ],
+   "colours": [
+    "#8a866e",
+    "#78765f",
+    "#948e77",
+    "#6d6b5b"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.45,
+   "thick": 0.3,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-dead-grass-dying",
+   "name": "dying dead grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.17,
+    0.47
+   ],
+   "colours": [
+    "#847c60",
+    "#756d53",
+    "#8d8267",
+    "#6b654f"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.41,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-dead-grass-old",
+   "name": "old dead grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.25,
+    0.69
+   ],
+   "colours": [
+    "#888062",
+    "#726d4f",
+    "#948a6d",
+    "#64604a"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.1,
+   "thick": 0.34,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-dead-grass-frost-bitten",
+   "name": "frost-bitten dead grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.18,
+    0.5
+   ],
+   "colours": [
+    "#857d60",
+    "#746d51",
+    "#8f8468",
+    "#69634e"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.15,
+   "thick": 0.38,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-dead-grass-trampled",
+   "name": "trampled dead grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "tuft",
+   "stands_on": "grass, dead grass",
+   "height": [
+    0.11,
+    0.3
+   ],
+   "colours": [
+    "#878063",
+    "#746e53",
+    "#91886c",
+    "#68644f"
+   ],
+   "wet": [
+    0,
+    0.7
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.34,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-turf-grass",
+   "name": "turf grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.08,
+    0.22
+   ],
+   "colours": [
+    "#6a6e4c",
+    "#7a7c5a",
+    "#5c604a"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.7,
+   "thick": 1.14,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-turf-grass-ash-laden",
+   "name": "ash-laden turf grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.08,
+    0.22
+   ],
+   "colours": [
+    "#717459",
+    "#7e7f63",
+    "#666957"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 1.01,
+   "thick": 0.29,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-turf-grass-dying",
+   "name": "dying turf grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.07,
+    0.19
+   ],
+   "colours": [
+    "#726f52",
+    "#7b765a",
+    "#6a6651"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.84,
+   "thick": 0.34,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-turf-grass-young",
+   "name": "young turf grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.05,
+    0.13
+   ],
+   "colours": [
+    "#6a6e4c",
+    "#7a7c5a",
+    "#5c604a"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.7,
+   "thick": 0.31,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-turf-grass-old",
+   "name": "old turf grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.1,
+    0.28
+   ],
+   "colours": [
+    "#6e6e4f",
+    "#7b7a5b",
+    "#62634e"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.77,
+   "thick": 0.31,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-turf-grass-dead",
+   "name": "dead turf grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.08,
+    0.21
+   ],
+   "colours": [
+    "#786c52",
+    "#7a6e55",
+    "#756952"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.88,
+   "thick": 0.33,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-turf-grass-frost-bitten",
+   "name": "frost-bitten turf grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.07,
+    0.2
+   ],
+   "colours": [
+    "#706e51",
+    "#7b775a",
+    "#67654f"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.8,
+   "thick": 0.33,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-turf-grass-trampled",
+   "name": "trampled turf grass",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.04,
+    0.12
+   ],
+   "colours": [
+    "#707052",
+    "#7c795c",
+    "#666550"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.84,
+   "thick": 0.4,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-turf-grass",
+   "name": "turf grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.08,
+    0.22
+   ],
+   "colours": [
+    "#6a6e4c",
+    "#7a7c5a",
+    "#5c604a"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.7,
+   "thick": 0.97,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-turf-grass-ash-laden",
+   "name": "ash-laden turf grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.08,
+    0.22
+   ],
+   "colours": [
+    "#767860",
+    "#808169",
+    "#6d6f5f"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 1.01,
+   "thick": 0.3,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-turf-grass-dying",
+   "name": "dying turf grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.07,
+    0.19
+   ],
+   "colours": [
+    "#736f54",
+    "#7c775c",
+    "#6b6853"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.84,
+   "thick": 0.42,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-turf-grass-young",
+   "name": "young turf grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.05,
+    0.13
+   ],
+   "colours": [
+    "#6a6e4c",
+    "#7a7c5a",
+    "#5c604a"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.7,
+   "thick": 0.29,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-turf-grass-old",
+   "name": "old turf grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.1,
+    0.28
+   ],
+   "colours": [
+    "#6f6f50",
+    "#7b7a5b",
+    "#64644f"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.77,
+   "thick": 0.33,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-turf-grass-dead",
+   "name": "dead turf grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.08,
+    0.21
+   ],
+   "colours": [
+    "#786c53",
+    "#7b6e55",
+    "#766a53"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.88,
+   "thick": 0.32,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-turf-grass-frost-bitten",
+   "name": "frost-bitten turf grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.07,
+    0.2
+   ],
+   "colours": [
+    "#726f53",
+    "#7b785b",
+    "#696751"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.8,
+   "thick": 0.42,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-turf-grass-trampled",
+   "name": "trampled turf grass",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "blades",
+   "stands_on": "turf",
+   "height": [
+    0.04,
+    0.12
+   ],
+   "colours": [
+    "#717054",
+    "#7c7a5e",
+    "#686853"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 0.84,
+   "thick": 0.3,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-heather",
+   "name": "heather",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.25,
+    0.55
+   ],
+   "colours": [
+    "#4a3a3e",
+    "#5a4448",
+    "#3a2e30",
+    "#6a5a50"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.8,
+   "thick": 0.7,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-heather-ash-laden",
+   "name": "ash-laden heather",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.25,
+    0.55
+   ],
+   "colours": [
+    "#584c4e",
+    "#655456",
+    "#4c4343",
+    "#71655c"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1.16,
+   "thick": 0.3,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-heather-dying",
+   "name": "dying heather",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.21,
+    0.47
+   ],
+   "colours": [
+    "#5f504a",
+    "#68564f",
+    "#564941",
+    "#726354"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.96,
+   "thick": 0.26,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-heather-young",
+   "name": "young heather",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.15,
+    0.33
+   ],
+   "colours": [
+    "#4a3a3e",
+    "#5a4448",
+    "#3a2e30",
+    "#6a5a50"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.8,
+   "thick": 0.23,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-heather-old",
+   "name": "old heather",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.31,
+    0.69
+   ],
+   "colours": [
+    "#544544",
+    "#614d4c",
+    "#473b39",
+    "#6e5e53"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.88,
+   "thick": 0.26,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-heather-dead",
+   "name": "dead heather",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.24,
+    0.52
+   ],
+   "colours": [
+    "#726250",
+    "#756452",
+    "#6f604d",
+    "#786853"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.26,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-heather-frost-bitten",
+   "name": "frost-bitten heather",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.23,
+    0.5
+   ],
+   "colours": [
+    "#5c4d48",
+    "#66534f",
+    "#51453e",
+    "#706253"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.92,
+   "thick": 0.26,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-heather-trampled",
+   "name": "trampled heather",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.14,
+    0.3
+   ],
+   "colours": [
+    "#584a48",
+    "#64514f",
+    "#4d413d",
+    "#706154"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.96,
+   "thick": 0.26,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-heather",
+   "name": "heather",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.25,
+    0.55
+   ],
+   "colours": [
+    "#4a3a3e",
+    "#5a4448",
+    "#3a2e30",
+    "#6a5a50"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.8,
+   "thick": 0.81,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-heather-ash-laden",
+   "name": "ash-laden heather",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.25,
+    0.55
+   ],
+   "colours": [
+    "#615757",
+    "#6b5d5e",
+    "#574f4e",
+    "#766b63"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1.16,
+   "thick": 0.23,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-heather-dying",
+   "name": "dying heather",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.21,
+    0.47
+   ],
+   "colours": [
+    "#61534c",
+    "#6a5852",
+    "#594d44",
+    "#736556"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.96,
+   "thick": 0.32,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-heather-young",
+   "name": "young heather",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.15,
+    0.33
+   ],
+   "colours": [
+    "#4a3a3e",
+    "#5a4448",
+    "#3a2e30",
+    "#6a5a50"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.8,
+   "thick": 0.31,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-heather-old",
+   "name": "old heather",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.31,
+    0.69
+   ],
+   "colours": [
+    "#554646",
+    "#624f4e",
+    "#493d3b",
+    "#6f6054"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.88,
+   "thick": 0.26,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-heather-dead",
+   "name": "dead heather",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.24,
+    0.52
+   ],
+   "colours": [
+    "#736451",
+    "#766552",
+    "#70624f",
+    "#786954"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.27,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-heather-frost-bitten",
+   "name": "frost-bitten heather",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.23,
+    0.5
+   ],
+   "colours": [
+    "#5e4f4a",
+    "#685550",
+    "#544841",
+    "#726355"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.92,
+   "thick": 0.22,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-heather-trampled",
+   "name": "trampled heather",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "heather",
+   "stands_on": "heather",
+   "height": [
+    0.14,
+    0.3
+   ],
+   "colours": [
+    "#5c4e4b",
+    "#675452",
+    "#514641",
+    "#716457"
+   ],
+   "wet": [
+    0,
+    0.45
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.96,
+   "thick": 0.27,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-bracken",
+   "name": "bracken",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.6,
+    1.1
+   ],
+   "colours": [
+    "#7a5a32",
+    "#8a6a3a",
+    "#5a4428"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.7,
+   "thick": 0.69,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bracken-ash-laden",
+   "name": "ash-laden bracken",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.6,
+    1.1
+   ],
+   "colours": [
+    "#7e6646",
+    "#8a724c",
+    "#66553f"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.01,
+   "thick": 0.23,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bracken-dying",
+   "name": "dying bracken",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.51,
+    0.94
+   ],
+   "colours": [
+    "#7b6343",
+    "#846d48",
+    "#68573d"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.84,
+   "thick": 0.2,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bracken-young",
+   "name": "young bracken",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.36,
+    0.66
+   ],
+   "colours": [
+    "#7a5a32",
+    "#8a6a3a",
+    "#5a4428"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.7,
+   "thick": 0.24,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bracken-old",
+   "name": "old bracken",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.75,
+    1.38
+   ],
+   "colours": [
+    "#7b5f3b",
+    "#886c41",
+    "#614d33"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.77,
+   "thick": 0.25,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bracken-dead",
+   "name": "dead bracken",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.57,
+    1.04
+   ],
+   "colours": [
+    "#7a684e",
+    "#7d6b4f",
+    "#75644c"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.88,
+   "thick": 0.22,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-bracken-frost-bitten",
+   "name": "frost-bitten bracken",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.54,
+    0.99
+   ],
+   "colours": [
+    "#7b6241",
+    "#856c45",
+    "#66543a"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.8,
+   "thick": 0.24,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bracken-trampled",
+   "name": "trampled bracken",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.33,
+    0.61
+   ],
+   "colours": [
+    "#7c6140",
+    "#876d45",
+    "#645238"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.84,
+   "thick": 0.25,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-bracken",
+   "name": "bracken",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.6,
+    1.1
+   ],
+   "colours": [
+    "#7a5a32",
+    "#8a6a3a",
+    "#5a4428"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.7,
+   "thick": 0.57,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-bracken-ash-laden",
+   "name": "ash-laden bracken",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.6,
+    1.1
+   ],
+   "colours": [
+    "#7e6544",
+    "#8a714b",
+    "#65543d"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.01,
+   "thick": 0.22,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-bracken-dying",
+   "name": "dying bracken",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.51,
+    0.94
+   ],
+   "colours": [
+    "#7b6342",
+    "#846c47",
+    "#68563d"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.84,
+   "thick": 0.19,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-bracken-young",
+   "name": "young bracken",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.36,
+    0.66
+   ],
+   "colours": [
+    "#7a5a32",
+    "#8a6a3a",
+    "#5a4428"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.7,
+   "thick": 0.24,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-bracken-old",
+   "name": "old bracken",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.75,
+    1.38
+   ],
+   "colours": [
+    "#7b5e3a",
+    "#886c41",
+    "#614d33"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.77,
+   "thick": 0.24,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-bracken-dead",
+   "name": "dead bracken",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.57,
+    1.04
+   ],
+   "colours": [
+    "#7a684e",
+    "#7d6b4f",
+    "#75644c"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.88,
+   "thick": 0.23,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-bracken-frost-bitten",
+   "name": "frost-bitten bracken",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.54,
+    0.99
+   ],
+   "colours": [
+    "#7b6240",
+    "#856b45",
+    "#66533a"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.8,
+   "thick": 0.25,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-bracken-trampled",
+   "name": "trampled bracken",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": null,
+   "height": [
+    0.33,
+    0.61
+   ],
+   "colours": [
+    "#7c613f",
+    "#876c44",
+    "#645138"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.84,
+   "thick": 0.25,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-fern",
+   "name": "fern",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": "fern",
+   "height": [
+    0.3,
+    0.6
+   ],
+   "colours": [
+    "#3e5a2e",
+    "#4a6a34",
+    "#2e4422"
+   ],
+   "wet": [
+    0.3,
+    0.8
+   ],
+   "slope_max": 0.9,
+   "near_water": true,
+   "ash": 0.3,
+   "thick": 0.27,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-fern-ash-laden",
+   "name": "ash-laden fern",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": "fern",
+   "height": [
+    0.3,
+    0.6
+   ],
+   "colours": [
+    "#4f6541",
+    "#587146",
+    "#435438"
+   ],
+   "wet": [
+    0.3,
+    0.8
+   ],
+   "slope_max": 0.9,
+   "near_water": true,
+   "ash": 0.43,
+   "thick": 0.12,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-fern-dying",
+   "name": "dying fern",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": "fern",
+   "height": [
+    0.26,
+    0.51
+   ],
+   "colours": [
+    "#586340",
+    "#5f6c44",
+    "#4e5639"
+   ],
+   "wet": [
+    0.3,
+    0.8
+   ],
+   "slope_max": 0.9,
+   "near_water": true,
+   "ash": 0.36,
+   "thick": 0.1,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-fern-young",
+   "name": "young fern",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": "fern",
+   "height": [
+    0.18,
+    0.36
+   ],
+   "colours": [
+    "#3e5a2e",
+    "#4a6a34",
+    "#2e4422"
+   ],
+   "wet": [
+    0.3,
+    0.8
+   ],
+   "slope_max": 0.9,
+   "near_water": true,
+   "ash": 0.3,
+   "thick": 0.09,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-fern-old",
+   "name": "old fern",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": "fern",
+   "height": [
+    0.38,
+    0.75
+   ],
+   "colours": [
+    "#4a5e37",
+    "#546c3c",
+    "#3e4d2d"
+   ],
+   "wet": [
+    0.3,
+    0.8
+   ],
+   "slope_max": 0.9,
+   "near_water": true,
+   "ash": 0.33,
+   "thick": 0.11,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-fern-dead",
+   "name": "dead fern",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": "fern",
+   "height": [
+    0.28,
+    0.57
+   ],
+   "colours": [
+    "#70684d",
+    "#726b4e",
+    "#6d644b"
+   ],
+   "wet": [
+    0.3,
+    0.8
+   ],
+   "slope_max": 0.9,
+   "near_water": true,
+   "ash": 0.38,
+   "thick": 0.1,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-fern-frost-bitten",
+   "name": "frost-bitten fern",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": "fern",
+   "height": [
+    0.27,
+    0.54
+   ],
+   "colours": [
+    "#54623d",
+    "#5c6b41",
+    "#4a5335"
+   ],
+   "wet": [
+    0.3,
+    0.8
+   ],
+   "slope_max": 0.9,
+   "near_water": true,
+   "ash": 0.34,
+   "thick": 0.1,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-fern-trampled",
+   "name": "trampled fern",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "fern",
+   "stands_on": "fern",
+   "height": [
+    0.17,
+    0.33
+   ],
+   "colours": [
+    "#50613c",
+    "#586c40",
+    "#445134"
+   ],
+   "wet": [
+    0.3,
+    0.8
+   ],
+   "slope_max": 0.9,
+   "near_water": true,
+   "ash": 0.36,
+   "thick": 0.11,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-nettle",
+   "name": "nettle",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.3,
+    0.7
+   ],
+   "colours": [
+    "#3e4a2a",
+    "#4a5630"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.23,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-nettle-ash-laden",
+   "name": "ash-laden nettle",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.3,
+    0.7
+   ],
+   "colours": [
+    "#515a40",
+    "#5a6345"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.87,
+   "thick": 0.06,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-nettle-dying",
+   "name": "dying nettle",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.26,
+    0.59
+   ],
+   "colours": [
+    "#585a3f",
+    "#5f6142"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.07,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-nettle-young",
+   "name": "young nettle",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.18,
+    0.42
+   ],
+   "colours": [
+    "#3e4a2a",
+    "#4a5630"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.07,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-nettle-old",
+   "name": "old nettle",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.38,
+    0.88
+   ],
+   "colours": [
+    "#4a5234",
+    "#555c39"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.66,
+   "thick": 0.06,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-nettle-dead",
+   "name": "dead nettle",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.28,
+    0.66
+   ],
+   "colours": [
+    "#70654c",
+    "#72674e"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.75,
+   "thick": 0.06,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-nettle-frost-bitten",
+   "name": "frost-bitten nettle",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.27,
+    0.63
+   ],
+   "colours": [
+    "#54573b",
+    "#5c5f3f"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.69,
+   "thick": 0.06,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-nettle-trampled",
+   "name": "trampled nettle",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.17,
+    0.39
+   ],
+   "colours": [
+    "#50563a",
+    "#595f3e"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.06,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-nettle",
+   "name": "nettle",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.3,
+    0.7
+   ],
+   "colours": [
+    "#3e4a2a",
+    "#4a5630"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.23,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-nettle-ash-laden",
+   "name": "ash-laden nettle",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.3,
+    0.7
+   ],
+   "colours": [
+    "#4f583e",
+    "#586243"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.87,
+   "thick": 0.08,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-nettle-dying",
+   "name": "dying nettle",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.26,
+    0.59
+   ],
+   "colours": [
+    "#58593e",
+    "#5f6041"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.06,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-nettle-young",
+   "name": "young nettle",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.18,
+    0.42
+   ],
+   "colours": [
+    "#3e4a2a",
+    "#4a5630"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.06,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-nettle-old",
+   "name": "old nettle",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.38,
+    0.88
+   ],
+   "colours": [
+    "#4a5134",
+    "#545c39"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.66,
+   "thick": 0.08,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-nettle-dead",
+   "name": "dead nettle",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.28,
+    0.66
+   ],
+   "colours": [
+    "#70654c",
+    "#72674d"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.75,
+   "thick": 0.07,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-nettle-frost-bitten",
+   "name": "frost-bitten nettle",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.27,
+    0.63
+   ],
+   "colours": [
+    "#54573b",
+    "#5c5f3e"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.69,
+   "thick": 0.06,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-nettle-trampled",
+   "name": "trampled nettle",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "nettles",
+   "height": [
+    0.17,
+    0.39
+   ],
+   "colours": [
+    "#505539",
+    "#585e3d"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.08,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-cress",
+   "name": "cress",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.06,
+    0.15
+   ],
+   "colours": [
+    "#4a6a34",
+    "#5a7a3a"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.3,
+   "thick": 0.36,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-cress-ash-laden",
+   "name": "ash-laden cress",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.06,
+    0.15
+   ],
+   "colours": [
+    "#5a7248",
+    "#667e4c"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.43,
+   "thick": 0.1,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-cress-dying",
+   "name": "dying cress",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.05,
+    0.13
+   ],
+   "colours": [
+    "#5f6d44",
+    "#687648"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.36,
+   "thick": 0.12,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-cress-young",
+   "name": "young cress",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.04,
+    0.09
+   ],
+   "colours": [
+    "#4a6a34",
+    "#5a7a3a"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.3,
+   "thick": 0.1,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-cress-old",
+   "name": "old cress",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.07,
+    0.19
+   ],
+   "colours": [
+    "#556c3c",
+    "#617841"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.33,
+   "thick": 0.09,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-cress-dead",
+   "name": "dead cress",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.06,
+    0.14
+   ],
+   "colours": [
+    "#726b4e",
+    "#756e4f"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.38,
+   "thick": 0.1,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-cress-frost-bitten",
+   "name": "frost-bitten cress",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.05,
+    0.14
+   ],
+   "colours": [
+    "#5c6c42",
+    "#667645"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.34,
+   "thick": 0.11,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-cress-trampled",
+   "name": "trampled cress",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.03,
+    0.08
+   ],
+   "colours": [
+    "#596d41",
+    "#647845"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.36,
+   "thick": 0.09,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-cress",
+   "name": "cress",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.06,
+    0.15
+   ],
+   "colours": [
+    "#4a6a34",
+    "#5a7a3a"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.3,
+   "thick": 0.3,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-cress-ash-laden",
+   "name": "ash-laden cress",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.06,
+    0.15
+   ],
+   "colours": [
+    "#587146",
+    "#657e4b"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.43,
+   "thick": 0.12,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-cress-dying",
+   "name": "dying cress",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.05,
+    0.13
+   ],
+   "colours": [
+    "#5f6c44",
+    "#687647"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.36,
+   "thick": 0.1,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-cress-young",
+   "name": "young cress",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.04,
+    0.09
+   ],
+   "colours": [
+    "#4a6a34",
+    "#5a7a3a"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.3,
+   "thick": 0.09,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-cress-old",
+   "name": "old cress",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.07,
+    0.19
+   ],
+   "colours": [
+    "#546c3c",
+    "#617841"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.33,
+   "thick": 0.09,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-cress-dead",
+   "name": "dead cress",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.06,
+    0.14
+   ],
+   "colours": [
+    "#726b4e",
+    "#756e4f"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.38,
+   "thick": 0.1,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-cress-frost-bitten",
+   "name": "frost-bitten cress",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.05,
+    0.14
+   ],
+   "colours": [
+    "#5c6b41",
+    "#667645"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.34,
+   "thick": 0.1,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-cress-trampled",
+   "name": "trampled cress",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "rosette",
+   "stands_on": "cress, watercress, pond-greens",
+   "height": [
+    0.03,
+    0.08
+   ],
+   "colours": [
+    "#586c40",
+    "#647844"
+   ],
+   "wet": [
+    0.85,
+    1
+   ],
+   "slope_max": 0.2,
+   "near_water": true,
+   "ash": 0.36,
+   "thick": 0.09,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-peat-moss",
+   "name": "peat-moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.04,
+    0.12
+   ],
+   "colours": [
+    "#5a6a2e",
+    "#6e7a34",
+    "#8a6a3a",
+    "#4a5428"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.4,
+   "thick": 0.75,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-peat-moss-ash-laden",
+   "name": "ash-laden peat-moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.04,
+    0.12
+   ],
+   "colours": [
+    "#667243",
+    "#757e48",
+    "#8a724c",
+    "#5a613f"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.58,
+   "thick": 0.33,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-peat-moss-dying",
+   "name": "dying peat-moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.1
+   ],
+   "colours": [
+    "#686d40",
+    "#747644",
+    "#846d48",
+    "#5f603d"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.48,
+   "thick": 0.34,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-peat-moss-young",
+   "name": "young peat-moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.02,
+    0.07
+   ],
+   "colours": [
+    "#5a6a2e",
+    "#6e7a34",
+    "#8a6a3a",
+    "#4a5428"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.4,
+   "thick": 0.26,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-peat-moss-old",
+   "name": "old peat-moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.05,
+    0.15
+   ],
+   "colours": [
+    "#616c38",
+    "#72783c",
+    "#886c41",
+    "#555a33"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.44,
+   "thick": 0.34,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-peat-moss-dead",
+   "name": "dead peat-moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.04,
+    0.11
+   ],
+   "colours": [
+    "#756b4d",
+    "#786e4e",
+    "#7d6b4f",
+    "#72674c"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.5,
+   "thick": 0.33,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-peat-moss-frost-bitten",
+   "name": "frost-bitten peat-moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.04,
+    0.11
+   ],
+   "colours": [
+    "#666c3e",
+    "#737642",
+    "#856c45",
+    "#5c5d3a"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.46,
+   "thick": 0.34,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-peat-moss-trampled",
+   "name": "trampled peat-moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.02,
+    0.07
+   ],
+   "colours": [
+    "#646d3c",
+    "#737841",
+    "#876d45",
+    "#595d38"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.48,
+   "thick": 0.33,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-moss",
+   "name": "moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.08
+   ],
+   "colours": [
+    "#3e4a24",
+    "#4a5628",
+    "#5a6230"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.5,
+   "thick": 0.95,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-moss-ash-laden",
+   "name": "ash-laden moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.08
+   ],
+   "colours": [
+    "#515a3c",
+    "#5a633f",
+    "#666c45"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.24,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-moss-dying",
+   "name": "dying moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.07
+   ],
+   "colours": [
+    "#585a3b",
+    "#5f613d",
+    "#686742"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.23,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-moss-young",
+   "name": "young moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.02,
+    0.05
+   ],
+   "colours": [
+    "#3e4a24",
+    "#4a5628",
+    "#5a6230"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.5,
+   "thick": 0.28,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-moss-old",
+   "name": "old moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.04,
+    0.1
+   ],
+   "colours": [
+    "#4a522f",
+    "#555c33",
+    "#616539"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.55,
+   "thick": 0.26,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-moss-dead",
+   "name": "dead moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.08
+   ],
+   "colours": [
+    "#70654b",
+    "#72674c",
+    "#756a4e"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.63,
+   "thick": 0.22,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-moss-frost-bitten",
+   "name": "frost-bitten moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.07
+   ],
+   "colours": [
+    "#545737",
+    "#5c5f3a",
+    "#66673f"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.57,
+   "thick": 0.23,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-moss-trampled",
+   "name": "trampled moss",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.02,
+    0.04
+   ],
+   "colours": [
+    "#505636",
+    "#595f38",
+    "#64673e"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.25,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-moss",
+   "name": "moss",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.08
+   ],
+   "colours": [
+    "#3e4a24",
+    "#4a5628",
+    "#5a6230"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.5,
+   "thick": 0.88,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-moss-ash-laden",
+   "name": "ash-laden moss",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.08
+   ],
+   "colours": [
+    "#4f583a",
+    "#58623d",
+    "#656b43"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.26,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-moss-dying",
+   "name": "dying moss",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.07
+   ],
+   "colours": [
+    "#58593b",
+    "#5f603d",
+    "#686741"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.32,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-moss-young",
+   "name": "young moss",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.02,
+    0.05
+   ],
+   "colours": [
+    "#3e4a24",
+    "#4a5628",
+    "#5a6230"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.5,
+   "thick": 0.25,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-moss-old",
+   "name": "old moss",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.04,
+    0.1
+   ],
+   "colours": [
+    "#4a512f",
+    "#545c33",
+    "#616539"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.55,
+   "thick": 0.24,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-moss-dead",
+   "name": "dead moss",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.08
+   ],
+   "colours": [
+    "#70654b",
+    "#72674c",
+    "#75694d"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.63,
+   "thick": 0.23,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-moss-frost-bitten",
+   "name": "frost-bitten moss",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.07
+   ],
+   "colours": [
+    "#545737",
+    "#5c5f3a",
+    "#66673e"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.57,
+   "thick": 0.32,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-moss-trampled",
+   "name": "trampled moss",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.02,
+    0.04
+   ],
+   "colours": [
+    "#505535",
+    "#585e38",
+    "#64673d"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.33,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-moss",
+   "name": "moss",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.08
+   ],
+   "colours": [
+    "#3e4a24",
+    "#4a5628",
+    "#5a6230"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.5,
+   "thick": 0.82,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-moss-ash-laden",
+   "name": "ash-laden moss",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.08
+   ],
+   "colours": [
+    "#596147",
+    "#616949",
+    "#6b704e"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.31,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-moss-dying",
+   "name": "dying moss",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.07
+   ],
+   "colours": [
+    "#5b5c3e",
+    "#616240",
+    "#6a6944"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.28,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-moss-young",
+   "name": "young moss",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.02,
+    0.05
+   ],
+   "colours": [
+    "#3e4a24",
+    "#4a5628",
+    "#5a6230"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.5,
+   "thick": 0.31,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-moss-old",
+   "name": "old moss",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.04,
+    0.1
+   ],
+   "colours": [
+    "#4c5332",
+    "#555c34",
+    "#62663b"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.55,
+   "thick": 0.32,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-moss-dead",
+   "name": "dead moss",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.08
+   ],
+   "colours": [
+    "#71664d",
+    "#73684d",
+    "#766a4f"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.63,
+   "thick": 0.28,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-moss-frost-bitten",
+   "name": "frost-bitten moss",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.03,
+    0.07
+   ],
+   "colours": [
+    "#56593a",
+    "#5e603c",
+    "#686841"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.57,
+   "thick": 0.32,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-moss-trampled",
+   "name": "trampled moss",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cushion",
+   "stands_on": "moss, peat-moss",
+   "height": [
+    0.02,
+    0.04
+   ],
+   "colours": [
+    "#545839",
+    "#5c603c",
+    "#676841"
+   ],
+   "wet": [
+    0.3,
+    0.9
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.31,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-lichen",
+   "name": "lichen",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.02,
+    0.04
+   ],
+   "colours": [
+    "#8a8a6a",
+    "#9a7a3a",
+    "#6a7060"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.53,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-lichen-ash-laden",
+   "name": "ash-laden lichen",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.02,
+    0.04
+   ],
+   "colours": [
+    "#8a8a70",
+    "#967e4b",
+    "#717668"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.87,
+   "thick": 0.19,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-lichen-dying",
+   "name": "dying lichen",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.02,
+    0.03
+   ],
+   "colours": [
+    "#847f64",
+    "#8e7647",
+    "#72705e"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.2,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-lichen-young",
+   "name": "young lichen",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.01,
+    0.02
+   ],
+   "colours": [
+    "#8a8a6a",
+    "#9a7a3a",
+    "#6a7060"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.17,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-lichen-old",
+   "name": "old lichen",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.03,
+    0.05
+   ],
+   "colours": [
+    "#888567",
+    "#947841",
+    "#6e7060"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.66,
+   "thick": 0.21,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-lichen-dead",
+   "name": "dead lichen",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.02,
+    0.04
+   ],
+   "colours": [
+    "#7d7057",
+    "#806e4f",
+    "#786c56"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.75,
+   "thick": 0.19,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-lichen-frost-bitten",
+   "name": "frost-bitten lichen",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.02,
+    0.04
+   ],
+   "colours": [
+    "#858064",
+    "#907645",
+    "#70705e"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.69,
+   "thick": 0.17,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-lichen-trampled",
+   "name": "trampled lichen",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.01,
+    0.02
+   ],
+   "colours": [
+    "#878468",
+    "#927844",
+    "#707160"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.2,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-lichen",
+   "name": "lichen",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.02,
+    0.04
+   ],
+   "colours": [
+    "#8a8a6a",
+    "#9a7a3a",
+    "#6a7060"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.53,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-lichen-ash-laden",
+   "name": "ash-laden lichen",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.02,
+    0.04
+   ],
+   "colours": [
+    "#8a8a73",
+    "#948055",
+    "#76796d"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.87,
+   "thick": 0.15,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-lichen-dying",
+   "name": "dying lichen",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.02,
+    0.03
+   ],
+   "colours": [
+    "#847f64",
+    "#8d764a",
+    "#73715f"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.19,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-lichen-young",
+   "name": "young lichen",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.01,
+    0.02
+   ],
+   "colours": [
+    "#8a8a6a",
+    "#9a7a3a",
+    "#6a7060"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.16,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-lichen-old",
+   "name": "old lichen",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.03,
+    0.05
+   ],
+   "colours": [
+    "#888568",
+    "#947843",
+    "#6f7160"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.66,
+   "thick": 0.15,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-lichen-dead",
+   "name": "dead lichen",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.02,
+    0.04
+   ],
+   "colours": [
+    "#7d7058",
+    "#806e50",
+    "#786c56"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.75,
+   "thick": 0.18,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-lichen-frost-bitten",
+   "name": "frost-bitten lichen",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.02,
+    0.04
+   ],
+   "colours": [
+    "#858065",
+    "#8f7748",
+    "#72705f"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.69,
+   "thick": 0.15,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-lichen-trampled",
+   "name": "trampled lichen",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "crust",
+   "stands_on": "lichen",
+   "height": [
+    0.01,
+    0.02
+   ],
+   "colours": [
+    "#878468",
+    "#917948",
+    "#717262"
+   ],
+   "wet": [
+    0,
+    0.6
+   ],
+   "slope_max": 1,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.2,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-field-mushroom",
+   "name": "field mushroom",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.05,
+    0.12
+   ],
+   "colours": [
+    "#d8d2c4",
+    "#c8c0b0",
+    "#e2dccc"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.5,
+   "thick": 0.17,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-field-mushroom-ash-laden",
+   "name": "ash-laden field mushroom",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.05,
+    0.12
+   ],
+   "colours": [
+    "#c5c0b4",
+    "#b9b3a5",
+    "#ccc8ba"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.05,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-field-mushroom-dying",
+   "name": "dying field mushroom",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.04,
+    0.1
+   ],
+   "colours": [
+    "#b1a898",
+    "#a89e8c",
+    "#b7ae9c"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.05,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-field-mushroom-young",
+   "name": "young field mushroom",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.03,
+    0.07
+   ],
+   "colours": [
+    "#d8d2c4",
+    "#c8c0b0",
+    "#e2dccc"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.5,
+   "thick": 0.06,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-field-mushroom-old",
+   "name": "old field mushroom",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.06,
+    0.15
+   ],
+   "colours": [
+    "#c7bfb0",
+    "#bab1a0",
+    "#cec7b6"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.55,
+   "thick": 0.06,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-field-mushroom-dead",
+   "name": "dead field mushroom",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.05,
+    0.11
+   ],
+   "colours": [
+    "#8b7d67",
+    "#887a64",
+    "#8c7f68"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.63,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-field-mushroom-frost-bitten",
+   "name": "frost-bitten field mushroom",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.05,
+    0.11
+   ],
+   "colours": [
+    "#b8af9e",
+    "#ada391",
+    "#beb5a3"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.57,
+   "thick": 0.05,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-field-mushroom-trampled",
+   "name": "trampled field mushroom",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.03,
+    0.07
+   ],
+   "colours": [
+    "#beb7a8",
+    "#b3aa99",
+    "#c5bead"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.06,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-field-mushroom",
+   "name": "field mushroom",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.05,
+    0.12
+   ],
+   "colours": [
+    "#d8d2c4",
+    "#c8c0b0",
+    "#e2dccc"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.5,
+   "thick": 0.13,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-field-mushroom-ash-laden",
+   "name": "ash-laden field mushroom",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.05,
+    0.12
+   ],
+   "colours": [
+    "#c6c2b6",
+    "#bab4a6",
+    "#cecabc"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.06,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-field-mushroom-dying",
+   "name": "dying field mushroom",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.04,
+    0.1
+   ],
+   "colours": [
+    "#b2a998",
+    "#a99f8d",
+    "#b8af9d"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.06,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-field-mushroom-young",
+   "name": "young field mushroom",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.03,
+    0.07
+   ],
+   "colours": [
+    "#d8d2c4",
+    "#c8c0b0",
+    "#e2dccc"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.5,
+   "thick": 0.06,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-field-mushroom-old",
+   "name": "old field mushroom",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.06,
+    0.15
+   ],
+   "colours": [
+    "#c7bfb0",
+    "#bab1a0",
+    "#cfc8b6"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.55,
+   "thick": 0.06,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-field-mushroom-dead",
+   "name": "dead field mushroom",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.05,
+    0.11
+   ],
+   "colours": [
+    "#8b7d67",
+    "#887a64",
+    "#8d7f69"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.63,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-field-mushroom-frost-bitten",
+   "name": "frost-bitten field mushroom",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.05,
+    0.11
+   ],
+   "colours": [
+    "#b8af9e",
+    "#ada392",
+    "#beb6a4"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.57,
+   "thick": 0.06,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-field-mushroom-trampled",
+   "name": "trampled field mushroom",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.03,
+    0.07
+   ],
+   "colours": [
+    "#bfb8a8",
+    "#b4ab9a",
+    "#c6bfae"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-field-mushroom",
+   "name": "field mushroom",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.05,
+    0.12
+   ],
+   "colours": [
+    "#d8d2c4",
+    "#c8c0b0",
+    "#e2dccc"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.5,
+   "thick": 0.17,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-field-mushroom-ash-laden",
+   "name": "ash-laden field mushroom",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.05,
+    0.12
+   ],
+   "colours": [
+    "#bcb8ad",
+    "#b2ada0",
+    "#c2beb2"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.06,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-field-mushroom-dying",
+   "name": "dying field mushroom",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.04,
+    0.1
+   ],
+   "colours": [
+    "#afa696",
+    "#a69c8b",
+    "#b5ac9a"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-field-mushroom-young",
+   "name": "young field mushroom",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.03,
+    0.07
+   ],
+   "colours": [
+    "#d8d2c4",
+    "#c8c0b0",
+    "#e2dccc"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.5,
+   "thick": 0.06,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-field-mushroom-old",
+   "name": "old field mushroom",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.06,
+    0.15
+   ],
+   "colours": [
+    "#c5bdaf",
+    "#b8b09f",
+    "#ccc5b5"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.55,
+   "thick": 0.05,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-field-mushroom-dead",
+   "name": "dead field mushroom",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.05,
+    0.11
+   ],
+   "colours": [
+    "#8a7c66",
+    "#877963",
+    "#8b7e68"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.63,
+   "thick": 0.06,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-field-mushroom-frost-bitten",
+   "name": "frost-bitten field mushroom",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.05,
+    0.11
+   ],
+   "colours": [
+    "#b6ad9c",
+    "#aca290",
+    "#bbb3a1"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.57,
+   "thick": 0.06,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-field-mushroom-trampled",
+   "name": "trampled field mushroom",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "cap",
+   "stands_on": "mushrooms (none eaten)",
+   "height": [
+    0.03,
+    0.07
+   ],
+   "colours": [
+    "#bcb4a5",
+    "#b0a898",
+    "#c2bbaa"
+   ],
+   "wet": [
+    0.2,
+    0.8
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.05,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-birch-seedling",
+   "name": "birch seedling",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "sapling",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    0.4,
+    1.1
+   ],
+   "colours": [
+    "#c8c0b0",
+    "#4a5430",
+    "#6a6a40"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.1,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-birch-seedling-ash-laden",
+   "name": "ash-laden birch seedling",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "sapling",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    0.4,
+    1.1
+   ],
+   "colours": [
+    "#b9b3a5",
+    "#5a6145",
+    "#727251"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.87,
+   "thick": 0.05,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-birch-seedling-dying",
+   "name": "dying birch seedling",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "sapling",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    0.34,
+    0.94
+   ],
+   "colours": [
+    "#a89e8c",
+    "#5f6042",
+    "#726d4b"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.72,
+   "thick": 0.05,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-birch-seedling-young",
+   "name": "young birch seedling",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "sapling",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    0.24,
+    0.66
+   ],
+   "colours": [
+    "#c8c0b0",
+    "#4a5430",
+    "#6a6a40"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.6,
+   "thick": 0.04,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-birch-seedling-old",
+   "name": "old birch seedling",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "sapling",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    0.5,
+    1.38
+   ],
+   "colours": [
+    "#bab1a0",
+    "#555a39",
+    "#6e6c46"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.66,
+   "thick": 0.04,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-birch-seedling-dead",
+   "name": "dead birch seedling",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "sapling",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    0.38,
+    1.04
+   ],
+   "colours": [
+    "#887a64",
+    "#72674e",
+    "#786b50"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.75,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-birch-seedling-frost-bitten",
+   "name": "frost-bitten birch seedling",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "sapling",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    0.36,
+    0.99
+   ],
+   "colours": [
+    "#ada391",
+    "#5c5d3f",
+    "#716c4a"
+   ],
+   "wet": [
+    0.2,
+    0.6
+   ],
+   "slope_max": 0.3,
+   "near_water": false,
+   "ash": 0.69,
+   "thick": 0.04,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-dead-birch",
+   "name": "dead birch",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "snag",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    3,
+    7
+   ],
+   "colours": [
+    "#b8b0a2",
+    "#9a9286",
+    "#d0c8b8"
+   ],
+   "wet": [
+    0.1,
+    0.7
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.22,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-dead-birch-ash-laden",
+   "name": "ash-laden dead birch",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "snag",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    3,
+    7
+   ],
+   "colours": [
+    "#ada79b",
+    "#969086",
+    "#bfb9ab"
+   ],
+   "wet": [
+    0.1,
+    0.7
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.45,
+   "thick": 0.1,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-dead-birch-dying",
+   "name": "dying dead birch",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "snag",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    2.55,
+    5.95
+   ],
+   "colours": [
+    "#9f9584",
+    "#8e8374",
+    "#ada390"
+   ],
+   "wet": [
+    0.1,
+    0.7
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.08,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-dead-birch-old",
+   "name": "old dead birch",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "snag",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    3.75,
+    8.75
+   ],
+   "colours": [
+    "#aca494",
+    "#948c7e",
+    "#c0b7a6"
+   ],
+   "wet": [
+    0.1,
+    0.7
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.1,
+   "thick": 0.08,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-dead-birch-frost-bitten",
+   "name": "frost-bitten dead birch",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "snag",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    2.7,
+    6.3
+   ],
+   "colours": [
+    "#a39989",
+    "#908576",
+    "#b2a897"
+   ],
+   "wet": [
+    0.1,
+    0.7
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.15,
+   "thick": 0.09,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-dead-birch",
+   "name": "dead birch",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "snag",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    3,
+    7
+   ],
+   "colours": [
+    "#b8b0a2",
+    "#9a9286",
+    "#d0c8b8"
+   ],
+   "wet": [
+    0.1,
+    0.7
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.28,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-dead-birch-ash-laden",
+   "name": "ash-laden dead birch",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "snag",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    3,
+    7
+   ],
+   "colours": [
+    "#aea79b",
+    "#969086",
+    "#c0baac"
+   ],
+   "wet": [
+    0.1,
+    0.7
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.45,
+   "thick": 0.1,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-dead-birch-dying",
+   "name": "dying dead birch",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "snag",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    2.55,
+    5.95
+   ],
+   "colours": [
+    "#9f9584",
+    "#8e8374",
+    "#ada391"
+   ],
+   "wet": [
+    0.1,
+    0.7
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.08,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-dead-birch-old",
+   "name": "old dead birch",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "snag",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    3.75,
+    8.75
+   ],
+   "colours": [
+    "#ada495",
+    "#948c7e",
+    "#c1b7a6"
+   ],
+   "wet": [
+    0.1,
+    0.7
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.1,
+   "thick": 0.07,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-dead-birch-frost-bitten",
+   "name": "frost-bitten dead birch",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "snag",
+   "stands_on": "birch: dead woods, stumps, seedlings",
+   "height": [
+    2.7,
+    6.3
+   ],
+   "colours": [
+    "#a39989",
+    "#908576",
+    "#b3a897"
+   ],
+   "wet": [
+    0.1,
+    0.7
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.15,
+   "thick": 0.07,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-birch-stump",
+   "name": "birch stump",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "stump",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.3,
+    0.7
+   ],
+   "colours": [
+    "#a8a094",
+    "#7a7066",
+    "#c0b8aa"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.36,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-birch-stump-ash-laden",
+   "name": "ash-laden birch stump",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "stump",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.3,
+    0.7
+   ],
+   "colours": [
+    "#a19b90",
+    "#7e766d",
+    "#b3ada1"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1.45,
+   "thick": 0.14,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-birch-stump-dying",
+   "name": "dying birch stump",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "stump",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.26,
+    0.59
+   ],
+   "colours": [
+    "#968c7c",
+    "#7b7061",
+    "#a49989"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.14,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-birch-stump-old",
+   "name": "old birch stump",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "stump",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.38,
+    0.88
+   ],
+   "colours": [
+    "#9f9789",
+    "#7b7065",
+    "#b3aa9b"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1.1,
+   "thick": 0.1,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-birch-stump-frost-bitten",
+   "name": "frost-bitten birch stump",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "stump",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.27,
+    0.63
+   ],
+   "colours": [
+    "#998e80",
+    "#7b7061",
+    "#a89e8e"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1.15,
+   "thick": 0.12,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-birch-stump",
+   "name": "birch stump",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "stump",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.3,
+    0.7
+   ],
+   "colours": [
+    "#a8a094",
+    "#7a7066",
+    "#c0b8aa"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.37,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-birch-stump-ash-laden",
+   "name": "ash-laden birch stump",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "stump",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.3,
+    0.7
+   ],
+   "colours": [
+    "#a19b90",
+    "#7e766d",
+    "#b4aea1"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1.45,
+   "thick": 0.13,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-birch-stump-dying",
+   "name": "dying birch stump",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "stump",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.26,
+    0.59
+   ],
+   "colours": [
+    "#968c7c",
+    "#7b7061",
+    "#a49989"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.11,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-birch-stump-old",
+   "name": "old birch stump",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "stump",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.38,
+    0.88
+   ],
+   "colours": [
+    "#a09789",
+    "#7b7065",
+    "#b3ab9b"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1.1,
+   "thick": 0.14,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-birch-stump-frost-bitten",
+   "name": "frost-bitten birch stump",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "stump",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.27,
+    0.63
+   ],
+   "colours": [
+    "#998e80",
+    "#7b7061",
+    "#a89f8e"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 1.15,
+   "thick": 0.1,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-fallen-trunk",
+   "name": "fallen trunk",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.3,
+    0.6
+   ],
+   "colours": [
+    "#6a5e52",
+    "#8a7e70",
+    "#5a5046"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.14,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-fallen-trunk-ash-laden",
+   "name": "ash-laden fallen trunk",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.3,
+    0.6
+   ],
+   "colours": [
+    "#72695e",
+    "#8a8175",
+    "#665e55"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1.45,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-fallen-trunk-dying",
+   "name": "dying fallen trunk",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.26,
+    0.51
+   ],
+   "colours": [
+    "#726556",
+    "#847867",
+    "#685d4f"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-fallen-trunk-old",
+   "name": "old fallen trunk",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.38,
+    0.75
+   ],
+   "colours": [
+    "#6e6255",
+    "#887c6c",
+    "#61564a"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1.1,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-fallen-trunk-frost-bitten",
+   "name": "frost-bitten fallen trunk",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.27,
+    0.54
+   ],
+   "colours": [
+    "#716455",
+    "#857968",
+    "#665b4d"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1.15,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-fallen-trunk",
+   "name": "fallen trunk",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.3,
+    0.6
+   ],
+   "colours": [
+    "#6a5e52",
+    "#8a7e70",
+    "#5a5046"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.14,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-fallen-trunk-ash-laden",
+   "name": "ash-laden fallen trunk",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.3,
+    0.6
+   ],
+   "colours": [
+    "#71685d",
+    "#8a8175",
+    "#655d54"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1.45,
+   "thick": 0.05,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-fallen-trunk-dying",
+   "name": "dying fallen trunk",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.26,
+    0.51
+   ],
+   "colours": [
+    "#726555",
+    "#847867",
+    "#685d4e"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-fallen-trunk-old",
+   "name": "old fallen trunk",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.38,
+    0.75
+   ],
+   "colours": [
+    "#6e6255",
+    "#887c6c",
+    "#61564a"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1.1,
+   "thick": 0.05,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-fallen-trunk-frost-bitten",
+   "name": "frost-bitten fallen trunk",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.27,
+    0.54
+   ],
+   "colours": [
+    "#706455",
+    "#857968",
+    "#665b4d"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1.15,
+   "thick": 0.03,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-fallen-trunk",
+   "name": "fallen trunk",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.3,
+    0.6
+   ],
+   "colours": [
+    "#6a5e52",
+    "#8a7e70",
+    "#5a5046"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.12,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-fallen-trunk-ash-laden",
+   "name": "ash-laden fallen trunk",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.3,
+    0.6
+   ],
+   "colours": [
+    "#766e64",
+    "#8a8277",
+    "#6b655c"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1.45,
+   "thick": 0.03,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-fallen-trunk-dying",
+   "name": "dying fallen trunk",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.26,
+    0.51
+   ],
+   "colours": [
+    "#736757",
+    "#847867",
+    "#6a5f51"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-fallen-trunk-old",
+   "name": "old fallen trunk",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.38,
+    0.75
+   ],
+   "colours": [
+    "#6f6355",
+    "#887c6d",
+    "#62584c"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1.1,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-fallen-trunk-frost-bitten",
+   "name": "frost-bitten fallen trunk",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "log",
+   "stands_on": "stumps, dead wood",
+   "height": [
+    0.27,
+    0.54
+   ],
+   "colours": [
+    "#726556",
+    "#857968",
+    "#685d4f"
+   ],
+   "wet": [
+    0,
+    0.8
+   ],
+   "slope_max": 0.4,
+   "near_water": false,
+   "ash": 1.15,
+   "thick": 0.05,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-dead-alder",
+   "name": "dead alder",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "snag",
+   "stands_on": "alder",
+   "height": [
+    2.5,
+    5
+   ],
+   "colours": [
+    "#5a4e44",
+    "#4a4038",
+    "#6a5e52"
+   ],
+   "wet": [
+    0.5,
+    0.95
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 1,
+   "thick": 0.17,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-dead-alder-ash-laden",
+   "name": "ash-laden dead alder",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "snag",
+   "stands_on": "alder",
+   "height": [
+    2.5,
+    5
+   ],
+   "colours": [
+    "#665d54",
+    "#5a524b",
+    "#72695e"
+   ],
+   "wet": [
+    0.5,
+    0.95
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 1.45,
+   "thick": 0.08,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-dead-alder-dying",
+   "name": "dying dead alder",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "snag",
+   "stands_on": "alder",
+   "height": [
+    2.13,
+    4.25
+   ],
+   "colours": [
+    "#685c4d",
+    "#5f5446",
+    "#726556"
+   ],
+   "wet": [
+    0.5,
+    0.95
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 1.2,
+   "thick": 0.07,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-dead-alder-old",
+   "name": "old dead alder",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "snag",
+   "stands_on": "alder",
+   "height": [
+    3.13,
+    6.25
+   ],
+   "colours": [
+    "#61554a",
+    "#554a3f",
+    "#6e6255"
+   ],
+   "wet": [
+    0.5,
+    0.95
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 1.1,
+   "thick": 0.08,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-dead-alder-frost-bitten",
+   "name": "frost-bitten dead alder",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "snag",
+   "stands_on": "alder",
+   "height": [
+    2.25,
+    4.5
+   ],
+   "colours": [
+    "#665a4c",
+    "#5c5144",
+    "#716455"
+   ],
+   "wet": [
+    0.5,
+    0.95
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 1.15,
+   "thick": 0.07,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-willow-scrub",
+   "name": "willow scrub",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "shrub",
+   "stands_on": "willow, withy",
+   "height": [
+    0.8,
+    1.8
+   ],
+   "colours": [
+    "#5a5440",
+    "#6a6248",
+    "#4a4434"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.6,
+   "thick": 0.21,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-willow-scrub-ash-laden",
+   "name": "ash-laden willow scrub",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "shrub",
+   "stands_on": "willow, withy",
+   "height": [
+    0.8,
+    1.8
+   ],
+   "colours": [
+    "#666151",
+    "#726c57",
+    "#5a5548"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.87,
+   "thick": 0.07,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-willow-scrub-dying",
+   "name": "dying willow scrub",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "shrub",
+   "stands_on": "willow, withy",
+   "height": [
+    0.68,
+    1.53
+   ],
+   "colours": [
+    "#68604b",
+    "#726750",
+    "#5f5744"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.72,
+   "thick": 0.08,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-willow-scrub-young",
+   "name": "young willow scrub",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "shrub",
+   "stands_on": "willow, withy",
+   "height": [
+    0.48,
+    1.08
+   ],
+   "colours": [
+    "#5a5440",
+    "#6a6248",
+    "#4a4434"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.6,
+   "thick": 0.06,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-willow-scrub-old",
+   "name": "old willow scrub",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "shrub",
+   "stands_on": "willow, withy",
+   "height": [
+    1,
+    2.25
+   ],
+   "colours": [
+    "#615a46",
+    "#6e654c",
+    "#554d3c"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.66,
+   "thick": 0.07,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-willow-scrub-dead",
+   "name": "dead willow scrub",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "shrub",
+   "stands_on": "willow, withy",
+   "height": [
+    0.76,
+    1.71
+   ],
+   "colours": [
+    "#756750",
+    "#786a52",
+    "#72644e"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.75,
+   "thick": 0.07,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-willow-scrub-frost-bitten",
+   "name": "frost-bitten willow scrub",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "shrub",
+   "stands_on": "willow, withy",
+   "height": [
+    0.72,
+    1.62
+   ],
+   "colours": [
+    "#665d4a",
+    "#71674f",
+    "#5c5442"
+   ],
+   "wet": [
+    0.6,
+    1
+   ],
+   "slope_max": 0.3,
+   "near_water": true,
+   "ash": 0.69,
+   "thick": 0.08,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "fen-bog-pine-root",
+   "name": "bog-pine root",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.2,
+    0.5
+   ],
+   "colours": [
+    "#3a2c22",
+    "#4a382a",
+    "#2c2218"
+   ],
+   "wet": [
+    0.4,
+    1
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.12,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-bog-pine-root-ash-laden",
+   "name": "ash-laden bog-pine root",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.2,
+    0.5
+   ],
+   "colours": [
+    "#4e433a",
+    "#5a4c40",
+    "#433c33"
+   ],
+   "wet": [
+    0.4,
+    1
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.45,
+   "thick": 0.03,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-bog-pine-root-dying",
+   "name": "dying bog-pine root",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.17,
+    0.42
+   ],
+   "colours": [
+    "#56483a",
+    "#5f4f3f",
+    "#4e4234"
+   ],
+   "wet": [
+    0.4,
+    1
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-bog-pine-root-old",
+   "name": "old bog-pine root",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.25,
+    0.63
+   ],
+   "colours": [
+    "#473a2d",
+    "#554434",
+    "#3c3226"
+   ],
+   "wet": [
+    0.4,
+    1
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.1,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "fen-bog-pine-root-frost-bitten",
+   "name": "frost-bitten bog-pine root",
+   "country": "the fen",
+   "zone": "z3",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.18,
+    0.45
+   ],
+   "colours": [
+    "#524436",
+    "#5c4c3b",
+    "#493e30"
+   ],
+   "wet": [
+    0.4,
+    1
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.15,
+   "thick": 0.03,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-bog-pine-root",
+   "name": "bog-pine root",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.2,
+    0.5
+   ],
+   "colours": [
+    "#3a2c22",
+    "#4a382a",
+    "#2c2218"
+   ],
+   "wet": [
+    0.4,
+    1
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.1,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-bog-pine-root-ash-laden",
+   "name": "ash-laden bog-pine root",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.2,
+    0.5
+   ],
+   "colours": [
+    "#574e45",
+    "#61564a",
+    "#4e473f"
+   ],
+   "wet": [
+    0.4,
+    1
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.45,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-bog-pine-root-dying",
+   "name": "dying bog-pine root",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.17,
+    0.42
+   ],
+   "colours": [
+    "#594b3d",
+    "#615241",
+    "#514637"
+   ],
+   "wet": [
+    0.4,
+    1
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-bog-pine-root-old",
+   "name": "old bog-pine root",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.25,
+    0.63
+   ],
+   "colours": [
+    "#493c30",
+    "#554536",
+    "#3f3428"
+   ],
+   "wet": [
+    0.4,
+    1
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.1,
+   "thick": 0.03,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-bog-pine-root-frost-bitten",
+   "name": "frost-bitten bog-pine root",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.18,
+    0.45
+   ],
+   "colours": [
+    "#544639",
+    "#5e4e3e",
+    "#4b4033"
+   ],
+   "wet": [
+    0.4,
+    1
+   ],
+   "slope_max": 0.5,
+   "near_water": false,
+   "ash": 1.15,
+   "thick": 0.04,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-pine-stump",
+   "name": "pine stump",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.3,
+    0.8
+   ],
+   "colours": [
+    "#5a4a3a",
+    "#6a5644",
+    "#4a3c30"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.26,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-pine-stump-ash-laden",
+   "name": "ash-laden pine stump",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.3,
+    0.8
+   ],
+   "colours": [
+    "#6b6155",
+    "#76695b",
+    "#61584e"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 1.45,
+   "thick": 0.08,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-pine-stump-dying",
+   "name": "dying pine stump",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.26,
+    0.68
+   ],
+   "colours": [
+    "#6a5c4a",
+    "#73624f",
+    "#615444"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 1.2,
+   "thick": 0.09,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-pine-stump-old",
+   "name": "old pine stump",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.38,
+    1
+   ],
+   "colours": [
+    "#625343",
+    "#6f5c4a",
+    "#55483b"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 1.1,
+   "thick": 0.09,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-pine-stump-frost-bitten",
+   "name": "frost-bitten pine stump",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "stump",
+   "stands_on": "bog-pine, pine stumps",
+   "height": [
+    0.27,
+    0.72
+   ],
+   "colours": [
+    "#685948",
+    "#72604e",
+    "#5e5041"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.7,
+   "near_water": false,
+   "ash": 1.15,
+   "thick": 0.09,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-thorn",
+   "name": "thorn",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    1.2,
+    2.6
+   ],
+   "colours": [
+    "#2e2622",
+    "#3a302a",
+    "#4a3e34"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 0.8,
+   "thick": 0.07,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-thorn-ash-laden",
+   "name": "ash-laden thorn",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    1.2,
+    2.6
+   ],
+   "colours": [
+    "#433d38",
+    "#4c443e",
+    "#584f46"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.16,
+   "thick": 0.03,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-thorn-dying",
+   "name": "dying thorn",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    1.02,
+    2.21
+   ],
+   "colours": [
+    "#4e4439",
+    "#564a3e",
+    "#5f5344"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 0.96,
+   "thick": 0.03,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-thorn-young",
+   "name": "young thorn",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    0.72,
+    1.56
+   ],
+   "colours": [
+    "#2e2622",
+    "#3a302a",
+    "#4a3e34"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 0.8,
+   "thick": 0.03,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-thorn-old",
+   "name": "old thorn",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    1.5,
+    3.25
+   ],
+   "colours": [
+    "#3e342d",
+    "#473d34",
+    "#54483c"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 0.88,
+   "thick": 0.03,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z2-thorn-dead",
+   "name": "dead thorn",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    1.14,
+    2.47
+   ],
+   "colours": [
+    "#6d5f4b",
+    "#6f614c",
+    "#72634e"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.03,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z2-thorn-frost-bitten",
+   "name": "frost-bitten thorn",
+   "country": "the Bell Road",
+   "zone": "z2",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    1.08,
+    2.34
+   ],
+   "colours": [
+    "#4a4035",
+    "#51463b",
+    "#5c4f41"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 0.92,
+   "thick": 0.03,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-thorn",
+   "name": "thorn",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    1.2,
+    2.6
+   ],
+   "colours": [
+    "#2e2622",
+    "#3a302a",
+    "#4a3e34"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 0.8,
+   "thick": 0.09,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-thorn-ash-laden",
+   "name": "ash-laden thorn",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    1.2,
+    2.6
+   ],
+   "colours": [
+    "#4f4a45",
+    "#57504a",
+    "#615951"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1.16,
+   "thick": 0.03,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-thorn-dying",
+   "name": "dying thorn",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    1.02,
+    2.21
+   ],
+   "colours": [
+    "#52483d",
+    "#594d41",
+    "#615547"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 0.96,
+   "thick": 0.03,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-thorn-young",
+   "name": "young thorn",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    0.72,
+    1.56
+   ],
+   "colours": [
+    "#2e2622",
+    "#3a302a",
+    "#4a3e34"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 0.8,
+   "thick": 0.03,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-thorn-old",
+   "name": "old thorn",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    1.5,
+    3.25
+   ],
+   "colours": [
+    "#3f3730",
+    "#493f36",
+    "#554a3e"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 0.88,
+   "thick": 0.03,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-thorn-dead",
+   "name": "dead thorn",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    1.14,
+    2.47
+   ],
+   "colours": [
+    "#6e604c",
+    "#70624e",
+    "#73644f"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 1,
+   "thick": 0.03,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-thorn-frost-bitten",
+   "name": "frost-bitten thorn",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "shrub",
+   "stands_on": "thorn tree",
+   "height": [
+    1.08,
+    2.34
+   ],
+   "colours": [
+    "#4d4339",
+    "#54493e",
+    "#5e5244"
+   ],
+   "wet": [
+    0,
+    0.5
+   ],
+   "slope_max": 0.8,
+   "near_water": false,
+   "ash": 0.92,
+   "thick": 0.03,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-primrose",
+   "name": "primrose",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "primrose",
+   "height": [
+    0.06,
+    0.12
+   ],
+   "colours": [
+    "#f0e6a0",
+    "#e8dc90"
+   ],
+   "wet": [
+    0.2,
+    0.7
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.2,
+   "thick": 0.1,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-primrose-ash-laden",
+   "name": "ash-laden primrose",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "primrose",
+   "height": [
+    0.06,
+    0.12
+   ],
+   "colours": [
+    "#cbc596",
+    "#c6be8c"
+   ],
+   "wet": [
+    0.2,
+    0.7
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.29,
+   "thick": 0.03,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-primrose-dying",
+   "name": "dying primrose",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "primrose",
+   "height": [
+    0.05,
+    0.1
+   ],
+   "colours": [
+    "#bcb182",
+    "#b8ac79"
+   ],
+   "wet": [
+    0.2,
+    0.7
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.24,
+   "thick": 0.04,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-primrose-young",
+   "name": "young primrose",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "primrose",
+   "height": [
+    0.04,
+    0.07
+   ],
+   "colours": [
+    "#f0e6a0",
+    "#e8dc90"
+   ],
+   "wet": [
+    0.2,
+    0.7
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.2,
+   "thick": 0.04,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-primrose-old",
+   "name": "old primrose",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "primrose",
+   "height": [
+    0.07,
+    0.15
+   ],
+   "colours": [
+    "#d8cd93",
+    "#d1c586"
+   ],
+   "wet": [
+    0.2,
+    0.7
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.22,
+   "thick": 0.04,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-primrose-dead",
+   "name": "dead primrose",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "primrose",
+   "height": [
+    0.06,
+    0.11
+   ],
+   "colours": [
+    "#8e7f60",
+    "#8c7e5e"
+   ],
+   "wet": [
+    0.2,
+    0.7
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.25,
+   "thick": 0.03,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-primrose-frost-bitten",
+   "name": "frost-bitten primrose",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "primrose",
+   "height": [
+    0.05,
+    0.11
+   ],
+   "colours": [
+    "#c4b987",
+    "#bfb37d"
+   ],
+   "wet": [
+    0.2,
+    0.7
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.23,
+   "thick": 0.03,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-primrose-trampled",
+   "name": "trampled primrose",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "primrose",
+   "height": [
+    0.03,
+    0.07
+   ],
+   "colours": [
+    "#ccc18d",
+    "#c6bb82"
+   ],
+   "wet": [
+    0.2,
+    0.7
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.24,
+   "thick": 0.04,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-coltsfoot",
+   "name": "coltsfoot",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "coltsfoot",
+   "height": [
+    0.08,
+    0.15
+   ],
+   "colours": [
+    "#f2c21e",
+    "#e8b018"
+   ],
+   "wet": [
+    0.1,
+    0.6
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.2,
+   "thick": 0.12,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-coltsfoot-ash-laden",
+   "name": "ash-laden coltsfoot",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "coltsfoot",
+   "height": [
+    0.08,
+    0.15
+   ],
+   "colours": [
+    "#cdae43",
+    "#c6a23f"
+   ],
+   "wet": [
+    0.1,
+    0.6
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.29,
+   "thick": 0.04,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-coltsfoot-dying",
+   "name": "dying coltsfoot",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "coltsfoot",
+   "height": [
+    0.07,
+    0.13
+   ],
+   "colours": [
+    "#bd9d3b",
+    "#b89437"
+   ],
+   "wet": [
+    0.1,
+    0.6
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.24,
+   "thick": 0.04,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-coltsfoot-young",
+   "name": "young coltsfoot",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "coltsfoot",
+   "height": [
+    0.05,
+    0.09
+   ],
+   "colours": [
+    "#f2c21e",
+    "#e8b018"
+   ],
+   "wet": [
+    0.1,
+    0.6
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.2,
+   "thick": 0.04,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-coltsfoot-old",
+   "name": "old coltsfoot",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "coltsfoot",
+   "height": [
+    0.1,
+    0.19
+   ],
+   "colours": [
+    "#d9b12d",
+    "#d1a328"
+   ],
+   "wet": [
+    0.1,
+    0.6
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.22,
+   "thick": 0.04,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-coltsfoot-dead",
+   "name": "dead coltsfoot",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "coltsfoot",
+   "height": [
+    0.08,
+    0.14
+   ],
+   "colours": [
+    "#8e794c",
+    "#8c764b"
+   ],
+   "wet": [
+    0.1,
+    0.6
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.25,
+   "thick": 0.03,
+   "sways": false,
+   "new": true
+  },
+  {
+   "id": "z1-coltsfoot-frost-bitten",
+   "name": "frost-bitten coltsfoot",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "coltsfoot",
+   "height": [
+    0.07,
+    0.14
+   ],
+   "colours": [
+    "#c6a336",
+    "#bf9833"
+   ],
+   "wet": [
+    0.1,
+    0.6
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.23,
+   "thick": 0.03,
+   "sways": true,
+   "new": true
+  },
+  {
+   "id": "z1-coltsfoot-trampled",
+   "name": "trampled coltsfoot",
+   "country": "the highland edge",
+   "zone": "z1",
+   "form": "flower",
+   "stands_on": "coltsfoot",
+   "height": [
+    0.04,
+    0.08
+   ],
+   "colours": [
+    "#cca935",
+    "#c69d31"
+   ],
+   "wet": [
+    0.1,
+    0.6
+   ],
+   "slope_max": 0.6,
+   "near_water": false,
+   "ash": 0.24,
+   "thick": 0.04,
+   "sways": true,
+   "new": true
+  }
+ ],
+ "stands": [
+  {
+   "id": "stand-dead-birch",
+   "name": "a stand of dead birch, standing",
+   "zones": [
+    "z3",
+    "z2"
+   ],
+   "of": [
+    "dead birch",
+    "birch stump",
+    "dead grass",
+    "moss"
+   ]
+  },
+  {
+   "id": "stand-fallen",
+   "name": "a fallen trunk, grey, with moss on its north side",
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "of": [
+    "fallen trunk",
+    "moss",
+    "dead grass"
+   ]
+  },
+  {
+   "id": "stand-cut",
+   "name": "a cutting: stumps where a wood was taken for fuel",
+   "zones": [
+    "z3",
+    "z2"
+   ],
+   "of": [
+    "birch stump",
+    "dead grass",
+    "nettle"
+   ]
+  },
+  {
+   "id": "stand-seedlings",
+   "name": "birch seedlings on a verge, where nothing came up for twenty years",
+   "zones": [
+    "z3"
+   ],
+   "of": [
+    "birch seedling",
+    "dead grass"
+   ]
+  },
+  {
+   "id": "stand-ring",
+   "name": "a ring of pale field mushrooms nobody will eat",
+   "zones": [
+    "z3",
+    "z2",
+    "z1"
+   ],
+   "of": [
+    "field mushroom",
+    "moss"
+   ]
+  },
+  {
+   "id": "stand-alder",
+   "name": "dead alders at the water, roots in it",
+   "zones": [
+    "z3"
+   ],
+   "of": [
+    "dead alder",
+    "rush",
+    "peat-moss"
+   ]
+  },
+  {
+   "id": "stand-willow",
+   "name": "willow scrub in a wet hollow",
+   "zones": [
+    "z3"
+   ],
+   "of": [
+    "willow scrub",
+    "rush",
+    "sedge"
+   ]
+  },
+  {
+   "id": "stand-thorn",
+   "name": "a lone thorn bent by the weather",
+   "zones": [
+    "z2",
+    "z1"
+   ],
+   "of": [
+    "thorn",
+    "heather",
+    "lichen"
+   ]
+  },
+  {
+   "id": "stand-bogpine",
+   "name": "a bog-pine root dug out of the peat and left",
+   "zones": [
+    "z3",
+    "z1"
+   ],
+   "of": [
+    "bog-pine root",
+    "peat-moss"
+   ]
+  },
+  {
+   "id": "stand-heather",
+   "name": "a deep bank of heather",
+   "zones": [
+    "z2",
+    "z1"
+   ],
+   "of": [
+    "heather",
+    "turf grass",
+    "lichen"
+   ]
+  },
+  {
+   "id": "stand-bracken",
+   "name": "dead bracken, rust-brown and waist-high",
+   "zones": [
+    "z3",
+    "z2"
+   ],
+   "of": [
+    "bracken",
+    "dead grass"
+   ]
+  },
+  {
+   "id": "stand-pine",
+   "name": "pine stumps where the tar-burners cut",
+   "zones": [
+    "z1"
+   ],
+   "of": [
+    "pine stump",
+    "heather",
+    "moss"
+   ]
+  }
+ ]
+}

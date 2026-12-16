@@ -1,0 +1,1230 @@
+{
+ "made": "tools/gen_plants.js",
+ "status": "Every line here is the lore's own, found by search; nothing in this file is invented. What is new is in catalogue.json.",
+ "after_the_smothering": {
+  "from": "lore/the-smothering.md",
+  "said": [
+   "The woods died standing in the first winters. For a decade the dead birch of the fen was free fuel; now the near woods are cut back to stumps.",
+   "Birch seedlings have come up on the Causeway verges, where nothing came up for twenty years.",
+   "Not much grows, and only fast: roots and cabbage, onions under cover, flax, rye in sheltered strips; wheat and barley have failed in the open.",
+   "Never eat anything white that grew from the ground."
+  ]
+ },
+ "named": [
+  {
+   "name": "reed",
+   "kind": "reed",
+   "where_the_lore_puts_it": "the fen",
+   "sources": [
+    {
+     "file": "lore/CANON.md",
+     "line": 64,
+     "text": "| **O39** | **\"I approve of all\"** (the owner, 2026-12-14, 04:30 Detroit time), answering what had been put to him by then. Approved: the area books Z9, Z12, Z13, Z14, Z10 and Z11 (so all 28 books stand approved); batch "
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 42,
+     "text": "| From S.22 | Walking blooms appear in the west reedbeds. The Spore Hollow has had husks for at least five years. |"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 31,
+     "text": "is put on a threshold the land already has: a bend through a cut, a bridge, a gate, a wall gap, a stand of reed."
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 399,
+     "text": "South of it, water: the dry ways under the reeds (only with a stake-hand on the roster), and Edda's way round the"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 436,
+     "text": "| 26 | Stake-heads in the reeds | 700, 850 | way |"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 547,
+     "text": "| 14 | Harrow eels in the reed channel | 400, 760 | hunt |"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 550,
+     "text": "| 17 | A bone needle tied to a reed: the healer's path | 675, 740 | way |"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 553,
+     "text": "| 20 | The reed hamlets beyond Merewick (Sib Arden) | 450, 950 | atlas |"
+    }
+   ],
+   "area_sheets": [
+    "z3:z3-1",
+    "z3:z3-17",
+    "z3:z3-21",
+    "z3:z3-26",
+    "z3:z3-28",
+    "z3:z3-39",
+    "z3:z3-53",
+    "z2:z2-45"
+   ],
+   "sheet_count": 8
+  },
+  {
+   "name": "bulrush (reedroot)",
+   "kind": "reed",
+   "where_the_lore_puts_it": "the fen",
+   "sources": [
+    {
+     "file": "lore/the-calendar.md",
+     "line": 146,
+     "text": "| Movable: the fen's autumn | **The Sheaf** | Fen houses that still grow rye | The first sheaf, or the first bundle of reedroot, hung over the lintel. |"
+    },
+    {
+     "file": "lore/the-smothering.md",
+     "line": 671,
+     "text": "- **Reedroot**: the starchy root of the bulrush, dug from the mud in the thaw, dried and pounded"
+    },
+    {
+     "file": "lore/the-smothering.md",
+     "line": 840,
+     "text": "- **reedroot** and **fen-bread**: bulrush-root flour and the gritty bread made from it."
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "rushes",
+   "kind": "rush",
+   "where_the_lore_puts_it": "the fen",
+   "sources": [
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 599,
+     "text": "mud and standing water, rushes, a broken fence where the corner meets the yard, a spade left upright."
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "sedge",
+   "kind": "sedge",
+   "where_the_lore_puts_it": "the fen",
+   "sources": [
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 229,
+     "text": "the way to the choke point; dead trees at every edge; seventy patches of grass, sedge, weeds and twigs.*"
+    },
+    {
+     "file": "lore/bestiary-additions/1-monsters-animals.md",
+     "line": 243,
+     "text": "- **Sleep and diet.** They stand in water at night, where Greymaw will not follow. Reed, sedge, water-weed."
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "grass, dead grass",
+   "kind": "grass",
+   "where_the_lore_puts_it": "all three",
+   "sources": [
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 81,
+     "text": "the pot comes home. Sleeping places worn into ENV-008 grass, none across another's way out. A lone"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 229,
+     "text": "the way to the choke point; dead trees at every edge; seventy patches of grass, sedge, weeds and twigs.*"
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 49,
+     "text": "2. **The Outside Fire.** A ring of dark stone in the lee of the west fence, where the house puts those it will not have inside. Sleeping hollows pressed into the grass, none across another's line to the dark. The doorste"
+    },
+    {
+     "file": "lore/atlas/4-the-citadels.md",
+     "line": 283,
+     "text": "**How it looks.** Field stone laid dry, under turf and heather: peat-dark sod, heather in clumps, dead grass, a crust"
+    },
+    {
+     "file": "lore/atlas/7-orlen-beyond-the-fen.md",
+     "line": 24,
+     "text": "**How it looks.** Long bare chalk downs under the Dim, grey-green in summer and white in winter, with a walled farm on every rise: a great tithe barn, a granary on staddle stones, a tower for the watch, and a wall round "
+    },
+    {
+     "file": "lore/atlas/8-the-wider-round.md",
+     "line": 149,
+     "text": "6. **The edge posts (new)** , on the far eastern side, where the Weald trades with the Grass."
+    },
+    {
+     "file": "lore/atlas/8-the-wider-round.md",
+     "line": 163,
+     "text": "**Finds.** Timber, pitch, charcoal. News of the Grass."
+    },
+    {
+     "file": "lore/atlas/8-the-wider-round.md",
+     "line": 476,
+     "text": "**East of the Weald: the Grass.** Horse-herding peoples who trade at the Weald's edge posts. Their herds are drifting west, so the winters are bad there too."
+    }
+   ],
+   "area_sheets": [
+    "z3:z3-60",
+    "z2:z2-56",
+    "z2:z2-78",
+    "z1:z1-44"
+   ],
+   "sheet_count": 4
+  },
+  {
+   "name": "turf",
+   "kind": "turf",
+   "where_the_lore_puts_it": "the uplands",
+   "sources": [
+    {
+     "file": "lore/CANON.md",
+     "line": 31,
+     "text": "| **O6** | **Everything proposed for the ledge, the bothy and their people is approved** (\"all proposed is greenlit\"): items P1 to P16 and P18 to P26 in `ROADMAP.md`. As hard facts: it is the first week of the thaw of S."
+    },
+    {
+     "file": "lore/CANON.md",
+     "line": 66,
+     "text": "| **O41** | **Claude's decisions under O40** (2026-12-14). **The Bent Span (W23):** the tell is the bank's turf splitting in a line along the gorge with water seeping through the cracks before it moves; the fallen tree's"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 170,
+     "text": "| 44 | Steam from a crack in the turf | 830, 450 | way |"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 201,
+     "text": "banked fire, a slane left standing in it and a stack under turf. *Why:* the bothy's fire is banked peat (people,"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 202,
+     "text": "Marget Sayle) and the highland edge builds under turf (O6); the peat has to come from somewhere near."
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 203,
+     "text": "- **The Warm Skeps** (8). Straw bee-skeps on stone stools along the flower ground's warmest turf, set out by"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 552,
+     "text": "| 19 | A turf stack with a claim chalked on it | 575, 890 | way |"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 794,
+     "text": "| 33 | White chalk where the turf has slipped | 390, 550 | way |"
+    }
+   ],
+   "area_sheets": [
+    "z3:z3-6",
+    "z3:z3-17",
+    "z2:z2-16",
+    "z2:z2-36",
+    "z2:z2-37",
+    "z2:z2-64",
+    "z2:z2-67",
+    "z1:z1-2",
+    "z1:z1-4",
+    "z1:z1-7",
+    "z1:z1-8",
+    "z1:z1-12",
+    "z1:z1-15",
+    "z1:z1-19",
+    "z1:z1-44",
+    "z1:z1-49",
+    "z1:z1-61"
+   ],
+   "sheet_count": 17
+  },
+  {
+   "name": "heather",
+   "kind": "heather",
+   "where_the_lore_puts_it": "the Bell Road, the highland edge",
+   "sources": [
+    {
+     "file": "lore/CANON.md",
+     "line": 31,
+     "text": "| **O6** | **Everything proposed for the ledge, the bothy and their people is approved** (\"all proposed is greenlit\"): items P1 to P16 and P18 to P26 in `ROADMAP.md`. As hard facts: it is the first week of the thaw of S."
+    },
+    {
+     "file": "lore/atlas/4-the-citadels.md",
+     "line": 283,
+     "text": "**How it looks.** Field stone laid dry, under turf and heather: peat-dark sod, heather in clumps, dead grass, a crust"
+    },
+    {
+     "file": "lore/bestiary-additions/1-monsters-animals.md",
+     "line": 200,
+     "text": "- **Sleep and diet.** They lie up in folds and behind walls at night. Heather, moss, lichen, and the thatch off any"
+    },
+    {
+     "file": "lore/bestiary-additions/1-monsters-animals.md",
+     "line": 262,
+     "text": "- **Sleep and diet.** Standing, by day, in adits. Moss, heather, bark."
+    }
+   ],
+   "area_sheets": [
+    "z2:z2-18",
+    "z2:z2-59",
+    "z2:z2-61",
+    "z2:z2-62",
+    "z2:z2-74",
+    "z1:z1-2",
+    "z1:z1-3"
+   ],
+   "sheet_count": 7
+  },
+  {
+   "name": "fern",
+   "kind": "fern",
+   "where_the_lore_puts_it": "the Bell Road gorge",
+   "sources": [
+    {
+     "file": "lore/atlas/3-the-bell-road.md",
+     "line": 352,
+     "text": "**How it looks.** A grey bridge with a sag in its back, timbers laid over the damaged paving in a lane just wide enough for a handcart. Below it, the gorge: walls green with moss and fern in midwinter, steam lifting off "
+    },
+    {
+     "file": "lore/atlas/3-the-bell-road.md",
+     "line": 371,
+     "text": "**Finds.** Hauling rope (for a price, or by theft). Fern and watercress from the gorge in midwinter, the only greens on the upper road. Driftwood caught on the fallen tree: a cart wheel, a coffin lid, a Watch targe with "
+    }
+   ],
+   "area_sheets": [
+    "z2:z2-2"
+   ],
+   "sheet_count": 1
+  },
+  {
+   "name": "nettles",
+   "kind": "herb",
+   "where_the_lore_puts_it": "by old dung and middens",
+   "sources": [
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 577,
+     "text": "**Layout.** 1. The road and the milestone. 2. The keeper's house, roofless. 3. The stable, half-roofed, where travellers sleep. 4. The well and its sign. 5. The keeper's garden, gone to nettles, with one apple tree that "
+    },
+    {
+     "file": "lore/map-design/zones-more.md",
+     "line": 378,
+     "text": "- **The Dovecote** (28). A round stone tower with a pointed roof standing alone in a field of nettles and burned foundations. *Why:* Three Hungers have been put down (atlas). A manor's dovecote fed the lord's table on th"
+    },
+    {
+     "file": "lore/the-smothering.md",
+     "line": 675,
+     "text": "- Nettles, cress and pond-greens in the thaw, boiled."
+    }
+   ],
+   "area_sheets": [
+    "z3:z3-16"
+   ],
+   "sheet_count": 1
+  },
+  {
+   "name": "cress, watercress, pond-greens",
+   "kind": "herb",
+   "where_the_lore_puts_it": "by water",
+   "sources": [
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 65,
+     "text": "**Who is here.** About forty people. Margery Reeve (the warning book), Gil Rudd (the door), Joan Tallis (the stores), Ottor Blewitt (the fire), Cress (the rags), Lew Ashby (thatch, and the cough), Winna's two children (n"
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 371,
+     "text": "**Hooks.** The red-thread woman is the same mystery as Cress's mother in the novel. In The Long Account, Merewick shows what happens when a ledger meets the people it lists."
+    },
+    {
+     "file": "lore/atlas/3-the-bell-road.md",
+     "line": 371,
+     "text": "**Finds.** Hauling rope (for a price, or by theft). Fern and watercress from the gorge in midwinter, the only greens on the upper road. Driftwood caught on the fallen tree: a cart wheel, a coffin lid, a Watch targe with "
+    },
+    {
+     "file": "lore/atlas/5-the-deep.md",
+     "line": 45,
+     "text": "6. **The Lamp Gardens (new),** galleries where pale plants grow under cold light: white cress, blind roots, a grey vine with small sweet berries, the listeners' food."
+    },
+    {
+     "file": "lore/atlas/9-the-wilds-between.md",
+     "line": 270,
+     "text": "salt gone hard. Watercress in the outflow in midwinter."
+    },
+    {
+     "file": "lore/godot-people.md",
+     "line": 647,
+     "text": "**Cress, the rag-girl.** Ten. Boils the refuge's rags; every clean rag a survivor carries passed through her hands. Her"
+    },
+    {
+     "file": "lore/godot-people.md",
+     "line": 648,
+     "text": "mother set out a day ahead of her last winter and never arrived, and Cress asks every newcomer whether they saw a woman"
+    },
+    {
+     "file": "lore/godot-people.md",
+     "line": 650,
+     "text": "same, and Cress has never heard of Merewick.) *\"That rag's mine. I boiled it. Bring it back when you're done bleeding on"
+    }
+   ],
+   "area_sheets": [
+    "z3:z3-10"
+   ],
+   "sheet_count": 1
+  },
+  {
+   "name": "moss, peat-moss",
+   "kind": "moss",
+   "where_the_lore_puts_it": "all three",
+   "sources": [
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 200,
+     "text": "- **Marget's peat bank** (4). A short black cut in the moss below the ramp where Marget Sayle digs the peat for her"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 457,
+     "text": "| 47 | Smoke out of the moss | 2400, 560 | way |"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 1021,
+     "text": "| 55 | Moss on warm ground, the only green | 1625, 375 | way |"
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 16,
+     "text": "**How it looks.** From the road: grey reeds to the horizon, flat water reflecting a grey sky, dead trees, and here and there a roof. Off the road, and at night, it changes. The underburn glows red under the moss in the e"
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 134,
+     "text": "**At a glance.** Under the peat country of the east fen, the underburn has smouldered since the first winter, eating the peat from below. It has left a world of hollows under a crust of moss and root: ash halls, glowing "
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 138,
+     "text": "**How it looks.** From above: black cut banks, peat stacks nobody will burn, smoke rising from a hundred holes in the moss, and in places the ground fallen through into a smoking pit (*a fire-well*). Below: grey ash floo"
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 142,
+     "text": "1. **The cutters' banks.** The surface: long black peat faces, stacks, the cutters' huts, and smoke from the moss. The way in is a **fire-well**, with cutters' ladders down its side."
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 143,
+     "text": "2. **The Ash Halls.** The first hollows, burned out long ago and cold enough to walk. Floors of soft ash that hold every footprint. Roofs of root-mat sagging overhead, letting down grey light where the moss is thin."
+    }
+   ],
+   "area_sheets": [
+    "z3:z3-3",
+    "z3:z3-47",
+    "z3:z3-50",
+    "z2:z2-2",
+    "z2:z2-33",
+    "z1:z1-4"
+   ],
+   "sheet_count": 6
+  },
+  {
+   "name": "lichen",
+   "kind": "lichen",
+   "where_the_lore_puts_it": "stone, bone",
+   "sources": [
+    {
+     "file": "lore/atlas/8-the-wider-round.md",
+     "line": 88,
+     "text": "**At a glance.** Tundra and ice, the country of the **Hoarfolk**: reindeer herders and seal hunters with their own tongue. Their herds died between S.1 and S.5 on lichen that had taken up the ash. A people who measured w"
+    },
+    {
+     "file": "lore/atlas/9-the-wilds-between.md",
+     "line": 283,
+     "text": "S.5 on lichen that had taken up the ash. The Edge is where they left the last herd: a hundred reindeer frozen where they"
+    },
+    {
+     "file": "lore/bestiary-additions/1-monsters-animals.md",
+     "line": 33,
+     "text": "eats clinker, hot slag and the lichen on warm stone, and rasps at slag-iron when it finds it."
+    },
+    {
+     "file": "lore/bestiary-additions/1-monsters-animals.md",
+     "line": 200,
+     "text": "- **Sleep and diet.** They lie up in folds and behind walls at night. Heather, moss, lichen, and the thatch off any"
+    },
+    {
+     "file": "lore/bestiary-additions/1-monsters-animals.md",
+     "line": 317,
+     "text": "- **Sleep and diet.** On ledges. Lichen, moss, and salt and lime licked from rock and mortar."
+    },
+    {
+     "file": "lore/bestiary-additions/1-monsters-animals.md",
+     "line": 375,
+     "text": "- **Sleep and diet.** They do not seem to lie down. Bark, lichen, and salt wherever it is."
+    },
+    {
+     "file": "lore/map-design/zones-more.md",
+     "line": 646,
+     "text": "- **The Herd That Lay Down** (18). A valley in the eastern tundra so full of bones that from the rim it looks like unmelted snow. *Why:* The Hoarfolk's herds died between S.1 and S.5 on lichen that had taken up the ash. "
+    },
+    {
+     "file": "lore/the-round-and-the-long-account.md",
+     "line": 98,
+     "text": "- Their herds died between S.1 and S.5, on lichen that had taken up the ash. A people who measured wealth in animals now own none."
+    }
+   ],
+   "area_sheets": [
+    "z2:z2-5"
+   ],
+   "sheet_count": 1
+  },
+  {
+   "name": "corpse-cap (the bloom)",
+   "kind": "fungus",
+   "where_the_lore_puts_it": "on the dead",
+   "sources": [
+    {
+     "file": "lore/CANON.md",
+     "line": 43,
+     "text": "| **O18** | **Last night's other proposals are approved** (\"everything that was done and proposed last night in all 5 chats I approve of\"; then \"yes\" to the answers below), 2026-11-24. This approves: Marget Sayle's line "
+    },
+    {
+     "file": "lore/CANON.md",
+     "line": 204,
+     "text": "**corpse-caps**; lime and fire stop them. The Split Kiln's lime is worth as much for graves as"
+    },
+    {
+     "file": "lore/CANON.md",
+     "line": 206,
+     "text": "17. **Ash-lung (the Coughing)** *(archive)*: the grey cough, the crust, silence, the bloom."
+    },
+    {
+     "file": "lore/CANON.md",
+     "line": 230,
+     "text": "has no rest; healers suspect the bloom, which does not explain why a name works; carriers say"
+    },
+    {
+     "file": "lore/CANON.md",
+     "line": 279,
+     "text": "12, Garden Hands, Halwen Remnant, Grey Lash, ash-lung, corpse-caps, the"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 307,
+     "text": "corpse-caps fruited, and the Bottom has been spore ground, the **Spore Hollow**, ever since. Low, wet ground is"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 318,
+     "text": "a light, and has to decide that the one beside them is dead. In a few of the sick the bloom roots before the"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 591,
+     "text": "- The healers: the bloom is in the wet ground, and what moves them is the same rot that moves the"
+    }
+   ],
+   "area_sheets": [
+    "z1:z1-6",
+    "z1:z1-13"
+   ],
+   "sheet_count": 2
+  },
+  {
+   "name": "mushrooms (none eaten)",
+   "kind": "fungus",
+   "where_the_lore_puts_it": "anywhere",
+   "sources": [
+    {
+     "file": "lore/bestiary-additions/1-monsters-animals.md",
+     "line": 84,
+     "text": "that sheep graze up to it. Along its downhill side run six or eight slits like the gills of a mushroom. When it"
+    },
+    {
+     "file": "lore/bestiary.md",
+     "line": 605,
+     "text": "| Signs | A sweet smell of mushrooms where there should be rot; white threads in the soil |"
+    },
+    {
+     "file": "lore/the-kingdom-and-the-breaking.md",
+     "line": 225,
+     "text": "nothing, or hot stone, or mushrooms."
+    },
+    {
+     "file": "lore/the-smothering.md",
+     "line": 59,
+     "text": "mushrooms on the air stops conversation: that is not ash, that is spores (section 2)."
+    },
+    {
+     "file": "lore/the-smothering.md",
+     "line": 212,
+     "text": "- **They are a dust.** Finer than ash, pale grey-green, and sweet-smelling: the smell of mushrooms"
+    },
+    {
+     "file": "lore/the-smothering.md",
+     "line": 677,
+     "text": "**What is not eaten.** *Never eat anything white that grew from the ground.* No mushroom of any"
+    },
+    {
+     "file": "lore/the-smothering.md",
+     "line": 678,
+     "text": "kind is eaten in the Blackfen any more; the risk that a field mushroom is a corpse-cap has made the"
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "birch: dead woods, stumps, seedlings",
+   "kind": "tree",
+   "where_the_lore_puts_it": "the fen, the Bell Road",
+   "sources": [
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 258,
+     "text": "sheep-track detour over the Roofed Mile, exposed and unsafe for a cart. Side tracks to the lodge in the birch, the"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 268,
+     "text": "**What hunts.** Greymaw in the birch and on the drove road. The quarry-troll in the Split Kiln's cut and on the high"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 310,
+     "text": "| 34 | Greymaw in the birch on the drove road | 500, 1960 | hunt |"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 325,
+     "text": "| 49 | The lower track's turning into the birch | 740, 2206 | way |"
+    },
+    {
+     "file": "lore/atlas/3-the-bell-road.md",
+     "line": 134,
+     "text": "**Who is here.** Seven households, about thirty people (new). **Ossa Denn**, the farrier (see `../people/the-bell-road-and-the-measures.md`). Carriers changing animals. Greymaw in the birch along the drove road."
+    },
+    {
+     "file": "lore/atlas/3-the-bell-road.md",
+     "line": 148,
+     "text": "*Shelter · 17 miles up the Bell Road, 3 miles off the lower track below Halwen · an abandoned burners' lodge in the birch woods · held by the Gutter Kin after the move · danger II · lore, with new details marked*"
+    },
+    {
+     "file": "lore/atlas/3-the-bell-road.md",
+     "line": 150,
+     "text": "**At a glance.** A charcoal-burners' lodge deep in white birch, ringed by the burning floors: perfect black circles where the clamps stood, still bare of any growing thing after thirty years."
+    },
+    {
+     "file": "lore/atlas/3-the-bell-road.md",
+     "line": 152,
+     "text": "**History.** For two centuries the Citadels' furnaces ate charcoal, and the burners' lodges along the lower Bell Road made it: birch cut in winter, stacked into clamps, covered with turf and burned slow for a week. The l"
+    }
+   ],
+   "area_sheets": [
+    "z2:z2-34",
+    "z2:z2-49",
+    "z2:z2-67",
+    "z2:z2-73"
+   ],
+   "sheet_count": 4
+  },
+  {
+   "name": "alder",
+   "kind": "tree",
+   "where_the_lore_puts_it": "the fen",
+   "sources": [
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 513,
+     "text": "punt (12 more), Merewick, the Nine Stakes and the bargain road, Dunmere on its mere, Tavin's road station and Alder"
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 593,
+     "text": "*Abandoned holdings · beyond Tavin's road station, in an alder carr · empty since the first autumn · danger II · lore names, details (new)*"
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 595,
+     "text": "**At a glance.** Three neighbouring farmsteads in an alder carr whose households left for Dunmere in the first autumn and never came back: doors shut, a wedding blanket still on a bed, a dog's bowl by a step."
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 597,
+     "text": "**History.** The first refugees to reach Dunmere came from here, asking for one night inside the walls (`../dunmere-first-arrivals.md`). They left in a hurry. Garran Vey's son **Oren**, twenty, was told to follow the tra"
+    },
+    {
+     "file": "lore/items-and-texts.md",
+     "line": 103,
+     "text": "A round shield of alder planks (the fen's own tree, light and slow to split), glued with hide"
+    },
+    {
+     "file": "lore/items-and-texts.md",
+     "line": 105,
+     "text": "anyone with alder, glue and a rim can make one, and the rim is the costly part: usually a cart"
+    },
+    {
+     "file": "lore/items-and-texts.md",
+     "line": 114,
+     "text": "**Proposed description:** `Alder planks under boar rawhide, rimmed with a cut-down cart tyre. Fen-made, and it splinters like it.`"
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "willow, withy",
+   "kind": "tree",
+   "where_the_lore_puts_it": "Withy Bottom",
+   "sources": [
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 300,
+     "text": "**What it was.** **Withy Bottom**, a shallow dip at the yard's west edge that holds water, where willows once"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 301,
+     "text": "grew and carters cut withies for hurdles. It was low, wet and out of the way, which is why it became what it"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 305,
+     "text": "and the waystation had no churchyard. The Watch dug a **lime pit** in Withy Bottom. Then the lime ran out (the"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 334,
+     "text": "barrel (v08) tipped off the back, and a low hump where the ox lies. Low and rooted stumps for dead willows, and"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 620,
+     "text": "| Spore Hollow | Withy Bottom, the lime pit | Around (-20, -2.5) | Spore ground | Cart; three husks |"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 642,
+     "text": "relief crates and the dry box · Withy Bottom and its lime pit · the Causeway Delph · the Long Stable · the"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 403,
+     "text": "Delph. The Unnamed in the Drowned Graves. Walking blooms in Withy Bottom. The ork pack at the Fen Gate, until the gap"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 423,
+     "text": "| 13 | Withy Bottom (the Spore Hollow) | 250, 690 | atlas |"
+    }
+   ],
+   "area_sheets": [
+    "z3:z3-13",
+    "z3:z3-16",
+    "z3:z3-42"
+   ],
+   "sheet_count": 3
+  },
+  {
+   "name": "bog-pine, pine stumps",
+   "kind": "tree",
+   "where_the_lore_puts_it": "in the peat; the upland edge",
+   "sources": [
+    {
+     "file": "lore/atlas/8-the-wider-round.md",
+     "line": 140,
+     "text": "**How it looks.** From the Marrow Passes the Weald is a wall of grey to the horizon, then a hard line, then green. In the Standing Dead the trunks are grey and barkless with nothing growing under them, silent, the light "
+    },
+    {
+     "file": "lore/bestiary-additions/3-fish-insects.md",
+     "line": 372,
+     "text": "- **Sleep and diet.** Dead pine and oak."
+    },
+    {
+     "file": "lore/bestiary-additions/3-fish-insects.md",
+     "line": 391,
+     "text": "- **Sleep and diet.** Honeydew off the pines."
+    },
+    {
+     "file": "lore/items-and-texts.md",
+     "line": 121,
+     "text": "A stave with a head of rag wound tight and dipped in pitch. The pitch is boiled from **bog-pine**:"
+    },
+    {
+     "file": "lore/items-and-texts.md",
+     "line": 122,
+     "text": "the resinous roots of old pines that peat-cutters dig out of the peat, whose splits burn like"
+    },
+    {
+     "file": "lore/items-and-texts.md",
+     "line": 130,
+     "text": "**Proposed description:** `Rag wound on a stave and dipped in bog-pine pitch. A light means fuel, not safety. Fire burns spores.`"
+    },
+    {
+     "file": "lore/items-and-texts.md",
+     "line": 348,
+     "text": "| Pitch and torches (bog-pine), tallow, eel oil | Nails (re-forged from scrap) | Paper, ink of any quality |"
+    },
+    {
+     "file": "lore/items-and-texts.md",
+     "line": 378,
+     "text": "**Fuel.** Peat for the hearth (wet, smoky, slow), bog-pine for light, tallow and oil for lamps. The"
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "oak, bog-oak",
+   "kind": "tree",
+   "where_the_lore_puts_it": "the fen",
+   "sources": [
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 155,
+     "text": "**The Bank folk (new),** about thirty people descended from the cutters who would not leave. They cook on the underburn and never need fuel. Most of them cough, because the air down here is bad. The fen fears them and bu"
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 169,
+     "text": "**Finds.** Bog-oak, black and hard enough to make tools. The Sleepers' ornaments, which the Bank folk forbid anyone to take. Peat-bricks for fuel. The bronze bell. Warm shelter for a winter."
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 631,
+     "text": "**Wonder and mystery.** Bog-oak in the cut faces, black trunks older than the kingdom. The slane standing in the moss over Amis's sink."
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 635,
+     "text": "**Finds.** The last stack, 23 kg to a carry. Bog-oak. Brede's spare slane. Amis's slane, if you are fool enough to go for it."
+    },
+    {
+     "file": "lore/bestiary-additions/3-fish-insects.md",
+     "line": 390,
+     "text": "- **Ground.** Hollow oaks and the steadings' log hives."
+    },
+    {
+     "file": "lore/godot-people.md",
+     "line": 279,
+     "text": "turves to dry. The axe is for bog-oak, the drowned roots that stop a slane dead. A cutter's arms and back"
+    },
+    {
+     "file": "lore/godot-people.md",
+     "line": 283,
+     "text": "of their life, and can bring the axe through bog-oak in one heavy blow. They are short of breath after any"
+    },
+    {
+     "file": "lore/map-design/zones-more.md",
+     "line": 119,
+     "text": "| 68 | The Black Oaks [PROPOSED] | 110, 1290 | new |"
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "thorn tree",
+   "kind": "tree",
+   "where_the_lore_puts_it": "Saint Vey's Fold; the rock at the Steps",
+   "sources": [
+    {
+     "file": "lore/map-design/zones-more.md",
+     "line": 67,
+     "text": "- **The Lambing Chapel** (61). A roofless field chapel no bigger than a byre, alone on the west moor, with a small bell hanging in a thorn tree beside it. *Why:* Saint Vey's Fold shows the Keeping blessed flocks on this "
+    },
+    {
+     "file": "lore/people/the-fen.md",
+     "line": 239,
+     "text": "**Carries.** The Steps' oil and the hospice keys; a staff cut from the rock's one thorn tree."
+    },
+    {
+     "file": "lore/people-additions/looks.md",
+     "line": 204,
+     "text": "A very old woman, past eighty, and very straight, as if age had pulled her upward. White hair in a small hard knot, a long fine-lined face, pale blue eyes that do not flinch at a name. An undyed Keeper's habit with the h"
+    },
+    {
+     "file": "lore/people-additions/looks.md",
+     "line": 208,
+     "text": "- **Carries:** A threshold stick of blackthorn; salt in a horn."
+    },
+    {
+     "file": "lore/people-additions/looks.md",
+     "line": 1134,
+     "text": "A woman of about fifty-eight who was a hewer once and still has the frame of one: wide shoulders gone thin, the bones of them sharp under a quilted jacket thirty years old. Thirty winters under the ledge have weathered h"
+    }
+   ],
+   "area_sheets": [
+    "z2:z2-61"
+   ],
+   "sheet_count": 1
+  },
+  {
+   "name": "apple",
+   "kind": "tree",
+   "where_the_lore_puts_it": "the Last Gardens; the Drowned Orchard",
+   "sources": [
+    {
+     "file": "lore/CANON.md",
+     "line": 45,
+     "text": "| **O20** | **The map design pass is accepted** (\"I accept proposals and proceed\"; \"I accept all, proceed\"; \"I accept all\"), 2026-12-13. Every location on the map has a floor plan and its detail (materials, how it is bui"
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 577,
+     "text": "**Layout.** 1. The road and the milestone. 2. The keeper's house, roofless. 3. The stable, half-roofed, where travellers sleep. 4. The well and its sign. 5. The keeper's garden, gone to nettles, with one apple tree that "
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 587,
+     "text": "**Finds.** Good water. Apples in autumn. In the keeper's house hearth, a hidden box (new): Tavin's Crown seal, his road-book of every traveller to S.2, and a letter to a daughter in the Downs."
+    },
+    {
+     "file": "lore/atlas/3-the-bell-road.md",
+     "line": 50,
+     "text": "7. **The south wall and its apple tree (new),** trained flat against the warm stone, bearing a handful of small hard apples a year."
+    },
+    {
+     "file": "lore/atlas/6-the-drowned-measures.md",
+     "line": 203,
+     "text": "**History.** The orchard was the measured fields' pride: apples for the Citadels' tables. A disputed masonry socket in it might restore an older reference for the whole basin."
+    },
+    {
+     "file": "lore/atlas/6-the-drowned-measures.md",
+     "line": 214,
+     "text": "**Who is here.** Nobody lives here. The plot households come for wood and, in autumn, for apples."
+    },
+    {
+     "file": "lore/atlas/6-the-drowned-measures.md",
+     "line": 218,
+     "text": "**Wonder and mystery.** Blossom over the flood. Apples in autumn, from trees standing in water."
+    },
+    {
+     "file": "lore/atlas/6-the-drowned-measures.md",
+     "line": 222,
+     "text": "**Finds.** Apples in autumn. Applewood. In the socket's footing, a surveyors' brass datum plate."
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "stumps, dead wood",
+   "kind": "dead",
+   "where_the_lore_puts_it": "all three",
+   "sources": [
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 227,
+     "text": "*Level: the open mud between the places; a tall stump south of the house (3.5, 7.5); rocks and a"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 235,
+     "text": "**What is there now.** Thirty years of mud and too few hands. The stumps are trees felled for fuel, and the dead"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 244,
+     "text": "- **The tall stump** south of the house was the gallows post. It has not been used since before the"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 297,
+     "text": "(-22.5, -1.5) on the west edge; a rooted stump on the way in (-14.5, 3.0). Banner: \"the Spore Hollow"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 334,
+     "text": "barrel (v08) tipped off the back, and a low hump where the ox lies. Low and rooted stumps for dead willows, and"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 443,
+     "text": "**Props.** ENV-009 square stump pillars between the standing piers so the row of stalls reads, and broken"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 512,
+     "text": "gatepost stumps and a half-buried threshold at the gap: the toll arch's footing. In the angle, ENV-008 leaves"
+    },
+    {
+     "file": "lore/act-one-the-outskirts.md",
+     "line": 542,
+     "text": "Watch died standing on it; that someone was sent down the culvert for help that did not exist, and it was the"
+    }
+   ],
+   "area_sheets": [
+    "z3:z3-63",
+    "z2:z2-20"
+   ],
+   "sheet_count": 2
+  },
+  {
+   "name": "primrose",
+   "kind": "flower",
+   "where_the_lore_puts_it": "the venting slopes",
+   "sources": [
+    {
+     "file": "lore/atlas/4-the-citadels.md",
+     "line": 206,
+     "text": "**How it looks.** A long hillside of turf and grey stone under the black scarp, steaming. Where the vents open, the air shakes like air over a fire. In late winter: green turf when everything else is grey, primroses, col"
+    },
+    {
+     "file": "lore/held-the-gate.md",
+     "line": 50,
+     "text": "a stone at the lower gate (26) and Rafe brings it home (30). He picks a primrose for Rafe (25) and knows him by it"
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "coltsfoot",
+   "kind": "flower",
+   "where_the_lore_puts_it": "the venting slopes",
+   "sources": [
+    {
+     "file": "lore/atlas/4-the-citadels.md",
+     "line": 206,
+     "text": "**How it looks.** A long hillside of turf and grey stone under the black scarp, steaming. Where the vents open, the air shakes like air over a fire. In late winter: green turf when everything else is grey, primroses, col"
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "cabbage, kale, turnips, onions",
+   "kind": "crop",
+   "where_the_lore_puts_it": "the Last Gardens",
+   "sources": [
+    {
+     "file": "lore/atlas/3-the-bell-road.md",
+     "line": 40,
+     "text": "**How it looks.** Six stone cottages behind walls raised with roof tiles, broken quernstones and pieces of carved lintel. Four have no doors and their windows packed with rubble; two are heated and lived in. Green leaves"
+    },
+    {
+     "file": "lore/atlas/3-the-bell-road.md",
+     "line": 45,
+     "text": "2. **The beds,** walled plots of roots, cabbage and flax, with ash-screens on frames brushed every morning."
+    },
+    {
+     "file": "lore/bell-road-locations.md",
+     "line": 33,
+     "text": "Old kitchen plots behind raised stone walls, with residents sharing two heatable buildings among six cottages. Roots, cabbage, flax, screens brushed of ash, covered cistern, broth, boiled water, cloth, and strap repair. "
+    },
+    {
+     "file": "lore/halwen-house.md",
+     "line": 210,
+     "text": "One is marked *winter cabbage* on one side and *lamp oil* on the other."
+    },
+    {
+     "file": "lore/keeping-and-merewick.md",
+     "line": 81,
+     "text": "An assessment said it was subject to remission below. The continuation had already been cut apart. A search found it beneath the turnip bowl: chapel-roof timber had discharged the debt. Afterward they searched for contin"
+    },
+    {
+     "file": "lore/the-last-gardens.md",
+     "line": 13,
+     "text": "A woman is brushing ash from cabbage leaves with a bundle of feathers. She works carefully, holding each leaf from beneath so it does not tear."
+    },
+    {
+     "file": "lore/the-last-gardens.md",
+     "line": 113,
+     "text": "Roots and cabbage form the dependable part of their harvest. Flax provides some repair material and trade goods. Better-protected beds hold onions and whatever seed the households can obtain."
+    },
+    {
+     "file": "lore/the-smothering.md",
+     "line": 84,
+     "text": "cabbage costs what it costs."
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "flax",
+   "kind": "crop",
+   "where_the_lore_puts_it": "the Last Gardens",
+   "sources": [
+    {
+     "file": "lore/atlas/3-the-bell-road.md",
+     "line": 45,
+     "text": "2. **The beds,** walled plots of roots, cabbage and flax, with ash-screens on frames brushed every morning."
+    },
+    {
+     "file": "lore/bell-road-locations.md",
+     "line": 33,
+     "text": "Old kitchen plots behind raised stone walls, with residents sharing two heatable buildings among six cottages. Roots, cabbage, flax, screens brushed of ash, covered cistern, broth, boiled water, cloth, and strap repair. "
+    },
+    {
+     "file": "lore/items-and-texts.md",
+     "line": 165,
+     "text": "Gardens grow a little flax, and every household that can spins it. A gambeson takes a household"
+    },
+    {
+     "file": "lore/items-and-texts.md",
+     "line": 382,
+     "text": "**Rope.** Twisted from flax, reed, hide or horsehair. Rope hauls carts out of the wet, ties loads,"
+    },
+    {
+     "file": "lore/items-and-texts.md",
+     "line": 390,
+     "text": "**Cloth.** Linen is spun from what flax will grow, and wool from what sheep are left (ash-moth grubs"
+    },
+    {
+     "file": "lore/the-last-gardens.md",
+     "line": 113,
+     "text": "Roots and cabbage form the dependable part of their harvest. Flax provides some repair material and trade goods. Better-protected beds hold onions and whatever seed the households can obtain."
+    },
+    {
+     "file": "lore/the-smothering.md",
+     "line": 587,
+     "text": "flax, a little seed oil. It burns cleaner than pitch and costs more, and a flask also \"douses rags"
+    },
+    {
+     "file": "lore/the-smothering.md",
+     "line": 658,
+     "text": "- **Flax** for linen, oil and trade."
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "rye",
+   "kind": "crop",
+   "where_the_lore_puts_it": "sheltered strips; the wine terraces of Vauclere",
+   "sources": [
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 784,
+     "text": "| 23 | Rye strips sown in the thaw mud | 800, 590 | way |"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 1155,
+     "text": "valley round it: rye where vines stood, idle presses, gibbets at the crossroads from the last Hunger. Act II's court and"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 1173,
+     "text": "| 5 | Rye on the wine terraces | 590, 1010 | way |"
+    },
+    {
+     "file": "lore/atlas/10-zones.md",
+     "line": 1195,
+     "text": "to ears of rye. *Why:* the vines failed in S.2 (the Sour Years) and rye grows badly where they stood (atlas)."
+    },
+    {
+     "file": "lore/atlas/7-orlen-beyond-the-fen.md",
+     "line": 22,
+     "text": "**At a glance.** The kingdom's grain country. The march-lords sailed in S.3 and their stewards did not. Each walled **grange-hold** now sows rye in the thaw mud, hires **wintermen** to guard the granary, and takes a toll"
+    },
+    {
+     "file": "lore/atlas/7-orlen-beyond-the-fen.md",
+     "line": 36,
+     "text": "**Finds.** Rye. Wagons. Hired swords. News from the coast."
+    },
+    {
+     "file": "lore/atlas/8-the-wider-round.md",
+     "line": 24,
+     "text": "| Vauclere | Inland, behind the Sable Shore | Rye on the wine terraces; a boy called Osbert the Fifth |"
+    },
+    {
+     "file": "lore/atlas/8-the-wider-round.md",
+     "line": 382,
+     "text": "**At a glance.** A kingdom of wine, cloth and grain, ruled by Queen **Ysabeau** (crowned S.10) from **Saint-Aumere**. The vines failed in S.2, **the Sour Years**, and rye grows badly on the wine terraces now. Vauclere ha"
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "wheat and barley (failed)",
+   "kind": "crop",
+   "where_the_lore_puts_it": "failed in the open",
+   "sources": [
+    {
+     "file": "lore/atlas/4-the-citadels.md",
+     "line": 89,
+     "text": "2. **The upper courts,** collapsed into the workings in the first years: a terrace of broken stone where the Tarrant house stood. One wall of its plate showroom still stands at the edge, with cast plates hanging on it ov"
+    },
+    {
+     "file": "lore/held-the-gate.md",
+     "line": 92,
+     "text": "three sold for seed barley, one burned out)."
+    },
+    {
+     "file": "lore/the-kingdom-and-the-breaking.md",
+     "line": 126,
+     "text": "and sluices: rye and barley on the drained fields, peat cut and stacked for winter, reed for"
+    },
+    {
+     "file": "lore/the-smothering.md",
+     "line": 659,
+     "text": "- **Rye** in sheltered strips, in some years, if the thaw comes early. Wheat and barley have failed"
+    }
+   ],
+   "area_sheets": [],
+   "sheet_count": 0
+  },
+  {
+   "name": "herbs",
+   "kind": "herb",
+   "where_the_lore_puts_it": "the Steps’ garth; the venting slopes",
+   "sources": [
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 231,
+     "text": "5. **The hospice.** On the south shoulder: three wards stepped up the rock, an infirmary, a herb garth on terraces in the lee where things still grow, and a kitchen whose hearth has not gone out since S.0."
+    },
+    {
+     "file": "lore/atlas/2-the-blackfen.md",
+     "line": 257,
+     "text": "**Finds.** The Steps' register. Clean water at the third turn. Herbs from the garth. *Staunch*, if a Keeper will teach it. A family's name."
+    },
+    {
+     "file": "lore/atlas/4-the-citadels.md",
+     "line": 226,
+     "text": "**Finds.** The brass tags, heavy. Early herbs. Warmth."
+    },
+    {
+     "file": "lore/dunmere-first-arrivals.md",
+     "line": 115,
+     "text": "She had brought clean cloth, a small knife, dried beans, and a bundle of herbs she used for ordinary household remedies. She was not a healer, although people sometimes treated her as one because she was less frightened "
+    },
+    {
+     "file": "lore/people-additions/looks.md",
+     "line": 1880,
+     "text": "As on the night they reached Dunmere; how long ago that was is not settled (their granddaughter Ysolde keeps Garran's Lantern now). Dena Renn, twenty-seven and several months pregnant, a dark braid, a calm level face and"
+    },
+    {
+     "file": "lore/people-additions/looks.md",
+     "line": 1884,
+     "text": "- **Carries:** Clean cloth, a small knife, dried beans and herbs."
+    },
+    {
+     "file": "lore/people-additions/looks.md",
+     "line": 1888,
+     "text": "- **From the lore:** twenty-seven, several months pregnant, clean cloth, a small knife, dried beans, herbs, less frightened of blood."
+    }
+   ],
+   "area_sheets": [
+    "z1:z1-7"
+   ],
+   "sheet_count": 1
+  }
+ ]
+}
