@@ -20,6 +20,7 @@ import { surfTile } from './surface.js';
 import { makeFireLight } from './firelight.js';
 import { sway, wxScene, WxState, WX_OFF } from './wxlook.js';
 import { bakeHeights, stillWater, WATERU, OLDWATER } from './water.js';
+import { buildPlants, loadPlants, OLDPLANTS } from './plants.js';
 import { Score, NOMUSIC, BEATS as SCORE_BEATS } from './score.js';
 import { Sound, NOSOUND, step as sStep, swing as sSwing, impact as sImpact, body as sBody, bow as sBow, sling as sSling, beast as sBeast, working as sWorking, levelUp as sLevel, page as sPage, door as sDoor, stair as sStair, drownedBell } from './sound.js';
 import { stoneTile, stoneLike, weatherScene, markInside, sootFilm as sootFilm0, sootCrown as sootCrown0, WEATHER, WEATHER_BY_ZONE } from './stone.js';
@@ -757,7 +758,7 @@ const lamp = new THREE.PointLight(0xffa860, 13, 22, 1.5); root.add(lamp);
 const OLDLIGHT = /[?&]oldlight\b/.test(location.search), fireL = OLDLIGHT ? null : makeFireLight(root); let fireDark = 0.55;
 // ash-moths: the bestiary has them anywhere a flame burns, so a few turn round Edda's lamp
 const moths = new THREE.Points(new THREE.BufferGeometry().setAttribute('position', new THREE.BufferAttribute(new Float32Array(14 * 3), 3)), new THREE.PointsMaterial({ color: 0xd8d2c4, size: 0.07, transparent: true, opacity: 0.85 })); moths.frustumCulled = false; root.add(moths);
-let talk = null, wx = null; const wxs = new WxState(); let wxScan = 0;
+let talk = null, wx = null; const wxs = new WxState(); let wxScan = 0, PLANTS = null, plants = null;
 // ---- sound (sitting 120: sound.js). It wakes on the first key or click, as browsers require; M mutes; ?nosound has none.
 const snd = new Sound(); window.__sound = snd; const sndR = makeRng(12001), sndV = new THREE.Vector3(); let sndWas = { indoors: false, floor: 0, room: null }, sndLap = 0, sndLapT = 0, sndHowl = 40, sndBell = 30;
 snd.where = (x, z) => { sndV.set(x, camY + 1, z).applyMatrix4(camera.matrixWorldInverse); return { d: Math.hypot(x - camAt.x, z - camAt.z), pan: Math.max(-1, Math.min(1, sndV.x / Math.max(6, -sndV.z) * 1.4)) }; };
@@ -782,7 +783,7 @@ function threatNow() { if (!(mode === 'tactic' || mode === 'fight') || !tac) ret
 function scoreStep(dt) { if (NOMUSIC || !snd.on) return; if (!sco) sco = new Score(snd.ctx, snd.music); scoT -= dt; if (scoT > 0) return; scoT = 0.1;
   const run = story && story.run, done = story && story.done ? story.done.length : 0; if (run) scoRun = run.id; if (scoDone >= 0 && done > scoDone && scoRun) { sco.close(snd.ctx.currentTime + 0.3); scoRun = null; } scoDone = done;      /* a close only when a chapter being played ends */
   sco.set({ theme: COUNTRY === 'fen' ? 'fen' : R.zone === 'z1' ? 'high' : 'bell', night: state.part === 'night', wx: wx ? wx.id : 'ashfall', indoors: bank && bank.cur === 1 ? 2 : state.indoors ? 1 : 0, fight: threatNow(), beat: run && SCORE_BEATS[run.id] ? run.id : null, title: false }); sco.update(); }
-function soundStep(dt) { scoreStep(dt); if (!snd.on || !wx) return; const sh = (id) => wx.share(id), n = wx.now(), run = !!(keys.shift || state.run);
+function soundStep(dt) { if (plants) plants.view(camAt.x, camAt.z, tNow); scoreStep(dt); if (!snd.on || !wx) return; const sh = (id) => wx.share(id), n = wx.now(), run = !!(keys.shift || state.run);
   snd.ears(n.hearing, !!state.indoors || !!(bank && bank.cur === 1), sh('miasma'));
   for (const f of party) { if (!f.mesh || !f.mesh.visible) continue; const p = f.pos, s = f.sndS || (f.sndS = { x: p.x, z: p.z, acc: sndR() }); const d = Math.hypot(p.x - s.x, p.z - s.z); s.x = p.x; s.z = p.z;
     if (d > 3 || mode === 'fight' && !f.to) { s.acc = 0; continue; } s.acc += d; const stride = run ? 1.3 : 0.76;
@@ -1024,10 +1025,26 @@ function build(zoneData) {
   buildDen();
   if (R.zone === 'z3') fenWords();      // the Watch's words on the fen's north edge (sitting 107)
   if (!OLDSTONE && !/[?&]noweather\b/.test(location.search)) { WEATHER.value.set(...(WEATHER_BY_ZONE[R.zone] || [0.7, 0.7, 0.7])); state.weathered = weatherScene(root); }      // moss, lichen, run-off and ash on the stone (sitting 116: stone.js)
-  state.wxPatched = wxScene(root);      // V4 (sitting 119): low mist and a general wetness on everything else (wxlook.js)
   if (!OLDWATER) { const [bx0, bx1] = R.bounds.x, [bz0, bz1] = R.bounds.y, hb = bakeHeights(renderer, root, [bx0 - 300, bz0 - 300, bx1 + 300, bz1 + 300]); state.waterHeights = hb ? hb.meshes : 0;      // V5 (sitting 122): the ground's heights, for the water's depth
     if (COUNTRY !== 'upland') { GROUND_WATER.lv.value = WATER_Y; GROUND_WATER.box.value.set(-1e6, -1e6, 1e6, 1e6); }
     else if (dam) { const B = dam.lake; GROUND_WATER.lv.value = dam.lakeY; GROUND_WATER.box.value.set(B[0][0] + dam.ox - 40, B[0][1] + dam.oz - 40, B[1][0] + dam.ox + 40, B[1][1] + dam.oz + 40); } }
+  if (PLANTS && !OLDPLANTS) { const t1 = performance.now(), [bx0, bx1] = R.bounds.x, [bz0, bz1] = R.bounds.y, pl = state.places.map((q) => [q.x, q.z]);      // V6 (sitting 123): plants, by the catalogue (plants.js)
+    // where nothing may grow, drawn once into a 2 m grid: the ways and their verges, the places, the walls and solids, the lands' yards
+    const CS = 2, gx0 = bx0 - 20, gz0 = bz0 - 20, gw = Math.ceil((bx1 - bx0 + 40) / CS), gh = Math.ceil((bz1 - bz0 + 40) / CS), mask = new Uint8Array(gw * gh);
+    const mark = (x, z, r) => { const i0 = Math.max(0, Math.floor((x - r - gx0) / CS)), i1 = Math.min(gw - 1, Math.floor((x + r - gx0) / CS)), j0 = Math.max(0, Math.floor((z - r - gz0) / CS)), j1 = Math.min(gh - 1, Math.floor((z + r - gz0) / CS)); for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) mask[j * gw + i] = 1; };
+    const line = (ax, az, bx, bz, r) => { const L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.ceil(L / 1.5)); for (let k = 0; k <= n; k++) mark(ax + (bx - ax) * k / n, az + (bz - az) * k / n, r); };
+    for (const g of segs) line(g.ax, g.az, g.bx, g.bz, g.kind === 'road' ? ROAD_W / 2 + 1.4 : TRACK_W / 2 + 1);
+    for (const q of solid) line(q.ax, q.az, q.bx, q.bz, (q.r || 0.3) + 1);
+    for (const [a, b] of pl) mark(a, b, 7);
+    for (const L of lands) { const [[lx0, lz0], [lx1, lz1]] = L.bounds; for (let z = lz0 - 3; z <= lz1 + 3; z += CS) line(L.at[0] + lx0 - 3, L.at[1] + z, L.at[0] + lx1 + 3, L.at[1] + z, 0); }
+    const clear = (x, z) => { const i = Math.floor((x - gx0) / CS), j = Math.floor((z - gz0) / CS); if (i < 0 || j < 0 || i >= gw || j >= gh || mask[j * gw + i]) return false; return siteFloor(x, z) === null; };
+    // the ground's heights, read back from the water's bake (sitting 122) so a plant costs a lookup, not a walk of the land
+    let hRead = null; if (WATERU.rt) { const rt = WATERU.rt, n = rt.width, buf = new Float32Array(n * n * 4); try { renderer.readRenderTargetPixels(rt, 0, 0, n, n, buf); const B = WATERU.hBox.value; hRead = { buf, n, x0: B.x, z0: B.y, x1: B.z, z1: B.w }; } catch (e) { hRead = null; } }
+    const hFast = hRead ? (x, z) => { const { buf, n } = hRead, u = (x - hRead.x0) / (hRead.x1 - hRead.x0) * n - 0.5, v = (hRead.z1 - z) / (hRead.z1 - hRead.z0) * n - 0.5, i = Math.max(0, Math.min(n - 2, Math.floor(u))), j = Math.max(0, Math.min(n - 2, Math.floor(v))), fu = Math.min(1, Math.max(0, u - i)), fv = Math.min(1, Math.max(0, v - j));
+      const g = (a, b) => buf[(b * n + a) * 4]; const hv = g(i, j) * (1 - fu) * (1 - fv) + g(i + 1, j) * fu * (1 - fv) + g(i, j + 1) * (1 - fu) * fv + g(i + 1, j + 1) * fu * fv; return hv < -50 ? height(x, z) : hv; } : height;
+    plants = buildPlants({ zone: R.zone, kinds: PLANTS.kinds, stands: PLANTS.stands, bounds: [bx0, bz0, bx1, bz1], height: hFast, waterY, clear, places: pl, rng: makeRng(12301), sway, root });
+    state.plants = { total: plants.total, stands: plants.stands, cover: plants.cover, ms: Math.round(performance.now() - t1) }; }
+  state.wxPatched = wxScene(root);      // V4 (sitting 119): low mist and a general wetness on everything else (wxlook.js)
   const start = R.places.find((p) => p.id === hash) || R.places[0];
   const sx = start.at[0], sz = start.at[1] + 3;
   party.push(new Fig('rafe', sx, sz), new Fig('merrick', sx - 1.3, sz + 0.2), new Fig('edda', sx - 2.6, sz));
@@ -4659,7 +4676,7 @@ addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (mode === 'tactic') { const y0 = tac && tac.current() ? height(tac.current().x, tac.current().z) : 0; if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y0), p)) tacMoveTo(p.x, p.z); return; } if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { get tac() { return tac; }, get renderer() { return renderer; }, ground(x, z) { return height(x, z); }, get cover() { return cover; }, gearPanel, gearKit, gearGive, gearWear, gearTakeOff, gearHand, gearNow, get GEAR() { return GEAR; }, treePanel, treeChoose, treeOptions, treePending, treeChosen, partyUnit, get under() { return under; }, underFloor, startFight, tacMoveTo, tacTake, sheetsPanel, loadSheets, w10Stone, w10Boots, w11Choose, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { get tac() { return tac; }, get renderer() { return renderer; }, get plants() { return plants; }, ground(x, z) { return height(x, z); }, get cover() { return cover; }, gearPanel, gearKit, gearGive, gearWear, gearTakeOff, gearHand, gearNow, get GEAR() { return GEAR; }, treePanel, treeChoose, treeOptions, treePending, treeChosen, partyUnit, get under() { return under; }, underFloor, startFight, tacMoveTo, tacTake, sheetsPanel, loadSheets, w10Stone, w10Boots, w11Choose, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get ogres() { return ogres; }, get graven() { return graven; }, get lands() { return lands; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, SCENES, get halwenStones() { return halwenStones; }, halwenMark, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };
@@ -4668,6 +4685,7 @@ window.__region = { get tac() { return tac; }, get renderer() { return renderer;
   state.baked = await loadBaked(); R = await loadRegion(zone); const z = await loadZone(zone);
   if (R) { RLF = await loadRelief(zone); if (RLF) { const t1 = performance.now(); RLF.grid = reliefGrid(RLF); state.reliefMs = Math.round(performance.now() - t1); } }
   if (!R || !z) { say(`No region is built for ${zone}.`); $('title').textContent = 'No such country'; return; }
+  PLANTS = OLDPLANTS ? null : await loadPlants();
   state.zone = zone; const t0 = performance.now(); build(z); state.buildMs = Math.round(performance.now() - t0); resize();
   const still = location.search.includes('still'); for (let i = 0; i < 3; i++) step(0.016);
   if (!still) requestAnimationFrame(loop);
