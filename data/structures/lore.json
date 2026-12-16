@@ -1,0 +1,332 @@
+{
+ "made": "tools/gen_struct.js",
+ "status": "The lines here are the sheets' and the lore's own, found by search; which state a line points to is the search's reading, for ruling.",
+ "plans": [
+  {
+   "zone": "z3",
+   "plan": "watchhouse",
+   "kind": "building",
+   "place": "z3-11",
+   "name": "The Wayfarer's Watchhouse",
+   "lived": true,
+   "found": [
+    {
+     "state": "ruined",
+     "from": "lore/CANON.md:189",
+     "text": "13. The Wayfarer's Watchhouse *(in game)*: a ruined Crown waystation at the Causeway's fen end,"
+    },
+    {
+     "state": "fought",
+     "from": "lore/act-one-the-outskirts.md:613",
+     "text": "| Wayfarer's Watchhouse | Crown waystation; refuge since S.12 | x 1 to 9, z -7 to 1 | Goblin-held, stripped by the band | Supply Chest; two goblins |"
+    },
+    {
+     "state": "ruined",
+     "from": "lore/acts-two-and-three.md:22",
+     "text": "Act I: the Outskirts (early winter). Another file in this folder covers Act I's places. In brief: the survivor reaches the ruined Wayfarer's Watchhouse at the Causeway's fen end and makes it a shelter. That means lighting the hearth and gathering what the fire"
+    }
+   ]
+  },
+  {
+   "zone": "z3",
+   "plan": "causeway",
+   "kind": "building",
+   "place": "z3-36",
+   "name": "The toll house",
+   "lived": false,
+   "found": [
+    {
+     "state": "ruined",
+     "from": "sheet causeway-3",
+     "text": "dark on three floors; the top one is open to the sky | wind in the open floor; no bell | old fire, sal"
+    }
+   ]
+  },
+  {
+   "zone": "z3",
+   "plan": "corpseway",
+   "kind": "building",
+   "place": "z3-33",
+   "name": "Saint Ebbe's at Wick Hollow",
+   "lived": false,
+   "found": []
+  },
+  {
+   "zone": "z3",
+   "plan": "moss-hythe",
+   "kind": "land",
+   "place": "z3-6",
+   "name": "Moss Hythe",
+   "lived": true,
+   "found": []
+  },
+  {
+   "zone": "z3",
+   "plan": "bellwether-yard",
+   "kind": "land",
+   "place": "z3-17",
+   "name": "Bellwether Yard",
+   "lived": true,
+   "found": []
+  },
+  {
+   "zone": "z3",
+   "plan": "drowned-lantern",
+   "kind": "site",
+   "place": "z3-41",
+   "name": "The Drowned Lantern",
+   "lived": true,
+   "found": [
+    {
+     "state": "ruined",
+     "from": "sheet z3-41",
+     "text": "the lantern tower shows over the water; the upper floors are open to the sky | water on the front steps | wet stone, wood smok"
+    },
+    {
+     "state": "ruined",
+     "from": "sheet drowned-lantern-2",
+     "text": "roofless; open to the sky | rain on cobbles | wet straw, old horse | [\"the"
+    },
+    {
+     "state": "ruined",
+     "from": "sheet drowned-lantern-4",
+     "text": "open to the sky | rain; a lookout's cough | wet plaster | [\"the rooms open to the sky: lookouts stand here, in the rain\"] | [{\"what\":\"w"
+    },
+    {
+     "state": "ruined",
+     "from": "lore/godot-people.md:495",
+     "text": "East of the Fen Gate, wintering at the Drowned Lantern, a former Causeway inn on the far reach, roofless"
+    }
+   ]
+  },
+  {
+   "zone": "z2",
+   "plan": "bell-tender",
+   "kind": "building",
+   "place": "z2-20",
+   "name": "The Bell-Tender's House: the fifth tower, the quarry junction",
+   "lived": true,
+   "found": []
+  },
+  {
+   "zone": "z2",
+   "plan": "darnel-cross",
+   "kind": "building",
+   "place": "z2-33",
+   "name": "Darnel Cross",
+   "lived": true,
+   "found": [
+    {
+     "state": "patched",
+     "from": "sheet darnel-cross-3",
+     "text": "dim overhead: an oak trunk split along its length and propped with a cart-shaft | the split creaking | old dust"
+    }
+   ]
+  },
+  {
+   "zone": "z2",
+   "plan": "saint-veys-fold",
+   "kind": "land",
+   "place": "z2-7",
+   "name": "Saint Vey's Fold",
+   "lived": true,
+   "found": [
+    {
+     "state": "patched",
+     "from": "sheet saint-veys-fold-6",
+     "text": "one dust | [\"the Fold's houses: they trade iron, salt and leather for repaired metal, bone work and dry fuel\"] | [{\"what\":\"repai"
+    }
+   ]
+  },
+  {
+   "zone": "z2",
+   "plan": "split-kiln",
+   "kind": "land",
+   "place": "z2-27",
+   "name": "The Split Kiln",
+   "lived": true,
+   "found": []
+  },
+  {
+   "zone": "z2",
+   "plan": "charcoal-lodge",
+   "kind": "land",
+   "place": "z2-40",
+   "name": "The Old Charcoal Lodge and its burning floors",
+   "lived": true,
+   "found": []
+  },
+  {
+   "zone": "z2",
+   "plan": "last-gardens",
+   "kind": "land",
+   "place": "z2-41",
+   "name": "The Last Gardens",
+   "lived": true,
+   "found": [
+    {
+     "state": "ruined",
+     "from": "sheet last-gardens-4",
+     "text": "doors, their windows packed with rubble | none | drying roots | [\"the ruined cottages: stores, and drying\"] | []"
+    },
+    {
+     "state": "ruined",
+     "from": "data/books/z2.md:9",
+     "text": "At the road's foot are the Last Gardens, six stone cottages with the first green anyone has seen in miles, and Halwen House, the ruined great house of the family whose wealth was a share of the road's traffic. This winter the house is held in pieces: the Halwe"
+    }
+   ]
+  },
+  {
+   "zone": "z2",
+   "plan": "bent-span",
+   "kind": "land",
+   "place": "z2-2",
+   "name": "The Bent Span and its warm gorge",
+   "lived": true,
+   "found": []
+  },
+  {
+   "zone": "z2",
+   "plan": "spiral-fold",
+   "kind": "land",
+   "place": "z2-36",
+   "name": "The Spiral Fold",
+   "lived": true,
+   "found": []
+  },
+  {
+   "zone": "z2",
+   "plan": "hollowmere-dam",
+   "kind": "land",
+   "place": "z2-30",
+   "name": "Hollowmere Dam",
+   "lived": true,
+   "found": []
+  },
+  {
+   "zone": "z2",
+   "plan": "halwen-house",
+   "kind": "land",
+   "place": "z2-42",
+   "name": "Halwen House, the carriage drive",
+   "lived": true,
+   "found": [
+    {
+     "state": "ruined",
+     "from": "sheet halwen-house-6",
+     "text": "rooms open to the sky in places | wind in the rooms | wet plaster | [\"t"
+    }
+   ]
+  },
+  {
+   "zone": "z2",
+   "plan": "rooks-stair",
+   "kind": "land",
+   "place": "z2-22",
+   "name": "Rook's Stair, the upper gate",
+   "lived": true,
+   "found": []
+  },
+  {
+   "zone": "z1",
+   "plan": "site-z1-4",
+   "kind": "land",
+   "place": "z1-4",
+   "name": "Marget's peat bank",
+   "lived": false,
+   "found": []
+  },
+  {
+   "zone": "z1",
+   "plan": "site-z1-8",
+   "kind": "land",
+   "place": "z1-8",
+   "name": "The Warm Skeps",
+   "lived": false,
+   "found": []
+  },
+  {
+   "zone": "z1",
+   "plan": "site-z1-9",
+   "kind": "land",
+   "place": "z1-9",
+   "name": "The Boiling Stone",
+   "lived": false,
+   "found": []
+  },
+  {
+   "zone": "z1",
+   "plan": "site-z1-10",
+   "kind": "land",
+   "place": "z1-10",
+   "name": "The Slag Fall",
+   "lived": false,
+   "found": []
+  },
+  {
+   "zone": "z1",
+   "plan": "site-z1-18",
+   "kind": "land",
+   "place": "z1-18",
+   "name": "The Warm Shieling",
+   "lived": false,
+   "found": [
+    {
+     "state": "ruined",
+     "from": "sheet z1-18",
+     "text": "a roofless hut of dry field stone over a vent crack; its hea"
+    },
+    {
+     "state": "ruined",
+     "from": "sheet site-z1-18-1",
+     "text": "a roofless hut of dry field stone over a vent crack; its hea"
+    }
+   ]
+  },
+  {
+   "zone": "z1",
+   "plan": "site-z1-25",
+   "kind": "land",
+   "place": "z1-25",
+   "name": "The Downhill Den",
+   "lived": false,
+   "found": []
+  },
+  {
+   "zone": "z1",
+   "plan": "site-z1-27",
+   "kind": "land",
+   "place": "z1-27",
+   "name": "The Dropping Place",
+   "lived": false,
+   "found": []
+  },
+  {
+   "zone": "z1",
+   "plan": "site-z1-28",
+   "kind": "land",
+   "place": "z1-28",
+   "name": "The Ponies' Shelf",
+   "lived": false,
+   "found": []
+  },
+  {
+   "zone": "z1",
+   "plan": "site-z1-39",
+   "kind": "land",
+   "place": "z1-39",
+   "name": "Wilmot's Fold",
+   "lived": false,
+   "found": []
+  },
+  {
+   "zone": "z1",
+   "plan": "coldbarrow",
+   "kind": "land",
+   "place": "z1-30",
+   "name": "Coldbarrow, its north gate (SOUTH painted inside)",
+   "lived": true,
+   "found": []
+  }
+ ]
+}

@@ -495,6 +495,21 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
 - **Cost:** within the spread; built in 0.6 to 2.2 s. `?oldlife` shows the old.
 - **New:** every form, size, colour, count, hour and placing; the cranes on roofs (the lore says cold chimneys).
 
+## Sitting 125: the look pass, V8, structures
+
+- **Each built place's state from its own lines** (`data/structures/`, new): the 27 plans of Z3, Z2 and Z1 searched in their sheets,
+  their rooms' sheets, the lore and the area books for burned, ruined, fought over and patched, each with file and line. Ruined:
+  the Watchhouse (fought over too), the Causeway's tower, the Drowned Lantern, the Last Gardens, Halwen House, the site at z1-18.
+  Patched: Darnel Cross, Saint Vey's Fold. Kept where the sheets name people; the rest empty.
+- **Drawn by rule** (`game/js/struct.js`, new): roofs re-cut to bend, their ridges sagging from a few centimetres to half a metre
+  by state; holes with their battens showing; patches a shade off the roof's own colour; slipped slates; cracks down the bigger
+  wall faces; scorch on fought-over and burned walls; rubble at the foot of ruined and empty walls; a coping course on any fold or
+  pen wall under 1.3 m.
+- **Cost:** within the spread; built in 0.1 to 1.2 s. `?oldstruct` shows the old.
+- **Not done:** walls leaned or bent (that would move what the party walks against); nothing burned outright (no built plan's
+  lines say so).
+- **New:** every state read from a search, every amount of wear, the coping height.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
