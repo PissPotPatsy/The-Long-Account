@@ -134,7 +134,7 @@ export function buildAsh(scene) {
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('seed', new THREE.BufferAttribute(seed, 1));
   const m = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { t: { value: 0 }, c: { value: new THREE.Vector3() }, px: { value: 2 } },
     vertexShader: `attribute float seed; uniform float t; uniform vec3 c; uniform float px; varying float a;
-      void main(){ vec3 p = position; p.y = mod(p.y - t*(.5+seed*.7), 22.) - 3.; p.x = mod(p.x + t*(.35+seed*.3) + sin(t*.6+seed*30.)*.6 + 30. - c.x, 60.) - 30. + c.x; p.z = mod(p.z + 22. - c.z, 44.) - 22. + c.z;
+      void main(){ vec3 p = position; p.y = mod(p.y - t*(.5+seed*.7), 22.) - 3. + c.y; p.x = mod(p.x + t*(.35+seed*.3) + sin(t*.6+seed*30.)*.6 + 30. - c.x, 60.) - 30. + c.x; p.z = mod(p.z + 22. - c.z, 44.) - 22. + c.z;
         vec4 mv = modelViewMatrix * vec4(p,1.); gl_Position = projectionMatrix * mv; gl_PointSize = px * (1. + seed) * 9. / -mv.z; a = .35 + .5*seed; }`,
     fragmentShader: 'varying float a; void main(){ gl_FragColor = vec4(.78,.76,.72, a); }' });
   const pts = new THREE.Points(g, m); pts.frustumCulled = false; scene.add(pts); return m;

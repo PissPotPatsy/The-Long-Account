@@ -18,6 +18,7 @@ import { Cover, bladeClump } from './cover.js';
 import { shadeWall, quoins, driftGeo, dress, roofPanel, mergeBoxes } from './masonry.js';
 import { surfTile } from './surface.js';
 import { makeFireLight } from './firelight.js';
+import { RIM } from './rim.js';
 import { sway, wxScene, WxState, WX_OFF } from './wxlook.js';
 import { bakeHeights, stillWater, WATERU, OLDWATER } from './water.js';
 import { buildPlants, loadPlants, OLDPLANTS } from './plants.js';
@@ -51,6 +52,7 @@ renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.setPixelRatio(1
 const scene = new THREE.Scene(), root = new THREE.Group(); scene.add(root);
 scene.fog = new THREE.FogExp2(0x24282b, 0.0125); scene.background = scene.fog.color;      // O48: no black anywhere: where nothing stands, the haze
 const camera = new THREE.PerspectiveCamera(31, 16 / 9, 2, 700);
+const OLDCAM = /[?&]oldcam\b/.test(location.search), CAM_H = OLDCAM ? 10.2 : 8.7, CAM_D = OLDCAM ? 14.5 : 12.3;      // the play camera a little nearer, so people read larger (sitting 146; ?oldcam shows the old)
 const frame = new Frame(renderer, scene, root, camera), ash = buildAsh(root);
 let w11Dark = 1;      // W11's dark, 1 when the scene does not hold it
 const hemi = new THREE.HemisphereLight(0x9aa6b3, 0x5d564f, 1.7); root.add(hemi); const sunL = new THREE.DirectionalLight(0xff9a6a, 0.9); sunL.position.set(-21, 25, -50); root.add(sunL);
@@ -827,21 +829,22 @@ const fallM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, b
   vertexShader: `attribute float seed; uniform float t, sleet, cinder, frost; uniform vec3 c; varying vec4 col;
     void main(){ vec3 p = position; float kind = seed < .5 ? 0. : (seed < .8 ? 1. : 2.); float on = kind < .5 ? sleet : (kind < 1.5 ? cinder : frost);
       float vy = kind < .5 ? 15. : (kind < 1.5 ? 1.2 : .15), vx = kind < .5 ? 4. : (kind < 1.5 ? 11. + seed*6. : .2);
-      p.y = mod(p.y - t*vy*(.7+seed), 20.) - 2.; p.x = mod(p.x + t*vx + sin(t*2.+seed*40.)*(kind > .5 && kind < 1.5 ? .8 : .05) + 30. - c.x, 60.) - 30. + c.x; p.z = mod(p.z + 22. - c.z, 44.) - 22. + c.z;
+      p.y = mod(p.y - t*vy*(.7+seed), 20.) - 2. + c.y; p.x = mod(p.x + t*vx + sin(t*2.+seed*40.)*(kind > .5 && kind < 1.5 ? .8 : .05) + 30. - c.x, 60.) - 30. + c.x; p.z = mod(p.z + 22. - c.z, 44.) - 22. + c.z;
       vec4 mv = modelViewMatrix * vec4(p,1.); gl_Position = projectionMatrix * mv; gl_PointSize = on < .02 ? 0. : (kind < .5 ? 52. : (kind < 1.5 ? 60. : 30.)) / -mv.z * (.6 + seed);
       col = kind < .5 ? vec4(.62,.68,.74,.55*on) : (kind < 1.5 ? vec4(1.,.42+.3*fract(seed*7.),.08,.9*on*(.6+.4*sin(t*9.+seed*50.))) : vec4(.8,.9,1.,.7*on*step(.6, sin(t*3.+seed*90.)))); }`,
   fragmentShader: 'varying vec4 col; void main(){ gl_FragColor = col; }' });
 { const pts = new THREE.Points(fallG, fallM); pts.frustumCulled = false; root.add(pts); }
 // sleet and cinders fall as streaks: each is a short line from where it is back along the way it is going
 const streakN = 2600, streakG = new THREE.BufferGeometry(); { const p = new Float32Array(streakN * 6), sd = new Float32Array(streakN * 2), tl = new Float32Array(streakN * 2); for (let i = 0; i < streakN; i++) { const x = Math.random() * 60 - 30, y = Math.random() * 20, z = Math.random() * 44 - 22, r = Math.random(); for (let k = 0; k < 2; k++) { p.set([x, y, z], (i * 2 + k) * 3); sd[i * 2 + k] = r; tl[i * 2 + k] = k; } } streakG.setAttribute('position', new THREE.BufferAttribute(p, 3)); streakG.setAttribute('seed', new THREE.BufferAttribute(sd, 1)); streakG.setAttribute('tail', new THREE.BufferAttribute(tl, 1)); }
-const streakM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, c: { value: new THREE.Vector3() }, sleet: { value: 0 }, cinder: { value: 0 } },
-  vertexShader: `attribute float seed, tail; uniform float t, sleet, cinder; uniform vec3 c; varying vec4 col;
+const OLDSLEET = /[?&]oldsleet\b/.test(location.search);      // sitting 146: sleet's streaks longer and brighter so they read at play size; ?oldsleet shows the old
+const streakM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, c: { value: new THREE.Vector3() }, sleet: { value: 0 }, cinder: { value: 0 }, sLen: { value: OLDSLEET ? .05 : .06 }, sA: { value: OLDSLEET ? .5 : .62 } },
+  vertexShader: `attribute float seed, tail; uniform float t, sleet, cinder, sLen, sA; uniform vec3 c; varying vec4 col;
     void main(){ vec3 p = position; float cin = step(.62, seed), on = cin > .5 ? cinder : sleet;
       vec3 v = cin > .5 ? vec3(10. + seed*7., 1.0 + sin(t*1.7 + seed*60.)*1.6, 1.5*sin(seed*30.)) : vec3(4.2, -15.*(.75+seed*.5), .6);
-      float age = t*(.8+seed*.4); vec3 q = p + v*age; q.y = mod(q.y, 20.) - 2.; q.x = mod(q.x + 30. - c.x, 60.) - 30. + c.x; q.z = mod(q.z + 22. - c.z, 44.) - 22. + c.z;
-      q -= v * tail * (cin > .5 ? .05 : .05);
+      float age = t*(.8+seed*.4); vec3 q = p + v*age; q.y = mod(q.y, 20.) - 2. + c.y; q.x = mod(q.x + 30. - c.x, 60.) - 30. + c.x; q.z = mod(q.z + 22. - c.z, 44.) - 22. + c.z;
+      q -= v * tail * (cin > .5 ? .05 : sLen);
       vec4 mv = modelViewMatrix * vec4(q,1.); gl_Position = projectionMatrix * mv;
-      col = cin > .5 ? vec4(1., .45 + .35*fract(seed*7.), .1, on * (1. - tail*.6) * (.75 + .25*sin(t*9. + seed*50.))) : vec4(.6, .66, .72, on * .5 * (1. - tail*.7)); }`,
+      col = cin > .5 ? vec4(1., .45 + .35*fract(seed*7.), .1, on * (1. - tail*.6) * (.75 + .25*sin(t*9. + seed*50.))) : vec4(.6, .66, .72, on * sA * (1. - tail*.7)); }`,
   fragmentShader: 'varying vec4 col; void main(){ gl_FragColor = col; }' });
 { const ls = new THREE.LineSegments(streakG, streakM); ls.frustumCulled = false; root.add(ls); }
 // the level about the party: the lowest of where they stand and the mean of a ring 30 m out (water counts as its surface)
@@ -860,7 +863,7 @@ function weatherLook(dt) {
   scene.fog.density = 0.0125 * Math.pow(24 / n.sight, 0.62);
   const fc = new THREE.Color(0x24282b).lerp(new THREE.Color(0x2c3a2a), sh('miasma')).lerp(new THREE.Color(0x3a1f14), sh('squall') * 0.8).lerp(new THREE.Color(0x1d2733), sh('hoarfrost') * 0.8).lerp(new THREE.Color(0x1c2024), sh('sleet') * 0.6); scene.fog.color.copy(fc);
   hemi.intensity = (state.indoors ? 0.42 : 1) * ((SHADOWS ? 1.45 : 1.7) + 0.9 * sh('hoarfrost') + 0.35 * sh('calm') - 0.35 * sh('sleet') - 0.2 * sh('miasma')); hemi.color.set(0x9aa6b3).lerp(new THREE.Color(0xbfd6ff), sh('hoarfrost')).lerp(new THREE.Color(0xff9a6a), sh('squall') * 0.6).lerp(new THREE.Color(0xa9c49a), sh('miasma') * 0.5);
-  fallM.uniforms.t.value = tNow; fallM.uniforms.c.value.copy(camAt); fallM.uniforms.sleet.value = 0; fallM.uniforms.cinder.value = sh('squall') * 0.5; streakM.uniforms.t.value = tNow; streakM.uniforms.c.value.copy(camAt); const roofed = state.indoors ? 0.06 : 1; streakM.uniforms.sleet.value = sh('sleet') * roofed; streakM.uniforms.cinder.value = sh('squall') * roofed; fallM.uniforms.frost.value *= roofed; fallM.uniforms.frost.value = sh('hoarfrost');
+  fallM.uniforms.t.value = tNow; fallM.uniforms.c.value.set(camAt.x, OLDSLEET ? 0 : camY, camAt.z);      /* sitting 146: what falls is about the party's own height; it fell at sea level before, so in the hills it fell under the ground */ fallM.uniforms.sleet.value = 0; fallM.uniforms.cinder.value = sh('squall') * 0.5; streakM.uniforms.t.value = tNow; streakM.uniforms.c.value.set(camAt.x, OLDSLEET ? 0 : camY, camAt.z); const roofed = state.indoors ? 0.06 : 1; streakM.uniforms.sleet.value = sh('sleet') * roofed; streakM.uniforms.cinder.value = sh('squall') * roofed; fallM.uniforms.frost.value *= roofed; fallM.uniforms.frost.value = sh('hoarfrost');
   ash.uniforms.px.value = (state.indoors ? 0.15 : 1) * 2 * (sh('ashfall') + 0.5 * sh('miasma') + 0.6 * sh('sleet') + 0.8 * sh('squall'));        // nothing falls in the Calm or the frost
   { const out = sh('ashfall') + sh('squall') < 0.5; for (const h of herons) h.visible = out; }      // the lore: herons go to ground in ashfall and in a squall
   moths.visible = sh('sleet') < 0.5; lamp.intensity = 13 * (1 + 0.25 * sh('squall') - 0.3 * sh('sleet'));
@@ -896,6 +899,7 @@ function hourLook(dt) {
   sunDir.set(Math.cos(f.az) * 50 * Math.max(0.25, Math.cos(f.el)), 6 + Math.sin(Math.max(0, f.el)) * 60, -50 + Math.sin(f.az) * 18);      // east at dawn, high and to the south at noon, west at dusk
   const wu = frame.water && frame.water.material.uniforms; if (wu && wu.skyLo) { wu.skyLo.value.fromArray(mixOf('skyLo')); wu.skyHi.value.fromArray(mixOf('skyHi')); wu.glitC.value.fromArray(mixOf('glit')); }
   lampK = 1 + 0.45 * nt - 0.3 * dy; fireDark = Math.min(1, nt + dk * 0.55);
+  RIM.value = 0.06 + 0.3 * fireDark;      /* the edge of light on people and beasts, stronger as the light goes (rim.js, sitting 146) */
   if (townTime) townTime(clock.hour);      // Brackenreach's ladders and lamps by the hour (sitting 130)
   state.hour = Math.round(clock.hour * 100) / 100; state.part = part; state.sun = f.kind; state.clear = Math.round(f.clear * 100) / 100;
   if (part !== clock.part) { const first = clock.part === null; clock.part = part; onPart(part, first); const w = PART_SAY[part]; say(typeof w === 'string' ? w : f.kind === 'clear' && clock.hour >= 10 && clock.hour < 14.5 ? 'A clear noon: the sun burns through the ash, and things throw shadows.' : w[f.kind]); }
@@ -4989,12 +4993,12 @@ function step(dt) {
   { const cu = mode === 'tactic' && tac && tac.current(), cf = (cu && tacFig(cu)) || lead; camAt.lerp(new THREE.Vector3(cf.pos.x + 2.5 * (cf === lead ? lead.face : 0), 0, cf.pos.z * 1), Math.min(1, dt * 2.2)); }
   for (const c of cutaways) { const occ = c.z > lead.pos.z - 1 && c.z - lead.pos.z < 13 && Math.abs(camAt.x - c.x) < c.r + 3.5, t = occ ? 0.2 : 1; c.g.scale.y += (t - c.g.scale.y) * Math.min(1, dt * 6); }
   camY += ((Math.abs(lead.pos.y) > 1 ? lead.pos.y : 0) - camY) * Math.min(1, dt * 4);
-  { const vw = window.__region.view; if (vw && vw.eye) { camera.position.set(...vw.eye); camera.lookAt(...vw.at); } else { camera.position.set(camAt.x, (vw ? vw.h : 10.2) + camY, camAt.z + (vw ? vw.d : 14.5)); camera.lookAt(camAt.x, 1.0 + camY, camAt.z - 0.6); if (shake > 0) { camera.position.x += (Math.random() - 0.5) * shake; camera.position.y += (Math.random() - 0.5) * shake * 0.6; shake = Math.max(0, shake - dt * 1.5); } } }      // view: a higher look, or a fixed eye and target, for the stills only
+  { const vw = window.__region.view; if (vw && vw.eye) { camera.position.set(...vw.eye); camera.lookAt(...vw.at); } else { camera.position.set(camAt.x, (vw ? vw.h : CAM_H) + camY, camAt.z + (vw ? vw.d : CAM_D)); camera.lookAt(camAt.x, 1.0 + camY, camAt.z - 0.6); if (shake > 0) { camera.position.x += (Math.random() - 0.5) * shake; camera.position.y += (Math.random() - 0.5) * shake * 0.6; shake = Math.max(0, shake - dt * 1.5); } } }      // view: a higher look, or a fixed eye and target, for the stills only
   { const e = party[2]; lamp.position.set(e.pos.x + 0.6, e.pos.y + 2.1, e.pos.z + 1.6); lamp.intensity = e.away || lampGone() ? 0 : (13 + Math.sin(tNow * 9) * 0.8 + Math.sin(tNow * 23) * 0.5) * lampK; moths.visible = moths.visible && !e.away; }
   if (fireL) fireL.update(tNow, camAt.x, camAt.z, state.indoors ? 1 : fireDark);      // the fires' lights, the nearest few (sitting 118)
   { const a = moths.geometry.attributes.position, e = party[2]; for (let i = 0; i < 14; i++) { const ph = tNow * (1.3 + i * 0.17) + i * 2.4, rr = 0.35 + 0.3 * Math.sin(tNow * 0.7 + i); a.setXYZ(i, e.pos.x + 0.5 + Math.cos(ph) * rr, e.pos.y + 1.5 + Math.sin(ph * 1.7 + i) * 0.35, e.pos.z + 0.4 + Math.sin(ph) * rr); } a.needsUpdate = true; }
   if (talk) { talk.walk(dt, lead.dist !== talk.seen && !(wx && (wx.quiet || wx.deaf)), state.onWay ? (state.near && state.near.d < 45 ? 'near' : 'road') : 'off'); talk.seen = lead.dist; talk.frame(dt); }
-  ash.uniforms.t.value = tNow; ash.uniforms.c.value.copy(camAt);
+  ash.uniforms.t.value = tNow; ash.uniforms.c.value.set(camAt.x, OLDSLEET ? 0 : camY, camAt.z);      // sitting 146: about the party's height (it fell at sea level, under the hills)
   if (shadowsFollow.k = ((shadowsFollow.k || 0) + 1) % 30, SHADOWS) { if (shadowsFollow.k === 1) shadowsFollow(); else { sunL.target.position.set(camAt.x, camY, camAt.z); sunL.position.copy(sunL.target.position).addScaledVector(sunDir.clone().normalize(), 110); } }
   if (window.__region.draw !== false) frame.render(tNow, camera.position.distanceTo(new THREE.Vector3(camAt.x, camY + 1, camAt.z)), 0);      // held on the party at its own ground (the highland stands ~95 m up)
   const r = canvas.getBoundingClientRect(), v = new THREE.Vector3();
