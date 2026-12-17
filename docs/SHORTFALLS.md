@@ -17,7 +17,7 @@ sitting named.
    Greymaw den and the cable are out of reach. To do: the crossing as an act on the field, with the check and a fall into fast water.
 4. ~~**Low Harrow is not laid** (R).~~ **Done in sitting 131** (`data/dryways/`): the dry ways laid in Z3. Still short: no low water (the line always shows), no fog losing it, no stake-hand needed, the eels not drawn; the drowned town is Z4's. Was: Its dry ways (sheet 2) cross Z3's south; the drowned town (sheet 1) is Z4's. To do: lay the dry
    ways at Z3's stake-heads and junctions, south of the Causeway as O41 rules.
-5. **Still water reads pale, like paving, from above** (sittings 122, 127, 128). *In part, sitting 130:* seen from above it now gives back less sky (`post.js`, `?oldpale`); the far fen still takes the fog's pale, and there is no floating litter yet. The fen's mirror gives back a pale sky in the calm,
+5. ~~**Still water reads pale, like paving, from above** (sittings 122, 127, 128).~~ **Done in sitting 133**: the banks and reeds given back, its own dark body kept far off, litter near the eye. Still short: the litter does not drift. *In part, sitting 130:* seen from above it now gives back less sky (`post.js`, `?oldpale`); the far fen still takes the fog's pale, and there is no floating litter yet. The fen's mirror gives back a pale sky in the calm,
    so the Lower Market and the fords look paved. To do: darker water by depth, more of the banks given back, floating litter.
 6. **No bridges on the rivers; most crossings kept as they stand** (sitting 127). 14 of 17 crossings lie by a land or a place. To
    do: rule on the three the owner may want (the Last Coach, the Greymaw spillway, the Quarry-troll ground), with each beat checked.
@@ -42,7 +42,7 @@ sitting named.
 
 12. **Nothing has been watched in motion by Claude.** Every check is a still or a scripted run. To do: short recorded runs (frames
     stepped and joined) of a walk, a fight and a weather change, looked at before each ship.
-13. **Loading is slow and growing** (Z2 about 31 s, Z1 about 21 s, Z3 about 15 s on this software GPU). Every look pass added a
+13. ~~**Loading is slow and growing** (Z2 about 31 s, Z1 about 21 s, Z3 about 15 s on this software GPU).~~ **Much of it done in sitting 133**: Z2 about 22 s, Z1 13, Z3 12.6. Still the largest: life and props in Z2 (about 4 s), the houses and the people (1 to 2 s each), the finer ground in the hills (2 to 3 s). Was: Every look pass added a
     second or more. To do: the heights cached once a country, the rivers' and plants' lookups on grids, building lazily what is far.
 14. **W1's and W14's packs and Lew's last stand still play on the old fight** (sitting 94). To do: move them to the open rules' turns.
 15. ~~**Road travel that keeps walking** (R, O41) is not built.~~ **Done in sitting 132** (`game/js/travel.js`, J). Still short: no faster passing of time on a long walk; only known places of the country you are in; the map does not show the way chosen. Was: To do: on a way, set the company walking to a known place at a steady
@@ -67,5 +67,5 @@ sitting named.
 
 ## Order of work
 
-Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Sitting 131: 4 (Low Harrow's dry ways). Sitting 132: 15 (road travel). Then 5, 13, 14, 3, 10, 7, 8, 6, 16,
+Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Sitting 131: 4 (Low Harrow's dry ways). Sitting 132: 15 (road travel). Sitting 133: 5, and most of 13. Then 14, 3, 10, 7, 8, 6, 16,
 12 alongside every sitting, then the road map (19) in its order.

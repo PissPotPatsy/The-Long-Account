@@ -603,6 +603,13 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
   On arriving it names the place.
 - **The dry ways** only with Edda in the company.
 
+## Sitting 133: the far water; loading time
+
+- **Still water** gives back the banks and reeds, keeps its own dark body far off, and carries a little litter near the eye: a
+  stick, broken reed, scum where it lies still. From above it no longer reads as paving. `?oldpale` shows the old.
+- **Loading:** Z2 about 22 s (was 36), Z1 13 (was 23), Z3 12.6 (was 14.2) on this software GPU, the pictures the same to within
+  one part in 255. `state.loadMs` says where the time goes; `?oldload` shows the old.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the

@@ -901,7 +901,10 @@ function hourLook(dt) {
 }
 
 
+const OLDLOAD = /[?&]oldload\b/.test(location.search);      // sitting 133: ?oldload measures the hollows as before
+let LT0 = 0; const LT = (n) => { const t = performance.now(); (state.loadMs = state.loadMs || {})[n] = Math.round(t - LT0); LT0 = t; };      // sitting 133: where the loading goes, step by step
 function build(zoneData) {
+  LT0 = performance.now(); state.loadMs = { before: Math.round(LT0) };
   for (const r of R.routes) if (r.kind !== 'listen') for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i]; segs.push({ ax: a[0], az: a[1], bx: b[0], bz: b[1], L2: (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, kind: r.kind, route: r.id }); }
   COUNTRY = FEN.test(R.zone) ? 'fen' : 'upland'; state.country = COUNTRY;
   // each country's own grade (sitting 100, O54; new): the Causeway's fen cool and damp, the Bell Road warmer with its stone and its
@@ -921,6 +924,7 @@ function build(zoneData) {
       if (gal) { const g = galAt(x, z); if (g && g.s > -40 && g.s < gal.L + 40) k = Math.min(k, sst1(25, 45, Math.abs(g.d))); }      /* clear of the Roofed Mile's walls and roof */
       for (const p of R.places) { const [r0, r1] = /^(Wayside|Place)$/.test(p.kind) ? [14, 30] : [35, 55]; k = Math.min(k, sst1(r0, r1, Math.hypot(x - p.at[0], z - p.at[1]))); } return k; };      /* a hunting ground, a threshold, an atlas place or a great complex 35 m (a fight's ground), a wayside or a place 14 m (what is drawn at its mark) */
     riv = prepRivers({ rivers: RLF.C.rivers, cat: RIVERS.zones[R.zone], base: (x, z) => upland(x, z), keep, segs, roadHalf: ROAD_W / 2, trackHalf: TRACK_W / 2 }); state.rivers = { runs: riv.runs.length, water: riv.water.length, crossings: riv.crossings.length, ms: riv.ms }; }
+  LT('prep');
   const [x0, x1] = R.bounds.x, [z0, z1] = R.bounds.y, M = 90, step = 4;
   const nx = Math.ceil((x1 - x0 + 2 * M) / step), nz = Math.ceil((z1 - z0 + 2 * M) / step);
   // the ground, a height at every six metres, tinted by wetness and by a slow patchwork so no two fields look alike
@@ -928,23 +932,29 @@ function build(zoneData) {
   const pos = g.attributes.position, col = new Float32Array(pos.count * 3), gmx = new Float32Array(pos.count * 3);
   const patches = COUNTRY !== 'upland' ? [] : [...lands.map((L) => [L.at[0] + L.bounds[0][0] - 30, L.at[1] + L.bounds[0][1] - 30, L.at[0] + L.bounds[1][0] + 30, L.at[1] + L.bounds[1][1] + 30]), ...(gal ? [gal.box] : [])];
   const under = (x, z) => patches.some((P) => x > P[0] + 6 && x < P[2] - 6 && z > P[1] + 6 && z < P[3] - 6);
-  const paint = (x, z, h, col, i) => { const n = noise(x * 2.3 + 40, z * 2.3 - 17), wet = COUNTRY === 'fen' ? Math.max(0, Math.min(1, (0.05 - h) / 0.6)) : 0, v = 0.95 + n * 0.3 - wet * 0.35; col[i * 3] = v * (1 - wet * 0.1); col[i * 3 + 1] = v * (1 + n * 0.05); col[i * 3 + 2] = v * (0.96 + wet * 0.12);
-    if (COUNTRY === 'upland') { const top = Math.max(0, Math.min(1, (h - upLow(x, z)) * 0.25 + 0.5)), ash = Math.max(0, noise(x * 0.9 - 30, z * 0.9 + 12)), sx = height(x + 3, z) - height(x - 3, z), sz = height(x, z + 3) - height(x, z - 3), lit = Math.max(0.55, Math.min(1.3, 1 + (-sx - sz) * 0.09)), vv = v * lit;      // hill-shade, the light from the north-west
+  const paint = (x, z, h, col, i, S) => { const n = noise(x * 2.3 + 40, z * 2.3 - 17), wet = COUNTRY === 'fen' ? Math.max(0, Math.min(1, (0.05 - h) / 0.6)) : 0, v = 0.95 + n * 0.3 - wet * 0.35; col[i * 3] = v * (1 - wet * 0.1); col[i * 3 + 1] = v * (1 + n * 0.05); col[i * 3 + 2] = v * (0.96 + wet * 0.12);
+    if (COUNTRY === 'upland') { const top = Math.max(0, Math.min(1, (h - upLow(x, z)) * 0.25 + 0.5)), ash = Math.max(0, noise(x * 0.9 - 30, z * 0.9 + 12)), sx = S ? S[0] : height(x + 3, z) - height(x - 3, z), sz = S ? S[1] : height(x, z + 3) - height(x, z - 3), lit = Math.max(0.55, Math.min(1.3, 1 + (-sx - sz) * 0.09)), vv = v * lit;      // hill-shade, the light from the north-west
       col[i * 3] = vv * (0.86 + top * 0.12 + ash * 0.18); col[i * 3 + 1] = vv * (0.92 + top * 0.08 + ash * 0.1); col[i * 3 + 2] = vv * (0.8 + ash * 0.2); } const tn = lands.length ? landTint(x, z) : null; if (tn) { col[i * 3] *= tn[0]; col[i * 3 + 1] *= tn[1]; col[i * 3 + 2] *= tn[2]; } };
   // V2 (sitting 115): how much of each of the country's four ground tiles lies here: [wet or stone, ash, reed, lime or cinder]
   const GMIX = { lime: (R.places || []).filter((p) => /kiln|lime/i.test(p.name)).map((p) => p.at), slag: (R.places || []).filter((p) => /slag|cinder|vent/i.test(p.name)).map((p) => p.at) };
   const sst = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
-  const gCache = new Map(), gmixAt = (x, z, h, out, i) => { const gx = Math.round(x / 3), gz = Math.round(z / 3), key = gx * 100003 + gz, hit = gCache.get(key); if (hit) { out[i * 3] = hit[0]; out[i * 3 + 1] = hit[1]; out[i * 3 + 2] = hit[2]; return; } x = gx * 3; z = gz * 3; h = height(x, z);      /* worked on a three-metre lattice and kept, so the fine land patches cost nothing more */
+  const gCache = new Map(), hLat = new Map(), hAt = (gx, gz) => { const k = gx * 100003 + gz; let v = hLat.get(k); if (v === undefined) { v = height(gx * 3, gz * 3); hLat.set(k, v); } return v; };      /* sitting 133: each lattice point's height worked once, not up to nine times */
+  const gmixAt = (x, z, h, out, i) => { const gx = Math.round(x / 3), gz = Math.round(z / 3), key = gx * 100003 + gz, hit = gCache.get(key); if (hit) { out[i * 3] = hit[0]; out[i * 3 + 1] = hit[1]; out[i * 3 + 2] = hit[2]; return; } x = gx * 3; z = gz * 3; h = hAt(gx, gz);      /* worked on a three-metre lattice and kept, so the fine land patches cost nothing more */
     const n1 = noise(x * 0.9 + 13, z * 0.9 - 41), n2 = noise(x * 0.37 - 7, z * 0.41 + 19), n3 = noise(x * 2.1 + 3, z * 1.9 + 77);
-    const hol = (height(x + 8, z) + height(x - 8, z) + height(x, z + 8) + height(x, z - 8)) / 4 - h;      // a hollow lies lower than the ground round it
+    const hol = OLDLOAD ? (height(x + 8, z) + height(x - 8, z) + height(x, z + 8) + height(x, z - 8)) / 4 - h : (hAt(gx + 3, gz) + hAt(gx - 3, gz) + hAt(gx, gz + 3) + hAt(gx, gz - 3)) / 4 - h;      // a hollow lies lower than the ground round it (sitting 133: measured 9 m out on the lattice, was 8)
     let a = 0, b = 0, c = 0;
     if (COUNTRY === 'fen') { const wet = Math.max(0, Math.min(1, (0.05 - h) / 0.6)); a = sst(0.05, 0.6, wet + n3 * 0.15); b = (sst(0.35, 0.9, n1) * 0.35 + sst(0.08, 0.5, hol) * 0.4) * (1 - a); c = sst(0.3, 0.8, n2 + (wet > 0.05 && wet < 0.5 ? 0.3 : 0)) * 0.45 * (1 - a); }      /* the fen stays peat-dark: ash only in drifts and hollows, reed litter in patches and at the wet's edge */
-    else { const sx = height(x + 3, z) - height(x - 3, z), sz = height(x, z + 3) - height(x, z - 3), sl = Math.hypot(sx, sz) / 6; a = sst(0.16, 0.5, sl + n3 * 0.08) * 0.95 + sst(0.45, 0.8, n1) * 0.35; b = sst(0.15, 1.1, hol) * 0.85 + sst(0.3, 0.9, n2) * 0.25;
+    else { const sx = hAt(gx + 1, gz) - hAt(gx - 1, gz), sz = hAt(gx, gz + 1) - hAt(gx, gz - 1), sl = Math.hypot(sx, sz) / 6; a = sst(0.16, 0.5, sl + n3 * 0.08) * 0.95 + sst(0.45, 0.8, n1) * 0.35; b = sst(0.15, 1.1, hol) * 0.85 + sst(0.3, 0.9, n2) * 0.25;
       const near = (L, r) => L.reduce((m, q) => Math.max(m, sst(r, r * 0.3, Math.hypot(x - q[0], z - q[1]))), 0);
       c = R.zone === 'z1' ? Math.max(sst(0.35, 0.75, n2 * 0.7 + n3 * 0.3) * 0.75, near(GMIX.slag, 60) * 0.8) : Math.max(near(GMIX.lime, 32) * 0.7, sst(0.55, 0.9, n3) * 0.2); }
     const sum = a + b + c; if (sum > 1) { a /= sum; b /= sum; c /= sum; } gCache.set(key, [a, b, c]); out[i * 3] = a; out[i * 3 + 1] = b; out[i * 3 + 2] = c; };
   const galLow = (x, z, h, r = 20) => { const g2 = gal ? galAt(x, z) : null; return g2 && g2.s > -30 && g2.s < gal.L + 30 && Math.abs(g2.d) < r ? Math.min(h, upLow(g2.qx, g2.qz)) : h; };      // sitting 108: under the Roofed Mile the coarse ground drops to the gallery's floor first, so its six-metre slopes off the hill cannot cut through the arcade
-  for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i), h = height(x, z); pos.setY(i, under(x, z) ? galLow(x, z, h) - 2.5 : riv ? h - riv.sink(x, z) : h);      /* sitting 127: let down under the rivers' finer ground */ paint(x, z, h, col, i); gmixAt(x, z, h, gmx, i); }
+  // sitting 133: the hill-shade's slope read from the grid's own neighbours (k cells each way, scaled to the old six metres) instead of
+  // four more heights a vertex; at the grid's edge, as before. ?oldload works it as before
+  const slopeOf = (Hs, i, W, N, k, sc) => { const c = i % W, r = (i - c) / W; return OLDLOAD || c < k || c >= W - k || r < k || r >= N / W - k ? undefined : [(Hs[i + k] - Hs[i - k]) * sc, (Hs[i + k * W] - Hs[i - k * W]) * sc]; };
+  { const Hs = new Float32Array(pos.count); for (let i = 0; i < pos.count; i++) Hs[i] = height(pos.getX(i), pos.getZ(i));
+    for (let i = 0; i < pos.count; i++) { const x = pos.getX(i), z = pos.getZ(i), h = Hs[i]; pos.setY(i, under(x, z) ? galLow(x, z, h) - 2.5 : riv ? h - riv.sink(x, z) : h);      /* sitting 127: let down under the rivers' finer ground */ paint(x, z, h, col, i, COUNTRY === 'upland' ? slopeOf(Hs, i, nx + 1, pos.count, 1, 6 / (2 * step)) : undefined); gmixAt(x, z, h, gmx, i); } }
+  LT('ground');
   g.setAttribute('color', new THREE.BufferAttribute(col, 3)); g.setAttribute('gmix', new THREE.BufferAttribute(gmx, 3)); g.computeVertexNormals();
   const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, pos.getX(i) / 7, pos.getZ(i) / 7);
   // fen ground, drawn for this country: black peat, dead grass laid flat by the wind, standing wet in the hollows
@@ -967,10 +977,12 @@ function build(zoneData) {
         sp.setY(i, y); paint(x, z, y, sc, i); gmixAt(x, z, y, sgx, i); if (d > 1) { const k = Math.min(1, d / 900); sc[i * 3] *= 1 - k * 0.25; sc[i * 3 + 1] *= 1 - k * 0.22; sc[i * 3 + 2] *= 1 - k * 0.15; } }
       sg.setAttribute('color', new THREE.BufferAttribute(sc, 3)); sg.setAttribute('gmix', new THREE.BufferAttribute(sgx, 3)); sg.computeVertexNormals(); const su = sg.attributes.uv; for (let i = 0; i < su.count; i++) su.setXY(i, sp.getX(i) / 7, sp.getZ(i) / 7);
       const sk = new THREE.Mesh(sg, gMat({ polygonOffset: true, polygonOffsetFactor: 6, polygonOffsetUnits: 6 })); root.add(sk); state.surfaceOnly.push(sk); }
+    LT('skirt');
     // in the hills each land has its own finer ground laid over the country's, so a gorge, a kiln's yard or a fold's lanes are drawn true
     for (const [ax0, az0, ax1, az1] of patches) { const w = ax1 - ax0, d = az1 - az0, st = Math.max(w, d) > 200 ? 1.6 : 1.0, px = Math.ceil(w / st), pz = Math.ceil(d / st);
       const pg = new THREE.PlaneGeometry(px * st, pz * st, px, pz); pg.rotateX(-Math.PI / 2); pg.translate(ax0 + px * st / 2, 0, az0 + pz * st / 2);
-      const pp = pg.attributes.position, pc = new Float32Array(pp.count * 3), pgx = new Float32Array(pp.count * 3); for (let i = 0; i < pp.count; i++) { const x = pp.getX(i), z = pp.getZ(i), h = height(x, z); pp.setY(i, h); paint(x, z, h, pc, i); gmixAt(x, z, h, pgx, i); }
+      const pp = pg.attributes.position, pc = new Float32Array(pp.count * 3), pgx = new Float32Array(pp.count * 3), Hs = new Float32Array(pp.count), kk = Math.max(1, Math.round(3 / st)); for (let i = 0; i < pp.count; i++) { Hs[i] = height(pp.getX(i), pp.getZ(i)); pp.setY(i, Hs[i]); }
+      for (let i = 0; i < pp.count; i++) { const x = pp.getX(i), z = pp.getZ(i), h = Hs[i]; paint(x, z, h, pc, i, slopeOf(Hs, i, px + 1, pp.count, kk, 6 / (2 * kk * st))); gmixAt(x, z, h, pgx, i); }
       pg.setAttribute('color', new THREE.BufferAttribute(pc, 3)); pg.setAttribute('gmix', new THREE.BufferAttribute(pgx, 3)); pg.computeVertexNormals(); const pu = pg.attributes.uv; for (let i = 0; i < pu.count; i++) pu.setXY(i, pp.getX(i) / 7, pp.getZ(i) / 7);
       const pm = new THREE.Mesh(pg, gMat({ polygonOffset: false })); root.add(pm); state.surfaceOnly.push(pm); }
     // sitting 127: along each river, where its channel is cut, a finer ground a metre across and two along, so the banks are drawn true
@@ -981,6 +993,7 @@ function build(zoneData) {
           if (a) { const q0 = (a - 1) * NC, q1 = a * NC; for (let c = 0; c < NC - 1; c++) I.push(q0 + c, q0 + c + 1, q1 + c, q0 + c + 1, q1 + c + 1, q1 + c); } }
         const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(P, 3)); rg.setAttribute('color', new THREE.BufferAttribute(C, 3)); rg.setAttribute('gmix', new THREE.BufferAttribute(X, 3)); rg.setAttribute('uv', new THREE.BufferAttribute(UV, 2)); rg.setIndex(I); rg.computeVertexNormals(); nv += n * NC;
         const rm = new THREE.Mesh(rg, gMat({ polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 2 }));      /* the ways' ribbons lie over it, as over the country's own */ rm.userData.rivers = true; root.add(rm); state.surfaceOnly.push(rm); } k0 = -1; } } state.rivers.groundVerts = nv; } }
+  LT('fine ground');
   frame.water.scale.set(5, 5, 1); frame.water.position.set((x0 + x1) / 2, WATER_Y, (z0 + z1) / 2); if (COUNTRY === 'upland') { frame.water.visible = false; frame.noWater = true; }
   // the ways: a ribbon along each drawn line. A road is paved and stands a little proud on its bank; a track is worn earth.
   const roadM = new THREE.MeshLambertMaterial({ map: tex(tile('road', 256)) }), bankM = new THREE.MeshLambertMaterial({ map: tex(rubbleTile()) }), trackM = new THREE.MeshLambertMaterial({ map: tex(tile('mud', 128)), color: 0xb9a184 });
@@ -993,6 +1006,7 @@ function build(zoneData) {
   if (COUNTRY === 'upland') { roadM.map = tex(paleRoad()); trackM.map = tex(paleRoad()); trackM.color.set(0xa89e88); const vergeM = new THREE.MeshLambertMaterial({ map: tex(paleRoad()), color: 0x8e8a7c }); const up = (o) => (p) => height(p[0], p[1]) + o - 0.2;      // the pale road between its walls, laid on the hills
     for (const r of R.routes) { if (r.kind === 'listen') continue; const d = dense(r.pts); if (r.kind === 'road') { ribbon(d, ROAD_W + 0.9, up(0.12), vergeM, 2.4); ribbon(d, ROAD_W, up(0.235), roadM, 5); } else ribbon(d, TRACK_W, up(0.225), trackM, 2.4); }
     buildUpland(zoneData.sheets); buildTowers(zoneData.sheets); if (R.zone === 'z2') { buildHalwenStones(); buildBellSites(); } if (R.zone === 'z1') { buildFrostLine(); buildZ1Ruled(); buildVentSlopes(); } }
+  LT('ways and upland');
   const fl = (o) => (p) => o + fenLift(p[0], p[1]);
   if (COUNTRY !== 'upland') for (const r of R.routes) { if (r.kind === 'listen' || (DW && DW.ids.has(r.id))) continue; const d = dense(r.pts);      /* sitting 131: the dry ways look like nothing at all, no worn track */ if (r.kind === 'road') { ribbon(d, ROAD_W + 2.4, fl(0.12), bankM, 2.4); ribbon(d, ROAD_W, fl(0.23), roadM, 4); } else ribbon(d, TRACK_W, fl(0.09), trackM, 2.4); }
   for (const L of lands) for (const r of L.routes.filter((q) => COUNTRY !== 'upland' || q.k === 'track' || q.k === 'road')) ribbon(dense(r.pts.map((q) => [L.at[0] + q[0], L.at[1] + q[1]]), COUNTRY === 'upland' ? 1.5 : 6), TRACK_W, COUNTRY === 'upland' ? (p) => height(p[0], p[1]) + 0.03 : fl(0.09), trackM, 2.4);
@@ -1020,6 +1034,7 @@ function build(zoneData) {
   const snagM = new THREE.MeshLambertMaterial({ color: 0x1f1e1e }); let snags = 0;
   for (let i = 0; i < (COUNTRY === 'fen' ? 14000 : 0) && snags < 700; i++) { const [x, z] = spot(), h = height(x, z); if (h > WATER_Y - 0.1) continue; const hh = 1.6 + rnd() * 3.2, m = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.16 + rnd() * 0.1, hh, 5), snagM); m.position.set(x, WATER_Y + hh / 2 - 0.3, z); m.rotation.z = (rnd() - 0.5) * 0.35; m.rotation.x = (rnd() - 0.5) * 0.2; root.add(m); if (rnd() < 0.5) { const b = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.05, 0.9, 4), snagM); b.position.set(x + 0.3, WATER_Y + hh * 0.7, z); b.rotation.z = 1.0; root.add(b); } snags++; }
   state.sedge = sedge.length; state.snags = snags; state.herons = 0; state.heronTex = tex(heronPic());
+  LT('reeds');
   // the places, each at its own position, with what its sheet says is there
   const stoneM = new THREE.MeshLambertMaterial({ map: tex(gritTile()) }), woodM = new THREE.MeshLambertMaterial({ map: tex(woodTile()), color: 0x8a7460 }), dark = new THREE.MeshLambertMaterial({ color: 0x1d1b1a });
   const PM = { stoneM, woodM, dark, turf: new THREE.MeshLambertMaterial({ color: 0x3e3a26 }), withy: new THREE.MeshLambertMaterial({ color: 0x7a6a42, side: THREE.DoubleSide }), smoke: new THREE.MeshBasicMaterial({ color: 0x8a8478, transparent: true, opacity: 0.2, depthWrite: false, side: THREE.DoubleSide }), glow: new THREE.MeshBasicMaterial({ color: 0x7a2a08 }), puff: (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, 'rgba(96,92,86,0.32)'); g.addColorStop(1, 'rgba(96,92,86,0)'); x.fillStyle = g; x.fillRect(0, 0, 64, 64); return new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false }); })() };
@@ -1051,35 +1066,45 @@ function build(zoneData) {
     const tag = document.createElement('div'); tag.className = 'tag place'; tag.textContent = p.name; tag.hidden = true; marks.append(tag);
     state.places.push({ ...p, x, z, props, people, tag, anchors, hunts: (s.hunts || []).length });
   }
+  LT('places');
   // a room whose sheet keeps a fire ("one fire") and names a fluecowl over it, in a plan that draws no hearth: the
   // hearth is laid against the room's far end wall, where its chimney stands in the gable (new: set by rule, sitting 69)
   for (const b of houses) { if (b.marks.some((m) => m.t === 'fire')) continue; const ar = b.areas.find((a) => a.room && a.rect && (zoneData.sheets.get(a.room) || {}).hunts && zoneData.sheets.get(a.room).hunts.some((h) => /fluecowl/i.test(h.what || '')) && /\bfire\b|hearth/i.test(zoneData.sheets.get(a.room).light || '')); if (!ar) continue;
     const [[x0, z0], [x1, z1]] = ar.rect; b.marks.push({ t: 'fire', floor: ar.floor || 0, label: 'the hearth (new, by rule)', s: 1, at: x1 - x0 >= z1 - z0 ? [x1 - 1.6, (z0 + z1) / 2 + 1.5] : [(x0 + x1) / 2, z0 + 1.6] }); }
   for (const b of houses) buildHouse(b, zoneData);
   if (site) buildSite(site, zoneData);
+  LT('houses');
   for (const L of lands) (COUNTRY === 'upland' ? buildUpLand : buildLand)(L, zoneData);
+  LT('lands');
   buildGallery();
   if (DW) state.dry = buildDryWays(DW, { root, height, rng: makeRng(13107), WATER: WATER_Y, R });      // sitting 131: the stakes, their notches, the junction's ring
+  LT('gallery, dry ways');
   standPeople();
   if (R.deeps && R.deeps[0]) buildBank(R.deeps[0], zoneData);
   // Lew Ashby (his sheet: "in the game, at the Outside Fire's edge"), three paces from the fire, the coughers' rule
   { const of = state.places.find((p) => p.id === 'z3-10'); if (of) { let fx = of.x, fz = of.z, bd = 1e9; for (const [x, z] of litFires) { const d = Math.hypot(x - of.x, z - of.z); if (d < bd) { bd = d; fx = x; fz = z; } } lew = new Fig('lew', fx + 2.4, fz + 0.6, -1); lew.speed = 0; lew.update(0); state.lewAt = [fx + 2.4, fz + 0.6]; } }
   buildDen();
   if (R.zone === 'z3') fenWords();      // the Watch's words on the fen's north edge (sitting 107)
+  LT('people, bank, den');
   if (riv) { rivers = drawRivers(riv, { root, height, rng: makeRng(12717) }); Object.assign(state.rivers, { bridges: rivers.bridges, fords: rivers.fords, waterVerts: rivers.wverts }); }      // sitting 127 (rivers.js)
+  LT('rivers');
   if (!OLDSTONE && !/[?&]noweather\b/.test(location.search)) { WEATHER.value.set(...(WEATHER_BY_ZONE[R.zone] || [0.7, 0.7, 0.7])); state.weathered = weatherScene(root); }      // moss, lichen, run-off and ash on the stone (sitting 116: stone.js)
+  LT('weathering');
   if (STRUCT && !OLDSTRUCT) {      // V8 (sitting 125): every built place worn by the state its sheets and the lore give it (struct.js)
     const planAt = (x, z) => { for (const b of houses) if (Math.abs(x - b.at[0]) < b.half[0] + 3 && Math.abs(z - b.at[1]) < b.half[1] + 3) return b.plan; for (const L of lands) { const [[lx0, lz0], [lx1, lz1]] = L.bounds; if (x > L.at[0] + lx0 - 3 && x < L.at[0] + lx1 + 3 && z > L.at[1] + lz0 - 3 && z < L.at[1] + lz1 + 3) return L.plan; } for (const s of R.sites || []) if (s.at && Math.hypot(x - s.at[0], z - s.at[1]) < 45) return s.plan; return null; };
     struct = buildStruct({ root, cat: STRUCT, rng: makeRng(12511), planAt, zone: R.zone }); state.struct = struct.stats; }
+  LT('struct');
   if (!OLDWATER) { const [bx0, bx1] = R.bounds.x, [bz0, bz1] = R.bounds.y, hb = bakeHeights(renderer, root, [bx0 - 300, bz0 - 300, bx1 + 300, bz1 + 300]); state.waterHeights = hb ? hb.meshes : 0;      // V5 (sitting 122): the ground's heights, for the water's depth
     if (COUNTRY !== 'upland') { GROUND_WATER.lv.value = WATER_Y; GROUND_WATER.box.value.set(-1e6, -1e6, 1e6, 1e6); }
     else if (dam) { const B = dam.lake; GROUND_WATER.lv.value = dam.lakeY; GROUND_WATER.box.value.set(B[0][0] + dam.ox - 40, B[0][1] + dam.oz - 40, B[1][0] + dam.ox + 40, B[1][1] + dam.oz + 40); } }
+  LT('bake');
   let hFast = height; if ((PLANTS && !OLDPLANTS) || (LIFE && !OLDLIFE)) {
     // the ground's heights, read back from the water's bake (sitting 122) so a plant costs a lookup, not a walk of the land
     let hRead = null; if (WATERU.rt) { const rt = WATERU.rt, n = rt.width, buf = new Float32Array(n * n * 4); try { renderer.readRenderTargetPixels(rt, 0, 0, n, n, buf); const B = WATERU.hBox.value; hRead = { buf, n, x0: B.x, z0: B.y, x1: B.z, z1: B.w }; } catch (e) { hRead = null; } }
     hFast = hRead ? (x, z) => { const { buf, n } = hRead, u = (x - hRead.x0) / (hRead.x1 - hRead.x0) * n - 0.5, v = (hRead.z1 - z) / (hRead.z1 - hRead.z0) * n - 0.5, i = Math.max(0, Math.min(n - 2, Math.floor(u))), j = Math.max(0, Math.min(n - 2, Math.floor(v))), fu = Math.min(1, Math.max(0, u - i)), fv = Math.min(1, Math.max(0, v - j));
       const g = (a, b) => buf[(b * n + a) * 4]; const hv = g(i, j) * (1 - fu) * (1 - fv) + g(i + 1, j) * fu * (1 - fv) + g(i, j + 1) * (1 - fu) * fv + g(i + 1, j + 1) * fu * fv; return hv < -50 ? height(x, z) : hv; } : height;
   }
+  LT('read heights');
   if ((LIFE && !OLDLIFE) || (PROPS && !OLDPROPS)) { const t1 = performance.now(), [bx0, bx1] = R.bounds.x, [bz0, bz1] = R.bounds.y;      // V7 (sitting 124): small life and the signs of people (life.js)
     // what stands overhead: every drawn mesh but the plants, by its box, so a thing is never laid under a roof or inside a house
     const GC = 8, gridOf = () => new Map(), gput = (g, x0, z0, x1, z1, v) => { for (let i = Math.floor(x0 / GC); i <= Math.floor(x1 / GC); i++) for (let j = Math.floor(z0 / GC); j <= Math.floor(z1 / GC); j++) { const k = i * 100003 + j; let a = g.get(k); if (!a) g.set(k, a = []); a.push(v); } }, gget = (g, x, z) => g.get(Math.floor(x / GC) * 100003 + Math.floor(z / GC)) || [];
@@ -1100,6 +1125,7 @@ function build(zoneData) {
     life = buildLife({ zone: R.zone, cat: LIFE, root, rng: makeRng(12407), height: hFast, waterY, free, freeQuick, places, smoke, fireAt, fires: litFires.map(([x, z]) => [x, z]), segs, bounds: [bx0, bz0, bx1, bz1], roofs });
     life.free = freeQuick; state.life = { creatures: life.creatures, counts: life.counts, signs: life.signs, cover: life.cover, hearths: life.hearths, ms: Math.round(performance.now() - t1) }; }
     if (PROPS && !OLDPROPS) { props = buildProps({ zone: R.zone, cat: PROPS, root, rng: makeRng(12613), height: hFast, free, places, segs, hearths: life ? life.hearthList : [] }); state.props = props.counts; } }      // V9 (sitting 126): props by the hundred (props.js)
+  LT('life, props');
   if (PLANTS && !OLDPLANTS) { const t1 = performance.now(), [bx0, bx1] = R.bounds.x, [bz0, bz1] = R.bounds.y, pl = state.places.map((q) => [q.x, q.z]);      // V6 (sitting 123): plants, by the catalogue (plants.js)
     // where nothing may grow, drawn once into a 2 m grid: the ways and their verges, the places, the walls and solids, the lands' yards
     const CS = 2, gx0 = bx0 - 20, gz0 = bz0 - 20, gw = Math.ceil((bx1 - bx0 + 40) / CS), gh = Math.ceil((bz1 - bz0 + 40) / CS), mask = new Uint8Array(gw * gh);
@@ -1114,6 +1140,7 @@ function build(zoneData) {
     const clear = (x, z) => { const i = Math.floor((x - gx0) / CS), j = Math.floor((z - gz0) / CS); if (i < 0 || j < 0 || i >= gw || j >= gh || mask[j * gw + i]) return false; return siteFloor(x, z) === null; };
     plants = buildPlants({ zone: R.zone, kinds: PLANTS.kinds, stands: PLANTS.stands, bounds: [bx0, bz0, bx1, bz1], height: hFast, waterY, clear, places: pl, rng: makeRng(12301), sway, root });
     state.plants = { total: plants.total, stands: plants.stands, cover: plants.cover, ms: Math.round(performance.now() - t1) }; }
+  LT('plants');
   state.wxPatched = wxScene(root);      // V4 (sitting 119): low mist and a general wetness on everything else (wxlook.js)
   const start = R.places.find((p) => p.id === hash) || R.places[0];
   const sx = start.at[0], sz = start.at[1] + 3;
@@ -1121,6 +1148,7 @@ function build(zoneData) {
   for (const f of party) f.solid = true;
   camAt.set(sx, 0, sz); $('title').textContent = R.name.replace(/^Z\w+ · /, ''); state.ready = true;
   net = new TravelNet(R.routes.filter((r) => r.kind !== 'listen')); knownLoad(); know(start.id);      // sitting 132: the ways as a net to walk on (travel.js)
+  LT('end');
 }
 // ---- road travel that keeps walking (sitting 132; R, O41). J lists the known places (every place whose name has come up as the
 // company passed, kept in this browser); one chosen, the company walks the ways to it at a walk, the clock and the weather running as
