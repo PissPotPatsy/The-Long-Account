@@ -4,9 +4,9 @@
 // a walker off the road. Address: region.html#<zone> or region.html#<place id> to start at a place.
 import * as THREE from '../vendor/three.module.js';
 import { sheet, tile, reedTuft, heronPic, ANIM, SHEET_COLS, SHEET_ROWS, loadBaked } from './art.js';
-import { groundMaps, groundMaterial, GROUND_HOL, GROUND_HOL_BY, GROUND_WATER } from './ground.js';
+import { groundMaps, groundMaterial, GROUND_HOL, GROUND_HOL_BY, GROUND_WATER, GROUND_WET } from './ground.js';
 import { Talk, loadTalk, TALK_CSS, voiceFor } from './talk.js';
-import { Weather, loadWeather } from './weather.js';
+import { Weather, WeatherOld, loadWeather, loadWeatherSystem } from './weather.js';
 import { face as sunFace, part as dayPart, holds as whenHolds } from './sun.js';
 import { Frame } from './post.js';
 import { WATER_Y, buildAsh } from './world.js';
@@ -842,8 +842,17 @@ const streakM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false,
 { const ls = new THREE.LineSegments(streakG, streakM); ls.frustumCulled = false; root.add(ls); }
 // the level about the party: the lowest of where they stand and the mean of a ring 30 m out (water counts as its surface)
 function wxGround() { const v = window.__region && window.__region.view, c = v && v.at ? { x: v.at[0], z: v.at[2] } : camAt; if (!c) return null; const hw = (x, z) => Math.max(height(x, z), waterY(x, z)); let m = 0; for (let i = 0; i < 10; i++) { const a = i * 0.628; m += hw(c.x + Math.cos(a) * 30, c.z + Math.sin(a) * 30); } return Math.min(hw(c.x, c.z), m / 10); }
+// O56: the party and the people within earshot notice the weather (data/weather/system.json: party, heard; new lines, the folk names the lore's)
+const WX_KEY = 'long-account-weather-1', wxLater = []; let wxSys = null, wxSaveT = 0;
+function wxSave() { if (!wx || !wx.save || wx.pinned) return; try { localStorage.setItem(WX_KEY, JSON.stringify(wx.save())); } catch (e) { /* no storage */ } }
+function wxNotice(id) { if (!wxSys || !wx || wx.pinned && !window.__wxTalk) return; const lead = party[0]; if (!lead) return; const r = makeRng(Math.floor(tNow * 131) + 7);
+  if (talk && !state.indoors) { const opts = (wxSys.party[id] || []).filter((ex) => ex.every((l) => talk.here(l.who, l.say))); if (opts.length) talk.speak(opts[Math.floor(r() * opts.length)]); }
+  const near = []; for (const p of state.places || []) for (const q of p.people || []) if (q.fig && q.fig.mesh && q.fig.mesh.visible) near.push(q.fig); for (const b of houses) for (const q of b.people || []) if (q.fig && q.fig.mesh && q.fig.mesh.visible) near.push(q.fig);
+  const f = near.filter((g) => Math.hypot(g.pos.x - lead.pos.x, g.pos.z - lead.pos.z) < 22).sort((a, b) => Math.hypot(a.pos.x - lead.pos.x, a.pos.z - lead.pos.z) - Math.hypot(b.pos.x - lead.pos.x, b.pos.z - lead.pos.z))[0];
+  const heard = wxSys.heard[id] || []; if (f && talk && heard.length) talk.q.push({ at: talk.t + 4.5, who: '@' + f.pos.x.toFixed(2) + ',' + f.pos.z.toFixed(2) + ',' + (f.pos.y + 2.3).toFixed(2), say: heard[Math.floor(r() * heard.length)] });
+  state.wxNoticed = (state.wxNoticed || 0) + 1; }
 function weatherLook(dt) {
-  if (!wx) return 1; wx.tick(dt); const n = wx.now(), sh = (id) => wx.share(id);
+  if (!wx) return 1; wx.tick(dt); if (wx.save && tNow - wxSaveT > 20) { wxSaveT = tNow; wxSave(); } while (wxLater.length && wxLater[0].at <= tNow) wxLater.shift().fn(); const n = wx.now(), sh = (id) => wx.share(id);
   scene.fog.density = 0.0125 * Math.pow(24 / n.sight, 0.62);
   const fc = new THREE.Color(0x24282b).lerp(new THREE.Color(0x2c3a2a), sh('miasma')).lerp(new THREE.Color(0x3a1f14), sh('squall') * 0.8).lerp(new THREE.Color(0x1d2733), sh('hoarfrost') * 0.8).lerp(new THREE.Color(0x1c2024), sh('sleet') * 0.6); scene.fog.color.copy(fc);
   hemi.intensity = (state.indoors ? 0.42 : 1) * ((SHADOWS ? 1.45 : 1.7) + 0.9 * sh('hoarfrost') + 0.35 * sh('calm') - 0.35 * sh('sleet') - 0.2 * sh('miasma')); hemi.color.set(0x9aa6b3).lerp(new THREE.Color(0xbfd6ff), sh('hoarfrost')).lerp(new THREE.Color(0xff9a6a), sh('squall') * 0.6).lerp(new THREE.Color(0xa9c49a), sh('miasma') * 0.5);
@@ -943,7 +952,7 @@ function build(zoneData) {
     for (let i = 0; i < 1800; i++) { c.strokeStyle = ['#8a8a62', '#767c54', '#98946a', '#6a6e4c'][i % 4]; c.lineWidth = 1; const x = r() * 256, y = r() * 256, l = 2 + r() * 4, a = -1.9 + r() * 0.6; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * l, y + Math.sin(a) * l); c.stroke(); }
     for (let i = 0; i < 70; i++) { c.fillStyle = ['#8a8780', '#77746d', '#9a978f'][i % 3]; const x = r() * 250, y = r() * 250; c.beginPath(); c.ellipse(x, y, 1.5 + r() * 3, 1 + r() * 2, r() * 3, 0, 7); c.fill(); }
   }
-  GROUND_HOL.value.set(...(GROUND_HOL_BY[COUNTRY === 'fen' ? 'fen' : R.zone] || [0, 1, 0])); const gMaps = /[?&]oldground\b|[?&]flatground\b/.test(location.search) ? null : groundMaps(COUNTRY === 'fen' ? 'fen' : R.zone, renderer.capabilities.getMaxAnisotropy ? Math.min(4, renderer.capabilities.getMaxAnisotropy()) : 4), gMat = (o) => gMaps ? groundMaterial(gMaps, o) : new THREE.MeshLambertMaterial({ map: tex(gc), vertexColors: true, ...o });      /* V2 (sitting 115): four tiles blended; ?flatground keeps the old single tile */
+  GROUND_HOL.value.set(...(GROUND_HOL_BY[COUNTRY === 'fen' ? 'fen' : R.zone] || [0, 1, 0])); GROUND_WET.sel.value.set(COUNTRY === 'fen' ? 1 : 0, COUNTRY === 'fen' ? 0 : 1);      /* O56: the fen's peat holds the wet; the uplands' stone sheds it */ const gMaps = /[?&]oldground\b|[?&]flatground\b/.test(location.search) ? null : groundMaps(COUNTRY === 'fen' ? 'fen' : R.zone, renderer.capabilities.getMaxAnisotropy ? Math.min(4, renderer.capabilities.getMaxAnisotropy()) : 4), gMat = (o) => gMaps ? groundMaterial(gMaps, o) : new THREE.MeshLambertMaterial({ map: tex(gc), vertexColors: true, ...o });      /* V2 (sitting 115): four tiles blended; ?flatground keeps the old single tile */
   { const gm = new THREE.Mesh(g, gMat({ polygonOffset: COUNTRY === 'upland', polygonOffsetFactor: 2, polygonOffsetUnits: 2 })); root.add(gm); (state.surfaceOnly = state.surfaceOnly || []).push(gm);
     // O48: no black past the country's edge. The land goes on under the haze, 1.5 km each way: in the hills it rises into far ridges, in the fen it lies low and wet
     { const E = 1500, st2 = 30, sx = Math.ceil((x1 - x0 + 2 * E) / st2), sz = Math.ceil((z1 - z0 + 2 * E) / st2), sg = new THREE.PlaneGeometry(sx * st2, sz * st2, sx, sz); sg.rotateX(-Math.PI / 2); sg.translate(x0 - E + sx * st2 / 2, 0, z0 - E + sz * st2 / 2);
@@ -3430,7 +3439,8 @@ function startStory() {
   // a beat that cannot be staged yet is passed over, and said so: the winter starts at the first one that can
   story.skipped = []; for (const b of beats) { if (story.done.includes(b.id)) continue; if (stagedHere(b.id)) { story.beat = b; break; } if (!STAGED[b.id]) story.skipped.push(b.id); }      // a beat not staged yet (one waiting on a ruling) is passed over, not done
   arrangeParty(); if (story.skipped.length && story.beat) say(`Passed over, not staged yet: ${story.skipped.map((id) => beats.find((b) => b.id === id).title).join(', ')}.`);
-  if (story.beat) { const b = story.beat; if (story.skipped.length) story.cues = (story.cues || []).concat([{ at: tNow + 3.2, fn: () => STAGED[b.id](b) }]); else STAGED[b.id](b); } else { say('The winter goes on from here. Its next beat is not staged yet.'); roadOn(); }
+  if (story.beat) { const b = story.beat; if (wx && wx.story) wx.story(b.id);      /* the story's weather at its beat (O56) */
+    if (story.skipped.length) story.cues = (story.cues || []).concat([{ at: tNow + 3.2, fn: () => STAGED[b.id](b) }]); else STAGED[b.id](b); } else { say('The winter goes on from here. Its next beat is not staged yet.'); roadOn(); }
 }
 // who walks: the beat's party; one who is not yet with them is where their sheet puts them (Edda at the hall post)
 function arrangeParty() { const ids = storyParty(); party.forEach((f, i) => { const id = ['rafe', 'merrick', 'edda'][i], on = ids.includes(id); f.away = !on; f.mesh.visible = f.shadow.visible = on;
@@ -4749,11 +4759,19 @@ window.__region = { get props() { return props; }, get struct() { return struct;
   [rules, slice, levels, guests] = await Promise.all([loadRules(), loadSlice(), loadLevels(), (async () => { for (const b of ['../data/', 'data/']) { try { const r = await fetch(b + 'rules/guests.json'); if (r.ok) return await r.json(); } catch (e) { /* next */ } } return null; })()]); setHunters(z); window.__region.levels = levels;
   if (levels) { const aw = levels.award.bind(levels); levels.award = (t, ids) => { const r = aw(t, ids); if (r && r.ups && r.ups.length) { state.treeDue = true; if (snd.on) snd.play(sLevel); } return r; }; }      // K: a new level asks for its choice
   const wd = await loadWeather();
-  if (wd) { const q = new URLSearchParams(location.search); wx = new Weather(wd, makeRng(1203), q.get('wx')); wx.on.change = (w) => say(w.banner); wx.on.cue = (w) => say(w.cue); window.__region.weather = wx; say(wd.weathers[wx.id].banner); }
+  if (wd) { const q = new URLSearchParams(location.search), wsys = WX_OFF ? null : await loadWeatherSystem();
+    if (!wsys) { wx = new WeatherOld(wd, makeRng(1203), q.get('wx')); wx.on.change = (w) => say(w.banner); wx.on.cue = (w) => say(w.cue); }
+    else { let saved = null; try { saved = JSON.parse(localStorage.getItem(WX_KEY) || 'null'); } catch (e) { /* none */ }      // O56 (sitting 129): the weather by the lore (weather.js, data/weather/system.json)
+      wx = new Weather(wd, wsys, makeRng(1203), q.get('wx'), { country: COUNTRY === 'fen' ? 'fen' : R.zone, season: /[?&]thaw\b/.test(location.search) ? 'thaw' : 'winter', rate: clock.rate, saved: q.get('wx') ? null : saved });
+      wxSys = wsys; wxs.dryS = wsys.dry; for (const k in wsys.abroad) if (OUT[k]) OUT[k] = wsys.abroad[k].slice();      /* the bestiary's table, as data */
+      wx.on.change = (w, id) => { say(w.banner); wxSave(); const ab = wsys.abroad_lore[id]; if (ab && !wx.pinned) wxLater.push({ at: tNow + 7, fn: () => say(`Out in it: ${ab.out}. Gone to ground: ${ab.gone}.`) }); };
+      wx.on.cue = (c, id) => { say(c.say || c.cue); if (id === 'squall' || id === 'calm') wxNotice(id); };      /* nothing is heard once a squall is on, and nobody speaks in the Calm: they say it, or sign it, as it comes */
+      wx.on.settled = (w, id) => { if (id !== 'squall' && id !== 'calm') wxNotice(id); }; }
+    window.__region.weather = wx; say(wd.weathers[wx.id].banner); }
   zoneBook = z.book;
   const lines = await loadTalk();
   if (lines) { const st = document.createElement('style'); st.textContent = TALK_CSS; document.head.append(st); const v3 = new THREE.Vector3(), ix = { rafe: 0, merrick: 1, edda: 2 };
-    talk = new Talk({ lines, layer: document.body, rng: makeRng(91), present, names: { rafe: 'Rafe', merrick: 'Merrick', edda: ['Edda', 'lamp'] }, project: (id) => { const f = party[ix[id]]; if (!f) return null; const r = canvas.getBoundingClientRect(); v3.copy(f.pos); v3.y += 2.45; v3.project(camera); return { x: r.left + (v3.x + 1) / 2 * r.width, y: r.top + (1 - v3.y) / 2 * r.height }; } }); window.__region.talk = talk; }
+    talk = new Talk({ lines, layer: document.body, rng: makeRng(91), present, names: { rafe: 'Rafe', merrick: 'Merrick', edda: ['Edda', 'lamp'] }, project: (id) => { if (id && id[0] === '@') { const [x, z, y] = id.slice(1).split(',').map(Number); v3.set(x, y, z); } else { const f = party[ix[id]]; if (!f) return null; v3.copy(f.pos); v3.y += 2.45; } const r = canvas.getBoundingClientRect(); v3.project(camera); if (v3.z > 1) return null; return { x: r.left + (v3.x + 1) / 2 * r.width, y: r.top + (1 - v3.y) / 2 * r.height }; } }); window.__region.talk = talk; }
   if (location.search.includes('story')) startStory();
   { const sn = QS.get('scene'); if (sn && SCENES[sn]) { scenes = scenes.filter((q) => q !== sn); SCENES[sn].play(); } }      // a test: play a cutscene now
   book = await openBook({ zone, part: 'winter', rng: makeRng(4242), mod: 2, say, where: () => state.room || (state.near ? state.near.id : R.places[0].id), canSearch: () => !!state.room || (!!state.near && state.near.d < 12), found: (f) => { if (SALT_FIND.test(f.what)) { state.salt = (state.salt || 0) + SALT_MEASURES; say(`${SALT_MEASURES} measures of salt taken up and carried.`); } } });

@@ -16,6 +16,7 @@ export const WXU = {
   uWxT: { value: 0 },
   uWind: { value: new THREE.Vector3(0.7071, 0.7071, 0) },      // x, z: where it blows to; z: strength 0 to 1
   uWet: { value: 0 }, uAshS: { value: 0 },                      // wetness and settled ash, 0 to 1 (outdoors only)
+  uWetT: { value: new THREE.Vector3(0, 0, 0) },                // O56: the wet by the ground it lies on: fast (stone, boards, roofs), mid (turf, wood), slow (peat, mud, hollows)
   uHf: { value: new THREE.Vector4(0, 0, 6, 0) },               // height fog: strength, the level it lies below, its depth in metres
   uHfC: { value: new THREE.Color(0x8a8e90) },
   uSky: { value: new THREE.Color(0x6a7076) },                   // what a puddle shows
@@ -29,7 +30,7 @@ float wxN(vec2 p) { vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3.0 - 2.0
 #endif
 `;
 // declared once however many patches a material takes (guarded)
-export const UNI = '#ifndef WX_UNI_IN\n#define WX_UNI_IN\nuniform float uWxT;\nuniform vec3 uWind;\nuniform float uWet;\nuniform float uAshS;\nuniform vec4 uHf;\nuniform vec3 uHfC;\nuniform vec3 uSky;\n#endif\n';
+export const UNI = '#ifndef WX_UNI_IN\n#define WX_UNI_IN\nuniform float uWxT;\nuniform vec3 uWind;\nuniform float uWet;\nuniform vec3 uWetT;\nuniform float uAshS;\nuniform vec4 uHf;\nuniform vec3 uHfC;\nuniform vec3 uSky;\n#endif\n';
 const bindAll = (sh) => { for (const k in WXU) sh.uniforms[k] = WXU[k]; };
 
 // ---- wind: a plant bends from its foot, the tip most, each clump on its own beat and the gusts running across the field
@@ -80,7 +81,7 @@ function patchScene(m) {
     if (lit && pud && f.includes('#include <opaque_fragment>')) f = f.replace('#include <color_fragment>', `#include <color_fragment>
       float wPud = 0.0;
       { vec2 rq = vHfP.xz; float pn = wxN(rq * 0.23) * 0.5 + wxN(rq * 0.71 + 5.0) * 0.3 + wxN(rq * 2.3 + 1.0) * 0.2;
-        float lv = 0.74 - ${(0.1 * pud).toFixed(3)} - 0.05 * uWet; wPud = uWet * smoothstep(lv, lv + 0.03, pn);
+        float wPw = ${pud === 2 ? 'uWetT.z' : 'uWetT.y'}; float lv = 0.74 - ${(0.1 * pud).toFixed(3)} - 0.05 * wPw; wPud = wPw * smoothstep(lv, lv + 0.03, pn);      /* a track's ruts hold water longest */
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.03, 0.034, 0.038), wPud * 0.85); }`).replace('#include <opaque_fragment>', `{
         float fr = pow(1.0 - clamp(dot(normalize(vViewPosition), normalize(normal)), 0.0, 1.0), 3.0);
         float rip = 0.7 + 0.6 * wxN(vHfP.xz * (2.0 + 2.0 * uWind.z) + uWind.xy * uWxT * (0.6 + 2.5 * uWind.z));
@@ -88,7 +89,7 @@ function patchScene(m) {
       #include <opaque_fragment>`);
     sh.fragmentShader = f; };
   const key0 = m.customProgramCacheKey ? m.customProgramCacheKey.bind(m) : () => '';
-  const pk = m.userData.puddle ? 'p' + m.userData.puddle : ''; m.customProgramCacheKey = () => key0() + '|wxs1' + (lit ? 'w' : '') + pk; m.needsUpdate = true; return true; }
+  const pk = m.userData.puddle ? 'p' + m.userData.puddle : ''; m.customProgramCacheKey = () => key0() + '|wxs2' + (lit ? 'w' : '') + pk; m.needsUpdate = true; return true; }
 export function wxScene(root) { if (WX_OFF) return 0; let n = 0; root.traverse((o) => { if (!o.material) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m && patchScene(m)) n++; }); return n; }
 
 // ---- the state: how wet, how much ash lies, which way the wind, where the mist lies. Called once a frame with the weather's
@@ -96,12 +97,15 @@ export function wxScene(root) { if (WX_OFF) return 0; let n = 0; root.traverse((
 const WIND = { ashfall: 0.32, miasma: 0.1, sleet: 0.62, hoarfrost: 0.16, squall: 1.0, calm: 0.03 };
 const MIST = { ashfall: 0.16, miasma: 0.85, sleet: 0.34, hoarfrost: 0.45, squall: 0.0, calm: 0.3 };
 export class WxState {
-  constructor() { this.wet = -1; this.ash = -1; this.wind = 0; this.ang = 0; this.base = null; this.baseT = 0; }
+  constructor() { this.wet = -1; this.wetT = [-1, -1, -1]; this.dryS = null; this.ash = -1; this.wind = 0; this.ang = 0; this.base = null; this.baseT = 0; }
   update(dt, t, sh, hour, indoors, groundAt, fogCol) { if (WX_OFF) return;
     const wetT = Math.max(sh('sleet'), 0.3 * sh('miasma'), 0.18 * sh('hoarfrost')), ashT = Math.min(1, sh('ashfall') + 0.35 * sh('squall') + 0.3 * sh('miasma') + 0.25 * sh('calm'));
     if (this.wet < 0) { this.wet = wetT; this.ash = ashT * (1 - wetT); }      // a scene opens on the weather as it already is
     const dry = (1 / 300) * (1 + 3 * sh('squall') + 0.8 * sh('ashfall') - 0.7 * sh('hoarfrost'));
     this.wet += this.wet < wetT ? Math.min(wetT - this.wet, dt / 30) : -Math.min(this.wet - wetT, dt * dry);
+    if (this.dryS) { const D = this.dryS, f = Object.keys(D.by_weather).reduce((v, k) => v + D.by_weather[k] * sh(k), 0) / Math.max(0.001, Object.keys(D.by_weather).reduce((v, k) => v + sh(k), 0));      /* O56: each ground dries at its own pace, the weather setting how fast */
+      ['fast', 'mid', 'slow'].forEach((g, i) => { const w = this.wetT[i] < 0 ? wetT : this.wetT[i]; this.wetT[i] = w < wetT ? Math.min(wetT, w + dt / 30) : Math.max(wetT, w - dt * f / D[g].seconds); });
+      this.wet = this.wetT[1]; }
     const wash = this.wet * 0.02 + sh('squall') * 0.01;
     this.ash += this.ash < ashT ? Math.min(ashT - this.ash, dt / 150) : 0; this.ash = Math.max(0, this.ash - dt * wash);
     let w = 0, m = 0; for (const k in WIND) { const s = sh(k); w += WIND[k] * s; m += MIST[k] * s; }
@@ -110,7 +114,7 @@ export class WxState {
     const a = Math.PI / 4 + this.ang; WXU.uWind.value.set(Math.cos(a), Math.sin(a), this.wind);
     if (hour != null) { const h = hour; m += 0.4 * Math.max(0, 1 - Math.abs(h - 6.5) / 2.5) + 0.12 * (h < 5 || h > 21 ? 1 : 0) - 0.1 * Math.max(0, 1 - Math.abs(h - 14) / 3); }      // dawn mist; a little at night; the afternoon burns it thin
     m *= 1 - 0.85 * Math.min(1, this.wind);
-    WXU.uWxT.value = t; WXU.uWet.value = indoors ? 0 : this.wet; WXU.uAshS.value = indoors ? 0 : this.ash;
+    WXU.uWxT.value = t; WXU.uWet.value = indoors ? 0 : this.wet; if (this.wetT[0] >= 0) WXU.uWetT.value.set(...this.wetT.map((v) => indoors ? 0 : v)); else WXU.uWetT.value.set(this.wet, this.wet, this.wet); WXU.uAshS.value = indoors ? 0 : this.ash;
     // the level the mist lies under: the ground about the party, so it fills what is lower; smoothed so it does not jump
     if (groundAt && (this.base === null || t - this.baseT > 0.5)) { this.baseT = t; const g = groundAt(); if (g != null) this.base = this.base === null || Math.abs(g - this.base) > 6 ? g : this.base + (g - this.base) * 0.25; }
     WXU.uHf.value.set(indoors ? 0 : Math.max(0, m), (this.base || 0) + 0.3 + 0.9 * sh('miasma'), 4 + 5 * sh('miasma'), 0);

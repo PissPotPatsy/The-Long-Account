@@ -31,7 +31,9 @@ sitting named.
 
 ## The weather (O56, sitting 129)
 
-11. **The weather turns on a cycle, every four to nine minutes** (sitting 119). The owner: no predictable revolving door. To do in
+11. ~~**The weather turns on a cycle, every four to nine minutes** (sitting 119).~~ **Done in sitting 129** (see `data/weather/README.md`). Still short: the
+    season is the winter unless the thaw is asked for; only the hunters the game draws (Greymaw, goblins, the peat-boar) and the beats' own
+    beasts (the troll, the ogre) follow the table; one person answers, the nearest. Was: The owner: no predictable revolving door. To do in
     sitting 129: changes weighted by the lore, by country and by season; spells from minutes to days; the story's weather at its
     beats; cues before a change; the party and nearby people saying so; the bestiary's weather table deciding who is abroad; water
     drying by the ground it stands on.

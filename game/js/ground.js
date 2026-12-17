@@ -68,7 +68,7 @@ export function groundMaterial(maps, opts = {}) { const [t0, t1, t2, t3] = maps,
         'vec4 gcol = (c0 * w0 + c1 * w.x + c2 * w.y + c3 * w.z) / max(0.001, w0 + w.x + w.y + w.z);',
         'diffuseColor *= gcol;'].join('\n'));
     if (!WX_OFF) groundWx(sh); };
-  m.customProgramCacheKey = () => WX_OFF ? 'ground4' : 'ground5'; return m; }
+  m.customProgramCacheKey = () => WX_OFF ? 'ground4' : 'ground6'; return m; }
 // V4 (sitting 119): the weather on the ground. Wet darkens it; standing water gathers where it is level and low (the fen's
 // wet ground, the hollows' ash and dust) and shows the sky, broken by the wind; ash settles on what is level and is washed off.
 // GROUND_HOL: how much each tile (1 to 3) is a hollow, per country. New.
@@ -76,21 +76,23 @@ export const GROUND_HOL = { value: new THREE.Vector3(0, 1, 0) };
 export const GROUND_HOL_BY = { fen: [1, 0.6, 0.2], z2: [0, 1, 0], z1: [0, 1, 0.3] };
 // V5 (sitting 122): the bank at the water's edge: wet and dark a hand or two above the water, a scum line at it. The level and the
 // box it holds in (x0, z0, x1, z1) are set per country (the fen's water; Hollowmere's lake in the uplands).
+export const GROUND_WET = { sel: { value: new THREE.Vector2(1, 0) } };      // O56: x 1 where the base ground is peat (the fen), 0 where turf; y 1 where the first tile is stone (the uplands)
 export const GROUND_WATER = { lv: { value: -1e4 }, box: { value: new THREE.Vector4(-1e6, -1e6, 1e6, 1e6) } };
-function groundWx(sh) { for (const k in WXU) sh.uniforms[k] = WXU[k]; sh.uniforms.uHol = GROUND_HOL; sh.uniforms.uWLv = GROUND_WATER.lv; sh.uniforms.uWBox = GROUND_WATER.box;
+function groundWx(sh) { for (const k in WXU) sh.uniforms[k] = WXU[k]; sh.uniforms.uHol = GROUND_HOL; sh.uniforms.uWetSel = GROUND_WET.sel; sh.uniforms.uWLv = GROUND_WATER.lv; sh.uniforms.uWBox = GROUND_WATER.box;
   sh.vertexShader = 'varying vec3 vGwP;\nvarying float vGwN;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\nvGwP = (modelMatrix * vec4(transformed, 1.0)).xyz; vGwN = normalize(mat3(modelMatrix) * objectNormal).y;');
-  sh.fragmentShader = UNI + 'uniform vec3 uHol;\nuniform float uWLv;\nuniform vec4 uWBox;\nvarying vec3 vGwP;\nvarying float vGwN;\n' + WX_NOISE
+  sh.fragmentShader = UNI + 'uniform vec3 uHol;\nuniform vec2 uWetSel;\nuniform float uWLv;\nuniform vec4 uWBox;\nvarying vec3 vGwP;\nvarying float vGwN;\n' + WX_NOISE
     + sh.fragmentShader.replace('diffuseColor *= gcol;', `diffuseColor *= gcol;
       float gPud = 0.0;
       {
         float fl = smoothstep(0.9, 0.985, vGwN), hol = clamp(dot(w, uHol), 0.0, 1.0);
+        float uWetG = mix(uWetT.y, uWetT.z, uWetSel.x); uWetG = mix(uWetG, uWetT.x, clamp(w.x, 0.0, 1.0) * uWetSel.y); uWetG = mix(uWetG, uWetT.z, hol * 0.7);      /* the wet by the ground: peat and hollows hold it, stone sheds it */
         float an = wxN(vGwP.xz * 0.21 + 3.1) * 0.6 + wxN(vGwP.xz * 0.83 + 11.7) * 0.4;
         float ak = uAshS * smoothstep(0.55, 0.9, vGwN) * smoothstep(0.68 - 0.1 * uAshS - 0.08 * hol, 0.86 - 0.1 * uAshS - 0.08 * hol, an);
-        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.34, 0.335, 0.32) * (1.0 - 0.45 * uWet), ak * 0.36);      /* ash lying */
-        diffuseColor.rgb *= 1.0 - uWet * (0.28 + 0.14 * hol);      /* wet ground is darker */
+        diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.34, 0.335, 0.32) * (1.0 - 0.45 * uWetG), ak * 0.36);      /* ash lying */
+        diffuseColor.rgb *= 1.0 - uWetG * (0.28 + 0.14 * hol);      /* wet ground is darker */
         float pn = wxN(vGwP.xz * 0.09) * 0.55 + wxN(vGwP.xz * 0.31 + 7.0) * 0.3 + wxN(vGwP.xz * 1.3 + 2.0) * 0.15;
-        float lv = 0.74 - 0.1 * hol - 0.04 * uWet;
-        gPud = uWet * fl * (0.25 + 0.75 * hol) * smoothstep(lv, lv + 0.03, pn);
+        float lv = 0.74 - 0.1 * hol - 0.04 * uWetG;
+        gPud = uWetG * fl * (0.25 + 0.75 * hol) * smoothstep(lv, lv + 0.03, pn);
         diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.03, 0.034, 0.038), gPud * 0.88);      /* standing water */
         if (vGwP.x > uWBox.x && vGwP.x < uWBox.z && vGwP.z > uWBox.y && vGwP.z < uWBox.w) { float above = vGwP.y - uWLv;
           diffuseColor.rgb *= 1.0 - 0.38 * smoothstep(0.75, 0.0, above) * step(-0.3, above);      /* the wet bank */
