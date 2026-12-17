@@ -10,6 +10,7 @@ A cutscene file:
 - `weather`: the weather while it plays.
 - `actors`: `kind` (a figure kind), `at`, `face`, `yaw` (radians from +z, to face any way), `ready`, `kit` (what it carries, if not the game's), `moves` (`t`, `to`, `speed`, `yaw` to face where it ends) and `plays` (`t`, `anim`, `dur`, `hold`; or `kit` to change what it carries). The poses include the game's walk, attack, hurt and fall, and the cutscenes' own: `sit`, `sitbound` (hands behind a post), `kneel`, `nurse` (one forearm held), each with an `...up` to come out of it.
 - `lights`: a lamp or a fire it is lit by (`at`, `color`, `power`, `reach`).
+- A shot's `dim` (and `dim2` to move to) says how much of the day's light reaches it, 0 to 1, as in the dark of Halwen's service passage (sitting 140). An actor's `small` scales it (the boy).
 - `shots`: `dur`, `eye` and `at` (and `eye2`, `at2` to move to), `inside`, `title`, and the `line` said under it.
 - `from`: the lore its words and places stand on; `new`: what is new.
 
@@ -23,3 +24,4 @@ Played once and saved (`long-account-seen-1` in the browser); Escape, Space or E
 | `the-ward.json` | W3 | The ward (sitting 139; plays as W3 opens, for the ward is spoken then) |
 | `lew-falls.json` | W3 | Then not the axe (sitting 139; plays when Lew's stand ends, once the company is out of any fight) |
 | `lew-pyre.json` | W3 | The pyre, the end of the same moment (sitting 139; plays when the drain is done and the pyre is lit) |
+| `the-boy.json`, `the-boy-wait.json` | W11 | A child nobody will name (sitting 140; plays when the stroke has been made, the first after Thrust, the second after Wait for the light; the card follows it) |

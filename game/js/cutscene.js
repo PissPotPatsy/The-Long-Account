@@ -18,7 +18,7 @@ export class Cutscene {
     this.def = def; this.env = env; this.t = 0; this.done = false; this.shotIx = -1;
     const [ax, ay, az] = env.at, P = (p) => [ax + p[0], ay + p[1], az + p[2]];
     this.shots = []; let t0 = 0; for (const s of def.shots) { this.shots.push({ ...s, t0, eye: P(s.eye), at: P(s.at), eye2: s.eye2 ? P(s.eye2) : null, at2: s.at2 ? P(s.at2) : null }); t0 += s.dur; } this.len = t0;
-    this.actors = (def.actors || []).map((a) => { const f = env.makeFig(a.kind, ax + a.at[0], az + a.at[1], a.face || 1, { kit: a.kit, yaw: a.yaw, ready: a.ready }); return { a, f, k: 0 }; });      /* sitting 138: an actor may carry other gear than the game gives it (Edda has no maul until W3), face any way (yaw, radians from +z), and stand ready or not */
+    this.actors = (def.actors || []).map((a) => { const f = env.makeFig(a.kind, ax + a.at[0], az + a.at[1], a.face || 1, { kit: a.kit, yaw: a.yaw, ready: a.ready, small: a.small }); return { a, f, k: 0 }; });      /* sitting 138: an actor may carry other gear than the game gives it (Edda has no maul until W3), face any way (yaw, radians from +z), and stand ready or not */
     this.lights = (def.lights || []).map((l) => env.makeLight ? env.makeLight(ax + l.at[0], ay + l.at[1], az + l.at[2], l.color || '#ffb070', l.power || 6, l.reach || 9) : null).filter(Boolean);      /* a lamp or a fire the moment is lit by */
     this.ui = overlay(def.title);
   }
@@ -32,11 +32,12 @@ export class Cutscene {
       if (f.to) { f.yawTo = null; f.face = Math.sign(f.to.x - f.pos.x) || f.face; f.update(dt, A.speed); } else f.update(dt);
       if (A.going && !f.to) { A.going = false; if (A.yawEnd != null) f.yawTo = A.yawEnd; } }      /* where a move ends, the way to face then */
     let i = this.shots.length - 1; while (i > 0 && this.shots[i].t0 > t) i--; const s = this.shots[i], k = ease(Math.min(1, (t - s.t0) / s.dur));
-    if (i !== this.shotIx) { this.shotIx = i; if (this.env.place) this.env.place(!!s.inside); this.ui.line(s.line || '');      /* a shot inside a house opens it as it opens to the party */ if (s.title) this.ui.title(s.title); }
+    if (i !== this.shotIx) { this.shotIx = i; if (this.env.place) this.env.place(!!s.inside); this.ui.line(s.line || '');      /* sitting 140: a shot may say how much of the day's light reaches it (dim, 0 to 1, and dim2 to move to) */      /* a shot inside a house opens it as it opens to the party */ if (s.title) this.ui.title(s.title); }
     this.env.setView({ eye: s.eye2 ? lerp3(s.eye, s.eye2, k) : s.eye, at: s.at2 ? lerp3(s.at, s.at2, k) : s.at });
+    if (s.dim != null && this.env.dim) this.env.dim(s.dim2 != null ? s.dim + (s.dim2 - s.dim) * k : s.dim);
     if (this.t >= this.len) this.end(); return !this.done;
   }
-  end() { if (this.done) return; this.done = true; for (const A of this.actors) this.env.dropFig(A.f); for (const l of this.lights) this.env.dropLight(l); this.ui.remove(); this.env.setView(null); this.env.onEnd(this); }
+  end() { if (this.done) return; this.done = true; if (this.env.dim) this.env.dim(null); for (const A of this.actors) this.env.dropFig(A.f); for (const l of this.lights) this.env.dropLight(l); this.ui.remove(); this.env.setView(null); this.env.onEnd(this); }
 }
 
 // the bars, the title and the line under the picture

@@ -7,6 +7,7 @@
 import * as THREE from '../vendor/three.module.js';
 
 export const OLDPLANTS = typeof location !== 'undefined' && /[?&]oldplants\b/.test(location.search);
+export const OLDBIG = typeof location !== 'undefined' && /[?&]oldbig\b/.test(location.search);      // sitting 140: without the woods of dead birch and the reed walls
 export async function loadPlants() { for (const b of ['../data/', 'data/']) { try { const r = await fetch(b + 'plants/catalogue.json'); if (r.ok) return await r.json(); } catch (e) { /* the next */ } } return null; }
 
 // ---- the forms: unit size (about 1 high), base at y = 0, vertex colours as light and shade (the kind's colour comes per instance)
@@ -41,12 +42,14 @@ const FORMS = {
   snag: () => merge([trunk(0.09, 0.05, 1, 7, true), at(trunk(0.025, 0.01, 0.22, 4), 0.03, 0.55, 0, 0, 0, -1.0), at(trunk(0.02, 0.008, 0.18, 4), -0.03, 0.72, 0.01, 0.2, 0, 1.1)]),
   stump: () => merge([trunk(0.5, 0.42, 1, 8, true), at(trunk(0.12, 0.05, 0.6, 4), 0.42, 0.05, 0, 0, 0, -1.3), at(trunk(0.1, 0.04, 0.5, 4), -0.38, 0.05, 0.12, 0, 0.5, 1.3)]),
   log: () => { const g = trunk(0.5, 0.38, 6, 8, true); g.rotateZ(Math.PI / 2); g.translate(3, 0.42, 0); return merge([g, at(trunk(0.1, 0.03, 0.9, 4), 1.2, 0.6, 0, 0.6, 0, -0.4), at(trunk(0.08, 0.03, 0.7, 4), -1.6, 0.6, 0.1, -0.5, 0, 0.5)]); },
+  reedbed: () => blades(38, 0.08, 0.02, 97, 1),      /* sitting 140: a reed bed's stems, close as a wall */
+  tree: () => merge([trunk(0.045, 0.016, 1, 7, true), ...[[0.42, 0.9, 0.2], [0.55, -1.1, 0.17], [0.66, 0.4, 0.15], [0.74, -0.3, 0.13], [0.82, 1.8, 0.1]].map(([y, a, l]) => at(trunk(0.012, 0.004, l, 4), Math.cos(a) * 0.02, y, Math.sin(a) * 0.02, Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9))]),      /* sitting 140: a dead birch grown tall, barkless, its branches broken short */
   shrub: () => merge([0, 1, 2, 3, 4, 5, 6].map((i) => at(trunk(0.035, 0.008, 1, 4), 0, 0, 0, 0.35 + 0.12 * (i % 3), i * 0.9, 0))),
 };
 // how wide each form stands, against its height
 const LIFT = 1.3, HMIN = { blades: 0.5, tuft: 0.4, heather: 0.32, fern: 0.55, rosette: 0.28 };      /* close to the eye nothing is drawn smaller than this, or it reads as grit */      /* the kinds' colours a touch lighter than the ground's own, so growth reads against the peat */
-const WIDE = { blades: 1.5, reed: 0.5, tuft: 1.5, fern: 1.3, heather: 1.9, cushion: 6, crust: 12, cap: 1.4, rosette: 1.6, flower: 0.4, sapling: 0.6, snag: 1, stump: 1.4, log: 1, shrub: 0.9 };
-const SWAY = { blades: 1.1, reed: 0.9, tuft: 1.2, fern: 1.6, rosette: 2.5, flower: 1.5, sapling: 2.5, shrub: 4 };
+const WIDE = { tree: 1, reedbed: 0.9, blades: 1.5, reed: 0.5, tuft: 1.5, fern: 1.3, heather: 1.9, cushion: 6, crust: 12, cap: 1.4, rosette: 1.6, flower: 0.4, sapling: 0.6, snag: 1, stump: 1.4, log: 1, shrub: 0.9 };
+const SWAY = { reedbed: 0.9, blades: 1.1, reed: 0.9, tuft: 1.2, fern: 1.6, rosette: 2.5, flower: 1.5, sapling: 2.5, shrub: 4 };
 
 // o: { zone, kinds (catalogue), bounds [x0, z0, x1, z1], height(x, z), waterY(x, z), clear(x, z) (true where nothing else stands or
 // runs), places [[x, z]...], rng, sway(material, stiff), root }. Returns { view(x, z), counts, cover: { before, after } }
@@ -81,6 +84,19 @@ export function buildPlants(o) {
       for (let j = 0; j < m; j++) { const k = rng() < 0.7 ? base : ks[Math.floor(rng() * ks.length)], a = ring && i === 0 ? j / m * 6.283 : rng() * 6.283, rr = ring && i === 0 ? 2.2 + rng() * 0.4 : (i === 0 ? 1 : 2) + rng() * 6, x = sx + Math.cos(a) * rr, z = sz + Math.sin(a) * rr; if (!o.clear(x, z)) continue;
         const c2 = cond(x, z); if (c2.under && !/alder|reed|rush/.test(k.name)) continue; const h = k.height[0] + rng() * (k.height[1] - k.height[0]); put(k, x, z, c2.h - (k.form === 'log' ? 0.15 : 0.03), h, rng() * 6.283, k.form === 'snag' ? (rng() - 0.5) * 0.25 : 0); } }); }
   for (let z = z0; z < z1; z += G) for (let x = x0; x < x1; x += G) if (covered(x, z, near) || covered(x, z, set)) n1++;
+  // 2b. sitting 140 (shortfall 7, O59): growth that reads from the play camera (catalogue.large): woods of dead birch still standing,
+  // left only where nobody comes to cut them (far from every place), and reed beds standing like walls along the fen's water. Each
+  // keeps off every way, place and site as the rest does. ?oldbig leaves them out.
+  const bigCount = {}; for (const L of OLDBIG ? [] : (o.large || []).filter((q) => q.zones.includes(o.zone))) { let sd = 14011 + L.id.length * 97; const r = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+    const kind = { form: L.form, colours: L.colours }, want = L.count[o.zone] || 0, reed = L.form === 'reedbed', far = (x, z) => !o.places.some(([a, b]) => Math.hypot(a - x, b - z) < (L.far_m || 0)); let made = 0, tries = 0, n0b = 0; const at = [];
+    while (made < want && tries++ < want * 80) { const cx = x0 + r() * (x1 - x0), cz = z0 + r() * (z1 - z0); if (!o.clear(cx, cz)) continue; const C = cond(cx, cz);
+      if (reed ? !C.nearW || patch(cx, cz) < 0.4 : C.under || C.wet > 0.9 || !far(cx, cz)) continue;
+      const n = L.per[0] + Math.floor(r() * (L.per[1] - L.per[0] + 1)), span = L.spacing_m * Math.sqrt(n) * (reed ? 1.4 : 0.7), dir = r() * 6.283; let placed = 0;
+      for (let j = 0; j < n * 4 && placed < n; j++) { const t = r() - 0.5, x = reed ? cx + Math.cos(dir) * t * span * 2 + (r() - 0.5) * 0.8 : cx + (r() - 0.5) * span * 2, z = reed ? cz + Math.sin(dir) * t * span * 2 + (r() - 0.5) * 0.8 : cz + (r() - 0.5) * span * 2;      /* a reed bed runs along the water; a wood stands round */
+        if (!o.clear(x, z)) continue; const c2 = cond(x, z); if (reed ? !c2.nearW : c2.under || !far(x, z)) continue;
+        put(kind, x, z, c2.h - 0.05, L.height[0] + r() * (L.height[1] - L.height[0]), r() * 6.283, reed ? (r() - 0.5) * 0.08 : (r() - 0.5) * 0.12); placed++; n0b++; }
+      if (placed) { made++; at.push([Math.round(cx), Math.round(cz)]); } }
+    bigCount[L.id] = { made, stems: n0b, at: at.slice(0, 12) }; }
   // 3. draw: one instanced mesh per form per chunk, shown only near the eye
   const geos = {}, mats = {}, m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), v = new THREE.Vector3(), sc = new THREE.Vector3(), col = new THREE.Color();
   for (const f in FORMS) { geos[f] = FORMS[f](); const m = new THREE.MeshLambertMaterial({ vertexColors: true, side: /blades|reed|tuft|fern|rosette/.test(f) ? THREE.DoubleSide : THREE.FrontSide }); mats[f] = SWAY[f] && o.sway ? o.sway(m, SWAY[f]) : m; }
@@ -103,6 +119,6 @@ export function buildPlants(o) {
         im.setMatrixAt(at, m4); im.setColorAt(at, col.set(k.colours[Math.floor(r() * k.colours.length)]).multiplyScalar(LIFT * (0.85 + 0.3 * r()))); carpetN++; } }
     for (const f of cf) { const im = carpet[f]; im.count = n[f]; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; } ccx = x; ccz = z; };
   let last = -1e9, lx = 1e9, lz = 1e9;
-  return { groups, counts, total, stands: set.length, cover: { before: +(nb / n0).toFixed(3), after: +(n1 / n0).toFixed(3), reach_m: REACH, grid_m: G },
+  return { groups, counts, total, stands: set.length, big: bigCount, cover: { before: +(nb / n0).toFixed(3), after: +(n1 / n0).toFixed(3), reach_m: REACH, grid_m: G },
     get carpet() { return carpetN; }, height: hgt, cond, clear: o.clear,
     view(x, z, t) { if (Math.hypot(x - ccx, z - ccz) > 6) lay(x, z); if (t - last < 0.4 && Math.hypot(x - lx, z - lz) < 20) return; last = t; lx = x; lz = z; for (const c of groups) c.g.visible = Math.hypot(c.cx - x, c.cz - z) < 250; } }; }

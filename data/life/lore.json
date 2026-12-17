@@ -667,6 +667,99 @@
    "sheet_count": 3
   },
   {
+   "id": "gallows-heron-standing",
+   "name": "Gallows Herons",
+   "file": "lore/bestiary.md",
+   "line": 476,
+   "lines": [
+    {
+     "line": 482,
+     "text": "| Measures | 1.20 m tall, 1.8 m wingspan, 1.5–2.5 kg |"
+    },
+    {
+     "line": 483,
+     "text": "| Body | Tall, ash-grey, with a dagger bill that takes eyes first |"
+    },
+    {
+     "line": 485,
+     "text": "| Habitat | Meres, rivers, flooded towns, and the dead trees they nest in; the White Trees on the Salt Trace are a rookery |"
+    },
+    {
+     "line": 486,
+     "text": "| Sleep | At night, standing in shallow water or roosting in dead trunks |"
+    },
+    {
+     "line": 488,
+     "text": "| Temperament | Patient and unafraid of people. They do not attack the healthy. When anything bleeds, they cry out |"
+    }
+   ],
+   "zones": [
+    "z3"
+   ],
+   "placed": "standing at the water in threes to sixes, all facing one way",
+   "why": "Signs: several herons standing still and facing one way. Sleep: at night, standing in shallow water (sitting 140, shortfall 7: so they show from the play camera).",
+   "sheets_naming": [
+    "z3-43",
+    "z3-48",
+    "z3-58",
+    "causeway-5",
+    "low-harrow-2",
+    "burning-bank-1",
+    "site-z3-58-1"
+   ],
+   "sheet_count": 7
+  },
+  {
+   "id": "lych-rook",
+   "name": "Lych-rook",
+   "file": "lore/bestiary-additions/2-birds-lizards.md",
+   "line": 31,
+   "lines": [
+    {
+     "line": 35,
+     "text": "- How it looks. A heavy black bird with a bare, bone-white patch round the bill and a ragged look to the thighs,"
+    },
+    {
+     "line": 38,
+     "text": "- Measures. 0.45 m, 0.5 kg. Flocks of twenty to two hundred."
+    },
+    {
+     "line": 40,
+     "text": "- Ground. The Corpseway, burial grounds, Rook's Stair, the Limewalks."
+    },
+    {
+     "line": 41,
+     "text": "- Sleep and diet. Roosts in dead trees. Carrion, eyes, grain."
+    },
+    {
+     "line": 42,
+     "text": "- Temperament. Patient and bold. A flock walks behind a bier at twenty paces and stops when it stops."
+    }
+   ],
+   "zones": [
+    "z3",
+    "z2"
+   ],
+   "placed": "circling over the burial grounds, the Corpseway and Rook's Stair",
+   "why": "Ground: the Corpseway, burial grounds, Rook's Stair, the Limewalks (sitting 140, shortfall 7: a flock in the air, not the hunters on the ground).",
+   "sheets_naming": [
+    "z3-15",
+    "z3-18",
+    "z3-21",
+    "watchhouse-8",
+    "corpseway-2",
+    "corpseway-8",
+    "z2-22",
+    "z2-25",
+    "z2-51",
+    "z2-64",
+    "split-kiln-2",
+    "site-z2-64-1",
+    "site-z2-64-3"
+   ],
+   "sheet_count": 13
+  },
+  {
    "id": "vent-adder",
    "name": "Vent-adder",
    "file": "lore/bestiary-additions/2-birds-lizards.md",
