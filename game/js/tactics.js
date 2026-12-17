@@ -15,7 +15,7 @@ export class Tactics {
   constructor(data, rng) {
     this.rng = rng || Math.random; this.field = data.field; this.extra = data.extra || {}; this.events = []; this.round = 0; this.over = null; this.turnIx = -1;
     this.units = data.units.map((u) => ({ reactionUsed: false, prone: false, dodging: false, conditions: [], uses: {}, ...u, max: u.max || u.hp }));
-    for (const u of this.units) { const r1 = this.d(20), r = u.initAdv ? Math.max(r1, this.d(20)) : r1, m = mod(u.dexScore || u.dex); u.init = r + m + (u.initPlus || 0); u.initRoll = r; this.emit({ t: 'roll', kind: 'initiative', from: u.id, text: `${u.name}: initiative d20 ${r} ${m >= 0 ? '+' : '−'} ${Math.abs(m)} (Dexterity) = ${u.init}` }); }
+    for (const u of this.units) { if (u.thing) { u.init = -99; u.initRoll = 0; continue; } const r1 = this.d(20), r = u.initAdv ? Math.max(r1, this.d(20)) : r1, m = mod(u.dexScore || u.dex); u.init = r + m + (u.initPlus || 0); u.initRoll = r; this.emit({ t: 'roll', kind: 'initiative', from: u.id, text: `${u.name}: initiative d20 ${r} ${m >= 0 ? '+' : '−'} ${Math.abs(m)} (Dexterity) = ${u.init}` }); }
     this.order = this.units.slice().sort((a, b) => b.init - a.init || (b.dexScore || b.dex) - (a.dexScore || a.dex)).map((u) => u.id);
     this.next();
   }
@@ -32,11 +32,11 @@ export class Tactics {
     if (this.over) return null;
     for (let k = 0; k < this.order.length; k++) {
       this.turnIx++; if (this.turnIx >= this.order.length) { this.turnIx = 0; this.round++; for (const w of this.wards || []) w.left--; this.emit({ t: 'round', n: this.round + 1 }); }
-      const u = this.current(); if (u.down || u.stable) continue;
+      const u = this.current(); if (u.down || u.stable || u.thing) continue;      /* a thing to keep (W14's frame) has no turn */
       if (u.dying) { this.deathSave(u); if (this.over) return null; continue; }      // the open rules' death saving throw, on the dying one's own turn
       this.begin(u);
       // O49: party members next to each other in the order share one turn, and act in any order (the way that game does it)
-      this.group = null; if (u.side === 'party' && this.shared !== false) { const g = [u.id]; for (let j = this.turnIx + 1; j < this.order.length; j++) { const v = this.unit(this.order[j]); if (v.side !== 'party') break; if (v.down || v.stable) continue; if (v.dying) { this.deathSave(v); if (this.over) return null; continue; } this.begin(v); g.push(v.id); }
+      this.group = null; if (u.side === 'party' && this.shared !== false) { const g = [u.id]; for (let j = this.turnIx + 1; j < this.order.length; j++) { const v = this.unit(this.order[j]); if (v.side !== 'party') break; if (v.down || v.stable || v.thing) continue; if (v.dying) { this.deathSave(v); if (this.over) return null; continue; } this.begin(v); g.push(v.id); }
         if (g.length > 1) { this.group = g; this.groupEnd = Math.max(...g.map((id) => this.order.indexOf(id))); this.emit({ t: 'shared', ids: g.slice(), text: `${g.map((id) => this.unit(id).name).join(' and ')} stand next to each other in the order: one turn between them, in any order.` }); } }
       return u;
     }
@@ -79,7 +79,7 @@ export class Tactics {
         f.reactionUsed = true; this.emit({ t: 'say', id: f.id, text: `${u.name} leaves ${f.name}'s reach: an opportunity attack (its reaction).` });
         this.attack(f, u, this.mainAttack(f), { reaction: true, fromAt: [ox, oz] }); if (u.down || this.over) return true; }
       // a foe Readied to strike what comes into its reach (Edda's Set)
-      for (const f of this.foes(u)) if (f.readied && !f.reactionUsed && this.dist(f, u) <= this.reachOf(f) + 0.05) { f.reactionUsed = true; const rd = f.readied; f.readied = null; this.emit({ t: 'say', id: f.id, text: `${u.name} comes onto ${f.name}'s ${rd.name}: the readied blow (her reaction).` }); const hitS = this.attack(f, u, rd.attack, { reaction: true }); if (hitS && f.drivenHome && !u.down) { u.pinned = true; u.moveLeft = 0; this.emit({ t: 'say', id: f.id, text: `Driven home: ${u.name} hangs on the stake.` }); return true; } if (u.down || this.over) return true; }
+      for (const f of this.foes(u)) if (f.readied && !f.reactionUsed && this.dist(f, u) <= this.reachOf(f) + 0.05) { f.reactionUsed = true; const rd = f.readied; f.readied = null; this.emit({ t: 'say', id: f.id, text: `${u.name} comes onto ${f.name}'s ${rd.name}: the readied blow (her reaction).` }); const hitS = this.attack(f, u, rd.attack, { reaction: true }); if (hitS && u.stakeFlees && !u.down && !this.over) { this.flee(u, u.stakeFlees); this.check(); return true; } if (hitS && f.drivenHome && !u.down) { u.pinned = true; u.moveLeft = 0; this.emit({ t: 'say', id: f.id, text: `Driven home: ${u.name} hangs on the stake.` }); return true; } if (u.down || this.over) return true; }
     }
     this.emit({ t: 'move', id, x: u.x, z: u.z, left: u.moveLeft }); return went > 0;
   }
@@ -145,7 +145,7 @@ export class Tactics {
       if (t.lostSince >= w.gives_ground_after && !t.givingGround) { t.givingGround = true; this.emit({ t: 'say', id: t.id, text: 'It gives ground, keeping the company in front of it.' }); } }
     if (t.rageAt && !t.raged && t.hp > 0 && t.hp <= t.max / 2) { t.raged = true; t.attacks = t.attacks.map((a) => ({ ...a, atk: a.atk + 2 })); t.dexScore = (t.dexScore || 10) + 4; this.emit({ t: 'say', id: t.id, text: 'Wounded, it grows faster and angrier, not weaker.' }); }
     if (t.leaves && t.noKill && t.hp === 1) { this.flee(t, t.leaves); return; }
-    if (t.hp === 0 && !t.down && !t.dying) { if (t.side === 'party' && !t.dead) { t.dying = true; t.prone = true; t.deathS = 0; t.deathF = 0; t.readied = null; t.guard = false; if (t.rage) t.rage.on = false; this.emit({ t: 'down', id: t.id, dying: true, text: `${t.name} falls, unconscious and dying.` }); } else { t.down = true; this.emit({ t: 'down', id: t.id, text: `${t.name} is down.` }); for (const v of this.units) if (v.side !== t.side && v.lastWord && !v.lastWordUsed && !v.down && !v.dying && this.dist(v, t) <= REACH + 0.05) { v.lastWordUsed = true; const g = v.level || 1; v.hp = Math.min(v.max, v.hp + g); this.emit({ t: 'roll', kind: 'heal', from: v.id, text: `${v.name} has the last word: ${g} hit points back.` }); } } }
+    if (t.hp === 0 && !t.down && !t.dying) { if (t.side === 'party' && !t.dead && !t.noDying) { t.dying = true; t.prone = true; t.deathS = 0; t.deathF = 0; t.readied = null; t.guard = false; if (t.rage) t.rage.on = false; this.emit({ t: 'down', id: t.id, dying: true, text: `${t.name} falls, unconscious and dying.` }); } else { t.down = true; this.emit({ t: 'down', id: t.id, text: t.downText || `${t.name} is down.` }); if (t.losesAll) { this.finish('lost'); return; } for (const v of this.units) if (v.side !== t.side && v.lastWord && !v.lastWordUsed && !v.down && !v.dying && this.dist(v, t) <= REACH + 0.05) { v.lastWordUsed = true; const g = v.level || 1; v.hp = Math.min(v.max, v.hp + g); this.emit({ t: 'roll', kind: 'heal', from: v.id, text: `${v.name} has the last word: ${g} hit points back.` }); } } }
     if (t.breaksAt && t.side === 'enemy' && !t.down && t.hp <= t.max / 2 && this.packBreaks) this.breakPack(t);
     if (t.side === 'enemy' && t.down && this.packBreaks) this.breakPack(t);
   }
@@ -280,9 +280,12 @@ export class Tactics {
     this.emit({ t: 'roll', kind: 'save', from: t.id, text: `${t.name} against the weight of ${low(atk).replace(/ \(.*\)/, '')}: Strength save d20 ${r} ${m >= 0 ? '+' : '−'} ${Math.abs(m)} = ${r + m} against ${dc}: ${ok ? 'it holds its ground' : clear ? 'thrown back 1.5 m' : 'it reels, but there is no room behind it'}.` });
     if (clear) { const fx = t.x, fz = t.z; t.x = nx; t.z = nz; this.open(t, a, 'thrown back'); this.emit({ t: 'push', id: t.id, from: a.id, at: [fx, fz], to: [nx, nz] }); } }
   canHit(u, t, atk) { if (!t || t.down) return false; if (this.extra.pipe && (atk.swung || (atk.swung == null && atk.heavy))) return false; if (atk.ammo && !this.hasShot(u, atk)) return false; const d = this.dist(u, t); return atk.kind === 'melee' ? d <= (atk.reach || REACH) + 0.05 : d <= (atk.range ? atk.range[1] : 18); }
-  endTurn(id) { const u = this.unit(id); if (!u || u !== this.current()) return false; if (u.frightOf) { u.frightLeft--; if (u.frightLeft < 0 || u.frightLeft === 0) { u.frightOf = null; } } u.footing = u.footingKeep ? u.footing : u.footing; if (u.givingGround) u.givingGround = false; this.emit({ t: 'end-turn', id });
+  endTurn(id) { const u = this.unit(id); if (!u || u !== this.current()) return false; if (u.frightOf) { u.frightLeft--; if (u.frightLeft < 0 || u.frightLeft === 0) { u.frightOf = null; } } u.footing = u.footingKeep ? u.footing : u.footing; if (u.givingGround) u.givingGround = false; this.emit({ t: 'end-turn', id }); if (this.safeNow(u)) return true;
     if (this.group && this.group.includes(id)) { this.group = this.group.filter((g) => g !== id && !this.unit(g).down && !this.unit(g).dying); if (this.group.length) { this.turnIx = this.order.indexOf(this.group[0]); this.emit({ t: 'turn', id: this.group[0], side: 'party', round: this.round + 1, shared: true }); return true; } this.group = null; this.turnIx = this.groupEnd; }
     this.next(); return true; }
+  // W1 (new): the fire's light. When a turn of the company ends with every one of them standing inside it, the pack holds off
+  safeNow(u) { const S = this.extra.safe; if (!S || u.side !== 'party' || this.over) return false; const p = this.live('party').filter((q) => !q.thing); if (!p.length || p.some((q) => Math.hypot(q.x - S.x, q.z - S.z) > S.r)) return false;
+    for (const e of this.live('enemy')) { e.down = true; e.fled = true; } this.emit({ t: 'say', id: u.id, text: S.text }); this.finish('won'); return true; }
   // the shared turn: act with another of those who share it
   select(id) { if (!this.group || !this.group.includes(id) || this.over) return false; this.turnIx = this.order.indexOf(id); this.emit({ t: 'select', id }); return true; }
   sharing() { return this.group ? this.group.slice() : []; }
@@ -291,7 +294,7 @@ export class Tactics {
     const pe = this.live('enemy'), pp = this.live('party');
     if (!pe.length) this.finish('won'); else if (!pp.length) this.finish('lost');
   }
-  finish(result) { this.over = { result, costs: result === 'won' ? this.units.filter((u) => u.side === 'party' && (u.down || u.dying || u.stable || u.hp < u.max / 2)).map((u) => u.name + (u.dead ? ' is dead.' : u.dying || u.stable || u.down ? ' is carried off, unconscious.' : ' carries a wound that stays.')) : [] }; this.emit({ t: 'end', ...this.over }); }
+  finish(result) { this.over = { result, costs: result === 'won' ? this.units.filter((u) => u.side === 'party' && !u.thing && (u.down || u.dying || u.stable || u.hp < u.max / 2)).map((u) => u.name + (u.dead ? ' is dead.' : u.dying || u.stable || u.down ? ' is carried off, unconscious.' : ' carries a wound that stays.')) : [] }; this.emit({ t: 'end', ...this.over }); }
   // the enemies' turns: a mind for each kind of fighter (new). A thing that strikes from afar keeps its distance and
   // looks for higher ground; one that bites or cuts closes on the nearest, or the weakest it can reach this turn.
   ai(u) {
@@ -315,10 +318,11 @@ export class Tactics {
       return; }
     const cands = this.foes(u).map((t) => ({ t, d: this.dist(u, t) })).sort((a, b) => (a.d - b.d) || (a.t.hp - b.t.hp));
     let t = (cands.find((c) => c.d <= this.reachOf(u) + u.speed && c.t.hp <= 10) || cands[0] || {}).t; if (!t) return;
+    if (u.goesFor) { const g = this.unit(u.goesFor); if (g && !g.down && !g.dying) t = g; }      /* W14: the dog that comes in low goes for the frame, not the company (new) */
     if (this.dist(u, t) > this.reachOf(u)) { const L = this.dist(u, t), want = Math.max(0, L - this.reachOf(u) + 0.2); this.move(u.id, u.x + (t.x - u.x) / L * want, u.z + (t.z - u.z) / L * want);
       if (this.dist(u, t) > this.reachOf(u) + 0.05 && u.moveLeft > 0.5) for (let k = 1; k <= 6; k++) { const a = Math.atan2(t.z - u.z, t.x - u.x) + (k % 2 ? 1 : -1) * Math.ceil(k / 2) * 0.5, s = Math.min(u.moveLeft, L); if (this.move(u.id, u.x + Math.cos(a) * s, u.z + Math.sin(a) * s)) break; } }
     if (u.down || this.over) return;
-    t = this.foes(u).filter((f) => this.dist(u, f) <= this.reachOf(u) + 0.05).sort((a, b) => a.hp - b.hp)[0]; if (!t) return;
+    t = this.foes(u).filter((f) => this.dist(u, f) <= this.reachOf(u) + 0.05).sort((a, b) => (b.id === u.goesFor) - (a.id === u.goesFor) || a.hp - b.hp)[0]; if (!t) return;
     for (const a of (u.multi || [atk])) { if (t.down || this.over) break; this.attack(u, t, a); }
   }
   nearest(u) { return this.foes(u).sort((a, b) => this.dist(u, a) - this.dist(u, b))[0]; }
