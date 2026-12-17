@@ -3002,6 +3002,20 @@ const ANCHORS = {
       tick(t) { if (!(had && storyHas('W16'))) foldWall(L, Math.max(0.02, Math.min(0.92, (t - 9) / 14)) + (t > 22.6 ? 0.08 : 0));      /* the wall rising as the masons lay it; Coll's stone the last of the cope */
         const C = CS && CS.actors.find((A) => A.a.id === 'coll'); if (C && stone) { if (t < 22.6) stone.position.set(C.f.mesh.position.x + 0.28 * (C.f.face || 1), C.f.mesh.position.y + 1.0, C.f.mesh.position.z + 0.1); else stone.position.set(L.at[0] + W16.wall.x, ay + W16.wall.h + 0.2, L.at[1] + 3); } },
       teardown() { for (const f of hid) f.mesh.visible = f.shadow.visible = true; if (stone) root.remove(stone); if (!(run && run.id === 'W16') && !storyHas('W16') && L.w16wall) { root.remove(L.w16wall); L.w16wall = null; } } }; }
+  ,'bell-road': () => { const b = houses.find((h) => h.plan === 'bell-tender'); if (!b) return null; const { P, ki } = w22Road(b), [ax, az] = P[ki], run = story.run, hid = []; let wx0 = null;      /* sitting 145: the Bell Road where it passes the Bell-Tender's House (W22), at the step of road nearest the house; Edrin, his runner and any pack on the road stand aside for the cutscene's own */
+    return { at: [ax, height(ax, az), az], setup() { const near = (f, r) => f && f.mesh.visible && Math.hypot(f.pos.x - ax, f.pos.z - az) < r; for (const f of [...(run && run.id === 'W22' ? [run.rn, run.ed && run.ed.fig] : []), ...allPeople().map((q) => q.fig)]) if (near(f, 40)) { f.mesh.visible = f.shadow.visible = false; hid.push(f); }
+        for (const q of orkPacks) if (q.road) for (const d of q.dogs) if (near(d.fig, 110)) { d.fig.mesh.visible = d.fig.shadow.visible = false; hid.push(d.fig); }
+        if (wx && wx.id === 'calm') { wx0 = 'calm'; wx.set('ashfall'); } },      /* in the Dead Calm orks halt (the bestiary), so the road is never calm for this */
+      tick(t) { for (const f of hid) f.mesh.visible = f.shadow.visible = false; const E = CS && CS.actors.find((A) => A.a.id === 'edrin'); if (E && t > 19.6) E.f.mesh.visible = E.f.shadow.visible = false; },      /* the road's own walkers kept aside (their own step shows them); he has gone in to his fire */
+      teardown() { for (const f of hid) f.mesh.visible = f.shadow.visible = true; if (wx0 && wx && !(story.run && story.run.id === 'W22')) wx.set(wx0); } }; }
+  ,'span-bank': () => { const L = lands.find((l) => l.plan === 'bent-span'); if (!L || !L.gorge || !L.spanTree) return null; const B = w23Bank(L), [hx, hy, hz] = B.hold, run = story.run;      /* sitting 145: the bank above the Bent Span's fallen tree (W23), in the land's own metres, from the ground at the stake the rope is hauled from */
+    const fall = (k) => { const e = k * k; B.strip.children.forEach((c, i) => { c.position.y = B.sHome[i].y - e * 6.6; c.position.z = B.sHome[i].z - e * 9.5; c.rotation.x = -e * (0.9 + 0.5 * Math.sin(i * 1.7)); c.rotation.z = e * 0.35 * Math.sin(i * 2.9); }); return e; };      /* down the face of the gorge and onto its floor, each piece its own way */
+    const scar = new THREE.Group(), earth = new THREE.MeshLambertMaterial({ color: 0x33281d, transparent: true, opacity: 0, depthWrite: false }); B.sHome.forEach((h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 3.7), earth); m.rotation.x = -Math.PI / 2; m.position.set(h.x, h.y + 0.42, h.z - 0.05); scar.add(m); });      /* the raw earth the lip leaves behind (new) */
+    return { at: [L.at[0], hy - 0.9, L.at[1]], setup() { B.reset(); B.cracks.visible = true; B.rope.visible = true; B.setRope(B.top, B.hold); L.group.add(scar); },      /* the moment as the tell leaves it: the split, the seep, the rope still tied */
+      tick(t) { const e = fall(Math.max(0, Math.min(1, (t - 4.3) / 2.8))); B.strip.visible = !(e >= 1 && t > 9); B.cracks.visible = e < 0.9; B.stake.visible = e < 0.3; earth.opacity = Math.min(1, e * 3);      /* the lip of the bank slumps into the gorge */
+        const k2 = Math.max(0, Math.min(1, (t - 5.2) / 8)), e2 = k2 * k2 * (3 - 2 * k2); B.home.forEach((h) => { h.m.position.x = h.p.x - e2 * 22; h.m.position.y = h.p.y - e2 * 0.8; h.m.rotation.y = h.r.y + e2 * 0.9; h.m.visible = t < 14; });      /* the tree turns off the pier and goes downstream */
+        B.rope.visible = t < 14; B.setRope([B.top[0] - e2 * 22, B.top[1] - e2 * 0.8, B.top[2]], [B.hold[0], B.hold[1] - e * 6.6, B.hold[2] - e * 9.5]); B.rope.scale.x = B.rope.scale.z = 2.4; },      /* drawn thicker for the camera */      /* the rope with it, still tied to the crown */
+      teardown() { const gone = (story.run && story.run.id === 'W23' && story.run === run) || storyHas('W23'); if (gone) { B.strip.visible = false; B.rope.visible = false; B.stake.visible = false; B.cracks.visible = false; B.home.forEach((h) => { h.m.visible = false; }); } else { B.reset(); L.group.remove(scar); } B.rope.scale.x = B.rope.scale.z = 1; } }; }      /* once W23 is done the bank stays gone */
   ,'watchhouse-yard': () => { const A = ANCHORS['watchhouse-hall'](); if (!A || !lew) return A; const s0 = A.setup, t0 = A.teardown; let v = false;      /* sitting 139: the hall's, and Lew stands aside for the cutscene's own Lew */
     return { ...A, setup() { s0(); v = lew.mesh.visible; lew.mesh.visible = lew.shadow.visible = false; }, teardown() { t0(); lew.mesh.visible = lew.shadow.visible = v; } }; } };
 // a moment in the middle of a beat (sitting 138): played where the beat reaches it, once, unless ?noscenes
@@ -4152,7 +4166,9 @@ function w23Step(dt) { const run = story.run; if (!run || run.id !== 'W23') retu
   if (run.step === 'haul') { run.ht += dt; if (Math.floor(run.ht / 1.2) !== Math.floor((run.ht - dt) / 1.2)) who.forEach((f) => f.play && f.play('ready', 0.6));
     if (run.ht > W23.haul) { run.step = 'tell'; run.tt = 0; B.cracks.visible = true; say('The turf splits in a line along the gorge. Water seeps up through the cracks.'); run.said = false; } return; }
   if (run.step === 'tell') { run.tt += dt; if (!run.said && run.tt > 0.8) { run.said = true; say('Edda: "The ground! Off the bank, now. Leave the rope."'); }
-    if (run.tt > W23.grace) { run.step = 'slump'; run.st = 0; run.caught = who.filter((f) => w23OnBank(L, f)).map((f) => NAMES[['rafe', 'merrick', 'edda'][party.indexOf(f)]]); say('The debris lets go against the pier. The bank goes.'); } return; }
+    if (run.tt > W23.grace) { run.step = 'slump'; run.st = 0; run.caught = who.filter((f) => w23OnBank(L, f)).map((f) => NAMES[['rafe', 'merrick', 'edda'][party.indexOf(f)]]);
+      if (!run.caught.length && beatScene('bent-span', () => { if (story.run !== run || run.step === 'end') return; B.strip.visible = false; B.rope.visible = false; B.stake.visible = false; B.cracks.visible = false; B.home.forEach((h) => { h.m.visible = false; }); run.step = 'end'; w23Finish(run); })) { run.step = 'scene'; return; }      /* C12 (sitting 145): with nobody on the bank the cutscene plays the fall; when it keeps someone, or with ?noscenes, the game's own */
+      say('The debris lets go against the pier. The bank goes.'); } return; }
   if (run.step === 'slump') { run.st += dt; const k = Math.min(1, run.st / 2.6), e = k * k;
     B.strip.children.forEach((c, i) => { c.position.y = B.sHome[i].y - e * 7.5; c.position.z = B.sHome[i].z - e * 3.5; c.rotation.x = -e * 0.9; });      // the lip of the bank slumps into the gorge
     B.home.forEach((h) => { h.m.position.x = h.p.x - e * 14; h.m.position.y = h.p.y - e * 0.8; h.m.rotation.y = h.r.y + e * 0.7; });      // the tree goes off downstream with the bank, the rope with it
@@ -4173,12 +4189,16 @@ function w23Finish(run) {
 // holds on the house and the road. By rule (new): her look, where Edrin hands it over (outside, by the road), when the
 // pack comes into sight (45 m north along the road), the weather held to ashfall if it is calm (in the Dead Calm orks
 // halt: the bestiary), and the scene's length. Nothing is fought.
+// the stretch of road the Bell-Tender's House stands on, run southward in 2 m steps, and the step nearest the house (sitting 145: shared with the cutscene's anchor)
+function w22Road(b) {
+  const rd = R.routes.filter((r) => r.kind === 'road').map((r) => ({ r, d: Math.min(...r.pts.map((q) => Math.hypot(q[0] - b.at[0], q[1] - b.at[1]))) })).sort((x, y) => x.d - y.d)[0].r.pts.slice(); if (rd[rd.length - 1][1] < rd[0][1]) rd.reverse();      // the stretch of road the house stands on, run southward
+  const P = []; rd.forEach((q, i) => { if (!i) { P.push(q); return; } const a = rd[i - 1], n = Math.max(1, Math.ceil(Math.hypot(q[0] - a[0], q[1] - a[1]) / 2)); for (let j = 1; j <= n; j++) P.push([a[0] + (q[0] - a[0]) * j / n, a[1] + (q[1] - a[1]) * j / n]); });      // in 2 m steps
+  let ki = 0, bd = 1e9; P.forEach((q, i) => { const d = Math.hypot(q[0] - b.at[0], q[1] - b.at[1]); if (d < bd) { bd = d; ki = i; } });
+  return { P, ki }; }
 function stageW22(beat) {
   const b = houses.find((h) => h.plan === 'bell-tender'), pk = orkPacks.find((q) => q.road && q.path);
   if (!b || !pk) { say('The Bell-Tender\'s House or the road-pack is not drawn here.'); return; }
-  const rd = R.routes.filter((r) => r.kind === 'road').map((r) => ({ r, d: Math.min(...r.pts.map((q) => Math.hypot(q[0] - b.at[0], q[1] - b.at[1]))) })).sort((x, y) => x.d - y.d)[0].r.pts.slice(); if (rd[rd.length - 1][1] < rd[0][1]) rd.reverse();      // the stretch of road the house stands on, run southward
-  const P = []; rd.forEach((q, i) => { if (!i) { P.push(q); return; } const a = rd[i - 1], n = Math.max(1, Math.ceil(Math.hypot(q[0] - a[0], q[1] - a[1]) / 2)); for (let j = 1; j <= n; j++) P.push([a[0] + (q[0] - a[0]) * j / n, a[1] + (q[1] - a[1]) * j / n]); }); pk.path0 = { path: pk.path, k: pk.k, u: pk.u };      // in 2 m steps; the pack's own stretch is given back after the scene
-  let ki = 0, bd = 1e9; P.forEach((q, i) => { const d = Math.hypot(q[0] - b.at[0], q[1] - b.at[1]); if (d < bd) { bd = d; ki = i; } });
+  const { P, ki } = w22Road(b); pk.path0 = { path: pk.path, k: pk.k, u: pk.u };      // the pack's own stretch is given back after the scene
   const rp = P[ki], dx = b.at[0] - rp[0], dz = b.at[1] - rp[1], L = Math.hypot(dx, dz) || 1, st = [rp[0] + dx / L * 2.4, rp[1] + dz / L * 2.4];      // by the road, on the house's side
   party.forEach((f) => { f.away = true; f.tied = false; f.mesh.visible = f.shadow.visible = false; f.to = null; f.anim = null; });
   const lead = party[0]; lead.pos.set(st[0] - 2, 0, st[1] - 3); lead.face = -1; trail.length = 0; route = null; camAt.set(lead.pos.x, 0, lead.pos.z);
@@ -4194,6 +4214,7 @@ function stageW22(beat) {
   say(`${beat.title}. The Bell-Tender's House, at the quarry junction.`);
 }
 function w22Step(dt) { const run = story.run; if (!run || run.id !== 'W22') return; run.t += dt; const { P, pk, rn } = run;
+  if (run.step === 'hand' && !run.cs) { run.cs = true; if (beatScene('north-quiet', () => { if (story.run !== run || run.step === 'end') return; run.step = 'end'; rn.mesh.visible = rn.shadow.visible = false; if (run.ed) { run.ed.fig.mesh.visible = run.ed.fig.shadow.visible = false; run.edIn = true; } w22Finish(run); })) return; }      /* C11 (sitting 145): the cutscene plays the scene; with ?noscenes, or once seen, the game's own plays it */
   // the pack walks south, silent, in its file
   pk.u += 1.3 * dt; while (pk.k < P.length - 1) { const L = Math.hypot(P[pk.k + 1][0] - P[pk.k][0], P[pk.k + 1][1] - P[pk.k][1]); if (pk.u < L) break; pk.u -= L; pk.k++; }
   const a = P[pk.k], b2 = P[Math.min(P.length - 1, pk.k + 1)], L = Math.hypot(b2[0] - a[0], b2[1] - a[1]) || 1, t = Math.min(1, pk.u / L), hx = a[0] + (b2[0] - a[0]) * t, hz = a[1] + (b2[1] - a[1]) * t, ux = (b2[0] - a[0]) / L, uz = (b2[1] - a[1]) / L;

@@ -1,0 +1,195 @@
+{
+ "id": "bent-span",
+ "title": "Edda calls the ground",
+ "beat": "W23",
+ "zone": "z2",
+ "anchor": "span-bank",
+ "from": "The Z2 book's W23 (novel chapter 23): the falling bank at the Bent Span on the way north to Coldbarrow; Edda calls the ground. The atlas's Bent Span: the warm gorge, the fallen tree upstream catching debris against one pier, the moving bank above it. O41: the tell is the turf splitting along the gorge with water seeping through the cracks; the debris lets go against the pier and the bank slumps into the gorge; the rope is lost here, tied to the fallen tree and carried away with the bank. The first two lines are the game's own since W23 was staged.",
+ "new": "Sitting 145 (C12), under O58: every shot, where each stands, the company stepping back and then coming to the new edge, the bank's and the tree's fall as drawn, the raw earth the lip leaves, the last three lines. It plays only when nobody is caught; when the bank keeps someone the game's own fall and its card play as before.",
+ "plays": "when the bank goes with nobody on it, in place of the game's own fall; the card follows it",
+ "actors": [
+  {
+   "id": "edda",
+   "kind": "edda",
+   "at": [
+    16.2,
+    -14.6
+   ],
+   "face": 1,
+   "yaw": 3.141592653589793,
+   "moves": [
+    {
+     "t": 0.3,
+     "to": [
+      16.6,
+      -9.4
+     ],
+     "speed": 1.5,
+     "yaw": 3.142
+    },
+    {
+     "t": 15.0,
+     "to": [
+      16.4,
+      -17.2
+     ],
+     "speed": 0.8,
+     "yaw": 3.141592653589793
+    }
+   ]
+  },
+  {
+   "id": "rafe",
+   "kind": "rafe",
+   "at": [
+    14.4,
+    -13.4
+   ],
+   "face": 1,
+   "yaw": 2.6,
+   "moves": [
+    {
+     "t": 0.2,
+     "to": [
+      12.6,
+      -9.8
+     ],
+     "speed": 1.6,
+     "yaw": 3.142
+    },
+    {
+     "t": 15.4,
+     "to": [
+      14.6,
+      -16.8
+     ],
+     "speed": 0.8,
+     "yaw": 3.141592653589793
+    }
+   ]
+  },
+  {
+   "id": "merrick",
+   "kind": "merrick",
+   "at": [
+    18.2,
+    -13.0
+   ],
+   "face": 1,
+   "yaw": -2.6,
+   "moves": [
+    {
+     "t": 0.4,
+     "to": [
+      19.6,
+      -9.6
+     ],
+     "speed": 1.6,
+     "yaw": 3.142
+    },
+    {
+     "t": 15.8,
+     "to": [
+      18.4,
+      -16.6
+     ],
+     "speed": 0.8,
+     "yaw": 3.141592653589793
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "dur": 4,
+   "eye": [
+    11.6,
+    1.7,
+    -4.6
+   ],
+   "at": [
+    16.6,
+    0.4,
+    -13.6
+   ],
+   "title": "Edda calls the ground",
+   "line": "Edda: \"The ground! Off the bank, now. Leave the rope.\""
+  },
+  {
+   "dur": 5,
+   "eye": [
+    43,
+    2.9,
+    -19.5
+   ],
+   "at": [
+    22,
+    -1.7,
+    -26.5
+   ],
+   "line": "The debris lets go against the pier. The bank goes into the gorge."
+  },
+  {
+   "dur": 5,
+   "eye": [
+    13,
+    3.2,
+    -27.5
+   ],
+   "at": [
+    4,
+    -5.8,
+    -44
+   ],
+   "eye2": [
+    11,
+    3.2,
+    -27.5
+   ],
+   "at2": [
+    -6,
+    -5.8,
+    -44
+   ],
+   "line": "The fallen tree goes with it, the company's rope still tied to its crown."
+  },
+  {
+   "dur": 4.5,
+   "eye": [
+    22,
+    -0.3,
+    -40
+   ],
+   "at": [
+    2,
+    -3.8,
+    -42
+   ],
+   "line": "The pier stands."
+  },
+  {
+   "dur": 5.5,
+   "eye": [
+    16.5,
+    3.7,
+    -6.5
+   ],
+   "at": [
+    16,
+    -2.8,
+    -28
+   ],
+   "eye2": [
+    16.5,
+    3.3,
+    -8
+   ],
+   "at2": [
+    16,
+    -3.5,
+    -30
+   ],
+   "line": "The rope stays in the gorge. They go north with what they can carry."
+  }
+ ]
+}

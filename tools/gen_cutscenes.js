@@ -95,7 +95,7 @@ const M = [
     'The door; the book; the entry in Rafe\'s hand.'],
 ];
 const SCENES_PLAYED = new Set(['The felt', 'The detour', "The Gardens' gate", 'Possession']);      // drawn in Z2 since sitting 79 (region.js SCENES)
-const RENDERED = new Set(['tower-fell', 'outside-fire', 'hall-post', 'the-ward', 'lew-falls', 'the-boy', 'jude', 'sere', 'third-arch', 'harne']);      // sitting 137 (C1); sitting 138 (C2, C3); sitting 139 (C4, C5; C5's pyre is lew-pyre.json); sitting 140 (C6); sitting 141 (C7); sitting 142 (C8); sitting 143 (C9); sitting 144 (C10)
+const RENDERED = new Set(['tower-fell', 'outside-fire', 'hall-post', 'the-ward', 'lew-falls', 'the-boy', 'jude', 'sere', 'third-arch', 'harne', 'north-quiet', 'bent-span']);      // sitting 137 (C1); sitting 138 (C2, C3); sitting 139 (C4, C5; C5's pyre is lew-pyre.json); sitting 140 (C6); sitting 141 (C7); sitting 142 (C8); sitting 143 (C9); sitting 144 (C10); sitting 145 (C11, C12)
 
 const list = M.map(([id, beat, zone, kind, title, book, must], i) => { const b = beats.get(beat + ':' + zone) || {};
   const now = RENDERED.has(id) ? 'a rendered cutscene' : stagedIn(beat, zone) && built.has(zone) ? `the beat is staged (stage${beat}): its moment is a line, a card or the play itself` : built.has(zone) ? 'not staged yet: passed over in the winter' : 'its country is not built yet';
