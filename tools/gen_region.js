@@ -188,7 +188,12 @@ const LANDS = [{ plan: 'moss-hythe', place: 'z3-6' }, { plan: 'bellwether-yard',
   { plan: 'site-z1-25', place: 'z1-25' }, { plan: 'site-z1-27', place: 'z1-27' }, { plan: 'site-z1-28', place: 'z1-28' }, { plan: 'site-z1-39', place: 'z1-39' },
   // Coldbarrow: its place is the north gate (room 7), so the town is laid south of it, wholly in Z1 (z2-1 is its south road 'from Z1')
   { plan: 'coldbarrow', place: 'z1-30', anchor: 7, shift: [-72, -24], whole: true, through: true, inside: ['z1-31'], below: { sheet: 1, same: true, depth: 3, room: 5 } },
-  { plan: 'halwen-house', place: 'z2-42', below: { sheet: 1, under: [86, 58], depth: 4.2 } }, { plan: 'rooks-stair', place: 'z2-22', shift: [30, 6], heights: 1, link: [48, 2] }];
+  { plan: 'halwen-house', place: 'z2-42', below: { sheet: 1, under: [86, 58], depth: 4.2 } }, { plan: 'rooks-stair', place: 'z2-22', shift: [30, 6], heights: 1, link: [48, 2] },
+  // Z3 (V, R): Brackenreach laid whole at its plan's own 5 m to a unit, which is the atlas's size ("about half a mile from end to
+  // end"; the ropewalk "four hundred paces"). The Salt Trace's mouth (z3-46) is taken off the town's street and set at its edge
+  // (O41, LAND_MOVES); the tannery chimneys seen behind (z3-54) stand on the town's ground. The plan's track north labelled "the Salt
+  // Trace south" is left out: by O41 the Trace leaves by the zone sheet's south-east road.
+  { plan: 'brackenreach', place: 'z3-45', whole: true, inside: ['z3-46', 'z3-54'], dropRoutes: [3] }];
 const CAP = { room: 6, hall: 24, tank: 10, fold: 20, heap: 4 };
 const lands = [];
 for (const D of LANDS.filter((x) => places.some((p) => p.id === x.place))) {
@@ -224,11 +229,11 @@ for (const D of LANDS.filter((x) => places.some((p) => p.id === x.place))) {
     walls: (L.walls || []).map((w) => { const inner = !!shrink.find((x) => w.pts.every((q) => near(q, x))); return { pts: w.pts.map(inner ? S : M), inner }; }),      // a wall is shrunk with a building only when the whole of it is the building's
     doors: (L.doors || []).map((d) => ({ at: S(d.at), along: d.o === 'v' ? 'z' : 'x', w: +Math.min(4, d.w * s).toFixed(2), kind: d.k || 'door' })),
     marks: (L.marks || []).map((m) => ({ t: m.t, label: m.label || null, ...(m.at ? { at: S(m.at) } : {}), ...(m.r ? { rect: [S([m.r[0], m.r[1]]), S([m.r[0] + m.r[2], m.r[1] + m.r[3]])] } : {}) })),
-    routes: (L.routes || []).map((r) => ({ k: r.k, pts: r.pts.map(M) })),
+    routes: (L.routes || []).filter((r, i) => !(D.dropRoutes || []).includes(i)).map((r) => ({ k: r.k, pts: r.pts.map(M) })),
     labels: (L.zones || []).map((q) => ({ z: q.z, room: P.id + '-' + q.z, at: M(q.at), name: keyOf(q.z).n })),
     fabric: { materials: fab.Materials || '', built: fab['How it is built'] || '', inside: fab.Inside || '', outside: fab.Outside || '', colours: fab.Colours || '', ways: fab['Roads and ways'] || '' },
     new_here: 'Set by rule (tools/gen_region.js, LANDS) and new: where the plan stands (the room its way leads into at its place\'s cell, north up), its scale' + (s < u ? ' (' + s + ' m to a unit where the plan draws ' + u + ', to keep the zone\'s other places and ways off it)' : '') + ', buildings, tanks, folds and stacks at a house\'s size inside their drawn boxes, gates 4 m at most, and the walled way.' });
-  { const Ld = lands[lands.length - 1];
+  { const Ld = lands[lands.length - 1]; Object.defineProperty(Ld, 'mapPt', { value: M, enumerable: false });
     // a sheet below (Halwen House's service works): in metres from its stair, the stair set under a point of the first sheet
     if (D.below && D.below.same) { const L2 = P.levels[D.below.sheet];      // a second sheet drawn on the same grid as the first (Coldbarrow's drains under the town): laid with the land's own mapping
       Ld.below = { at: [0, 0], same: true, depth: D.below.depth, unit: s, name: L2.name, room: P.id + '-' + D.below.room,
@@ -247,8 +252,14 @@ for (const D of LANDS.filter((x) => places.some((p) => p.id === x.place))) {
 }
 // a place the rulings set on a laid land (O41: Coldbarrow's south road, z1-31, moves to the town's open south side): at the end of the
 // land's own road nearest the named room's label (new: the spot is by rule)
-const LAND_MOVES = { z1: [{ id: 'z1-31', plan: 'coldbarrow', room: 1, why: "O41: Coldbarrow's south road stands at the town's open south side" }] };
-for (const mv of LAND_MOVES[zone] || []) { const p = places.find((q) => q.id === mv.id), Ld = lands.find((l) => l.plan === mv.plan); if (!p || !Ld) continue; const lb = Ld.labels.find((q) => q.z === mv.room); if (!lb) continue;
+const LAND_MOVES = { z1: [{ id: 'z1-31', plan: 'coldbarrow', room: 1, why: "O41: Coldbarrow's south road stands at the town's open south side" }],
+  z3: [{ id: 'z3-46', plan: 'brackenreach', planAt: [24, 64], why: "O41: the Salt Trace leaves by the zone sheet's south-east road, its mouth at the town's edge (the river terrace's lip south of the livestock square), not inside it" }] };
+for (const mv of LAND_MOVES[zone] || []) { const p = places.find((q) => q.id === mv.id), Ld = lands.find((l) => l.plan === mv.plan); if (!p || !Ld) continue;
+  if (mv.planAt) { const q = Ld.mapPt(mv.planAt), from = p.at.slice(), to = [+(Ld.at[0] + q[0]).toFixed(1), +(Ld.at[1] + q[1]).toFixed(1)];      // a point of the plan itself (new); a way that ended at the place now ends there
+    for (const r of routes) for (const pt of r.pts) if (Math.hypot(pt[0] - from[0], pt[1] - from[1]) < 0.5) { pt[0] = to[0]; pt[1] = to[1]; }
+    for (const r of routes) r.length = Math.round(r.pts.slice(1).reduce((n, pt, i) => n + Math.hypot(pt[0] - r.pts[i][0], pt[1] - r.pts[i][1]), 0));
+    p.moved = { from, why: mv.why }; p.at = to; p.off_route = 0; p.on_land = mv.plan; continue; }
+  const lb = Ld.labels.find((q) => q.z === mv.room); if (!lb) continue;
   let best = null; for (const r of Ld.routes) for (const q of [r.pts[0], r.pts[r.pts.length - 1]]) { const d = Math.hypot(q[0] - lb.at[0], q[1] - lb.at[1]); if (!best || d < best.d) best = { d, q }; }
   p.moved = { from: p.at, why: mv.why }; p.at = [Ld.at[0] + best.q[0], Ld.at[1] + best.q[1]]; p.off_route = 0; p.on_land = mv.plan; }
 // ---- deeps (M1 part seven): a plan that lies under the ground, entered by a shaft from a place above (the Burning
