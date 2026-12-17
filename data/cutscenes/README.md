@@ -20,3 +20,6 @@ Played once and saved (`long-account-seen-1` in the browser); Escape, Space or E
 | `tower-fell.json` | W0 | The night the tower fell (sitting 137) |
 | `outside-fire.json` | W1 | They will not come into the firelight (sitting 138; plays when the two reach the fire's light) |
 | `hall-post.json` | W2 | Edda at the hall post (sitting 138; plays when Edda is cut free) |
+| `the-ward.json` | W3 | The ward (sitting 139; plays as W3 opens, for the ward is spoken then) |
+| `lew-falls.json` | W3 | Then not the axe (sitting 139; plays when Lew's stand ends, once the company is out of any fight) |
+| `lew-pyre.json` | W3 | The pyre, the end of the same moment (sitting 139; plays when the drain is done and the pyre is lit) |

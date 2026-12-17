@@ -1,0 +1,375 @@
+{
+ "id": "lew-falls",
+ "title": "Then Not the Axe",
+ "beat": "W3",
+ "zone": "z3",
+ "anchor": "watchhouse-yard",
+ "weather": "ashfall",
+ "inside": [
+  1.5,
+  0.6
+ ],
+ "outside": [
+  -9.5,
+  0.8
+ ],
+ "from": "The Z3 book's W3: \"A goblin swarm comes up the hearth drain and out of the yard ditch at once. Margery speaks the ward: the first working. (Novel, chapter 3.)\"; the tell, \"The salt line darkens before the ward fails.\"; the cost, \"Lew Ashby. Sixty pinches of salt. A cord of wood.\"; the finds, \"The fence-maul. Lew's axe.\" lore/people/the-watchhouse.md: Lew Ashby, the thatcher with the grey cough, keeps three paces from the fire, carries \"The refuge's woodaxe, on loan\", and dies in the novel's chapter 3. The game's stand (sitting 134): four at him at the last, and he goes down having put one of them down, as the novel has it.",
+ "new": "Sitting 139 (C5), under O58: every shot, where every actor stands and goes, the door's lamp, and the words of the lines but \"Then not the axe.\" (the game's line since sitting 94, the moment's name). Plays when his stand ends; its end, the pyre, is lew-pyre.json.",
+ "plays": "when Lew's stand at the ditch mouth ends, as soon as the company is not in a fight",
+ "actors": [
+  {
+   "id": "lew",
+   "kind": "lew",
+   "at": [
+    -5.85,
+    3.7
+   ],
+   "face": 1,
+   "ready": true,
+   "kit": {
+    "right": "axe",
+    "left": null,
+    "back": null
+   },
+   "yaw": 0.63,
+   "plays": [
+    {
+     "t": 4.2,
+     "anim": "attack",
+     "dur": 0.6
+    },
+    {
+     "t": 6.1,
+     "anim": "attack",
+     "dur": 0.6
+    },
+    {
+     "t": 9.3,
+     "anim": "hurt",
+     "dur": 0.6
+    },
+    {
+     "t": 10.6,
+     "anim": "nurse",
+     "dur": 0.6
+    },
+    {
+     "t": 11.6,
+     "anim": "nurseup",
+     "dur": 0.4
+    },
+    {
+     "t": 12.2,
+     "anim": "attack",
+     "dur": 0.6
+    },
+    {
+     "t": 13.6,
+     "anim": "hurt",
+     "dur": 0.5
+    },
+    {
+     "t": 15.4,
+     "anim": "fall",
+     "dur": 1.2,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "id": "g0",
+   "kind": "goblin",
+   "at": [
+    -5.0,
+    5.7
+   ],
+   "face": -1,
+   "ready": true,
+   "moves": [
+    {
+     "t": 0.6,
+     "to": [
+      -5.0,
+      4.35
+     ],
+     "speed": 1.6,
+     "yaw": -2.22
+    }
+   ],
+   "plays": [
+    {
+     "t": 9.0,
+     "anim": "attack",
+     "dur": 0.6
+    },
+    {
+     "t": 13.4,
+     "anim": "attack",
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "id": "g1",
+   "kind": "goblin",
+   "at": [
+    -4.6,
+    6.0
+   ],
+   "face": -1,
+   "ready": true,
+   "moves": [
+    {
+     "t": 1.1,
+     "to": [
+      -5.15,
+      3.55
+     ],
+     "speed": 1.6,
+     "yaw": -1.36
+    }
+   ],
+   "plays": [
+    {
+     "t": 6.4,
+     "anim": "hurt",
+     "dur": 0.4
+    },
+    {
+     "t": 6.8,
+     "anim": "fall",
+     "dur": 1.0,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "kind": "goblin",
+   "at": [
+    -5.5,
+    6.2
+   ],
+   "face": -1,
+   "ready": true,
+   "moves": [
+    {
+     "t": 1.6,
+     "to": [
+      -6.55,
+      4.4
+     ],
+     "speed": 1.6,
+     "yaw": 2.36
+    }
+   ],
+   "plays": [
+    {
+     "t": 12.5,
+     "anim": "attack",
+     "dur": 0.6
+    },
+    {
+     "t": 15.0,
+     "anim": "attack",
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "kind": "goblin",
+   "at": [
+    -4.9,
+    6.6
+   ],
+   "face": -1,
+   "ready": true,
+   "moves": [
+    {
+     "t": 2.1,
+     "to": [
+      -5.75,
+      4.75
+     ],
+     "speed": 1.6,
+     "yaw": -3.05
+    }
+   ],
+   "plays": [
+    {
+     "t": 14.6,
+     "anim": "attack",
+     "dur": 0.6
+    }
+   ]
+  },
+  {
+   "id": "rafe",
+   "kind": "rafe",
+   "at": [
+    0.2,
+    1.6
+   ],
+   "face": -1,
+   "yaw": -1.57
+  },
+  {
+   "id": "merrick",
+   "kind": "merrick",
+   "at": [
+    0.6,
+    0.5
+   ],
+   "face": -1,
+   "ready": false,
+   "yaw": -1.45
+  },
+  {
+   "id": "edda",
+   "kind": "edda",
+   "at": [
+    1.0,
+    2.3
+   ],
+   "face": -1,
+   "kit": {
+    "right": null,
+    "left": null,
+    "back": "stake"
+   },
+   "yaw": -1.75
+  },
+  {
+   "id": "margery",
+   "kind": "person-margery",
+   "at": [
+    1.6,
+    1.45
+   ],
+   "face": -1,
+   "kit": {},
+   "yaw": -1.9,
+   "plays": [
+    {
+     "t": 0,
+     "anim": "sit",
+     "dur": 0.05,
+     "hold": true
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "dur": 5.5,
+   "eye": [
+    -8.8,
+    3.0,
+    11.0
+   ],
+   "eye2": [
+    -8.4,
+    2.8,
+    10.2
+   ],
+   "at": [
+    -5.5,
+    0.6,
+    4.4
+   ],
+   "title": "Then Not the Axe",
+   "line": "Out of the yard ditch, four at once, at Lew Ashby and the woodaxe.",
+   "inside": false
+  },
+  {
+   "dur": 3.5,
+   "eye": [
+    -3.0,
+    1.6,
+    7.4
+   ],
+   "at": [
+    -5.6,
+    0.9,
+    4.0
+   ],
+   "line": "He puts one of them down.",
+   "inside": false
+  },
+  {
+   "dur": 5,
+   "eye": [
+    -8.9,
+    1.5,
+    6.8
+   ],
+   "at": [
+    -5.8,
+    1.0,
+    3.9
+   ],
+   "line": "The cough takes his breath. They come in under the axe.",
+   "inside": false
+  },
+  {
+   "dur": 5,
+   "eye": [
+    -8.6,
+    1.2,
+    7.6
+   ],
+   "eye2": [
+    -8.3,
+    1.15,
+    7.3
+   ],
+   "at": [
+    -5.9,
+    0.4,
+    3.8
+   ],
+   "line": "Then not the axe.",
+   "inside": false
+  },
+  {
+   "dur": 5,
+   "eye": [
+    2.2,
+    1.8,
+    -2.4
+   ],
+   "at": [
+    -0.6,
+    1.2,
+    1.6
+   ],
+   "line": "In the hall they hear it stop.",
+   "inside": true
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    -4.6,
+    2.3,
+    1.6
+   ],
+   "color": "#ffb070",
+   "power": 4,
+   "reach": 11,
+   "why": "the light from the house's door (new)"
+  },
+  {
+   "at": [
+    3.0,
+    1.0,
+    0.2
+   ],
+   "color": "#ff9a50",
+   "power": 5,
+   "reach": 8,
+   "why": "the hearth (new)"
+  }
+ ]
+}
