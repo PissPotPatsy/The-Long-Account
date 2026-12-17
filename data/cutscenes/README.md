@@ -4,11 +4,11 @@ The story's great moments, rendered in the game's own scene. `list.json` and `do
 
 A cutscene file:
 
-- `id`, `title`, `beat` (the winter beat it opens; it plays once, when that beat is first staged), `zone`.
+- `id`, `title`, `beat` (the winter beat it belongs to; it plays once, when that beat is first staged, or where `plays` says the beat reaches its moment: `BEAT_SCENES` and `beatScene` in `region.js`), `zone`.
 - `anchor`: the place it stands on, resolved by the region (`ANCHORS` in `region.js`); every position is metres from it, every height from the ground there.
 - `inside` and `outside`: where the eye stands for shots inside or outside the anchor's house, so a room opens as it does to the party.
 - `weather`: the weather while it plays.
-- `actors`: `kind` (a figure kind), `at`, `face`, `moves` (`t`, `to`, `speed`) and `plays` (`t`, `anim`, `dur`).
+- `actors`: `kind` (a figure kind), `at`, `face`, `yaw` (radians from +z, to face any way), `ready`, `kit` (what it carries, if not the game's), `moves` (`t`, `to`, `speed`, `yaw` to face where it ends) and `plays` (`t`, `anim`, `dur`, `hold`; or `kit` to change what it carries). The poses include the game's walk, attack, hurt and fall, and the cutscenes' own: `sit`, `sitbound` (hands behind a post), `kneel`, `nurse` (one forearm held), each with an `...up` to come out of it.
 - `lights`: a lamp or a fire it is lit by (`at`, `color`, `power`, `reach`).
 - `shots`: `dur`, `eye` and `at` (and `eye2`, `at2` to move to), `inside`, `title`, and the `line` said under it.
 - `from`: the lore its words and places stand on; `new`: what is new.
@@ -18,3 +18,5 @@ Played once and saved (`long-account-seen-1` in the browser); Escape, Space or E
 | File | Beat | Moment |
 |---|---|---|
 | `tower-fell.json` | W0 | The night the tower fell (sitting 137) |
+| `outside-fire.json` | W1 | They will not come into the firelight (sitting 138; plays when the two reach the fire's light) |
+| `hall-post.json` | W2 | Edda at the hall post (sitting 138; plays when Edda is cut free) |

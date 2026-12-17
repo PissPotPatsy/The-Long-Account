@@ -18,7 +18,7 @@ export class Cutscene {
     this.def = def; this.env = env; this.t = 0; this.done = false; this.shotIx = -1;
     const [ax, ay, az] = env.at, P = (p) => [ax + p[0], ay + p[1], az + p[2]];
     this.shots = []; let t0 = 0; for (const s of def.shots) { this.shots.push({ ...s, t0, eye: P(s.eye), at: P(s.at), eye2: s.eye2 ? P(s.eye2) : null, at2: s.at2 ? P(s.at2) : null }); t0 += s.dur; } this.len = t0;
-    this.actors = (def.actors || []).map((a) => { const f = env.makeFig(a.kind, ax + a.at[0], az + a.at[1], a.face || 1); return { a, f, k: 0 }; });
+    this.actors = (def.actors || []).map((a) => { const f = env.makeFig(a.kind, ax + a.at[0], az + a.at[1], a.face || 1, { kit: a.kit, yaw: a.yaw, ready: a.ready }); return { a, f, k: 0 }; });      /* sitting 138: an actor may carry other gear than the game gives it (Edda has no maul until W3), face any way (yaw, radians from +z), and stand ready or not */
     this.lights = (def.lights || []).map((l) => env.makeLight ? env.makeLight(ax + l.at[0], ay + l.at[1], az + l.at[2], l.color || '#ffb070', l.power || 6, l.reach || 9) : null).filter(Boolean);      /* a lamp or a fire the moment is lit by */
     this.ui = overlay(def.title);
   }
@@ -26,10 +26,11 @@ export class Cutscene {
   step(dt) {
     if (this.done) return false; this.t += dt; const t = Math.min(this.t, this.len), [ax, , az] = this.env.at;
     for (const A of this.actors) { const { a, f } = A;
-      for (const m of a.moves || []) if (t >= m.t && !m.on) { m.on = true; A.speed = m.speed || 1.2; f.to = this.env.vec(ax + m.to[0], az + m.to[1]); }
-      for (const p of a.plays || []) if (t >= p.t && !p.on) { p.on = true; f.play(p.anim, p.dur || 0.6, !!p.hold); }
+      for (const m of a.moves || []) if (t >= m.t && !m.on) { m.on = true; A.speed = m.speed || 1.2; f.to = this.env.vec(ax + m.to[0], az + m.to[1]); A.yawEnd = m.yaw; A.going = true; }
+      for (const p of a.plays || []) if (t >= p.t && !p.on) { p.on = true; if (p.kit) { if (this.env.arm) this.env.arm(f, p.kit); } else f.play(p.anim, p.dur || 0.6, !!p.hold); }      /* a play may change what the actor carries (a shield slung to the back) */
       if (f.to && Math.hypot(f.to.x - f.pos.x, f.to.z - f.pos.z) < 0.05) f.to = null;
-      if (f.to) { f.face = Math.sign(f.to.x - f.pos.x) || f.face; f.update(dt, A.speed); } else f.update(dt); }
+      if (f.to) { f.yawTo = null; f.face = Math.sign(f.to.x - f.pos.x) || f.face; f.update(dt, A.speed); } else f.update(dt);
+      if (A.going && !f.to) { A.going = false; if (A.yawEnd != null) f.yawTo = A.yawEnd; } }      /* where a move ends, the way to face then */
     let i = this.shots.length - 1; while (i > 0 && this.shots[i].t0 > t) i--; const s = this.shots[i], k = ease(Math.min(1, (t - s.t0) / s.dur));
     if (i !== this.shotIx) { this.shotIx = i; if (this.env.place) this.env.place(!!s.inside); this.ui.line(s.line || '');      /* a shot inside a house opens it as it opens to the party */ if (s.title) this.ui.title(s.title); }
     this.env.setView({ eye: s.eye2 ? lerp3(s.eye, s.eye2, k) : s.eye, at: s.at2 ? lerp3(s.at, s.at2, k) : s.at });

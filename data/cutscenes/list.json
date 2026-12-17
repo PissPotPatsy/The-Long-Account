@@ -3,8 +3,8 @@
  "status": "C0 (sitting 137), O58. Which moments count, and every \"must\", are Claude's judgement under the story and the lore (O58); the book lines are the story data's.",
  "counts": {
   "moments": 26,
-  "rendered": 1,
-  "to_render": 11,
+  "rendered": 3,
+  "to_render": 9,
   "waits": 14,
   "book_scenes": 12
  },
@@ -32,8 +32,8 @@
    "title": "They will not come into the firelight",
    "book": "A Greymaw pack paces Rafe and Merrick across the south wet to the Outside Fire; they hold off at its light. Lew Ashby keeps three paces from it: the coughers' rule.",
    "must": "The pack at the edge of the light; the fire; Lew three paces from it; Merrick's forearm.",
-   "now": "the beat is staged (stageW1): its moment is a line, a card or the play itself",
-   "status": "to render"
+   "now": "a rendered cutscene",
+   "status": "rendered"
   },
   {
    "id": "hall-post",
@@ -45,8 +45,8 @@
    "title": "Edda at the hall post",
    "book": "Goblins hold the Watchhouse; Rafe and Merrick take it back in the passage. Edda freed from the hall post. The drain found, not shut.",
    "must": "The passage taken; Edda tied at the post and cut free; the drain left open.",
-   "now": "the beat is staged (stageW2): its moment is a line, a card or the play itself",
-   "status": "to render"
+   "now": "a rendered cutscene",
+   "status": "rendered"
   },
   {
    "id": "the-ward",

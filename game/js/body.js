@@ -550,6 +550,13 @@ function attackKeys(body) { const w = body.kit.right && body.kit.right.userData.
   if (w === 'crossbow' || w === 'bow') return [r, { ...r, shRX: -1.2, elR: 0.5, aim: 0.0, hdX: 0.1 }, { ...r, shRX: -1.25, elR: 0.45, aim: 0.0, hdX: 0.12 }, { ...r, shRX: -1.1, elR: 0.55, aim: 0.06, spX: -0.08 }, { ...r, shRX: -1.05, elR: 0.6, aim: 0.03 }, r];
   return [r, { ...r, spX: -0.08, chY: 0.45, shRX: -2.0, elR: 1.5, aim: 2.6, hiRX: 0.25 }, { ...r, spX: -0.1, chY: 0.5, shRX: -2.2, elR: 1.6, aim: 2.8 }, { ...r, spX: 0.32, chY: -0.35, shRX: -1.25, elR: 0.12, aim: -0.15, hiLX: -0.65, knL: 0.6, hiRX: 0.38, drop: 0.07 }, { ...r, spX: 0.35, chY: -0.38, shRX: -1.05, elR: 0.1, aim: -0.35, hiLX: -0.66, knL: 0.62, hiRX: 0.4, drop: 0.075 }, r]; }
 function hurtKeys(body) { const r = stance(body, true); return [r, { ...r, spX: -0.45, chX: -0.2, hdX: -0.5, hiLX: 0.2, knL: 0.3, hiRX: 0.4, knR: 0.45, shRX: r.shRX + 0.6, shLX: r.shLX + 0.7, drop: 0.03 }, { ...r, spX: 0.35, hdX: 0.25, knL: 0.7, knR: 0.6, drop: 0.12 }, { ...r, spX: 0.15, drop: 0.05 }, r]; }
+// sitting 138 (C): the cutscenes' still poses. Sitting on the ground with the back to a post and the hands behind it (the
+// hall post, W2), and kneeling on one knee to cut a rope; each played to its end and held, and 'situp' / 'kneelup' back to
+// the stance. New.
+function sitKey(body, bound) { const r = stance(body, false), legs = { hiLX: -1.75, knL: 1.95, hiRX: -1.5, knR: 1.6, ftL: 0.5, ftR: 0.4, drop: 0.6 };      /* bound: the hands behind the post; else round the knees */
+  return bound ? { ...r, ...legs, spX: 0.12, chX: 0.1, hdX: 0.55, hdY: 0.25, shRX: 0.55, shLX: 0.55, elR: 0.7, elL: 0.7, shRZ: -0.15, shLZ: 0.15, aim: 0 } : { ...r, ...legs, spX: 0.35, chX: 0.15, hdX: 0.2, shRX: -0.75, shLX: -0.75, elR: 1.1, elL: 1.1, shRZ: -0.05, shLZ: 0.05, aim: 0 }; }
+function nurseKey(body) { const r = stance(body, false); return { ...r, chX: 0.12, hdX: 0.45, hdY: -0.3, shLX: -0.55, shLZ: 0.25, elL: 1.75, shRX: -0.45, shRZ: 0.1, elR: 1.5, aim: 0.4, hiRX: 0.12, knR: 0.15 }; }      /* one forearm held in the other hand (Merrick's bite, W1) */
+function kneelKey(body) { const r = stance(body, false); return { ...r, spX: 0.32, hdX: 0.35, hiLX: -1.5, knL: 1.5, hiRX: 0.25, knR: 1.75, ftR: -0.6, drop: 0.29, shRX: -0.75, elR: 0.6, shLX: -0.55, elL: 0.5 }; }
 function fallKeys(body) { const r = stance(body, false); return [r, { ...r, spX: -0.4, hdX: -0.5, knL: 0.3 }, { ...r, spX: 0.2, hdX: 0.4, hiLX: -1.4, knL: 2.2, hiRX: -1.3, knR: 2.3, drop: 0.3, shRX: 0.2, shLX: 0.2 }, { ...r, spX: 0.4, hdX: 0.5, hiLX: -1.4, knL: 2.3, hiRX: -1.35, knR: 2.3, drop: 0.31 }, { ...r, pitch: 1.35, spX: 0.1, hiLX: -0.3, knL: 0.5, hiRX: -0.2, knR: 0.4, drop: 0.55, shRX: -2.6, shLX: -2.4, hdY: 0.6 }, { ...r, pitch: 1.5, hiLX: -0.1, knL: 0.3, hiRX: -0.05, knR: 0.2, drop: 0.6, shRX: -2.8, shLX: -2.6, hdY: 0.9, elR: 0.3, elL: 0.4 }]; }
 
 // the left hand on the haft of a two-handed weapon: two-bone reach from the shoulder to a point up the weapon (an elbow out and down)
@@ -566,7 +573,7 @@ const q = new THREE.Quaternion(), e = new THREE.Euler();
 function setRot(body, name, x, y, z) { const i = BONES.indexOf(name); e.set(x, y, z, 'YXZ'); q.setFromEuler(e); body.bones[name].quaternion.copy(body.rest[i]).multiply(q); }
 // pose the body. name: idle|ready|walk|run|attack|hurt|fall; k: 0..1 through it; t: the clock
 export function pose(body, name, k, t, o = {}) {
-  let p; if (name === 'walk' || name === 'run') p = walk(body, k, o.ready, name === 'run'); else if (name === 'attack') p = between(attackKeys(body), k); else if (name === 'hurt') p = between(hurtKeys(body), k); else if (name === 'fall') p = between(fallKeys(body), k);
+  let p; if (name === 'walk' || name === 'run') p = walk(body, k, o.ready, name === 'run'); else if (name === 'attack') p = between(attackKeys(body), k); else if (name === 'hurt') p = between(hurtKeys(body), k); else if (name === 'fall') p = between(fallKeys(body), k); else if (/^sit(bound)?(up)?$/.test(name)) { const a = [stance(body, false), sitKey(body, name.startsWith('sitbound'))]; p = between(name.endsWith('up') ? a.reverse() : a, k); } else if (name === 'nurse' || name === 'nurseup') { const a = [stance(body, false), nurseKey(body)]; p = between(name === 'nurse' ? a : a.reverse(), k); } else if (name === 'kneel' || name === 'kneelup') { const a = [stance(body, false), kneelKey(body)]; p = between(name === 'kneel' ? a : a.reverse(), k); }
   else { p = stance(body, name === 'ready'); const br = Math.sin(t * 1.7) * 0.5 + 0.5; p.chX = -br * 0.025; p.shLX -= br * 0.03; p.shRX -= br * 0.03; p.hdX = Math.sin(t * 0.37) * 0.04; p.hdY = Math.sin(t * 0.23) * 0.12; }
   setRot(body, 'hips', p.pitch * 0 + 0, 0, p.roll); const hu = (body.look && body.look.hunch) || 0; setRot(body, 'spine', p.spX * 0.45 + hu * 0.5, p.chY * 0.4, 0); setRot(body, 'chest', p.spX * 0.55 + p.chX + hu * 0.5, p.chY * 0.6, 0); setRot(body, 'neck', -p.spX * 0.35 - hu * 0.7, 0, 0); setRot(body, 'head', p.hdX - p.spX * 0.25, p.hdY - p.chY * 0.6, 0);
   setRot(body, 'armL', p.shLX, 0, p.shLZ); setRot(body, 'foreL', -p.elL, 0, 0); setRot(body, 'handL', p.wrL, 0, 0);
@@ -575,7 +582,7 @@ export function pose(body, name, k, t, o = {}) {
   setRot(body, 'thighR', p.hiRX, 0, -0.02); setRot(body, 'shinR', p.knR, 0, 0); setRot(body, 'footR', -p.knR * 0.3 + p.hiRX * 0.2 + p.ftR, 0, 0);
   body.bones.hips.position.y = body.hipY - p.drop * body.height * 0.75; body.group.rotation.x = 0;
   if (p.pitch) { body.bones.hips.quaternion.multiply(q.setFromEuler(e.set(p.pitch, 0, 0))); body.bones.hips.position.z = Math.sin(p.pitch) * body.hipY * 0.6; } else body.bones.hips.position.z = 0;
-  if (name !== 'idle' && !((name === 'walk' || name === 'run') && !o.ready) && name !== 'fall') leftOnHaft(body);
+  if (name !== 'idle' && !((name === 'walk' || name === 'run') && !o.ready) && !/^(fall|sit|kneel|nurse)/.test(name)) leftOnHaft(body);
   // the cloak swings behind with how fast the body goes, and settles
   if (body.cloak) { const cb = body.cloak.userData.bones, target = clamp((o.speed || 0) * 0.16, 0, 0.7) + Math.sin(t * 1.3) * 0.03; body.swayV += (target - body.sway) * 0.12 - body.swayV * 0.18; body.sway += body.swayV; cb[0].rotation.x = -body.sway * 0.7 - 0.05; cb[1].rotation.x = -body.sway * 0.25 + 0.06; cb[2].rotation.x = -body.sway * 0.15 + 0.04; }
 }

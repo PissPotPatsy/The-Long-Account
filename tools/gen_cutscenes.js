@@ -95,7 +95,7 @@ const M = [
     'The door; the book; the entry in Rafe\'s hand.'],
 ];
 const SCENES_PLAYED = new Set(['The felt', 'The detour', "The Gardens' gate", 'Possession']);      // drawn in Z2 since sitting 79 (region.js SCENES)
-const RENDERED = new Set(['tower-fell']);      // sitting 137 (C1)
+const RENDERED = new Set(['tower-fell', 'outside-fire', 'hall-post']);      // sitting 137 (C1); sitting 138 (C2, C3)
 
 const list = M.map(([id, beat, zone, kind, title, book, must], i) => { const b = beats.get(beat + ':' + zone) || {};
   const now = RENDERED.has(id) ? 'a rendered cutscene' : stagedIn(beat, zone) && built.has(zone) ? `the beat is staged (stage${beat}): its moment is a line, a card or the play itself` : built.has(zone) ? 'not staged yet: passed over in the winter' : 'its country is not built yet';
@@ -109,6 +109,6 @@ md += `${out.counts.moments} moments: ${out.counts.rendered} rendered, ${out.cou
 for (const q of list) md += `| ${q.order} | ${q.beat} (${q.zone}) | **${q.title}** (${q.kind}) | ${q.book} | ${q.must} | ${q.now} |\n`;
 md += '\n## The books\' own scenes\n\nThe area books write twelve short scenes (`cutscenes` in `data/books/`). They are smaller than the moments above and are drawn as they are reached.\n\n| Zone | Scene | Part | Now |\n|---|---|---|---|\n';
 for (const s of scenes) md += `| ${s.zone} | ${s.title} | ${s.part} | ${s.now} |\n`;
-md += '\n## Order of work\n\nIn story order among what the built game reaches: the night the tower fell (rendered, sitting 137), the Outside Fire, Edda at the hall post, the ward, Lew\'s fall; then the Bell Road\'s (the boy, Jude, Sere, the thing in the roof, Harne, the north road going quiet, the Bent Span). The rest wait on their beats and countries.\n';
+md += '\n## Order of work\n\nIn story order among what the built game reaches: the night the tower fell (rendered, sitting 137), the Outside Fire and Edda at the hall post (rendered, sitting 138; each plays where its beat reaches the moment, not at the beat\'s start), the ward, Lew\'s fall; then the Bell Road\'s (the boy, Jude, Sere, the thing in the roof, Harne, the north road going quiet, the Bent Span). The rest wait on their beats and countries.\n';
 fs.writeFileSync(path.join(__dirname, '..', 'docs/CUTSCENES.md'), md);
 console.log(JSON.stringify(out.counts));
