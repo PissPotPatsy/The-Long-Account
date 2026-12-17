@@ -1,0 +1,521 @@
+{
+ "id": "outside-fire",
+ "title": "The Outside Fire",
+ "beat": "W1",
+ "zone": "z3",
+ "anchor": "outside-fire",
+ "weather": "ashfall",
+ "from": "The Z3 book's W1: \"A greymaw pack paces the two across the south wet to the fire\"; the tell, \"One comes in low with its tail down. It is not tame.\"; the counter, \"Do not whistle. Keep moving to the fire.\"; the cost, \"Merrick's left forearm.\"; the finds, \"The Outside Fire; the three-paces rule for coughers.\" The pack is six (the warning book: \"Nine, or six counted twice\"). The Outside Fire (the Z3 book): those the Watchhouse will not have inside, and the coughers, sit at it. Lew Ashby the thatcher with the cough (lore/people).",
+ "new": "Sitting 138 (C2), under O58: every shot, where every actor stands and goes, the two at the fire, and the words of the lines not the book's (the third, fourth and last). That the pack stops at the edge of the light is the game's rule since sitting 134 (\"They will not come into the firelight\"), written to the book's counter.",
+ "plays": "when the two reach the fire's light (W1's end), not at the beat's start",
+ "actors": [
+  {
+   "id": "rafe",
+   "kind": "rafe",
+   "at": [
+    2.6,
+    21.5
+   ],
+   "face": -1,
+   "moves": [
+    {
+     "t": 0.2,
+     "to": [
+      0.9,
+      4.3
+     ],
+     "speed": 1.3,
+     "yaw": 0.0
+    }
+   ]
+  },
+  {
+   "id": "merrick",
+   "kind": "merrick",
+   "at": [
+    3.6,
+    22.8
+   ],
+   "face": -1,
+   "moves": [
+    {
+     "t": 0.4,
+     "to": [
+      -0.7,
+      4.7
+     ],
+     "speed": 1.32,
+     "yaw": -0.5
+    }
+   ],
+   "plays": [
+    {
+     "t": 17.2,
+     "anim": "hurt",
+     "dur": 0.6
+    },
+    {
+     "t": 17.9,
+     "anim": "nurse",
+     "dur": 0.9,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "id": "lew",
+   "kind": "lew",
+   "at": [
+    2.4,
+    0.6
+   ],
+   "face": -1,
+   "kit": {},
+   "yaw": -1.9
+  },
+  {
+   "id": "cougher",
+   "kind": "folk-d",
+   "at": [
+    -2.0,
+    -0.3
+   ],
+   "face": 1,
+   "kit": {},
+   "yaw": 1.4,
+   "plays": [
+    {
+     "t": 0,
+     "anim": "sit",
+     "dur": 0.05,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "id": "turned",
+   "kind": "folk-a",
+   "at": [
+    -1.3,
+    1.8
+   ],
+   "face": 1,
+   "kit": {},
+   "yaw": 2.5,
+   "plays": [
+    {
+     "t": 0,
+     "anim": "sit",
+     "dur": 0.05,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "id": "g0",
+   "kind": "greymaw",
+   "at": [
+    -7,
+    24
+   ],
+   "face": 1,
+   "moves": [
+    {
+     "t": 0.3,
+     "to": [
+      -8.42,
+      10.0
+     ],
+     "speed": 1.25
+    },
+    {
+     "t": 10.5,
+     "to": [
+      -9.18,
+      2.46
+     ],
+     "speed": 1.6,
+     "yaw": 1.83
+    },
+    {
+     "t": 21.0,
+     "to": [
+      -10.29,
+      0.54
+     ],
+     "speed": 0.9,
+     "yaw": 1.62
+    },
+    {
+     "t": 27.0,
+     "to": [
+      -9.18,
+      2.46
+     ],
+     "speed": 0.9,
+     "yaw": 1.83
+    }
+   ]
+  },
+  {
+   "id": "g1",
+   "kind": "greymaw",
+   "at": [
+    -6,
+    17
+   ],
+   "face": 1,
+   "moves": [
+    {
+     "t": 0.5,
+     "to": [
+      -6.23,
+      10.08
+     ],
+     "speed": 1.25
+    },
+    {
+     "t": 10.85,
+     "to": [
+      -6.36,
+      6.36
+     ],
+     "speed": 1.6,
+     "yaw": 2.36
+    },
+    {
+     "t": 21.7,
+     "to": [
+      -5.34,
+      8.22
+     ],
+     "speed": 0.9,
+     "yaw": 2.57
+    },
+    {
+     "t": 27.5,
+     "to": [
+      -6.36,
+      6.36
+     ],
+     "speed": 0.9,
+     "yaw": 2.36
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "kind": "greymaw",
+   "at": [
+    -3,
+    29
+   ],
+   "face": 1,
+   "moves": [
+    {
+     "t": 0.7,
+     "to": [
+      -3.06,
+      16.33
+     ],
+     "speed": 1.25
+    },
+    {
+     "t": 11.2,
+     "to": [
+      -3.09,
+      9.51
+     ],
+     "speed": 1.6,
+     "yaw": 2.83
+    },
+    {
+     "t": 22.4,
+     "to": [
+      -5.4,
+      9.35
+     ],
+     "speed": 0.9,
+     "yaw": 2.62
+    },
+    {
+     "t": 28.0,
+     "to": [
+      -3.09,
+      9.51
+     ],
+     "speed": 0.9,
+     "yaw": 2.83
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "kind": "greymaw",
+   "at": [
+    9,
+    27
+   ],
+   "face": -1,
+   "moves": [
+    {
+     "t": 0.9000000000000001,
+     "to": [
+      4.85,
+      15.38
+     ],
+     "speed": 1.25
+    },
+    {
+     "t": 11.55,
+     "to": [
+      2.62,
+      9.13
+     ],
+     "speed": 1.6,
+     "yaw": -2.86
+    },
+    {
+     "t": 23.1,
+     "to": [
+      4.84,
+      9.09
+     ],
+     "speed": 0.9,
+     "yaw": -2.65
+    },
+    {
+     "t": 28.5,
+     "to": [
+      2.62,
+      9.13
+     ],
+     "speed": 0.9,
+     "yaw": -2.86
+    }
+   ]
+  },
+  {
+   "id": "g4",
+   "kind": "greymaw",
+   "at": [
+    10,
+    18
+   ],
+   "face": -1,
+   "moves": [
+    {
+     "t": 1.1,
+     "to": [
+      7.56,
+      10.51
+     ],
+     "speed": 1.25
+    },
+    {
+     "t": 11.9,
+     "to": [
+      6.25,
+      6.47
+     ],
+     "speed": 1.6,
+     "yaw": -2.37
+    },
+    {
+     "t": 23.8,
+     "to": [
+      5.19,
+      8.31
+     ],
+     "speed": 0.9,
+     "yaw": -2.58
+    },
+    {
+     "t": 29.0,
+     "to": [
+      6.25,
+      6.47
+     ],
+     "speed": 0.9,
+     "yaw": -2.37
+    }
+   ]
+  },
+  {
+   "id": "g5",
+   "kind": "greymaw",
+   "at": [
+    7,
+    13
+   ],
+   "face": -1,
+   "moves": [
+    {
+     "t": 1.3,
+     "to": [
+      8.63,
+      6.56
+     ],
+     "speed": 1.25
+    },
+    {
+     "t": 12.25,
+     "to": [
+      9.51,
+      3.09
+     ],
+     "speed": 1.6,
+     "yaw": -1.88
+    },
+    {
+     "t": 24.5,
+     "to": [
+      10.74,
+      1.13
+     ],
+     "speed": 0.9,
+     "yaw": -1.68
+    },
+    {
+     "t": 29.5,
+     "to": [
+      9.51,
+      3.09
+     ],
+     "speed": 0.9,
+     "yaw": -1.88
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "dur": 7,
+   "eye": [
+    6,
+    2.2,
+    30
+   ],
+   "eye2": [
+    4.5,
+    2.0,
+    27
+   ],
+   "at": [
+    0,
+    0.6,
+    20
+   ],
+   "at2": [
+    0,
+    0.6,
+    16
+   ],
+   "title": "The Outside Fire",
+   "line": "One comes in low with its tail down. It is not tame."
+  },
+  {
+   "dur": 6,
+   "eye": [
+    6,
+    2.0,
+    26
+   ],
+   "eye2": [
+    4,
+    1.8,
+    19
+   ],
+   "at": [
+    0,
+    1.0,
+    7
+   ],
+   "line": "Do not whistle. Keep moving to the fire."
+  },
+  {
+   "dur": 6.5,
+   "eye": [
+    -6.8,
+    1.35,
+    3.2
+   ],
+   "eye2": [
+    -6.3,
+    1.3,
+    3.6
+   ],
+   "at": [
+    2,
+    0.6,
+    7
+   ],
+   "line": "They will not come into the firelight."
+  },
+  {
+   "dur": 5,
+   "eye": [
+    -4.6,
+    1.6,
+    9.0
+   ],
+   "at": [
+    -0.7,
+    1.3,
+    4.7
+   ],
+   "line": "It had Merrick by the left forearm, and let go, and was gone."
+  },
+  {
+   "dur": 5.5,
+   "eye": [
+    0.4,
+    1.6,
+    -3.0
+   ],
+   "eye2": [
+    0.6,
+    1.6,
+    -2.8
+   ],
+   "at": [
+    2.3,
+    1.2,
+    0.6
+   ],
+   "line": "Lew Ashby keeps three paces from it: the coughers' rule."
+  },
+  {
+   "dur": 5.5,
+   "eye": [
+    0.5,
+    4.6,
+    15.5
+   ],
+   "eye2": [
+    0.3,
+    5.4,
+    17
+   ],
+   "at": [
+    0,
+    0.4,
+    4
+   ],
+   "line": "Out past the light they pace, and do not come in."
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    0,
+    1.3,
+    0.3
+   ],
+   "color": "#ffa860",
+   "power": 9,
+   "reach": 15,
+   "why": "the fire's own light, raised for the camera (new)"
+  }
+ ]
+}

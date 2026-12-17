@@ -211,3 +211,17 @@ export function brassTag(n) { const W = 128, c = document.createElement('canvas'
   g.strokeStyle = 'rgba(40,28,12,0.9)'; g.lineWidth = 5; g.lineJoin = 'miter'; g.beginPath(); g.moveTo(34, 60); g.lineTo(34, 50); g.lineTo(54, 50); g.lineTo(54, 40); g.lineTo(74, 40); g.lineTo(74, 30); g.lineTo(94, 30); g.stroke();      // the stair of three steps
   g.font = font('sans', 30); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = 'rgba(40,28,12,0.92)'; g.fillText(String(n), 64, 88);
   g.fillStyle = '#1a140c'; g.beginPath(); g.arc(64, 12, 6, 0, 6.283); g.fill(); g.globalCompositeOperation = 'destination-out'; g.beginPath(); g.arc(64, 12, 4, 0, 6.283); g.fill(); return c; }
+
+// sitting 138 (C3): the hall post's corner in the Watchhouse (lore/act-one-the-outskirts.md): "The plaster above her is
+// scratched OURS. WE COME BACK AT THAW. (note 7), and the band's tally is trodden into the floor where she sat (note 8)."
+// The words are the lore's; the hand (a knife point, letters uneven, deeper on the down-strokes) and the tally's form
+// (strokes in fives, scuffed) are new.
+export function hallPostWords() { const W = 512, Hh = 200, c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d'), r = rng(1381);
+  const line = (t, x0, y0, s) => { let x = x0; for (const ch of t) { if (ch === ' ') { x += s * 0.42; continue; } cutText(g, ch, x, y0 + (r() - 0.5) * 7, s + Math.floor((r() - 0.5) * 8), 'sans', 0.92, (r() - 0.5) * 0.22); x += s * (ch === '.' ? 0.32 : 0.7) + (r() - 0.5) * 4; } };
+  line('OURS.', 150, 58, 58); line('WE COME BACK AT THAW.', 22, 138, 34);
+  for (let k = 0; k < 14; k++) cutPath(g, () => { const x = r() * W, y = r() * Hh; g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 24, y + (r() - 0.5) * 8); }, 1.4, 0.3);      // the plaster's older scratches
+  return c; }
+export function bandTally() { const W = 256, Hh = 128, c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d'), r = rng(1383);
+  for (let gp = 0; gp < 5; gp++) { const x0 = 20 + gp * 46, y0 = 30 + (r() - 0.5) * 14; cutPath(g, () => { for (let k = 0; k < 4; k++) { const x = x0 + k * 8; g.moveTo(x, y0); g.lineTo(x + (r() - 0.5) * 3, y0 + 40); } if (gp < 4) { g.moveTo(x0 - 4, y0 + 34); g.lineTo(x0 + 30, y0 + 6); } }, 3.2, 0.55); }
+  g.globalCompositeOperation = 'destination-out'; for (let k = 0; k < 60; k++) { g.fillStyle = `rgba(0,0,0,${0.2 + (k % 4) * 0.15})`; g.beginPath(); g.ellipse(r() * W, r() * Hh, 6 + r() * 14, 3 + r() * 6, r() * 3, 0, Math.PI * 2); g.fill(); }      // trodden over
+  return c; }
