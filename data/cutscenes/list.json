@@ -3,8 +3,8 @@
  "status": "C0 (sitting 137), O58. Which moments count, and every \"must\", are Claude's judgement under the story and the lore (O58); the book lines are the story data's.",
  "counts": {
   "moments": 26,
-  "rendered": 9,
-  "to_render": 3,
+  "rendered": 10,
+  "to_render": 2,
   "waits": 14,
   "book_scenes": 12
  },
@@ -162,8 +162,8 @@
    "title": "One stone",
    "book": "The ork den in the Fold's rear range. The priest's man Harne dies. Coll Hathe carries one stone.",
    "must": "Harne; Coll Hathe and the one stone.",
-   "now": "the beat is staged (stageW16): its moment is a line, a card or the play itself",
-   "status": "to render"
+   "now": "a rendered cutscene",
+   "status": "rendered"
   },
   {
    "id": "gil",

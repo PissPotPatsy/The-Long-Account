@@ -1,0 +1,281 @@
+{
+ "id": "harne",
+ "title": "One stone",
+ "beat": "W16",
+ "zone": "z2",
+ "anchor": "fold-court",
+ "weather": "calm",
+ "from": "The Z2 book's W16 (novel chapter 16) and held-the-gate.md: the ork den in Saint Vey's Fold's rear range; Brother Coll Hathe's escorts Harne and Dack; Harne goes in first against Rafe's word and dies; Dack's arm is broken bringing him out; the court is walled; Coll Hathe carries one stone (16). The lines are the game's own since sitting 92.",
+ "new": "Sitting 144 (C10), under O58: every shot, where each stands, Dack holding his arm, two of the Fold's masons kneeling at the wall, the wall's rising, Coll's stone set last on the cope. Kept short and at a distance; Harne is seen lying in the court and no wound is shown.",
+ "plays": "when the corridor fight is won, in place of the game's own coming out and walling; the card follows it",
+ "actors": [
+  {
+   "id": "rafe",
+   "kind": "rafe",
+   "at": [
+    -70.2,
+    0.7
+   ],
+   "face": 1,
+   "yaw": 1.5707963267948966,
+   "moves": [
+    {
+     "t": 0.4,
+     "to": [
+      -60.2,
+      -1.6
+     ],
+     "speed": 1.5,
+     "yaw": -1.5707963267948966
+    }
+   ]
+  },
+  {
+   "id": "merrick",
+   "kind": "merrick",
+   "at": [
+    -70.6,
+    -0.6
+   ],
+   "face": 1,
+   "yaw": -1.5707963267948966,
+   "moves": [
+    {
+     "t": 0.4,
+     "to": [
+      -60.6,
+      -3.0
+     ],
+     "speed": 1.5,
+     "yaw": -1.5707963267948966
+    }
+   ]
+  },
+  {
+   "id": "dack",
+   "kind": "folk-b",
+   "at": [
+    -70.4,
+    0.1
+   ],
+   "face": 1,
+   "yaw": 1.5707963267948966,
+   "plays": [
+    {
+     "t": 0,
+     "anim": "nurse",
+     "dur": 0.3,
+     "hold": true
+    }
+   ],
+   "moves": [
+    {
+     "t": 0.6,
+     "to": [
+      -61.5,
+      2.2
+     ],
+     "speed": 1.3,
+     "yaw": -1.5707963267948966
+    }
+   ]
+  },
+  {
+   "id": "edda",
+   "kind": "edda",
+   "at": [
+    -58.4,
+    -4.6
+   ],
+   "face": -1,
+   "yaw": -1.5707963267948966,
+   "kit": {
+    "right": "maul",
+    "left": null,
+    "back": "stake"
+   }
+  },
+  {
+   "id": "harne",
+   "kind": "folk-a",
+   "at": [
+    -60.4,
+    1.0
+   ],
+   "face": -1,
+   "yaw": 0,
+   "plays": [
+    {
+     "t": 0,
+     "anim": "fall",
+     "dur": 0.05,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "id": "aldith",
+   "kind": "folk-d",
+   "at": [
+    -58.0,
+    -7.0
+   ],
+   "face": -1,
+   "yaw": -1.5707963267948966
+  },
+  {
+   "id": "mason1",
+   "kind": "folk-c",
+   "at": [
+    -64.6,
+    -6.0
+   ],
+   "face": -1,
+   "yaw": -1.5707963267948966,
+   "plays": [
+    {
+     "t": 9.4,
+     "anim": "kneel",
+     "dur": 0.6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "id": "mason2",
+   "kind": "folk-a",
+   "at": [
+    -64.6,
+    7.4
+   ],
+   "face": -1,
+   "yaw": -1.5707963267948966,
+   "plays": [
+    {
+     "t": 10.2,
+     "anim": "kneel",
+     "dur": 0.6,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "id": "coll",
+   "kind": "folk-coll",
+   "at": [
+    -51.5,
+    9.5
+   ],
+   "face": -1,
+   "yaw": -1.5707963267948966,
+   "moves": [
+    {
+     "t": 13.4,
+     "to": [
+      -64.4,
+      3.0
+     ],
+     "speed": 1.7,
+     "yaw": -1.5707963267948966
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "dur": 5,
+   "eye": [
+    -60,
+    2.2,
+    7
+   ],
+   "at": [
+    -68.5,
+    1.0,
+    0
+   ],
+   "title": "One stone",
+   "line": "They come out back to back, with Dack between them."
+  },
+  {
+   "dur": 4.5,
+   "eye": [
+    -55.5,
+    3.2,
+    6
+   ],
+   "at": [
+    -60.6,
+    0.3,
+    1.0
+   ],
+   "line": "Harne went first, against Rafe's word. He is dead. Dack's arm is broken."
+  },
+  {
+   "dur": 4.5,
+   "eye": [
+    -57.5,
+    2.6,
+    -9.5
+   ],
+   "at": [
+    -65.5,
+    1.0,
+    0
+   ],
+   "line": "Aldith: wall the court. The Fold's masons start in front of the packed door."
+  },
+  {
+   "dur": 5,
+   "eye": [
+    -62.5,
+    1.8,
+    5.5
+   ],
+   "at": [
+    -55.5,
+    1.2,
+    8.6
+   ],
+   "eye2": [
+    -63.2,
+    1.8,
+    4.6
+   ],
+   "at2": [
+    -59.5,
+    1.2,
+    5.6
+   ],
+   "line": "Brother Coll Hathe carries one stone."
+  },
+  {
+   "dur": 4,
+   "eye": [
+    -59.6,
+    1.9,
+    9.8
+   ],
+   "at": [
+    -64.6,
+    1.5,
+    3.4
+   ],
+   "line": "He sets it on the wall himself."
+  },
+  {
+   "dur": 5,
+   "eye": [
+    -51,
+    6.5,
+    -3
+   ],
+   "at": [
+    -66,
+    1.0,
+    0
+   ],
+   "line": "The court walled in front of the packed door."
+  }
+ ]
+}
