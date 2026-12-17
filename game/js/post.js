@@ -5,6 +5,7 @@
 import * as THREE from '../vendor/three.module.js';
 import { WATER_Y } from './world.js';
 import { WATERU, WATER_GLSL, OLDWATER } from './water.js';
+const OLDPALE = typeof location !== 'undefined' && /[?&]oldpale\b/.test(location.search);      // sitting 130: ?oldpale keeps still water as pale from above as before
 import { WXU } from './wxlook.js';
 
 const quadGeo = new THREE.PlaneGeometry(2, 2), VS = 'varying vec2 v; void main(){ v = uv; gl_Position = vec4(position.xy, 0., 1.); }';
@@ -33,6 +34,7 @@ export class Frame {
           vec3 sky = mix(skyLo, skyHi, far*far);        // what still water takes from the sky: a low ember sky unless the hour says otherwise (region.js)
           refl = max(refl, sky * (.75 + .25*r1));
           float fres = clamp(.42 + .58*far, 0., 1.);
+          ${OLDPALE ? '' : 'vec3 eyeV = cameraPosition - w; float cv = eyeV.y / max(length(eyeV), .001); fres *= mix(1., .15, smoothstep(.12, .6, cv));      /* sitting 130 (shortfall 5): seen from above, water gives back less of the sky and shows its own dark body, so it no longer reads as paving; at eye height it is as before */'}
           vec3 deep = vec3(.012,.026,.030) + vec3(.008,.014,.012)*r2;
           vec3 col = mix(deep, refl, fres*.92);
           float glit = smoothstep(.72, .98, r2*.5+.5) * smoothstep(.55, .9, r3*.5+.5) * smoothstep(10., 40., dist);
