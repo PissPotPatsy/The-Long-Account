@@ -1303,6 +1303,12 @@ const smoke = [];
 // deck's, the walls' heights (taproom 3.6 m, ruins ragged to 2.2 m and 6.5 m, cellars 2.6 m), the three stalls, the
 // tables in the taproom, the tower's door, where each of the band stands, and the lantern lit every night.
 let site = null;
+// shortfall 8 (sitting 141): leaning ruins. The places a beat is staged in keep their walls upright, so nothing a beat's people
+// stand by or the camera looks along moves (the plans' names from the stage functions below).
+const OLDLEAN = /[?&]oldlean\b/.test(location.search), BEAT_PLANS = new Set(['causeway', 'watchhouse', 'split-kiln', 'halwen-house', 'roofed-mile', 'charcoal-lodge', 'saint-veys-fold', 'bent-span', 'bell-tender']);
+const segD = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], l2 = dx * dx + dz * dz || 1, k = Math.max(0, Math.min(1, ((x - a[0]) * dx + (z - a[1]) * dz) / l2)); return Math.hypot(x - a[0] - dx * k, z - a[1] - dz * k); };
+// a piece of wall turned about its own foot: (nx, nz) the wall's side, deg the lean that way (negative the other way)
+function leanPiece(o, nx, nz, hh, deg) { const r = deg * Math.PI / 180, ry = o.rotation.y; o.rotation.order = 'YXZ'; o.rotation.set(r, ry, 0); o.position.x += nx * Math.sin(r) * hh / 2; o.position.z += nz * Math.sin(r) * hh / 2; o.position.y -= (1 - Math.cos(r)) * hh / 2; o.userData.lean = deg; }
 const ISLAND_Y = 0.3, DECK_Y = 0.42;
 function inPoly(x, z, P) { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const a = P[i], b = P[j]; if ((a[1] > z) !== (b[1] > z) && x < (b[0] - a[0]) * (z - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
 const inR = (x, z, r, m = 0) => x >= r[0][0] - m && x <= r[1][0] + m && z >= r[0][1] - m && z <= r[1][1] + m;
@@ -1326,7 +1332,7 @@ function spurAt(x, z) {
   return WATER_Y + 0.04;
 }
 function buildSite(S, zoneData) {
-  const s = site = { ...S, cur: 0, built: false, rooms: {}, lights: [], cut: [], people: [] }, [ox, oz] = s.at, L0 = s.levels[0], L1 = s.levels[1];
+  const s = site = { ...S, cur: 0, built: false, rooms: {}, lights: [], cut: [], people: [] }, [ox, oz] = s.at, L0 = s.levels[0], L1 = s.levels[1]; const leanR = makeRng(14113);
   s.deck = L0.areas.find((a) => a.k === 'deck').rect; s.dry = L1.areas.find((a) => a.k === 'room').rect; s.brew = L1.areas.find((a) => a.k === 'water').rect;
   const sd = L1.stairs[1].rect; s.steps = [[sd[0][0], s.dry[1][1] - 0.2], [sd[1][0], s.brew[0][1] + 1.6]]; s.stepY = L1.y - 1.4; s.brewY = L1.deeper.y; s.upStair = L1.stairs[0].rect; s.downStair = L0.stairs[0].rect;
   for (const a of [...L0.areas, ...L1.areas]) if (a.room && zoneData.sheets.get(a.room)) s.rooms[a.room] = zoneData.sheets.get(a.room);
@@ -1343,8 +1349,10 @@ function buildSite(S, zoneData) {
     for (const g of o.gaps || []) gaps.push(g); gaps.sort((p, r) => p[0] - r[0]);
     const runs = []; let t = 0; for (const [g0, g1] of gaps) { if (g0 > t) runs.push([t, g0]); t = Math.max(t, g1); } if (t < Lw) runs.push([t, Lw]);
     const mat = o.mat || stoneM;
-    for (const [f0, f1] of runs) { let c = f0; while (c < f1 - 0.01) { const c1 = o.ragged ? Math.min(f1, c + 0.5 + rnd() * 1.0) : Math.min(f1, c + 2.4), hh = o.ragged ? o.ragged[0] + rnd() * (o.ragged[1] - o.ragged[0]) : h, l = c1 - c, mx = a[0] + ux * (c + c1) / 2, mz = a[1] + uz * (c + c1) / 2;
-        const p = box(G, l + 0.01, hh, thick, o.ragged ? mat : M(stoneCv, Math.max(1, l / 2), Math.max(1, hh / 2), o.tint || 0xa39e94), mx, y0 + hh / 2, mz, -Math.atan2(uz, ux)); s.cut.push({ o: p, h: hh, y0, mx, mz, k }); c = c1; }
+    const lean0 = o.ragged ? (1.2 + leanR() * 2.2) * (leanR() < 0.5 ? -1 : 1) : 0;      /* shortfall 8: a run of ruin leans as one, each piece a little its own way */
+    for (const [f0, f1] of runs) { let c = f0; while (c < f1 - 0.01) { const c0 = c, c1 = o.ragged ? Math.min(f1, c + 0.5 + rnd() * 1.0) : Math.min(f1, c + 2.4), hh = o.ragged ? o.ragged[0] + rnd() * (o.ragged[1] - o.ragged[0]) : h, l = c1 - c, mx = a[0] + ux * (c + c1) / 2, mz = a[1] + uz * (c + c1) / 2;
+        const p = box(G, l + 0.01, hh, thick, o.ragged ? mat : M(stoneCv, Math.max(1, l / 2), Math.max(1, hh / 2), o.tint || 0xa39e94), mx, y0 + hh / 2, mz, -Math.atan2(uz, ux)); s.cut.push({ o: p, h: hh, y0, mx, mz, k }); c = c1;
+        if (o.ragged && !OLDLEAN && !k && hh >= 1.2 && !gaps.some(([g0, g1]) => (c0 + c1) / 2 > g0 - 2 - l / 2 && (c0 + c1) / 2 < g1 + 2 + l / 2) && !(s.spur && s.spur.pts.some((q, i) => i && segD(ox + mx, oz + mz, s.spur.pts[i - 1], q) < 3)) && !(R && R.routes.some((r) => r.pts.some((q, i) => i && segD(ox + mx, oz + mz, r.pts[i - 1], q) < 3)))) { leanPiece(p, -uz, ux, hh, lean0 + (leanR() - 0.5) * 0.6); state.leaning = (state.leaning || 0) + 1; } }      /* shortfall 8: the ruin's pieces lean, as on the land (the Drowned Lantern stages no beat) */
       solid.push({ ax: ox + a[0] + ux * f0, az: oz + a[1] + uz * f0, bx: ox + a[0] + ux * f1, bz: oz + a[1] + uz * f1, r: thick / 2, k, b: s }); }
     if (o.lintel) for (const [g0, g1] of gaps) { if (g1 - g0 > 2.6 && o.lintel === 'small') continue; const mx = a[0] + ux * (g0 + g1) / 2, mz = a[1] + uz * (g0 + g1) / 2, p = box(G, g1 - g0, h - 2.3, thick + 0.04, mat, mx, y0 + 2.3 + (h - 2.3) / 2, mz, -Math.atan2(uz, ux)); s.cut.push({ o: p, h: h - 2.3, y0: y0 + 2.3, mx, mz, k, high: true }); }
   };
@@ -1810,12 +1818,18 @@ function buildUpLand(L, zoneData) {
       wallSolid([a[0] + ux * f0, a[1] + uz * f0], [a[0] + ux * f1, a[1] + uz * f1], t / 2); } };
   const gapsOn = (a, b, list, perp = 1.2) => { const dx = b[0] - a[0], dz = b[1] - a[1], Lw = Math.hypot(dx, dz) || 1, out = []; for (const d of list) { const al = (d.at[0] - a[0]) * dx / Lw + (d.at[1] - a[1]) * dz / Lw, off = Math.abs((d.at[0] - a[0]) * dz / Lw - (d.at[1] - a[1]) * dx / Lw); if (off < perp && al > -d.w / 2 && al < Lw + d.w / 2) out.push([al - d.w / 2, al + d.w / 2, d]); } return out; };
   // a stone wall of dressed or squared stone, standing on its own floor, with its door gaps; sealed doors packed with rubble
-  const stoneWall = (a, b, y0, h, t, doorList, o = {}) => { const dx = b[0] - a[0], dz = b[1] - a[1], Lw = Math.hypot(dx, dz); if (Lw < 0.2) return; const ux = dx / Lw, uz = dz / Lw, ry = -Math.atan2(uz, ux), gs = gapsOn(a, b, doorList);
+  // shortfall 8 (sitting 141, O59): a ruin's broken wall leans where nothing walks against it. Only a piece of a ruin the sheet
+  // names (a ragged wall), in a place no beat is staged in, 3 m and more from every way and 2 m from every door, and standing
+  // 1.2 m or more; it turns about its own foot, so the stone the party walks against stays where it was. The angles (1.2 to
+  // 3.4 degrees, either way) are new. ?oldlean draws them upright, as before.
+  const leanRnd = makeRng(14111 + L.plan.length * 31), leanAt = (x, z) => !OLDLEAN && !BEAT_PLANS.has(L.plan) && !L.routes.some((r) => r.pts.some((q, i) => i && segD(x, z, r.pts[i - 1], q) < 3)) && !(R && R.routes.some((r) => r.pts.some((q, i) => i && segD(ox + x, oz + z, r.pts[i - 1], q) < 3)));
+  const stoneWall = (a, b, y0, h, t, doorList, o = {}) => { const dx = b[0] - a[0], dz = b[1] - a[1], Lw = Math.hypot(dx, dz); if (Lw < 0.2) return; const ux = dx / Lw, uz = dz / Lw, ry = -Math.atan2(uz, ux), gs = gapsOn(a, b, doorList); const lean0 = o.ragged ? (1.2 + leanRnd() * 2.2) * (leanRnd() < 0.5 ? -1 : 1) : 0;
     for (const [g0, g1, d] of gs) { const gl = Math.max(0, g0), gr = Math.min(Lw, g1), cx = a[0] + ux * (gl + gr) / 2, cz = a[1] + uz * (gl + gr) / 2;
       if (gr - gl > 0.2 && !o.ragged && d.kind !== 'gate') box(gr - gl, Math.max(0.3, h - 2.2), t, o.m || ashS, cx, y0 + 2.2 + Math.max(0.3, h - 2.2) / 2, cz, ry);      // the lintel over a door
       if (d.kind === 'sealed' || d.kind === 'secret') { for (let i = 0; i < 9; i++) box(0.5 + rnd() * 0.4, 0.35, t * 0.9, o.m || ashS, cx + ux * (rnd() - 0.5) * (gr - gl - 0.4), y0 + 0.2 + Math.floor(i / 3) * 0.4, cz + uz * (rnd() - 0.5) * (gr - gl - 0.4), ry + (rnd() - 0.5) * 0.3); if (d.kind === 'sealed') wallSolid([a[0] + ux * gl, a[1] + uz * gl], [a[0] + ux * gr, a[1] + uz * gr], t / 2); } }      // packed with rubble
     for (const [f0, f1] of runsOf(Lw, gs.map(([p, q]) => [p, q]))) { const n = Math.max(1, Math.round((f1 - f0) / 2.2)), l = (f1 - f0) / n;
-      for (let i = 0; i < n; i++) { const m = f0 + (i + 0.5) * l, hh = o.ragged ? Math.max(0.5, h * (0.35 + 0.65 * Math.abs(Math.sin(m * 0.37 + a[0])) * (0.7 + rnd() * 0.3))) : h; box(l + 0.02, hh, t, o.m || ashS, a[0] + ux * m, y0 + hh / 2, a[1] + uz * m, ry); }
+      for (let i = 0; i < n; i++) { const m = f0 + (i + 0.5) * l, hh = o.ragged ? Math.max(0.5, h * (0.35 + 0.65 * Math.abs(Math.sin(m * 0.37 + a[0])) * (0.7 + rnd() * 0.3))) : h, px = a[0] + ux * m, pz = a[1] + uz * m, pc = box(l + 0.02, hh, t, o.m || ashS, px, y0 + hh / 2, pz, ry);
+        if (o.ragged && hh >= 1.2 && !gs.some(([g0, g1]) => m > g0 - 2 - l / 2 && m < g1 + 2 + l / 2) && leanAt(px, pz)) { leanPiece(pc, -uz, ux, hh, lean0 + (leanRnd() - 0.5) * 0.6); state.leaning = (state.leaning || 0) + 1; } }
       wallSolid([a[0] + ux * f0, a[1] + uz * f0], [a[0] + ux * f1, a[1] + uz * f1], t / 2); } };
   // a gabled roof over a rect, its ridge along the longer side: slate, turf, heather or timber; part of it fallen where said
   const roofOver = (rect, y, kind, broken = 0) => { const [[x0, z0], [x1, z1]] = rect, along = x1 - x0 >= z1 - z0, ha = (along ? x1 - x0 : z1 - z0) / 2 + 0.4, hb = (along ? z1 - z0 : x1 - x0) / 2 + 0.45, rise = Math.max(1.2, hb * 0.6), sl = Math.hypot(hb, rise), m0 = { slate: slateM, turf: turfM, heather: heatherM, timber: mat(woodTile(), 4, 2, 0x5e4c3c) }[kind] || slateM, m = kind === 'timber' ? m0 : perMetre(m0, ha * 2, sl, kind === 'slate' || !kind ? 1.6 : 2.4);      /* sitting 117: slates and turf at their true size */
@@ -2959,6 +2973,8 @@ const ANCHORS = {
     return { at: [fx, height(fx, fz), fz], setup() { for (const f of [lew, ...allPeople().map((q) => q.fig)]) if (f && f.mesh.visible && Math.hypot(f.pos.x - fx, f.pos.z - fz) < 30) { f.mesh.visible = f.shadow.visible = false; hid.push(f); } }, teardown() { for (const f of hid) f.mesh.visible = f.shadow.visible = true; } }; }
   ,'watchhouse-hall': () => { const b = houses.find((h) => h.plan === 'watchhouse'); if (!b) return null; const hid = [];      /* the house as the beat holds it: its people are out at the fire */
     return { at: [b.at[0], height(b.at[0], b.at[1]), b.at[1]], setup() { for (const q of b.people) if (q.fig.mesh.visible) { q.fig.mesh.visible = q.fig.shadow.visible = false; hid.push(q.fig); } }, teardown() { for (const f of hid) f.mesh.visible = f.shadow.visible = true; } }; }
+  ,'halwen-range': () => { const L = lands.find((l) => l.plan === 'halwen-house'); if (!L) return null; const hid = [], run = story.run;      /* sitting 141: the glasshouse range's back wall and the Kin's trench (W13), in the land's own metres */
+    return { at: [L.at[0], height(L.at[0] + 80, L.at[1] - 27), L.at[1]], setup() { if (run && run.id === 'W13') for (const f of [...run.kin.map((k) => k.f), run.jude]) if (f.mesh.visible) { f.mesh.visible = f.shadow.visible = false; hid.push(f); } }, teardown() { for (const f of hid) f.mesh.visible = f.shadow.visible = true; } }; }
   ,'halwen-passage': () => { const U = under; if (!U || !U.built || !U.ox) return null; let c0 = null;      /* sitting 140: Halwen's service passage, below the service yard (W11); its origin is the stair's own */
     return { at: [U.ox, U.y || 0, U.oz], setup() { c0 = U.cur; if (U.cur !== 1) { U.cur = 1; underShow(); } }, teardown() { if (c0 !== null && U.cur !== c0) { U.cur = c0; underShow(); } } }; }
   ,'watchhouse-yard': () => { const A = ANCHORS['watchhouse-hall'](); if (!A || !lew) return A; const s0 = A.setup, t0 = A.teardown; let v = false;      /* sitting 139: the hall's, and Lew stands aside for the cutscene's own Lew */
@@ -3893,8 +3909,9 @@ function w13Step(dt) { const run = story.run; if (!run || run.id !== 'W13') retu
   if (run.step === 'walk') { if (!run.told && lx > 70) { run.told = true; say('Wires at ankle height. Nobody in the trench shouts.'); }
     if (lx > W13.edge) { run.step = 'end'; w13Lost(run); } return; }
   if (run.step === 'terms') { run.tt += dt; if (run.tt > 1.5 && !run.card) { run.card = true;
-      card('<h1>The Kin\'s terms</h1><p>Hesh Split-Lip, from the trench: "Goods down where we can see them. The way out stays clear. Nobody comes over the trench. Say it back. Twice."</p>', 'Read the terms back, twice', () => { say('Rafe reads the terms back. Then again, word for word.'); run.step = 'run'; run.rt = 0; }); } return; }
+      card('<h1>The Kin\'s terms</h1><p>Hesh Split-Lip, from the trench: "Goods down where we can see them. The way out stays clear. Nobody comes over the trench. Say it back. Twice."</p>', 'Read the terms back, twice', () => { say('Rafe reads the terms back. Then again, word for word.'); run.step = 'run'; run.rt = 0; if (beatScene('jude', () => { run.sceneDone = true; })) run.scened = true; }); } return; }      // C7 (sitting 141): the moment rendered, from the terms said twice to the wire
   if (run.step === 'run') { run.rt += dt; const J = run.jude, [wx, wz] = run.W(W13.edge + 0.8, (W13.tz[0] + W13.tz[1]) / 2 - 1);
+    if (run.scened) { if (!run.sceneDone) return; J.pos.set(wx, 0, wz); J.to = null; J.play('fall', 0.05, true); J.update(0); run.step = 'down'; run.dt = 0; say('The wire at throat height took him at a run.'); return; }      /* the cutscene ran it; he lies where it left him */
     if (run.rt < 0.6) { if (!run.said) { run.said = true; say('Jude Marle will not wait for it. He runs at the trench in the dark.'); } return; }
     const tgt = new THREE.Vector3(wx, 0, wz); J.to = tgt; J.update(dt, 4.2); if (Math.hypot(J.pos.x - tgt.x, J.pos.z - tgt.z) < 0.4) { run.step = 'down'; run.dt = 0; J.play('fall', 1.2, true); say('The wire at throat height takes him at a run.'); } return; }
   if (run.step === 'down') { run.dt += dt; run.jude.update(dt);

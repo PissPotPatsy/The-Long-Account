@@ -1,0 +1,261 @@
+{
+ "id": "jude",
+ "title": "Jude Marle",
+ "beat": "W13",
+ "zone": "z2",
+ "anchor": "halwen-range",
+ "weather": "calm",
+ "from": "The Z2 book's W13 and its room sheet: the Gutter Kin's maintenance trench along the back of Halwen's glasshouse range, at night, wired at ankle and throat height; the tell, wires at ankle height, and they do not shout; the counter, read the terms aloud twice and keep to them. held-the-gate.md: Edda reads the Kin's wires (13). O42: Jude Marle, the hired road hand, runs at the trench in the dark and meets the throat-height wire. The lines are the game's own since sitting 85.",
+ "new": "Sitting 141 (C7), under O58: every shot, where each stands, the lamp. Kept short and at a distance: he is seen to go down at the wire and no more.",
+ "plays": "when the terms have been read back twice, in place of the game's run to the trench; the beat goes on from where he lies",
+ "actors": [
+  {
+   "id": "rafe",
+   "kind": "rafe",
+   "at": [
+    77.6,
+    -27.4
+   ],
+   "face": 1,
+   "yaw": 1.5708
+  },
+  {
+   "id": "merrick",
+   "kind": "merrick",
+   "at": [
+    76.5,
+    -26.2
+   ],
+   "face": 1,
+   "yaw": 1.5708,
+   "ready": false
+  },
+  {
+   "id": "edda",
+   "kind": "edda",
+   "at": [
+    79.9,
+    -28.4
+   ],
+   "face": 1,
+   "yaw": 1.5708,
+   "kit": {
+    "right": "maul",
+    "left": null,
+    "back": "stake"
+   },
+   "plays": [
+    {
+     "t": 0,
+     "anim": "kneel",
+     "dur": 0.05,
+     "hold": true
+    },
+    {
+     "t": 13.6,
+     "anim": "kneelup",
+     "dur": 0.8
+    }
+   ],
+   "moves": [
+    {
+     "t": 14.6,
+     "to": [
+      78.4,
+      -28.9
+     ],
+     "speed": 1.0,
+     "yaw": 1.5708
+    }
+   ]
+  },
+  {
+   "id": "jude",
+   "kind": "folk-b",
+   "at": [
+    75.6,
+    -30.4
+   ],
+   "face": 1,
+   "yaw": 1.5708,
+   "moves": [
+    {
+     "t": 18.4,
+     "to": [
+      82.1,
+      -29.8
+     ],
+     "speed": 4.2
+    }
+   ],
+   "plays": [
+    {
+     "t": 19.95,
+     "anim": "fall",
+     "dur": 1.1,
+     "hold": true
+    }
+   ]
+  },
+  {
+   "id": "hesh",
+   "kind": "folk-hesh",
+   "at": [
+    82.6,
+    -26.8
+   ],
+   "face": -1,
+   "yaw": -1.5708,
+   "ready": true
+  },
+  {
+   "id": "kett",
+   "kind": "folk-kett",
+   "at": [
+    82.5,
+    -31.6
+   ],
+   "face": -1,
+   "yaw": -1.5708,
+   "ready": true
+  },
+  {
+   "id": "brik",
+   "kind": "folk-brik",
+   "at": [
+    82.5,
+    -22.4
+   ],
+   "face": -1,
+   "yaw": -1.5708,
+   "ready": true
+  }
+ ],
+ "shots": [
+  {
+   "dur": 5,
+   "eye": [
+    67.5,
+    3.4,
+    -21.5
+   ],
+   "eye2": [
+    68.5,
+    3.2,
+    -22.5
+   ],
+   "at": [
+    81,
+    0.6,
+    -28
+   ],
+   "title": "Jude Marle",
+   "line": "Halwen's glasshouse range, at night. The Gutter Kin are in the trench along the back wall.",
+   "dim": 0.14
+  },
+  {
+   "dur": 4.5,
+   "eye": [
+    78.2,
+    1.1,
+    -33.0
+   ],
+   "eye2": [
+    78.4,
+    1.1,
+    -32.6
+   ],
+   "at": [
+    82.4,
+    0.6,
+    -28.5
+   ],
+   "line": "Wires at ankle height. Nobody in the trench shouts.",
+   "dim": 0.14
+  },
+  {
+   "dur": 4.5,
+   "eye": [
+    77.0,
+    1.5,
+    -32.8
+   ],
+   "at": [
+    81.4,
+    0.7,
+    -28.4
+   ],
+   "line": "Edda reads the wires: ankle here, throat there, and the covers on the left are sound. Nobody crosses.",
+   "dim": 0.14
+  },
+  {
+   "dur": 4.5,
+   "eye": [
+    75.2,
+    1.7,
+    -24.2
+   ],
+   "at": [
+    82.4,
+    1.2,
+    -27.6
+   ],
+   "line": "Rafe reads the terms back. Then again, word for word.",
+   "dim": 0.14
+  },
+  {
+   "dur": 3.5,
+   "eye": [
+    77.2,
+    2.5,
+    -35.4
+   ],
+   "at": [
+    80.4,
+    0.7,
+    -29.8
+   ],
+   "line": "Jude Marle will not wait for it. He runs at the trench in the dark.",
+   "dim": 0.14
+  },
+  {
+   "dur": 4,
+   "eye": [
+    77.8,
+    3.0,
+    -37.0
+   ],
+   "at": [
+    81.8,
+    0.3,
+    -29.8
+   ],
+   "line": "The wire at throat height takes him at a run.",
+   "dim": 0.14
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    78.6,
+    1.6,
+    -28.8
+   ],
+   "color": "#ffb070",
+   "power": 4,
+   "reach": 9,
+   "why": "Edda's lamp, as she carries it on the Causeway (new here)"
+  },
+  {
+   "at": [
+    72,
+    6,
+    -20
+   ],
+   "color": "#8f9bb0",
+   "power": 1.2,
+   "reach": 30,
+   "why": "what light the night gives (new)"
+  }
+ ]
+}
