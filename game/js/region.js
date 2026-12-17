@@ -26,6 +26,7 @@ import { buildStruct, loadStruct, OLDSTRUCT } from './struct.js';
 import { buildProps, loadProps, OLDPROPS } from './props.js';
 import { prepRivers, drawRivers, loadRivers, OLDRIVERS } from './rivers.js';
 import { buildBrackenreach, townFloor, loadTown, OLDTOWN } from './brackenreach.js';
+import { loadDryWays, prepDryWays, buildDryWays, OLDDRY } from './dryways.js';
 import { Score, NOMUSIC, BEATS as SCORE_BEATS } from './score.js';
 import { Sound, NOSOUND, step as sStep, swing as sSwing, impact as sImpact, body as sBody, bow as sBow, sling as sSling, beast as sBeast, working as sWorking, levelUp as sLevel, page as sPage, door as sDoor, stair as sStair, drownedBell } from './sound.js';
 import { stoneTile, stoneLike, weatherScene, markInside, sootFilm as sootFilm0, sootCrown as sootCrown0, WEATHER, WEATHER_BY_ZONE } from './stone.js';
@@ -741,7 +742,8 @@ function buildUpland(sheets) {
     twigs.forEach(([x, y, z, l, a], i) => { q.setFromEuler(e.set(Math.cos(a) * 0.8, 0, Math.sin(a) * 0.8)); m4.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(1, l, 1)); bm.setMatrixAt(i, m4); }); bm.frustumCulled = false; root.add(bm); state.surfaceOnly.push(bm); }
   state.upland = { walls: pieces.length, fieldWalls: fw, tufts: tufts.length, rocks: rocks.length, birch: trunks.length };
 }
-function ground(x, z) {
+function ground(x, z) { const g = ground0(x, z); return DW ? DW.adjust(x, z, g) : g; }      // sitting 131: the dry ways laid over the country's own ground
+function ground0(x, z) {
   if (COUNTRY === 'upland') return lands.length ? upLand(x, z, upland(x, z)) : upland(x, z);
   let mere = null; if (site) { const lx = x - site.at[0], lz = z - site.at[1]; if (Math.abs(lx) < 60 && Math.abs(lz) < 50 && inPoly(lx / 1.12, lz / 1.12, site.ground)) return -7; const sp = spurAt(x, z); if (sp !== null) return sp; const r = Math.hypot(lx / 52, lz / 44); if (r < 2.4) mere = { deep: WATER_Y - 1.4 - (r < 1.6 ? 0 : 0), t: Math.max(0, Math.min(1, (r - 1.7) / 0.7)) }; }      // the site's island stands on its own; round it the mere is deep (its fabric: everything else is water)      // the site's island stands on its own; under it the mere is deep
   let lg = null, lk = 0; const la = lands.length ? landAt(x, z, 30) : null, lf0 = fenLiftF(x, z); let lift = lf0;
@@ -909,6 +911,7 @@ function build(zoneData) {
   COUNTRY = FEN.test(R.zone) ? 'fen' : 'upland'; galleryPrep(); damPrep(); if (COUNTRY === 'upland') for (const L of lands) upLandPlane(L);
   for (const L of lands) L.townF = L.plan === 'brackenreach' && TOWN ? townFloor(L, TOWN) : null;
   for (const L of lands) for (const r of L.routes.filter((q) => COUNTRY !== 'upland' || q.k === 'track' || q.k === 'road')) for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i]; segs.push({ ax: L.at[0] + a[0], az: L.at[1] + a[1], bx: L.at[0] + b[0], bz: L.at[1] + b[1], L2: (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, kind: 'track', land: L.plan }); }      // the plan's own ways are tracks in the country
+  DW = DRY && COUNTRY !== 'upland' ? prepDryWays(DRY, R.zone, R, segs, WATER_Y, noise) : null; if (DW) state.dryWays = [...DW.ids];      // sitting 131: the dry ways laid in the fen's ground, south of the Causeway (O41)
   // sitting 127: the relief's rivers, each in its own cut channel (rivers.js, data/rivers/); kept off the lands, the Bent Span's gorge and the
   // dam's valley (90 m round), the Roofed Mile, and the ground round every place (35 m round a hunting ground, threshold, atlas place or great complex, 14 m round a wayside or place, let in
   // over 16 to 20) so no beat's ground moves
@@ -990,7 +993,7 @@ function build(zoneData) {
     for (const r of R.routes) { if (r.kind === 'listen') continue; const d = dense(r.pts); if (r.kind === 'road') { ribbon(d, ROAD_W + 0.9, up(0.12), vergeM, 2.4); ribbon(d, ROAD_W, up(0.235), roadM, 5); } else ribbon(d, TRACK_W, up(0.225), trackM, 2.4); }
     buildUpland(zoneData.sheets); buildTowers(zoneData.sheets); if (R.zone === 'z2') { buildHalwenStones(); buildBellSites(); } if (R.zone === 'z1') { buildFrostLine(); buildZ1Ruled(); buildVentSlopes(); } }
   const fl = (o) => (p) => o + fenLift(p[0], p[1]);
-  if (COUNTRY !== 'upland') for (const r of R.routes) { if (r.kind === 'listen') continue; const d = dense(r.pts); if (r.kind === 'road') { ribbon(d, ROAD_W + 2.4, fl(0.12), bankM, 2.4); ribbon(d, ROAD_W, fl(0.23), roadM, 4); } else ribbon(d, TRACK_W, fl(0.09), trackM, 2.4); }
+  if (COUNTRY !== 'upland') for (const r of R.routes) { if (r.kind === 'listen' || (DW && DW.ids.has(r.id))) continue; const d = dense(r.pts);      /* sitting 131: the dry ways look like nothing at all, no worn track */ if (r.kind === 'road') { ribbon(d, ROAD_W + 2.4, fl(0.12), bankM, 2.4); ribbon(d, ROAD_W, fl(0.23), roadM, 4); } else ribbon(d, TRACK_W, fl(0.09), trackM, 2.4); }
   for (const L of lands) for (const r of L.routes.filter((q) => COUNTRY !== 'upland' || q.k === 'track' || q.k === 'road')) ribbon(dense(r.pts.map((q) => [L.at[0] + q[0], L.at[1] + q[1]]), COUNTRY === 'upland' ? 1.5 : 6), TRACK_W, COUNTRY === 'upland' ? (p) => height(p[0], p[1]) + 0.03 : fl(0.09), trackM, 2.4);
   // reed, by rule: thick where the ground goes under water, thin along the verges, none on the ways
   const reedAreas = lands.flatMap((L) => L.areas.filter((a) => a.k === 'reed' && a.rect).map((a) => [L, a.rect]));
@@ -1040,7 +1043,7 @@ function build(zoneData) {
     if (has(/\bfire\b|hearth|kiln/) && !has(/fire-well|fluecowl/)) { const [px, pz] = spot(), h0 = height(px, pz); if (p.id === 'z3-10') outsideFire(px, pz, add, PM); add(new THREE.CylinderGeometry(0.95, 1.05, 0.3, 10), stoneM, px, h0 + 0.15, pz); if (!lit) coldFires.push([px, pz, h0, p.id, (s.use || []).find((u) => /fire/i.test(u)) || '']); if (lit) { litFires.push([px, pz]); add(new THREE.SphereGeometry(0.34, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffa24a }), px, h0 + 0.36, pz).scale.y = 0.45; if (fireL) fireL.add(px, h0 + 1.1, pz + 0.4, { gy: h0, power: 22, dist: 16 }); else { const l = new THREE.PointLight(0xff9a50, 22, 16, 1.6); l.position.set(px, h0 + 1.1, pz + 0.4); root.add(l); } } props.push(lit ? 'fire, lit' : 'fire ring, cold'); }
     pushP(...moreProps(p, s, x, z, has, spot, add, PM, named));
     const own = houses.find((b) => b.place === p.id) || (R.sites || []).find((q) => q.place === p.id) || lands.find((q) => q.place === p.id), ofBuilt = p.into && (houses.some((b) => b.plan === p.into.plan) || (R.sites || []).some((q) => q.plan === p.into.plan) || lands.some((q) => q.plan === p.into.plan) || (gal && p.into.plan === 'roofed-mile'));
-    if (p.into && !ofBuilt && !RULED_BUILT.has(p.id)) { for (const sx of [-0.8, 0.8]) add(new THREE.BoxGeometry(0.18, 2.3, 0.18), dark, x + sx, y() + 1.15, z - 4.2); add(new THREE.BoxGeometry(1.9, 0.18, 0.2), dark, x, y() + 2.3, z - 4.2); props.push('door'); }
+    if (p.into && !ofBuilt && !RULED_BUILT.has(p.id) && !(DW && (DW.Z.wet_places.includes(p.id) || p.id === 'z3-27' || p.id === 'z3-25'))) {      /* sitting 131: the dry ways' places are drawn by dryways.js, no door frame */ for (const sx of [-0.8, 0.8]) add(new THREE.BoxGeometry(0.18, 2.3, 0.18), dark, x + sx, y() + 1.15, z - 4.2); add(new THREE.BoxGeometry(1.9, 0.18, 0.2), dark, x, y() + 2.3, z - 4.2); props.push('door'); }
     const people = []; if (!(houses.some((q) => q.place === p.id) || (R.sites || []).some((q) => q.place === p.id))) pending.push({ p, s, x, z, anchors, people, land: lands.find((q) => q.place === p.id) || null });      // stood once every building is up (standPeople)
     if ((s.hunts || []).some((h) => /heron/i.test(h.what || ''))) for (let i = 0; i < 2; i++) {      // the sheet names gallows herons here: they stand in the nearest water
       for (let a = 0; a < 40; a++) { const ang = a * 0.7 + i * 2.1 + p.n, rr = 8 + a * 1.2, hx = x + Math.cos(ang) * rr, hz = z + Math.sin(ang) * rr * 0.7; if (height(hx, hz) < WATER_Y - 0.05) { const m = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 1.4), new THREE.MeshLambertMaterial({ map: state.heronTex, alphaTest: 0.5, side: THREE.DoubleSide })); m.position.set(hx, WATER_Y + 0.6, hz); m.rotation.x = -0.15; m.scale.x = i ? -1 : 1; root.add(m); herons.push(m); state.herons++; break; } } }
@@ -1055,6 +1058,7 @@ function build(zoneData) {
   if (site) buildSite(site, zoneData);
   for (const L of lands) (COUNTRY === 'upland' ? buildUpLand : buildLand)(L, zoneData);
   buildGallery();
+  if (DW) state.dry = buildDryWays(DW, { root, height, rng: makeRng(13107), WATER: WATER_Y, R });      // sitting 131: the stakes, their notches, the junction's ring
   standPeople();
   if (R.deeps && R.deeps[0]) buildBank(R.deeps[0], zoneData);
   // Lew Ashby (his sheet: "in the game, at the Outside Fire's edge"), three paces from the fire, the coughers' rule
@@ -1157,7 +1161,7 @@ function moreProps(p, s, x, z, has, spot, add, M, named) {
   if (has(/yoke/)) { const [px, pz] = spot(), h0 = h(px, pz); add(new THREE.CylinderGeometry(0.16, 0.2, 2.2, 8), woodM, px, h0 + 1.1, pz); add(new THREE.TorusGeometry(0.28, 0.04, 6, 12, Math.PI), ironM, px + 0.3, h0 + 1.5, pz); out.push('the oak post and its yoke'); }
   if (has(/stone cross|hewers' cross/)) {      /* sitting 111: the Hewers' Cross is a stone cross too (atlas), and had not been drawn */ const [px, pz] = spot(), h0 = h(px, pz); add(B(0.35, 2.0, 0.3), stoneM, px, h0 + 1.0, pz); add(B(1.1, 0.3, 0.3), stoneM, px, h0 + 1.55, pz); if (p.id === 'z1-23') for (const sd of [1, -1]) { const cm = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 0.28), new THREE.MeshBasicMaterial({ map: sharp(coldMark()), transparent: true, opacity: 0.32, depthWrite: false })); cm.position.set(px, h0 + 1.55, pz + sd * 0.152); cm.rotation.y = sd > 0 ? 0 : Math.PI; root.add(cm); } out.push('the stone cross'); }      /* sitting 111: the Hewers' Cross's cold-light mark, three short strokes and a ring, worn into its face (the Z1 book, Q15), pale enough to show in poor light (new: drawn on both faces) */
   if (has(/flat stones|benches|bench pair/)) { const [px, pz] = spot(), h0 = h(px, pz); for (const o of [-1.2, 1.2]) { add(B(1.4, 0.45, 0.6), stoneM, px + o, h0 + 0.22, pz); } if (/warning/.test(use(s))) add(B(0.3, 0.02, 0.3), dark, px - 1.2, h0 + 0.46, pz); out.push('a bench pair'); }
-  if (has(/stake-heads|stake: its head notched/)) { const [px, pz] = spot(); const n = /notched/.test(use(s)) ? 1 : 9; for (let i = 0; i < n; i++) { const sx = px + i * 1.6, sz = pz - i * 2.2; add(B(0.12, 1.4, 0.12), woodM, sx, Math.max(h(sx, sz), WATER_Y) + 0.2, sz); } out.push(n > 1 ? 'the stake-heads, going out' : 'Edda\'s stake'); }
+  if (has(/stake-heads|stake: its head notched/) && !(DW && DW.Z.wet_places.includes(p.id))) {      /* sitting 131: the line through z3-26 is dryways.js's */ const [px, pz] = spot(); const n = /notched/.test(use(s)) ? 1 : 9; for (let i = 0; i < n; i++) { const sx = px + i * 1.6, sz = pz - i * 2.2; add(B(0.12, 1.4, 0.12), woodM, sx, Math.max(h(sx, sz), WATER_Y) + 0.2, sz); } out.push(n > 1 ? 'the stake-heads, going out' : 'Edda\'s stake'); }
   if (has(/upper floors?.*plank|upper floor, by plank/)) { const [px, pz] = spot(), w0 = WATER_Y, g = new THREE.Group(); g.position.set(px, 0, pz - 6); root.add(g);
     const wall = (w, d, xx, zz) => { const m = new THREE.Mesh(B(w, 4.6, d), stoneM); m.position.set(xx, w0 + 1.3, zz); g.add(m); }; wall(9, 0.5, 0, -3); wall(9, 0.5, 0, 3); wall(0.5, 6, -4.5, 0); wall(0.5, 6, 4.5, 0);
     const roof = new THREE.Mesh(B(9.6, 0.25, 6.8), new THREE.MeshLambertMaterial({ color: 0x3b3733 })); roof.position.set(0, w0 + 3.8, 0); roof.rotation.z = 0.06; g.add(roof);
@@ -2204,7 +2208,7 @@ function standPeople() {
 // under the black water and nobody has followed them. Nothing is drawn past what the plan draws, and the Trackway is
 // given no end. New and by rule: every height (the floor falls 4.5 m from the halls to the pool), the walls' heights,
 // where the pools in the Hollows lie, which Sleeper holds the bell, the fires lit, where the Bank folk sit.
-let bank = null, townTime = null;
+let bank = null, townTime = null, DRY = null, DW = null;      // sitting 131: Low Harrow's dry ways (dryways.js)
 const BANK_KEEP = new Set();
 function bankFloor(x, z) {
   const b = bank; if (!b || !b.built || b.cur !== 1) return null; const lx = x - b.at[0], lz = z - b.at[1];
@@ -4762,7 +4766,7 @@ window.__region = { get props() { return props; }, get struct() { return struct;
   state.baked = await loadBaked(); R = await loadRegion(zone); const z = await loadZone(zone);
   if (R) { RLF = await loadRelief(zone); if (RLF) { const t1 = performance.now(); RLF.grid = reliefGrid(RLF); state.reliefMs = Math.round(performance.now() - t1); } }
   if (!R || !z) { say(`No region is built for ${zone}.`); $('title').textContent = 'No such country'; return; }
-  PLANTS = OLDPLANTS ? null : await loadPlants(); LIFE = OLDLIFE ? null : await loadLife(); STRUCT = OLDSTRUCT ? null : await loadStruct(); PROPS = OLDPROPS ? null : await loadProps(); RIVERS = OLDRIVERS ? null : await loadRivers(); TOWN = OLDTOWN ? null : await loadTown();
+  PLANTS = OLDPLANTS ? null : await loadPlants(); LIFE = OLDLIFE ? null : await loadLife(); STRUCT = OLDSTRUCT ? null : await loadStruct(); PROPS = OLDPROPS ? null : await loadProps(); RIVERS = OLDRIVERS ? null : await loadRivers(); TOWN = OLDTOWN ? null : await loadTown(); DRY = OLDDRY ? null : await loadDryWays();
   state.zone = zone; const t0 = performance.now(); build(z); state.buildMs = Math.round(performance.now() - t0); resize();
   const still = location.search.includes('still'); for (let i = 0; i < 3; i++) step(0.016);
   if (!still) requestAnimationFrame(loop);

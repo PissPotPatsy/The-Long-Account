@@ -15,7 +15,7 @@ sitting named.
    Hanna Teague, Factor Lisle Gant's kin: none is placed. To do: people at what the sheets name, by the hour.
 3. **The Far Bank cannot be reached** (sitting 128). The rope crossing (Athletics 13) is drawn but not playable, so the ropewalk's
    Greymaw den and the cable are out of reach. To do: the crossing as an act on the field, with the check and a fall into fast water.
-4. **Low Harrow is not laid** (R). Its dry ways (sheet 2) cross Z3's south; the drowned town (sheet 1) is Z4's. To do: lay the dry
+4. ~~**Low Harrow is not laid** (R).~~ **Done in sitting 131** (`data/dryways/`): the dry ways laid in Z3. Still short: no low water (the line always shows), no fog losing it, no stake-hand needed, the eels not drawn; the drowned town is Z4's. Was: Its dry ways (sheet 2) cross Z3's south; the drowned town (sheet 1) is Z4's. To do: lay the dry
    ways at Z3's stake-heads and junctions, south of the Causeway as O41 rules.
 5. **Still water reads pale, like paving, from above** (sittings 122, 127, 128). *In part, sitting 130:* seen from above it now gives back less sky (`post.js`, `?oldpale`); the far fen still takes the fog's pale, and there is no floating litter yet. The fen's mirror gives back a pale sky in the calm,
    so the Lower Market and the fords look paved. To do: darker water by depth, more of the banks given back, floating litter.
@@ -67,5 +67,5 @@ sitting named.
 
 ## Order of work
 
-Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Then 4 (Low Harrow), 15 (road travel), 5, 13, 14, 3, 10, 7, 8, 6, 16,
+Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Sitting 131: 4 (Low Harrow's dry ways). Then 15 (road travel), 5, 13, 14, 3, 10, 7, 8, 6, 16,
 12 alongside every sitting, then the road map (19) in its order.
