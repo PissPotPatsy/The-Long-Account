@@ -67,5 +67,5 @@ sitting named.
 
 ## Order of work
 
-Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Sitting 131: 4 (Low Harrow's dry ways). Sitting 132: 15 (road travel). Sitting 133: 5, and most of 13. Then 14, 3, 10, 7, 8, 6, 16,
+Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Sitting 131: 4 (Low Harrow's dry ways). Sitting 132: 15 (road travel). Sitting 133: 5, and most of 13. Sitting 134: 14. Then 3, 10, 7, 8, 6, 16,
 12 alongside every sitting, then the road map (19) in its order.
