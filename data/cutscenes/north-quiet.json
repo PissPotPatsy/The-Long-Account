@@ -1,0 +1,239 @@
+{
+ "id": "north-quiet",
+ "title": "The north road is going quiet",
+ "beat": "W22",
+ "zone": "z2",
+ "anchor": "bell-road",
+ "from": "The Z2 book's W22 (novel chapter 22 and the novel plan), held-the-gate.md and the warning book (22): ork packs come south down the Bell Road in silence, and Old Edrin's runner carries the sentence to the Watchhouse: \"The north road is going quiet.\" Edrin (lore/people/the-bell-road-and-the-measures.md; the look in lore/people-additions/looks.md): the bell's tongue in felt, the runner a girl of about fourteen with a staff. Orks make no calls (the bestiary). The second and last lines are the game's own since sitting 76.",
+ "new": "Sitting 145 (C11), under O58: every shot, the first, third and fourth lines, where each stands, the staff moved over her shoulder as she sets off, Edrin going back in to his fire, the road-pack's four in file two abreast, the ashfall held if the day is calm. The pack walks past the camera on the road and nothing is fought.",
+ "plays": "as W22 opens, in place of the game's own scene; the card follows it",
+ "actors": [
+  {
+   "id": "edrin",
+   "kind": "folk-edrin",
+   "at": [
+    -1.98,
+    -0.3
+   ],
+   "face": 1,
+   "yaw": 1.045,
+   "moves": [
+    {
+     "t": 13.2,
+     "to": [
+      -15.58,
+      -3.91
+     ],
+     "speed": 1.1,
+     "yaw": -1.795
+    }
+   ]
+  },
+  {
+   "id": "runner",
+   "kind": "folk-r",
+   "at": [
+    -1.05,
+    0.24
+   ],
+   "face": 1,
+   "yaw": -2.097,
+   "plays": [
+    {
+     "t": 9.9,
+     "kit": {
+      "back": "staff"
+     }
+    }
+   ],
+   "moves": [
+    {
+     "t": 10.2,
+     "to": [
+      -14.14,
+      93.91
+     ],
+     "speed": 3.2,
+     "yaw": -0.153
+    }
+   ]
+  },
+  {
+   "id": "ork1",
+   "kind": "ork-shield",
+   "at": [
+    8.53,
+    -59.37
+   ],
+   "face": 1,
+   "yaw": -0.153,
+   "moves": [
+    {
+     "t": 0,
+     "to": [
+      2.45,
+      -19.85
+     ],
+     "speed": 1.3,
+     "yaw": -0.153
+    }
+   ]
+  },
+  {
+   "id": "ork2",
+   "kind": "ork-cleaver",
+   "at": [
+    9.71,
+    -59.19
+   ],
+   "face": 1,
+   "yaw": -0.153,
+   "moves": [
+    {
+     "t": 0,
+     "to": [
+      3.63,
+      -19.67
+     ],
+     "speed": 1.3,
+     "yaw": -0.153
+    }
+   ]
+  },
+  {
+   "id": "ork3",
+   "kind": "ork-cleaver",
+   "at": [
+    8.77,
+    -60.95
+   ],
+   "face": 1,
+   "yaw": -0.153,
+   "moves": [
+    {
+     "t": 0,
+     "to": [
+      2.69,
+      -21.43
+     ],
+     "speed": 1.3,
+     "yaw": -0.153
+    }
+   ]
+  },
+  {
+   "id": "ork4",
+   "kind": "ork-cleaver",
+   "at": [
+    9.96,
+    -60.77
+   ],
+   "face": 1,
+   "yaw": -0.153,
+   "moves": [
+    {
+     "t": 0,
+     "to": [
+      3.88,
+      -21.25
+     ],
+     "speed": 1.3,
+     "yaw": -0.153
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "dur": 5,
+   "eye": [
+    -5.51,
+    1.02,
+    6.23
+   ],
+   "at": [
+    4.56,
+    4.96,
+    -29.64
+   ],
+   "title": "The north road is going quiet",
+   "line": "Old Edrin comes out to the road by the Bell-Tender's House, at the quarry junction."
+  },
+  {
+   "dur": 4.5,
+   "eye": [
+    0.24,
+    1.15,
+    3.68
+   ],
+   "at": [
+    -1.6,
+    1.3,
+    -0.14
+   ],
+   "line": "Old Edrin, to his runner: \"The north road is going quiet.\""
+  },
+  {
+   "dur": 5,
+   "eye": [
+    -5.15,
+    0.07,
+    16.4
+   ],
+   "at": [
+    -0.61,
+    0.53,
+    3.95
+   ],
+   "eye2": [
+    -5.15,
+    0.07,
+    16.4
+   ],
+   "at2": [
+    -1.53,
+    -0.2,
+    11.9
+   ],
+   "line": "She takes it south to the Watchhouse, the staff over her shoulder."
+  },
+  {
+   "dur": 5.5,
+   "eye": [
+    7.27,
+    4.5,
+    -26.19
+   ],
+   "at": [
+    5.78,
+    6.3,
+    -39.57
+   ],
+   "line": "Behind her, orks come south down the road in file. They make no sound."
+  },
+  {
+   "dur": 5.5,
+   "eye": [
+    -16.8,
+    12.2,
+    -15.73
+   ],
+   "at": [
+    5.7,
+    4.9,
+    -30.48
+   ],
+   "eye2": [
+    -16.64,
+    12.4,
+    -16.72
+   ],
+   "at2": [
+    4.94,
+    4.2,
+    -25.54
+   ],
+   "line": "Silence where there should be birds. Prints in the road, all one way."
+  }
+ ]
+}

@@ -3,8 +3,8 @@
  "status": "C0 (sitting 137), O58. Which moments count, and every \"must\", are Claude's judgement under the story and the lore (O58); the book lines are the story data's.",
  "counts": {
   "moments": 26,
-  "rendered": 10,
-  "to_render": 2,
+  "rendered": 12,
+  "to_render": 0,
   "waits": 14,
   "book_scenes": 12
  },
@@ -227,8 +227,8 @@
    "title": "The north road is going quiet",
    "book": "Ork packs come south down the road in silence, and Old Edrin's runner carries the sentence to the Watchhouse.",
    "must": "The road in silence; the runner; the sentence.",
-   "now": "the beat is staged (stageW22): its moment is a line, a card or the play itself",
-   "status": "to render"
+   "now": "a rendered cutscene",
+   "status": "rendered"
   },
   {
    "id": "second-ward",
@@ -253,8 +253,8 @@
    "title": "Edda calls the ground",
    "book": "The falling bank at the Bent Span on the way north; Edda calls the ground.",
    "must": "The bank going; Edda's call; what is left behind.",
-   "now": "the beat is staged (stageW23): its moment is a line, a card or the play itself",
-   "status": "to render"
+   "now": "a rendered cutscene",
+   "status": "rendered"
   },
   {
    "id": "nessa",

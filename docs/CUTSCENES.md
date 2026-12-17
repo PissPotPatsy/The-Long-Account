@@ -2,7 +2,7 @@
 
 Written by `node tools/gen_cutscenes.js` (data: `data/cutscenes/list.json`). The owner, 2026-12-17: "Any point that a very important part of the story or lore is shown that should be an actual rendered cutscene"; "story and lore are law" (O58). Which moments count, and what each must hold, are Claude's judgement under the story and the lore. Each cutscene is played in the game's own 3D scene, once, skippable (Escape, Space or Enter), and seen again from the book's Seen tab.
 
-26 moments: 10 rendered, 2 to render (their beats are staged), 14 waiting on their beat or country.
+26 moments: 12 rendered, 0 to render (their beats are staged), 14 waiting on their beat or country.
 
 | # | Beat | Moment | What the book shows | What it must hold | Now |
 |---|---|---|---|---|---|
@@ -22,9 +22,9 @@ Written by `node tools/gen_cutscenes.js` (data: `data/cutscenes/list.json`). The
 | 14 | W18 (z3) | **The brew-cellar** (a death) | Osgar in the Drowned Lantern's brew-cellar, drowned by Edda. | The cellar, the water, Edda. | not staged yet: passed over in the winter |
 | 15 | W20 (z3) | **Forty in a Dead Calm** (the second open thread) | Forty orks cross the Causeway in a Dead Calm, going south. The old white-eyed ork with the long shield is last in the file, looks at the reeds, and goes on. | The Dead Calm (nothing moves); the file; the old ork looking at the reeds. Nobody says why they go south. | not staged yet: passed over in the winter |
 | 16 | W21 (z5) | **HOLD** (a death; the first open thread) | Pim Haddow, dying in the lookout at the White Trees, says Kemble gave the order and the bell never rang; Rafe remembers it ringing. Across water, the whistler makes the Watch's sign for HOLD. | Pim's words and Rafe's memory both, neither settled; the whistler across water, never named. | its country is not built yet |
-| 17 | W22 (z2) | **The north road is going quiet** (a turn of the story) | Ork packs come south down the road in silence, and Old Edrin's runner carries the sentence to the Watchhouse. | The road in silence; the runner; the sentence. | the beat is staged (stageW22): its moment is a line, a card or the play itself |
+| 17 | W22 (z2) | **The north road is going quiet** (a turn of the story) | Ork packs come south down the road in silence, and Old Edrin's runner carries the sentence to the Watchhouse. | The road in silence; the runner; the sentence. | a rendered cutscene |
 | 18 | W22 (z3) | **The ward again** (a working; deaths) | A hundred orks at the Watchhouse; the ward spoken a second time. Dunn, Ansel and Bryce die; the door and the last salt go. The old ork stands at the gallows stump all night. | The ward spoken; the three; the old ork at the stump till dawn. | not staged yet: passed over in the winter |
-| 19 | W23 (z2) | **Edda calls the ground** (a crossing) | The falling bank at the Bent Span on the way north; Edda calls the ground. | The bank going; Edda's call; what is left behind. | the beat is staged (stageW23): its moment is a line, a card or the play itself |
+| 19 | W23 (z2) | **Edda calls the ground** (a crossing) | The falling bank at the Bent Span on the way north; Edda calls the ground. | The bank going; Edda's call; what is left behind. | a rendered cutscene |
 | 20 | W24 (z7) | **The furnace night** (a death) | Greystair and the Bloomery Company; the furnace night, two trolls; Nessa Lowde dies. | The furnace under weather; Nessa. | its country is not built yet |
 | 21 | W25 (z1) | **Look at that** (last words) | On the venting slopes Merrick picks a primrose for Rafe and says his last spoken words: "Look at that." Edda cuts his jack open at the lacing. | The grey slopes and the one green; the primrose; the three words; the jack cut open. | not staged yet: passed over in the winter |
 | 22 | W26 (z7) | **Cold light** (a working (the third)) | In the Quiet, the third working: cold light. A listener boy dies. | Rafe speaking it; the chill; the boy. | its country is not built yet |
