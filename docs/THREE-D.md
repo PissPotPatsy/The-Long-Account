@@ -544,6 +544,19 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
   `?oldrivers` shows the old.
 - **New:** every width, depth, level, bank, ford and look, and which crossings are kept.
 
+## Sitting 128: Brackenreach, first pass
+
+- **The town drawn** (`game/js/brackenreach.js`, `data/towns/`, new) at its plan's own scale, about 900 m end to end, from its
+  plan, its nine sheets and the atlas: "A long ridge of three-storey timber-and-brick buildings above a grey spread of water with roofless
+  warehouses standing in it. The bridge's stone piers march across the river with nothing on them but a single rope."
+- **What is in it:** the toll post; 51 Upper Row houses (barricaded ground floors, 30 ladders, 22 smoking roofs); the square's pens,
+  cross and locked well; 20 drowned stores; the tannery's pits, loft and chimneys; the wheelwright's failing shed; 5 piers and a
+  rope; the Far Bank's workshops and ropewalk; the broken weir; running water. Its own ground puts the Row on a ridge and the Lower
+  Market under the fen's water.
+- **Honest note:** from the street the Row reads as one long dark wall; the still water reads pale from above; nobody lives in it yet;
+  the Far Bank cannot be reached. All are in `docs/SHORTFALLS.md`.
+- **Cost:** loading about 1.2 s longer; play within the spread. `?oldtown` shows the old.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the

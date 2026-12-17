@@ -25,6 +25,7 @@ import { buildLife, loadLife, OLDLIFE } from './life.js';
 import { buildStruct, loadStruct, OLDSTRUCT } from './struct.js';
 import { buildProps, loadProps, OLDPROPS } from './props.js';
 import { prepRivers, drawRivers, loadRivers, OLDRIVERS } from './rivers.js';
+import { buildBrackenreach, townFloor, loadTown, OLDTOWN } from './brackenreach.js';
 import { Score, NOMUSIC, BEATS as SCORE_BEATS } from './score.js';
 import { Sound, NOSOUND, step as sStep, swing as sSwing, impact as sImpact, body as sBody, bow as sBow, sling as sSling, beast as sBeast, working as sWorking, levelUp as sLevel, page as sPage, door as sDoor, stair as sStair, drownedBell } from './sound.js';
 import { stoneTile, stoneLike, weatherScene, markInside, sootFilm as sootFilm0, sootCrown as sootCrown0, WEATHER, WEATHER_BY_ZONE } from './stone.js';
@@ -327,7 +328,7 @@ const ZRISE = { z1: [56, 70] };      // where an upland zone's ground starts at 
 // V1 (sitting 102): the upland's broad lie from the lie of the land (data/relief/<zone>.json through relief.js), sampled once on a
 // 12 m grid over the country and softened over about 50 m; the country still lays its own ways, places, walls and water on it, and
 // its own small swells (upHigh). ?oldground keeps the old straight fall from the zone's head to its foot.
-let RLF = null, riv = null, RIVERS = null, rivers = null;
+let RLF = null, riv = null, RIVERS = null, rivers = null, TOWN = null;
 async function loadRelief(zone) { if (!window.RELIEF || /[?&]oldground\b/.test(location.search)) return null; for (const b of ['../data/', 'data/']) { try { const r = await fetch(b + 'relief/' + zone + '.json'); if (r.ok) { const d = await r.json(); return { d, C: window.RELIEF.compile(Object.assign({ id: zone, places: d.places, routes: d.routes }, d.design)) }; } } catch (e) { /* the next */ } } return null; }
 function reliefGrid(rl) { const S = 12, M = 160, x0 = R.bounds.x[0] - M, z0 = R.bounds.y[0] - M, nx = Math.ceil((R.bounds.x[1] + M - x0) / S) + 1, nz = Math.ceil((R.bounds.y[1] + M - z0) / S) + 1, W = rl.d.frame.w, Hh = rl.d.frame.h;
   let g = new Float32Array(nx * nz); for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) g[j * nx + i] = rl.C.height(Math.max(0, Math.min(W, x0 + i * S)), Math.max(0, Math.min(Hh, z0 + j * S)));
@@ -896,6 +897,7 @@ function build(zoneData) {
   houses = R.buildings || []; if (R.sites && R.sites[0]) site = { ...R.sites[0], cur: 0, built: false };
   lands = (R.lands || []).map((L) => ({ ...L, cur: 0, floors: 1, roof: true, rooms: {}, people: [] }));
   COUNTRY = FEN.test(R.zone) ? 'fen' : 'upland'; galleryPrep(); damPrep(); if (COUNTRY === 'upland') for (const L of lands) upLandPlane(L);
+  for (const L of lands) L.townF = L.plan === 'brackenreach' && TOWN ? townFloor(L, TOWN) : null;
   for (const L of lands) for (const r of L.routes.filter((q) => COUNTRY !== 'upland' || q.k === 'track' || q.k === 'road')) for (let i = 1; i < r.pts.length; i++) { const a = r.pts[i - 1], b = r.pts[i]; segs.push({ ax: L.at[0] + a[0], az: L.at[1] + a[1], bx: L.at[0] + b[0], bz: L.at[1] + b[1], L2: (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, kind: 'track', land: L.plan }); }      // the plan's own ways are tracks in the country
   // sitting 127: the relief's rivers, each in its own cut channel (rivers.js, data/rivers/); kept off the lands, the Bent Span's gorge and the
   // dam's valley (90 m round), the Roofed Mile, and the ground round every place (35 m round a hunting ground, threshold, atlas place or great complex, 14 m round a wayside or place, let in
@@ -1417,6 +1419,7 @@ const sizeA = (a) => a.rect ? (a.rect[1][0] - a.rect[0][0]) * (a.rect[1][1] - a.
 function landAt(x, z, m = 0) { for (const L of lands) { const lx = x - L.at[0], lz = z - L.at[1], [[x0, z0], [x1, z1]] = L.bounds; if (lx > x0 - m && lx < x1 + m && lz > z0 - m && lz < z1 + m) return { L, lx, lz }; } return null; }
 // what the plan's ground is at a point: null where the plan draws nothing; only: that and nothing else
 function landFloor(L, lx, lz, x, z) {
+  if (L.townF) return inR(lx, lz, L.bounds) ? { y: L.townF(lx, lz, landLift(L)), only: true } : null;      // sitting 128: Brackenreach's own ground (brackenreach.js)
   for (const a of L.areas) { if (!inA(a, lx, lz)) continue;
     if (a.k === 'water') return { y: -1.1, only: true };      // a tank, a pond, a sink: ringed round so nobody walks in (buildLand)
     if (a.k === 'cinder') return { y: -0.95 + noise(x * 4, z * 4) * 0.04, only: true };       // the floor of a cut bank
@@ -2126,6 +2129,7 @@ function buildLand(L, zoneData) {
   if (pieces.length) { const g = new THREE.BoxGeometry(1, 1, 1), im = new THREE.InstancedMesh(g, mat(stoneCv, 1, 1, 0x8f8a80), pieces.length), cap = new THREE.InstancedMesh(g, turfM, pieces.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
     pieces.forEach(([x, y, z, l, h, t, ry], i) => { q.setFromEuler(e.set(0, ry, 0)); m4.compose(new THREE.Vector3(ox + x, y + h / 2 - 0.08, oz + z), q, new THREE.Vector3(l, h, t)); im.setMatrixAt(i, m4); m4.compose(new THREE.Vector3(ox + x, y + h - 0.02, oz + z), q, new THREE.Vector3(l, 0.14, t + 0.12)); cap.setMatrixAt(i, m4); });
     im.frustumCulled = cap.frustumCulled = false; root.add(im, cap); state.surfaceOnly.push(im, cap); }
+  if (L.plan === 'brackenreach' && TOWN) { const t1 = performance.now(); state.town = buildBrackenreach({ L, T: TOWN, G, H, rnd, smokeAt, solid, ox, oz, mats: { stoneM, woodM, dark, iron } }); state.town.ms = Math.round(performance.now() - t1); }      // sitting 128
   L.built = true; (state.lands = state.lands || []).push({ plan: L.plan, unit: L.unit, pieces: pieces.length, alleys: L.alley || 0, pens: penGates.length, spots: Object.keys(S) });
 }
 const smokeAtH = (b, x, z, y) => { for (let k = 0; k < 5; k++) { const sm = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex(), transparent: true, depthWrite: false, color: 0xcfc8be })); sm.position.set(b.at[0] + x, b.pad + y + 0.6 + k * 1.0, b.at[1] + z); sm.scale.set(1.2 + k * 0.6, 1.2 + k * 0.6, 1); sm.userData = { y0: sm.position.y, k }; root.add(sm); smoke.push(sm); } };
@@ -4738,7 +4742,7 @@ window.__region = { get props() { return props; }, get struct() { return struct;
   state.baked = await loadBaked(); R = await loadRegion(zone); const z = await loadZone(zone);
   if (R) { RLF = await loadRelief(zone); if (RLF) { const t1 = performance.now(); RLF.grid = reliefGrid(RLF); state.reliefMs = Math.round(performance.now() - t1); } }
   if (!R || !z) { say(`No region is built for ${zone}.`); $('title').textContent = 'No such country'; return; }
-  PLANTS = OLDPLANTS ? null : await loadPlants(); LIFE = OLDLIFE ? null : await loadLife(); STRUCT = OLDSTRUCT ? null : await loadStruct(); PROPS = OLDPROPS ? null : await loadProps(); RIVERS = OLDRIVERS ? null : await loadRivers();
+  PLANTS = OLDPLANTS ? null : await loadPlants(); LIFE = OLDLIFE ? null : await loadLife(); STRUCT = OLDSTRUCT ? null : await loadStruct(); PROPS = OLDPROPS ? null : await loadProps(); RIVERS = OLDRIVERS ? null : await loadRivers(); TOWN = OLDTOWN ? null : await loadTown();
   state.zone = zone; const t0 = performance.now(); build(z); state.buildMs = Math.round(performance.now() - t0); resize();
   const still = location.search.includes('still'); for (let i = 0; i < 3; i++) step(0.016);
   if (!still) requestAnimationFrame(loop);

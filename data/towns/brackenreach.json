@@ -1,0 +1,259 @@
+{
+ "made": "tools/gen_town.js",
+ "status": "The words under \"atlas\", \"fabric\" and each quarter's \"sheet\" are the lore's and the sheets' own. Every number and every look under \"draw\" is new and unruled.",
+ "atlas": [
+  "Former market and freight town where an upland stream became navigable to shallow boats. Warehouses, livestock square, tannery quarter, and broad bridge. A failed weir undermined lower streets; later occupants stripped the bridge for defenses.",
+  "Upper Row: inhabited behind shopfront barricades. Lower Market: flooded cellars and roofless stores. Far Bank: cut-off workshops. Useful wheelwright timber survives beneath a failed roof, with visible structural risks. Residents sell contested salvage access; payment does not guarantee exclusive possession. At night Upper Row residents pull ladders inside. Reclaiming the whole town is beyond their capacity."
+ ],
+ "fabric": {
+  "materials": "Timber frame filled with brick, three storeys high. Stone for the bridge piers. Barricades of doors, carts and bridge planking.",
+  "built": "One long street on a ridge above the river, with the market, warehouses and yards on the ground below it, where the water now stands. The bridge crossed on five stone piers to the workshops of the Far Bank. The Upper Row is entered by ladders to its first-floor doors, pulled inside at night.",
+  "inside": "Upper Row houses are lived in from the first floor up. The ground floors are barricade. Rooms are low and crowded with salvage.",
+  "outside": "A long ridge of three-storey timber-and-brick buildings above a grey spread of water with roofless warehouses standing in it. The bridge’s stone piers march across the river with nothing on them but a single rope. From the Causeway you see the warehouse gables first, black against the sky, and the tannery chimneys.",
+  "colours": "Black timber, brown brick, grey water.",
+  "ways": "The Row is one street. Below it the Lower Market is crossed by plank and boat. The bridge is a rope, hand over hand above fast water."
+ },
+ "ground": {
+  "draw": {
+   "terrace_m": 0.1,
+   "ridge_rise_m": 2.6,
+   "ridge_edge_m": 14,
+   "square_rise_m": 1,
+   "drowned_floor_m": -2.5,
+   "river_bed_m": -3.8,
+   "bank_m": 8,
+   "why": "The fabric: \"One long street on a ridge above the river, with the market, warehouses and yards on the ground below it, where the water now stands.\" The fen's water stands at -1.8 m, so the Lower Market's floors lie about 0.7 m under it (wadeable, as by plank and boat) and the river about 2 m (not)."
+  }
+ },
+ "quarters": [
+  {
+   "room": 1,
+   "sheet": {
+    "name": "The Causeway's end",
+    "light": "open; the river terrace below",
+    "sound": "the weir's roar, far off",
+    "smell": "tan-bark, river",
+    "use": [
+     "the old toll post, empty"
+    ],
+    "who": [],
+    "hunts": []
+   },
+   "draw": {
+    "toll_post": "a small stone hut by the road, its door gone, the bar post standing with the bar raised and chained up",
+    "why": "\"the old toll post, empty\""
+   }
+  },
+  {
+   "room": 2,
+   "sheet": {
+    "name": "The Upper Row",
+    "light": "shopfronts blocked dark; lamps on the first floor at night",
+    "sound": "about ninety people living over a street",
+    "smell": "smoke, cooking, tan-bark",
+    "use": [
+     "the ladders to the first floor: the town's doors, drawn up at night",
+     "the blocked shopfronts: doors, carts and bridge planking"
+    ],
+    "who": [
+     {
+      "who": "the town's people, about ninety",
+      "where": "the first floors",
+      "when": "always"
+     },
+     {
+      "who": "Piers Ferrant",
+      "where": "the top of the ladders",
+      "when": "dusk, when he pulls them up",
+      "note": "the atlas has him in the livestock square by day"
+     }
+    ],
+    "hunts": []
+   },
+   "draw": {
+    "storeys": 3,
+    "storey_m": 2.7,
+    "front_m": [
+     7,
+     11
+    ],
+    "depth_m": 11,
+    "chimneys_smoking_share": 0.4,
+    "ladders_share": 0.7,
+    "barricade": [
+     "doors",
+     "cart beds and wheels",
+     "bridge planking"
+    ],
+    "why": "The fabric: \"Timber frame filled with brick, three storeys high\"; \"The ground floors are barricade\"; \"entered by ladders to its first-floor doors\"; \"Black timber, brown brick\"."
+   }
+  },
+  {
+   "room": 3,
+   "sheet": {
+    "name": "The livestock square",
+    "light": "open; a swept square",
+    "sound": "a broom, some mornings",
+    "smell": "swept stone",
+    "use": [
+     "the market cross",
+     "the empty pens",
+     "the locked well: its key is somebody's"
+    ],
+    "who": [
+     {
+      "who": "Piers Ferrant, who sells ladder passage and salvage rights",
+      "where": "the square",
+      "when": "day"
+     }
+    ],
+    "hunts": []
+   },
+   "draw": {
+    "pens": 11,
+    "market_cross": "a squat stone shaft on three worn steps, its head a plain block cut with the town's old measures, swept clean",
+    "well": "a round stone well-head under a hinged board lid, chained and locked",
+    "why": "\"the market cross\"; \"the empty pens\"; \"the locked well: its key is somebody's\"; \"a swept square\"."
+   }
+  },
+  {
+   "room": 4,
+   "sheet": {
+    "name": "The Lower Market",
+    "light": "roofless stores standing in water",
+    "sound": "water; a floor letting go",
+    "smell": "wet rot",
+    "use": [
+     "the roofless stores: salvage, on floors that give way (Dexterity 13)"
+    ],
+    "who": [],
+    "hunts": [
+     {
+      "what": "harrow eels",
+      "when": "always"
+     }
+    ]
+   },
+   "draw": {
+    "stores": "the plan's ten cells a row in two rows, each a roofless stone shell standing in water, its top ragged",
+    "planks": "planks laid from shell to shell",
+    "boat": 1,
+    "why": "\"roofless stores standing in water\"; the fabric: \"the Lower Market is crossed by plank and boat\"."
+   }
+  },
+  {
+   "room": 5,
+   "sheet": {
+    "name": "The tannery quarter",
+    "light": "open pits; a dark drying loft; chimneys",
+    "sound": "wind in the loft's slats",
+    "smell": "the pits still stink after thirty years",
+    "use": [
+     "the pits",
+     "the drying loft",
+     "the chimneys"
+    ],
+    "who": [],
+    "hunts": []
+   },
+   "draw": {
+    "pits": 18,
+    "loft": "a long two-storey drying loft, its upper walls open slats",
+    "chimneys": 3,
+    "chimney_m": 14,
+    "why": "\"open pits; a dark drying loft; chimneys\"; the fabric: \"From the Causeway you see the warehouse gables first, black against the sky, and the tannery chimneys.\""
+   }
+  },
+  {
+   "room": 6,
+   "sheet": {
+    "name": "The wheelwright's yard",
+    "light": "dim under a failing roof",
+    "sound": "the roof creaking",
+    "smell": "seasoned oak",
+    "use": [
+     "the stacked timber: the best seasoned in the fen",
+     "the roof: it will come down on whoever takes it"
+    ],
+    "who": [],
+    "hunts": []
+   },
+   "draw": {
+    "shed": "a big open-sided timber shed, its roof broken and sagging, propped at one end",
+    "timber_stacks": 5,
+    "why": "\"dim under a failing roof\"; \"the stacked timber: the best seasoned in the fen\"."
+   }
+  },
+  {
+   "room": 7,
+   "sheet": {
+    "name": "The bridge",
+    "light": "open; fast water between five stone piers",
+    "sound": "the river",
+    "smell": "river",
+    "use": [
+     "the one rope joining the piers: a crossing, pier to pier (Athletics 13)",
+     "it is Piers Ferrant's passage to sell"
+    ],
+    "who": [],
+    "hunts": []
+   },
+   "draw": {
+    "piers": 5,
+    "pier_top_m": 3,
+    "rope": "one rope, pier to pier, sagging between",
+    "why": "\"Five stone piers and a rope, hand over hand above fast water\"; the atlas: \"later occupants stripped the bridge for defenses\"."
+   }
+  },
+  {
+   "room": 8,
+   "sheet": {
+    "name": "The Far Bank",
+    "light": "workshops open on the water; one very long shed, dark inside",
+    "sound": "water under the floors; something moving in the shed",
+    "smell": "tar, hemp, wet dog",
+    "use": [
+     "the workshops",
+     "the ropewalk and its cable, worth more than anything in the town"
+    ],
+    "who": [],
+    "hunts": [
+     {
+      "what": "Greymaw, denning in the ropewalk",
+      "when": "always"
+     }
+    ]
+   },
+   "draw": {
+    "workshops": [
+     "a smithy",
+     "a cooperage"
+    ],
+    "ropewalk_m": [
+     280,
+     6
+    ],
+    "greymaw_tracks": "at the ropewalk's door",
+    "why": "\"Cut-off workshops: smithy, cooperage, a ropewalk with its long shed intact. Greymaw den in the ropewalk.\""
+   }
+  },
+  {
+   "room": 9,
+   "sheet": {
+    "name": "The weir",
+    "light": "open; white water",
+    "sound": "a roar that covers every other sound",
+    "smell": "spray",
+    "use": [
+     "none: the broken weir takes what falls in"
+    ],
+    "who": [],
+    "hunts": []
+   },
+   "draw": {
+    "weir": "a line of dressed blocks across the stream, broken through in the middle, the water white through the gap",
+    "why": "\"The broken weir upstream, where the river comes down in a white roar.\""
+   }
+  }
+ ]
+}

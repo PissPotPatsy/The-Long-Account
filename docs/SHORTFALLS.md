@@ -1,0 +1,69 @@
+# What fell short, and the plan for each
+
+Written in sitting 128 (2026-12-16) at the owner's word (O56: "make a list of everything that fell short and work on it"). It is
+gathered from the honest notes of every sitting since the look pass began (115 to 128) and from the plan's open items. Each item says
+what fell short, why, and what is to be done. The order at the foot is the order of work. A finished item is struck here and its
+sitting named.
+
+## The look of the built country (Z3, Z2, Z1)
+
+1. **Brackenreach's Upper Row reads as one long dark wall from the street** (sitting 128). The fronts are a painted timber-and-brick
+   skin on plain boxes, the barricades are flat planking, and nothing stands out at eye height. To do: jettied upper floors, real
+   framing proud of the brick, shop fronts stopped with doors and carts that stand out from the wall, signs of the ninety who live
+   there (washing at the upper windows, a bucket on a rope), lamps at night, and the ladders drawn up at dark.
+2. **Brackenreach has nobody in it** (sitting 128). Piers Ferrant (the square by day, the ladders' top at dusk), the Row's people,
+   Hanna Teague, Factor Lisle Gant's kin: none is placed. To do: people at what the sheets name, by the hour.
+3. **The Far Bank cannot be reached** (sitting 128). The rope crossing (Athletics 13) is drawn but not playable, so the ropewalk's
+   Greymaw den and the cable are out of reach. To do: the crossing as an act on the field, with the check and a fall into fast water.
+4. **Low Harrow is not laid** (R). Its dry ways (sheet 2) cross Z3's south; the drowned town (sheet 1) is Z4's. To do: lay the dry
+   ways at Z3's stake-heads and junctions, south of the Causeway as O41 rules.
+5. **Still water reads pale, like paving, from above** (sittings 122, 127, 128). The fen's mirror gives back a pale sky in the calm,
+   so the Lower Market and the fords look paved. To do: darker water by depth, more of the banks given back, floating litter.
+6. **No bridges on the rivers; most crossings kept as they stand** (sitting 127). 14 of 17 crossings lie by a land or a place. To
+   do: rule on the three the owner may want (the Last Coach, the Greymaw spillway, the Quarry-troll ground), with each beat checked.
+7. **Plants and small life are small from the play camera** (sittings 123, 124). To do: a few larger growths (thorn brakes, dead
+   standing trees, reed beds as walls), and life that shows from the camera (rook flocks, herons standing).
+8. **Walls do not lean; nothing is burned** (sitting 125). Leaning walls would move what the party walks against. To do: lean
+   only walls no way or beat touches; burn only what a sheet says burned.
+9. **Props cannot be picked up** (sitting 126). Waits on G2.
+10. **Cloth does not move** (sitting 119): almost nothing is hung. To do: washing, sails on the Far Bank's racks, banners where
+    the sheets name them, moved by the wind.
+
+## The weather (O56, sitting 129)
+
+11. **The weather turns on a cycle, every four to nine minutes** (sitting 119). The owner: no predictable revolving door. To do in
+    sitting 129: changes weighted by the lore, by country and by season; spells from minutes to days; the story's weather at its
+    beats; cues before a change; the party and nearby people saying so; the bestiary's weather table deciding who is abroad; water
+    drying by the ground it stands on.
+
+## Play
+
+12. **Nothing has been watched in motion by Claude.** Every check is a still or a scripted run. To do: short recorded runs (frames
+    stepped and joined) of a walk, a fight and a weather change, looked at before each ship.
+13. **Loading is slow and growing** (Z2 about 31 s, Z1 about 21 s, Z3 about 15 s on this software GPU). Every look pass added a
+    second or more. To do: the heights cached once a country, the rivers' and plants' lookups on grids, building lazily what is far.
+14. **W1's and W14's packs and Lew's last stand still play on the old fight** (sitting 94). To do: move them to the open rules' turns.
+15. **Road travel that keeps walking** (R, O41) is not built. To do: on a way, set the company walking to a known place at a steady
+    pace, the clock running; any hunter, beat or person can stop it.
+16. **Gear rows and creature numbers are from memory and unchecked against the SRD 5.1** (status note). To do: each row read
+    against the open text.
+
+## Sound
+
+17. **Nothing is voiced.** The words are read. This stays until a voice source that is the game's own exists.
+
+## Pictures and art
+
+18. **No source of art beyond code.** Canva's credits are spent; the Hugging Face image tools do not answer; Adobe makes no pictures
+    from words here. Everything is drawn in code, so the game stays well short of the owner's reference pictures (told 16 Dec 08:36).
+    To do: keep pushing the code-drawn look; take up any picture tool the owner connects.
+
+## The road map still open
+
+19. K (Kell Tor's inside, built), 4c (companions), G2 (gear found, earned and bought), F (floors), W (the writing), the rest of R,
+    S (one way into the game), Play, then the Godot port (O55).
+
+## Order of work
+
+Sitting 129 the weather (11). Then 1 and 2 (Brackenreach finished), 4 (Low Harrow), 15 (road travel), 5, 13, 14, 3, 10, 7, 8, 6, 16,
+12 alongside every sitting, then the road map (19) in its order.
