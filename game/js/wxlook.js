@@ -92,6 +92,32 @@ function patchScene(m) {
   const pk = m.userData.puddle ? 'p' + m.userData.puddle : ''; m.customProgramCacheKey = () => key0() + '|wxs2' + (lit ? 'w' : '') + pk; m.needsUpdate = true; return true; }
 export function wxScene(root) { if (WX_OFF) return 0; let n = 0; root.traverse((o) => { if (!o.material) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m && patchScene(m)) n++; }); return n; }
 
+// ---- cloth (sitting 136, shortfall 10; new): hung cloth swings from its line on the same wind, each piece about its top edge.
+// A vertex's 'aHang' is how many metres it hangs below its line (0 on the line itself); the swing is an angle the wind sets,
+// with the gusts running down the wind, a quicker flutter of its own, and a ripple running down the cloth. Still in the Calm,
+// lifted half out in the red wind. `?oldcloth` leaves it hanging straight.
+export const CLOTH_OFF = WX_OFF || /[?&]oldcloth\b/.test(typeof location !== 'undefined' ? location.search : '');
+export function flap(m, k = 1) {
+  if (CLOTH_OFF || !m || m.userData.flap) return m; m.userData.flap = true;
+  const prev = m.onBeforeCompile;
+  m.onBeforeCompile = (sh, rd) => { if (prev) prev(sh, rd); bindAll(sh); sh.uniforms.uFlK = { value: k };
+    const pv = THREE.ShaderChunk.project_vertex.replace('mvPosition = modelViewMatrix * mvPosition;', `{
+      float hg = aHang;
+      if (hg > 0.001) {
+        vec2 wp = mvPosition.xz; float ph = wxN(wp * 0.7);
+        float gust = 0.55 + 0.45 * sin(uWxT * 0.9 - dot(wp, uWind.xy) * 0.11);
+        float flut = sin(uWxT * (3.1 + ph * 2.0) + ph * 30.0 + dot(wp, vec2(2.3, 1.7)));
+        float th = uWind.z * uFlK * (0.95 * gust + 0.35 * flut) + 0.03 * sin(uWxT * 0.7 + ph * 9.0);
+        th += 0.12 * uWind.z * sin(uWxT * 7.0 - hg * 6.0 + ph * 13.0);      /* the ripple running down the cloth */
+        th = clamp(th, -0.25, 1.25);
+        mvPosition.xz += uWind.xy * hg * sin(th); mvPosition.y += hg * (1.0 - cos(th));
+      }
+    }
+    mvPosition = modelViewMatrix * mvPosition;`);
+    sh.vertexShader = UNI + 'uniform float uFlK;\nattribute float aHang;\n' + WX_NOISE + sh.vertexShader.replace('#include <project_vertex>', pv); };
+  const key0 = m.customProgramCacheKey ? m.customProgramCacheKey.bind(m) : () => '';
+  m.customProgramCacheKey = () => key0() + '|flap1'; m.needsUpdate = true; return m; }
+
 // ---- the state: how wet, how much ash lies, which way the wind, where the mist lies. Called once a frame with the weather's
 // shares (0 to 1 of each of the six), the hour (or null), and whether the party is under a roof.
 const WIND = { ashfall: 0.32, miasma: 0.1, sleet: 0.62, hoarfrost: 0.16, squall: 1.0, calm: 0.03 };

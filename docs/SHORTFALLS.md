@@ -26,7 +26,7 @@ sitting named.
 8. **Walls do not lean; nothing is burned** (sitting 125). Leaning walls would move what the party walks against. To do: lean
    only walls no way or beat touches; burn only what a sheet says burned.
 9. **Props cannot be picked up** (sitting 126). Waits on G2.
-10. **Cloth does not move** (sitting 119): almost nothing is hung. To do: washing, sails on the Far Bank's racks, banners where
+10. ~~**Cloth does not move** (sitting 119).~~ **Done in sitting 136**: the Upper Row's washing and the washing lines by the houses that keep a fire swing from their lines on the weather's own wind (`flap` in `wxlook.js`): still in the Calm, blown half out in the red wind, each piece on its own beat with a ripple down it. Still short: nothing else is hung, since no sheet or atlas line names banners or sails on racks in the built country; the cloth's shadow does not swing with it. Was: almost nothing is hung. To do: washing, sails on the Far Bank's racks, banners where
     the sheets name them, moved by the wind.
 
 ## The weather (O56, sitting 129)
@@ -65,7 +65,11 @@ sitting named.
 19. K (Kell Tor's inside, built), 4c (companions), G2 (gear found, earned and bought), F (floors), W (the writing), the rest of R,
     S (one way into the game), Play, then the Godot port (O55).
 
+## The story's great moments (O58)
+
+20. **The story's great moments are cards, lines and staged runs, not rendered cutscenes** (the owner, 2026-12-17: "Any point that a very important part of the story or lore is shown that should be an actual rendered cutscene"). To do: list them (C0) and render them one or two a sitting (C1 onward), as `docs/MASTER-PLAN.md` step 6a says.
+
 ## Order of work
 
-Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Sitting 131: 4 (Low Harrow's dry ways). Sitting 132: 15 (road travel). Sitting 133: 5, and most of 13. Sitting 134: 14. Sitting 135: 3. Then 10, 7, 8, 6, 16,
+Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Sitting 131: 4 (Low Harrow's dry ways). Sitting 132: 15 (road travel). Sitting 133: 5, and most of 13. Sitting 134: 14. Sitting 135: 3. Sitting 136: 10. Then 20 (O58: C0, the list, then the cutscenes one or two a sitting), with 7, 8, 6, 16 between,
 12 alongside every sitting, then the road map (19) in its order.

@@ -4,16 +4,17 @@
 // houses that keep a fire, footprints in soft ground; and between the places, small sights so no spot is more than about 30 s'
 // walk (69 m) from something. Every form, size, colour, count and placing here is new. ?oldlife turns it all off.
 import * as THREE from '../vendor/three.module.js';
+import { flap } from './wxlook.js';
 
 export const OLDLIFE = typeof location !== 'undefined' && /[?&]oldlife\b/.test(location.search);
 export async function loadLife() { for (const p of ['../data/life/catalogue.json', 'data/life/catalogue.json']) { try { const r = await fetch(p); if (r.ok) return await r.json(); } catch (e) { /* next */ } } return null; }
 
 // ---- geometry helpers: everything merged per material, so the signs and sights cost a few draws a country
 const V = new THREE.Vector3(), Q = new THREE.Quaternion(), E = new THREE.Euler(), S = new THREE.Vector3(), M4 = new THREE.Matrix4();
-class Bag { constructor() { this.p = []; this.n = []; this.c = []; }
+class Bag { constructor() { this.p = []; this.n = []; this.c = []; this.h = []; this.top = null; }      /* top: a hung thing's line, for the cloth's swing (sitting 136) */
   add(g, x, y, z, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1, sz = 1, col = null) { const g2 = g.index ? g.toNonIndexed() : g.clone(); M4.compose(V.set(x, y, z), Q.setFromEuler(E.set(rx, ry, rz)), S.set(sx, sy, sz)); g2.applyMatrix4(M4); if (!g2.attributes.normal) g2.computeVertexNormals();
-    this.p.push(...g2.attributes.position.array); this.n.push(...g2.attributes.normal.array); const k = col || [1, 1, 1], cnt = g2.attributes.position.count; for (let i = 0; i < cnt; i++) this.c.push(k[0], k[1], k[2]); g2.dispose(); }
-  mesh(mat) { if (!this.p.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); const m = new THREE.Mesh(g, mat); m.userData.life = true; m.receiveShadow = true; return m; } }
+    this.p.push(...g2.attributes.position.array); { const P = g2.attributes.position; for (let i = 0; i < P.count; i++) this.h.push(this.top === null ? 0 : Math.max(0, this.top - P.getY(i))); } this.n.push(...g2.attributes.normal.array); const k = col || [1, 1, 1], cnt = g2.attributes.position.count; for (let i = 0; i < cnt; i++) this.c.push(k[0], k[1], k[2]); g2.dispose(); }
+  mesh(mat) { if (!this.p.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.n, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.c, 3)); if (this.h.some((v) => v > 0)) g.setAttribute('aHang', new THREE.Float32BufferAttribute(this.h, 1)); const m = new THREE.Mesh(g, mat); m.userData.life = true; m.receiveShadow = true; return m; } }
 const shade = (hex, k = 1) => { const c = new THREE.Color(hex); return [c.r * k, c.g * k, c.b * k]; };
 const G = { stone: new THREE.DodecahedronGeometry(0.5, 0), box: new THREE.BoxGeometry(1, 1, 1), cyl: new THREE.CylinderGeometry(0.5, 0.5, 1, 6), mound: new THREE.SphereGeometry(0.5, 8, 5, 0, 6.283, 0, 1.57), disc: (() => { const g = new THREE.CircleGeometry(0.5, 8); g.rotateX(-Math.PI / 2); return g; })(), plane: new THREE.PlaneGeometry(1, 1), torus: new THREE.TorusGeometry(0.45, 0.04, 4, 14), cone: new THREE.ConeGeometry(0.5, 1, 7, 1, true) };
 
@@ -69,7 +70,7 @@ export function buildLife(o) {
     if (rng() < S0.washing) { const p = put(4, 9); if (p) { const [x, z] = p, a = rng() * 3.14, L = 3 + rng() * 1.5, ca = Math.cos(a), sa = Math.sin(a), ends = [[x - ca * L / 2, z - sa * L / 2], [x + ca * L / 2, z + sa * L / 2]];
       if (ends.every(([ex, ez]) => o.free(ex, ez))) { for (const [ex, ez] of ends) bag('wood').add(G.cyl, ex, H(ex, ez) + 0.9, ez, 0, 0, 0, 0.07, 1.8, 0.07, shade(MAT.wood, 0.7));
         const ly = Math.min(H(...ends[0]), H(...ends[1])) + 1.72; bag('iron').add(G.cyl, x, ly, z, 0, -a, 1.5708, 0.012, L, 0.012, shade('#5a5246'));
-        const n = 3 + Math.floor(rng() * 3); for (let k = 0; k < n; k++) { const t = (k + 0.5) / n - 0.5 + (rng() - 0.5) * 0.08, cx = x + ca * L * t, cz = z + sa * L * t, w = 0.4 + rng() * 0.4, h = 0.5 + rng() * 0.5; bag('cloth').add(G.plane, cx, ly - h / 2, cz, 0, -a, (rng() - 0.5) * 0.12, w, h, 1, shade(pick(CLOTH), 0.9 + rng() * 0.2)); }
+        const n = 3 + Math.floor(rng() * 3); for (let k = 0; k < n; k++) { const t = (k + 0.5) / n - 0.5 + (rng() - 0.5) * 0.08, cx = x + ca * L * t, cz = z + sa * L * t, w = 0.4 + rng() * 0.4, h = 0.5 + rng() * 0.5; bag('cloth').top = ly; bag('cloth').add(G.plane, cx, ly - h / 2, cz, 0, -a, (rng() - 0.5) * 0.12, w, h, 1, shade(pick(CLOTH), 0.9 + rng() * 0.2)); }
         signs.washing++; } } }
     if (rng() < S0.tools) { const p = put(3, 6); if (p) { const [x, z] = p, y = H(x, z); const what = rng();
       if (what < 0.4) { bag('wood').add(G.cyl, x, y + 0.55, z, 0.25, rng() * 6, 0, 0.035, 1.1, 0.035, shade(MAT.wood, 0.8)); bag('iron').add(G.box, x, y + 0.1, z - 0.13, 0.25, 0, 0, 0.2, 0.28, 0.02); }      // a spade, leant
@@ -115,7 +116,7 @@ export function buildLife(o) {
       else if (id === 'ring') { for (let k = 0; k < 11; k++) { const a = k / 11 * 6.283, xx = x + Math.cos(a) * 1.4, zz = z + Math.sin(a) * 1.4; bag('stone').add(G.stone, xx, H(xx, zz) + 0.18, zz, rng() * 3, rng() * 3, 0, 0.55, 0.42, 0.5, st(1)); } } }
     let n1 = 0; for (let z = z0; z < z1; z += Gd) for (let x = x0; x < x1; x += Gd) { n0 += 0; if (near(x, z, REACH, anchors) || near(x, z, REACH, sights)) n1++; }
     cover = { before: +(nb / n0).toFixed(3), after: +(n1 / n0).toFixed(3), sights: sights.length, reach_m: REACH, grid_m: Gd }; }
-  for (const k in bags) { const m = bags[k].mesh(mats[k] || (mats[k] = new THREE.MeshLambertMaterial({ vertexColors: true, side: k === 'cloth' ? THREE.DoubleSide : THREE.FrontSide, ...(k === 'print' ? { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, transparent: true, opacity: 0.55, depthWrite: false } : {}) }))); if (m) { m.castShadow = k !== 'print'; group.add(m); } }
+  for (const k in bags) { const m = bags[k].mesh(mats[k] || (mats[k] = new THREE.MeshLambertMaterial({ vertexColors: true, side: k === 'cloth' ? THREE.DoubleSide : THREE.FrontSide, ...(k === 'print' ? { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, transparent: true, opacity: 0.55, depthWrite: false } : {}) }))); if (m) { m.castShadow = k !== 'print'; if (k === 'cloth' && m.geometry.attributes.aHang) flap(m.material); group.add(m); } }      /* sitting 136: the washing swings on the wind */
 
   // ================= small life =================
   const parts = {}, inst = (key, geo, col, opt = {}) => { if (parts[key]) return parts[key]; const m = new THREE.InstancedMesh(geo, new THREE.MeshLambertMaterial({ color: col, side: THREE.DoubleSide, ...opt }), opt.cap || 400); m.count = 0; m.frustumCulled = false; m.userData.life = true; group.add(m); return (parts[key] = { m, n: 0 }); };
