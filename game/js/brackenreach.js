@@ -4,6 +4,7 @@
 import * as THREE from '../vendor/three.module.js';
 import { surfTile } from './surface.js';
 import { runningWater } from './rivers.js';
+import { flap } from './wxlook.js';
 
 export const OLDTOWN = typeof location !== 'undefined' && /[?&]oldtown\b/.test(location.search);
 export const OLDFAR = typeof location !== 'undefined' && /[?&]oldfar\b/.test(location.search);      // sitting 135: before the river ran to the town's edges and on, and before the rope could be taken
@@ -28,7 +29,7 @@ export function townFloor(L, T) { const g = T.ground.draw, A = (z) => L.areas.fi
 const _M = new THREE.Matrix4(), _R = new THREE.Matrix4(), _V = new THREE.Vector3(), _S = new THREE.Vector3(), _Q = new THREE.Quaternion(), _E = new THREE.Euler(), [UP, UN] = (() => { const g = new THREE.BoxGeometry(1, 1, 1).toNonIndexed(); return [g.attributes.position.array, g.attributes.normal.array]; })();
 // boxes and shapes gathered by material into one mesh each, with their texture laid by the world's metres
 class Batch {
-  constructor(mat, tile = 2, tileV = tile) { this.mat = mat; this.tile = tile; this.tileV = tileV; this.P = []; this.N = []; this.U = []; this.C = []; }
+  constructor(mat, tile = 2, tileV = tile) { this.mat = mat; this.tile = tile; this.tileV = tileV; this.P = []; this.N = []; this.U = []; this.C = []; this.Hg = []; this.top = null; }      /* top: a hung thing's line, for the cloth's swing (sitting 136) */
   add(geo, x, y, z, rx = 0, ry = 0, rz = 0, k = 1) { let g = geo.index ? geo.toNonIndexed() : geo; const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')), new THREE.Vector3(1, 1, 1));
     g = g.clone(); g.applyMatrix4(m); if (!g.attributes.normal) g.computeVertexNormals(); const p = g.attributes.position, n = g.attributes.normal, t = this.tile, tv = this.tileV;
     for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
@@ -36,9 +37,9 @@ class Batch {
   box(w, h, d, x, y, z, ry = 0, k = 1, rx = 0, rz = 0) { const e = _M.compose(_V.set(x, y, z), _Q.setFromEuler(_E.set(rx, ry, rz, 'YXZ')), _S.set(w, h, d)).elements, r = _R.makeRotationFromQuaternion(_Q).elements, t = this.tile, tv = this.tileV, c = Array.isArray(k) ? k : [k, k * 0.99, k * 0.97];      /* sitting 130: one unit cube, scaled, instead of a new geometry a box */
     for (let i = 0; i < 36; i++) { const ux = UP[i * 3], uy = UP[i * 3 + 1], uz = UP[i * 3 + 2], nx = UN[i * 3], ny = UN[i * 3 + 1], nz = UN[i * 3 + 2];
       const px = e[0] * ux + e[4] * uy + e[8] * uz + e[12], py = e[1] * ux + e[5] * uy + e[9] * uz + e[13], pz = e[2] * ux + e[6] * uy + e[10] * uz + e[14], mx = r[0] * nx + r[4] * ny + r[8] * nz, my = r[1] * nx + r[5] * ny + r[9] * nz, mz = r[2] * nx + r[6] * ny + r[10] * nz, ax = Math.abs(mx), ay = Math.abs(my), az = Math.abs(mz);
-      this.P.push(px, py, pz); this.N.push(mx, my, mz); if (ay >= ax && ay >= az) this.U.push(px / t, pz / t); else if (ax >= az) this.U.push(pz / t, py / tv); else this.U.push(px / t, py / tv); this.C.push(c[0], c[1], c[2]); } }
+      this.P.push(px, py, pz); this.Hg.push(this.top === null ? 0 : Math.max(0, this.top - py)); this.N.push(mx, my, mz); if (ay >= ax && ay >= az) this.U.push(px / t, pz / t); else if (ax >= az) this.U.push(pz / t, py / tv); else this.U.push(px / t, py / tv); this.C.push(c[0], c[1], c[2]); } }
   mesh() { if (!this.P.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.N, 3));
-    g.setAttribute('uv', new THREE.Float32BufferAttribute(this.U, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.C, 3)); const m = this.mat.clone(); m.vertexColors = true; const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; } }
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(this.U, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.C, 3)); if (this.Hg.length === this.P.length / 3 && this.Hg.some((v) => v > 0)) g.setAttribute('aHang', new THREE.Float32BufferAttribute(this.Hg, 1)); const m = this.mat.clone(); m.vertexColors = true; const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; } }
 
 // sitting 135 (shortfall 3; new, by rule): the river does not stop at the town's edges. Past each end it runs on in its own
 // channel, narrowing from the town's flood-spread to about 56 m, 160 m east (past where anyone can walk) and 150 m west, where it
@@ -128,14 +129,14 @@ export function buildBrackenreach(o) {
       const qn = quarterOf(dx), lx = dx + 0.05, yl = y + st, zt = fr[1] + 0.92, zb = zt + st * 0.32, gy = H(lx, zb) - 0.05;
       if (rr() < q.ladders_share) { ladder(lad[qn], lx, gy, zb, yl, zt, 0.8); for (const s of [0.3, 0.78]) ladU[qn].box(3.1, 0.07, 0.07, dx, yl + 0.14, fr[1] + s, 0, 0.8); for (let r = 0; r < 9; r++) ladU[qn].box(0.05, 0.05, 0.5, dx - 1.4 + r * 0.35, yl + 0.14, fr[1] + 0.54, 0, 0.8);      /* drawn up: laid across the landing */ ROW.perches[ROW.perches.length - 1].ladder = true; stats.ladders++; }
       // washing on a line under the upper windows; a bucket on a rope off a beam
-      if (rr() < q.washing_share) { const zl = fr[2] + 0.32, yw = y + 2 * st + 2.25; cloth.box(w - 0.8, 0.02, 0.02, cx, yw, zl, 0, [0.45, 0.4, 0.33]); for (let cxp = x + 0.6; cxp < x + w - 0.9;) { const cw = 0.45 + rr() * 0.5, ch = 0.5 + rr() * 0.5; if (rr() < 0.75) cloth.box(cw, ch, 0.02, cxp + cw / 2, yw - ch / 2, zl, 0, pick([[0.78, 0.75, 0.68], [0.6, 0.6, 0.58], [0.42, 0.48, 0.55], [0.66, 0.52, 0.3], [0.55, 0.32, 0.24], [0.48, 0.45, 0.36]]), 0, (rr() - 0.5) * 0.06); cxp += cw + 0.12; } stats.washing = (stats.washing || 0) + 1; }
+      if (rr() < q.washing_share) { const zl = fr[2] + 0.32, yw = y + 2 * st + 2.25; cloth.box(w - 0.8, 0.02, 0.02, cx, yw, zl, 0, [0.45, 0.4, 0.33]); cloth.top = yw; for (let cxp = x + 0.6; cxp < x + w - 0.9;) { const cw = 0.45 + rr() * 0.5, ch = 0.5 + rr() * 0.5; if (rr() < 0.75) cloth.box(cw, ch, 0.02, cxp + cw / 2, yw - ch / 2, zl, 0, pick([[0.78, 0.75, 0.68], [0.6, 0.6, 0.58], [0.42, 0.48, 0.55], [0.66, 0.52, 0.3], [0.55, 0.32, 0.24], [0.48, 0.45, 0.36]]), 0, (rr() - 0.5) * 0.06); cxp += cw + 0.12; } cloth.top = null; stats.washing = (stats.washing || 0) + 1; }
       if (rr() < q.bucket_share) { const bx = x + 0.7 + rr() * (w - 1.4), yb = y + hh - 0.45, ze = fr[2] + 1.25, drop = st * (0.8 + rr() * 0.9); T.box(0.16, 0.16, 1.4, bx, yb, fr[2] + 0.6, 0, kt); B.rope.box(0.03, drop, 0.03, bx, yb - drop / 2, ze); B.wood.add(new THREE.CylinderGeometry(0.19, 0.15, 0.34, 10), bx, yb - drop - 0.17, ze, 0, 0, 0, 0.55); for (const h of [0.08, 0.26]) B.iron.add(new THREE.CylinderGeometry(0.19 - h * 0.13, 0.19 - h * 0.13, 0.03, 10, 1, true), bx, yb - drop - h, ze); stats.buckets = (stats.buckets || 0) + 1; }
       if (rr() < q.chimneys_smoking_share) { const sx = x + w * (0.25 + rr() * 0.5), sz = front - d * 0.5, ct = eave + (gableFront ? w * 0.55 : (top - front + d) * 0.32) + 1.2; B.brick.box(0.9, ct - eave + 0.4, 0.9, sx, eave + (ct - eave) / 2, sz); smokeAt(sx, sz, ct + 0.3); stats.smokes++; }
       if (n < 3) west.push(ROW.perches.length - 1); stats.houses++; n++; x += w; }
     seg(x0, front + 0.95, x1, front + 0.95, 0.5); seg(x0, front - q.depth_m, x0, front + 0.95); seg(x1, front - q.depth_m, x1, front + 0.95);
     // who stands where: the Factor over the Trace's head (the west end), Piers at the first ladder he pulls up, Hanna at hers
     const P = ROW.perches, lads = P.filter((p) => p.ladder); if (P.length) { P[0].tag = 'gant'; const pi = lads.find((p) => p !== P[0]); if (pi) pi.tag = 'piers'; const h = lads.filter((p) => !p.tag); if (h.length) h[Math.floor(h.length * 0.45)].tag = 'hanna'; }
-    for (const M of [T, Bw, cloth]) { const m = M.mesh(); if (m) G.add(m); }
+    for (const M of [T, Bw, cloth]) { const m = M.mesh(); if (m) { if (M === cloth && m.geometry.attributes.aHang) { m.material.side = THREE.DoubleSide; flap(m.material); } G.add(m); } }      /* sitting 136: the washing swings on the wind */
     ROW.lad = lad.map((M) => { const m = M.mesh(); if (m) G.add(m); return m; }); ROW.ladU = ladU.map((M) => { const m = M.mesh(); if (m) { m.visible = false; G.add(m); } return m; });
     if (lit.length) { const pos = [], uv = [], idx = []; for (const [px, py, pz, v] of lit) { const b = pos.length / 3; pos.push(px - 0.39, py - 0.54, pz, px + 0.39, py - 0.54, pz, px + 0.39, py + 0.54, pz, px - 0.39, py + 0.54, pz); uv.push(v / 4, 0, (v + 1) / 4, 0, (v + 1) / 4, 1, v / 4, 1); idx.push(b, b + 1, b + 2, b, b + 2, b + 3); }
       const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeBoundingSphere();
