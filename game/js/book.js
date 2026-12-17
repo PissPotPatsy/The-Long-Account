@@ -15,7 +15,7 @@ export async function openBook(ctx) {
     root.replaceChildren();
     const head = el('header'); head.append(el('h2', null, s ? s.name : id), el('p', 'sub', zone.name.replace(/^Z\w+, /, '')));
     const nav = el('nav');
-    for (const [k, label] of [['here', 'Here'], ['people', 'People'], ['quests', 'Quests'], ['trade', 'Trade'], ['found', `Found (${state.found.length})`]]) { const b = el('button', state.tab === k ? 'on' : null, label); b.type = 'button'; b.onclick = () => { state.tab = k; draw(); }; nav.append(b); }
+    for (const [k, label] of [['here', 'Here'], ['people', 'People'], ['quests', 'Quests'], ['trade', 'Trade'], ['found', `Found (${state.found.length})`], ...(ctx.seen ? [['seen', 'Seen']] : [])]) { const b = el('button', state.tab === k ? 'on' : null, label); b.type = 'button'; b.onclick = () => { state.tab = k; draw(); }; nav.append(b); }
     root.append(head, nav);
     const body = el('div', 'body'); root.append(body);
     const none = (t) => body.append(el('p', 'none', t));
@@ -38,6 +38,9 @@ export async function openBook(ctx) {
       const sh = zone.book.shops.filter(inPart); if (!sh.length) return none('Nobody trades here.');
       for (const k of sh.slice(0, 4)) { const d = el('p'); d.append(el('b', null, k.keeper + '. '), k.how); body.append(d); const ul = el('ul'); for (const it of k.stock) ul.append(el('li', null, `${it.what}: ${it.price}`)); body.append(ul); }
       body.append(el('p', 'none', `The catalogue holds ${things.count.toLocaleString()} things. A measure of salt is the money here.`));
+    } else if (state.tab === 'seen') {      // C (O58): the cutscenes seen, to watch again
+      const sn = ctx.seen(); if (!sn.length) return none('Nothing seen yet.');
+      for (const q of sn) { const b = el('button', 'act', q.title); b.type = 'button'; b.title = 'Watch it again'; b.onclick = () => { root.hidden = true; ctx.replay(q.id); }; body.append(b); }
     } else {
       if (!state.found.length) return none('Nothing found yet.');
       for (const f of state.found) { const d = el('p'); d.append(el('b', null, f.name + '. '), f.says + (f.rule ? ' ' + f.rule : '')); body.append(d); }

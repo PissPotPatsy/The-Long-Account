@@ -67,9 +67,9 @@ sitting named.
 
 ## The story's great moments (O58)
 
-20. **The story's great moments are cards, lines and staged runs, not rendered cutscenes** (the owner, 2026-12-17: "Any point that a very important part of the story or lore is shown that should be an actual rendered cutscene"). To do: list them (C0) and render them one or two a sitting (C1 onward), as `docs/MASTER-PLAN.md` step 6a says.
+20. **The story's great moments are cards, lines and staged runs, not rendered cutscenes** (the owner, 2026-12-17: "Any point that a very important part of the story or lore is shown that should be an actual rendered cutscene"). *Begun in sitting 137:* the list (C0, `docs/CUTSCENES.md`: 26 moments, 11 more whose beats are staged) and the first, the night the tower fell (C1), with the runner every later one uses (`game/js/cutscene.js`, `data/cutscenes/`). To do: the rest, one or two a sitting, in story order.
 
 ## Order of work
 
-Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Sitting 131: 4 (Low Harrow's dry ways). Sitting 132: 15 (road travel). Sitting 133: 5, and most of 13. Sitting 134: 14. Sitting 135: 3. Sitting 136: 10. Then 20 (O58: C0, the list, then the cutscenes one or two a sitting), with 7, 8, 6, 16 between,
+Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Sitting 131: 4 (Low Harrow's dry ways). Sitting 132: 15 (road travel). Sitting 133: 5, and most of 13. Sitting 134: 14. Sitting 135: 3. Sitting 136: 10. Sitting 137: 20 begun (C0, C1). Then 20 on (O58: C0, the list, then the cutscenes one or two a sitting), with 7, 8, 6, 16 between,
 12 alongside every sitting, then the road map (19) in its order.

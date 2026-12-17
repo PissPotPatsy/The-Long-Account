@@ -1,0 +1,475 @@
+{
+ "made": "tools/gen_cutscenes.js",
+ "status": "C0 (sitting 137), O58. Which moments count, and every \"must\", are Claude's judgement under the story and the lore (O58); the book lines are the story data's.",
+ "counts": {
+  "moments": 26,
+  "rendered": 1,
+  "to_render": 11,
+  "waits": 14,
+  "book_scenes": 12
+ },
+ "moments": [
+  {
+   "id": "tower-fell",
+   "order": 1,
+   "beat": "W0",
+   "chapter": 0,
+   "zone": "z3",
+   "kind": "opening; the first open thread",
+   "title": "The night the tower fell",
+   "book": "The prologue, \"The Squall\": the night the tower fell, from Rafe's side. Stott holds the stair door. Rafe hears a sound in the squall and does not know what it was. Whether the order to go was given is never settled.",
+   "must": "The tower in a cinder-squall; the orks over the wall in silence (orks make no calls); Stott at the stair door; Rafe and Merrick taking the passage, Front and Second; the sound in the squall, never shown, never named, never a bell.",
+   "now": "a rendered cutscene",
+   "status": "rendered"
+  },
+  {
+   "id": "outside-fire",
+   "order": 2,
+   "beat": "W1",
+   "chapter": 1,
+   "zone": "z3",
+   "kind": "arrival",
+   "title": "They will not come into the firelight",
+   "book": "A Greymaw pack paces Rafe and Merrick across the south wet to the Outside Fire; they hold off at its light. Lew Ashby keeps three paces from it: the coughers' rule.",
+   "must": "The pack at the edge of the light; the fire; Lew three paces from it; Merrick's forearm.",
+   "now": "the beat is staged (stageW1): its moment is a line, a card or the play itself",
+   "status": "to render"
+  },
+  {
+   "id": "hall-post",
+   "order": 3,
+   "beat": "W2",
+   "chapter": 2,
+   "zone": "z3",
+   "kind": "a meeting",
+   "title": "Edda at the hall post",
+   "book": "Goblins hold the Watchhouse; Rafe and Merrick take it back in the passage. Edda freed from the hall post. The drain found, not shut.",
+   "must": "The passage taken; Edda tied at the post and cut free; the drain left open.",
+   "now": "the beat is staged (stageW2): its moment is a line, a card or the play itself",
+   "status": "to render"
+  },
+  {
+   "id": "the-ward",
+   "order": 4,
+   "beat": "W3",
+   "chapter": 3,
+   "zone": "z3",
+   "kind": "a working (the first)",
+   "title": "The ward",
+   "book": "A goblin swarm comes up the hearth drain and out of the yard ditch at once. Margery speaks the ward: the first working. It costs her the chill.",
+   "must": "Margery speaking the ward aloud over the salt line; nothing more seen of it than the lore allows; the chill taking her after.",
+   "now": "the beat is staged (stageW3): its moment is a line, a card or the play itself",
+   "status": "to render"
+  },
+  {
+   "id": "lew-falls",
+   "order": 5,
+   "beat": "W3",
+   "chapter": 3,
+   "zone": "z3",
+   "kind": "a death",
+   "title": "Then not the axe",
+   "book": "Lew Ashby goes down at the ditch mouth (chapter 3). Sixty pinches of salt and a cord of wood for his pyre.",
+   "must": "Lew at the ditch mouth with the axe; the swarm out of the ditch; his fall heard or seen; the pyre after.",
+   "now": "the beat is staged (stageW3): its moment is a line, a card or the play itself",
+   "status": "to render"
+  },
+  {
+   "id": "three-names",
+   "order": 6,
+   "beat": "W5",
+   "chapter": 5,
+   "zone": "z3",
+   "kind": "a working (the second)",
+   "title": "Three names",
+   "book": "Four walking dead at the Drowned Graves. Rafe speaks the naming into a west wind; three named, the fourth laid down by the wind.",
+   "must": "The three stones, the west wind, the names said aloud; Rafe shaking for an hour after.",
+   "now": "not staged yet: passed over in the winter",
+   "status": "waits on its beat"
+  },
+  {
+   "id": "bright-hour",
+   "order": 7,
+   "beat": "W9",
+   "chapter": 9,
+   "zone": "z3",
+   "kind": "a ruling of the world",
+   "title": "The first Bright Hour",
+   "book": "The road opens; the first Bright Hour; a coughing family voted out.",
+   "must": "The Bright Hour as the lore gives it; the vote, and the family walking out.",
+   "now": "not staged yet: passed over in the winter",
+   "status": "waits on its beat"
+  },
+  {
+   "id": "the-boy",
+   "order": 8,
+   "beat": "W11",
+   "chapter": 11,
+   "zone": "z2",
+   "kind": "a death that cannot be undone",
+   "title": "A child nobody will name",
+   "book": "A starving boy with a table knife in the dark of Halwen's service passage, in a livery coat that was never his. Rafe kills him (O47: as in the novel, whichever way it is met).",
+   "must": "The dark passage, the knife, the coat; the stroke; nobody naming him.",
+   "now": "the beat is staged (stageW11): its moment is a line, a card or the play itself",
+   "status": "to render"
+  },
+  {
+   "id": "jude",
+   "order": 9,
+   "beat": "W13",
+   "chapter": 13,
+   "zone": "z2",
+   "kind": "a death",
+   "title": "Jude Marle",
+   "book": "The Gutter Kin's trench at night, wired at ankle and throat height. Jude Marle, a hired road hand, dies.",
+   "must": "The wires in the dark; Edda reading them; Jude.",
+   "now": "the beat is staged (stageW13): its moment is a line, a card or the play itself",
+   "status": "to render"
+  },
+  {
+   "id": "sere",
+   "order": 10,
+   "beat": "W14",
+   "chapter": 14,
+   "zone": "z2",
+   "kind": "a death",
+   "title": "Find him, Watch",
+   "book": "Sere drops the load and steps off the frame, wide of the file; the dogs have her before anyone reaches her. A whistle; Hesh charges Rafe: \"Find him, Watch.\"",
+   "must": "Sere stepping off; the dogs; the whistle from the birch, its whistler never seen; Hesh's words.",
+   "now": "the beat is staged (stageW14): its moment is a line, a card or the play itself",
+   "status": "to render"
+  },
+  {
+   "id": "third-arch",
+   "order": 11,
+   "beat": "W15",
+   "chapter": 15,
+   "zone": "z2",
+   "kind": "a sight the books keep",
+   "title": "The thing in the roof",
+   "book": "The thing in the roof of the Roofed Mile. It is driven off, not killed, and never named.",
+   "must": "Never seen whole and never named; the lamp lost; Merrick's back.",
+   "now": "the beat is staged (stageW15): its moment is a line, a card or the play itself",
+   "status": "to render"
+  },
+  {
+   "id": "harne",
+   "order": 12,
+   "beat": "W16",
+   "chapter": 16,
+   "zone": "z2",
+   "kind": "a death",
+   "title": "One stone",
+   "book": "The ork den in the Fold's rear range. The priest's man Harne dies. Coll Hathe carries one stone.",
+   "must": "Harne; Coll Hathe and the one stone.",
+   "now": "the beat is staged (stageW16): its moment is a line, a card or the play itself",
+   "status": "to render"
+  },
+  {
+   "id": "gil",
+   "order": 13,
+   "beat": "W17",
+   "chapter": 17,
+   "zone": "z3",
+   "kind": "a death",
+   "title": "Gil holds the door",
+   "book": "The band at the door on the longest night. Gil holds it open, and dies.",
+   "must": "The longest night; the door; Gil in it.",
+   "now": "not staged yet: passed over in the winter",
+   "status": "waits on its beat"
+  },
+  {
+   "id": "osgar",
+   "order": 14,
+   "beat": "W18",
+   "chapter": 18,
+   "zone": "z3",
+   "kind": "a death",
+   "title": "The brew-cellar",
+   "book": "Osgar in the Drowned Lantern's brew-cellar, drowned by Edda.",
+   "must": "The cellar, the water, Edda.",
+   "now": "not staged yet: passed over in the winter",
+   "status": "waits on its beat"
+  },
+  {
+   "id": "the-crossing",
+   "order": 15,
+   "beat": "W20",
+   "chapter": 20,
+   "zone": "z3",
+   "kind": "the second open thread",
+   "title": "Forty in a Dead Calm",
+   "book": "Forty orks cross the Causeway in a Dead Calm, going south. The old white-eyed ork with the long shield is last in the file, looks at the reeds, and goes on.",
+   "must": "The Dead Calm (nothing moves); the file; the old ork looking at the reeds. Nobody says why they go south.",
+   "now": "not staged yet: passed over in the winter",
+   "status": "waits on its beat"
+  },
+  {
+   "id": "pim",
+   "order": 16,
+   "beat": "W21",
+   "chapter": 21,
+   "zone": "z5",
+   "kind": "a death; the first open thread",
+   "title": "HOLD",
+   "book": "Pim Haddow, dying in the lookout at the White Trees, says Kemble gave the order and the bell never rang; Rafe remembers it ringing. Across water, the whistler makes the Watch's sign for HOLD.",
+   "must": "Pim's words and Rafe's memory both, neither settled; the whistler across water, never named.",
+   "now": "its country is not built yet",
+   "status": "waits on its beat"
+  },
+  {
+   "id": "north-quiet",
+   "order": 17,
+   "beat": "W22",
+   "chapter": 22,
+   "zone": "z2",
+   "kind": "a turn of the story",
+   "title": "The north road is going quiet",
+   "book": "Ork packs come south down the road in silence, and Old Edrin's runner carries the sentence to the Watchhouse.",
+   "must": "The road in silence; the runner; the sentence.",
+   "now": "the beat is staged (stageW22): its moment is a line, a card or the play itself",
+   "status": "to render"
+  },
+  {
+   "id": "second-ward",
+   "order": 18,
+   "beat": "W22",
+   "chapter": 22,
+   "zone": "z3",
+   "kind": "a working; deaths",
+   "title": "The ward again",
+   "book": "A hundred orks at the Watchhouse; the ward spoken a second time. Dunn, Ansel and Bryce die; the door and the last salt go. The old ork stands at the gallows stump all night.",
+   "must": "The ward spoken; the three; the old ork at the stump till dawn.",
+   "now": "not staged yet: passed over in the winter",
+   "status": "waits on its beat"
+  },
+  {
+   "id": "bent-span",
+   "order": 19,
+   "beat": "W23",
+   "chapter": 23,
+   "zone": "z2",
+   "kind": "a crossing",
+   "title": "Edda calls the ground",
+   "book": "The falling bank at the Bent Span on the way north; Edda calls the ground.",
+   "must": "The bank going; Edda's call; what is left behind.",
+   "now": "the beat is staged (stageW23): its moment is a line, a card or the play itself",
+   "status": "to render"
+  },
+  {
+   "id": "nessa",
+   "order": 20,
+   "beat": "W24",
+   "chapter": 24,
+   "zone": "z7",
+   "kind": "a death",
+   "title": "The furnace night",
+   "book": "Greystair and the Bloomery Company; the furnace night, two trolls; Nessa Lowde dies.",
+   "must": "The furnace under weather; Nessa.",
+   "now": "its country is not built yet",
+   "status": "waits on its beat"
+  },
+  {
+   "id": "look-at-that",
+   "order": 21,
+   "beat": "W25",
+   "chapter": 25,
+   "zone": "z1",
+   "kind": "last words",
+   "title": "Look at that",
+   "book": "On the venting slopes Merrick picks a primrose for Rafe and says his last spoken words: \"Look at that.\" Edda cuts his jack open at the lacing.",
+   "must": "The grey slopes and the one green; the primrose; the three words; the jack cut open.",
+   "now": "not staged yet: passed over in the winter",
+   "status": "waits on its beat"
+  },
+  {
+   "id": "cold-light",
+   "order": 22,
+   "beat": "W26",
+   "chapter": 26,
+   "zone": "z7",
+   "kind": "a working (the third)",
+   "title": "Cold light",
+   "book": "In the Quiet, the third working: cold light. A listener boy dies.",
+   "must": "Rafe speaking it; the chill; the boy.",
+   "now": "its country is not built yet",
+   "status": "waits on its beat"
+  },
+  {
+   "id": "seam-roll",
+   "order": 23,
+   "beat": "W27",
+   "chapter": 27,
+   "zone": "z7",
+   "kind": "a turn of the story",
+   "title": "Did not answer",
+   "book": "The Seam Roll: \"did not answer\", and the tags find their names. Rafe gives Aud tag 412. Edda's thigh, to the bone.",
+   "must": "The roll, the tags, 412; Edda falling.",
+   "now": "its country is not built yet",
+   "status": "waits on its beat"
+  },
+  {
+   "id": "the-breach",
+   "order": 24,
+   "beat": "W28",
+   "chapter": 28,
+   "zone": "z7",
+   "kind": "the third shut door, kept",
+   "title": "Five steps and the breath",
+   "book": "Aud walks Rafe down to look at the breach: he sees the wall, five steps and the breath, and goes no further.",
+   "must": "The wall, five steps and the breath, and nothing beyond: nothing past the breach is drawn.",
+   "now": "its country is not built yet",
+   "status": "waits on its beat"
+  },
+  {
+   "id": "one-knock",
+   "order": 25,
+   "beat": "W29",
+   "chapter": 29,
+   "zone": "z7",
+   "kind": "the Seal; a death",
+   "title": "One knock",
+   "book": "Dead Calm. Merrick, back for a few breaths, signs IN THE PASSAGE, THRUST and GO, and strikes the key from below. One knock. Rafe never sees what happens to him.",
+   "must": "The signs; the key; one knock; nothing of Merrick after.",
+   "now": "its country is not built yet",
+   "status": "waits on its beat"
+  },
+  {
+   "id": "sealed",
+   "order": 26,
+   "beat": "W30",
+   "chapter": 30,
+   "zone": "z3",
+   "kind": "the end of the winter",
+   "title": "Sealed",
+   "book": "The thaw. Rafe holds the door alone and the boy turns on them from behind. Then the book, and the muster. Entry 30: \"Sealed. We do not know against what. R. Sedley\" (O12).",
+   "must": "The door; the book; the entry in Rafe's hand.",
+   "now": "not staged yet: passed over in the winter",
+   "status": "waits on its beat"
+  }
+ ],
+ "book_scenes": [
+  {
+   "zone": "z3",
+   "title": "The coal goes out",
+   "part": "winter",
+   "at": [
+    "watchhouse-5",
+    "watchhouse-2"
+   ],
+   "now": "not drawn yet",
+   "beats": 5
+  },
+  {
+   "zone": "z3",
+   "title": "The struck measure",
+   "part": "both",
+   "at": [
+    "watchhouse-4"
+   ],
+   "now": "not drawn yet",
+   "beats": 4
+  },
+  {
+   "zone": "z3",
+   "title": "The file",
+   "part": "winter",
+   "at": [
+    "causeway-5"
+   ],
+   "now": "not drawn yet",
+   "beats": 5
+  },
+  {
+   "zone": "z3",
+   "title": "Gil's bench",
+   "part": "thaw",
+   "at": [
+    "watchhouse-4"
+   ],
+   "now": "not drawn yet",
+   "beats": 5
+  },
+  {
+   "zone": "z2",
+   "title": "The felt",
+   "part": "both",
+   "at": [
+    "bell-tender-2"
+   ],
+   "now": "played as a scene (region.js SCENES)",
+   "beats": 4
+  },
+  {
+   "zone": "z2",
+   "title": "The detour",
+   "part": "both",
+   "at": [
+    "roofed-mile-9",
+    "z2-18"
+   ],
+   "now": "played as a scene (region.js SCENES)",
+   "beats": 4
+  },
+  {
+   "zone": "z2",
+   "title": "The Gardens' gate",
+   "part": "both",
+   "at": [
+    "last-gardens-1"
+   ],
+   "now": "played as a scene (region.js SCENES)",
+   "beats": 4
+  },
+  {
+   "zone": "z2",
+   "title": "Possession",
+   "part": "both",
+   "at": [
+    "site-z2-37-1"
+   ],
+   "now": "played as a scene (region.js SCENES)",
+   "beats": 4
+  },
+  {
+   "zone": "z1",
+   "title": "Look west",
+   "part": "thaw",
+   "at": [
+    "z1-1"
+   ],
+   "now": "not drawn yet",
+   "beats": 4
+  },
+  {
+   "zone": "z1",
+   "title": "The bothy door",
+   "part": "thaw",
+   "at": [
+    "z1-2"
+   ],
+   "now": "not drawn yet",
+   "beats": 4
+  },
+  {
+   "zone": "z1",
+   "title": "SOUTH",
+   "part": "both",
+   "at": [
+    "coldbarrow-7"
+   ],
+   "now": "not drawn yet",
+   "beats": 4
+  },
+  {
+   "zone": "z1",
+   "title": "The primrose",
+   "part": "winter",
+   "at": [
+    "venting-slopes-3"
+   ],
+   "now": "not drawn yet",
+   "beats": 4
+  }
+ ]
+}
