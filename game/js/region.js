@@ -892,6 +892,7 @@ function hourLook(dt) {
   sunDir.set(Math.cos(f.az) * 50 * Math.max(0.25, Math.cos(f.el)), 6 + Math.sin(Math.max(0, f.el)) * 60, -50 + Math.sin(f.az) * 18);      // east at dawn, high and to the south at noon, west at dusk
   const wu = frame.water && frame.water.material.uniforms; if (wu && wu.skyLo) { wu.skyLo.value.fromArray(mixOf('skyLo')); wu.skyHi.value.fromArray(mixOf('skyHi')); wu.glitC.value.fromArray(mixOf('glit')); }
   lampK = 1 + 0.45 * nt - 0.3 * dy; fireDark = Math.min(1, nt + dk * 0.55);
+  if (townTime) townTime(clock.hour);      // Brackenreach's ladders and lamps by the hour (sitting 130)
   state.hour = Math.round(clock.hour * 100) / 100; state.part = part; state.sun = f.kind; state.clear = Math.round(f.clear * 100) / 100;
   if (part !== clock.part) { const first = clock.part === null; clock.part = part; onPart(part, first); const w = PART_SAY[part]; say(typeof w === 'string' ? w : f.kind === 'clear' && clock.hour >= 10 && clock.hour < 14.5 ? 'A clear noon: the sun burns through the ash, and things throw shadows.' : w[f.kind]); }
 }
@@ -2138,7 +2139,9 @@ function buildLand(L, zoneData) {
   if (pieces.length) { const g = new THREE.BoxGeometry(1, 1, 1), im = new THREE.InstancedMesh(g, mat(stoneCv, 1, 1, 0x8f8a80), pieces.length), cap = new THREE.InstancedMesh(g, turfM, pieces.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler();
     pieces.forEach(([x, y, z, l, h, t, ry], i) => { q.setFromEuler(e.set(0, ry, 0)); m4.compose(new THREE.Vector3(ox + x, y + h / 2 - 0.08, oz + z), q, new THREE.Vector3(l, h, t)); im.setMatrixAt(i, m4); m4.compose(new THREE.Vector3(ox + x, y + h - 0.02, oz + z), q, new THREE.Vector3(l, 0.14, t + 0.12)); cap.setMatrixAt(i, m4); });
     im.frustumCulled = cap.frustumCulled = false; root.add(im, cap); state.surfaceOnly.push(im, cap); }
-  if (L.plan === 'brackenreach' && TOWN) { const t1 = performance.now(); state.town = buildBrackenreach({ L, T: TOWN, G, H, rnd, smokeAt, solid, ox, oz, mats: { stoneM, woodM, dark, iron } }); state.town.ms = Math.round(performance.now() - t1); }      // sitting 128
+  if (L.plan === 'brackenreach' && TOWN) { const t1 = performance.now(); state.town = buildBrackenreach({ L, T: TOWN, G, H, rnd, smokeAt, solid, ox, oz, mats: { stoneM, woodM, dark, iron } }); state.town.ms = Math.round(performance.now() - t1); townTime = state.town.time; delete state.town.time;      // sitting 128
+    const q2 = (TOWN.quarters.find((q) => q.room === 2) || {}).draw || {}, r2 = Object.keys(L.rooms).find((k) => /brackenreach-2$/.test(k)); L.spots.doorFolk = q2.door_folk || 0;      // sitting 130: the Row's people at their first-floor doors; the Factor and Hanna Teague where their entries put them (data/towns: new)
+    if (r2 && q2.people) L.rooms[r2] = { ...L.rooms[r2], who: [...(L.rooms[r2].who || []), ...q2.people.map((p) => ({ who: p.who, where: p.where, when: p.when, perch: p.perch, note: 'new (sitting 130): ' + p.from }))] }; }
   L.built = true; (state.lands = state.lands || []).push({ plan: L.plan, unit: L.unit, pieces: pieces.length, alleys: L.alley || 0, pens: penGates.length, spots: Object.keys(S) });
 }
 const smokeAtH = (b, x, z, y) => { for (let k = 0; k < 5; k++) { const sm = new THREE.Sprite(new THREE.SpriteMaterial({ map: smokeTex(), transparent: true, depthWrite: false, color: 0xcfc8be })); sm.position.set(b.at[0] + x, b.pad + y + 0.6 + k * 1.0, b.at[1] + z); sm.scale.set(1.2 + k * 0.6, 1.2 + k * 0.6, 1); sm.userData = { y0: sm.position.y, k }; root.add(sm); smoke.push(sm); } };
@@ -2162,14 +2165,21 @@ function standPeople() {
     const list = [...(s.who || []).map((w) => ({ ...w, room: p.id })), ...(land ? Object.entries(land.rooms).flatMap(([room, sh]) => (sh.who || []).map((w) => ({ ...w, room }))) : [])];
     const pref = (w) => /always/.test(w.when) ? 0 : /\bday\b/.test(w.when) ? 1 : 2; list.sort((a, b) => pref(a) - pref(b));
     const nm0 = (w) => w.who.split(/,| who | with /)[0].trim(), inRoom = new Set(list.filter((w) => w.room !== p.id).flatMap((w) => [nm0(w), ...nm0(w).split(/ and /).map((q) => q.trim())])); for (let i = list.length - 1; i >= 0; i--) if (list[i].room === p.id && inRoom.has(nm0(list[i]))) list.splice(i, 1);      // one a plan's own room puts somewhere stands there, not where the zone sheet's line for the whole place would
-    const seen = new Set();
+    const seen = new Set(), seenParts = new Map();
     for (const w of list) { if (!w.when) continue;      // a sheet line naming a thing, not a person
       if (/^if\b/i.test(w.when)) { skipped.push(w.who + ' (' + w.when + ')'); continue; }
       if (/Gutter Kin/.test(w.who) && (/^after the move/i.test(w.when) ? !storyHas('W14') : storyHas('W14'))) { skipped.push(w.who + ' (' + w.when + (storyHas('W14') ? ': moved to the lodge' : ': before the move') + ')'); continue; }      // the Kin move to the Old Charcoal Lodge after W14 (O41: five of the six, Sere the one missing); before it they sleep at the glasshouse range, after it at the lodge (when the move falls, after W14, is new)      // one there only if something is so (Brida Coyle, if she is still working her rope) is not stood until the game plays it (new)
       if (PART === 'winter' && /summer/.test(w.when) && !/winter/.test(w.when)) { skipped.push(w.who + ' (summer)'); continue; }
       const name = w.who.split(/,| who | with /)[0].trim().replace(/^(her|his|their) (sons|daughters|children) /, ''), crowd = /^the\b|'s (people|cutters|band)|\b(folk|coughers|cutters|drovers|travellers|people|band)\b/i.test(name) && !/^the (Doleman|hut|stack)\b$/i.test(name);
-      if (/^Edda\b/.test(name) || seen.has(name) || (!crowd && [...held].some((h) => name === h || name.startsWith(h + ' ')))) continue; seen.add(name);      // one the house holds is not stood again, whatever the line goes on to say of him
+      const parts = (w.when.match(/\b(dawn|day|dusk|night)\b/gi) || []).map((q) => q.toLowerCase()), had = seenParts.get(name) || [], again = !crowd && had.length && parts.length && !parts.some((q) => had.includes(q));      // sitting 130: one the sheets put in two places at two hours (Piers Ferrant: the square by day, the ladders' top at dusk) stands in both, each shown at its own hour
+      if (/^Edda\b/.test(name) || (!again && (seen.has(name) || (!crowd && [...held].some((h) => name === h || name.startsWith(h + ' ')))))) continue; seen.add(name); if (!crowd) seenParts.set(name, [...had, ...parts]);      // one the house holds is not stood again, whatever the line goes on to say of him
       const where = (w.where || '').toLowerCase(); let at = null, r = 1.8;
+      const perches = land && land.spots && land.spots.perches; if (perches && perches.length && /first floor|top of (the|her|his) ladders?/.test(where)) {      // sitting 130: Brackenreach's Upper Row, its people at their first-floor doors (brackenreach.js); about ninety live there, one in nine is shown (new)
+        const tag = w.perch || (/^Piers Ferrant/.test(name) ? 'piers' : null), free = perches.filter((q) => !q.taken && !q.tag), cnt = crowd ? Math.min(land.spots.doorFolk || 3, free.length) : 1;
+        const spots = tag ? perches.filter((q) => q.tag === tag).slice(0, 1) : Array.from({ length: cnt }, (_, i) => free[Math.floor((i + 0.5) * free.length / cnt)]);
+        spots.forEach((pc, i) => { if (!pc) return; pc.taken = 1; let h = 0; for (const c of name + i) h = (h * 31 + c.charCodeAt(0)) >>> 0; const fx = land.at[0] + pc.x, fz = land.at[1] + pc.z;
+          const f = new Fig(kindFor(name, tag ? 0 : 1, h), fx, fz, 1); f.speed = 0; f.lift = pc.y - height(fx, fz); f.yaw = 0; f.yawTo = 0; f.update(0); people.push({ fig: f, name, who: w.who, where: w.where, when: w.when }); stood++; (state.peopleAt = state.peopleAt || []).push([name, Math.round(fx), Math.round(fz)]); });
+        if (!crowd) held.add(name); continue; }
       for (const [re, keys, rr] of WHERE_AT) if (re.test(where)) { for (const k of keys) { const q = land && land.spots[k] ? [land.at[0] + land.spots[k][0], land.at[1] + land.spots[k][1]] : anchors[k]; if (q) { at = q; r = rr || 1.8; break; } } if (at) break; }
       if (!at && land && land.spots[where.replace(/^the /, '')]) { const q = land.spots[where.replace(/^the /, '')]; at = [land.at[0] + q[0], land.at[1] + q[1]]; r = 2.2; }      // the plan's own spot by the sheet's own word ('the hall')
       if (!at && land && w.room !== p.id && !(land.areas || []).some((a) => a.room === w.room) && /upper floor/i.test((land.rooms[w.room] || {}).name || '')) { skipped.push(w.who + ' (' + (land.rooms[w.room] || {}).name + ': not drawn to walk in)'); continue; }      // a room the game does not build (Halwen's upper floor) stands nobody yet
@@ -2194,7 +2204,7 @@ function standPeople() {
 // under the black water and nobody has followed them. Nothing is drawn past what the plan draws, and the Trackway is
 // given no end. New and by rule: every height (the floor falls 4.5 m from the halls to the pool), the walls' heights,
 // where the pools in the Hollows lie, which Sleeper holds the bell, the fires lit, where the Bank folk sit.
-let bank = null;
+let bank = null, townTime = null;
 const BANK_KEEP = new Set();
 function bankFloor(x, z) {
   const b = bank; if (!b || !b.built || b.cur !== 1) return null; const lx = x - b.at[0], lz = z - b.at[1];

@@ -569,6 +569,21 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
   15 (`uWetT` in `wxlook.js`, `ground.js`, `stone.js`).
 - **Cost:** within the spread. `?oldwx` shows the old.
 
+## Sitting 130: Brackenreach's Upper Row and its people
+
+- **The fronts** (shortfall 1): brick ground floors; the upper floors jettied over the street on bressumers and joist ends; the
+  black frame proud of the brick, stud by stud, with rails, braces and casements. The barricades stand out from the wall: bridge
+  planking, planks nailed corner to corner, raking props, doors stood on end, cart beds tipped up, wheels. Washing under the upper
+  windows; a bucket on a rope.
+- **By the hour:** the ladders are down by day and drawn up across their landings through dusk, a quarter of the Row at a time,
+  west to east; let down at dawn. The first floor's lamps are lit from late dusk to dawn, some with a head and shoulders against
+  the light (the sheet: "lamps on the first floor at night"; "drawn up at night").
+- **The people** (shortfall 2): ten of the town's people at their first-floor doors; Piers Ferrant by the cross by day and at the top
+  of the ladders at dusk; Factor Lisle Gant over the Salt Trace's head and Hanna Teague at her ladder, by day.
+- **Still water** (shortfall 5, in part): seen from above it gives back less sky and shows its dark body; at eye height it is as
+  before. The far fen still takes the fog's pale. `?oldpale` shows the old.
+- **Cost:** within the spread; the town builds no slower (one unit cube for every box).
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the

@@ -7,17 +7,17 @@ sitting named.
 
 ## The look of the built country (Z3, Z2, Z1)
 
-1. **Brackenreach's Upper Row reads as one long dark wall from the street** (sitting 128). The fronts are a painted timber-and-brick
+1. ~~**Brackenreach's Upper Row reads as one long dark wall from the street** (sitting 128).~~ **Done in sitting 130.** Still short: the washing does not move in the wind (10); the frame is regular from house to house; the lamps light no ground. Was: The fronts are a painted timber-and-brick
    skin on plain boxes, the barricades are flat planking, and nothing stands out at eye height. To do: jettied upper floors, real
    framing proud of the brick, shop fronts stopped with doors and carts that stand out from the wall, signs of the ninety who live
    there (washing at the upper windows, a bucket on a rope), lamps at night, and the ladders drawn up at dark.
-2. **Brackenreach has nobody in it** (sitting 128). Piers Ferrant (the square by day, the ladders' top at dusk), the Row's people,
+2. ~~**Brackenreach has nobody in it** (sitting 128).~~ **Done in sitting 130**: the town's people at ten first-floor doors, Piers Ferrant (the cross by day, the ladders' top at dusk), Factor Lisle Gant and Hanna Teague. Still short: Gant's kin, the carters and the Far Bank have nobody; nobody walks the street. Was: Piers Ferrant (the square by day, the ladders' top at dusk), the Row's people,
    Hanna Teague, Factor Lisle Gant's kin: none is placed. To do: people at what the sheets name, by the hour.
 3. **The Far Bank cannot be reached** (sitting 128). The rope crossing (Athletics 13) is drawn but not playable, so the ropewalk's
    Greymaw den and the cable are out of reach. To do: the crossing as an act on the field, with the check and a fall into fast water.
 4. **Low Harrow is not laid** (R). Its dry ways (sheet 2) cross Z3's south; the drowned town (sheet 1) is Z4's. To do: lay the dry
    ways at Z3's stake-heads and junctions, south of the Causeway as O41 rules.
-5. **Still water reads pale, like paving, from above** (sittings 122, 127, 128). The fen's mirror gives back a pale sky in the calm,
+5. **Still water reads pale, like paving, from above** (sittings 122, 127, 128). *In part, sitting 130:* seen from above it now gives back less sky (`post.js`, `?oldpale`); the far fen still takes the fog's pale, and there is no floating litter yet. The fen's mirror gives back a pale sky in the calm,
    so the Lower Market and the fords look paved. To do: darker water by depth, more of the banks given back, floating litter.
 6. **No bridges on the rivers; most crossings kept as they stand** (sitting 127). 14 of 17 crossings lie by a land or a place. To
    do: rule on the three the owner may want (the Last Coach, the Greymaw spillway, the Quarry-troll ground), with each beat checked.
@@ -67,5 +67,5 @@ sitting named.
 
 ## Order of work
 
-Sitting 129 the weather (11). Then 1 and 2 (Brackenreach finished), 4 (Low Harrow), 15 (road travel), 5, 13, 14, 3, 10, 7, 8, 6, 16,
+Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Then 4 (Low Harrow), 15 (road travel), 5, 13, 14, 3, 10, 7, 8, 6, 16,
 12 alongside every sitting, then the road map (19) in its order.

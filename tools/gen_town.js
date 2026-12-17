@@ -18,6 +18,13 @@ const town = {
   quarters: [
     { room: 1, sheet: sheet(1), draw: { toll_post: 'a small stone hut by the road, its door gone, the bar post standing with the bar raised and chained up', why: '"the old toll post, empty"' } },
     { room: 2, sheet: sheet(2), draw: { storeys: 3, storey_m: 2.7, front_m: [7, 11], depth_m: 11, chimneys_smoking_share: 0.4, ladders_share: 0.7, barricade: ['doors', 'cart beds and wheels', 'bridge planking'],
+      jetty_m: [0.55, 0.4], post_m: 1.25, carts_share: 0.35, wheels_share: 0.5, props_share: 0.6, washing_share: 0.3, bucket_share: 0.2, lamps_share: 0.55,
+      ladders_up: 'drawn up at dusk, west to east, as Piers Ferrant goes along the Row; all up by night; let down again at dawn, east to west',
+      door_folk: 10, door_folk_why: 'About ninety live on the first floors; one in nine is shown, at a first-floor door by day and by night',
+      people: [
+        { who: 'Factor Lisle Gant', where: 'the first floor above the head of the Salt Trace', when: 'day', perch: 'gant', from: 'lore/people/the-fen.md: "In the Upper Row, behind a shop barricade, above the head of the Salt Trace." Which house (the Row\'s west end, nearest the Trace) and the hour are new.' },
+        { who: 'Hanna Teague', where: 'the top of her ladder', when: 'day', perch: 'hanna', from: 'lore/people/the-fen.md: "Hanna Teague lives in Brackenreach\'s Upper Row"; "the key to her ladder". Which house and the hour are new.' } ],
+      why_s130: 'Sitting 130 (shortfall 1): the upper floors jettied out over the street, the black frame standing proud of the brick, the barricades standing out from the wall, washing at upper windows, a bucket on a rope, lamps on the first floor at night (the sheet\'s light) and the ladders drawn up at night (the sheet\'s use). Every number here is new.',
       why: 'The fabric: "Timber frame filled with brick, three storeys high"; "The ground floors are barricade"; "entered by ladders to its first-floor doors"; "Black timber, brown brick".' } },
     { room: 3, sheet: sheet(3), draw: { pens: 11, market_cross: 'a squat stone shaft on three worn steps, its head a plain block cut with the town\'s old measures, swept clean', well: 'a round stone well-head under a hinged board lid, chained and locked',
       why: '"the market cross"; "the empty pens"; "the locked well: its key is somebody\'s"; "a swept square".' } },

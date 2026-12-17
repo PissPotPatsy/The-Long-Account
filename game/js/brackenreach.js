@@ -23,14 +23,18 @@ export function townFloor(L, T) { const g = T.ground.draw, A = (z) => L.areas.fi
     for (const w of water) { const kw = (1 - sst(0, g.bank_m, polyD(lx, lz, w.poly))) * fade; h += (g.river_bed_m - LL - h) * kw; }
     return h; }; }
 
+const _M = new THREE.Matrix4(), _R = new THREE.Matrix4(), _V = new THREE.Vector3(), _S = new THREE.Vector3(), _Q = new THREE.Quaternion(), _E = new THREE.Euler(), [UP, UN] = (() => { const g = new THREE.BoxGeometry(1, 1, 1).toNonIndexed(); return [g.attributes.position.array, g.attributes.normal.array]; })();
 // boxes and shapes gathered by material into one mesh each, with their texture laid by the world's metres
 class Batch {
   constructor(mat, tile = 2, tileV = tile) { this.mat = mat; this.tile = tile; this.tileV = tileV; this.P = []; this.N = []; this.U = []; this.C = []; }
   add(geo, x, y, z, rx = 0, ry = 0, rz = 0, k = 1) { let g = geo.index ? geo.toNonIndexed() : geo; const m = new THREE.Matrix4().compose(new THREE.Vector3(x, y, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(rx, ry, rz, 'YXZ')), new THREE.Vector3(1, 1, 1));
     g = g.clone(); g.applyMatrix4(m); if (!g.attributes.normal) g.computeVertexNormals(); const p = g.attributes.position, n = g.attributes.normal, t = this.tile, tv = this.tileV;
     for (let i = 0; i < p.count; i++) { const px = p.getX(i), py = p.getY(i), pz = p.getZ(i), ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
-      this.P.push(px, py, pz); this.N.push(n.getX(i), n.getY(i), n.getZ(i)); this.U.push(...(ay >= ax && ay >= az ? [px / t, pz / t] : ax >= az ? [pz / t, py / tv] : [px / t, py / tv])); this.C.push(k, k * 0.99, k * 0.97); } }
-  box(w, h, d, x, y, z, ry = 0, k = 1, rx = 0, rz = 0) { this.add(new THREE.BoxGeometry(w, h, d), x, y, z, rx, ry, rz, k); }
+      this.P.push(px, py, pz); this.N.push(n.getX(i), n.getY(i), n.getZ(i)); this.U.push(...(ay >= ax && ay >= az ? [px / t, pz / t] : ax >= az ? [pz / t, py / tv] : [px / t, py / tv])); if (Array.isArray(k)) this.C.push(k[0], k[1], k[2]); else this.C.push(k, k * 0.99, k * 0.97); } }
+  box(w, h, d, x, y, z, ry = 0, k = 1, rx = 0, rz = 0) { const e = _M.compose(_V.set(x, y, z), _Q.setFromEuler(_E.set(rx, ry, rz, 'YXZ')), _S.set(w, h, d)).elements, r = _R.makeRotationFromQuaternion(_Q).elements, t = this.tile, tv = this.tileV, c = Array.isArray(k) ? k : [k, k * 0.99, k * 0.97];      /* sitting 130: one unit cube, scaled, instead of a new geometry a box */
+    for (let i = 0; i < 36; i++) { const ux = UP[i * 3], uy = UP[i * 3 + 1], uz = UP[i * 3 + 2], nx = UN[i * 3], ny = UN[i * 3 + 1], nz = UN[i * 3 + 2];
+      const px = e[0] * ux + e[4] * uy + e[8] * uz + e[12], py = e[1] * ux + e[5] * uy + e[9] * uz + e[13], pz = e[2] * ux + e[6] * uy + e[10] * uz + e[14], mx = r[0] * nx + r[4] * ny + r[8] * nz, my = r[1] * nx + r[5] * ny + r[9] * nz, mz = r[2] * nx + r[6] * ny + r[10] * nz, ax = Math.abs(mx), ay = Math.abs(my), az = Math.abs(mz);
+      this.P.push(px, py, pz); this.N.push(mx, my, mz); if (ay >= ax && ay >= az) this.U.push(px / t, pz / t); else if (ax >= az) this.U.push(pz / t, py / tv); else this.U.push(px / t, py / tv); this.C.push(c[0], c[1], c[2]); } }
   mesh() { if (!this.P.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.N, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(this.U, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.C, 3)); const m = this.mat.clone(); m.vertexColors = true; const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; } }
 
@@ -70,24 +74,66 @@ export function buildBrackenreach(o) {
     blockAt(44, -5, 0.4); const b = L.marks.find((m) => m.t === 'board'); if (b) { const [bx, bz] = b.at, by = H(bx, bz); B.wood.box(0.16, 2.0, 0.16, bx - 0.8, by + 1, bz - 3.8); B.wood.box(0.16, 2.0, 0.16, bx + 0.8, by + 1, bz - 3.8); B.wood.box(2.0, 1.0, 0.08, bx, by + 1.6, bz - 3.8, 0, 0.75); } }
   function blockAt(x, z, r) { solid.push({ ax: ox + x, az: oz + z, bx: ox + x, bz: oz + z, r }); }
 
-  // 2. the Upper Row: three storeys of black timber and brown brick down the north side of the one street; the ground floors are
-  // barricade (doors, carts, bridge planking); ladders up to the first-floor doors; smoke from the roofs lived under
-  { const q = Q(2), [[x0], [x1]] = A(2).rect, front = A(2).rect[1][1], st = q.storey_m, hh = q.storeys * st; let x = x0 + 2;
-    while (x < x1 - 6) { const w = Math.min(x1 - x, q.front_m[0] + rnd() * (q.front_m[1] - q.front_m[0])), d = q.depth_m, cx = x + w / 2, cz = front - d / 2, y = H(cx, front - 0.5) - 0.1, gableFront = rnd() < 0.3, eave = y + hh + (rnd() - 0.5) * 0.6;
-      B.frame.box(w - 0.15, hh, d, cx, y + hh / 2, cz, 0, 0.82 + rnd() * 0.3);      /* the house's frame and brick */
-      if (gableFront) roof(x + 0.1, front - d, x + w - 0.1, front, eave, false, w * 0.55); else roof(x + 0.1, front - d, x + w - 0.1, front, eave, true, d * 0.32);
-      // the ground floor stopped up: planking laid across, a door or two stood on end, sometimes a cart's bed and a wheel
-      const fz = front + 0.12; for (let k = 0; k < 7; k++) B.wood.box(w - 0.5, 0.3 + rnd() * 0.08, 0.12, cx + (rnd() - 0.5) * 0.3, y + 0.25 + k * 0.36, fz + rnd() * 0.06, 0, 0.45 + rnd() * 0.3, 0, (rnd() - 0.5) * 0.06);
-      const nd = 1 + Math.floor(rnd() * 2); for (let k = 0; k < nd; k++) B.wood.box(0.95, 2.1, 0.08, x + 1.2 + rnd() * (w - 2.4), y + 1.05, fz + 0.12, 0, 0.75, 0, (rnd() - 0.5) * 0.2);
-      if (rnd() < 0.25) { const wx = x + 1.5 + rnd() * (w - 3); B.wood.add(new THREE.TorusGeometry(0.62, 0.07, 6, 14), wx, y + 0.75, fz + 0.3, 0, 0.1, 0, 0.7); for (let s = 0; s < 6; s++) B.wood.box(0.05, 1.2, 0.05, wx, y + 0.75, fz + 0.3, 0.1, 0.7, 0, s * Math.PI / 6); }
-      // the first-floor door, windows above, and the ladder
-      const dx = x + 1.2 + rnd() * Math.max(0.1, w - 2.4); B.dark.box(1.0, 1.95, 0.1, dx, y + st + 1.0, front + 0.06); B.wood.box(1.3, 0.12, 0.6, dx, y + st - 0.05, front + 0.3);
-      for (let f = 1; f < q.storeys; f++) for (let k = 0; k < Math.floor(w / 3.6); k++) { const wx = x + 1.6 + k * 3.6; if (f === 1 && Math.abs(wx - dx) < 1.3) continue; B.dark.box(0.75, 1.05, 0.08, wx, y + f * st + 1.35, front + 0.05); }
-      if (rnd() < q.ladders_share) { const lx = dx + 0.1, len = st + 0.3, lean = 0.32, foot = front + len * Math.sin(lean) + 0.1; for (const s of [-0.24, 0.24]) B.wood.box(0.07, len + 0.3, 0.07, lx + s, y + (len + 0.3) / 2 * Math.cos(lean), (front + foot) / 2 + 0.1, 0, 0.8, -lean);
-        for (let k = 1; k < 9; k++) { const t = k / 9; B.wood.box(0.5, 0.05, 0.05, lx, y + t * len * Math.cos(lean), foot - t * (foot - front - 0.1), 0, 0.8); } stats.ladders++; }
-      if (rnd() < q.chimneys_smoking_share) { const sx = x + w * (0.25 + rnd() * 0.5), sz = front - d * 0.5, top = eave + (gableFront ? w * 0.55 : d * 0.32) + 1.2; B.brick.box(0.9, top - eave + 0.4, 0.9, sx, eave + (top - eave) / 2, sz); smokeAt(sx, sz, top + 0.3); stats.smokes++; }
-      stats.houses++; x += w; }
-    seg(x0, front + 0.3, x1, front + 0.3, 0.5); seg(x0, front - q.depth_m, x0, front + 0.3); seg(x1, front - q.depth_m, x1, front + 0.3); }
+  // 2. the Upper Row: three storeys of black timber and brown brick down the north side of the one street, the upper floors jettied
+  // out over it, the frame standing proud of the brick; the ground floors are barricade (doors, cart beds and wheels, bridge
+  // planking) standing out from the wall; ladders up to the first-floor doors, drawn up at night (the sheet); lamps on the first
+  // floor at night (the sheet); washing at upper windows, a bucket on a rope; smoke from the roofs lived under. Sitting 130: every
+  // number and look here is new (data/towns/brackenreach.json, quarter 2).
+  const ROW = { perches: [], ladders: [[], [], [], []], up: [[], [], [], []], quarter: (x) => 0 };
+  { const q = Q(2), [[x0], [x1]] = A(2).rect, front = A(2).rect[1][1], st = q.storey_m, hh = q.storeys * st, J = q.jetty_m || [0.55, 0.4], rr = rngOf(13031), pick = (a) => a[Math.floor(rr() * a.length)];
+    const T = new Batch(lam(0x4a3e36, texOf(surfTile('wood'))), 2.2), Bw = new Batch(lam(0x8f897e, texOf(surfTile('wood'))), 2.2), cloth = new Batch(lam(0xffffff), 1), lad = [0, 1, 2, 3].map(() => new Batch(lam(0xb8a890, texOf(surfTile('wood'))), 2.2)), ladU = [0, 1, 2, 3].map(() => new Batch(lam(0xb8a890, texOf(surfTile('wood'))), 2.2));
+    const lit = [], lampTex = texOf(canvas(256, 64, (c) => { for (let v = 0; v < 4; v++) { const g = c.createRadialGradient(v * 64 + 32, 38, 4, v * 64 + 32, 34, 40); g.addColorStop(0, '#ffcf86'); g.addColorStop(1, '#b8692c'); c.fillStyle = g; c.fillRect(v * 64, 0, 64, 64);      /* four lit panes: the lamp's glow, the lead cross, and in two a head and shoulders against it */
+      c.fillStyle = '#2a1d14'; c.fillRect(v * 64 + 30, 0, 4, 64); c.fillRect(v * 64, 30, 64, 4); if (v >= 2) { c.beginPath(); c.ellipse(v * 64 + (v === 2 ? 20 : 44), 26, 8, 10, 0, 0, Math.PI * 2); c.fill(); c.fillRect(v * 64 + (v === 2 ? 6 : 30), 38, 28, 26); } } }));
+    const quarterOf = (x) => Math.min(3, Math.floor((x - x0) / ((x1 - x0) / 4))); ROW.quarter = quarterOf;
+    const wheel = (wx, wy, wz, ry, lean) => { T.add(new THREE.TorusGeometry(0.62, 0.07, 6, 14), wx, wy, wz, lean, ry, 0, 0.75); for (let s = 0; s < 6; s++) T.box(0.05, 1.2, 0.05, wx, wy, wz, ry, 0.75, lean, s * Math.PI / 6); T.box(0.22, 0.22, 0.3, wx, wy, wz, ry, 0.6, lean + Math.PI / 2); };
+    const ladder = (M, lx, y0, z0, y1, z1, k) => { const len = Math.hypot(y1 - y0, z1 - z0), a = Math.atan2(z0 - z1, y1 - y0); for (const sx of [-0.24, 0.24]) M.box(0.07, len + 0.3, 0.07, lx + sx, (y0 + y1) / 2 + 0.1, (z0 + z1) / 2, 0, k, -a); for (let r = 1; r < 9; r++) { const t = r / 9; M.box(0.5, 0.05, 0.05, lx, y0 + (y1 - y0) * t, z0 + (z1 - z0) * t, 0, k); } };
+    let x = x0 + 2, n = 0, west = [];
+    while (x < x1 - 6) { const w = Math.min(x1 - x, q.front_m[0] + rr() * (q.front_m[1] - q.front_m[0])), d = q.depth_m, cx = x + w / 2, y = H(cx, front - 0.5) - 0.1, gableFront = rr() < 0.3, kh = 0.78 + rr() * 0.34, kt = 0.75 + rr() * 0.35;
+      const fr = [front, front + J[0], front + J[0] + J[1]], eave = y + hh + (rr() - 0.5) * 0.6, top = fr[2] + 0.3;
+      // the ground floor in brick; above it each storey jettied out on its bressumer and joist ends, its frame proud of the brick
+      B.brick.box(w - 0.15, st, d, cx, y + st / 2, front - d / 2, 0, kh * 0.8);
+      const npan = Math.max(3, Math.round((w - 0.3) / q.post_m)), pw = (w - 0.3) / npan, doorPan = 1 + Math.floor(rr() * (npan - 2)), dx = x + 0.15 + (doorPan + 0.5) * pw;
+      for (let f = 1; f < q.storeys; f++) { const zf = fr[Math.min(f, 2)], y0 = y + f * st, dd = d + zf - front, tz = zf + 0.06;
+        B.brick.box(w - 0.15, st, dd, cx, y0 + st / 2, zf - dd / 2, 0, kh);
+        T.box(w - 0.05, 0.28, 0.32, cx, y0 + 0.14, zf - 0.1, 0, kt * 0.9); for (let jx = x + 0.4; jx < x + w - 0.3; jx += 0.85) T.box(0.15, 0.15, zf - fr[f - 1] + 0.08, jx, y0 - 0.08, (zf + fr[f - 1]) / 2 - 0.04, 0, kt);      /* the bressumer, and the joist ends under the overhang */
+        for (const ry of [0.82, 2.02, st - 0.08]) T.box(w - 0.1, 0.14, 0.12, cx, y0 + ry, tz, 0, kt);      /* the sill rail under the windows, the head rail over them, the plate */
+        for (let i = 0; i <= npan; i++) T.box(0.17, st - 0.3, 0.12, x + 0.15 + i * pw, y0 + st / 2 + 0.05, tz, 0, kt);      /* the studs, panel by panel */
+        for (let i = 0; i < npan; i++) { const px = x + 0.15 + (i + 0.5) * pw, door = f === 1 && i === doorPan, win = !door && (i % 2 === 1 || rr() < 0.35);
+          if (door) { B.dark.box(0.9, 1.9, 0.05, px, y0 + 1.0, zf + 0.03); T.box(1.5, 0.1, 0.95, px, y0 - 0.0, zf + 0.47, 0, kt * 1.1); for (const s of [-0.55, 0.55]) T.box(0.1, 0.5, 0.1, px + s, y0 - 0.32, zf + 0.5, 0, kt, -0.75);      /* the first-floor door, its landing on two brackets */
+            ROW.perches.push({ x: px, z: zf + 0.55, y: y0 + 0.05, ladder: false, q: quarterOf(px) }); continue; }
+          if (win) { const wy = y0 + 1.42; B.dark.box(0.78, 1.08, 0.04, px, wy, zf + 0.02); T.box(0.06, 1.08, 0.05, px, wy, zf + 0.07, 0, kt); T.box(0.9, 0.07, 0.16, px, wy - 0.58, zf + 0.1, 0, kt);      /* the casement, its mullion, its sill */
+            if (f === 1 && rr() < q.lamps_share) lit.push([px, wy, zf + 0.045, Math.floor(rr() * 4)]); }
+          else if (i === 0 || i === npan - 1) { const a = Math.atan2(st - 0.5, pw - 0.15), l = Math.hypot(st - 0.5, pw - 0.15); T.box(0.14, l, 0.1, px, y0 + st / 2 + 0.05, tz, 0, kt, 0, i === 0 ? -(Math.PI / 2 - a) : Math.PI / 2 - a); } } }      /* a brace in an end panel with no window */
+      if (gableFront) roof(x + 0.1, front - d, x + w - 0.1, top, eave, false, w * 0.55); else roof(x + 0.1, front - d, x + w - 0.1, top, eave, true, (top - front + d) * 0.32);
+      // the ground floor stopped up and standing out: bridge planking across, raking props, doors stood on end, a cart bed, wheels
+      const fz = front + 0.12; for (let k = 0; k < 7; k++) Bw.box(w - 0.4 - rr() * 0.6, 0.3 + rr() * 0.08, 0.14, cx + (rr() - 0.5) * 0.4, y + 0.25 + k * 0.34, fz + rr() * 0.06, 0, 0.55 + rr() * 0.35, 0, (rr() - 0.5) * 0.07);
+      for (let k = 0; k < 2; k++) { const px = x + 1 + rr() * (w - 2); Bw.box(0.18, 2.6, 0.12, px, y + 1.2, fz + 0.2, 0, 0.6 + rr() * 0.3, 0, (k ? 1 : -1) * (0.9 + rr() * 0.2)); }      /* two planks nailed across corner to corner */
+      if (rr() < q.props_share) for (const s of [0.22, 0.78]) { const px = x + w * s; Bw.box(0.2, 2.5, 0.2, px, y + 1.15, fz + 0.62, 0, 0.7, 0.42); }      /* raking props from the street */
+      const nd = 1 + Math.floor(rr() * 2); for (let k = 0; k < nd; k++) Bw.box(0.95, 2.1, 0.08, x + 1.2 + rr() * (w - 2.4), y + 1.05, fz + 0.32, 0, 0.85 + rr() * 0.25, -0.12, (rr() - 0.5) * 0.2);      /* doors stood on end, leaning out */
+      if (rr() < q.carts_share) { const bx = x + 1.6 + rr() * (w - 3.2); Bw.box(1.5, 2.4, 0.1, bx, y + 1.2, fz + 0.5, 0, 0.8, -0.18); for (const s of [-0.7, 0.7]) Bw.box(0.1, 2.4, 0.3, bx + s, y + 1.2, fz + 0.62, 0, 0.7, -0.18); T.box(1.9, 0.12, 0.12, bx, y + 0.5, fz + 0.85, 0, 0.6); }      /* a cart bed tipped on its tail */
+      if (rr() < q.wheels_share) { const nw = 1 + (rr() < 0.4 ? 1 : 0); for (let k = 0; k < nw; k++) wheel(x + 1.2 + rr() * (w - 2.4), y + 0.68, fz + 0.75 + k * 0.25, 0, -0.22); }
+      // the ladder: down by day, drawn up across the door at night (four lots, west to east, so they go up as he goes along)
+      const qn = quarterOf(dx), lx = dx + 0.05, yl = y + st, zt = fr[1] + 0.92, zb = zt + st * 0.32, gy = H(lx, zb) - 0.05;
+      if (rr() < q.ladders_share) { ladder(lad[qn], lx, gy, zb, yl, zt, 0.8); for (const s of [0.3, 0.78]) ladU[qn].box(3.1, 0.07, 0.07, dx, yl + 0.14, fr[1] + s, 0, 0.8); for (let r = 0; r < 9; r++) ladU[qn].box(0.05, 0.05, 0.5, dx - 1.4 + r * 0.35, yl + 0.14, fr[1] + 0.54, 0, 0.8);      /* drawn up: laid across the landing */ ROW.perches[ROW.perches.length - 1].ladder = true; stats.ladders++; }
+      // washing on a line under the upper windows; a bucket on a rope off a beam
+      if (rr() < q.washing_share) { const zl = fr[2] + 0.32, yw = y + 2 * st + 2.25; cloth.box(w - 0.8, 0.02, 0.02, cx, yw, zl, 0, [0.45, 0.4, 0.33]); for (let cxp = x + 0.6; cxp < x + w - 0.9;) { const cw = 0.45 + rr() * 0.5, ch = 0.5 + rr() * 0.5; if (rr() < 0.75) cloth.box(cw, ch, 0.02, cxp + cw / 2, yw - ch / 2, zl, 0, pick([[0.78, 0.75, 0.68], [0.6, 0.6, 0.58], [0.42, 0.48, 0.55], [0.66, 0.52, 0.3], [0.55, 0.32, 0.24], [0.48, 0.45, 0.36]]), 0, (rr() - 0.5) * 0.06); cxp += cw + 0.12; } stats.washing = (stats.washing || 0) + 1; }
+      if (rr() < q.bucket_share) { const bx = x + 0.7 + rr() * (w - 1.4), yb = y + hh - 0.45, ze = fr[2] + 1.25, drop = st * (0.8 + rr() * 0.9); T.box(0.16, 0.16, 1.4, bx, yb, fr[2] + 0.6, 0, kt); B.rope.box(0.03, drop, 0.03, bx, yb - drop / 2, ze); B.wood.add(new THREE.CylinderGeometry(0.19, 0.15, 0.34, 10), bx, yb - drop - 0.17, ze, 0, 0, 0, 0.55); for (const h of [0.08, 0.26]) B.iron.add(new THREE.CylinderGeometry(0.19 - h * 0.13, 0.19 - h * 0.13, 0.03, 10, 1, true), bx, yb - drop - h, ze); stats.buckets = (stats.buckets || 0) + 1; }
+      if (rr() < q.chimneys_smoking_share) { const sx = x + w * (0.25 + rr() * 0.5), sz = front - d * 0.5, ct = eave + (gableFront ? w * 0.55 : (top - front + d) * 0.32) + 1.2; B.brick.box(0.9, ct - eave + 0.4, 0.9, sx, eave + (ct - eave) / 2, sz); smokeAt(sx, sz, ct + 0.3); stats.smokes++; }
+      if (n < 3) west.push(ROW.perches.length - 1); stats.houses++; n++; x += w; }
+    seg(x0, front + 0.95, x1, front + 0.95, 0.5); seg(x0, front - q.depth_m, x0, front + 0.95); seg(x1, front - q.depth_m, x1, front + 0.95);
+    // who stands where: the Factor over the Trace's head (the west end), Piers at the first ladder he pulls up, Hanna at hers
+    const P = ROW.perches, lads = P.filter((p) => p.ladder); if (P.length) { P[0].tag = 'gant'; const pi = lads.find((p) => p !== P[0]); if (pi) pi.tag = 'piers'; const h = lads.filter((p) => !p.tag); if (h.length) h[Math.floor(h.length * 0.45)].tag = 'hanna'; }
+    for (const M of [T, Bw, cloth]) { const m = M.mesh(); if (m) G.add(m); }
+    ROW.lad = lad.map((M) => { const m = M.mesh(); if (m) G.add(m); return m; }); ROW.ladU = ladU.map((M) => { const m = M.mesh(); if (m) { m.visible = false; G.add(m); } return m; });
+    if (lit.length) { const pos = [], uv = [], idx = []; for (const [px, py, pz, v] of lit) { const b = pos.length / 3; pos.push(px - 0.39, py - 0.54, pz, px + 0.39, py - 0.54, pz, px + 0.39, py + 0.54, pz, px - 0.39, py + 0.54, pz); uv.push(v / 4, 0, (v + 1) / 4, 0, (v + 1) / 4, 1, v / 4, 1); idx.push(b, b + 1, b + 2, b, b + 2, b + 3); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeBoundingSphere();
+      ROW.lamps = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: lampTex, color: 0xffc48a, fog: false, toneMapped: false })); ROW.lamps.visible = false; G.add(ROW.lamps); stats.lamps = lit.length;
+      const hp = [], hu = [], hi = []; for (const [px, py, pz] of lit) { const b = hp.length / 3; hp.push(px - 1.1, py - 1.1, pz + 0.2, px + 1.1, py - 1.1, pz + 0.2, px + 1.1, py + 1.1, pz + 0.2, px - 1.1, py + 1.1, pz + 0.2); hu.push(0, 0, 1, 0, 1, 1, 0, 1); hi.push(b, b + 1, b + 2, b, b + 2, b + 3); }      /* a soft halo round each, for the smoke and the wet in the air */
+      const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(hp, 3)); hg.setAttribute('uv', new THREE.Float32BufferAttribute(hu, 2)); hg.setIndex(hi); hg.computeBoundingSphere();
+      const halo = texOf(canvas(64, 64, (c) => { const r = c.createRadialGradient(32, 32, 2, 32, 32, 32); r.addColorStop(0, 'rgba(255,170,90,0.55)'); r.addColorStop(1, 'rgba(255,140,60,0)'); c.fillStyle = r; c.fillRect(0, 0, 64, 64); }));
+      ROW.halo = new THREE.Mesh(hg, new THREE.MeshBasicMaterial({ map: halo, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false, toneMapped: false })); ROW.halo.renderOrder = 2; ROW.halo.visible = false; G.add(ROW.halo); }
+    stats.perches = P.length; }
+  L.spots = L.spots || {}; L.spots.perches = ROW.perches;
 
   // 3. the livestock square: the empty pens, the market cross swept clean, the locked well
   { const q = Q(3), [[sx0, sz0], [sx1, sz1]] = A(3).rect, rail = (ax, az, bx, bz) => { const l = Math.hypot(bx - ax, bz - az), ry = -Math.atan2(bz - az, bx - ax), n = Math.max(1, Math.round(l / 2.4));
@@ -97,7 +143,7 @@ export function buildBrackenreach(o) {
     for (const [px, pz, w, d] of pens.slice(0, q.pens)) { rail(px, pz, px + w, pz); rail(px + w, pz, px + w, pz + d * 0.55); rail(px + w, pz + d, px, pz + d); rail(px, pz + d, px, pz); stats.pens++; }      /* each pen's gate left open on its square side */
     const cx = sx1 - 20, cz = (sz0 + sz1) / 2 - 8, cy = H(cx, cz); for (let k = 0; k < 3; k++) B.stone.box(3.6 - k * 0.9, 0.32, 3.6 - k * 0.9, cx, cy + 0.16 + k * 0.32, cz, 0, 1.15 - k * 0.05);
     B.stone.box(0.62, 3.1, 0.62, cx, cy + 0.96 + 1.55, cz, 0, 1.1); B.stone.box(1.0, 0.7, 1.0, cx, cy + 0.96 + 3.45, cz, Math.PI / 4, 1.05); for (let k = 0; k < 4; k++) B.dark.box(0.5, 0.04, 0.02, cx + 0.36 * Math.cos(k * 1.57 + 0.785), cy + 4.2 + k * 0.1, cz + 0.36 * Math.sin(k * 1.57 + 0.785), -(k * 1.57 + 0.785) - Math.PI / 2);      /* the old measures, cut */
-    blockAt(cx, cz, 1.9); L.spots = L.spots || {}; L.spots.cross = [cx + 3, cz + 2.4];
+    blockAt(cx, cz, 1.9); L.spots = L.spots || {}; L.spots.cross = L.spots.square = [cx + 3, cz + 2.4];      /* sitting 130: who stands in 'the square' stands by the cross (new) */
     const w = L.marks.find((m) => m.t === 'well'); if (w) { const [wx, wz] = w.at, wy = H(wx, wz); B.stone.add(new THREE.CylinderGeometry(1.2, 1.25, 0.9, 14, 1, true), wx, wy + 0.45, wz); B.stone.add(new THREE.TorusGeometry(1.2, 0.16, 5, 14), wx, wy + 0.9, wz, Math.PI / 2);
       B.wood.box(2.5, 0.1, 1.3, wx, wy + 1.02, wz - 0.6); B.wood.box(2.5, 0.1, 1.3, wx, wy + 1.02, wz + 0.62, 0, 0.8); for (let i = 0; i < 9; i++) B.iron.box(0.05, 0.05, 0.16, wx + 0.9, wy + 1.0 - i * 0.07, wz + 0.02 + (i % 2) * 0.04);
       B.iron.box(0.18, 0.22, 0.1, wx + 0.9, wy + 0.4, wz + 0.05); blockAt(wx, wz, 1.4); L.spots.well = [wx + 1.9, wz + 0.6]; } }      /* the lid in two leaves, chained and padlocked: its key is somebody's */
@@ -178,5 +224,12 @@ export function buildBrackenreach(o) {
       const m = new THREE.Mesh(g, wm); m.renderOrder = 1; G.add(m); out.push(m); } stats.waters = out.length; }
 
   let meshes = 0; for (const k in B) { const m = B[k].mesh(); if (m) { G.add(m); meshes++; } }
-  return Object.assign(stats, { meshes });
+  // the hour: the ladders drawn up through dusk (a quarter of the Row at a time, west to east) and let down at dawn (east to west);
+  // the first floor's lamps lit from late dusk to dawn. Region calls this every frame; it changes the scene only when the hour does.
+  let was = '';
+  const time = (hour) => { const h = ((hour % 24) + 24) % 24, up = h >= 16.5 && h < 19 ? (h - 16.5) / 2.5 : h >= 19 || h < 5 ? 1 : h < 7.5 ? 1 - (h - 5) / 2.5 : 0, lamps = h >= 17.75 || h < 6.5;
+    const key = Math.floor(up * 4 + 1e-6) + (lamps ? 'L' : ''); if (key === was) return; was = key; const nUp = Math.floor(up * 4 + 1e-6);
+    for (let i = 0; i < 4; i++) { const u = i < nUp;      /* up west of the line he has reached at dusk; at dawn the east comes down first, so the west stays up longest */ if (ROW.lad[i]) ROW.lad[i].visible = !u; if (ROW.ladU[i]) ROW.ladU[i].visible = u; }
+    if (ROW.lamps) ROW.lamps.visible = ROW.halo.visible = lamps; stats.up = nUp; stats.lit = lamps; };
+  return Object.assign(stats, { meshes, time });
 }

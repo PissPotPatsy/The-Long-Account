@@ -85,6 +85,37 @@
      "cart beds and wheels",
      "bridge planking"
     ],
+    "jetty_m": [
+     0.55,
+     0.4
+    ],
+    "post_m": 1.25,
+    "carts_share": 0.35,
+    "wheels_share": 0.5,
+    "props_share": 0.6,
+    "washing_share": 0.3,
+    "bucket_share": 0.2,
+    "lamps_share": 0.55,
+    "ladders_up": "drawn up at dusk, west to east, as Piers Ferrant goes along the Row; all up by night; let down again at dawn, east to west",
+    "door_folk": 10,
+    "door_folk_why": "About ninety live on the first floors; one in nine is shown, at a first-floor door by day and by night",
+    "people": [
+     {
+      "who": "Factor Lisle Gant",
+      "where": "the first floor above the head of the Salt Trace",
+      "when": "day",
+      "perch": "gant",
+      "from": "lore/people/the-fen.md: \"In the Upper Row, behind a shop barricade, above the head of the Salt Trace.\" Which house (the Row's west end, nearest the Trace) and the hour are new."
+     },
+     {
+      "who": "Hanna Teague",
+      "where": "the top of her ladder",
+      "when": "day",
+      "perch": "hanna",
+      "from": "lore/people/the-fen.md: \"Hanna Teague lives in Brackenreach's Upper Row\"; \"the key to her ladder\". Which house and the hour are new."
+     }
+    ],
+    "why_s130": "Sitting 130 (shortfall 1): the upper floors jettied out over the street, the black frame standing proud of the brick, the barricades standing out from the wall, washing at upper windows, a bucket on a rope, lamps on the first floor at night (the sheet's light) and the ladders drawn up at night (the sheet's use). Every number here is new.",
     "why": "The fabric: \"Timber frame filled with brick, three storeys high\"; \"The ground floors are barricade\"; \"entered by ladders to its first-floor doors\"; \"Black timber, brown brick\"."
    }
   },
