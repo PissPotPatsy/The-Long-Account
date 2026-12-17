@@ -14,7 +14,7 @@
   },
   {
    "file": "lore/CANON.md",
-   "line": 185,
+   "line": 189,
    "text": "Darnel Cross, the Split Kiln, the Bell-Tender's House, Saint Vey's Fold, the Bent Span,"
   },
   {
@@ -69,6 +69,11 @@
    "text": "| O17 | One map's size and how a region is built (\"I approve\"; then \"everything that was done and proposed last night in all 5 chats I approve of\"), 2026-11-24, approving E1 and E2 of `docs/engine-limits.md` (pull reques"
   },
   {
+   "file": "lore/CANON.md",
+   "line": 82,
+   "text": "| O58 | All approved; story and lore are law; the great moments as rendered cutscenes (the owner, 2026-12-17, 04:17 Detroit time: \"I approve of all and use your best judgement as far as the story and lore goes, story and"
+  },
+  {
    "file": "lore/acts-two-and-three.md",
    "line": 104,
    "text": "- Where: Halwen House, the Watchhouse, the Old Causeway's broken crossing, and Brackenreach: the broad bridge, the Upper Row behind its shopfront barricades, and the head of the Salt Trace."
@@ -87,11 +92,6 @@
    "file": "lore/atlas/10-zones.md",
    "line": 31,
    "text": "is put on a threshold the land already has: a bend through a cut, a bridge, a gate, a wall gap, a stand of reed."
-  },
-  {
-   "file": "lore/atlas/10-zones.md",
-   "line": 1122,
-   "text": "| 32 | The Wendle's seven-arch bridge seen behind | 1518, 900 | way |"
   }
  ]
 }

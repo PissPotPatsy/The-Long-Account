@@ -210,7 +210,8 @@
       "Greymaw in the dry spillway"
      ],
      "draws": "nothing new",
-     "why": "20 m from Greymaw in the dry spillway (Hunting ground), whose ground is kept as it stands"
+     "why": "20 m from Greymaw in the dry spillway (Hunting ground), whose ground is kept as it stands",
+     "ruled": "sitting 142: kept dry; the spillway is \"a dry stone channel\" on its sheet (z2-29), so the water sinks before it and the track crosses dry stone"
     },
     {
      "zone": "z2",
@@ -225,7 +226,8 @@
       "The Last Coach"
      ],
      "draws": "nothing new",
-     "why": "21 m from The Last Coach (Place), whose ground is kept as it stands"
+     "why": "21 m from The Last Coach (Place), whose ground is kept as it stands",
+     "ruled": "sitting 142: kept as it stands; the road runs in the Last Coach's rock cutting here (z2-31, \"a coach on its side in a cutting\"), so the water goes under it unseen; a bridge was tried and read as two walls along the road with the water cut off by the cutting's rock"
     }
    ]
   },
@@ -337,8 +339,12 @@
      "near": [
       "Quarry-troll ground"
      ],
-     "draws": "nothing new",
-     "why": "34 m from Quarry-troll ground (Hunting ground), whose ground is kept as it stands"
+     "draws": "ford",
+     "ruled": "sitting 142: the track goes through the beck as the other tracks do, 34 m from the troll's ground; the ground is opened only 10 m round the crossing",
+     "clear": 10,
+     "name": "the fold beck ford on the track",
+     "look": "the track goes through the water over flat stones, five stepping stones beside it, four leaning stakes marking it",
+     "status": "new"
     }
    ]
   }
