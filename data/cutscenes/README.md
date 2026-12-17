@@ -27,3 +27,4 @@ Played once and saved (`long-account-seen-1` in the browser); Escape, Space or E
 | `the-boy.json`, `the-boy-wait.json` | W11 | A child nobody will name (sitting 140; plays when the stroke has been made, the first after Thrust, the second after Wait for the light; the card follows it) |
 | `jude.json` | W13 | Jude Marle (sitting 141; plays when the terms have been read back twice, in place of his run at the trench; the beat goes on from where he lies) |
 | `sere.json` | W14 | Find him, Watch (sitting 142; plays where Sere steps off the frame, seven tenths of the way down the lower track, through the whistle to Hesh's words; the beat goes on to the lodge with her gone) |
+| `third-arch.json` | W15 | The thing in the roof (sitting 143; plays when the fight under the third arch is won, in place of the game's own climb into the roof; the card follows it; it is never seen whole) |

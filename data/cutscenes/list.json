@@ -3,8 +3,8 @@
  "status": "C0 (sitting 137), O58. Which moments count, and every \"must\", are Claude's judgement under the story and the lore (O58); the book lines are the story data's.",
  "counts": {
   "moments": 26,
-  "rendered": 8,
-  "to_render": 4,
+  "rendered": 9,
+  "to_render": 3,
   "waits": 14,
   "book_scenes": 12
  },
@@ -149,8 +149,8 @@
    "title": "The thing in the roof",
    "book": "The thing in the roof of the Roofed Mile. It is driven off, not killed, and never named.",
    "must": "Never seen whole and never named; the lamp lost; Merrick's back.",
-   "now": "the beat is staged (stageW15): its moment is a line, a card or the play itself",
-   "status": "to render"
+   "now": "a rendered cutscene",
+   "status": "rendered"
   },
   {
    "id": "harne",
