@@ -1,8 +1,8 @@
 # name | tier | open-rules footing | size | how it differs (new) | counter (the lore's)
 Goblin|I alone, II in a group|Goblin|Small|It has no weapon of its own: it bites and jabs with stolen scrap for 1d4+2. It throws stones from 15 to 35 feet when it is retreating. It never speaks.|Light, and anything that fights back.
 Hold-goblin|I alone, II in a group|Goblin|Small|As the goblin, paler. It swarms on oil, tallow and food.|Light the drain mouth. Starve the nest of oil.
-Ork|III|Orc|Medium|Its cleaver and shield are stolen human gear. It holds walls and choke points in silence, and it craves salt.|Salt can lure a pack off a road for a while, never pay it.
-Blackfen Ogre|IV|Ogre|Large|Sight poor, smell acute: advantage on tests to find by smell, disadvantage by sight beyond 30 feet.|Do not be big meat near its feeding ground.
+Ork|III|Orc|Medium|Its cleaver and shield are stolen human gear. It holds walls and choke points in silence, and it craves salt. It throws no javelins (the footing's ranged attack is left out).|Salt can lure a pack off a road for a while, never pay it.
+Blackfen Ogre|IV|Ogre|Large|Sight poor, smell acute: advantage on tests to find by smell, disadvantage by sight beyond 30 feet. It throws no javelins (the footing's ranged attack is left out).|Do not be big meat near its feeding ground.
 Blind Quarry-Troll|IV|Troll|Large|Blind. It finds by sound within 60 feet and cannot find what has neither moved nor made a noise. It does not knit its wounds: the open rules' regeneration is taken out. Its crust gives resistance to slashing.|Keep still.
 The Roofed Mile animal|III|Brown bear|Large|It climbs at its walking speed. Thrown lime blinds it for a minute.|Lime.
 Greymaw|II, III as a pack|Wolf|Medium|A wild dog. Smell acute.|A fire, a wall at your back, and no running.

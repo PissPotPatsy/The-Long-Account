@@ -81,7 +81,7 @@
     "attacks": "Greataxe +5, 1d12+3 slashing",
     "traits": "Aggressive: as a bonus action it moves up to its speed toward a foe it can see"
    },
-   "differs": "Its cleaver and shield are stolen human gear. It holds walls and choke points in silence, and it craves salt.",
+   "differs": "Its cleaver and shield are stolen human gear. It holds walls and choke points in silence, and it craves salt. It throws no javelins (the footing's ranged attack is left out).",
    "counter": "Salt can lure a pack off a road for a while, never pay it.",
    "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
   },
@@ -108,7 +108,7 @@
     "attacks": "Greatclub +6, 2d8+4 bludgeoning",
     "traits": "none"
    },
-   "differs": "Sight poor, smell acute: advantage on tests to find by smell, disadvantage by sight beyond 30 feet.",
+   "differs": "Sight poor, smell acute: advantage on tests to find by smell, disadvantage by sight beyond 30 feet. It throws no javelins (the footing's ranged attack is left out).",
    "counter": "Do not be big meat near its feeding ground.",
    "source": "The kind, its tier and its counter are the lore's. The footing and what differs are new."
   },
