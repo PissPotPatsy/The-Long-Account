@@ -3,8 +3,8 @@
  "status": "C0 (sitting 137), O58. Which moments count, and every \"must\", are Claude's judgement under the story and the lore (O58); the book lines are the story data's.",
  "counts": {
   "moments": 26,
-  "rendered": 3,
-  "to_render": 9,
+  "rendered": 5,
+  "to_render": 7,
   "waits": 14,
   "book_scenes": 12
  },
@@ -58,8 +58,8 @@
    "title": "The ward",
    "book": "A goblin swarm comes up the hearth drain and out of the yard ditch at once. Margery speaks the ward: the first working. It costs her the chill.",
    "must": "Margery speaking the ward aloud over the salt line; nothing more seen of it than the lore allows; the chill taking her after.",
-   "now": "the beat is staged (stageW3): its moment is a line, a card or the play itself",
-   "status": "to render"
+   "now": "a rendered cutscene",
+   "status": "rendered"
   },
   {
    "id": "lew-falls",
@@ -71,8 +71,8 @@
    "title": "Then not the axe",
    "book": "Lew Ashby goes down at the ditch mouth (chapter 3). Sixty pinches of salt and a cord of wood for his pyre.",
    "must": "Lew at the ditch mouth with the axe; the swarm out of the ditch; his fall heard or seen; the pyre after.",
-   "now": "the beat is staged (stageW3): its moment is a line, a card or the play itself",
-   "status": "to render"
+   "now": "a rendered cutscene",
+   "status": "rendered"
   },
   {
    "id": "three-names",
