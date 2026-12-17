@@ -45,7 +45,7 @@ sitting named.
 13. **Loading is slow and growing** (Z2 about 31 s, Z1 about 21 s, Z3 about 15 s on this software GPU). Every look pass added a
     second or more. To do: the heights cached once a country, the rivers' and plants' lookups on grids, building lazily what is far.
 14. **W1's and W14's packs and Lew's last stand still play on the old fight** (sitting 94). To do: move them to the open rules' turns.
-15. **Road travel that keeps walking** (R, O41) is not built. To do: on a way, set the company walking to a known place at a steady
+15. ~~**Road travel that keeps walking** (R, O41) is not built.~~ **Done in sitting 132** (`game/js/travel.js`, J). Still short: no faster passing of time on a long walk; only known places of the country you are in; the map does not show the way chosen. Was: To do: on a way, set the company walking to a known place at a steady
     pace, the clock running; any hunter, beat or person can stop it.
 16. **Gear rows and creature numbers are from memory and unchecked against the SRD 5.1** (status note). To do: each row read
     against the open text.
@@ -67,5 +67,5 @@ sitting named.
 
 ## Order of work
 
-Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Sitting 131: 4 (Low Harrow's dry ways). Then 15 (road travel), 5, 13, 14, 3, 10, 7, 8, 6, 16,
+Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Sitting 131: 4 (Low Harrow's dry ways). Sitting 132: 15 (road travel). Then 5, 13, 14, 3, 10, 7, 8, 6, 16,
 12 alongside every sitting, then the road map (19) in its order.

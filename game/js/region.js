@@ -27,6 +27,7 @@ import { buildProps, loadProps, OLDPROPS } from './props.js';
 import { prepRivers, drawRivers, loadRivers, OLDRIVERS } from './rivers.js';
 import { buildBrackenreach, townFloor, loadTown, OLDTOWN } from './brackenreach.js';
 import { loadDryWays, prepDryWays, buildDryWays, OLDDRY } from './dryways.js';
+import { TravelNet } from './travel.js';
 import { Score, NOMUSIC, BEATS as SCORE_BEATS } from './score.js';
 import { Sound, NOSOUND, step as sStep, swing as sSwing, impact as sImpact, body as sBody, bow as sBow, sling as sSling, beast as sBeast, working as sWorking, levelUp as sLevel, page as sPage, door as sDoor, stair as sStair, drownedBell } from './sound.js';
 import { stoneTile, stoneLike, weatherScene, markInside, sootFilm as sootFilm0, sootCrown as sootCrown0, WEATHER, WEATHER_BY_ZONE } from './stone.js';
@@ -1119,7 +1120,40 @@ function build(zoneData) {
   party.push(new Fig('rafe', sx, sz), new Fig('merrick', sx - 1.3, sz + 0.2), new Fig('edda', sx - 2.6, sz));
   for (const f of party) f.solid = true;
   camAt.set(sx, 0, sz); $('title').textContent = R.name.replace(/^Z\w+ · /, ''); state.ready = true;
+  net = new TravelNet(R.routes.filter((r) => r.kind !== 'listen')); knownLoad(); know(start.id);      // sitting 132: the ways as a net to walk on (travel.js)
 }
+// ---- road travel that keeps walking (sitting 132; R, O41). J lists the known places (every place whose name has come up as the
+// company passed, kept in this browser); one chosen, the company walks the ways to it at a walk, the clock and the weather running as
+// they do. It stops for a hunter coming on, a beat, a person by the way, the weather turning, or any key, and says why. The dry ways
+// are walked only with Edda in the company (the atlas: "only with a stake-hand on the roster"). What stops it, and how near, is new.
+const KNOWN_KEY = () => 'long-account-known-' + (R ? R.zone : '');
+function knownLoad() { state.known = new Set(); try { for (const id of JSON.parse(localStorage.getItem(KNOWN_KEY()) || '[]')) state.known.add(id); } catch (e) { /* none kept */ } }
+function know(id) { if (!state.known || state.known.has(id)) return; state.known.add(id); try { localStorage.setItem(KNOWN_KEY(), JSON.stringify([...state.known])); } catch (e) { /* not kept */ } }
+const stakeHand = () => present('edda') && party[2] && !party[2].away;
+const mayWalk = (id) => !(DW && DW.ids.has(id)) || stakeHand();
+function travelTo(id) { const p = R.places.find((q) => q.id === id), lead = party[0]; if (!p || !net || mode !== 'walk') return null;
+  const g0 = net.near(p.at[0], p.at[1]); if (DW && g0 && DW.ids.has(g0.e.route) && !stakeHand()) { say('Only a stake-hand can lead you on the dry ways.'); state.travelStop = 'stake-hand'; return null; }
+  const w = net.path(lead.pos.x, lead.pos.z, p.at[0], p.at[1], mayWalk); if (!w) { say(`No way you know goes to ${p.name}.`); return null; }
+  const pts = w.pts.slice(1); if (!pts.length) { say(`${p.name}: you are there.`); return null; }
+  route = { id: 'travel', pts, i: 0 }; state.routeDone = null; state.run = false; for (const f of party) f.to = null;
+  journey = { to: p, m: w.m, off: w.off, wx: wx ? wx.id : null, met: new Set(allPeople().filter((q) => q.fig.pos.distanceTo(party[0].pos) < 16)), packs: new Set(packs.filter((pk) => pk.state !== 'rest')), beat: story.run ? story.run.id : null, last: [lead.pos.x, lead.pos.z, tNow] };
+  state.travel = { to: p.id, m: Math.round(w.m) }; state.travelStop = null; $('orders').replaceChildren();
+  say(`On to ${p.name}: about ${Math.round(w.m / 10) * 10} m by the ways, ${Math.max(1, Math.round(w.m / 2.3 / 60))} minutes at a walk. Any key stops.`); return state.travel; }
+function travelStop(why) { if (!journey) return; journey = null; if (route && route.id === 'travel') route = null; party[0].to = null; state.travel = null; state.travelStop = why; if (why) say(why); }
+function travelStep() { if (!journey) return; const lead = party[0], j = journey;
+  if (state.routeDone === 'travel') { journey = null; state.travel = null; state.travelStop = 'arrived'; say(`${j.to.name}.${j.off > 12 ? ` It lies ${Math.round(j.off)} m off the way.` : ''}`); return; }
+  if (!route || route.id !== 'travel') return travelStop('You stop.');
+  if (mode !== 'walk') return travelStop('');
+  if (story.run && story.run.id !== j.beat) return travelStop('You stop: something is happening here.');
+  const pk = packs.find((q) => !q.spent && q.state !== 'rest' && !j.packs.has(q) && q.dogs.some((d) => d.fig.mesh.visible && !d.gone)); if (pk) return travelStop(`${pk.kindName || 'Something'}: you stop walking.`);
+  const who = allPeople().find((q) => q.fig.mesh.visible && !j.met.has(q) && q.fig.pos.distanceTo(lead.pos) < 9); if (who) { j.met.add(who); return travelStop(`${who.name.replace(/^the /, 'The ')}, by the way. You stop.`); }
+  if (wx && wx.id !== j.wx) return travelStop('The weather turns. You stop to look at it.');
+  if (tNow - j.last[2] > 6) { if (Math.hypot(lead.pos.x - j.last[0], lead.pos.z - j.last[1]) < 0.6) return travelStop('The way is blocked here.'); j.last = [lead.pos.x, lead.pos.z, tNow]; } }
+function travelMenu() { if (journey) { travelStop('You stop.'); return; } if (mode !== 'walk' || !net) return; const lead = party[0];
+  const list = [...(state.known || [])].map((id) => R.places.find((q) => q.id === id)).filter((p) => p && Math.hypot(p.at[0] - lead.pos.x, p.at[1] - lead.pos.z) > 30)
+    .map((p) => ({ p, w: net.path(lead.pos.x, lead.pos.z, p.at[0], p.at[1], mayWalk) })).filter((q) => q.w).sort((a, b) => a.w.m - b.w.m).slice(0, 10);
+  if (!list.length) { say('No place you know lies along the ways from here. Walk, and the places you pass are remembered.'); return; }
+  restButtons([...list.map(({ p, w }) => [`${p.name} (${w.m >= 1000 ? (w.m / 1000).toFixed(1) + ' km' : Math.round(w.m / 10) * 10 + ' m'})`, () => travelTo(p.id)]), ['Not now', () => {}]]); state.travelOffered = list.map((q) => q.p.id); }
 
 
 // ---- a building from its floor plan (data/regions/<zone>.json buildings, written by tools/gen_region.js from the
@@ -2208,7 +2242,7 @@ function standPeople() {
 // under the black water and nobody has followed them. Nothing is drawn past what the plan draws, and the Trackway is
 // given no end. New and by rule: every height (the floor falls 4.5 m from the halls to the pool), the walls' heights,
 // where the pools in the Hollows lie, which Sleeper holds the bell, the fires lit, where the Bank folk sit.
-let bank = null, townTime = null, DRY = null, DW = null;      // sitting 131: Low Harrow's dry ways (dryways.js)
+let bank = null, townTime = null, DRY = null, DW = null, net = null, journey = null;      // sitting 131: Low Harrow's dry ways (dryways.js)
 const BANK_KEEP = new Set();
 function bankFloor(x, z) {
   const b = bank; if (!b || !b.built || b.cur !== 1) return null; const lx = x - b.at[0], lz = z - b.at[1];
@@ -4705,7 +4739,7 @@ function step(dt) {
     const p = route.pts[route.i++]; if (p) lead.to = new THREE.Vector3(p[0], 0, p[1]); else { state.routeDone = route.id; route = null; } }
   const w = nearWay(lead.pos.x, lead.pos.z), on = w.d <= (w.kind === 'road' ? ROAD_W / 2 : TRACK_W / 2) + 0.4;
   const foot = weatherLook(dt); soundStep(dt); const deep = siteFloor(lead.pos.x, lead.pos.z) === null && !(bank && bank.cur === 1) && !(under && under.cur === 1) && height(lead.pos.x, lead.pos.z) < waterY0(lead.pos.x, lead.pos.z) - 0.05; state.wading = deep;
-  const sp = 2.3 * (deep ? WADE_PACE : on ? 1 : OFF_ROAD) * (keys.shift || state.run ? (deep ? 1 : RUN) : 1) * foot; state.onWay = on ? w.kind : null;
+  const sp = 2.3 * (deep ? WADE_PACE : on ? 1 : OFF_ROAD) * ((keys.shift || state.run) && !journey ? (deep ? 1 : RUN) : 1) * foot;      /* a journey goes at a walk (sitting 132) */ state.onWay = on ? w.kind : null;
   const before = lead.dist; lead.update(dt, sp); state.walked += lead.dist - before;
   if (lead.to && !(site && site.cur > 0) && !(bank && bank.cur === 1) && !(under && under.cur === 1) && height(lead.pos.x + Math.sign(lead.to.x - lead.pos.x) * 0.4, lead.pos.z + Math.sign(lead.to.z - lead.pos.z) * 0.4) <= waterY(lead.pos.x, lead.pos.z) - WADE && !route) { lead.to = null; if (tNow - (state.deepSaid || -99) > 12) { state.deepSaid = tNow; say('Too deep. The mere takes a walker here: go round, or find where it shallows.'); } }
   // the others walk where the lead walked, so they come through a door the way the lead did
@@ -4726,11 +4760,11 @@ function step(dt) {
   if (!(bank && bank.cur === 1)) siteView(dt); landView(); galView(); underView(); bankView(dt);
   // the nearest place: its name comes up on approach, and the book follows it
   let best = null, bd = 1e9; for (const p of state.places) { const d = Math.hypot(p.x - lead.pos.x, p.z - lead.pos.z); p.d = d; if (d < bd) { bd = d; best = p; } }
-  if (best && bd < 45 && state.near !== best) { state.near = best; say(best.name); }
+  if (best && bd < 45 && state.near !== best) { state.near = best; if (!journey) say(best.name); know(best.id); }      // sitting 132: a place whose name has come up is known
   for (const p of state.places) if (p.d < 70) for (const q of p.people) q.fig.update(dt);
   if (lew && !(story.run && story.run.id === 'W3') && lew.pos.distanceTo(lead.pos) < 70) lew.update(dt);
   for (const m of smoke) { const u = m.userData, t = (tNow * 0.25 + u.k * 0.25) % 1; m.position.y = u.y0 - u.k * 0.9 + t * 3.6; m.material.rotation += dt * 0.1; }
-  hunt(dt); restStep(dt); fightStep(dt); tacStep(dt); storyStep(dt); sceneStep(dt);
+  hunt(dt); restStep(dt); fightStep(dt); tacStep(dt); storyStep(dt); sceneStep(dt); travelStep();
   if (den.at) { if (mode === 'walk') for (const f of Object.values(den.orks)) f.update(dt);
     if (mode === 'walk' && !den.spent && slice && Math.abs(lead.pos.z - den.at[1]) < 9 && lead.pos.x > den.at[0] - 13.5 && lead.pos.x < den.at[0] + 8) startDen(); }
   coverStep();
@@ -4752,12 +4786,12 @@ function step(dt) {
 }
 function resize() { const w = canvas.clientWidth, h = canvas.clientHeight, k = Math.min(1, 1280 / w); const W = Math.max(2, Math.round(w * k)), H = Math.max(2, Math.round(h * k)); renderer.setSize(W, H, false); camera.aspect = W / H; camera.updateProjectionMatrix(); frame.size(W, H); }
 addEventListener('resize', resize);
-addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (k === 'p' && state.ready && !e.repeat) sheetsPanel(); if (k === 'i' && state.ready && !e.repeat) gearPanel(); if (k === 'k' && state.ready && !e.repeat) { const el = $('tree'); if (el) el.remove(); else treePanel(); } if (FKEYS[k] && mode === 'walk' && state.ready) { form = FKEYS[k]; say(`${FORMS[form].name}. ${FORMS[form].says}`); } if (!keys[k] && (k === 'e' || k === 'q') && state.ready && mode === 'walk') climb(k === 'e' ? 1 : -1); if (!keys[k] && k === 'r' && state.ready && mode === 'walk') restMenu(); if (!keys[k] && k === 'g' && state.ready && mode === 'walk') w10Boots(); if (!keys[k] && k === 't' && state.ready && mode === 'walk') w10Stone(); if (!keys[k] && k === 'f' && state.ready && mode === 'walk') { if (!w13Read() && !w14Set() && !takeLime() && !cowlAct() && !taper() && !clapRing()) lightFire(); } keys[k] = true; });
+addEventListener('keydown', (e) => { const k = e.key.toLowerCase(); if (journey && k !== 'j' && !/^(shift|control|alt|meta)$/.test(k)) travelStop('You stop.'); if (k === 'j' && state.ready && !e.repeat) travelMenu(); if (k === 'p' && state.ready && !e.repeat) sheetsPanel(); if (k === 'i' && state.ready && !e.repeat) gearPanel(); if (k === 'k' && state.ready && !e.repeat) { const el = $('tree'); if (el) el.remove(); else treePanel(); } if (FKEYS[k] && mode === 'walk' && state.ready) { form = FKEYS[k]; say(`${FORMS[form].name}. ${FORMS[form].says}`); } if (!keys[k] && (k === 'e' || k === 'q') && state.ready && mode === 'walk') climb(k === 'e' ? 1 : -1); if (!keys[k] && k === 'r' && state.ready && mode === 'walk') restMenu(); if (!keys[k] && k === 'g' && state.ready && mode === 'walk') w10Boots(); if (!keys[k] && k === 't' && state.ready && mode === 'walk') w10Stone(); if (!keys[k] && k === 'f' && state.ready && mode === 'walk') { if (!w13Read() && !w14Set() && !takeLime() && !cowlAct() && !taper() && !clapRing()) lightFire(); } keys[k] = true; });
 addEventListener('keyup', (e) => { keys[e.key.toLowerCase()] = false; });
 canvas.addEventListener('pointerdown', (e) => { if (!state.ready) return; const r = canvas.getBoundingClientRect(), ray = new THREE.Raycaster(); ray.setFromCamera(new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1), camera); const p = new THREE.Vector3(); if (mode === 'tactic') { const y0 = tac && tac.current() ? height(tac.current().x, tac.current().z) : 0; if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), -y0), p)) tacMoveTo(p.x, p.z); return; } if (ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), p) && dry(p.x, p.z)) { route = null; party[0].to = p; } });
 let lastT = 0; function loop(ms) { const dt = Math.min(0.05, (ms - lastT) / 1000 || 0.016); lastT = ms; step(dt); requestAnimationFrame(loop); }
 
-window.__region = { get props() { return props; }, get struct() { return struct; }, get life() { return life; }, get tac() { return tac; }, get renderer() { return renderer; }, get plants() { return plants; }, ground(x, z) { return height(x, z); }, get cover() { return cover; }, gearPanel, gearKit, gearGive, gearWear, gearTakeOff, gearHand, gearNow, get GEAR() { return GEAR; }, treePanel, treeChoose, treeOptions, treePending, treeChosen, partyUnit, get under() { return under; }, underFloor, startFight, tacMoveTo, tacTake, sheetsPanel, loadSheets, w10Stone, w10Boots, w11Choose, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
+window.__region = { get props() { return props; }, travelTo, travelMenu, travelStop, get journey() { return journey; }, get net() { return net; }, know, get struct() { return struct; }, get life() { return life; }, get tac() { return tac; }, get renderer() { return renderer; }, get plants() { return plants; }, ground(x, z) { return height(x, z); }, get cover() { return cover; }, gearPanel, gearKit, gearGive, gearWear, gearTakeOff, gearHand, gearNow, get GEAR() { return GEAR; }, treePanel, treeChoose, treeOptions, treePending, treeChosen, partyUnit, get under() { return under; }, underFloor, startFight, tacMoveTo, tacTake, sheetsPanel, loadSheets, w10Stone, w10Boots, w11Choose, w13Read, w14Set, w16Refuse, w16Raid, foldWall, clock, flocks, cowls, sinks, taper, claps, slabFlocks, shoals, clapRing, slabFight, wallOrDrop, get dam() { return dam; }, partyFires, rest, restMenu, sleep, hearthNear, get salt() { return state.salt || 0; }, set salt(v) { state.salt = v; }, get coldFires() { return coldFires; }, get gal() { return gal; }, get crawler() { return crawler; }, orkPacks, trolls, get site() { return site; }, siteClimb, step, party, state, get lew() { return lew; }, W3, get guests() { return guests; }, standSeed, lewUnit, height, dry, nearWay, houses: () => houses, roomAt, canGo, climb, den, story, startStory, nextBeat, get form() { return form; }, set form(v) { form = v; }, packs, order, get fight() { return fight; }, get mode() { return mode; },
   follow(id, back) { const r = R.routes.find((x) => x.id === id); if (!r) return false; const pts = back ? [...r.pts].reverse() : r.pts; party.forEach((f, i) => { f.pos.set(pts[0][0] - i * 1.2, 0, pts[0][1]); f.to = null; }); route = { id, pts, i: 1 }; state.routeDone = null; state.walked = 0; return r.length; },
   goto(id) { const p = state.places.find((x) => x.id === id); if (!p) return false; party.forEach((f, i) => { f.pos.set(p.x - i * 1.2, 0, p.z + 3); f.to = null; }); camAt.set(p.x, 0, p.z + 3); return true; },
   get book() { return book; }, get region() { return R; }, get root() { return root; }, get cam() { return [camera.position.x, camera.position.y, camera.position.z, camAt.x, camAt.z, camY]; }, get ogres() { return ogres; }, get graven() { return graven; }, get lands() { return lands; }, get rivers() { return riv ? Object.assign({ prep: riv }, rivers || {}) : null; }, get bank() { return bank; }, bankClimb, landRoomAt, get cutscene() { return cutscene; }, SCENES, get halwenStones() { return halwenStones; }, halwenMark, tp(x, z) { party.forEach((f, i) => { f.pos.set(x - i * 1.2, 0, z + (i % 2) * 0.6); f.to = null; f.update(0); }); trail.length = 0; route = null; camAt.set(x, 0, z); return height(x, z); } };

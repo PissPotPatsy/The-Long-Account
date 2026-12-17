@@ -20,7 +20,7 @@ highland edge) with the winter's first chapters staged in them. The world is pla
   Windows) and open http://localhost:8000/game/ in your browser.
 - **Saving:** the game saves in the browser at the end of every chapter (finished chapters, gear, skills, wounds, finds). Closing
   the window keeps it. A chapter left half-way starts again from its beginning. The save belongs to that browser on that computer.
-- **Keys:** arrow keys or W A S D to walk (Shift to run), B the book, F search, E and Q stairs, Z X C V formation, P the sheets,
+- **Keys:** arrow keys or W A S D to walk (Shift to run), B the book, F search, J walk on to a place you know, E and Q stairs, Z X C V formation, P the sheets,
   I the gear, K the tree of skills.
 
 ## What is here
