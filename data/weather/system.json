@@ -1,0 +1,552 @@
+{
+ "made": "tools/gen_weather.js",
+ "status": "Every quoted line is the lore's, found by search. Every number, weight, length, cue line that is not quoted, and every spoken line is new and unruled (O56 approves the direction).",
+ "owner": "O56: \"Do not put it on a cycle thats predictable and on a revolving door of weather. Use the lore and randomize it however you see fit. Some ends quick, some last awhile and some last for days.\"",
+ "rhyme": {
+  "lore": [
+   {
+    "file": "lore/the-smothering.md",
+    "line": 322,
+    "text": "> *Fog follows ash, sleet follows fog, frost follows sleet. The red wind breaks the frost, and after"
+   },
+   {
+    "file": "lore/the-smothering.md",
+    "line": 327,
+    "text": "seconds, with an 8 second blend between them, so the rhyme is a rule of thumb, not a calendar."
+   },
+   {
+    "file": "lore/the-smothering.md",
+    "line": 326,
+    "text": "Calm). In the world a weather holds for hours or days; the game compresses a spell to 70 to 130"
+   }
+  ],
+  "rule": "The next weather is drawn by weight: the rhyme's next is likeliest, the ordinary ash next, and any other can come. A weather never follows itself."
+ },
+ "follows": {
+  "ashfall": {
+   "miasma": 46,
+   "sleet": 18,
+   "hoarfrost": 12,
+   "squall": 12,
+   "calm": 12
+  },
+  "miasma": {
+   "sleet": 44,
+   "ashfall": 30,
+   "hoarfrost": 10,
+   "calm": 10,
+   "squall": 6
+  },
+  "sleet": {
+   "hoarfrost": 42,
+   "ashfall": 30,
+   "miasma": 14,
+   "squall": 8,
+   "calm": 6
+  },
+  "hoarfrost": {
+   "squall": 40,
+   "ashfall": 30,
+   "calm": 16,
+   "sleet": 8,
+   "miasma": 6
+  },
+  "squall": {
+   "calm": 46,
+   "ashfall": 34,
+   "sleet": 10,
+   "hoarfrost": 6,
+   "miasma": 4
+  },
+  "calm": {
+   "ashfall": 56,
+   "miasma": 14,
+   "hoarfrost": 12,
+   "sleet": 10,
+   "squall": 8
+  }
+ },
+ "kinds": {
+  "quick": [
+   0.4,
+   1.5
+  ],
+  "while": [
+   2,
+   8
+  ],
+  "long": [
+   10,
+   24
+  ],
+  "days": [
+   30,
+   72
+  ]
+ },
+ "spells": {
+  "ashfall": {
+   "quick": 10,
+   "while": 45,
+   "long": 35,
+   "days": 10
+  },
+  "miasma": {
+   "quick": 25,
+   "while": 50,
+   "long": 20,
+   "days": 5
+  },
+  "sleet": {
+   "quick": 35,
+   "while": 45,
+   "long": 18,
+   "days": 2
+  },
+  "hoarfrost": {
+   "quick": 10,
+   "while": 30,
+   "long": 35,
+   "days": 25
+  },
+  "squall": {
+   "quick": 50,
+   "while": 42,
+   "long": 8,
+   "days": 0
+  },
+  "calm": {
+   "quick": 20,
+   "while": 35,
+   "long": 25,
+   "days": 20
+  }
+ },
+ "spells_why": [
+  {
+   "file": "lore/the-smothering.md",
+   "line": 326,
+   "text": "Calm). In the world a weather holds for hours or days; the game compresses a spell to 70 to 130"
+  },
+  {
+   "file": "lore/acts-two-and-three.md",
+   "line": 211,
+   "text": "- What happens: a Dead Calm settles over the mouth and does not lift. Everything the survivor does can be heard. There is no boss (section 4). There is only the choice of what to do here, and the work it takes. That work is noisy, and the n"
+  }
+ ],
+ "blend_hours": 0.25,
+ "cue_hours": 0.35,
+ "countries": {
+  "fen": {
+   "miasma": 1.2,
+   "squall": 1.2
+  },
+  "z2": {
+   "miasma": 0.6,
+   "squall": 0.8,
+   "hoarfrost": 1.2
+  },
+  "z1": {
+   "miasma": 0.4,
+   "squall": 0.8,
+   "hoarfrost": 1.5,
+   "calm": 1.2
+  }
+ },
+ "countries_why": [
+  {
+   "file": "lore/the-smothering.md",
+   "line": 376,
+   "text": "What it is like. It rises off the marsh, not out of the sky: first a green-grey layer to the"
+  },
+  {
+   "file": "lore/the-smothering.md",
+   "line": 444,
+   "text": "When a dry gusting wind comes down off the uplands it fans the underburn up into the reed, the reed"
+  },
+  {
+   "file": "lore/the-smothering.md",
+   "line": 509,
+   "text": "move, you move slowly, on soft ground, and you do not carry anything that clinks. Quarry folk at"
+  }
+ ],
+ "seasons": {
+  "winter": {
+   "hoarfrost": 1.4,
+   "sleet": 1.3,
+   "miasma": 0.8
+  },
+  "thaw": {
+   "miasma": 1.4,
+   "sleet": 1.1,
+   "hoarfrost": 0.5
+  }
+ },
+ "cues": {
+  "ashfall": {
+   "say": "The flakes thicken.",
+   "source": "new"
+  },
+  "miasma": {
+   "say": "A green-grey layer rises off the marsh, to the knee.",
+   "source": "lore",
+   "lore": [
+    {
+     "file": "lore/the-smothering.md",
+     "line": 376,
+     "text": "What it is like. It rises off the marsh, not out of the sky: first a green-grey layer to the"
+    }
+   ]
+  },
+  "sleet": {
+   "say": "The wind turns raw and wet.",
+   "source": "new"
+  },
+  "hoarfrost": {
+   "say": "The ash stops. The sky begins to clear.",
+   "source": "lore",
+   "lore": [
+    {
+     "file": "lore/the-smothering.md",
+     "line": 473,
+     "text": "What it is like. The ash stops. The sky clears to a hard black with a white moon in it, the"
+    }
+   ]
+  },
+  "squall": {
+   "say": "The ash tastes of iron, and the bank is breathing.",
+   "source": "lore",
+   "lore": [
+    {
+     "file": "lore/the-smothering.md",
+     "line": 365,
+     "text": "Beliefs. That ash tasting of iron means a squall coming; that ash falling straight down means"
+    },
+    {
+     "file": "lore/the-smothering.md",
+     "line": 461,
+     "text": "Folk names. *The red wind.* *The fire-wind.* *Underburn weather.* Peat-cutters say the bank is"
+    }
+   ]
+  },
+  "calm": {
+   "say": "The flakes fall straight down.",
+   "source": "lore",
+   "lore": [
+    {
+     "file": "lore/the-smothering.md",
+     "line": 365,
+     "text": "Beliefs. That ash tasting of iron means a squall coming; that ash falling straight down means"
+    }
+   ]
+  }
+ },
+ "party": {
+  "ashfall": [
+   [
+    {
+     "who": "merrick",
+     "say": "Grey weather again."
+    },
+    {
+     "who": "edda",
+     "say": "The sift. Sweep a roof while it lasts."
+    }
+   ],
+   [
+    {
+     "who": "rafe",
+     "say": "The ordinary. Keep watching anyway."
+    }
+   ],
+   [
+    {
+     "who": "edda",
+     "say": "The Keeper's blanket, the hedge-priests call it."
+    },
+    {
+     "who": "merrick",
+     "say": "The cleaners called it worse."
+    }
+   ]
+  ],
+  "miasma": [
+   [
+    {
+     "who": "edda",
+     "say": "The green. Hand on the shoulder in front."
+    },
+    {
+     "who": "rafe",
+     "say": "Here."
+    },
+    {
+     "who": "merrick",
+     "say": "Still."
+    }
+   ],
+   [
+    {
+     "who": "merrick",
+     "say": "Fen-breath. You can taste the pits in it."
+    }
+   ],
+   [
+    {
+     "who": "rafe",
+     "say": "Short calls from here. Here, still, back."
+    }
+   ]
+  ],
+  "sleet": [
+   [
+    {
+     "who": "merrick",
+     "say": "The grease. Feet wide."
+    }
+   ],
+   [
+    {
+     "who": "edda",
+     "say": "Torch under the cloak. It's a torch-drowner."
+    },
+    {
+     "who": "rafe",
+     "say": "Count the fuel."
+    }
+   ],
+   [
+    {
+     "who": "rafe",
+     "say": "Short steps. A cart goes to grease on this."
+    }
+   ]
+  ],
+  "hoarfrost": [
+   [
+    {
+     "who": "edda",
+     "say": "The glass. Walk the verge, not the road."
+    }
+   ],
+   [
+    {
+     "who": "merrick",
+     "say": "The ringing. Every step carries now."
+    },
+    {
+     "who": "rafe",
+     "say": "Then we choose our ground before we need it."
+    }
+   ],
+   [
+    {
+     "who": "rafe",
+     "say": "Moon-frost. Do not run on it."
+    }
+   ]
+  ],
+  "squall": [
+   [
+    {
+     "who": "merrick",
+     "say": "The bank's breathing. Red wind coming."
+    }
+   ],
+   [
+    {
+     "who": "edda",
+     "say": "Underburn weather. Hand signs once it's on us."
+    }
+   ],
+   [
+    {
+     "who": "rafe",
+     "say": "Fire-wind. Nobody will hear a thing in it, us or them."
+    }
+   ]
+  ],
+  "calm": [
+   [
+    {
+     "who": "rafe",
+     "say": "(a flat hand, held still)"
+    }
+   ],
+   [
+    {
+     "who": "edda",
+     "say": "(a finger to her lips; then still)"
+    }
+   ],
+   [
+    {
+     "who": "merrick",
+     "say": "(he sets his feet and does not move)"
+    }
+   ]
+  ]
+ },
+ "party_uses": {
+  "ashfall": "grey weather, the sift, the Keeper's blanket (folk names)",
+  "miasma": "the green, fen-breath (folk names); here, still, back (the fog calls)",
+  "sleet": "the grease, the torch-drowner, a cart goes to grease (folk names)",
+  "hoarfrost": "the glass, the ringing, moon-frost (folk names); walk the verges; do not run (the book)",
+  "squall": "the bank is breathing, the red wind, underburn weather, fire-wind (folk names); hand signs",
+  "calm": "nobody speaks: the Signs (data/talk/party.json); \"When the wind stops, so do you.\""
+ },
+ "when_spoken": {
+  "squall": "at the cue (nothing is heard once it is on)",
+  "calm": "at the cue, as signs (nobody speaks in it)",
+  "other": "when it has set in"
+ },
+ "heard": {
+  "ashfall": [
+   "Grey weather. Get the roof swept.",
+   "The sift again. Skim the water before it settles."
+  ],
+  "miasma": [
+   "The green's up. Rope up or stay in.",
+   "Tie the bell's tongue. Ring it once if someone's out."
+  ],
+  "sleet": [
+   "Grease on the road. Mind the carts.",
+   "Stores, now. The rats will be in."
+  ],
+  "hoarfrost": [
+   "Sacking on the boots. It's the glass out there.",
+   "Bright cold. Speak low."
+  ],
+  "squall": [
+   "Wet the thatch! Bucket by the door!",
+   "Red wind. Every flame out under straw."
+  ],
+  "calm": [
+   "(a hand raised, held still)",
+   "(a child hushed with a hand)"
+  ]
+ },
+ "abroad": {
+  "greymaw": [
+   "ashfall",
+   "miasma",
+   "hoarfrost"
+  ],
+  "goblin": [
+   "ashfall"
+  ],
+  "boar": [
+   "squall"
+  ]
+ },
+ "abroad_lore": {
+  "ashfall": {
+   "out": "Ash-moths in swarms; goblins hunting by ash-light; Greymaw on the roads",
+   "gone": "Herons"
+  },
+  "miasma": {
+   "out": "Ashbound wander off their ground; Greymaw close in by smell; Rustlings swarm in the damp",
+   "gone": "Ogre"
+  },
+  "sleet": {
+   "out": "Bloodwicks in the overflowing water; Harrow eels in the shallows; ash-rats into stores",
+   "gone": "Ash-moths; goblins"
+  },
+  "hoarfrost": {
+   "out": "Greymaw hunting by moon; Gallows Herons see far; the Roofed Mile animal on the road",
+   "gone": "Bloodwicks; Ashbound"
+  },
+  "squall": {
+   "out": "Ork road-packs move under it; Peat-boar driven out of burning reed",
+   "gone": "The Quarry-Troll; herons"
+  },
+  "calm": {
+   "out": "The Quarry-Troll at its deadliest; the Ogre hears what it usually smells",
+   "gone": "Orks, who go utterly silent"
+  }
+ },
+ "dry": {
+  "fast": {
+   "seconds": 120,
+   "ground": [
+    "stone",
+    "dressed and dry walls",
+    "roofs",
+    "boards",
+    "scree and slopes",
+    "the paved road"
+   ]
+  },
+  "mid": {
+   "seconds": 300,
+   "ground": [
+    "turf",
+    "grass",
+    "wood and cloth",
+    "the paved road's ruts"
+   ]
+  },
+  "slow": {
+   "seconds": 900,
+   "ground": [
+    "peat",
+    "reed litter",
+    "the tracks' mud",
+    "hollows",
+    "the fen's wet ground"
+   ]
+  },
+  "by_weather": {
+   "squall": 4,
+   "ashfall": 1.8,
+   "calm": 1.2,
+   "miasma": 0.6,
+   "hoarfrost": 0.3,
+   "sleet": 0
+  }
+ },
+ "dry_why": [
+  {
+   "file": "lore/the-smothering.md",
+   "line": 417,
+   "text": "start again with wet kindling. Every roof is swept the moment it stops, because ash plus sleet is"
+  },
+  {
+   "file": "lore/the-smothering.md",
+   "line": 425,
+   "text": "leads people to think a hollow is safe the morning after, which it is not: the dust is in the mud."
+  }
+ ],
+ "story": [
+  {
+   "beat": "W7",
+   "weather": "squall",
+   "hold": [
+    2,
+    4
+   ],
+   "book": "The Causeway pack and its old leader, fought in a cinder-squall with salt as the lure. (Novel, chapter 7.)"
+  },
+  {
+   "beat": "W20",
+   "weather": "calm",
+   "hold": [
+    6,
+    12
+   ],
+   "book": "Forty orks cross the Causeway in a Dead Calm, going south. (Novel, chapter 20.)"
+  }
+ ],
+ "story_thaw": [
+  {
+   "file": "lore/acts-two-and-three.md",
+   "line": 99,
+   "text": "- The evidence: whatever the choice, the den is found half empty. The pack has been leaving at night in Dead Calms, heading south. The plunder pile holds things from the north: Coldbarrow chain, a Citadel tally board, a miner's lamp with it"
+  },
+  {
+   "file": "lore/acts-two-and-three.md",
+   "line": 211,
+   "text": "- What happens: a Dead Calm settles over the mouth and does not lift. Everything the survivor does can be heard. There is no boss (section 4). There is only the choice of what to do here, and the work it takes. That work is noisy, and the n"
+  }
+ ]
+}

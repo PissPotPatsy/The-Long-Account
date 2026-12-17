@@ -557,6 +557,18 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
   the Far Bank cannot be reached. All are in `docs/SHORTFALLS.md`.
 - **Cost:** loading about 1.2 s longer; play within the spread. `?oldtown` shows the old.
 
+## Sitting 129: the weather by the lore
+
+- **No wheel** (O56): what comes next is drawn by weight from the lore's rhyme, and each spell is quick, a while, long or days, so
+  the weather can hold a whole night and a day, or turn twice in an hour.
+- **Seen before it comes:** the coming weather shows at a quarter strength as the cue is given, so the mist rises to the knee
+  before the fog, the wind drops before the Calm, the sky reddens before a squall.
+- **Heard:** the party names it as it sets in, by the lore's folk names; the nearest person answers. Before the squall they speak
+  early, and before the Calm they sign.
+- **The ground dries by what it is:** stone, roofs and the paved road in about 2 minutes, turf in 5, peat, mud and the hollows in
+  15 (`uWetT` in `wxlook.js`, `ground.js`, `stone.js`).
+- **Cost:** within the spread. `?oldwx` shows the old.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
