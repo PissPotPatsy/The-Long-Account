@@ -20,8 +20,8 @@ does the laying, which was begun on branch `v-r6`.
 | The Lower Market | 20 roofless stone stores standing in the fen's water, their tops ragged, with planks laid store to store and the boat that is always bailed |
 | The tannery quarter | 20 pits; the drying loft, brick below and open slats above; 3 chimneys, 14 m tall, seen from the Causeway |
 | The wheelwright's yard | a big open shed, its roof broken and sagging and propped at one end; 5 stacks of seasoned timber |
-| The bridge | 5 stone piers with cutwaters, the deck stripped (the atlas), and one rope sagging pier to pier |
-| The Far Bank | a smithy and a cooperage open on the water; the ropewalk's long shed, 280 m and intact, dark at its door, with Greymaw tracks |
+| The bridge | 5 stone piers with cutwaters, the deck stripped (the atlas), and one rope sagging pier to pier. Since sitting 135 it is crossed: F at either post, one Athletics check against 13 each (the sheet's); a failure falls into fast water, is carried west and put out on the town bank, a level of exhaustion (new, `draw.crossing`). The river runs deep to the town's ends and on past them (`ground.draw.river_on`, new), so this is the only way over |
+| The Far Bank | a smithy and a cooperage open on the water; the ropewalk's long shed, 280 m and intact, dark at its door, with Greymaw tracks; inside, the half-finished cable its whole length on walk-stakes (atlas; the stakes new, sitting 135) |
 | The weir | dressed blocks across the stream, broken through in the middle, the water white through the gap |
 
 ## The ground

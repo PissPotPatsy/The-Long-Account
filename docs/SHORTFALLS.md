@@ -13,7 +13,7 @@ sitting named.
    there (washing at the upper windows, a bucket on a rope), lamps at night, and the ladders drawn up at dark.
 2. ~~**Brackenreach has nobody in it** (sitting 128).~~ **Done in sitting 130**: the town's people at ten first-floor doors, Piers Ferrant (the cross by day, the ladders' top at dusk), Factor Lisle Gant and Hanna Teague. Still short: Gant's kin, the carters and the Far Bank have nobody; nobody walks the street. Was: Piers Ferrant (the square by day, the ladders' top at dusk), the Row's people,
    Hanna Teague, Factor Lisle Gant's kin: none is placed. To do: people at what the sheets name, by the hour.
-3. **The Far Bank cannot be reached** (sitting 128). The rope crossing (Athletics 13) is drawn but not playable, so the ropewalk's
+3. ~~**The Far Bank cannot be reached** (sitting 128).~~ **Done in sitting 135**: F at either post takes the rope (Athletics 13, one check each); a failure is a fall into fast water, carried west and put out on the town bank, soaked (a level of exhaustion). The river now runs deep to the town's ends and on past them, so the Far Bank is reached only by the rope (it could be walked round the river's ends before); the half-finished cable is drawn in the ropewalk. Still short: the three hang upright under the rope, hands not drawn on it; the cable cannot be taken (G2); the open fen far round the town can still be walked. Was: The rope crossing (Athletics 13) is drawn but not playable, so the ropewalk's
    Greymaw den and the cable are out of reach. To do: the crossing as an act on the field, with the check and a fall into fast water.
 4. ~~**Low Harrow is not laid** (R).~~ **Done in sitting 131** (`data/dryways/`): the dry ways laid in Z3. Still short: no low water (the line always shows), no fog losing it, no stake-hand needed, the eels not drawn; the drowned town is Z4's. Was: Its dry ways (sheet 2) cross Z3's south; the drowned town (sheet 1) is Z4's. To do: lay the dry
    ways at Z3's stake-heads and junctions, south of the Causeway as O41 rules.
@@ -67,5 +67,5 @@ sitting named.
 
 ## Order of work
 
-Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Sitting 131: 4 (Low Harrow's dry ways). Sitting 132: 15 (road travel). Sitting 133: 5, and most of 13. Sitting 134: 14. Then 3, 10, 7, 8, 6, 16,
+Sitting 129 the weather (11). Sitting 130: 1 and 2 (Brackenreach finished), 5 in part. Sitting 131: 4 (Low Harrow's dry ways). Sitting 132: 15 (road travel). Sitting 133: 5, and most of 13. Sitting 134: 14. Sitting 135: 3. Then 10, 7, 8, 6, 16,
 12 alongside every sitting, then the road map (19) in its order.
