@@ -584,6 +584,17 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
   before. The far fen still takes the fog's pale. `?oldpale` shows the old.
 - **Cost:** within the spread; the town builds no slower (one unit cube for every box).
 
+## Sitting 131: Low Harrow's dry ways
+
+- **The line** lies a hand's depth under the water, so the company walks it at a walk, single file, with deep water a pace either
+  side and reed shelves and pools beyond. No track is drawn: the dry ways "look like nothing at all".
+- **The stakes** mark it, either side by turns, their heads a hand above the water and notched; the old ways' black and furred,
+  Edda's grey. A pale ring of water round each lets the line read from the play camera.
+- **The junction's ring**, the few paces that hold, Edda's stake on its ground, the wade-oxen's bank; the Cold Passing's cold fire
+  and yoke.
+- **Kept:** the Causeway, the other ways and places, so every beat and route stands as it did. `?olddry` shows the old.
+- **Cost:** within the spread.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
