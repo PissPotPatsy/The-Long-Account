@@ -56,7 +56,7 @@ The party moves about the field to gain advantage, and takes high ground for ran
 
 Every fight with what hunts in the country: Greymaw, goblins, orks on the road and in their den, the quarry-trolls, the ogre, the gravenback, the peat-boar and the sinkbreath. Since sitting 93 (T3, first part), the special fights too: the gallery-crawler, the fluecowl, the clapperhang and the slabfleece.
 
-Since sitting 94 (T3, second part), the story's fights too: W0's guardroom passage, W2's yard and passage, W3's yard, hall and ditch, the Causeway gap, Coldbarrow's drains, W12's pipe, W15's third arch and W16's corridor. Still on the old fight: W1's and W14's Greymaw (the beat's own pack), and Lew Ashby's last stand in W3, which is a staged fight of his alone.
+Since sitting 94 (T3, second part), the story's fights too: W0's guardroom passage, W2's yard and passage, W3's yard, hall and ditch, the Causeway gap, Coldbarrow's drains, W12's pipe, W15's third arch and W16's corridor. Since sitting 134, the last three: W1's Greymaw, W14's dog at the frame, and Lew Ashby's last stand in W3 (see below).
 
 ## The beats' fights on the field (T3, second part; new, by rule)
 
@@ -97,7 +97,12 @@ The owner (22:01): "find out how the chain attacks work in baldurs gate 3 and le
 - **Follow-ups**, once a turn each, only on a foe a companion opened: Close in behind, a blow in reach does 1d4 more; Loose on the turn, a ranged or thrown blow does 1d4 more; Each blow on the last, the follow-up has advantage. Call the mark is a bonus action, once a fight.
 - The free reaction strikes of sitting 95's chains are gone. In 300 tree-mode fights: 300 marks called and 220 follow-ups, against 1,046 chains before.
 
+## The last three beats on the turns (sitting 134; new, by rule)
+
+- **W1, the Outside Fire.** If the two stand on the south wet, the pack closes and the fight begins where they stand. The fire is the way out: a turn of theirs that ends with every one still standing within 6 m of it ends the fight, for the pack will not come into the firelight. Disengage and walk is the way to get there through six dogs. Won either way, the book's cost stands: if no bite took Merrick's left forearm on the walk, one did in the press. Lost, the try begins again ("They take the ones who stand").
+- **W14, the dog at the frame.** A third of the way down, the file stops and the turns begin where the company stands. The frame (Tern Roke and Brik at the poles, Sere on it) is in the fight as a thing to keep: no turn, Armour Class 11, 9 hit points. If it is brought to nothing it goes over with Sere on it and the try begins again. The dog starts 16 m off in the birch and goes for the frame, not the company. Edda's Set (a Readied attack) is the book's answer: a dog that comes onto the stake and is hit runs off yelping into the birch. Killing it serves too; Set is learned either way.
+- **Lew's last stand.** Four goblins out of the ditch at him alone, every turn played by the turns' own minds, one every 0.8 s while the company is elsewhere. He is a guest: at 0 hit points he is down, not dying. His cough loses him a turn now and then (5%, `guests.json`). The dice are ones in which he goes down having put at least one of them down, as the novel has it: the turns are tried with seed after seed (from 13402) and the first such is played.
+
 ## Not done yet
 
-- W1's and W14's Greymaw (each beat's own pack) are still the old fight, and so is Lew Ashby's last stand in W3.
 - Guests (Lew, the escorts) do not yet stand beside the party on the field.

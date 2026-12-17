@@ -44,7 +44,7 @@ sitting named.
     stepped and joined) of a walk, a fight and a weather change, looked at before each ship.
 13. ~~**Loading is slow and growing** (Z2 about 31 s, Z1 about 21 s, Z3 about 15 s on this software GPU).~~ **Much of it done in sitting 133**: Z2 about 22 s, Z1 13, Z3 12.6. Still the largest: life and props in Z2 (about 4 s), the houses and the people (1 to 2 s each), the finer ground in the hills (2 to 3 s). Was: Every look pass added a
     second or more. To do: the heights cached once a country, the rivers' and plants' lookups on grids, building lazily what is far.
-14. **W1's and W14's packs and Lew's last stand still play on the old fight** (sitting 94). To do: move them to the open rules' turns.
+14. ~~**W1's and W14's packs and Lew's last stand still play on the old fight** (sitting 94).~~ **Done in sitting 134**: all three on the open rules' turns (`data/rules/turns-on-the-field.md`). Still short: Lew is not a guest the player commands; the escorts of W14 other than the frame do not stand on the field.
 15. ~~**Road travel that keeps walking** (R, O41) is not built.~~ **Done in sitting 132** (`game/js/travel.js`, J). Still short: no faster passing of time on a long walk; only known places of the country you are in; the map does not show the way chosen. Was: To do: on a way, set the company walking to a known place at a steady
     pace, the clock running; any hunter, beat or person can stop it.
 16. **Gear rows and creature numbers are from memory and unchecked against the SRD 5.1** (status note). To do: each row read

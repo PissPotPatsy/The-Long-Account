@@ -17,7 +17,7 @@
   - The file walks at 1.2 m/s, and waits whenever the company falls more than 12 m behind the frame.
   - Six dogs pace the file 14 to 18 m off, in the birch.
   - At 11 m from the frame the company is warned: "The dogs turn with you. Keep to the frame." At 16 m the dogs take whoever went wide, and the try starts again.
-  - A third of the way down, a dog comes in low at the frame. F within four seconds lets Edda set her stake, and the dog runs onto it and goes off into the birch. Without the stake the frame goes over, and the try starts again.
+  - A third of the way down, a dog comes in low at the frame. The file stops and the open rules' turns begin where the company stands (sitting 134; before it, F within four seconds). The frame is in the fight as a thing to keep: no turn, Armour Class 11, 9 hit points. The dog starts 16 m off in the birch and goes for the frame. Edda's Set (a Readied attack): a dog that comes onto the stake and is hit runs off into the birch. Killing it serves too. If the frame is brought to nothing it goes over with Sere on it, and the try starts again.
   - Sere steps off the frame seven tenths of the way down, by the hunting ground's mark.
   - The file ends at the lodge's open front.
   - Birch now stands along the whole lower track, 3 to 38 m off it, at most 760 trees.

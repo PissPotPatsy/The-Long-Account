@@ -20,7 +20,7 @@
   "taken_beyond_m": 16,
   "dogs": 6,
   "dogs_pace_m": [14, 18],
-  "set": { "at_fraction": 0.3, "seconds": 4, "key": "F" },
+  "set": { "at_fraction": 0.3, "on_the_turns": "sitting 134", "dog_starts_m": 16, "dog_goes_for": "the frame", "frame": { "armour_class": 11, "hit_points": 9, "turns": false, "brought_to_nothing": "the frame goes over; the try begins again" }, "stake_hit": "the dog runs off into the birch" },
   "sere_steps_off_at_fraction": 0.7,
   "birch_along_the_track": { "band_m": [3, 38], "most": 760 }
  },
