@@ -3,8 +3,8 @@
  "status": "C0 (sitting 137), O58. Which moments count, and every \"must\", are Claude's judgement under the story and the lore (O58); the book lines are the story data's.",
  "counts": {
   "moments": 26,
-  "rendered": 6,
-  "to_render": 6,
+  "rendered": 7,
+  "to_render": 5,
   "waits": 14,
   "book_scenes": 12
  },
@@ -123,8 +123,8 @@
    "title": "Jude Marle",
    "book": "The Gutter Kin's trench at night, wired at ankle and throat height. Jude Marle, a hired road hand, dies.",
    "must": "The wires in the dark; Edda reading them; Jude.",
-   "now": "the beat is staged (stageW13): its moment is a line, a card or the play itself",
-   "status": "to render"
+   "now": "a rendered cutscene",
+   "status": "rendered"
   },
   {
    "id": "sere",
