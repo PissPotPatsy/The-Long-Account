@@ -523,6 +523,27 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
 - **Cost:** within the spread. `?oldprops` shows the old.
 - **New:** every form, size, colour, count and placing.
 
+## Sitting 127: the relief's rivers, their fords
+
+- **Rivers in their own channels** (`data/rivers/`, `tools/gen_rivers.js`, `game/js/rivers.js`, all new). Z2's valley water, warm gorge and
+  dam's water, and Z1's warm beck and fold beck, are each cut a channel from the relief's lines (sitting 101).
+  - The level falls from the head and never rises.
+  - The banks rise one in two and are let out into the land.
+  - Running water is drawn in the channel: sitting 122's look, its ripples drawn out down the current, a little broken water where it runs fast.
+  - The banks are drawn on a finer ground, a metre across and two along; the country's coarse ground is let down under it.
+- **Kept as it stands:** the lands and 30 m round them, the Bent Span's gorge and the dam's valley (90 m), the Roofed Mile,
+  35 m round every hunting ground, threshold, atlas place and great complex, and 14 m round every wayside and place. So no beat's
+  ground moves, and W23 at the Bent Span is untouched. Where the ground is kept, the beck sinks and comes up again beyond.
+- **The ways keep their height over the water**, but at a ford. Of the 17 crossings, 3 are fords (Z2's tracks r9 and r6, Z1's
+  track r4): a broad, shallow crossing a hand deep, five stepping stones beside the track and four leaning stakes (the look of
+  the lore's stake-marked ford in Z4). The other 14 lie in a land's plan, by the Bent Span or the dam, or by a place, and are kept
+  as they stand; no road crossing is left to draw, so no bridge is drawn (its form is ready in rivers.js).
+- **A river can be waded anywhere.** It does not slow the party, as before. Plants, small life and props keep out of it; a step in it
+  splashes.
+- **Cost:** loading about 3.5 s slower in Z2 and 1 to 3 s in Z1 (every height now asks after the rivers); the running frame within the spread.
+  `?oldrivers` shows the old.
+- **New:** every width, depth, level, bank, ford and look, and which crossings are kept.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the

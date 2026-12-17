@@ -1,0 +1,97 @@
+{
+ "made": "tools/gen_rivers.js",
+ "status": "The words here are the lore's own, found by search. Neither Z2 nor Z1 names a ford, bridge, culvert or span on any of these crossings; the only named span is the Bent Span (atlas), whose land plan draws its own gorge and bridge and is not touched.",
+ "bent_span": [
+  {
+   "file": "lore/CANON.md",
+   "line": 65,
+   "text": "| O40 | The owner's answers and direction (2026-12-14, 16:33 Detroit time). W10's dog is the yellow one: the yellow Greymaw with one white foot that comes to Merrick's hand at the Split Kiln is the dog the two notes call"
+  },
+  {
+   "file": "lore/CANON.md",
+   "line": 66,
+   "text": "| O41 | Claude's decisions under O40 (2026-12-14). The Bent Span (W23): the tell is the bank's turf splitting in a line along the gorge with water seeping through the cracks before it moves; the fallen tree's debris lets"
+  },
+  {
+   "file": "lore/CANON.md",
+   "line": 185,
+   "text": "Darnel Cross, the Split Kiln, the Bell-Tender's House, Saint Vey's Fold, the Bent Span,"
+  },
+  {
+   "file": "lore/acts-two-and-three.md",
+   "line": 160,
+   "text": "- Where: the Bent Span, Coldbarrow."
+  }
+ ],
+ "stake_ford": [
+  {
+   "file": "lore/atlas/10-zones.md",
+   "line": 561,
+   "text": "| 28 | A stake-marked ford, its stakes leaning | 1100, 1195 | way |"
+  }
+ ],
+ "fords": [
+  {
+   "file": "lore/atlas/10-zones.md",
+   "line": 514,
+   "text": "Fold on the road south, Saint Leof's at Crake Ford, and the drowned middle with Low Harrow, the dry ways and Stakeby."
+  },
+  {
+   "file": "lore/atlas/10-zones.md",
+   "line": 524,
+   "text": "the ford road and left by the ferry path."
+  },
+  {
+   "file": "lore/atlas/10-zones.md",
+   "line": 561,
+   "text": "| 28 | A stake-marked ford, its stakes leaning | 1100, 1195 | way |"
+  },
+  {
+   "file": "lore/atlas/10-zones.md",
+   "line": 563,
+   "text": "| 30 | Saint Leof's at Crake Ford | 1500, 1150 | atlas |"
+  },
+  {
+   "file": "lore/atlas/10-zones.md",
+   "line": 585,
+   "text": "| 52 | Bloodwicks in the warm shallows of the ford | 1200, 1182 | hunt |"
+  },
+  {
+   "file": "lore/atlas/10-zones.md",
+   "line": 586,
+   "text": "| 53 | Crake Ford's shut doors on the rise | 1400, 1160 | way |"
+  }
+ ],
+ "bridges": [
+  {
+   "file": "lore/CANON.md",
+   "line": 42,
+   "text": "| O17 | One map's size and how a region is built (\"I approve\"; then \"everything that was done and proposed last night in all 5 chats I approve of\"), 2026-11-24, approving E1 and E2 of `docs/engine-limits.md` (pull reques"
+  },
+  {
+   "file": "lore/acts-two-and-three.md",
+   "line": 104,
+   "text": "- Where: Halwen House, the Watchhouse, the Old Causeway's broken crossing, and Brackenreach: the broad bridge, the Upper Row behind its shopfront barricades, and the head of the Salt Trace."
+  },
+  {
+   "file": "lore/acts-two-and-three.md",
+   "line": 138,
+   "text": "II.k The Lower Market. *Brackenreach.* Good wheelwright timber lies under a failed roof in the flooded Lower Market. Piers Ferrant sells access, but paying does not stop anyone else from paying too. *Systems:* harrow eel"
+  },
+  {
+   "file": "lore/atlas/1-scale-and-distances.md",
+   "line": 78,
+   "text": "The Salt Trace, Brackenreach to Wexhaven: about 157 miles, fourteen days. The fen stretch is 36 miles and four days: Long Wade at 6, the Ferry Stump at 12, the White Trees half way at 18, Pole Bridge at 24, and the south"
+  },
+  {
+   "file": "lore/atlas/10-zones.md",
+   "line": 31,
+   "text": "is put on a threshold the land already has: a bend through a cut, a bridge, a gate, a wall gap, a stand of reed."
+  },
+  {
+   "file": "lore/atlas/10-zones.md",
+   "line": 1122,
+   "text": "| 32 | The Wendle's seven-arch bridge seen behind | 1518, 900 | way |"
+  }
+ ]
+}
