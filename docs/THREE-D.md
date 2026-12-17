@@ -595,6 +595,14 @@ panel over the lintel, the winter tally is cut in the north wall's inner face, a
 - **Kept:** the Causeway, the other ways and places, so every beat and route stands as it did. `?olddry` shows the old.
 - **Cost:** within the spread.
 
+## Sitting 132: walking on (play)
+
+- **J** lists the places the company has passed, nearest first by the ways. One chosen, the three walk the ways to it at a walk,
+  the hours passing and the weather turning as they do.
+- **It stops** for a hunter coming on, a beat, a person by the way, the weather turning, a blocked way, or any key, and says why.
+  On arriving it names the place.
+- **The dry ways** only with Edda in the company.
+
 ## Next, in order
 
 1. The three refined: faces and hands closer to life, cloth that hangs and moves, each weapon drawn true to its catalogue row, the
