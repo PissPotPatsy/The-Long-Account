@@ -3,8 +3,8 @@
  "status": "C0 (sitting 137), O58. Which moments count, and every \"must\", are Claude's judgement under the story and the lore (O58); the book lines are the story data's.",
  "counts": {
   "moments": 26,
-  "rendered": 7,
-  "to_render": 5,
+  "rendered": 8,
+  "to_render": 4,
   "waits": 14,
   "book_scenes": 12
  },
@@ -136,8 +136,8 @@
    "title": "Find him, Watch",
    "book": "Sere drops the load and steps off the frame, wide of the file; the dogs have her before anyone reaches her. A whistle; Hesh charges Rafe: \"Find him, Watch.\"",
    "must": "Sere stepping off; the dogs; the whistle from the birch, its whistler never seen; Hesh's words.",
-   "now": "the beat is staged (stageW14): its moment is a line, a card or the play itself",
-   "status": "to render"
+   "now": "a rendered cutscene",
+   "status": "rendered"
   },
   {
    "id": "third-arch",

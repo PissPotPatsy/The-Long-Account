@@ -8,6 +8,12 @@ const LORE = walk(path.join(ROOT, 'lore')).map((f) => ({ f: path.relative(ROOT, 
 const trim = (s) => String(s).trim().replace(/\s+/g, ' ').replace(/\*\*/g, '').slice(0, 220);
 const find = (rx, n = 4) => { const out = []; for (const { f, lines } of LORE) lines.forEach((l, i) => { if (out.length < n && rx.test(l)) out.push({ file: f, line: i + 1, text: trim(l) }); }); return out; };
 const MARGIN = 30, WIDE = { 'bent-span': 90, 'hollowmere-dam': 90 };      /* a land's own plan draws its ground for 30 m round it (region.js, its patches); the Bent Span's gorge and the dam's valley are kept clear 90 m round, so their beats stand where they stood */
+// shortfall 6 (sitting 142, O59): the three crossings kept as they stood, decided under the lore. The quarry-troll ground's track gets its
+// ford, with the ground opened 10 m round the crossing only (clear), so the troll's ground keeps its own; the Last Coach's road runs in
+// its rock cutting, so the water goes under it unseen; the Greymaw's spillway stays dry, as its sheet has it ("a dry stone channel").
+const DECIDED = { 'z2:r3:the dam\'s water': { draws: 'nothing new', ruled: 'sitting 142: kept as it stands; the road runs in the Last Coach\'s rock cutting here (z2-31, "a coach on its side in a cutting"), so the water goes under it unseen; a bridge was tried and read as two walls along the road with the water cut off by the cutting\'s rock' },
+  'z1:r10:the fold beck': { draws: 'ford', clear: 10, ruled: 'sitting 142: the track goes through the beck as the other tracks do, 34 m from the troll\'s ground; the ground is opened only 10 m round the crossing' },
+  'z2:r13:the dam\'s water': { draws: 'nothing new', ruled: 'sitting 142: kept dry; the spillway is "a dry stone channel" on its sheet (z2-29), so the water sinks before it and the track crosses dry stone' } };
 const zones = {}, rows = [];
 for (const z of ['z2', 'z1']) {
   const d = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/relief', z + '.json'), 'utf8')), C = RELIEF.compile(Object.assign({ id: z, places: d.places, routes: d.routes }, d.design));
@@ -28,6 +34,7 @@ for (const z of ['z2', 'z1']) {
     else if (!L && galD(...at) < 45) Object.assign(row, { draws: 'nothing new', why: 'beside the Roofed Mile, whose walls and roof are kept as they stand' });
     else if (L) Object.assign(row, { draws: 'nothing new', why: WIDE[L.plan] ? `within ${WIDE[L.plan]} m of ${L.name}, whose own plan draws its water; kept as it stands` : `inside ${L.name}'s own plan, which draws its own ground and water` });
     else Object.assign(row, { draws: s.kind === 'road' ? 'bridge' : 'ford', name: s.kind === 'road' ? `the ${f.name.replace(/^the /, '')} bridge` : `the ${f.name.replace(/^the /, '')} ford on the ${s.route === 'r0' ? 'road' : 'track'}`, look: s.kind === 'road' ? 'one low stone arch, parapets the road\'s width, the road kept at its own height over it' : 'the track goes through the water over flat stones, five stepping stones beside it, four leaning stakes marking it', status: 'new' });
+    const dc = DECIDED[`${z}:${s.route}:${f.name}`]; if (dc) { Object.assign(row, { ruled: dc.ruled }); if (dc.draws !== 'nothing new') { delete row.why; Object.assign(row, { draws: dc.draws, clear: dc.clear, name: dc.draws === 'bridge' ? `the ${f.name.replace(/^the /, '')} bridge` : `the ${f.name.replace(/^the /, '')} ford on the track`, look: dc.draws === 'bridge' ? 'one low stone arch, parapets the road\'s width, the road kept at its own height over it' : 'the track goes through the water over flat stones, five stepping stones beside it, four leaning stakes marking it', status: 'new' }); } }
     crossings.push(row); rows.push(row); } } }
   zones[z] = { rivers, crossings };
 }

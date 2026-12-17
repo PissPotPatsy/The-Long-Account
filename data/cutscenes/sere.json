@@ -1,0 +1,434 @@
+{
+ "id": "sere",
+ "title": "Find him, Watch",
+ "beat": "W14",
+ "zone": "z2",
+ "anchor": "lower-track",
+ "weather": "calm",
+ "from": "The Z2 book's W14 (novel chapter 14): the Kin's move down the lower track with Sere on the Grey Lash's frame; the tell, they take the one who drops the load and runs wide; Sere's death; after it a whistle, and Hesh charges Rafe: 'Find him, Watch.' held-the-gate.md: the whistle after Sere's death; the whistler is never answered. O42: Sere drops the load and steps off the frame, running wide of the file, and the dogs take her before anyone reaches her. lore/gutter-kin-members.md: her injured hip. The lines are the game's own since sitting 92, but for Hesh's three words.",
+ "new": "Sitting 142 (C8), under O58: every shot, where each stands, her sitting on the frame, the dogs' ways in and out. Kept short and at a distance: she is seen to go down among the dogs and no more; the whistler is never seen.",
+ "plays": "seven tenths of the way down the lower track, where the game had her step off, in place of the game's own run of it; the beat goes on from the frame with her gone",
+ "actors": [
+  {
+   "id": "hesh",
+   "kind": "folk-hesh",
+   "at": [
+    -6,
+    0
+   ],
+   "face": -1,
+   "yaw": -1.5708,
+   "moves": [
+    {
+     "t": 20.6,
+     "to": [
+      2.6,
+      2.0
+     ],
+     "speed": 5.5,
+     "yaw": 1.5708
+    }
+   ],
+   "plays": [
+    {
+     "t": 22.3,
+     "anim": "attack",
+     "dur": 0.7
+    }
+   ]
+  },
+  {
+   "id": "tern",
+   "kind": "folk-c",
+   "at": [
+    -1.6,
+    0
+   ],
+   "face": -1,
+   "yaw": -1.5708
+  },
+  {
+   "id": "brik",
+   "kind": "folk-brik",
+   "at": [
+    1.6,
+    0
+   ],
+   "face": -1,
+   "yaw": -1.5708
+  },
+  {
+   "id": "kett",
+   "kind": "folk-kett",
+   "at": [
+    -3.4,
+    -1.3
+   ],
+   "face": -1,
+   "yaw": -1.5708
+  },
+  {
+   "id": "iss",
+   "kind": "folk-iss",
+   "at": [
+    3.2,
+    1.3
+   ],
+   "face": -1,
+   "yaw": -1.5708
+  },
+  {
+   "id": "moth",
+   "kind": "folk-moth",
+   "at": [
+    4.6,
+    -1.1
+   ],
+   "face": -1,
+   "yaw": -1.5708
+  },
+  {
+   "id": "rauth",
+   "kind": "folk-d",
+   "at": [
+    7,
+    0
+   ],
+   "face": -1,
+   "yaw": -1.5708
+  },
+  {
+   "id": "sere",
+   "kind": "folk-sere",
+   "at": [
+    0,
+    0
+   ],
+   "face": -1,
+   "yaw": 0,
+   "lift": 0.72,
+   "plays": [
+    {
+     "t": 0,
+     "anim": "sit",
+     "dur": 0.05,
+     "hold": true
+    },
+    {
+     "t": 6.0,
+     "lift": 0,
+     "anim": "situp",
+     "dur": 0.8
+    },
+    {
+     "t": 13.2,
+     "anim": "fall",
+     "dur": 1.0,
+     "hold": true
+    }
+   ],
+   "moves": [
+    {
+     "t": 7.0,
+     "to": [
+      -3.6,
+      -9.8
+     ],
+     "speed": 1.7
+    }
+   ]
+  },
+  {
+   "id": "rafe",
+   "kind": "rafe",
+   "at": [
+    3.4,
+    2.2
+   ],
+   "face": -1,
+   "yaw": -1.5708,
+   "plays": [
+    {
+     "t": 22.4,
+     "anim": "hurt",
+     "dur": 0.5
+    }
+   ]
+  },
+  {
+   "id": "merrick",
+   "kind": "merrick",
+   "at": [
+    4.7,
+    2.9
+   ],
+   "face": -1,
+   "yaw": -1.5708,
+   "ready": false
+  },
+  {
+   "id": "edda",
+   "kind": "edda",
+   "at": [
+    2.1,
+    2.7
+   ],
+   "face": -1,
+   "yaw": -1.5708
+  },
+  {
+   "id": "dog0",
+   "kind": "greymaw",
+   "at": [
+    -14,
+    -19
+   ],
+   "face": -1,
+   "moves": [
+    {
+     "t": 11.0,
+     "to": [
+      -4.6,
+      -10.6
+     ],
+     "speed": 8
+    },
+    {
+     "t": 17.2,
+     "to": [
+      -45,
+      -40
+     ],
+     "speed": 7
+    }
+   ]
+  },
+  {
+   "id": "dog1",
+   "kind": "greymaw",
+   "at": [
+    -2,
+    -21
+   ],
+   "face": -1,
+   "moves": [
+    {
+     "t": 11.15,
+     "to": [
+      -2.4,
+      -10.9
+     ],
+     "speed": 8
+    },
+    {
+     "t": 17.4,
+     "to": [
+      -30,
+      -55
+     ],
+     "speed": 7
+    }
+   ]
+  },
+  {
+   "id": "dog2",
+   "kind": "greymaw",
+   "at": [
+    8,
+    -18
+   ],
+   "face": -1,
+   "moves": [
+    {
+     "t": 11.3,
+     "to": [
+      -2.7,
+      -8.6
+     ],
+     "speed": 8
+    },
+    {
+     "t": 17.599999999999998,
+     "to": [
+      -55,
+      -25
+     ],
+     "speed": 7
+    }
+   ]
+  },
+  {
+   "id": "dog3",
+   "kind": "greymaw",
+   "at": [
+    -20,
+    -9
+   ],
+   "face": -1,
+   "moves": [
+    {
+     "t": 11.45,
+     "to": [
+      -4.9,
+      -9.0
+     ],
+     "speed": 8
+    },
+    {
+     "t": 17.8,
+     "to": [
+      -60,
+      -10
+     ],
+     "speed": 7
+    }
+   ]
+  },
+  {
+   "id": "dog4",
+   "kind": "greymaw",
+   "at": [
+    12,
+    -14
+   ],
+   "face": -1,
+   "moves": [
+    {
+     "t": 11.6,
+     "to": [
+      -3.3,
+      -11.4
+     ],
+     "speed": 8
+    },
+    {
+     "t": 18.0,
+     "to": [
+      -20,
+      -60
+     ],
+     "speed": 7
+    }
+   ]
+  },
+  {
+   "id": "dog5",
+   "kind": "greymaw",
+   "at": [
+    -9,
+    -24
+   ],
+   "face": -1,
+   "moves": [
+    {
+     "t": 11.75,
+     "to": [
+      -5.2,
+      -10.0
+     ],
+     "speed": 8
+    },
+    {
+     "t": 18.2,
+     "to": [
+      -50,
+      -50
+     ],
+     "speed": 7
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "dur": 5,
+   "eye": [
+    14,
+    6,
+    9
+   ],
+   "eye2": [
+    11,
+    5.5,
+    8
+   ],
+   "at": [
+    -2,
+    0.8,
+    -1
+   ],
+   "title": "Find him, Watch",
+   "line": "The lower track, into the birch. The Kin's file, and Sere on the frame."
+  },
+  {
+   "dur": 4.5,
+   "eye": [
+    2.6,
+    1.6,
+    3.6
+   ],
+   "at": [
+    -0.5,
+    0.9,
+    -1
+   ],
+   "line": "Sere drops the load and steps off the frame."
+  },
+  {
+   "dur": 3.5,
+   "eye": [
+    1.5,
+    1.8,
+    3.0
+   ],
+   "at": [
+    -3.5,
+    1.0,
+    -9
+   ],
+   "line": "She goes wide of the file, into the birch."
+  },
+  {
+   "dur": 4,
+   "eye": [
+    10,
+    3,
+    6
+   ],
+   "at": [
+    -4,
+    0.5,
+    -10
+   ],
+   "line": "The dogs have her before anyone reaches her."
+  },
+  {
+   "dur": 3.5,
+   "eye": [
+    0,
+    1.7,
+    1
+   ],
+   "at": [
+    -30,
+    3,
+    -20
+   ],
+   "line": "A whistle, from somewhere in the birch."
+  },
+  {
+   "dur": 5.5,
+   "eye": [
+    6.5,
+    1.7,
+    -1.5
+   ],
+   "at": [
+    2.6,
+    1.3,
+    1.8
+   ],
+   "line": "Hesh comes at Rafe and takes him by the coat. \"Find him, Watch.\""
+  }
+ ]
+}
