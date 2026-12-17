@@ -28,3 +28,4 @@ Played once and saved (`long-account-seen-1` in the browser); Escape, Space or E
 | `jude.json` | W13 | Jude Marle (sitting 141; plays when the terms have been read back twice, in place of his run at the trench; the beat goes on from where he lies) |
 | `sere.json` | W14 | Find him, Watch (sitting 142; plays where Sere steps off the frame, seven tenths of the way down the lower track, through the whistle to Hesh's words; the beat goes on to the lodge with her gone) |
 | `third-arch.json` | W15 | The thing in the roof (sitting 143; plays when the fight under the third arch is won, in place of the game's own climb into the roof; the card follows it; it is never seen whole) |
+| `harne.json` | W16 | One stone (sitting 144; plays when the corridor fight is won: the two coming out back to back with Dack between them, Harne dead in the court, the masons walling it, Brother Coll Hathe carrying one stone; the card follows it) |
