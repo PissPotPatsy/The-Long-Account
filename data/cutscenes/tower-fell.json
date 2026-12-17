@@ -1,0 +1,280 @@
+{
+ "id": "tower-fell",
+ "title": "The Squall",
+ "beat": "W0",
+ "zone": "z3",
+ "anchor": "causeway-tower",
+ "inside": [
+  0.1,
+  3.2
+ ],
+ "weather": "squall",
+ "from": "The novel's prologue as lore/held-the-gate.md gives it: \"the night the tower fell, from Rafe's side. Stott holds the stair door\"; \"Whether the order to go was given is still not settled. Rafe hears a sound in the squall and does not know what it was.\" The drill (Front and Second): \"one holds with the point, one kills over his shoulder with the bill.\" The orks make no calls (the bestiary; docs/SOUND.md). The Watch as W0 stands them (Stott, Wace, Pinder, Lamb).",
+ "new": "Sitting 137 (C1), under O58: every shot, every place an actor stands and moves, the lamp, and the words of every line but the drill's and the sound's, which keep the lore's. Nothing shows or names the sound; no bell is seen or heard.",
+ "actors": [
+  {
+   "id": "rafe",
+   "kind": "rafe",
+   "at": [
+    0.1,
+    3.9
+   ],
+   "face": 1,
+   "moves": [
+    {
+     "t": 13.5,
+     "to": [
+      0.1,
+      3.2
+     ],
+     "speed": 1.4
+    }
+   ],
+   "plays": [
+    {
+     "t": 19.5,
+     "anim": "attack",
+     "dur": 0.7
+    }
+   ]
+  },
+  {
+   "id": "merrick",
+   "kind": "merrick",
+   "at": [
+    0.25,
+    2.6
+   ],
+   "face": 1,
+   "moves": [
+    {
+     "t": 13.8,
+     "to": [
+      0.25,
+      1.85
+     ],
+     "speed": 1.4
+    }
+   ]
+  },
+  {
+   "id": "stott",
+   "kind": "folk-c",
+   "at": [
+    -2.5,
+    -2.3
+   ],
+   "face": 1
+  },
+  {
+   "id": "wace",
+   "kind": "folk-c",
+   "at": [
+    -1.7,
+    3.1
+   ],
+   "face": 1
+  },
+  {
+   "id": "pinder",
+   "kind": "folk-c",
+   "at": [
+    1.8,
+    3.1
+   ],
+   "face": -1
+  },
+  {
+   "id": "lamb",
+   "kind": "folk-c",
+   "at": [
+    2.9,
+    -1.2
+   ],
+   "face": -1
+  },
+  {
+   "id": "ork1",
+   "kind": "ork-cleaver",
+   "at": [
+    2.2,
+    12.0
+   ],
+   "face": -1,
+   "moves": [
+    {
+     "t": 6.2,
+     "to": [
+      0.4,
+      6.4
+     ],
+     "speed": 1.1
+    }
+   ]
+  },
+  {
+   "id": "ork2",
+   "kind": "ork-cleaver",
+   "at": [
+    -1.4,
+    14.0
+   ],
+   "face": 1,
+   "moves": [
+    {
+     "t": 7.0,
+     "to": [
+      0.6,
+      7.6
+     ],
+     "speed": 1.0
+    }
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "dur": 6,
+   "eye": [
+    34,
+    17,
+    46
+   ],
+   "eye2": [
+    22,
+    11,
+    31
+   ],
+   "at": [
+    0,
+    7,
+    0
+   ],
+   "at2": [
+    0,
+    4.5,
+    2
+   ],
+   "title": "The Squall",
+   "line": "The Causeway tower, the night it fell. A cinder-squall out of the north-west.",
+   "inside": false
+  },
+  {
+   "dur": 6,
+   "eye": [
+    6.5,
+    2.2,
+    16
+   ],
+   "eye2": [
+    5.2,
+    2.0,
+    13.5
+   ],
+   "at": [
+    1.0,
+    1.2,
+    8.5
+   ],
+   "at2": [
+    0.5,
+    1.3,
+    6.5
+   ],
+   "line": "They come over the wall in the squall, and make no sound.",
+   "inside": false
+  },
+  {
+   "dur": 6,
+   "eye": [
+    2.2,
+    7.5,
+    9.5
+   ],
+   "eye2": [
+    1.6,
+    6.8,
+    8.2
+   ],
+   "at": [
+    -0.6,
+    0.6,
+    0.6
+   ],
+   "line": "Stott holds the stair door. The Watch are at their places.",
+   "inside": true
+  },
+  {
+   "dur": 6,
+   "eye": [
+    2.4,
+    2.5,
+    6.8
+   ],
+   "eye2": [
+    1.7,
+    2.2,
+    5.8
+   ],
+   "at": [
+    0.1,
+    1.3,
+    2.6
+   ],
+   "line": "Front and Second: one holds with the point, one kills over his shoulder with the bill.",
+   "inside": true
+  },
+  {
+   "dur": 6,
+   "eye": [
+    2.6,
+    1.8,
+    5.9
+   ],
+   "eye2": [
+    2.3,
+    1.75,
+    5.5
+   ],
+   "at": [
+    0.1,
+    1.5,
+    3.2
+   ],
+   "inside": true,
+   "line": "Under the wind, a sound. Rafe does not know what it was."
+  },
+  {
+   "dur": 3.5,
+   "eye": [
+    1.8,
+    3.0,
+    7.2
+   ],
+   "at": [
+    0.2,
+    1.2,
+    3.0
+   ],
+   "line": "Hold the passage.",
+   "inside": true
+  }
+ ],
+ "lights": [
+  {
+   "at": [
+    -2.2,
+    2.0,
+    -2.6
+   ],
+   "color": "#ffb070",
+   "power": 7,
+   "reach": 10,
+   "why": "the guardroom's lamp by the stair door (new)"
+  }
+ ],
+ "outside": [
+  0,
+  24
+ ]
+}
