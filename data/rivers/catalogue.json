@@ -1,0 +1,346 @@
+{
+ "made": "tools/gen_rivers.js",
+ "status": "All new and unruled: every river's width, depth, level and bank, every bridge and ford and its look. The rivers' lines are the relief's (new, sitting 101).",
+ "zones": {
+  "z2": {
+   "rivers": [
+    {
+     "name": "the valley water",
+     "width_m": 10,
+     "depth_m": 1.6,
+     "from": [
+      1150,
+      0
+     ],
+     "to": [
+      700,
+      2688
+     ],
+     "source": "data/relief/z2.json (the lie of the land, sitting 101: new)"
+    },
+    {
+     "name": "the warm gorge",
+     "width_m": 8,
+     "depth_m": 2,
+     "from": [
+      980,
+      70
+     ],
+     "to": [
+      650,
+      200
+     ],
+     "source": "data/relief/z2.json (the lie of the land, sitting 101: new)"
+    },
+    {
+     "name": "the dam's water",
+     "width_m": 6,
+     "depth_m": 1.2,
+     "from": [
+      1536,
+      1180
+     ],
+     "to": [
+      600,
+      1840
+     ],
+     "source": "data/relief/z2.json (the lie of the land, sitting 101: new)"
+    }
+   ],
+   "crossings": [
+    {
+     "zone": "z2",
+     "river": "the valley water",
+     "way": "r10",
+     "way_kind": "track",
+     "at": [
+      866,
+      127
+     ],
+     "near": [],
+     "draws": "nothing new",
+     "why": "within 90 m of The Bent Span, whose own plan draws its water; kept as it stands"
+    },
+    {
+     "zone": "z2",
+     "river": "the valley water",
+     "way": "r0",
+     "way_kind": "road",
+     "at": [
+      755,
+      161
+     ],
+     "near": [
+      "The Bent Span and its warm gorge",
+      "Quarry-troll on the high ground"
+     ],
+     "draws": "nothing new",
+     "why": "within 90 m of The Bent Span, whose own plan draws its water; kept as it stands"
+    },
+    {
+     "zone": "z2",
+     "river": "the valley water",
+     "way": "r11",
+     "way_kind": "track",
+     "at": [
+      716,
+      186
+     ],
+     "near": [
+      "Quarry-troll on the high ground"
+     ],
+     "draws": "nothing new",
+     "why": "within 90 m of The Bent Span, whose own plan draws its water; kept as it stands"
+    },
+    {
+     "zone": "z2",
+     "river": "the valley water",
+     "way": "r9",
+     "way_kind": "track",
+     "at": [
+      614,
+      884
+     ],
+     "near": [],
+     "draws": "ford",
+     "name": "the valley water ford on the track",
+     "look": "the track goes through the water over flat stones, five stepping stones beside it, four leaning stakes marking it",
+     "status": "new"
+    },
+    {
+     "zone": "z2",
+     "river": "the valley water",
+     "way": "r6",
+     "way_kind": "track",
+     "at": [
+      573,
+      1965
+     ],
+     "near": [
+      "Drovers' marks cut on a gatepost"
+     ],
+     "draws": "ford",
+     "name": "the valley water ford on the track",
+     "look": "the track goes through the water over flat stones, five stepping stones beside it, four leaning stakes marking it",
+     "status": "new"
+    },
+    {
+     "zone": "z2",
+     "river": "the valley water",
+     "way": "r7",
+     "way_kind": "track",
+     "at": [
+      597,
+      2200
+     ],
+     "near": [
+      "Greymaw on the lower track"
+     ],
+     "draws": "nothing new",
+     "why": "inside The Old Charcoal Lodge's own plan, which draws its own ground and water"
+    },
+    {
+     "zone": "z2",
+     "river": "the warm gorge",
+     "way": "r10",
+     "way_kind": "track",
+     "at": [
+      821,
+      124
+     ],
+     "near": [],
+     "draws": "nothing new",
+     "why": "within 90 m of The Bent Span, whose own plan draws its water; kept as it stands"
+    },
+    {
+     "zone": "z2",
+     "river": "the warm gorge",
+     "way": "r0",
+     "way_kind": "road",
+     "at": [
+      755,
+      156
+     ],
+     "near": [
+      "The Bent Span and its warm gorge",
+      "Quarry-troll on the high ground"
+     ],
+     "draws": "nothing new",
+     "why": "within 90 m of The Bent Span, whose own plan draws its water; kept as it stands"
+    },
+    {
+     "zone": "z2",
+     "river": "the warm gorge",
+     "way": "r11",
+     "way_kind": "track",
+     "at": [
+      674,
+      181
+     ],
+     "near": [],
+     "draws": "nothing new",
+     "why": "within 90 m of The Bent Span, whose own plan draws its water; kept as it stands"
+    },
+    {
+     "zone": "z2",
+     "river": "the dam's water",
+     "way": "r5",
+     "way_kind": "track",
+     "at": [
+      1383,
+      1513
+     ],
+     "near": [
+      "Hollowmere Dam",
+      "The weep: water running where none should"
+     ],
+     "draws": "nothing new",
+     "why": "within 90 m of Hollowmere Dam, whose own plan draws its water; kept as it stands"
+    },
+    {
+     "zone": "z2",
+     "river": "the dam's water",
+     "way": "r13",
+     "way_kind": "track",
+     "at": [
+      1256,
+      1579
+     ],
+     "near": [
+      "Greymaw in the dry spillway"
+     ],
+     "draws": "nothing new",
+     "why": "20 m from Greymaw in the dry spillway (Hunting ground), whose ground is kept as it stands"
+    },
+    {
+     "zone": "z2",
+     "river": "the dam's water",
+     "way": "r3",
+     "way_kind": "road",
+     "at": [
+      784,
+      1790
+     ],
+     "near": [
+      "The Last Coach"
+     ],
+     "draws": "nothing new",
+     "why": "21 m from The Last Coach (Place), whose ground is kept as it stands"
+    }
+   ]
+  },
+  "z1": {
+   "rivers": [
+    {
+     "name": "the warm beck",
+     "width_m": 4,
+     "depth_m": 1,
+     "from": [
+      610,
+      300
+     ],
+     "to": [
+      690,
+      1536
+     ],
+     "source": "data/relief/z1.json (the lie of the land, sitting 101: new)"
+    },
+    {
+     "name": "the fold beck",
+     "width_m": 5,
+     "depth_m": 1.2,
+     "from": [
+      1325,
+      730
+     ],
+     "to": [
+      1000,
+      1536
+     ],
+     "source": "data/relief/z1.json (the lie of the land, sitting 101: new)"
+    }
+   ],
+   "crossings": [
+    {
+     "zone": "z1",
+     "river": "the warm beck",
+     "way": "r1",
+     "way_kind": "track",
+     "at": [
+      602,
+      338
+     ],
+     "near": [
+      "The Warm Skeps",
+      "The Boiling Stone"
+     ],
+     "draws": "nothing new",
+     "why": "inside The Warm Skeps's own plan, which draws its own ground and water"
+    },
+    {
+     "zone": "z1",
+     "river": "the warm beck",
+     "way": "r4",
+     "way_kind": "track",
+     "at": [
+      530,
+      600
+     ],
+     "near": [
+      "A miner's dead in the drifts, with a brass tag",
+      "An ogre's half-eaten kill"
+     ],
+     "draws": "ford",
+     "name": "the warm beck ford on the track",
+     "look": "the track goes through the water over flat stones, five stepping stones beside it, four leaning stakes marking it",
+     "status": "new"
+    },
+    {
+     "zone": "z1",
+     "river": "the warm beck",
+     "way": "r9",
+     "way_kind": "track",
+     "at": [
+      635,
+      1201
+     ],
+     "near": [
+      "The Dropping Place"
+     ],
+     "draws": "nothing new",
+     "why": "inside The Dropping Place's own plan, which draws its own ground and water"
+    },
+    {
+     "zone": "z1",
+     "river": "the fold beck",
+     "way": "r7",
+     "way_kind": "track",
+     "at": [
+      1325,
+      740
+     ],
+     "near": [
+      "Wilmot's Fold"
+     ],
+     "draws": "nothing new",
+     "why": "inside Wilmot’s Fold's own plan, which draws its own ground and water"
+    },
+    {
+     "zone": "z1",
+     "river": "the fold beck",
+     "way": "r10",
+     "way_kind": "track",
+     "at": [
+      1217,
+      1089
+     ],
+     "near": [
+      "Quarry-troll ground"
+     ],
+     "draws": "nothing new",
+     "why": "34 m from Quarry-troll ground (Hunting ground), whose ground is kept as it stands"
+    }
+   ]
+  }
+ }
+}
