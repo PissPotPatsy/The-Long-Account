@@ -32,12 +32,17 @@ export class Frame {
           vec3 refl = texture2D(tRefl, uv + d).rgb;
           float far = smoothstep(14., 90., dist);
           vec3 sky = mix(skyLo, skyHi, far*far);        // what still water takes from the sky: a low ember sky unless the hour says otherwise (region.js)
-          refl = max(refl, sky * (.75 + .25*r1));
-          float fres = clamp(.42 + .58*far, 0., 1.);
+          refl = ${OLDPALE ? 'max(refl, sky * (.75 + .25*r1))' : 'mix(refl, max(refl, sky * (.75 + .25*r1)), .3) * .86'};      /* sitting 133: the banks and reeds given back, not lifted to the sky's pale */
+          float fres = clamp(.42 + .58*far, 0., 1.)${OLDPALE ? '' : ' * mix(1., .74, far)'};      /* sitting 133: far off it keeps some of its own dark body */
           ${OLDPALE ? '' : 'vec3 eyeV = cameraPosition - w; float cv = eyeV.y / max(length(eyeV), .001); fres *= mix(1., .15, smoothstep(.12, .6, cv));      /* sitting 130 (shortfall 5): seen from above, water gives back less of the sky and shows its own dark body, so it no longer reads as paving; at eye height it is as before */'}
           vec3 deep = vec3(.012,.026,.030) + vec3(.008,.014,.012)*r2;
           vec3 col = mix(deep, refl, fres*.92);
           float glit = smoothstep(.72, .98, r2*.5+.5) * smoothstep(.55, .9, r3*.5+.5) * smoothstep(10., 40., dist);
+          ${OLDPALE ? '' : `{ float near = 1. - smoothstep(25., 70., dist); vec2 lq = q * .9, lf = fract(lq) - .5; float lc = hsh(floor(lq)), ca = cos(lc * 20.), sa = sin(lc * 20.);
+            float stick = step(.985, lc) * smoothstep(.05, .0, abs(lf.y * ca + lf.x * sa)) * smoothstep(.42, .25, length(lf));      /* a stick afloat */
+            vec2 rq = q * 2.3, rf = fract(rq) - .5; float bit = step(.972, hsh(floor(rq) + 7.)) * smoothstep(.16, .0, abs(rf.x * sa - rf.y * ca) * .4 + abs(rf.x * ca + rf.y * sa) * .1 - .02);      /* a broken reed */
+            float scum = smoothstep(.55, .85, vn(q * .17 + 5.)) * .3;      /* a skin of scum where the water lies still */
+            col = mix(col, vec3(.05, .045, .034), stick * near); col = mix(col, vec3(.1, .092, .062), bit * .7 * near); col = mix(col, vec3(.055, .065, .045), scum * (1. - far * .6)); }`}      /* sitting 133: litter on the still water (new) */
           col += glitC * glit * .22;
           vec2 cell = floor(w.xz/7.), f = fract(w.xz/7.) - .5; float hh = hsh(cell), ph = fract(t*.11 + hh), ring = abs(length(f + (vec2(hsh(cell+3.1), hsh(cell+7.7)) - .5)*.5) - ph*.42);
           col += vec3(.06,.07,.07) * smoothstep(.016, .0, ring) * (1. - ph) * step(.78, hh);
