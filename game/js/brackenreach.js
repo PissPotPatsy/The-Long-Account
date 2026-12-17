@@ -6,6 +6,7 @@ import { surfTile } from './surface.js';
 import { runningWater } from './rivers.js';
 
 export const OLDTOWN = typeof location !== 'undefined' && /[?&]oldtown\b/.test(location.search);
+export const OLDFAR = typeof location !== 'undefined' && /[?&]oldfar\b/.test(location.search);      // sitting 135: before the river ran to the town's edges and on, and before the rope could be taken
 export async function loadTown() { for (const b of ['../data/', 'data/']) { try { const r = await fetch(b + 'towns/brackenreach.json'); if (r.ok) return await r.json(); } catch (e) { /* the next */ } } return null; }
 const sst = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 const inPoly = (x, z, P) => { let c = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, zi] = P[i], [xj, zj] = P[j]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
@@ -20,7 +21,8 @@ export function townFloor(L, T) { const g = T.ground.draw, A = (z) => L.areas.fi
   return (lx, lz, LL) => { const edge = Math.min(lx - bx0, bx1 - lx, lz - bz0, bz1 - lz), fade = sst(0, 45, edge);      /* all of it let out to the terrace near the land's edge, so nothing ends in a cliff */
     let h = g.terrace_m + Math.max(g.ridge_rise_m * (1 - sst(0, g.ridge_edge_m, rectD(lx, lz, ridge))), g.square_rise_m * (1 - sst(0, 10, rectD(lx, lz, sq.rect))));
     const kl = (1 - sst(0, g.bank_m, rectD(lx, lz, lm.rect))) * fade; h += (g.drowned_floor_m - LL - h) * kl;
-    for (const w of water) { const kw = (1 - sst(0, g.bank_m, polyD(lx, lz, w.poly))) * fade; h += (g.river_bed_m - LL - h) * kw; }
+    const fadeW = OLDFAR ? fade : sst(0, 45, Math.min(lz - bz0, bz1 - lz));      /* sitting 135: the river runs deep to the town's east and west edges, so nobody walks round its ends */
+    for (const w of water) { const kw = (1 - sst(0, g.bank_m, polyD(lx, lz, w.poly))) * fadeW; h += (g.river_bed_m - LL - h) * kw; }
     return h; }; }
 
 const _M = new THREE.Matrix4(), _R = new THREE.Matrix4(), _V = new THREE.Vector3(), _S = new THREE.Vector3(), _Q = new THREE.Quaternion(), _E = new THREE.Euler(), [UP, UN] = (() => { const g = new THREE.BoxGeometry(1, 1, 1).toNonIndexed(); return [g.attributes.position.array, g.attributes.normal.array]; })();
@@ -37,6 +39,16 @@ class Batch {
       this.P.push(px, py, pz); this.N.push(mx, my, mz); if (ay >= ax && ay >= az) this.U.push(px / t, pz / t); else if (ax >= az) this.U.push(pz / t, py / tv); else this.U.push(px / t, py / tv); this.C.push(c[0], c[1], c[2]); } }
   mesh() { if (!this.P.length) return null; const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(this.P, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(this.N, 3));
     g.setAttribute('uv', new THREE.Float32BufferAttribute(this.U, 2)); g.setAttribute('color', new THREE.Float32BufferAttribute(this.C, 3)); const m = this.mat.clone(); m.vertexColors = true; const o = new THREE.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; } }
+
+// sitting 135 (shortfall 3; new, by rule): the river does not stop at the town's edges. Past each end it runs on in its own
+// channel, narrowing from the town's flood-spread to about 56 m, 160 m east (past where anyone can walk) and 150 m west, where it
+// joins the fen's meres. Its line is the town's river carried straight on; its bed the town's. Returns world heights.
+export function riverOn(L, T) { if (OLDFAR) return null; const g = T.ground.draw, [[bx0], [bx1]] = L.bounds, w = L.areas.filter((a) => a.k === 'water' && a.poly).sort((a, b) => (Math.max(...b.poly.map((p) => p[0])) - Math.min(...b.poly.map((p) => p[0]))) - (Math.max(...a.poly.map((p) => p[0])) - Math.min(...a.poly.map((p) => p[0]))))[0];
+  if (!w) return null; const at = (x) => { const zs = []; for (let i = 0; i < w.poly.length; i++) { const [ax, az] = w.poly[i], [cx, cz] = w.poly[(i + 1) % w.poly.length]; if (ax === cx && Math.abs(ax - x) < 1) zs.push(az, cz); } return zs.length ? [(Math.min(...zs) + Math.max(...zs)) / 2, (Math.max(...zs) - Math.min(...zs)) / 2] : null; };
+  const E = at(bx1), W = at(bx0); if (!E || !W) return null; const ro = g.river_on || {}, slope = (E[0] - W[0]) / (bx1 - bx0), RUN = { e: ro.east_m || 160, w: ro.west_m || 150 }, NAR = ro.narrowest_half_m || 28;
+  return (x, z, h) => { const lx = x - L.at[0], lz = z - L.at[1], east = lx > bx1, d = east ? lx - bx1 : bx0 - lx; if (lx >= bx0 && lx <= bx1) return h; const run = east ? RUN.e : RUN.w; if (d > run) return h;
+    const end = east ? E : W, zc = end[0] + slope * (lx - (east ? bx1 : bx0)), half = Math.max(NAR, end[1] - d * 0.45), dist = Math.abs(lz - zc);
+    const k = (1 - sst(half, half + g.bank_m, dist)) * (1 - sst(run - 30, run, d)); return g.river_bed_m < h ? h + (g.river_bed_m - h) * k : h; }; }
 
 // painted in code: the Row's black timber frame filled with brown brick; a plain brick
 const canvas = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); return c; };
@@ -192,13 +204,16 @@ export function buildBrackenreach(o) {
     for (let i = 1; i < chain.length; i++) { const [ax, ay, az] = chain[i - 1], [bx, by, bz] = chain[i], n = 10; for (let k = 0; k < n; k++) { const t0 = k / n, t1 = (k + 1) / n, sag = (t) => -1.1 * 4 * t * (1 - t);
       const p0 = [ax + (bx - ax) * t0, ay + (by - ay) * t0 + sag(t0), az + (bz - az) * t0], p1 = [ax + (bx - ax) * t1, ay + (by - ay) * t1 + sag(t1), az + (bz - az) * t1], l = Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]);
       B.rope.add(new THREE.CylinderGeometry(0.045, 0.045, l, 5), (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, (p0[2] + p1[2]) / 2, 0, -Math.atan2(p1[2] - p0[2], p1[0] - p0[0]), Math.PI / 2 + Math.atan2(p1[1] - p0[1], Math.hypot(p1[0] - p0[0], p1[2] - p0[2]))); } }
-    L.spots = L.spots || {}; L.spots.rope = ends[0] ? [ends[0][0], ends[0][2] - 2] : null; void wl; }
+    L.spots = L.spots || {}; L.spots.rope = ends[0] ? [ends[0][0], ends[0][2] - 2] : null; L.ropeLine = chain.length > 2 && a && z ? chain.map((p) => p.slice()) : null; void wl; }      /* sitting 135: the rope's line, post to post, for the crossing (region.js) */
 
   // 8. the Far Bank: a smithy and a cooperage open on the water, and the ropewalk's long shed, intact, a Greymaw den
   { const q = Q(8), [[fx0, fz0], [fx1]] = A(8).rect, rw = L.areas.find((a) => a.k === 'room' && !a.z && a.rect && a.rect[0][1] > fz0), [[rx0, rz0], [rx1, rz1]] = rw.rect, rzm = (rz0 + rz1) / 2, ry = H((rx0 + rx1) / 2, rzm);
     const len = Math.min(q.ropewalk_m[0], rx1 - rx0 - 6), wd = q.ropewalk_m[1], sx0 = rx0 + 6, sx1 = sx0 + len;
     for (const z of [rzm - wd / 2, rzm + wd / 2]) B.wood.box(len, 2.3, 0.15, (sx0 + sx1) / 2, ry + 1.15, z, 0, 0.55); B.wood.box(0.15, 2.3, wd, sx1, ry + 1.15, rzm, 0, 0.55);
     B.dark.box(0.1, 2.0, 2.4, sx0 - 0.02, ry + 1.0, rzm); for (const s of [-1, 1]) B.wood.box(0.15, 2.3, wd / 2 - 1.2, sx0, ry + 1.15, rzm + s * (wd / 4 + 0.6), 0, 0.55); roof(sx0, rzm - wd / 2, sx1, rzm + wd / 2, ry + 2.3, true, 1.0, B.board);      /* its door: dark */
+    if (!OLDFAR) { const cy0 = ry + 0.95, n = Math.floor(len / 6); for (let i = 0; i <= n; i++) { const cx = sx0 + 2 + i * (len - 4) / n; B.wood.box(0.12, 1.05, 0.12, cx, ry + 0.52, rzm - 0.9, 0, 0.6); B.wood.box(0.5, 0.08, 0.1, cx, ry + 1.02, rzm - 0.9, 0, 0.6); }      /* the atlas's half-finished cable, the shed's whole length, on its walk-stakes (sitting 135; the stakes every 6 m are new) */
+      B.rope.box(len - 4, 0.11, 0.11, (sx0 + sx1) / 2, cy0 + 0.1, rzm - 0.9); for (let k = 0; k < 3; k++) B.rope.box(len * (0.2 + k * 0.25), 0.04, 0.04, sx0 + 2 + len * (0.2 + k * 0.25) / 2, cy0 + 0.17 + k * 0.03, rzm - 0.9 + (k - 1) * 0.05);      /* the cable laid up thick at the head end, still in strands beyond */
+      L.spots.cable = [sx0 + 6, rzm - 0.2]; }
     for (let i = 0; i < 14; i++) { const px = sx0 - 1 - rnd() * 9, pz = rzm + (rnd() - 0.5) * 3; B.dark.box(0.16, 0.02, 0.2, px, H(px, pz) + 0.02, pz, rnd() * 0.4); B.dark.box(0.11, 0.02, 0.11, px + 0.16, H(px, pz) + 0.02, pz + 0.12); }      /* Greymaw tracks at the door */
     const shop = (cx, cz, w, d, M, chim) => { const y = H(cx, cz); M.box(w, 3.0, 0.4, cx, y + 1.5, cz - d / 2, 0, 0.8); M.box(0.4, 3.0, d, cx - w / 2, y + 1.5, cz, 0, 0.8); M.box(0.4, 3.0, d, cx + w / 2, y + 1.5, cz, 0, 0.8); roof(cx - w / 2, cz - d / 2, cx + w / 2, cz + d / 2, y + 3.0, true, 1.6, B.slate, 0.15);
       if (chim) { B.brick.box(1.2, 5.2, 1.2, cx - w / 2 + 1.2, y + 2.6, cz - d / 2 + 1.2, 0, 0.6); B.stone.box(1.6, 0.9, 1.2, cx - w / 2 + 2.6, y + 0.45, cz - d / 2 + 1.4); } return y; };      /* open on the water (north) */
