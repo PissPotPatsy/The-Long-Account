@@ -7,6 +7,7 @@ import * as THREE from '../vendor/three.module.js';
 import { flap } from './wxlook.js';
 
 export const OLDLIFE = typeof location !== 'undefined' && /[?&]oldlife\b/.test(location.search);
+const OLDBIG = typeof location !== 'undefined' && /[?&]oldbig\b/.test(location.search);      // sitting 140: without the herons standing and the rooks wheeling
 export async function loadLife() { for (const p of ['../data/life/catalogue.json', 'data/life/catalogue.json']) { try { const r = await fetch(p); if (r.ok) return await r.json(); } catch (e) { /* next */ } } return null; }
 
 // ---- geometry helpers: everything merged per material, so the signs and sights cost a few draws a country
@@ -32,6 +33,7 @@ const BODY = {
   toad: () => { const g = new THREE.SphereGeometry(0.5, 7, 5); g.scale(1, 0.55, 0.85); g.translate(0, 0.25, 0); return g; },
   rat: () => mergeG([[bodyGeo(0.55, 0.32), 0, 0.12, 0], [new THREE.ConeGeometry(0.1, 0.25, 5), 0.32, 0.12, 0, 0, 0, -1.57], [new THREE.CylinderGeometry(0.01, 0.025, 0.7, 3), -0.6, 0.05, 0, 0, 0, 1.45]]),
   seg: () => { const g = new THREE.CylinderGeometry(0.5, 0.5, 1, 5); g.rotateZ(Math.PI / 2); return g; },
+  heronStand: () => mergeG([[bodyGeo(0.8, 0.2), 0, 0.98, 0, 0, 0, 0.45], [new THREE.CylinderGeometry(0.024, 0.034, 0.52, 5), 0.3, 1.3, 0, 0, 0, -0.18], [new THREE.SphereGeometry(0.05, 6, 4), 0.35, 1.56, 0], [new THREE.ConeGeometry(0.02, 0.24, 4), 0.5, 1.55, 0, 0, 0, -1.57], [new THREE.CylinderGeometry(0.004, 0.004, 0.22, 3), 0.3, 1.6, 0, 0, 0, 1.25], [new THREE.CylinderGeometry(0.014, 0.012, 0.76, 3), -0.02, 0.38, 0.05], [new THREE.CylinderGeometry(0.014, 0.012, 0.76, 3), 0.02, 0.38, -0.05], [new THREE.ConeGeometry(0.09, 0.3, 4), -0.38, 0.84, 0, 0, 0, 1.9]]),      /* sitting 140: a Gallows heron standing, the long neck drawn up, the dagger bill level, the tail down */
 };
 const WING = { heron: [1.0, 0.4], small: [1.1, 0.5], bat: [1.0, 0.6], owl: [1.2, 0.6] };
 let dotT = null; const dotTex = () => dotT || (dotT = (() => { const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'), g = x.createRadialGradient(16, 16, 1, 16, 16, 15); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.6, 'rgba(255,255,255,0.8)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, 32, 32); return new THREE.CanvasTexture(c); })());
@@ -123,9 +125,14 @@ export function buildLife(o) {
   const draw = (pt, x, y, z, ry, rz = 0, s = 1, sy = s, sz = s, rx = 0) => { if (pt.n >= pt.m.instanceMatrix.count) return; M4.compose(V.set(x, y, z), Q.setFromEuler(E.set(rx, ry, rz, 'YZX')), S.set(s, sy, sz)); pt.m.setMatrixAt(pt.n++, M4); };
   const creatures = [], swarms = [], rises = []; const sitesOf = (k) => { const rx = new RegExp(k.sheet_words, 'i'); return o.places.filter((p) => rx.test(p.text || '')); };
   const waterNear = (cx, cz, r) => ring(cx, cz, 0, r, (x, z) => water(x, z), 40);
-  for (const k of kinds) { const want = k.count[Z] || 0; if (!want) continue; let made = 0; const add = (c) => { creatures.push({ k, form: k.form, t: rng() * 10, ...c }); made++; };
+  const shallow = (x, z) => { const d = waterY(x, z) - H(x, z); return d > -0.25 && d < 0.3; }, wayD = (x, z) => o.segs.length ? wayAt(x, z)[2] : 1e9;      // sitting 140: where a heron may stand, ankle-deep or on the bank's lip
+  for (const k of kinds) { const want = OLDBIG && /heron-stand|flock/.test(k.form) ? 0 : k.count[Z] || 0; if (!want) continue; let made = 0; const add = (c) => { creatures.push({ k, form: k.form, t: rng() * 10, ...c }); made++; };
     const siteList = k.sites === 'sheet' || k.sites === 'sheet+wet' ? sitesOf(k) : k.sites === 'houses' ? hearths.map(([x, z]) => ({ x, z })) : k.sites === 'houses+sheet' ? [...hearths.map(([x, z]) => ({ x, z })), ...sitesOf(k)] : k.sites === 'fires' ? [...(o.fires || []), ...hearths].map(([x, z]) => ({ x, z })) : null;
     if (k.form === 'heron') { for (let i = 0; i < want; i++) { const a = waterNear(x0 + rng() * (x1 - x0), z0 + rng() * (z1 - z0), 400); if (a) add({ x: a[0], z: a[1], y: H(a[0], a[1]) + 10 + rng() * 8, dir: rng() * 6.283, speed: 7 + rng() * 2 }); } }
+    else if (k.form === 'heron-stand') { for (let i = 0; made < want && i < want * 6; i++) { const c = ring(x0 + rng() * (x1 - x0), z0 + rng() * (z1 - z0), 0, 60, (x, z) => shallow(x, z) && wayD(x, z) > 9 && !near(x, z, 14, o.places.map((p) => [p.x, p.z])), 40); if (!c) continue;      /* sitting 140: a few standing still at the water, all facing one way (the bestiary's sign) */
+        const n = k.per[0] + Math.floor(rng() * (k.per[1] - k.per[0] + 1)), dir = rng() * 6.283; for (let j = 0; j < n && made < want; j++) { const p = j ? ring(c[0], c[1], 0.8, 3.5, (x, z) => shallow(x, z) && wayD(x, z) > 8, 20) : c; if (!p) continue; add({ x: p[0], z: p[1], y: Math.max(H(p[0], p[1]), waterY(p[0], p[1]) - 0.18), dir: dir + (rng() - 0.5) * 0.25, ph: rng() * 6 }); } } }
+    else if (k.form === 'flock') { const L = siteList || sitesOf(k); for (let i = 0; i < Math.min(want, L.length); i++) { const s0 = L[Math.floor(i * L.length / Math.min(want, L.length))], n = k.per[0] + Math.floor(rng() * (k.per[1] - k.per[0] + 1)), w = (0.18 + rng() * 0.1) * (rng() < 0.5 ? 1 : -1), y0 = H(s0.x, s0.z) + 6 + rng() * 5;      /* sitting 140: lych-rooks wheeling over the dead's ground */
+        for (let j = 0; j < n; j++) add({ x: s0.x, z: s0.z, hx: s0.x, hz: s0.z, y: y0 + (rng() - 0.5) * 3, r: 7 + rng() * 8, w: w * (0.85 + rng() * 0.3), ph: rng() * 6.283, dir: 0 }); } }
     else if (k.form === 'rise') { for (let i = 0; i < want; i++) rises.push({ k, x: 0, z: 0, t: -rng() * 6, life: 0 }); made = want; }
     else if (k.form === 'strider' || k.form === 'darter') { for (let i = 0; i < want / ((k.per[0] + k.per[1]) / 2); i++) { const c = waterNear(x0 + rng() * (x1 - x0), z0 + rng() * (z1 - z0), 300); if (!c) continue; const n = k.per[0] + Math.floor(rng() * (k.per[1] - k.per[0] + 1)); for (let j = 0; j < n; j++) { const p = waterNear(c[0], c[1], 6); if (p) add({ x: p[0], z: p[1], hx: c[0], hz: c[1], dir: rng() * 6.283, y: waterY(p[0], p[1]) + (k.form === 'darter' ? 0.6 + rng() * 0.8 : 0.01) }); } } }
     else if (k.form === 'swarm') { for (let i = 0; i < want; i++) { const p = ring(x0 + rng() * (x1 - x0), z0 + rng() * (z1 - z0), 0, 60, (x, z) => wet(x, z) > 0.6, 20); if (p) swarms.push({ k, x: p[0], z: p[1], y: Math.max(H(p[0], p[1]), waterY(p[0], p[1])) + 1 + rng(), n: 90, r: 1.5 }); } made = swarms.filter((s) => s.k === k).length; }
@@ -144,13 +151,18 @@ export function buildLife(o) {
   for (const k in BODY) BODY[k] = typeof BODY[k] === 'function' ? BODY[k]() : BODY[k];
   const wingG = {}; for (const k in WING) wingG[k] = wingGeo(...WING[k]);
   const bodyOf = { heron: 'heron', crane: 'crane', lark: 'small', bat: 'bat', owl: 'owl', strider: 'strider', darter: 'darter', swimmer: 'swimmer', hopper: 'toad', rat: 'rat', adder: 'seg' }, wingOf = { heron: 'heron', lark: 'small', bat: 'bat', owl: 'owl' };
-  const state = { group, counts, signs, cover, sights: sights.length, hearths: hearths.length, ms: 0 };
+  const where = {}; for (const c of creatures) if (c.form === 'heron-stand' || c.form === 'flock') { const L = (where[c.form] ||= []), x = Math.round(c.hx ?? c.x), z = Math.round(c.hz ?? c.z); if (!L.some(([a, b]) => Math.hypot(a - x, b - z) < 12)) L.push([x, z]); }      // sitting 140: where they are, for the checks and the stills
+  const state = { group, counts, signs, cover, sights: sights.length, hearths: hearths.length, ms: 0, where };
 
   const flee = (c, party, r) => { let bx = 0, bz = 0, bd = 1e9; for (const [px, pz] of party) { const d = Math.hypot(c.x - px, c.z - pz); if (d < bd) { bd = d; bx = px; bz = pz; } } return bd < r ? [c.x - bx, c.z - bz, bd] : null; };
   const when = (k, part, env) => k.when.includes('any') || k.when.includes(part) || (k.when.includes('still') && env.still > 0.5);
   function update(dt, t, eye, party, env) { dt = Math.min(dt, 0.1); for (const key in parts) parts[key].n = 0; const R2 = 140, part = env.part, dayish = part === 'day' || part === 'dawn';
-    for (const c of creatures) { const k = c.k, f = c.form; if (Math.hypot(c.x - eye.x, c.z - eye.z) > (f === 'heron' ? 400 : R2)) continue; if (!when(k, part === 'dawn' ? 'day' : part, env)) continue; if (f === 'heron' && env.hide) continue;
-      c.t += dt; const fr = k.flee ? flee(c, party, k.flee) : null; const body = inst(bodyOf[f], BODY[bodyOf[f]], k.colour); const wing = wingOf[f] ? inst(wingOf[f] + 'W', wingG[wingOf[f]], k.colour) : null;
+    for (const c of creatures) { const k = c.k, f = c.form; if (Math.hypot(c.x - eye.x, c.z - eye.z) > (f === 'heron' ? 400 : f === 'flock' ? 320 : f === 'heron-stand' ? 260 : R2)) continue; if (!when(k, part === 'dawn' ? 'day' : part, env)) continue; if (f === 'heron' && env.hide) continue;
+      c.t += dt;
+      if (f === 'heron-stand') { const hs = inst('heronS', BODY.heronStand, k.colour); draw(hs, c.x, c.y, c.z, -c.dir + Math.sin(c.t * 0.21 + c.ph) * 0.06, 0, k.size / 1.25); continue; }      /* still; the head turns a little */
+      if (f === 'flock') { const a = c.t * c.w + c.ph, x = c.hx + Math.cos(a) * c.r + Math.sin(c.t * 0.5 + c.ph) * 2, z = c.hz + Math.sin(a) * c.r * 0.8 + Math.cos(c.t * 0.4 + c.ph) * 2, y = c.y + Math.sin(c.t * 0.7 + c.ph) * 1.6, hd = Math.atan2(Math.cos(a) * c.r * 0.8 * c.w, -Math.sin(a) * c.r * c.w);
+        const rb = inst('rook', BODY.small, k.colour), rw = inst('rookW', wingG.small, k.colour), fl = Math.sin(c.t * 8 + c.ph * 3) * 0.75; draw(rb, x, y, z, -hd, 0, k.size); for (const sd of [1, -1]) draw(rw, x, y, z, -hd, 0, k.size, k.size, k.size * 0.9 * sd, fl * sd); continue; }
+      const fr = k.flee ? flee(c, party, k.flee) : null; const body = inst(bodyOf[f], BODY[bodyOf[f]], k.colour); const wing = wingOf[f] ? inst(wingOf[f] + 'W', wingG[wingOf[f]], k.colour) : null;
       if (f === 'heron') { c.x += Math.cos(c.dir) * c.speed * dt; c.z += Math.sin(c.dir) * c.speed * dt; if (Math.hypot(c.x - eye.x, c.z - eye.z) > 380 || !within(c.x, c.z)) { c.dir += Math.PI + (Math.random() - 0.5) * 0.8; }
         const fl = Math.sin(c.t * 4.2) * 0.55, s = k.size; draw(body, c.x, c.y, c.z, -c.dir, 0, s); for (const sd of [1, -1]) draw(wing, c.x, c.y, c.z, -c.dir, 0, s, s, s * 0.75 * sd, fl * sd); continue; }
       if (f === 'crane') { draw(body, c.x, c.y, c.z, c.dir + Math.sin(c.t * 0.2) * 0.4, 0, 0.85); continue; }

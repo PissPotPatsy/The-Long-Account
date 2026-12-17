@@ -3,8 +3,8 @@
  "status": "C0 (sitting 137), O58. Which moments count, and every \"must\", are Claude's judgement under the story and the lore (O58); the book lines are the story data's.",
  "counts": {
   "moments": 26,
-  "rendered": 5,
-  "to_render": 7,
+  "rendered": 6,
+  "to_render": 6,
   "waits": 14,
   "book_scenes": 12
  },
@@ -110,8 +110,8 @@
    "title": "A child nobody will name",
    "book": "A starving boy with a table knife in the dark of Halwen's service passage, in a livery coat that was never his. Rafe kills him (O47: as in the novel, whichever way it is met).",
    "must": "The dark passage, the knife, the coat; the stroke; nobody naming him.",
-   "now": "the beat is staged (stageW11): its moment is a line, a card or the play itself",
-   "status": "to render"
+   "now": "a rendered cutscene",
+   "status": "rendered"
   },
   {
    "id": "jude",

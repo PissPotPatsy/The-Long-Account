@@ -8933,5 +8933,71 @@
     "moss"
    ]
   }
+ ],
+ "large": [
+  {
+   "id": "wood-dead-birch",
+   "name": "a wood of dead birch, still standing",
+   "zones": [
+    "z3",
+    "z2"
+   ],
+   "form": "tree",
+   "height": [
+    7,
+    12
+   ],
+   "per": [
+    18,
+    34
+   ],
+   "spacing_m": 2.6,
+   "far_m": 170,
+   "count": {
+    "z3": 9,
+    "z2": 12
+   },
+   "colours": [
+    "#8e8a82",
+    "#9a968c",
+    "#7f7b73",
+    "#a39f95"
+   ],
+   "from": [
+    "lore/the-smothering.md: \"The woods died standing in the first winters. For a decade the dead birch of the fen was free fuel; now the near woods are cut back to stumps.\"",
+    "lore/atlas/10-zones.md (Z2): \"Greymaw in the birch and on the drove road.\""
+   ],
+   "new": "sizes, how many trunks, their spacing, and how far from every place a wood is left standing (170 m: the near woods are cut)"
+  },
+  {
+   "id": "reed-wall",
+   "name": "a reed bed standing like a wall at the water's edge",
+   "zones": [
+    "z3"
+   ],
+   "form": "reedbed",
+   "height": [
+    2.3,
+    3.2
+   ],
+   "per": [
+    14,
+    22
+   ],
+   "spacing_m": 0.6,
+   "count": {
+    "z3": 260
+   },
+   "colours": [
+    "#8a8470",
+    "#7c7662",
+    "#968e78",
+    "#6e6856"
+   ],
+   "from": [
+    "lore/atlas/2-the-blackfen.md: \"From the road: grey reeds to the horizon, flat water reflecting a grey sky, dead trees\"; \"the channel in through the reed beds\""
+   ],
+   "new": "heights, how thick, and where along the water"
+  }
  ]
 }

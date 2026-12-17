@@ -27,6 +27,8 @@ const KINDS = [
   ['mothowl', A2, 'Mothowl', /\bowls?\b/i, ['z2', 'z1'], 'near houses that burn a light', 'owl', 'night', 'Ground: wherever people burn a light: waystations, bothies, the towers.'],
   ['stack-crane', A2, 'Stack-crane', /Coldbarrow/i, ['z1'], 'on Coldbarrow\'s roofs', 'crane', 'day', 'Ground: cold chimneys: Coldbarrow among them. Standing on its roofs (no cold chimney is drawn) is new.'],
   ['ventlark', A2, 'Ventlark', /\blarks?\b/i, ['z1'], 'over the venting slopes', 'lark', 'day', 'Ground: the venting slopes, warm slag; z1 sheets name the lark.'],
+  ['gallows-heron-standing', B, 'Gallows Herons', /heron/i, ['z3'], 'standing at the water in threes to sixes, all facing one way', 'heron-stand', 'any', 'Signs: several herons standing still and facing one way. Sleep: at night, standing in shallow water (sitting 140, shortfall 7: so they show from the play camera).'],
+  ['lych-rook', A2, 'Lych-rook', /grave|burial|corpse|\bbier\b|charnel|\bpyre\b|carriers' pit|rook's stair|limewalk/i, ['z3', 'z2'], 'circling over the burial grounds, the Corpseway and Rook\'s Stair', 'flock', 'day+dusk', 'Ground: the Corpseway, burial grounds, Rook\'s Stair, the Limewalks (sitting 140, shortfall 7: a flock in the air, not the hunters on the ground).'],
   ['vent-adder', A2, 'Vent-adder', /\badders?\b/i, ['z1'], 'on warm stone of the venting slopes and the flower ground', 'adder', 'day', 'Ground: the venting slopes, the flower ground, warm scree; z1 sheets name adders.'],
 ];
 const lore = KINDS.map(([id, file, heading, rx, zones, place, form, when, why]) => { const e = entry(file, heading); const sh = SHEETS.filter(({ it }) => rx.test(sheetText(it))).map(({ z, it }) => it.id);
@@ -53,6 +55,8 @@ const FORM = {
   owl: { size: 0.2, colour: '#8a7a64', sites: 'houses', per: [1, 1], count: { z2: 10, z1: 6 }, flee: 6 },
   crane: { size: 1.2, colour: '#bdbab2', sites: 'roofs', per: [1, 1], count: { z1: 12 }, flee: 0 },
   lark: { size: 0.15, colour: '#6a5e4a', sites: 'sheet', per: [2, 5], count: { z1: 16 }, flee: 7 },
+  'heron-stand': { size: 1.2, colour: '#737874', sites: 'water', per: [3, 6], count: { z3: 34 }, flee: 0 },
+  flock: { size: 0.42, colour: '#151517', sites: 'sheet', per: [16, 26], count: { z3: 4, z2: 5 }, flee: 0 },
   adder: { size: 0.6, colour: '#2c2a22', sites: 'sheet', per: [1, 2], count: { z1: 10 }, flee: 2.5 },
 };
 const kinds = lore.map((k) => { const f = KINDS.find((q) => q[0] === k.id)[6]; return { id: k.id, name: k.name, form: f, zones: k.zones, when: KINDS.find((q) => q[0] === k.id)[7].split('+'), sheet_words: String(KINDS.find((q) => q[0] === k.id)[3]).slice(1).replace(/\/i$/, ''), ...FORM[f], status: 'new: form, size, colour, count, sites and when' }; });

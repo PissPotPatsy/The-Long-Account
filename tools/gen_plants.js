@@ -109,5 +109,15 @@ const STANDS = [
   { id: 'stand-bracken', name: 'dead bracken, rust-brown and waist-high', zones: ['z3', 'z2'], of: ['bracken', 'dead grass'] },
   { id: 'stand-pine', name: 'pine stumps where the tar-burners cut', zones: ['z1'], of: ['pine stump', 'heather', 'moss'] },
 ];
-fs.writeFileSync(path.join(ROOT, 'data/plants/catalogue.json'), JSON.stringify({ made: 'tools/gen_plants.js', status: 'New, by rule, for the owner to rule on. Each kind stands on a plant the lore names (stands_on, in lore.json); its looks, sizes, colours, places and thickness are new.', count: cat.length, kinds: cat, stands: STANDS }, null, 1));
+// sitting 140 (shortfall 7, O59): growth that reads from the play camera. Each stands on the lore's own line; every number is new.
+// No thorn brake is drawn: the lore names a thorn tree at two places, not brakes of thorn.
+const LARGE = [
+  { id: 'wood-dead-birch', name: 'a wood of dead birch, still standing', zones: ['z3', 'z2'], form: 'tree', height: [7, 12], per: [18, 34], spacing_m: 2.6, far_m: 170, count: { z3: 9, z2: 12 }, colours: ['#8e8a82', '#9a968c', '#7f7b73', '#a39f95'],
+    from: ['lore/the-smothering.md: "The woods died standing in the first winters. For a decade the dead birch of the fen was free fuel; now the near woods are cut back to stumps."', 'lore/atlas/10-zones.md (Z2): "Greymaw in the birch and on the drove road."'],
+    new: 'sizes, how many trunks, their spacing, and how far from every place a wood is left standing (170 m: the near woods are cut)' },
+  { id: 'reed-wall', name: 'a reed bed standing like a wall at the water\'s edge', zones: ['z3'], form: 'reedbed', height: [2.3, 3.2], per: [14, 22], spacing_m: 0.6, count: { z3: 260 }, colours: ['#8a8470', '#7c7662', '#968e78', '#6e6856'],
+    from: ['lore/atlas/2-the-blackfen.md: "From the road: grey reeds to the horizon, flat water reflecting a grey sky, dead trees"; "the channel in through the reed beds"'],
+    new: 'heights, how thick, and where along the water' },
+];
+fs.writeFileSync(path.join(ROOT, 'data/plants/catalogue.json'), JSON.stringify({ made: 'tools/gen_plants.js', status: 'New, by rule, for the owner to rule on. Each kind stands on a plant the lore names (stands_on, in lore.json); its looks, sizes, colours, places and thickness are new.', count: cat.length, kinds: cat, stands: STANDS, large: LARGE }, null, 1));
 console.log('lore entries', lore.length, 'with sources', lore.filter((e) => e.sources.length).length, '; catalogue', cat.length, '; stands', STANDS.length);

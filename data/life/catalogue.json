@@ -1,7 +1,7 @@
 {
  "made": "tools/gen_life.js",
  "status": "All new and unruled, but for the kinds themselves and the grounds the lore gives them (lore.json).",
- "count": 15,
+ "count": 17,
  "kinds": [
   {
    "id": "gallows-heron",
@@ -359,6 +359,57 @@
     "z1": 16
    },
    "flee": 7,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "gallows-heron-standing",
+   "name": "Gallows Herons",
+   "form": "heron-stand",
+   "zones": [
+    "z3"
+   ],
+   "when": [
+    "any"
+   ],
+   "sheet_words": "heron",
+   "size": 1.2,
+   "colour": "#737874",
+   "sites": "water",
+   "per": [
+    3,
+    6
+   ],
+   "count": {
+    "z3": 34
+   },
+   "flee": 0,
+   "status": "new: form, size, colour, count, sites and when"
+  },
+  {
+   "id": "lych-rook",
+   "name": "Lych-rook",
+   "form": "flock",
+   "zones": [
+    "z3",
+    "z2"
+   ],
+   "when": [
+    "day",
+    "dusk"
+   ],
+   "sheet_words": "grave|burial|corpse|\\bbier\\b|charnel|\\bpyre\\b|carriers' pit|rook's stair|limewalk",
+   "size": 0.42,
+   "colour": "#151517",
+   "sites": "sheet",
+   "per": [
+    16,
+    26
+   ],
+   "count": {
+    "z3": 4,
+    "z2": 5
+   },
+   "flee": 0,
    "status": "new: form, size, colour, count, sites and when"
   },
   {
