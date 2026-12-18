@@ -7,6 +7,7 @@
 // worn to the weave, the wooden targe, the sword he was issued; Merrick big, with the bill and a scarf over his mouth; Edda the
 // stake-hand with the fence-maul and the oak stake).
 import * as THREE from '../vendor/three.module.js';
+import { addRim } from './rim.js';
 
 // ---- textures made here: wool, mail, scale, leather, skin, wood, iron, hair
 const TEX = new Map();
@@ -34,7 +35,7 @@ function skinTex(hex) { return canvasTex('skin' + hex, 64, 64, (g, w, h) => { se
 function woodTex(hex) { return canvasTex('wood' + hex, 32, 128, (g, w, h) => { seed = 29; g.fillStyle = hex; g.fillRect(0, 0, w, h); for (let x = 0; x < w; x++) { g.fillStyle = shade(hex, 0.75 + rnd() * 0.4); g.globalAlpha = 0.5; g.fillRect(x, 0, 1, h); } g.globalAlpha = 1; }, [1, 1]); }
 function hairTex(hex) { return canvasTex('hair' + hex, 64, 64, (g, w, h) => { seed = 31; g.fillStyle = hex; g.fillRect(0, 0, w, h); for (let i = 0; i < 300; i++) { g.strokeStyle = shade(hex, 0.6 + rnd() * 0.8); g.globalAlpha = 0.6; g.beginPath(); const x = rnd() * w, y = rnd() * h; g.moveTo(x, y); g.lineTo(x + rnd() * 3 - 1.5, y + 6 + rnd() * 6); g.stroke(); } g.globalAlpha = 1; }, [2, 2]); }
 const MAT = new Map();
-function mat(key, o) { if (MAT.has(key)) return MAT.get(key); const m = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...o }); MAT.set(key, m); return m; }
+function mat(key, o) { if (MAT.has(key)) return MAT.get(key); const m = addRim(new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...o })); MAT.set(key, m); return m; }      /* the edge of light (rim.js, sitting 146) */
 
 // ---- a skinned mesh made of swept parts. Every part is rings of points along a line, each ring weighted to one or two bones.
 class Build {

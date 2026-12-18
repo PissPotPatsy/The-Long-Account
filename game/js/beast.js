@@ -4,6 +4,7 @@
 // with an old collar grown into the neck; testers stalk head-low with the hackles up. The yellow one with one white foot (the novel,
 // chapters 10 and 30; O40) is the same body in dun yellow with the near forefoot white. New: every proportion, colour and move.
 import * as THREE from '../vendor/three.module.js';
+import { addRim } from './rim.js';
 
 const TEX = new Map();
 function canvasTex(key, w, h, draw, rep = [1, 1]) { if (TEX.has(key)) return TEX.get(key); const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(...rep); t.colorSpace = THREE.SRGBColorSpace; TEX.set(key, t); return t; }
@@ -23,7 +24,7 @@ function hide(hex) { return canvasTex('hide' + hex, 128, 128, (g, w, h) => { sd 
   for (let i = 0; i < 90; i++) { const x = rnd() * w, y = rnd() * h; g.fillStyle = rnd() < 0.5 ? shade(hex, 0.86) : shade(hex, 1.07); g.beginPath(); g.ellipse(x, y, 3 + rnd() * 10, 2 + rnd() * 6, rnd() * 3, 0, 7); g.fill(); }
   g.strokeStyle = shade(hex, 0.7); g.lineWidth = 0.8; for (let i = 0; i < 40; i++) { let x = rnd() * w, y = rnd() * h; g.beginPath(); g.moveTo(x, y); for (let j = 0; j < 3; j++) { x += 4 + rnd() * 8; y += (rnd() - 0.5) * 3; g.lineTo(x, y); } g.stroke(); }
   for (let i = 0; i < 500; i++) { g.fillStyle = shade(hex, 0.8 + rnd() * 0.3); g.fillRect(rnd() * w, rnd() * h, 1, 1); } }, [2, 2]); }
-const MAT = new Map(); function mat(key, o) { if (!MAT.has(key)) MAT.set(key, new THREE.MeshStandardMaterial({ roughness: 0.95, ...o })); return MAT.get(key); }
+const MAT = new Map(); function mat(key, o) { if (!MAT.has(key)) MAT.set(key, addRim(new THREE.MeshStandardMaterial({ roughness: 0.95, ...o }))); return MAT.get(key); }      /* the edge of light (rim.js, sitting 146) */
 
 class Build { constructor() { this.p = []; this.uv = []; this.si = []; this.sw = []; this.ix = []; this.groups = []; this.mats = []; }
   matIx(m) { let i = this.mats.indexOf(m); if (i < 0) { this.mats.push(m); i = this.mats.length - 1; } return i; }
