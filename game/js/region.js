@@ -1091,7 +1091,8 @@ function build(zoneData) {
   // Lew Ashby (his sheet: "in the game, at the Outside Fire's edge"), three paces from the fire, the coughers' rule
   { const of = state.places.find((p) => p.id === 'z3-10'); if (of) { let fx = of.x, fz = of.z, bd = 1e9; for (const [x, z] of litFires) { const d = Math.hypot(x - of.x, z - of.z); if (d < bd) { bd = d; fx = x; fz = z; } } lew = new Fig('lew', fx + 2.4, fz + 0.6, -1); lew.speed = 0; lew.update(0); state.lewAt = [fx + 2.4, fz + 0.6]; } }
   buildDen();
-  if (R.zone === 'z3') fenWords();      // the Watch's words on the fen's north edge (sitting 107)
+  if (R.zone === 'z3') fenWords();
+  if (R.zone === 'z3' && !OLDMILE) mileMarkers();      // the Causeway's leaning mile markers (sitting 147)      // the Watch's words on the fen's north edge (sitting 107)
   LT('people, bank, den');
   if (riv) { rivers = drawRivers(riv, { root, height, rng: makeRng(12717) }); Object.assign(state.rivers, { bridges: rivers.bridges, fords: rivers.fords, waterVerts: rivers.wverts }); }      // sitting 127 (rivers.js)
   LT('rivers');
@@ -2460,6 +2461,34 @@ function outsideFire(px, pz, add, PM) { const h0 = height(px, pz), dk = new THRE
 function causewayMarker(wx, wz) { const h0 = height(wx, wz), G = new THREE.Group(); G.position.set(wx, h0, wz); G.rotation.set(0, 0.5, 0.12); root.add(G);
   const st = new THREE.Mesh(new THREE.BoxGeometry(0.55, 1.25, 0.3), new THREE.MeshLambertMaterial({ map: tex(gritTile(), 1, 2), color: 0x8e8a82 })); st.position.y = 0.55; G.add(st);
   const d = new THREE.Mesh(new THREE.PlaneGeometry(0.5, 0.42), new THREE.MeshLambertMaterial({ map: carvedTex(['OLD CAUSEWAY', 'TOLL HOUSE AHEAD', 'WATCHHOUSE BEHIND'], 256, 216, 24), transparent: true, depthWrite: false })); d.position.set(0, 0.82, 0.152); G.add(d); }
+// the Causeway's mile markers (sitting 147, shortfall 8's note): the atlas, "a leaning marker every mile (every 29 cells)"
+// and "Leaning stone markers at every mile ... each cut with its number and a wayfarer's horn". Counted from the Watchhouse
+// along the road east (the first road that leaves it), set on the bank's north shoulder, each leaning its own way where the
+// bank has given under it. ?oldmile leaves them out. The count's start, the side and every lean are new.
+const OLDMILE = /[?&]oldmile\b/.test(location.search);
+function mileTex(n) { const c = document.createElement('canvas'); c.width = 128; c.height = 224; const g = c.getContext('2d');
+  const cut = (dx, dy, col) => { g.save(); g.translate(dx, dy); g.strokeStyle = col; g.fillStyle = col; g.lineCap = 'round'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = 'bold 70px Georgia, serif'; g.fillText(String(n), 64, 62);
+    g.lineWidth = 7; g.beginPath(); g.moveTo(30, 150); g.quadraticCurveTo(52, 186, 92, 160); g.stroke();      // the horn's body, curving up to its bell
+    g.lineWidth = 4; g.beginPath(); g.moveTo(84, 146); g.lineTo(100, 172); g.stroke(); g.beginPath(); g.arc(30, 150, 4, 0, Math.PI * 2); g.fill(); g.restore(); };      // its bell's rim and its mouthpiece
+  cut(1, 2, 'rgba(235,230,218,0.35)'); cut(0, 0, 'rgba(24,21,18,0.9)');
+  const t = tex(c, 1, 1); t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; return t; }
+function mileStone() { const c = document.createElement('canvas'); c.width = 64; c.height = 128; const g = c.getContext('2d'), r = makeRng(14719); g.fillStyle = '#8a857c'; g.fillRect(0, 0, 64, 128);      // one weathered stone: speckle, a few pits, lichen low down, darker where the wet runs
+  for (let i = 0; i < 900; i++) { const v = 110 + r() * 60 | 0; g.fillStyle = `rgba(${v},${v - 4},${v - 10},0.35)`; g.fillRect(r() * 64, r() * 128, 1 + r() * 2, 1 + r() * 2); }
+  for (let i = 0; i < 26; i++) { g.fillStyle = 'rgba(40,36,30,0.35)'; g.beginPath(); g.arc(r() * 64, r() * 128, 0.8 + r() * 1.6, 0, 7); g.fill(); }
+  for (let i = 0; i < 40; i++) { g.fillStyle = r() < 0.6 ? 'rgba(122,132,84,0.45)' : 'rgba(170,160,120,0.4)'; g.beginPath(); g.arc(r() * 64, 90 + r() * 38, 1 + r() * 3, 0, 7); g.fill(); }
+  const gr = g.createLinearGradient(0, 0, 0, 128); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(20,18,14,0.35)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 128); return tex(c, 1, 1); }
+function mileMarkers() { const rd = R.routes.find((r) => r.kind === 'road' && r.pts && r.pts.length > 4 && r.pts[r.pts.length - 1][0] > r.pts[0][0] + 1000); if (!rd) return;
+  const rnd = makeRng(14717), MILE = 29 * 16, stM = new THREE.MeshLambertMaterial({ map: mileStone(), color: 0xa49e92 }); let run = 0, k = 1; const out = [];
+  for (let i = 0; i + 1 < rd.pts.length; i++) { const [ax, az] = rd.pts[i], [bx, bz] = rd.pts[i + 1], L = Math.hypot(bx - ax, bz - az); if (L < 0.01) continue;
+    while (run + L >= k * MILE) { const t = (k * MILE - run) / L, ux = (bx - ax) / L, uz = (bz - az) / L; let nx = uz, nz = -ux; if (nz > 0) { nx = -nx; nz = -nz; }      // the north shoulder
+      let off = ROAD_W / 2 + 0.55, x = ax + ux * t * L + nx * off, z = az + uz * t * L + nz * off; if (height(x, z) < waterY(x, z) + 0.1) { off = ROAD_W / 2 - 0.2; x = ax + ux * t * L + nx * off; z = az + uz * t * L + nz * off; }
+      const G = new THREE.Group(), h0 = height(x, z); G.position.set(x, h0 - 0.12, z); G.rotation.order = 'YXZ'; G.rotation.set((rnd() - 0.5) * 0.14, Math.atan2(ux, uz) - Math.PI / 2, (rnd() < 0.5 ? -1 : 1) * (0.12 + rnd() * 0.16));      // sunk a little, leaning 7 to 16 degrees
+      const st = new THREE.Mesh(new THREE.BoxGeometry(0.48, 1.25, 0.26), stM); st.position.y = 0.62; st.castShadow = true; G.add(st);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.09, 0.22), stM); cap.position.y = 1.29; G.add(cap);      // a dressed head, worn back
+      const d = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.63), new THREE.MeshLambertMaterial({ map: mileTex(k), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 })); d.position.set(0, 0.78, 0.132); G.add(d);      // the face toward the road
+      root.add(G); out.push([Math.round(x), Math.round(z), k]); k++; }
+    run += L; }
+  state.mileMarkers = out; }
 // words cut into stone or wood: dark grooves with a lit lower edge, on a clear ground (for a decal laid on a face)
 function carvedTex(lines, wpx, hpx, size, ink = 'rgba(24,21,18,0.9)', lit = 'rgba(235,230,218,0.4)') { const c = document.createElement('canvas'); c.width = wpx; c.height = hpx; const g = c.getContext('2d'); g.textAlign = 'center'; g.textBaseline = 'middle';
   lines.forEach((t, i) => { const y = hpx * (i + 0.5) / lines.length; g.font = `bold ${size}px Georgia, serif`; g.fillStyle = lit; g.fillText(t, wpx / 2 + 1, y + 2, wpx - 8); g.fillStyle = ink; g.fillText(t, wpx / 2, y, wpx - 8); });

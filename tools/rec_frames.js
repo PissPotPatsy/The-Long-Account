@@ -9,6 +9,7 @@ const br=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['-
 const pg=await br.newPage({viewport:{width:+W||640,height:+H||360}});pg.on('pageerror',e=>console.log('PAGEERROR',e.message));
 await pg.goto(`http://localhost:${port}${url}`,{waitUntil:'load'});
 await pg.evaluate(()=>new Promise(r=>{const t=setInterval(()=>{if(window.__region&&window.__region.state.ready){clearInterval(t);r(1)}},200)}));
+const wxw=(url.match(/[?&]wx=([a-z]+)/)||[])[1];if(wxw)await pg.evaluate((w)=>new Promise(r=>{let n=0;const t=setInterval(()=>{const P=window.__region;if((P.wx&&P.wx.id===w)||n++>100){clearInterval(t);r(1)}},200)}),wxw);      // sitting 147: wait for the asked weather to settle, or a journey begun at once is stopped by "The weather turns"
 const sr=await pg.evaluate(setup);console.log('SETUP',sr);const dt=+DT||1/15;
 for(let i=0;i<+N;i++){const d=await pg.evaluate(`(()=>{const P=window.__region;const i=${i};${per};P.draw=true;P.step(${dt});const c=document.querySelector('canvas');return c.toDataURL('image/jpeg',0.82)})()`);fs.writeFileSync(path.join(out,String(i).padStart(4,'0')+'.jpg'),Buffer.from(d.split(',')[1],'base64'));}
 await br.close();srv.close();})();
